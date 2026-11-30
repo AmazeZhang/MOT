@@ -1,0 +1,35 @@
+id: s14_online_id_recovery_v1
+status: DESIGN_READY_RUNTIME_LOCK_PENDING
+execution_status: NOT_RUN
+task: docs/a2a/S14_RECOVERY_TASK.md
+split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+fit: motion_train
+development: motion_dev
+scope: all_frames
+parent_run: b_t2_th040_v1
+parent_seed: 13
+parent_threshold: 0.40
+initialization: frozen_S09_two_stage_checkpoint_and_S11_T2_config
+trainable_parameters: 0
+optimizer_steps: 0
+calibration: {grid_mean_cosine_advantage: [0.0, 0.05, 0.10], scope: motion_train, criterion: pooled_AssA_then_HOTA_then_larger_threshold}
+episode:
+  start_iou: 0.30
+  separated_iou_below: 0.10
+  history_consecutive_observations: 4
+  separated_consecutive_observations: 4
+  timeout_frames_since_start: 30
+  max_exchanges_per_episode: 1
+conditions: [T2, SINGLE, ACCUM4]
+gate_all:
+  ACCUM4_HOTA_at_least: 59.1
+  ACCUM4_AssA_at_least: 42.85
+  ACCUM4_IDF1_strictly_above_both_controls: true
+  ACCUM4_HOTA_and_AssA_strictly_above_both_controls: true
+  win_videos_HOTA_against_T2_at_least: 5
+  win_videos_HOTA_against_SINGLE_at_least: 5
+  paired_tie_tolerance_points: 1.0e-8
+  collateral_harm: fewer_wrong_identity_observations_than_SINGLE_on_paired_labeled_episode_windows
+budgets: {gross_gpu_hours: 8, elapsed_hours: 48, new_disk_GiB: 15, technical_retries_per_blocker: 1}
+rounds: one_development_round_then_confirmation_only_if_gate_passes
+outputs: reports/feasibility/s14_online_id_recovery_v1

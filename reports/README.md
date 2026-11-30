@@ -1,5 +1,7 @@
 # Experiment evidence snapshots
 
+2026-11-30 的[S08–S13 研究复核](../docs/research_status_review_20261130.md)基于既有 Git 结果。S14 处于设计阶段。
+
 此目录只保存体积小、可审核、不可变的实验结果快照。原始数据、权重、检测缓存、完整 tracker 输出和可再生成的大型运行目录仍保存在仓库外。
 
 2026-11-25 研究端补充审阅：[S07 复盘与方向决定](../docs/research_status_review_20261125.md)，附 [Git 导出核查记录](../docs/audits/s07_local_review_20261125/verification.json)。这是本地证据审阅，不是新 checkpoint 推理或跟踪实验；S07 原报告与停止判定未改写。

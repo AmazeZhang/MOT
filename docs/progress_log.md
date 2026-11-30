@@ -1303,3 +1303,9 @@
   - 全 `dev8` 解剖回放（`d_winner_anatomy_dev8_v1`，与在线 MOT `8/8` 逐字节一致）：`clean_match = 34,578`、`onset_cross = 104`（`80` 例 `gap==1`、`97` 例 `IoU>=0.30`、`76` 例真目标缺检）、`post_switch_cross = 42,454`（高于 S11 `31,791` 与 S12 `40,570`）、`fp_pollution = 1,094`（低于 S11 `1,350` 与 S12 `1,649`）。
 - **阶段 E（报告导出与毕业论文晋级/止损裁决，`CASE_3`）：** 已导出 [`reports/feasibility/s13_camel_calibration_and_dual_memory_20261128/`](../reports/feasibility/s13_camel_calibration_and_dual_memory_20261128/README.md)（`13` 行总体、`104` 行逐视频、`936` 行曲线、`16` 例配对样本与 `evidence/*.json`、`checks.json` 全校验通过、`0.0` TrackEval 差、`artifacts.json` `66` 项哈希）。**裁决命中 `CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`**：虽然 `N2`（`p_occ_drop` 拒识监督 `+2.733`）与 `N3`（`K=4` 永久早锚 `+0.325`）在 CAMEL 受控消融内部成立，但完整 `K-AnchorCAMEL`（`57.519`）未能超越 `T2_TH040`（`57.572`）且距 `59.1` 晋级门差 `-1.581` HOTA、尾段 `post_switch_cross` 反升至 `42,454`，依 `AGENTS.md` 硬止损纪律正式终止 CAMEL 局部边/槽记忆微调分支，不扩展 multi-seed `37/73` 或官方 `val`/`test`。
 - **精确下一步：** 停止在 Stage E（未执行 `git commit` / `git push`），交由研究端审阅 [S13 报告包](../reports/feasibility/s13_camel_calibration_and_dual_memory_20261128/README.md) 并正式决策切换至 Route B（轨迹级交叉后漂移检测与全局图重连）或 Route C（更高天花板端到端关联骨干如 MOTIP2）。
+
+## 2026-11-30 · S13 收束及论文主线选择
+
+本地/远端 main 为 15b0628。审阅 S08–S13 汇总、S11/S13 的逐视频结果与源码分类逻辑。N3 对 T2 为 −0.052 HOTA、−0.058 AssA、−0.567 IDF1、+355 IDSW；4/8 视频胜出。核对 S13 清单内 31 个 Git 报告文件 SHA（允许恢复 CSV 换行）。post_switch_cross 计数含同轨再次偏离初始 GT 的写入。未在本机运行服务器评测。证据、先例与论文结构见 [本地研究复盘](research_status_review_20261130.md)。
+
+已在创新台账关闭 S13 局部修补，新增 [S14 任务书](a2a/S14_RECOVERY_TASK.md) 和 [v1 协议](../manifests/protocols/s14_online_id_recovery_v1.yaml)，同步 LATEST 与索引。下一步在服务器核对 T2 轨迹映射后，用同候选同延迟比较保持、单帧恢复和四帧恢复；设计尚未启动。开发只给一轮，过门进入配对多 seed 与完整 val，未过门转身份预测路线。

@@ -1,8 +1,8 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-更新：2026-11-28。本文件是可更新导航；历史报告、协议和失败记录仍保留。
+更新至 2026-11-30。当前任务为 [S14 交叉后身份恢复](S14_RECOVERY_TASK.md)，[协议 v1](../../manifests/protocols/s14_online_id_recovery_v1.yaml) 已设计，状态 NOT_RUN。服务器接到执行指令后从阶段 A 核对 T2@0.40 的轨迹与检测映射，结束于一轮 dev8 评测。过门后做多 seed 和完整 val，未过门转向序列身份预测。依据见 [本地研究复盘](../research_status_review_20261130.md)。
 
-## 0. Current Active Task To Execute: **NONE (`S13 COMPLETED` — Stopped at Stage E; Verdict = `CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`)**
+## 上一轮 S13 已完成，局部修补路线关闭
 
 - **当前状态：** **S13（`s13_camel_calibration_and_dual_memory_20261128`）已于 2026-11-28 在物理 GPU 1 上完成 Stages A–E 全阶段并停止在 Stage E，等待研究端审阅与架构路线切换决策。** 工作树保持未提交、未推送。
 - **毕业论文核心晋级/止损裁决：** **`CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`** — Stage C 最优组 `N3_DUAL_ANCHOR_CAMEL_TH040`（`57.519` HOTA / `40.787` AssA，`dev8` 相对 `T2_TH040` `4/0/4`，`post_switch_cross = 42,454`）未能超越无新增头基线 `T2_TH040`（`57.572`）且未达 `59.1` 晋级门；依 [AGENTS.md](../../AGENTS.md) 终止 CAMEL 局部边/槽记忆修补分支，不扩展 `37/73` 或官方 `val`/`test`，交由研究端决策转向 **Route B（轨迹级交叉后漂移检测与全局图重连）** 或 **Route C（更高天花板骨干如 MOTIP2 / End-to-End）**。
