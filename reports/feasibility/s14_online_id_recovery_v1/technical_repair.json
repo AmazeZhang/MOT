@@ -1,0 +1,23 @@
+{
+  "schema_version": "s14-technical-repair-v1",
+  "recorded_at": "2026-11-30T16:52:05+08:00",
+  "repair_index": 1,
+  "budget_max_repairs_per_blocker": 1,
+  "failed_attempt": {
+    "run_id": "train32_calibration_v1",
+    "stage": "CPU TrackEval result callback after the T2 calibration evaluation",
+    "status": "FAILED",
+    "error": "NameError: name 'use_wandb' is not defined",
+    "preserved_path": "/media/imc/data/mot-data/runs/s14_online_id_recovery_v1/train32_calibration_v1",
+    "partial_metric_file": "/media/imc/data/mot-data/runs/s14_online_id_recovery_v1/train32_calibration_v1/T2/eval_run/eval/results/tracklab/pedestrian_detailed.csv"
+  },
+  "repair": {
+    "scope": "Initialize TrackLab's offline wandb shim before calling the evaluator and route the retry to immutable run_id train32_calibration_v2.",
+    "scientific_semantics_changed": false,
+    "trajectory_or_identity_algorithm_changed": false,
+    "results_inspected_before_repair": false,
+    "pre_repair_runner_sha256": "02fbccbe96fd06fb2533e854f49ab07d976ce8eb0f21f684c9f28913216f5713",
+    "post_repair_runner_sha256": "49ff57dcc01fa89a627f5deb09b63b21bc7922181b0c4b06a11aae9b996623e2",
+    "verification": "tests/test_s14_recovery.py: 4 passed"
+  }
+}

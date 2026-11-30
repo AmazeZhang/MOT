@@ -1,0 +1,69 @@
+{
+  "schema_version": "s14-diagnostics-v1",
+  "generated_at": "2026-11-30T21:41:43.181868+08:00",
+  "online_gt_free": {
+    "SINGLE": {
+      "frames": 7565,
+      "observations": 78133,
+      "two_member_components": 9109,
+      "multi_member_components": 3542,
+      "rejected_history": 2068,
+      "candidate_events": 334,
+      "separation_resets": 2915,
+      "rejected_busy": 117,
+      "terminated_third_party_overlap": 165,
+      "terminated_timeout": 44,
+      "terminated_participant_missing": 80,
+      "keep_decisions": 40,
+      "decided_events": 40,
+      "terminated_sequence_end": 5
+    },
+    "ACCUM4": {
+      "frames": 7565,
+      "observations": 78133,
+      "two_member_components": 9109,
+      "multi_member_components": 3542,
+      "rejected_history": 2068,
+      "candidate_events": 334,
+      "separation_resets": 2915,
+      "rejected_busy": 117,
+      "terminated_third_party_overlap": 165,
+      "terminated_timeout": 44,
+      "terminated_participant_missing": 80,
+      "keep_decisions": 40,
+      "decided_events": 40,
+      "terminated_sequence_end": 5
+    }
+  },
+  "candidate_stream_identical": true,
+  "decided_events": 40,
+  "labelable_decided_events": 40,
+  "jointly_labeled_observations": 1480,
+  "single_wrong_identity_observations": 18,
+  "accum4_wrong_identity_observations": 18,
+  "accum4_improvements": 0,
+  "accum4_harms": 0,
+  "collateral_gate_pass": false,
+  "wrong_segment_lengths": {
+    "SINGLE": {
+      "median": 9.0,
+      "p90": 9.0,
+      "truncated": 2,
+      "count": 2
+    },
+    "ACCUM4": {
+      "median": 9.0,
+      "p90": 9.0,
+      "truncated": 2,
+      "count": 2
+    }
+  },
+  "gt_role": "post-hoc only; IoU>=0.5 maximum-cardinality then maximum-IoU one-to-one matching",
+  "coverage_limit": "Only two-person components with both frozen physical tracks surviving to four clean separated observations; misses unilateral replacements and long occlusions.",
+  "definitions": {
+    "candidate_events": "Unique GT-free two-member IoU>=0.30 component starts with clean pre4 history.",
+    "decided_events": "Candidates reaching four consecutive valid jointly separated (IoU<0.10) frames.",
+    "labelable_decided_events": "Decided events whose two pre4 tracks each map to one stable, mutually distinct GT identity.",
+    "wrong_identity_observation": "Post-decision frozen-track observation whose exported ID differs from the event-start output ID anchored to its matched GT identity."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "report-bundle-v1",
+  "experiment_id": "s14_online_id_recovery_v1",
+  "status": "COMPLETED",
+  "decision": "INCONCLUSIVE",
+  "protocol": "/home/imc/yzy/MOT/manifests/protocols/s14_online_id_recovery_v1.yaml",
+  "runtime_lock": "runtime_lock.json",
+  "planned_conditions": [
+    "T2",
+    "SINGLE",
+    "ACCUM4"
+  ],
+  "planned_scopes": [
+    "train32",
+    "dev8"
+  ],
+  "attempts": [
+    {
+      "run_id": "train32_t2_th040_v1",
+      "status": "COMPLETED",
+      "gpu": "physical 1",
+      "authoritative": true
+    },
+    {
+      "run_id": "train32_calibration_v1",
+      "status": "FAILED",
+      "reason": "offline TrackLab callback NameError",
+      "superseded_by": "train32_calibration_v2"
+    },
+    {
+      "run_id": "train32_calibration_v2",
+      "status": "COMPLETED",
+      "repair": "offline logging initialization only",
+      "authoritative": true
+    },
+    {
+      "run_id": "dev8_evaluation_v1",
+      "status": "COMPLETED",
+      "authoritative": true
+    }
+  ],
+  "omissions": [
+    {
+      "file": "learning_curves.csv",
+      "reason": "No training or optimizer steps."
+    }
+  ],
+  "completed_at": "2026-11-30T21:41:57.726501+08:00",
+  "selected_thresholds": {
+    "SINGLE": 0.1,
+    "ACCUM4": 0.1
+  },
+  "promotion_gates": {
+    "HOTA_at_least_59_1": false,
+    "AssA_at_least_42_85": false,
+    "HOTA_above_both": false,
+    "AssA_above_both": false,
+    "IDF1_above_both": false,
+    "HOTA_video_wins_vs_T2_at_least_5": false,
+    "HOTA_video_wins_vs_SINGLE_at_least_5": false,
+    "paired_wrong_identity_less_than_SINGLE": false
+  },
+  "resource_usage": {
+    "tracking_loop_gpu_hours": 0.47864758914491784,
+    "gross_gpu_hours": null,
+    "gross_gpu_hours_missing_reason": "Only engine.track_dataset() was synchronized/timed; initialization, model setup, and evaluation allocation time were not measured.",
+    "peak_vram_mib": 847.13134765625,
+    "new_disk_gib_below_budget": true
+  },
+  "posthoc_exporter_disclosure": "scripts/export_s14_report.py was added after scientific outputs solely for frozen-output GT diagnostics and report export; it cannot affect online actions or official evaluator inputs.",
+  "measured_implementation_decision": "STOP_CURRENT_METHOD",
+  "material_deviation": {
+    "name": "missing_observation_treated_as_track_termination",
+    "participant_missing_exits": 80,
+    "same_track_id_later_reappears": 79,
+    "task_claim_impact": "INCONCLUSIVE",
+    "rerun_authorized": false
+  },
+  "integrity_review": {
+    "status": "warn",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "path": "EXPERIMENT_AUDIT.md"
+  }
+}

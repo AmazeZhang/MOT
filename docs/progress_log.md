@@ -1309,3 +1309,13 @@
 本地/远端 main 为 15b0628。审阅 S08–S13 汇总、S11/S13 的逐视频结果与源码分类逻辑。N3 对 T2 为 −0.052 HOTA、−0.058 AssA、−0.567 IDF1、+355 IDSW；4/8 视频胜出。核对 S13 清单内 31 个 Git 报告文件 SHA（允许恢复 CSV 换行）。post_switch_cross 计数含同轨再次偏离初始 GT 的写入。未在本机运行服务器评测。证据、先例与论文结构见 [本地研究复盘](research_status_review_20261130.md)。
 
 已在创新台账关闭 S13 局部修补，新增 [S14 任务书](a2a/S14_RECOVERY_TASK.md) 和 [v1 协议](../manifests/protocols/s14_online_id_recovery_v1.yaml)，同步 LATEST 与索引。下一步在服务器核对 T2 轨迹映射后，用同候选同延迟比较保持、单帧恢复和四帧恢复；设计尚未启动。开发只给一轮，过门进入配对多 seed 与完整 val，未过门转身份预测路线。
+
+## 2026-11-30：S14 完成交叉后单帧/四帧在线身份恢复实验并止损
+
+- **阶段 A（冻结与工程门）：** 拉取 `0e47be2` 后按 S14 v1 协议执行。dev8 权威 T2 的 `78,133` 行输出均能以序列/帧/框零误差唯一连接到 detection 与缓存外观，关闭包装器后 8/8 MOT 与 S11 `b_t2_th040_v1` 逐字节一致。新增 `scripts/run_s14_recovery.py`、`tests/test_s14_recovery.py`（`5 passed`，覆盖可见度负权截零、同延迟决策、分离计数重置、前缀一致与每帧 ID 唯一）及只读报告器 `scripts/export_s14_report.py`。实际 10 个输出条件共核对 `2,082,322` 行，框、分数、行数、顺序均未改变，ID 保持父全局命名空间且每帧唯一。
+- **GPU 与失败谱系：** 仅在启动前确认空闲后使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`，进程内 `cuda:0 -> physical GPU 1`）重放一次 train32 T2@0.40；物理 GPU 0 仅桌面进程，未使用、未干预其他任务。跟踪 `1,723.13 s = 0.478648 GPUh`，峰值 `847.13 MiB`，32/32 序列完成；总 S14 数据盘占用约 `0.313 GiB`（均低于 `8 GPUh / 15 GiB`）。`train32_calibration_v1` 在第一组 TrackEval 完成后因 TrackLab 离线 wandb 标志未初始化报 `NameError`，保留失败目录；按一次修复预算仅初始化离线 shim，`v2` 权威重试不改变轨迹/身份算法，详见 `technical_repair.json`。
+- **train32 校准：** T2 为 `81.180962` HOTA / `73.695721` AssA / `86.263021` IDF1。SINGLE 在阈值 `0/0.05/0.10` 的 HOTA 为 `79.438728/80.890169/80.973738`，ACCUM4 为 `79.643574/80.973738/81.107524`；两者均按冻结的 AssA→HOTA→较大阈值规则选择 `0.10`，未查看 dev8 后改阈值。
+- **dev8 一次性结果与归因：** T2、SINGLE@0.10、ACCUM4@0.10 三组均为 `57.571535` HOTA / `40.845335` AssA / `60.117313` IDF1 / `832` IDSW / `1,385` Frag / `1,676` FP / `4,642` FN。原因不是代码未进入：两方法共享 `334` 个候选、`40` 个四帧决策事件，但校准阈值下均 `40 keep / 0 swap`。离线 GT 诊断中 `40/40` 决策事件均可用稳定互异 pre4 GT 锚定，`1,480` 个共同可标注观测中 SINGLE 与 ACCUM4 各有 `18` 个错误身份观测（2 段、各 9 帧、均在窗口端截尾），改善 `0`、误伤 `0`。
+- **完整性审计与裁决修正：** 新鲜同家族审计逐项核对 10 份权威 evaluator CSV 的 `2,580` 个指标单元、`2,082,322` 行输出政策、GT 来源、案例与哈希，未发现伪 GT、自归一化、虚构结果或 GPU0 使用证据；但发现实现把任一帧缺 detection 直接记为 `participant_missing` 终止，而任务要求底层物理轨迹终止并对中断重置。dev8 的 80 次此类退出中 **79 次同一底层 ID 后续重现**，属改变覆盖的实质执行偏离。故 ACCUM4 的已执行严格缺测实现仍明确未过 8 项门（`STOP_CURRENT_METHOD`），但原任务机制的总体裁决修正为 **`INCONCLUSIVE`**，不能宣称已被否定。审计状态 `WARN`。
+- **报告修订：** 权威 [S14 报告包](../reports/feasibility/s14_online_id_recovery_v1/README.md)补入 `EXPERIMENT_AUDIT.*`、偏离记录、失败 attempt 的 1 行总体/32 行逐视频、可解析 raw evaluator artifact IDs 与资源口径修正；合计 `aggregate_metrics.csv` 11 行、`per_sequence_metrics.csv` 280 行。`0.478648h` 仅为同步计量的跟踪循环 GPU 时间，完整毛分配时间未测。限制还包括单 seed13、复用 dev8。
+- **精确下一步：** 不在已查看 dev8 上修逻辑或继续微阈值扫参，不自动扩 37/73 或完整 val/test。若研究端仍要检验原 S14 缺失观测语义，必须另立、明确披露既有 dev8 结果的新协议；否则转 Route C 新假设。工作树保持未提交、未推送。

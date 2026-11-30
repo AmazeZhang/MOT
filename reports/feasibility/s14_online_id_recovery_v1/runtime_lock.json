@@ -1,0 +1,56 @@
+{
+  "schema_version": "s14-runtime-lock-v1",
+  "locked_at": "2026-11-30T16:19:57.996079+08:00",
+  "protocol_status_at_lock": "DESIGN_READY_RUNTIME_LOCK_PENDING",
+  "protocol_sha256": "94644c716b9ce5f4b4971519cd1ddf4b210d050385a101f4925509f230eb5895",
+  "git_head": "0e47be26d068e43945c65a764f5274eb414ac917",
+  "git_status_short_at_lock": "?? reports/feasibility/s14_online_id_recovery_v1/\n?? scripts/run_s14_recovery.py\n?? tests/test_s14_recovery.py\n",
+  "python": "/media/imc/data/mot-data/envs/s08-camel/bin/python",
+  "torch": "2.6.0+cu124",
+  "cuda_runtime": "12.4",
+  "cpu_probe": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "physical_gpu_ids": [],
+    "logical_to_physical": {},
+    "gpu_name": "CPU"
+  },
+  "assets": {
+    "protocol": {
+      "path": "/home/imc/yzy/MOT/manifests/protocols/s14_online_id_recovery_v1.yaml",
+      "bytes": 1428,
+      "sha256": "94644c716b9ce5f4b4971519cd1ddf4b210d050385a101f4925509f230eb5895"
+    },
+    "split": {
+      "path": "/home/imc/yzy/MOT/manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+      "bytes": 2786,
+      "sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff"
+    },
+    "checkpoint": {
+      "path": "/media/imc/data/mot-data/runs/s09_camel_calibration_and_attribution_20261126/c2_twostage_joint_seed13_e20_v1/CAMEL/last.ckpt",
+      "bytes": 525391138,
+      "sha256": "20be35af16e8a67f53b384daf901169e880e75bb1551e43ba28175b520a6e8c7"
+    },
+    "dev_state": {
+      "path": "/media/imc/data/mot-data/cache/s08_camel/states/states_dev8_gt_free.pklz",
+      "bytes": 184579566,
+      "sha256": "d135ea1627552e64138477cbdcdfb3ff78552ceac5b78862a75479b770398533"
+    },
+    "train_state": {
+      "path": "/media/imc/data/mot-data/cache/s08_camel/states/states_train32.pklz",
+      "bytes": 571004601,
+      "sha256": "dc7de2cd48da21cc56005159c004123fc0573260fbf69d0b3fa9d572ac8a0f2a"
+    },
+    "parent_dev_summary": {
+      "path": "/media/imc/data/mot-data/runs/s11_camel_onset_and_conflict_gate_20261127/b_t2_th040_v1/stage_eval_summary.json",
+      "bytes": 2733,
+      "sha256": "f37701882fdffd0f09a0ea231f50dc40b456a0cd9d6ada9dba0cdead5ea33b67"
+    }
+  },
+  "source_sha256": {
+    "run_s14_recovery.py": "02fbccbe96fd06fb2533e854f49ab07d976ce8eb0f21f684c9f28913216f5713",
+    "run_s09_camel.py": "792227e3c810cf08b625e8f57dc51b4d5853d869d5c59b5ab2c1d508d011cfd9"
+  },
+  "scientific_results_seen_before_lock": [
+    "S11 T2 dev8 baseline only; no S14 outputs existed"
+  ]
+}

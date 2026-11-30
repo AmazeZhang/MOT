@@ -1,6 +1,8 @@
 # S14 v1 · 交叉后累积观测能否在线恢复身份
 
-状态为 NOT_RUN。设计依据见 [研究复盘](../research_status_review_20261130.md)，运行前锁定[协议](../../manifests/protocols/s14_online_id_recovery_v1.yaml)、配置、GT 边界、脚本和实际输入哈希。本轮只回答方法章节的一个问题：分开后获得的四次观测，能否比一次观测更准确地恢复交叉前的身份，并在完整视频上体现出来？成本最小的检验是保持底层物理轨迹不变，只改变它对外携带的身份。其可修复范围限于两个身份仍同时存在的交叉。
+**执行状态（2026-11-30 事后交接）：`COMPLETED_WITH_MATERIAL_DEVIATION / INCONCLUSIVE`。** 预运行设计状态仍保存在[协议快照](../../reports/feasibility/s14_online_id_recovery_v1/protocol_snapshot.yaml)。实际实现把单帧缺少 detection 当成轨迹终止；审计发现 dev8 的 80 次此类退出中 79 次同一底层 ID 后续重现，因此已执行实现虽为零动作并未过门，但不能视为对本任务原定缺失观测行为的完整否定。不得在已查看 dev8 后直接修逻辑重跑；后续若继续须由研究端另立、明确披露既有结果的新协议。权威[报告](../../reports/feasibility/s14_online_id_recovery_v1/README.md)及[完整性审计](../../reports/feasibility/s14_online_id_recovery_v1/EXPERIMENT_AUDIT.md)。
+
+设计依据见 [研究复盘](../research_status_review_20261130.md)，运行前锁定[协议](../../manifests/protocols/s14_online_id_recovery_v1.yaml)、配置、GT 边界、脚本和实际输入哈希。本轮只回答方法章节的一个问题：分开后获得的四次观测，能否比一次观测更准确地恢复交叉前的身份，并在完整视频上体现出来？成本最小的检验是保持底层物理轨迹不变，只改变它对外携带的身份。其可修复范围限于两个身份仍同时存在的交叉。
 
 **阶段 A，复用基线与实现。** 服务器实现流式包装器，输入为 S11 的 `b_t2_th040_v1` 同配置、同 seed13 的逐帧轨迹、对应 detection ID 和已缓存的外观特征。按稳定 ID 严格连接，缺关联键时在预算内重放 T2 并导出映射。按 S08 的 motion_train32 / motion_dev8 完整序列列表、全帧执行；dev8 已多次使用。所有新增条件共享冻结权重、检测、生命周期和时序，记录上游计算的相似度阈值与实际 0.40。输出 ID 初始等于每条底层轨迹的 ID，新生轨迹使用全局未占用 ID。关闭纠错后 dev8 的排序后 MOT 行应与权威基线相同。新方法所有模式均须维持原框、分数和每帧框数，每帧 ID 唯一，截断视频后的前缀与完整运行前缀一致。首次运行前导出解析命令、构建版本及源补丁。实现、状态映射和指标导出由服务器负责。
 

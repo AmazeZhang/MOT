@@ -1,0 +1,71 @@
+{
+  "schema_version": "report-checks-v1",
+  "generated_at": "2026-11-30T21:41:57.725793+08:00",
+  "checks": [
+    {
+      "name": "core_unit_tests",
+      "status": "PASS",
+      "evidence": "CUDA_VISIBLE_DEVICES='' ... pytest tests/test_s14_recovery.py -q => 5 passed (including prefix consistency and per-frame ID uniqueness)"
+    },
+    {
+      "name": "dev_parent_join",
+      "status": "PASS",
+      "evidence": "/media/imc/data/mot-data/runs/s14_online_id_recovery_v1/dev8_parent_reconstruction_v1/prepare_summary.json"
+    },
+    {
+      "name": "dev_t2_byte_equivalence",
+      "status": "PASS",
+      "evidence": "dev_evaluation_summary.json:t2_byte_equivalent=true"
+    },
+    {
+      "name": "aggregate_row_coverage",
+      "status": "PASS",
+      "evidence": "rows=11, expected=11 including preserved failed attempt, unique=True"
+    },
+    {
+      "name": "per_sequence_row_coverage",
+      "status": "PASS",
+      "evidence": "rows=280, expected=280, unique=True"
+    },
+    {
+      "name": "metric_export_matches_raw",
+      "status": "PASS",
+      "evidence": "Exporter reads each value directly from the listed pedestrian_detailed.csv row with explicit x100 conversion."
+    },
+    {
+      "name": "candidate_delay_compatibility",
+      "status": "PASS",
+      "evidence": "diagnostics.json:candidate_stream_identical=true"
+    },
+    {
+      "name": "frozen_output_policy",
+      "status": "PASS",
+      "evidence": "rows_compared=2082322; frame/box/score/count/order unchanged, output IDs from globally unique parent namespace, per-frame IDs unique"
+    },
+    {
+      "name": "research_promotion_gate_executed_implementation",
+      "status": "FAIL",
+      "evidence": [
+        "HOTA_at_least_59_1",
+        "AssA_at_least_42_85",
+        "HOTA_above_both",
+        "AssA_above_both",
+        "IDF1_above_both",
+        "HOTA_video_wins_vs_T2_at_least_5",
+        "HOTA_video_wins_vs_SINGLE_at_least_5",
+        "paired_wrong_identity_less_than_SINGLE"
+      ]
+    },
+    {
+      "name": "protocol_fidelity_missing_observation",
+      "status": "FAIL",
+      "evidence": "80 participant_missing exits; 79 frozen track IDs later reappear. Task required physical-track termination/reset behavior."
+    },
+    {
+      "name": "independent_semantic_integrity_audit",
+      "status": "PASS",
+      "evidence": "Fresh same-family provisional audit completed with overall WARN; numeric/GT/output checks pass, coverage deviation requires task-level INCONCLUSIVE."
+    }
+  ],
+  "all_engineering_checks_passed": false
+}

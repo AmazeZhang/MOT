@@ -1,0 +1,40 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "protocol_coverage_deviation",
+  "summary": "Metrics and GT provenance are faithful, but missing one observation was treated as physical-track termination; 79 of 80 affected dev8 participants later reappeared.",
+  "trace_path": ".aris/traces/experiment-audit/2026-11-30_run01/",
+  "agent_id": "/root/s14_integrity_audit",
+  "verdict_id": "/root/s14_integrity_audit",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.1-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-11-30T21:40:00+08:00",
+  "date": "2026-11-30",
+  "auditor": "gpt-6.1-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {"status": "pass", "details": "Dataset DanceTrack GT and separate prediction exports verified."},
+    "score_normalization": {"status": "pass", "details": "Direct TrackEval metrics with explicit x100 unit conversion."},
+    "result_existence": {"status": "pass", "details": "2,580 metric cells matched raw evaluator CSVs; report indexing gaps were found."},
+    "dead_code": {"status": "pass", "details": "Train32 outputs change IDs; dev8 zero action is caused by calibrated margins below threshold."},
+    "scope": {"status": "warn", "details": "Single inherited seed, reused dev8, and material missing-observation coverage deviation."},
+    "eval_type": "real_gt"
+  },
+  "material_deviation": {
+    "participant_missing_exits": 80,
+    "same_frozen_track_id_later_reappears": 79,
+    "measured_implementation_decision": "STOP_CURRENT_METHOD",
+    "task_hypothesis_decision": "INCONCLUSIVE",
+    "rerun_authorized": false
+  },
+  "claims": [
+    {"id": "executed_implementation_zero_action", "impact": "supported"},
+    {"id": "intended_s14_hypothesis_refuted", "impact": "unsupported"},
+    {"id": "task_executed_exactly", "impact": "unsupported"}
+  ]
+}

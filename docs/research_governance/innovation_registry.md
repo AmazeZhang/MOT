@@ -1,6 +1,6 @@
 # 创新主张台账
 
-**2026-11-30。** S13 校准后最优 N3 的 HOTA 57.519，未过 T2 和预设晋级门。关闭当前 CAMEL 局部修补。S14 新主张是交叉分开后累积轨迹段证据可优于相同延迟的单帧纠错，状态为待验。最近先例、对照与停止规则见[研究复盘](../research_status_review_20261130.md)及[任务书](../a2a/S14_RECOVERY_TASK.md)。下列记录按原日期保留。
+**2026-11-30。** S13 校准后最优 N3 的 HOTA 57.519，未过 T2 和预设晋级门，当前 CAMEL 局部修补已关闭。S14 的已执行严格缺测实现中，train32 为 SINGLE/ACCUM4 均选择 0.10，dev8 两者均 0 swap、官方指标与 T2 相同且错误身份观测均为 18，全部门失败；但审计发现 80 次缺测终止中 79 次同一底层 ID 后续重现，偏离原任务的物理轨迹终止语义。故实现状态为 `STOP_CURRENT_METHOD`，主张状态为 **`INCONCLUSIVE_DUE_TO_EXECUTION_DEVIATION`**，不能登记为已证伪，也禁止同集直接修补重跑。证据见 [S14 报告](../../reports/feasibility/s14_online_id_recovery_v1/README.md)与[审计](../../reports/feasibility/s14_online_id_recovery_v1/EXPERIMENT_AUDIT.md)。下列记录按原日期保留。
 
 更新日期：2026-11-28。本表是主张级别的单一事实源；报告文案不得超过本表状态。
 
