@@ -1,0 +1,43 @@
+id: s15_motip_branch_evidence_v1
+version: 1
+date: '2026-11-30'
+status: DESIGN_READY_RUNTIME_LOCK_PENDING
+execution_status: NOT_RUN
+task: docs/a2a/S15_MOTIP_TASK.md
+review: docs/research/s15_motip_identity_hypotheses_20261130.md
+parent:
+  implementation: https://github.com/MCG-NJU/MOTIP
+  commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  config: configs/r50_deformable_detr_motip_dancetrack.yaml
+  weights_sha256: c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800
+  association_training_overlap: official_dancetrack_train_including_possible_dev8_exposure
+  optimizer_steps: 0
+split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+calibration: {scope: motion_train, protocols: [object-max, hungarian], id_thresh: [0.1, 0.2, 0.3], selection: combined_AssA_then_HOTA_then_prefer_official_config_then_grid_order}
+development: {scope: motion_dev, conditions: [NATIVE, SELF, PREFIX, MIX], sequences: 8, full_frames: 7565}
+seed_for_inference_and_sampling: 13
+branch:
+  concurrent_pairs_per_sequence: 1
+  width: 2
+  max_trigger_mean_log_gap: 0.5
+  min_prior_observations_per_identity: 2
+  horizon_frames_after_trigger: 6
+  current_frame_output_delay: 0
+  missing_frame_contribution: 0
+  minimum_scored_followup_frames: 1
+  score_epsilon: 1.0e-8
+  mixture_weights_self_prefix: [0.5, 0.5]
+  tie: primary
+promotion_all:
+  primary: MIX
+  controls: [NATIVE, SELF, PREFIX]
+  absolute_dev8_floor: {HOTA: 59.1, AssA: 42.85, IDF1_strictly_above: 60.11731310289389}
+  min_points_over_best_control_per_metric: {HOTA: 0.5, AssA: 0.75, IDF1: 0.5}
+  HOTA_wins_vs_native_at_least: 5
+  HOTA_wins_vs_strongest_other_control_at_least: 5
+  sequence_tie_tolerance_points: 1.0e-8
+  paired_same_state_recovered_minus_harmed_positive_vs_each: [SELF, PREFIX]
+  max_end_to_end_time_ratio_vs_native: 1.5
+budget: {gross_gpu_hours: 18, engineering_days: 2, elapsed_hours: 72, new_storage_GiB: 40, gpu_count: 1, allowed_physical_gpu: [1, 2, 3, 4, 5, 6, 7], technical_retries_per_blocker: 1}
+report: reports/feasibility/s15_motip_branch_evidence_v1
+end: return_after_first_dev8_readout_or_blocker

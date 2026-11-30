@@ -1,6 +1,6 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-更新至 2026-11-30。当前 [S14 交叉后身份恢复](S14_RECOVERY_TASK.md) 已执行，权威报告为 [S14 报告包](../../reports/feasibility/s14_online_id_recovery_v1/README.md)。完整性审计发现实质覆盖偏离：单帧缺测被当作轨迹终止，80 次退出中 79 次底层 ID 后续重现。故已执行严格缺测实现的门为 `STOP_CURRENT_METHOD`，原任务机制裁决为 **`INCONCLUSIVE`**；不得在已查看 dev8 后直接修补重跑。
+更新至 2026-11-30。**当前为 S15 Route C，设计已完成，服务器尚未执行。** 从[服务器任务书](S15_MOTIP_TASK.md)阶段 A 开始，先核对 MOTIP 关闭分支后的原生等价性，再校准和比较四组；[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)列出晋级及预算。平台选型与先例边界见[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。当前最新完成实验仍是 S14。
 
 ## 最新完成：S14 交叉后在线身份恢复（COMPLETED_WITH_DEVIATION / INCONCLUSIVE）
 
@@ -8,7 +8,7 @@
 - **dev8 结果：** T2 / SINGLE@0.10 / ACCUM4@0.10 均为 `57.571535` HOTA、`40.845335` AssA、`60.117313` IDF1、`832` IDSW。两方法共享 `334` 候选和 `40` 个共同决策事件，但均 `0` swap；40/40 事件可离线 GT 锚定，1,480 个共同标注观测中两者各错 18，ACCUM4 改善 0、误伤 0。
 - **校准与资源：** train32 独立固定网格为两方法均选 `0.10`；一次 T2@0.40 父轨迹重放使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`），`0.478648 GPUh`、峰值 `847.13 MiB`，GPU 0 未使用。数据盘新增约 `0.313 GiB`。保留 `train32_calibration_v1` 离线日志初始化失败及一次零语义 `v2` 修复。
 - **审计、裁决与限制：** 同家族暂定审计 `WARN`：数字、GT 与输出政策均通过独立核对，但 80 次 `participant_missing` 中 79 次轨迹重现，改变候选覆盖。8 项门对已执行实现全部失败；对任务原定机制则证据不足。单 seed13、dev8 已多次使用，未授权 multi-seed、完整 val 或 test。
-- **精确下一步：** 不得将 S14 零动作包装成原机制已被证伪，也不得在同一 dev8 上修补/扫阈。继续原问题须研究端另立并披露既有结果的新协议；否则设计 Route C 新假设。
+- **研究端裁决与下一步：** [11 月 30 日复盘](../s14_research_review_20261130.md)决定结束 Route B 投入，原机制保留 INCONCLUSIVE。后续设计已落实为本页顶部的 S15。
 
 ## 上一轮 S13 已完成，局部修补路线关闭
 

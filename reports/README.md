@@ -1,5 +1,7 @@
 # Experiment evidence snapshots
 
+S14 的[研究端复盘](../docs/s14_research_review_20261130.md)补充了校准基线比较与唯一错误窗口定位。
+
 2026-11-30 的[S08–S13 研究复核](../docs/research_status_review_20261130.md)基于既有 Git 结果；S14 已完成，但因缺失观测被误当轨迹终止的执行偏离，任务级裁决为 `INCONCLUSIVE`。
 
 此目录只保存体积小、可审核、不可变的实验结果快照。原始数据、权重、检测缓存、完整 tracker 输出和可再生成的大型运行目录仍保存在仓库外。

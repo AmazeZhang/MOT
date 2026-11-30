@@ -1319,3 +1319,13 @@
 - **完整性审计与裁决修正：** 新鲜同家族审计逐项核对 10 份权威 evaluator CSV 的 `2,580` 个指标单元、`2,082,322` 行输出政策、GT 来源、案例与哈希，未发现伪 GT、自归一化、虚构结果或 GPU0 使用证据；但发现实现把任一帧缺 detection 直接记为 `participant_missing` 终止，而任务要求底层物理轨迹终止并对中断重置。dev8 的 80 次此类退出中 **79 次同一底层 ID 后续重现**，属改变覆盖的实质执行偏离。故 ACCUM4 的已执行严格缺测实现仍明确未过 8 项门（`STOP_CURRENT_METHOD`），但原任务机制的总体裁决修正为 **`INCONCLUSIVE`**，不能宣称已被否定。审计状态 `WARN`。
 - **报告修订：** 权威 [S14 报告包](../reports/feasibility/s14_online_id_recovery_v1/README.md)补入 `EXPERIMENT_AUDIT.*`、偏离记录、失败 attempt 的 1 行总体/32 行逐视频、可解析 raw evaluator artifact IDs 与资源口径修正；合计 `aggregate_metrics.csv` 11 行、`per_sequence_metrics.csv` 280 行。`0.478648h` 仅为同步计量的跟踪循环 GPU 时间，完整毛分配时间未测。限制还包括单 seed13、复用 dev8。
 - **精确下一步：** 不在已查看 dev8 上修逻辑或继续微阈值扫参，不自动扩 37/73 或完整 val/test。若研究端仍要检验原 S14 缺失观测语义，必须另立、明确披露既有 dev8 结果的新协议；否则转 Route C 新假设。工作树保持未提交、未推送。
+
+## 2026-11-30 · S14 研究端结果复核与路线选择
+
+本地与远端 main 均为 e369fb4。核对开发集三条件的 24 条逐视频结果及九项指标、两组校准结果，并对照 Git 事件与逐观测明细定位 18 次错误均来自 0033 的同一双人事件（帧 314–322）。核对清单中 29 个 Git 文件大小和 SHA256。底层 ID 重现与原始评测复算引用服务器审计，本机未重评或运行 CUDA。[研究复盘](s14_research_review_20261130.md)及 LATEST 已更新。已运行实现八门均失败，原机制因缺测处理偏离仍属证据不足。研究投资从 Route B 转为 Route C。下一步写序列身份预测的同骨干对照与新颖性边界，当前没有新服务器实验。
+
+## 2026-11-30 · Route C 先例核查与 S15 下发设计
+
+查阅 MOTIP、MOTIP2、ICCV 2015 MHT 和 ECCV 2018 neural gating 的方法文本，核对 S01 固定官方版本 RuntimeTracker 与 DanceTrack 配置。独立分支记忆已有直接先例，研究增量收缩为争议期间的分支评分是否受自身写入偏置、共同历史能否补充证据。结论为高重合下的候选主线，仅投入一轮开发。来源与检索边界见[调研](research/s15_motip_identity_hypotheses_20261130.md)。
+
+新增[S15 服务器任务](a2a/S15_MOTIP_TASK.md)和[版本协议](../manifests/protocols/s15_motip_branch_evidence_v1.yaml)，已同步 LATEST 和创新台账。校验协议、split、源权重标识、任务引用及分组覆盖。暂无新实验或模型成绩，真实运行锁与入口由服务器落实。下一步从 A 阶段核对原生等价与生命周期，再按 B 的覆盖门决定是否执行四组 dev8 闭环。当前冻结权重的结果仅供开发，过门才进入控制数据来源的多 seed 确认。

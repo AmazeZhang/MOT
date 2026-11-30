@@ -1,5 +1,7 @@
 # 创新主张台账
 
+**2026-11-30 · Route C（S15），待验。** 目标是在固定 MOTIP 上用屏蔽争议写入的共同历史核验两个候选分支。保留候选和独立分支记忆已有直接先例。仅当共同评分优于校准原生、普通双分支和共同历史单独评分且闭环门通过，才进入确认。[先例比较](../research/s15_motip_identity_hypotheses_20261130.md) · [任务](../a2a/S15_MOTIP_TASK.md)
+
 **2026-11-30。** S13 校准后最优 N3 的 HOTA 57.519，未过 T2 和预设晋级门，当前 CAMEL 局部修补已关闭。S14 的已执行严格缺测实现中，train32 为 SINGLE/ACCUM4 均选择 0.10，dev8 两者均 0 swap、官方指标与 T2 相同且错误身份观测均为 18，全部门失败；但审计发现 80 次缺测终止中 79 次同一底层 ID 后续重现，偏离原任务的物理轨迹终止语义。故实现状态为 `STOP_CURRENT_METHOD`，主张状态为 **`INCONCLUSIVE_DUE_TO_EXECUTION_DEVIATION`**，不能登记为已证伪，也禁止同集直接修补重跑。证据见 [S14 报告](../../reports/feasibility/s14_online_id_recovery_v1/README.md)与[审计](../../reports/feasibility/s14_online_id_recovery_v1/EXPERIMENT_AUDIT.md)。下列记录按原日期保留。
 
 更新日期：2026-11-28。本表是主张级别的单一事实源；报告文案不得超过本表状态。
