@@ -1,6 +1,10 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-更新至 2026-12-01。**当前无待执行实验：S15 Route C（`s15_motip_branch_evidence_v1`）已于物理 GPU 1 上完成 Stages A–E 全流程并停止在报告阶段，裁决为 `STOP_CURRENT_METHOD`（未授权 multi-seed、完整 `val`/`test` 或 `SportsMOT`）。** 历史设计仍见[服务器任务书](S15_MOTIP_TASK.md)、[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)与[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。
+更新至 2026-12-01。**当前待执行：** **S16（`s16_motip_trainable_memory_and_dit_probe_20261201`）—— MOTIP 7 卡洁净可训练双尺度记忆与交互 DiT/流匹配探针（`DESIGN_READY_RUNTIME_LOCK_PENDING` / `NOT_RUN`）**。
+- **任务书与协议：** [S16 服务器任务书](S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)；[S16 版本化协议](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)。
+- **执行指令：** 确认物理 GPU 1–7 空闲占用后（**GPU 0 永久禁用**），按顺序完成 Stage A（源码/COCO 权重与 7 卡速度核清、单测）→ Stage B1（官方 MOTIP 在**完全未见过的 `DanceTrack val` 25 段**上的基线与错因结构剖析）→ Stage B2（Tier 3：`gap=2..15` 多目标交互条件流匹配 `FM_INTERACT` vs 同构确定性 `DET_INTERACT` 离线探针）→ Stage C（7 卡 DDP `motion_train32 -> motion_dev8` 洁净 COCO 初始化同配方训练对照 `M_BASE_CLEAN` vs `M_OUR_TIER1`）→ Stage D/E 交付报告与双线裁决后停止（不自动运行 multi-seed 或 `test`）。
+
+---
 
 ## 最新完成：S15 MOTIP 双候选分支与共同历史证据 (`COMPLETED` / `STOP_CURRENT_METHOD`)
 
