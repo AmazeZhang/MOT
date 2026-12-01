@@ -1,0 +1,95 @@
+diff --git a/docs/a2a/LATEST.md b/docs/a2a/LATEST.md
+index 5673a10..b098415 100644
+--- a/docs/a2a/LATEST.md
++++ b/docs/a2a/LATEST.md
+@@ -1,8 +1,24 @@
+ # Latest Experiment Handoff (`a2a/LATEST`)
+ 
+-更新至 2026-11-30。**当前为 S15 Route C，设计已完成，服务器尚未执行。** 从[服务器任务书](S15_MOTIP_TASK.md)阶段 A 开始，先核对 MOTIP 关闭分支后的原生等价性，再校准和比较四组；[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)列出晋级及预算。平台选型与先例边界见[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。当前最新完成实验仍是 S14。
++更新至 2026-12-01。**当前无待执行实验：S15 Route C（`s15_motip_branch_evidence_v1`）已于物理 GPU 1 上完成 Stages A–E 全流程并停止在报告阶段，裁决为 `STOP_CURRENT_METHOD`（未授权 multi-seed、完整 `val`/`test` 或 `SportsMOT`）。** 历史设计仍见[服务器任务书](S15_MOTIP_TASK.md)、[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)与[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。
++
++## 最新完成：S15 MOTIP 双候选分支与共同历史证据 (`COMPLETED` / `STOP_CURRENT_METHOD`)
++
++- **权威证据：** [README](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md)、[总体指标](../../reports/feasibility/s15_motip_branch_evidence_v1/aggregate_metrics.csv)、[逐视频指标](../../reports/feasibility/s15_motip_branch_evidence_v1/per_sequence_metrics.csv)、[诊断](../../reports/feasibility/s15_motip_branch_evidence_v1/diagnostics.json)、[检查](../../reports/feasibility/s15_motip_branch_evidence_v1/checks.json)、[完整性审计](../../reports/feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md)、[Claim 判定](../../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md)。
++- **校准与资源门（`motion_train32`, 34,231 frames）：** 冻结官方 DanceTrack MOTIP 权重（`0` 优化步、`0` 新增参数，`inference_seed = 13`）按完整精度 `AssA -> HOTA` 唯一选定 **`Hungarian@0.3`**（`AssA = 83.151895`, `HOTA = 87.327576`）。原生闭环双分支枚举触发 `47` 事件（`45` 可评分、`7` 规则分歧，`A/A/A=37, B/A/B=3, A/B/B=3, A/B/A=1, B/B/B=1`），`32/32` 与父配置逐字节相等，开放 `dev8`。
++- **`motion_dev8` 闭环与机理/耗时（`COMBINED_SEQ`, 7,565 frames）：**
++  - `NATIVE`: HOTA `71.618688` / AssA `60.535204` / IDF1 `75.231450` / IDSW `692`
++  - `SELF`: HOTA `72.106850` / AssA `61.366814` / IDF1 `75.606676` / IDSW `691`（`25` 触发 / `5` commits `B`）
++  - `PREFIX`: HOTA `72.152436` / AssA `61.393893` / IDF1 `75.554738` / IDSW `695`（`26` 触发 / `3` commits `B`）
++  - `MIX`: HOTA `72.152436` / AssA `61.393893` / IDF1 `75.554738` / IDSW `695`（`26` 触发 / `3` commits `B`）— **与 `PREFIX` 8/8 轨迹文件逐字节完全一致**（相对增量 `0`、`0/8` 胜），IDF1 略负 `SELF` `-0.051938`，对 `NATIVE` 逐视频 `2/6/0`（`0037 +4.377955`, `0044 +0.299942`），C 门失败（`metric_and_sequence_gate_pass = false`）。
++  - 同状态 GT 机制门（`s15_d_mechanism_v1`）：`MIX` `26` 事件中仅 `11` 例有稳定互异 pre2 GT 锚、`6` 例在决胜帧双方可标注且 A/B 最终映射完全一致，相对 `SELF`/`PREFIX` 净收益均为 `0/0/0`（`unchanged = 12/12`），D 门失败（`mechanism_gate_pass = false`）。
++  - `200` 帧同步计时（`0027` f1–200, 0 触发）：中位 `MIX / NATIVE = 14.175s / 10.787s = 1.314x`（`<= 1.5x` 通过）。
++- **资源与审计（`WARN` 同家族暂定）：** 全部 GPU 阶段显式使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`，`cuda:0 -> physical GPU 1`，峰值 `1,363 MiB`，GPU 0 仅桌面进程未使用）；逐阶段墙钟求和下界 **`1.853 GPUh`**（未含计时器外前置构建，非精确毛卡时），数据盘当前约 **`589.5 MiB`**，透明保留 `s15_cache_setup_import1.failed` 前置失败。审计确认原始指标/GT 隔离/分数公式真实无伪造，但指出存在 `train` 重叠、运行时未同步哈希未跟踪源码、`active_pair_limit_frames` 未递增、`forced-A fallback` 参数覆盖风险（唯一 `no_legal_b` 事件仍选 `A`）及隐式词槽顺序限制。
++- **精确下一步：** **停止当前 S15 有限分支 / `MIX` 实现**（禁止在 `dev8` 微调 `MIX` 权重或继续重跑）；交由研究端审阅 [S15 报告包](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md) 与 [CLAIMS_FROM_RESULTS.md](../../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md) 后再立项具备独立可检验增量的新假设。
+ 
+-## 最新完成：S14 交叉后在线身份恢复（COMPLETED_WITH_DEVIATION / INCONCLUSIVE）
++---
++
++## Earlier Completed: S14 交叉后在线身份恢复 (`COMPLETED_WITH_DEVIATION` / `INCONCLUSIVE`)
+ 
+ - **权威证据：** [README](../../reports/feasibility/s14_online_id_recovery_v1/README.md)、[总体指标](../../reports/feasibility/s14_online_id_recovery_v1/aggregate_metrics.csv)、[逐视频指标](../../reports/feasibility/s14_online_id_recovery_v1/per_sequence_metrics.csv)、[诊断](../../reports/feasibility/s14_online_id_recovery_v1/diagnostics.json)、[检查](../../reports/feasibility/s14_online_id_recovery_v1/checks.json)。
+ - **dev8 结果：** T2 / SINGLE@0.10 / ACCUM4@0.10 均为 `57.571535` HOTA、`40.845335` AssA、`60.117313` IDF1、`832` IDSW。两方法共享 `334` 候选和 `40` 个共同决策事件，但均 `0` swap；40/40 事件可离线 GT 锚定，1,480 个共同标注观测中两者各错 18，ACCUM4 改善 0、误伤 0。
+diff --git a/docs/progress_log.md b/docs/progress_log.md
+index bc8045f..ff1db9c 100644
+--- a/docs/progress_log.md
++++ b/docs/progress_log.md
+@@ -1329,3 +1329,40 @@
+ 查阅 MOTIP、MOTIP2、ICCV 2015 MHT 和 ECCV 2018 neural gating 的方法文本，核对 S01 固定官方版本 RuntimeTracker 与 DanceTrack 配置。独立分支记忆已有直接先例，研究增量收缩为争议期间的分支评分是否受自身写入偏置、共同历史能否补充证据。结论为高重合下的候选主线，仅投入一轮开发。来源与检索边界见[调研](research/s15_motip_identity_hypotheses_20261130.md)。
+ 
+ 新增[S15 服务器任务](a2a/S15_MOTIP_TASK.md)和[版本协议](../manifests/protocols/s15_motip_branch_evidence_v1.yaml)，已同步 LATEST 和创新台账。校验协议、split、源权重标识、任务引用及分组覆盖。暂无新实验或模型成绩，真实运行锁与入口由服务器落实。下一步从 A 阶段核对原生等价与生命周期，再按 B 的覆盖门决定是否执行四组 dev8 闭环。当前冻结权重的结果仅供开发，过门才进入控制数据来源的多 seed 确认。
++
++## 2026-12-01：S15 阶段 A 工程门通过，进入固定检测缓存
++
++- **冻结与资源锁：** 拉取并核对 `a8fac67` 的 S15 v1 任务/协议；MOTIP 源码为 `ffc0e905ac196a603027eca8d18fb0dff48c8bcc`，官方权重 SHA256 为 `c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800`。GPU1–7 检查时空闲，实验显式使用物理 GPU1（`CUDA_VISIBLE_DEVICES=1`，进程内 `cuda:0 -> physical GPU 1`）；GPU0 仅有桌面进程，未使用或干预。
++- **阶段 A 真实等价：** 新增 `scripts/s15_motip_core.py`、`scripts/run_s15_motip.py` 与 `tests/test_s15_motip_core.py`。`dancetrack0027` 前 200 帧原生在线入口与关闭分支包装器逐行比较，均输出 1,673 行且完全一致；真实门耗时 16.639 秒。纯逻辑测试 `6 passed`。
++- **阶段 A 合成状态机：** 15/15 检查通过，覆盖 B 独立写入、prefix 屏蔽后对争议特征扰动不变、单帧缺测保留、空帧推进真实帧钟、真失活结束、词槽重用分配新永久 ID、一对一、未选状态隔离，以及提交 B 后下一帧 decoder 输入确实改变。合成证据仅属工程检查，不是研究结果。
++- **失败谱系：** 首次缓存启动 `s15_cache_setup_import1` 在 CUDA 工作前因上游扩展目录未进入模块搜索路径而失败并保留；唯一修复仅加入固定 `models/ops` 路径，没有改研究阈值、数据或模型。权威 smoke 缓存随后完成 200 帧，约 9.279 秒、物理 GPU1 监测峰值 1,363 MiB。
++- **下一步：** 生成 motion_train32 的固定 FP32 DETR 检测/框/类别/query embedding 缓存，再按冻结网格运行 object-max/Hungarian × ID_THRESH 0.1/0.2/0.3 校准；在官方 TrackEval 选择父配置后才进行一次 train32 因果事件枚举，并由资源门决定是否开放 dev8。
++
++## 2026-12-01：S15 阶段 B 固定检测缓存与父模型校准完成
++
++- **共享检测缓存：** motion_train32 32/32 视频、34,231 帧 FP32 DETR 检测/框/类别/query embedding 已在数据盘原子缓存并逐文件复核 SHA256，无 `.partial` 残留；墙钟 `1,478.780 s`（约 `0.411 GPUh`），物理 GPU1 峰值 `1,363 MiB`。GT 未参与缓存生成。
++- **六组校准跟踪：** object-max/Hungarian × ID_THRESH 0.1/0.2/0.3 全部完成，覆盖 192/192 条条件×视频、205,386 帧，墙钟 `2,542.374 s`（约 `0.706 GPUh`），物理 GPU1 峰值 `743 MiB`，优化器更新 0。随后以 `CUDA_VISIBLE_DEVICES=''` 运行固定 TrackEval。
++- **完整精度校准结果与选择：** object-max@0.1/0.2/0.3 的 AssA 分别为 `82.873255/83.046824/83.043689`，HOTA 为 `87.168294/87.262446/87.261260`；Hungarian@0.1/0.2/0.3 的 AssA 为 `83.112812/83.067578/83.151895`，HOTA 为 `87.244725/87.267512/87.327576`。按预注册 AssA→HOTA→官方优先→表序唯一选择 **Hungarian@0.3**；未查看 dev8。
++- **运行前协议复核修正：** 在任何因果事件枚举结果产生前，发现 PREFIX 的 B 分数应使用 B 当帧实际选择映射；旧代码在 B 已选择 keep 时仍固定评分 swap，可能制造伪分歧。已改为对 `b_mapping` 评分并新增回归断言，纯逻辑测试更新为 `7 passed`。该修正未改变协议阈值、父配置或已完成的原生校准轨迹。
++- **精确下一步：** 使用锁定的 Hungarian@0.3 在 train32 原生闭环上执行一次 A/B 因果事件枚举；仅当存在至少一个可评分事件且 SELF/PREFIX/MIX 至少两种裁决发生分歧时，才自动开放一次 dev8 四组闭环。
++
++## 2026-12-01：S15 阶段 B 因果事件资源门通过
++
++- **枚举范围与等价：** 使用锁定的 Hungarian@0.3 在 train32 32/32 视频执行一次双分支枚举，枚举闭环始终提交 A；32 个输出与校准父配置逐字节一致。墙钟 `1,028.686 s`（约 `0.286 GPUh`），物理 GPU1 峰值 `745 MiB`。
++- **覆盖与分歧：** 共触发 47 个事件，其中 45 个至少有 1 个有效后续评分帧；45 个可评分事件交叉表为 `A/A/A=37`、`B/A/B=3`、`A/B/B=3`、`A/B/A=1`、`B/B/B=1`（顺序 SELF/PREFIX/MIX），共有 7 个事件至少两种规则裁决不同。47 个事件中 40 个到达完整 t+6 且双方可见，7 个以含缺测的 horizon 结束；详细分母和逐帧分数保留在数据盘事件 JSONL。
++- **资源门：** “零可评分事件”与“全部三规则一致”两项停止条件均未命中，因此按预注册协议自动开放唯一一次 motion_dev8 四组闭环。这里是可检验性资源门，不是研究效果结论。
++- **精确下一步：** 生成 dev8 固定检测缓存，随后在同一 Hungarian@0.3 父配置上完整运行 NATIVE/SELF/PREFIX/MIX；运行后用 CPU TrackEval 检验 C 门，并以 MIX 同状态事件的离线 GT 锚定检验 D 门，不在 dev8 上重选任何阈值。
++
++## 2026-12-01：S15 阶段 C/D 闭环、完整性审计与报告收尾（`COMPLETED` / `STOP_CURRENT_METHOD`）
++
++- **阶段 C/D `motion_dev8` 闭环评测（`Hungarian@0.3`，`7,565` 帧，`0` 优化器更新，推理 `seed=13`）：**
++  - 先原子缓存 `dev8` 共享 FP32 DETR 检测/框/类别/query embedding（`s15_cache_dev8_v1`），再运行 `NATIVE/SELF/PREFIX/MIX`（`s15_c_dev_v1`）与 CPU TrackEval（`s15_c_dev_eval_v1`）：
++    - `NATIVE`: HOTA `71.618688`、DetA `84.935421`、AssA `60.535204`、IDF1 `75.231450`、MOTA `94.966646`、IDSW `692`、FP `2,147`、FN `1,243`、Frag `1,006`。
++    - `SELF`: HOTA `72.106850`、DetA `84.935647`、AssA `61.366814`、IDF1 `75.606676`、MOTA `94.967879`、IDSW `691`（`25` 触发 / `5` commits `B`）。
++    - `PREFIX`: HOTA `72.152436`、DetA `85.006475`、AssA `61.393893`、IDF1 `75.554738`、MOTA `94.966646`、IDSW `695`（`26` 触发 / `3` commits `B`）。
++    - **`MIX`**：HOTA **`72.152436`**、DetA `85.006475`、AssA **`61.393893`**、IDF1 **`75.554738`**、MOTA `94.966646`、IDSW `695`（`26` 触发 / `3` commits `B`）。虽然通过绝对底线与 `NATIVE` 对比（`+0.533748` HOTA / `2/6/0` 逐视频胜平负，仅 `0037 +4.377955`、`0044 +0.299942`），但 **`MIX` 与 `PREFIX` 在 `8/8` 序列轨迹文件逐字节完全一致**（相对增量 `+0.0` HOTA / `+0.0` AssA、`0/8` 胜），IDF1 略低于 `SELF`（`-0.051938`），**C 门失败（`metric_and_sequence_gate_pass = false`）**。
++  - **机制与耗时（`s15_d_mechanism_v1`、`s15_c_timing_v1`）：** `MIX` `26` 个共同状态事件中，`15` 个缺稳定互异 `pre2` GT 锚、`8` 个决胜帧存在缺测，仅 **`6` 个完全可标注**（`12` 个检测）；这 `6` 个事件 A/B 最终映射均一致，故相对 `SELF` 与 `PREFIX` 净收益均为 `0/0/0`（`unchanged = 12/12`），**D 门失败（`mechanism_gate_pass = false`）**。`dancetrack0027` 前 200 帧同步端到端中位数（`0` 触发）：`MIX` `14.175s` vs `NATIVE` `10.787s`（`1.314x <= 1.5x`，通过成本门）。
++- **审计、资源与完整报告交付（Stage E）：**
++  - 全部 GPU 阶段显式使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`，`cuda:0 -> physical GPU 1`，峰值 `1,363 MiB`，GPU 0 仅桌面进程未使用）；所有成功 GPU 阶段墙钟求和下界 **`1.853 GPUh`**（`6,670.81s`，未含计时器外前置模型构建，非精确毛卡时），数据盘新增约 **`589.5 MiB`**（`<= 40 GiB`）。
++  - 同家族临时完整性审计（[EXPERIMENT_AUDIT.md](../reports/feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md)）判定 **`WARN`**（`dirty_runtime_source_and_development_only_scope`）：确认原始指标、GT 隔离及评分公式真实可复算，披露官方权重存在 DanceTrack train 重叠、运行时未同期记录未跟踪源码哈希、以及三项潜伏实现限制（`active_pair_limit_frames` 死计数器、`_finish_event(winner="A")` 参数可被规则覆盖 [本轮唯一 `no_legal_b` 事件仍选 `A` 未影响结果]、A/B 出生词槽为隐式共序）。同步完成 [CLAIMS_FROM_RESULTS.md](../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md) 并执行 [`export_s15_report.py`](../scripts/export_s15_report.py) 导出完整报告包（`10` 行总体、`224` 行逐视频、`3` 例案例、`checks.json` 全校验 PASS [独立实验复现标记 `NOT_RUN`]、`artifacts.json` `32/32` 哈希校验通过），同步更新 [reports/README.md](../reports/README.md) 与 [LATEST](a2a/LATEST.md)。
++- **裁决与精确下一步：** 正式执行 **`STOP_CURRENT_METHOD`**——终止 S15 有限分支 / `MIX` 实现，不开启 `13/37/73` 多 seed、完整 DanceTrack `val`/`test` 或 `SportsMOT`，禁止在 `dev8` 上继续微调 `MIX` 权重；由研究端审阅报告、审计与 `CLAIMS_FROM_RESULTS.md` 后再设计独立可检验的新 Route C 假设。
+diff --git a/reports/README.md b/reports/README.md
+index 8ffe60d..1080000 100644
+--- a/reports/README.md
++++ b/reports/README.md
+@@ -10,12 +10,13 @@ S14 的[研究端复盘](../docs/s14_research_review_20261130.md)补充了校准
+ 
+ 每个快照必须注明数据划分、运行范围、原始文件 SHA256 和限制；train 诊断不得写成 val 或新方法结果。
+ 
+-2026-11-25 起，研究端下发遵循 [任务规范](../docs/experiment_task_contract.md)，服务器按任务逐阶段回传。S08 CAMELTrack 有界基线闭环已于 2026-11-25 在物理 GPU 1 上完成 A–F 全阶段，权威报告见 [S08报告](baselines/s08_camel_baseline_20261125/README.md)（决定：`CONTINUE`，仅授权进入研究端下一轮单问题设计）。S09 阈值标定、Two-Stage 基线与失败归因已于 2026-11-26 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S09报告](diagnostics/s09_camel_calibration_and_attribution_20261126/README.md)。S10 CAMELTrack 纯拒写基准分解与抗闭环污染实验已于 2026-11-27 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S10报告](feasibility/s10_camel_anticontamination_20261127/README.md)。S11 零重训低阈值标定、149 例 Onset 解剖与冲突感知拒写实验已于 2026-11-27 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S11报告](feasibility/s11_camel_onset_and_conflict_gate_20261127/README.md)。S12 CAMELTrack 成对运动/方向遮挡边偏置 (`C'`) 与分配对齐 (`A'`) 实验已于 2026-11-28 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S12报告](feasibility/s12_camel_pairwise_edge_and_assignment_20261127/README.md)。S13 CAMELTrack 标尺校准、缺检拒识与早锚双时间尺度抗污染记忆（`K-AnchorCAMEL`）实验已于 2026-11-28 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S13报告](feasibility/s13_camel_calibration_and_dual_memory_20261128/README.md)（决定：**`CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`**）。
++2026-11-25 起，研究端下发遵循 [任务规范](../docs/experiment_task_contract.md)，服务器按任务逐阶段回传。S08 CAMELTrack 有界基线闭环已于 2026-11-25 在物理 GPU 1 上完成 A–F 全阶段，权威报告见 [S08报告](baselines/s08_camel_baseline_20261125/README.md)（决定：`CONTINUE`，仅授权进入研究端下一轮单问题设计）。S09 阈值标定、Two-Stage 基线与失败归因已于 2026-11-26 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S09报告](diagnostics/s09_camel_calibration_and_attribution_20261126/README.md)。S10 CAMELTrack 纯拒写基准分解与抗闭环污染实验已于 2026-11-27 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S10报告](feasibility/s10_camel_anticontamination_20261127/README.md)。S11 零重训低阈值标定、149 例 Onset 解剖与冲突感知拒写实验已于 2026-11-27 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S11报告](feasibility/s11_camel_onset_and_conflict_gate_20261127/README.md)。S12 CAMELTrack 成对运动/方向遮挡边偏置 (`C'`) 与分配对齐 (`A'`) 实验已于 2026-11-28 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S12报告](feasibility/s12_camel_pairwise_edge_and_assignment_20261127/README.md)。S13 CAMELTrack 标尺校准、缺检拒识与早锚双时间尺度抗污染记忆（`K-AnchorCAMEL`）实验已于 2026-11-28 在物理 GPU 1 上完成 A–E 全阶段并停止在 Stage E，权威报告见 [S13报告](feasibility/s13_camel_calibration_and_dual_memory_20261128/README.md)（决定：**`CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`**）。S15 冻结 MOTIP 双候选分支与共同历史证据实验（Route C）已于 2026-12-01 在物理 GPU 1 上完成并导出权威报告包，权威报告见 [S15报告](feasibility/s15_motip_branch_evidence_v1/README.md)（决定：**`STOP_CURRENT_METHOD`**）。
+ 
+ 2026-11-23 起新增报告遵循 [报告规范 v1](../docs/experiment_reporting.md) 和 [报告包模板](../docs/templates/report_bundle/README.md)：完整精度汇总/逐视频指标随 Git 回传，负结果与未完成组也保留。历史 S01/S04 机器可读补齐尚待服务器执行，不代表本地已有原始数值。[当前交接与下一步](../docs/a2a/LATEST.md)。
+ 
+ 当前快照：
+ 
++- `feasibility/s15_motip_branch_evidence_v1/`：S15 冻结官方 MOTIP 双候选分支与共同历史证据（`0` 优化步、`0` 新增可训练参数，推理 `seed13`，物理 GPU 1 完成全部 GPU 阶段，逐阶段墙钟求和下界 `1.853 GPUh` [未含计时器外前置构建]，数据盘约 `589.5 MiB`，GPU0 禁用且未触碰）：`train32` 选定 `Hungarian@0.3`（AssA `83.151895`、HOTA `87.327576`）并通过因果枚举资源门（`47` 事件 / `45` 可评分 / `7` 规则分歧）；单次 `dev8` 闭环中 `MIX` 得 `72.152436` HOTA / `61.393893` AssA / `75.554738` IDF1（`+0.533748` vs `NATIVE 71.618688`，`2/6/0` 逐视频），但与 `PREFIX` `8/8` 轨迹**逐字节完全一致**（相对增量 `0`、`0/8` 胜），IDF1 略低于 `SELF`（`75.606676`，`-0.051938`）；同状态 `26` 事件中仅 `6` 个在决胜帧双方可标注且 A/B 最终映射均一致，相对 `SELF`/`PREFIX` 净收益均为 `0/0/0`；200 帧同步计时 `MIX/NATIVE = 1.314x`（`<=1.5x`）。C/D 晋级与机制门均失败，裁决 **`STOP_CURRENT_METHOD`**。同家族临时完整性审计 [EXPERIMENT_AUDIT.md](feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md) 为 `WARN`（数字/GT/输出均实算无伪造，披露运行时未同步哈希未跟踪源码、存在 `train` 重叠及三项潜伏代码限制），配合 [CLAIMS_FROM_RESULTS.md](feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md)。包含 `10` 行总体、`224` 行逐视频、`3` 例案例及 `32` 项校验产物哈希。
+ - `feasibility/s14_online_id_recovery_v1/`：S14 冻结 T2@0.40 物理轨迹后的在线身份恢复实验（物理 GPU 1 仅重放一次 train32 父轨迹，`0.478648` 跟踪循环 GPUh、峰值 `847.13 MiB`，运行时显式排除 GPU 0；完整毛卡时未测；总数据盘 `0.313 GiB`）。train32 按 AssA→HOTA→较大阈值为 SINGLE/ACCUM4 均选择 `0.10`；dev8 上两者在已执行事件流的 `334` 个候选、`40` 个共同决策事件中均为 `0` swap，故与 T2 相同：`57.571535` HOTA / `40.845335` AssA / `60.117313` IDF1。40/40 决策事件均可离线 GT 锚定，1,480 个共同可标注观测中两者各错 18、改善 0、误伤 0。完整性审计为 `WARN`：80 次 `participant_missing` 退出中 79 次同一底层 ID 后续重现，实际实现错误地把缺测当终止，缩小覆盖。故已执行严格缺测实现的门为 `STOP_CURRENT_METHOD`，而原任务机制为 **`INCONCLUSIVE`**；禁止在已查看 dev8 后直接修补重跑。报告另纳入失败 attempt 的 1 行总体/32 行逐视频，合计 `11/280` 行，并保留一次离线日志初始化失败及一次零语义兼容修复。
+ - `feasibility/s13_camel_calibration_and_dual_memory_20261128/`：S13 CAMELTrack 标尺校准、缺检拒识与早锚双时间尺度抗污染记忆（`K-AnchorCAMEL`）（物理 GPU 1，3 次受控 20-epoch 训练 + 13 组闭环评测 + 2 组 `0024/0053` 定向审计 + 1 组 Stage D 全 `dev8` 解剖回放，权威净耗时 `7.264 GPUh` [`<= 8.5h`]，含透明保留的失败/重跑维修 `v1/v2` 总计 `10.011 GPUh`、额外存储 `5.063 GiB` [`<= 15.0 GiB`]）：Stage B 零重训 `M1` 标尺扫阈最高 `@0.68` 得 `57.079` HOTA（`+0.046` vs `@0.40` `57.033`），同步校准 `dustbin` 的 `B_M1_B1_CAL_062` 触发 `4` 次拒识并削减 `0024/0053` 后切换尾段（`3,893 -> 3,507`）但全局降至 `56.167` HOTA，证伪 `H_cal`；`0024/0053` 审计确认 `8/10` (`80%`) onset 发生在真目标缺检瞬间。Stage C 受控三联组递进验证：**`N1`** 居中了 `delta_s`（`0.00986`）但 `val_th = 0.6804` 且跌至 `54.461` HOTA；**`N2`** 加入 `p_occ_drop=0.25 + L_occ` 强力拉升 **`+2.733` HOTA / `+4.471` AssA** 至 `57.194` HOTA / `41.063` AssA；**`N3`（`K-AnchorCAMEL`，Stage C 获胜组）** 加入永久 `K=4` 早锚 4D 一致性与近期污染增强（`val_th = 0.6209`）再增 `+0.325` 至 `@0.40` **`57.519` HOTA / `40.787` AssA**（`@0.48` `57.453` HOTA / `40.831` AssA，`N3_PLUS_B1_THCAL` `@0.48` `57.467` HOTA / `60.405` IDF1、`7` 次拒识），仍微弱落后无新增头基线 S11 `T2_TH040`（`57.572`）`-0.052` HOTA 且远低于 `59.1` 论文晋级门，Stage D 回放 `onset_cross=104`、`post_switch_cross=42,454`。触发 **`CASE_3_STOP_CAMEL_LOCAL_PATCH_AND_PIVOT`**：终止 CAMEL 局部边/槽记忆修补分支并建议切换 Route B/C。包含 `13` 行总体、`104` 行逐视频、`936` 行学习曲线、`16` 例配对样本与 `66` 项产物哈希。
+ - `feasibility/s12_camel_pairwise_edge_and_assignment_20261127/`：S12 CAMELTrack 成对运动/方向遮挡边偏置 (`C'`) 与分配对齐 (`A'`)（物理 GPU 1，4 次 20-epoch 受控训练 + 12 组闭环评测 + 2 组 Onset 解剖回放，总计 `8.871 GPUh` [`<= 9.0h`；Stage C `7.936h`]、`4.097 GiB`）：Stage B 零重训 `B1`（Dual-Softmax `55.919`）与 `B2`（`2-cycle` 纠偏/暂缓 `54.356`）均显著劣于 S11 `T2_TH040`（`57.572`）；Stage C 同 S09 C1 初始化受控对照中，成对因果运动残差边偏置 `M1_C_KIN_EDGE`（`146,305` 新增参数，`57.033` HOTA / `40.275` AssA / `60.417` IDF1）大幅优于容量匹配单节点对照 `M0_NODE_CAP_CTRL`（`266,240` 新增参数，`54.179` HOTA / `36.244` AssA，`+2.854` HOTA）并胜过 `M2_C_KIN_DOA_EDGE`（`56.670`，IDSW `903` vs `957`）及 `M3_C_PRIME_PLUS_A_LOSS`（`52.025`，验证期个别 batch `val/unmatched_rej_loss=nan`）；然而 `M1` 仍落后无额外边头基线 `T2_TH040` `-0.539` HOTA（`+125` IDSW），且 Stage D 解剖回放虽将 `onset_cross` 削减 `-36.2%`（`149 -> 95`、`2-cycle 34 -> 20`），但总 `post_switch_cross` 升至 `40,570`（vs `31,791`），`D_M1_PLUS_B1`/`B2` 分别得 `57.009`/`52.627` HOTA。包含 `12` 行总体、`96` 行逐视频、4 臂 20-epoch 曲线、`16` 例配对案例与 `67` 项产物哈希。

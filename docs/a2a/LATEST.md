@@ -1,8 +1,24 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-更新至 2026-11-30。**当前为 S15 Route C，设计已完成，服务器尚未执行。** 从[服务器任务书](S15_MOTIP_TASK.md)阶段 A 开始，先核对 MOTIP 关闭分支后的原生等价性，再校准和比较四组；[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)列出晋级及预算。平台选型与先例边界见[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。当前最新完成实验仍是 S14。
+更新至 2026-12-01。**当前无待执行实验：S15 Route C（`s15_motip_branch_evidence_v1`）已于物理 GPU 1 上完成 Stages A–E 全流程并停止在报告阶段，裁决为 `STOP_CURRENT_METHOD`（未授权 multi-seed、完整 `val`/`test` 或 `SportsMOT`）。** 历史设计仍见[服务器任务书](S15_MOTIP_TASK.md)、[版本协议](../../manifests/protocols/s15_motip_branch_evidence_v1.yaml)与[选题调研](../research/s15_motip_identity_hypotheses_20261130.md)。
 
-## 最新完成：S14 交叉后在线身份恢复（COMPLETED_WITH_DEVIATION / INCONCLUSIVE）
+## 最新完成：S15 MOTIP 双候选分支与共同历史证据 (`COMPLETED` / `STOP_CURRENT_METHOD`)
+
+- **权威证据：** [README](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md)、[总体指标](../../reports/feasibility/s15_motip_branch_evidence_v1/aggregate_metrics.csv)、[逐视频指标](../../reports/feasibility/s15_motip_branch_evidence_v1/per_sequence_metrics.csv)、[诊断](../../reports/feasibility/s15_motip_branch_evidence_v1/diagnostics.json)、[检查](../../reports/feasibility/s15_motip_branch_evidence_v1/checks.json)、[完整性审计](../../reports/feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md)、[Claim 判定](../../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md)。
+- **校准与资源门（`motion_train32`, 34,231 frames）：** 冻结官方 DanceTrack MOTIP 权重（`0` 优化步、`0` 新增参数，`inference_seed = 13`）按完整精度 `AssA -> HOTA` 唯一选定 **`Hungarian@0.3`**（`AssA = 83.151895`, `HOTA = 87.327576`）。原生闭环双分支枚举触发 `47` 事件（`45` 可评分、`7` 规则分歧，`A/A/A=37, B/A/B=3, A/B/B=3, A/B/A=1, B/B/B=1`），`32/32` 与父配置逐字节相等，开放 `dev8`。
+- **`motion_dev8` 闭环与机理/耗时（`COMBINED_SEQ`, 7,565 frames）：**
+  - `NATIVE`: HOTA `71.618688` / AssA `60.535204` / IDF1 `75.231450` / IDSW `692`
+  - `SELF`: HOTA `72.106850` / AssA `61.366814` / IDF1 `75.606676` / IDSW `691`（`25` 触发 / `5` commits `B`）
+  - `PREFIX`: HOTA `72.152436` / AssA `61.393893` / IDF1 `75.554738` / IDSW `695`（`26` 触发 / `3` commits `B`）
+  - `MIX`: HOTA `72.152436` / AssA `61.393893` / IDF1 `75.554738` / IDSW `695`（`26` 触发 / `3` commits `B`）— **与 `PREFIX` 8/8 轨迹文件逐字节完全一致**（相对增量 `0`、`0/8` 胜），IDF1 略负 `SELF` `-0.051938`，对 `NATIVE` 逐视频 `2/6/0`（`0037 +4.377955`, `0044 +0.299942`），C 门失败（`metric_and_sequence_gate_pass = false`）。
+  - 同状态 GT 机制门（`s15_d_mechanism_v1`）：`MIX` `26` 事件中仅 `11` 例有稳定互异 pre2 GT 锚、`6` 例在决胜帧双方可标注且 A/B 最终映射完全一致，相对 `SELF`/`PREFIX` 净收益均为 `0/0/0`（`unchanged = 12/12`），D 门失败（`mechanism_gate_pass = false`）。
+  - `200` 帧同步计时（`0027` f1–200, 0 触发）：中位 `MIX / NATIVE = 14.175s / 10.787s = 1.314x`（`<= 1.5x` 通过）。
+- **资源与审计（`WARN` 同家族暂定）：** 全部 GPU 阶段显式使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`，`cuda:0 -> physical GPU 1`，峰值 `1,363 MiB`，GPU 0 仅桌面进程未使用）；逐阶段墙钟求和下界 **`1.853 GPUh`**（未含计时器外前置构建，非精确毛卡时），数据盘当前约 **`589.5 MiB`**，透明保留 `s15_cache_setup_import1.failed` 前置失败。审计确认原始指标/GT 隔离/分数公式真实无伪造，但指出存在 `train` 重叠、运行时未同步哈希未跟踪源码、`active_pair_limit_frames` 未递增、`forced-A fallback` 参数覆盖风险（唯一 `no_legal_b` 事件仍选 `A`）及隐式词槽顺序限制。
+- **精确下一步：** **停止当前 S15 有限分支 / `MIX` 实现**（禁止在 `dev8` 微调 `MIX` 权重或继续重跑）；交由研究端审阅 [S15 报告包](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md) 与 [CLAIMS_FROM_RESULTS.md](../../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md) 后再立项具备独立可检验增量的新假设。
+
+---
+
+## Earlier Completed: S14 交叉后在线身份恢复 (`COMPLETED_WITH_DEVIATION` / `INCONCLUSIVE`)
 
 - **权威证据：** [README](../../reports/feasibility/s14_online_id_recovery_v1/README.md)、[总体指标](../../reports/feasibility/s14_online_id_recovery_v1/aggregate_metrics.csv)、[逐视频指标](../../reports/feasibility/s14_online_id_recovery_v1/per_sequence_metrics.csv)、[诊断](../../reports/feasibility/s14_online_id_recovery_v1/diagnostics.json)、[检查](../../reports/feasibility/s14_online_id_recovery_v1/checks.json)。
 - **dev8 结果：** T2 / SINGLE@0.10 / ACCUM4@0.10 均为 `57.571535` HOTA、`40.845335` AssA、`60.117313` IDF1、`832` IDSW。两方法共享 `334` 候选和 `40` 个共同决策事件，但均 `0` swap；40/40 事件可离线 GT 锚定，1,480 个共同标注观测中两者各错 18，ACCUM4 改善 0、误伤 0。

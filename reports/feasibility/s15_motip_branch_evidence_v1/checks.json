@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": {
+    "unit_tests": {
+      "status": "PASS",
+      "command": "CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ... pytest tests/test_s15_motip_core.py -q",
+      "evidence": "7 passed"
+    },
+    "stage_a_native_wrapper": {
+      "status": "PASS",
+      "evidence": "1673/1673 rows byte-equivalent"
+    },
+    "stage_a_synthetic": {
+      "status": "PASS",
+      "evidence": "15/15 causal state checks"
+    },
+    "metric_row_coverage": {
+      "status": "PASS",
+      "aggregate_rows": 10,
+      "per_sequence_rows": 224,
+      "expected": "10 aggregate and 224 per-sequence (6x32 + 4x8)"
+    },
+    "metric_key_uniqueness": {
+      "status": "PASS",
+      "rows": 234,
+      "unique": 234
+    },
+    "official_detailed_csv_crosscheck": {
+      "status": "PASS",
+      "cells_checked": 324,
+      "count_mismatches": [],
+      "max_float_difference_points": 2.9442596485296235e-06,
+      "precision_note": "Official detailed CSV stores rounded float text; summary.json preserves the evaluator in-memory float projection used for Git full precision."
+    },
+    "mix_prefix_tracker_byte_equality": {
+      "status": "PASS",
+      "mismatches": []
+    },
+    "train32_enumeration_native_equality": {
+      "status": "PASS",
+      "evidence": "32/32 ENUMERATE trackers byte-equal selected Hungarian@0.3 parent"
+    },
+    "gpu0_exclusion": {
+      "status": "PASS",
+      "evidence": "all GPU commands require CUDA_VISIBLE_DEVICES=1; pre-run nvidia-smi showed only desktop processes on GPU0"
+    },
+    "independent_experiment_reproduction": {
+      "status": "NOT_RUN",
+      "reason": "No second full experiment reproduction; fresh same-family audit is semantic/provisional."
+    }
+  }
+}

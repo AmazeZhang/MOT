@@ -1329,3 +1329,40 @@
 查阅 MOTIP、MOTIP2、ICCV 2015 MHT 和 ECCV 2018 neural gating 的方法文本，核对 S01 固定官方版本 RuntimeTracker 与 DanceTrack 配置。独立分支记忆已有直接先例，研究增量收缩为争议期间的分支评分是否受自身写入偏置、共同历史能否补充证据。结论为高重合下的候选主线，仅投入一轮开发。来源与检索边界见[调研](research/s15_motip_identity_hypotheses_20261130.md)。
 
 新增[S15 服务器任务](a2a/S15_MOTIP_TASK.md)和[版本协议](../manifests/protocols/s15_motip_branch_evidence_v1.yaml)，已同步 LATEST 和创新台账。校验协议、split、源权重标识、任务引用及分组覆盖。暂无新实验或模型成绩，真实运行锁与入口由服务器落实。下一步从 A 阶段核对原生等价与生命周期，再按 B 的覆盖门决定是否执行四组 dev8 闭环。当前冻结权重的结果仅供开发，过门才进入控制数据来源的多 seed 确认。
+
+## 2026-12-01：S15 阶段 A 工程门通过，进入固定检测缓存
+
+- **冻结与资源锁：** 拉取并核对 `a8fac67` 的 S15 v1 任务/协议；MOTIP 源码为 `ffc0e905ac196a603027eca8d18fb0dff48c8bcc`，官方权重 SHA256 为 `c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800`。GPU1–7 检查时空闲，实验显式使用物理 GPU1（`CUDA_VISIBLE_DEVICES=1`，进程内 `cuda:0 -> physical GPU 1`）；GPU0 仅有桌面进程，未使用或干预。
+- **阶段 A 真实等价：** 新增 `scripts/s15_motip_core.py`、`scripts/run_s15_motip.py` 与 `tests/test_s15_motip_core.py`。`dancetrack0027` 前 200 帧原生在线入口与关闭分支包装器逐行比较，均输出 1,673 行且完全一致；真实门耗时 16.639 秒。纯逻辑测试 `6 passed`。
+- **阶段 A 合成状态机：** 15/15 检查通过，覆盖 B 独立写入、prefix 屏蔽后对争议特征扰动不变、单帧缺测保留、空帧推进真实帧钟、真失活结束、词槽重用分配新永久 ID、一对一、未选状态隔离，以及提交 B 后下一帧 decoder 输入确实改变。合成证据仅属工程检查，不是研究结果。
+- **失败谱系：** 首次缓存启动 `s15_cache_setup_import1` 在 CUDA 工作前因上游扩展目录未进入模块搜索路径而失败并保留；唯一修复仅加入固定 `models/ops` 路径，没有改研究阈值、数据或模型。权威 smoke 缓存随后完成 200 帧，约 9.279 秒、物理 GPU1 监测峰值 1,363 MiB。
+- **下一步：** 生成 motion_train32 的固定 FP32 DETR 检测/框/类别/query embedding 缓存，再按冻结网格运行 object-max/Hungarian × ID_THRESH 0.1/0.2/0.3 校准；在官方 TrackEval 选择父配置后才进行一次 train32 因果事件枚举，并由资源门决定是否开放 dev8。
+
+## 2026-12-01：S15 阶段 B 固定检测缓存与父模型校准完成
+
+- **共享检测缓存：** motion_train32 32/32 视频、34,231 帧 FP32 DETR 检测/框/类别/query embedding 已在数据盘原子缓存并逐文件复核 SHA256，无 `.partial` 残留；墙钟 `1,478.780 s`（约 `0.411 GPUh`），物理 GPU1 峰值 `1,363 MiB`。GT 未参与缓存生成。
+- **六组校准跟踪：** object-max/Hungarian × ID_THRESH 0.1/0.2/0.3 全部完成，覆盖 192/192 条条件×视频、205,386 帧，墙钟 `2,542.374 s`（约 `0.706 GPUh`），物理 GPU1 峰值 `743 MiB`，优化器更新 0。随后以 `CUDA_VISIBLE_DEVICES=''` 运行固定 TrackEval。
+- **完整精度校准结果与选择：** object-max@0.1/0.2/0.3 的 AssA 分别为 `82.873255/83.046824/83.043689`，HOTA 为 `87.168294/87.262446/87.261260`；Hungarian@0.1/0.2/0.3 的 AssA 为 `83.112812/83.067578/83.151895`，HOTA 为 `87.244725/87.267512/87.327576`。按预注册 AssA→HOTA→官方优先→表序唯一选择 **Hungarian@0.3**；未查看 dev8。
+- **运行前协议复核修正：** 在任何因果事件枚举结果产生前，发现 PREFIX 的 B 分数应使用 B 当帧实际选择映射；旧代码在 B 已选择 keep 时仍固定评分 swap，可能制造伪分歧。已改为对 `b_mapping` 评分并新增回归断言，纯逻辑测试更新为 `7 passed`。该修正未改变协议阈值、父配置或已完成的原生校准轨迹。
+- **精确下一步：** 使用锁定的 Hungarian@0.3 在 train32 原生闭环上执行一次 A/B 因果事件枚举；仅当存在至少一个可评分事件且 SELF/PREFIX/MIX 至少两种裁决发生分歧时，才自动开放一次 dev8 四组闭环。
+
+## 2026-12-01：S15 阶段 B 因果事件资源门通过
+
+- **枚举范围与等价：** 使用锁定的 Hungarian@0.3 在 train32 32/32 视频执行一次双分支枚举，枚举闭环始终提交 A；32 个输出与校准父配置逐字节一致。墙钟 `1,028.686 s`（约 `0.286 GPUh`），物理 GPU1 峰值 `745 MiB`。
+- **覆盖与分歧：** 共触发 47 个事件，其中 45 个至少有 1 个有效后续评分帧；45 个可评分事件交叉表为 `A/A/A=37`、`B/A/B=3`、`A/B/B=3`、`A/B/A=1`、`B/B/B=1`（顺序 SELF/PREFIX/MIX），共有 7 个事件至少两种规则裁决不同。47 个事件中 40 个到达完整 t+6 且双方可见，7 个以含缺测的 horizon 结束；详细分母和逐帧分数保留在数据盘事件 JSONL。
+- **资源门：** “零可评分事件”与“全部三规则一致”两项停止条件均未命中，因此按预注册协议自动开放唯一一次 motion_dev8 四组闭环。这里是可检验性资源门，不是研究效果结论。
+- **精确下一步：** 生成 dev8 固定检测缓存，随后在同一 Hungarian@0.3 父配置上完整运行 NATIVE/SELF/PREFIX/MIX；运行后用 CPU TrackEval 检验 C 门，并以 MIX 同状态事件的离线 GT 锚定检验 D 门，不在 dev8 上重选任何阈值。
+
+## 2026-12-01：S15 阶段 C/D 闭环、完整性审计与报告收尾（`COMPLETED` / `STOP_CURRENT_METHOD`）
+
+- **阶段 C/D `motion_dev8` 闭环评测（`Hungarian@0.3`，`7,565` 帧，`0` 优化器更新，推理 `seed=13`）：**
+  - 先原子缓存 `dev8` 共享 FP32 DETR 检测/框/类别/query embedding（`s15_cache_dev8_v1`），再运行 `NATIVE/SELF/PREFIX/MIX`（`s15_c_dev_v1`）与 CPU TrackEval（`s15_c_dev_eval_v1`）：
+    - `NATIVE`: HOTA `71.618688`、DetA `84.935421`、AssA `60.535204`、IDF1 `75.231450`、MOTA `94.966646`、IDSW `692`、FP `2,147`、FN `1,243`、Frag `1,006`。
+    - `SELF`: HOTA `72.106850`、DetA `84.935647`、AssA `61.366814`、IDF1 `75.606676`、MOTA `94.967879`、IDSW `691`（`25` 触发 / `5` commits `B`）。
+    - `PREFIX`: HOTA `72.152436`、DetA `85.006475`、AssA `61.393893`、IDF1 `75.554738`、MOTA `94.966646`、IDSW `695`（`26` 触发 / `3` commits `B`）。
+    - **`MIX`**：HOTA **`72.152436`**、DetA `85.006475`、AssA **`61.393893`**、IDF1 **`75.554738`**、MOTA `94.966646`、IDSW `695`（`26` 触发 / `3` commits `B`）。虽然通过绝对底线与 `NATIVE` 对比（`+0.533748` HOTA / `2/6/0` 逐视频胜平负，仅 `0037 +4.377955`、`0044 +0.299942`），但 **`MIX` 与 `PREFIX` 在 `8/8` 序列轨迹文件逐字节完全一致**（相对增量 `+0.0` HOTA / `+0.0` AssA、`0/8` 胜），IDF1 略低于 `SELF`（`-0.051938`），**C 门失败（`metric_and_sequence_gate_pass = false`）**。
+  - **机制与耗时（`s15_d_mechanism_v1`、`s15_c_timing_v1`）：** `MIX` `26` 个共同状态事件中，`15` 个缺稳定互异 `pre2` GT 锚、`8` 个决胜帧存在缺测，仅 **`6` 个完全可标注**（`12` 个检测）；这 `6` 个事件 A/B 最终映射均一致，故相对 `SELF` 与 `PREFIX` 净收益均为 `0/0/0`（`unchanged = 12/12`），**D 门失败（`mechanism_gate_pass = false`）**。`dancetrack0027` 前 200 帧同步端到端中位数（`0` 触发）：`MIX` `14.175s` vs `NATIVE` `10.787s`（`1.314x <= 1.5x`，通过成本门）。
+- **审计、资源与完整报告交付（Stage E）：**
+  - 全部 GPU 阶段显式使用物理 GPU 1（`CUDA_VISIBLE_DEVICES=1`，`cuda:0 -> physical GPU 1`，峰值 `1,363 MiB`，GPU 0 仅桌面进程未使用）；所有成功 GPU 阶段墙钟求和下界 **`1.853 GPUh`**（`6,670.81s`，未含计时器外前置模型构建，非精确毛卡时），数据盘新增约 **`589.5 MiB`**（`<= 40 GiB`）。
+  - 同家族临时完整性审计（[EXPERIMENT_AUDIT.md](../reports/feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md)）判定 **`WARN`**（`dirty_runtime_source_and_development_only_scope`）：确认原始指标、GT 隔离及评分公式真实可复算，披露官方权重存在 DanceTrack train 重叠、运行时未同期记录未跟踪源码哈希、以及三项潜伏实现限制（`active_pair_limit_frames` 死计数器、`_finish_event(winner="A")` 参数可被规则覆盖 [本轮唯一 `no_legal_b` 事件仍选 `A` 未影响结果]、A/B 出生词槽为隐式共序）。同步完成 [CLAIMS_FROM_RESULTS.md](../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md) 并执行 [`export_s15_report.py`](../scripts/export_s15_report.py) 导出完整报告包（`10` 行总体、`224` 行逐视频、`3` 例案例、`checks.json` 全校验 PASS [独立实验复现标记 `NOT_RUN`]、`artifacts.json` `32/32` 哈希校验通过），同步更新 [reports/README.md](../reports/README.md) 与 [LATEST](a2a/LATEST.md)。
+- **裁决与精确下一步：** 正式执行 **`STOP_CURRENT_METHOD`**——终止 S15 有限分支 / `MIX` 实现，不开启 `13/37/73` 多 seed、完整 DanceTrack `val`/`test` 或 `SportsMOT`，禁止在 `dev8` 上继续微调 `MIX` 权重；由研究端审阅报告、审计与 `CLAIMS_FROM_RESULTS.md` 后再设计独立可检验的新 Route C 假设。

@@ -1,0 +1,183 @@
+{
+  "experiment_id": "s15_motip_branch_evidence_v1",
+  "status": "COMPLETED",
+  "scientific_decision": "STOP_CURRENT_METHOD",
+  "decision_reason": "MIX passes absolute floors and timing but is byte-identical to PREFIX, misses all required margins and sequence-win gates, and has zero positive same-state mechanism net benefit.",
+  "protocol": "protocol_snapshot.yaml",
+  "runtime_lock": "runtime_lock.json",
+  "scopes": {
+    "motion_train32": {
+      "sequences": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0023",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0039",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "frames": 34231,
+      "role": "calibration and resource gate"
+    },
+    "motion_dev8": {
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frames": 7565,
+      "role": "single development readout"
+    }
+  },
+  "conditions": {
+    "calibration": [
+      "object-max_id0.1",
+      "object-max_id0.2",
+      "object-max_id0.3",
+      "hungarian_id0.1",
+      "hungarian_id0.2",
+      "hungarian_id0.3"
+    ],
+    "development": [
+      "NATIVE",
+      "SELF",
+      "PREFIX",
+      "MIX"
+    ]
+  },
+  "selected_parent": "hungarian_id0.3",
+  "inference_seed": 13,
+  "checkpoint_training_seed": "unknown",
+  "optimizer_steps": 0,
+  "new_trainable_parameters": 0,
+  "attempts": [
+    {
+      "run_id": "s15_cache_setup_import1",
+      "status": "FAILED",
+      "stage": "pre-cache import",
+      "reason": "upstream models/ops extension path absent; no CUDA work started",
+      "replaced_by": "s15_cache_smoke_v1"
+    },
+    {
+      "run_id": "s15_cache_smoke_v1",
+      "status": "COMPLETED",
+      "stage": "smoke detector cache"
+    },
+    {
+      "run_id": "s15_a_engineering_v1",
+      "status": "COMPLETED",
+      "stage": "A native-wrapper equality"
+    },
+    {
+      "run_id": "s15_a_synthetic_v1",
+      "status": "COMPLETED",
+      "stage": "A synthetic causal state checks"
+    },
+    {
+      "run_id": "s15_cache_train32_v1",
+      "status": "COMPLETED",
+      "stage": "train32 detector cache"
+    },
+    {
+      "run_id": "s15_b_calibration_v1",
+      "status": "COMPLETED",
+      "stage": "six-condition train32 tracking"
+    },
+    {
+      "run_id": "s15_b_calibration_eval_v1",
+      "status": "COMPLETED",
+      "stage": "CPU TrackEval calibration"
+    },
+    {
+      "run_id": "s15_b_enumeration_v1",
+      "status": "COMPLETED",
+      "stage": "train32 causal event enumeration"
+    },
+    {
+      "run_id": "s15_cache_dev8_v1",
+      "status": "COMPLETED",
+      "stage": "dev8 detector cache"
+    },
+    {
+      "run_id": "s15_c_dev_v1",
+      "status": "COMPLETED",
+      "stage": "four-condition dev8 tracking"
+    },
+    {
+      "run_id": "s15_c_dev_eval_v1",
+      "status": "COMPLETED",
+      "stage": "CPU TrackEval dev8"
+    },
+    {
+      "run_id": "s15_d_mechanism_v1",
+      "status": "COMPLETED",
+      "stage": "offline GT mechanism labels"
+    },
+    {
+      "run_id": "s15_c_timing_v1",
+      "status": "COMPLETED",
+      "stage": "200-frame synchronized timing"
+    }
+  ],
+  "resources": {
+    "summed_gpu_stage_wall_seconds_lower_bound": 6670.805932996795,
+    "summed_gpu_hours_lower_bound": 1.8530016480546652,
+    "measurement": "lower-bound sum of non-overlapping successful GPU command wall times (pre-timer setup/loading excluded; not exact gross allocation)",
+    "peak_physical_gpu_memory_used_mib": 1363,
+    "current_run_directory_bytes": 618094099
+  },
+  "gt_usage": "Dataset GT is used only by CPU TrackEval calibration/dev evaluation and offline mechanism labeling; never by detector cache, trigger, branch progression, scoring, or commit.",
+  "training_overlap": "Official checkpoint is DanceTrack-trained and may overlap all train32/dev8 sequences.",
+  "deviations": [
+    {
+      "when": "before any causal event enumeration result",
+      "change": "PREFIX B score changed from a fixed swap mapping to B's actually selected mapping",
+      "reason": "protocol fidelity; fixed swap could invent evidence when B selected keep",
+      "result_seen": "calibration metrics only; no branch event result or dev8 result existed"
+    }
+  ],
+  "omissions": [
+    {
+      "file": "learning_curves.csv",
+      "reason": "No training and zero optimizer steps."
+    },
+    {
+      "scope": "official DanceTrack val/test and SportsMOT",
+      "reason": "Not authorized because C/D promotion gates failed."
+    },
+    {
+      "scope": "independent training seeds 13/37/73",
+      "reason": "Not authorized because first frozen-weight development gate failed."
+    }
+  ]
+}

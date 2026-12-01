@@ -1,0 +1,31 @@
+{
+  "experiment_id": "s15_motip_branch_evidence_v1",
+  "project_commit_at_start": "a8fac67",
+  "protocol_path": "manifests/protocols/s15_motip_branch_evidence_v1.yaml",
+  "protocol_sha256": "29425962a39849722044bbfccfba754dfaf0827d4e63299ea9b5b56685449954",
+  "protocol_versioning": "Protocol was committed at a8fac67 before execution; no separate pre-run timestamp file was saved.",
+  "dirty_source_snapshot_hashes": {
+    "scripts/s15_motip_core.py": "f08cfa9d47581c6792351b85cc2412399da10e590638f853dd0261e6eec5fc80",
+    "scripts/run_s15_motip.py": "3a12c1c1f08768fa4e31ea3cd645268e1609cf4fbd7f13ac9e0629625f0b9719",
+    "scripts/analyze_s15_results.py": "ab7bc4d7c63806c8aaf49e493027596808da3a33815d92277b96688164f1ecc7",
+    "scripts/export_s15_report.py": "3062c61200ae94d1ae212987306f6306957e673d423c4e3a98455c6b3151266b",
+    "tests/test_s15_motip_core.py": "8ddc68126a67dfa40d79f064df175623ecdcba60a6d79eb58c74ee63af3eec4e"
+  },
+  "dirty_patch_sha256": "9cf12ff7315e0039931c3538dbe38adc6653eb41ed325506601297bd8d9e0e2b",
+  "motip_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+  "motip_config_sha256": "b01272b169342f074e8dd7bef6068ea8512c826f946f7e7542e0895e18ca871e",
+  "weight_sha256": "c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800",
+  "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+  "environment": "/media/imc/data/mot-data/envs/s01-motip; Python 3.12.2; torch 2.2.2+cu121; CUDA 12.1 runtime",
+  "gpu": {
+    "physical": 1,
+    "cuda_visible_devices": "1",
+    "logical_mapping": "cuda:0 -> physical GPU 1",
+    "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "gpu0_forbidden": true
+  },
+  "cpu_evaluation_cuda_visible_devices": "",
+  "inference_seed": 13,
+  "checkpoint_training_seed": "unknown",
+  "optimizer_steps": 0
+}

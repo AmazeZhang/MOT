@@ -1,0 +1,10 @@
+{
+  "failed_attempt": "s15_cache_setup_import1",
+  "failure": "ModuleNotFoundError for pinned MultiScaleDeformableAttention extension before CUDA work",
+  "repair": "Expose the pinned upstream models/ops directory on sys.path, matching the upstream working-directory assumption.",
+  "research_change": false,
+  "threshold_change": false,
+  "data_change": false,
+  "retry": "s15_cache_smoke_v1",
+  "separate_protocol_fidelity_fix": "Before branch enumeration, PREFIX began scoring B's actual mapping rather than an unchosen fixed swap; disclosed as a pre-event scientific implementation correction, not hidden as technical repair."
+}

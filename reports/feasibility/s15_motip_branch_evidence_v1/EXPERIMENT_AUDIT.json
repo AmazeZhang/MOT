@@ -1,0 +1,42 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "dirty_runtime_source_and_development_only_scope",
+  "summary": "Raw metrics and events are genuine and reproducible, but exact dirty-source provenance, latent fallback/allocation invariants, and single-overlap development scope require qualification.",
+  "audited_input_hashes": {
+    "calibration_eval_summary": "sha256:4f253597e16d9f4790e3025fb41cc4a51d44dc4d09a83a1eaf5a7e4c5a4f7119",
+    "dev_eval_summary": "sha256:2aa90b6d416a05533e6b116ef8cedb9afefdb2327b5765b21c3a011a72db4749",
+    "mechanism_summary": "sha256:694140602241484a81c73c3f73a2157a74ff4bb4705330f8962f3a01ffc16070",
+    "timing_summary": "sha256:76db16ed7af941baefc664f7de4971031b14e17b729d9519457524b4b4a8fc6c",
+    "current_core_source": "sha256:f08cfa9d47581c6792351b85cc2412399da10e590638f853dd0261e6eec5fc80"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-01_run01/",
+  "agent_id": "/root/s15_integrity_audit",
+  "executor_model": "codex",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-01T00:00:00+08:00",
+  "date": "2026-12-01",
+  "auditor": "gpt-5.6-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {"status": "pass", "details": "Dataset GT is isolated to TrackEval and offline mechanism labeling."},
+    "score_normalization": {"status": "pass", "details": "Raw model probabilities/log deltas and standard 0-100 metric conversion only."},
+    "result_existence": {"status": "warn", "details": "All results exist and recompute; exact contemporaneous dirty-source contents were not stored."},
+    "dead_code": {"status": "warn", "details": "Core paths execute, but active-pair count is dead and forced-A fallback/common allocation invariants need tests."},
+    "scope": {"status": "warn", "details": "One overlapping official checkpoint on selected DanceTrack-train development data."},
+    "eval_type": "real_gt_with_engineering_and_offline_diagnostics"
+  },
+  "claims": [
+    {"id": "C1_official_metrics_real", "impact": "supported_with_provisional_audit"},
+    {"id": "C2_mix_beats_native_selected_dev8", "impact": "needs_scope_qualifier"},
+    {"id": "C3_mix_beats_strongest_control", "impact": "unsupported"},
+    {"id": "C4_common_history_adds_recovery", "impact": "unsupported"},
+    {"id": "C5_generalization", "impact": "unsupported"}
+  ]
+}

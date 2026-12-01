@@ -1,0 +1,296 @@
+{
+  "experiment_id": "s15_motip_branch_evidence_v1",
+  "definitions": {
+    "official_metrics": "Official TrackEval COMBINED_SEQ and per-video values, 0-100 points for HOTA/DetA/AssA/IDF1/MOTA.",
+    "resource_gate": "At least one scored train32 event and at least one event where SELF/PREFIX/MIX do not all choose the same branch.",
+    "mechanism_gate": "At MIX same-state, fully GT-labelable decision detections: recovered minus harmed must be >0 relative to SELF and PREFIX separately."
+  },
+  "calibration_selection": {
+    "rule": "full-precision AssA, then HOTA, then prefer object-max@0.2, then fixed grid order",
+    "selected": "hungarian_id0.3",
+    "combined": {
+      "object-max_id0.1": {
+        "HOTA": 87.16829419136047,
+        "DetA": 91.70109629631042,
+        "AssA": 82.87325501441956,
+        "IDF1": 92.26958675531222,
+        "MOTA": 98.47553121184627,
+        "IDSW": 463,
+        "FP": 2464,
+        "FN": 1156,
+        "Frag": 1327
+      },
+      "object-max_id0.2": {
+        "HOTA": 87.26244568824768,
+        "DetA": 91.70680046081543,
+        "AssA": 83.0468237400055,
+        "IDF1": 92.4002353975313,
+        "MOTA": 98.47030403500715,
+        "IDSW": 489,
+        "FP": 2455,
+        "FN": 1153,
+        "Frag": 1325
+      },
+      "object-max_id0.3": {
+        "HOTA": 87.26125955581665,
+        "DetA": 91.70780181884766,
+        "AssA": 83.04368853569031,
+        "IDF1": 92.39868891537544,
+        "MOTA": 98.46843718613604,
+        "IDSW": 498,
+        "FP": 2451,
+        "FN": 1153,
+        "Frag": 1325
+      },
+      "hungarian_id0.1": {
+        "HOTA": 87.24472522735596,
+        "DetA": 91.5971577167511,
+        "AssA": 83.11281204223633,
+        "IDF1": 92.33980278836988,
+        "MOTA": 98.50092035649347,
+        "IDSW": 335,
+        "FP": 2553,
+        "FN": 1127,
+        "Frag": 1311
+      },
+      "hungarian_id0.2": {
+        "HOTA": 87.26751208305359,
+        "DetA": 91.69519543647766,
+        "AssA": 83.06757807731628,
+        "IDF1": 92.37143117827677,
+        "MOTA": 98.50502742400991,
+        "IDSW": 351,
+        "FP": 2519,
+        "FN": 1134,
+        "Frag": 1314
+      },
+      "hungarian_id0.3": {
+        "HOTA": 87.32757568359375,
+        "DetA": 91.7284905910492,
+        "AssA": 83.15189480781555,
+        "IDF1": 92.38063314711358,
+        "MOTA": 98.50017361694502,
+        "IDSW": 379,
+        "FP": 2488,
+        "FN": 1150,
+        "Frag": 1318
+      }
+    }
+  },
+  "train32_resource_gate": {
+    "total_events": 47,
+    "scored_events": 45,
+    "rule_disagreement_events": 7,
+    "choice_cross_table": {
+      "A/A/A": 37,
+      "B/A/B": 3,
+      "A/B/B": 3,
+      "A/B/A": 1,
+      "B/B/B": 1
+    },
+    "passed": true,
+    "scope": "motion_train32 native closed loop; always commit A after enumeration",
+    "gt_role": "none"
+  },
+  "dev_condition_coverage": {
+    "SELF": {
+      "counters": {
+        "frames": 7565,
+        "triggers": 25,
+        "decisions": 25,
+        "b_commits": 5,
+        "fallback_no_legal_b": 1,
+        "fallback_prefix_no_anchor": 0,
+        "ended_before_horizon": 0,
+        "active_pair_limit_frames": 0,
+        "eligible_pairs_discarded_by_limit": 0
+      },
+      "trigger_rejections": {
+        "native_active_pairs": 592586,
+        "low_history": 2812,
+        "low_cross_score": 589743,
+        "gap_too_large": 6,
+        "eligible": 25
+      }
+    },
+    "PREFIX": {
+      "counters": {
+        "frames": 7565,
+        "triggers": 26,
+        "decisions": 26,
+        "b_commits": 3,
+        "fallback_no_legal_b": 1,
+        "fallback_prefix_no_anchor": 0,
+        "ended_before_horizon": 0,
+        "active_pair_limit_frames": 0,
+        "eligible_pairs_discarded_by_limit": 0
+      },
+      "trigger_rejections": {
+        "native_active_pairs": 592042,
+        "low_history": 2809,
+        "low_cross_score": 589200,
+        "gap_too_large": 7,
+        "eligible": 26
+      }
+    },
+    "MIX": {
+      "counters": {
+        "frames": 7565,
+        "triggers": 26,
+        "decisions": 26,
+        "b_commits": 3,
+        "fallback_no_legal_b": 1,
+        "fallback_prefix_no_anchor": 0,
+        "ended_before_horizon": 0,
+        "active_pair_limit_frames": 0,
+        "eligible_pairs_discarded_by_limit": 0
+      },
+      "trigger_rejections": {
+        "native_active_pairs": 592042,
+        "low_history": 2809,
+        "low_cross_score": 589200,
+        "gap_too_large": 7,
+        "eligible": 26
+      }
+    }
+  },
+  "dev_gate": {
+    "mix": {
+      "HOTA": 72.15243577957153,
+      "DetA": 85.0064754486084,
+      "AssA": 61.393892765045166,
+      "IDF1": 75.55473803611392,
+      "MOTA": 94.96664570463261,
+      "IDSW": 695,
+      "FP": 2142,
+      "FN": 1245,
+      "Frag": 1006
+    },
+    "best_control_per_metric": {
+      "HOTA": 72.15243577957153,
+      "AssA": 61.393892765045166,
+      "IDF1": 75.60667557724614
+    },
+    "absolute_pass": {
+      "HOTA": true,
+      "AssA": true,
+      "IDF1": true
+    },
+    "margins_over_best_control_points": {
+      "HOTA": 0.0,
+      "AssA": 0.0,
+      "IDF1": -0.05193754113221871
+    },
+    "margin_pass": {
+      "HOTA": false,
+      "AssA": false,
+      "IDF1": false
+    },
+    "strongest_other_control": "PREFIX",
+    "hota_sequence_wins": {
+      "NATIVE": {
+        "wins": 2,
+        "ties": 6,
+        "losses": 0
+      },
+      "PREFIX": {
+        "wins": 0,
+        "ties": 8,
+        "losses": 0
+      }
+    },
+    "hota_sequence_deltas": {
+      "NATIVE": {
+        "dancetrack0012": 0.0,
+        "dancetrack0020": 0.0,
+        "dancetrack0024": 0.0,
+        "dancetrack0033": 0.0,
+        "dancetrack0037": 4.377955198287964,
+        "dancetrack0044": 0.2999424934387207,
+        "dancetrack0053": 0.0,
+        "dancetrack0086": 0.0
+      },
+      "PREFIX": {
+        "dancetrack0012": 0.0,
+        "dancetrack0020": 0.0,
+        "dancetrack0024": 0.0,
+        "dancetrack0033": 0.0,
+        "dancetrack0037": 0.0,
+        "dancetrack0044": 0.0,
+        "dancetrack0053": 0.0,
+        "dancetrack0086": 0.0
+      }
+    },
+    "metric_and_sequence_gate_pass": false
+  },
+  "mechanism": {
+    "event_coverage": {
+      "events": 26,
+      "anchor_unavailable": 15,
+      "decision_missing": 8,
+      "anchored": 11,
+      "same_mapping": 6
+    },
+    "fully_labelable_events": 6,
+    "vs_controls": {
+      "SELF": {
+        "same_choice_detections": 10,
+        "labelable_detections": 12,
+        "unchanged": 12,
+        "net_recovered_minus_harmed": 0,
+        "gate_positive": false
+      },
+      "PREFIX": {
+        "same_choice_detections": 10,
+        "labelable_detections": 12,
+        "unchanged": 12,
+        "net_recovered_minus_harmed": 0,
+        "gate_positive": false
+      }
+    },
+    "passed": false,
+    "gt_role": "offline mechanism labeling only; never used by trigger, branching, scoring, or commit",
+    "matching": "IoU>=0.5; maximize legal match count then total IoU; stable input order tie break"
+  },
+  "timing": {
+    "scope": "dancetrack0027_frames_1_200",
+    "warmup_repetitions": 1,
+    "measured_repetitions": 3,
+    "medians": {
+      "NATIVE": {
+        "wall_seconds": 10.78666695393622,
+        "detector_seconds": 7.794039931148291,
+        "association_seconds": 2.160982171073556
+      },
+      "SELF": {
+        "wall_seconds": 14.289776960387826,
+        "detector_seconds": 7.779714463278651,
+        "association_seconds": 5.680071914568543
+      },
+      "PREFIX": {
+        "wall_seconds": 14.284344643354416,
+        "detector_seconds": 7.786402653902769,
+        "association_seconds": 5.710686337202787
+      },
+      "MIX": {
+        "wall_seconds": 14.175175867974758,
+        "detector_seconds": 7.736970443278551,
+        "association_seconds": 5.633417803794146
+      }
+    },
+    "mix_to_native_end_to_end_ratio": 1.314138642502726,
+    "passed": true,
+    "synchronization": "torch.cuda.synchronize around each measured component"
+  },
+  "training": {
+    "optimizer_steps": 0,
+    "new_trainable_parameters": 0,
+    "learning_curves": "not applicable"
+  },
+  "known_scope_limits": [
+    "Official checkpoint training overlaps DanceTrack train and may include all train32/dev8 sequences.",
+    "One inherited checkpoint and inference seed13; repeated inference is not independent model seeds.",
+    "motion_dev8 is reused development evidence, not official DanceTrack val/test confirmation.",
+    "Only 6 MIX events were fully GT-labelable at the decision frame; all had identical A/B final mappings."
+  ]
+}
