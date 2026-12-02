@@ -1,0 +1,151 @@
+protocol_id: s16_c_runtime_v3_20261202
+version: 3
+status: FROZEN_FOR_EXECUTION
+frozen_on: '2026-12-02'
+frozen_at: '2026-12-02T23:40:00+08:00'
+supersedes: manifests/protocols/s16_c_runtime_proposal_20261202.yaml
+parent_protocol: manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml
+task: docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md
+stage: C_through_E
+known_at_freeze:
+  - stage_a_sixgpu_runtime_and_gpu5_quarantine
+  - stage_b1_val25_baseline_and_error_taxonomy
+  - stage_b2_drop_fm_retain_deterministic
+user_authorization:
+  approved_on: '2026-12-02T23:37:06+08:00'
+  decision: three_epoch_full_finetune_detr_and_whole_package_stage_c_with_extended_overnight_budget
+  execution_policy: automatic_after_runtime_acceptance_gate_through_stage_e_then_stop
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  map_and_idle_check_before_and_after_every_gpu_attempt: true
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+training_recipe:
+  conditions: [M_BASE_CLEAN, M_OUR_TIER1]
+  train_split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_train
+  eval_split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_dev
+  train_sequences: 32
+  train_frames: 34231
+  eval_sequences: 8
+  eval_frames: 7565
+  seed: 13
+  input_checkpoint: /media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth
+  input_checkpoint_sha256: 64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98
+  zero_dancetrack_train_overlap: true
+  detr_mode: full_finetune_symmetric_upstream_detr_num_train_frames
+  detr_num_train_frames: upstream_config_default_positive_nonzero
+  reason_not_freezing_detr: >
+    Stage A six-GPU probes measured 160.613s (frozen DETR) vs 166.995s (full finetune)
+    per 100 steps (~3.8% savings only). Starting from COCO-only DETR without DanceTrack
+    adaptation causes severe domain-shift underfitting if DETR is frozen.
+  epochs_per_arm: 3
+  lr_schedule:
+    base_lr_and_warmup: upstream_default_with_warmup_capped_at_1_epoch_identical_both_arms
+    scheduler_type: MultiStepLR
+    milestones_epoch_zero_based: [2]
+    gamma: 0.1
+    description: train epochs 0 and 1 at adapted base LR, then decay 10x at start of epoch 2 (final epoch)
+  checkpoint_rule: exact_epoch_3_final_checkpoint_no_dev8_selection
+  expected_optimizer_steps_per_epoch_per_arm: 5551
+  expected_optimizer_steps_per_arm_total: 16653
+  expected_global_exposures_per_arm_total_including_ddp_padding: 99918
+
+frozen_scientific_choices:
+  M_BASE_CLEAN:
+    description: unmodified upstream MOTIP@ffc0e905 architecture, TrajectoryModeling, IDDecoder, losses, and sampler on train32
+    dual_scale_context: false
+    lambda_inst_nce: 0.0
+    p_occ_drop: 0.0
+    lambda_occ: 0.0
+  M_OUR_TIER1:
+    description: identical detector/clip sampler/optimizer/step count plus coupled three-part occlusion-aware memory and training package
+    dual_scale_context:
+      enabled: true
+      recent_window_in_sampled_steps: 5
+      long_memory: causal_gated_weighted_average_of_all_valid_history_strictly_before_current_step
+      gate_inputs:
+        - past_frame_max_neighbor_iou
+        - past_detector_person_score
+        - age_in_sampled_steps
+      motion_offset: causal_last_two_observed_centers_constant_velocity_extrapolation_to_current_step
+      no_velocity_fallback: zero_offset
+      single_detector_source: one_shared_causal_predicted_detection_score_and_cxcywh_definition_for_training_and_inference
+      zero_gt_in_context_inputs: true
+    info_nce:
+      enabled: true
+      anchor: valid_current_matched_detection
+      positive: most_recent_valid_past_matched_detection_of_same_GT_ID_in_sampled_clip
+      negative: union_of_other_current_GT_IDs_at_IoU_ge_0_15_and_four_nearest_current_GT_IDs
+      missing_positive_or_negative: skip_anchor_and_record_count_never_emit_nan
+      trained_embedding: shared_learned_projection_on_DETR_detection_features_before_tracking_head
+      temperature: 0.07
+      weight: 0.25
+    occlusion_drop:
+      enabled: true
+      target: tracked_GT_with_prior_valid_ID_word_and_at_least_one_current_matched_competitor_at_IoU_ge_0_25
+      probability: 0.20
+      simultaneous_drops: resolve_in_fixed_deterministic_order_preserving_at_least_one_current_competitor_per_drop
+      supervision: original_neighbor_or_native_newborn_cross_entropy_plus_hinge_on_missing_ID_word_posterior
+      hinge: max(0, p_missing_ID_word - 0.20)
+      context_write: withhold_dropped_detection_from_current_and_later_history_only
+      weight: 0.20
+
+evaluation_and_gates:
+  assignment_protocol: object-max
+  id_thresh: 0.20
+  policy: upstream_official_defaults_identical_both_arms
+  dev8_use: single_closed_loop_eval_on_final_epoch_3_checkpoint_per_arm
+  primary_metrics: [HOTA, AssA, IDF1]
+  secondary_metrics: [DetA, MOTA, IDSW, FP, FN, Frag, ms_per_frame, extra_params]
+  stratum_breakdown_required:
+    crowd_three_seqs: [dancetrack0012, dancetrack0020, dancetrack0044]
+    other_five_seqs: remaining_five_dev8_sequences
+  promotion_gates_for_s17_and_route_a_attribution:
+    delta_hota_over_m_base_clean_min: 1.5
+    delta_assa_over_m_base_clean_min: 2.0
+    delta_idf1_strictly_positive: true
+    crowd_idsw_reduction_0012_0020_0044_pct_min: 15.0
+    per_sequence_hota_wins_min: 5
+  interpretation:
+    permitted_stage_c_claim: whole_package_three_epoch_clean_init_comparison_on_train32_to_dev8
+    component_attribution_next: route_a_history_conflict_handoff_if_stage_c_passes
+    external_reference: T2_TH040_HOTA_57_571535_reported_separately_different_detector_and_association
+
+budgets:
+  projected_training_wall_hours_two_arms: 15.45
+  projected_training_gpu_hours_two_arms: 92.70
+  stage_c_wall_hours_max: 22.0
+  stage_c_gpu_hours_max: 132.0
+  stage_d_and_e_gpu_hours_max: 2.0
+  total_s16_series_gpu_hours_max: 145.0
+  extra_storage_gib_max: 45
+  minimum_remaining_free_gib: 50
+  targeted_compatibility_repairs_per_blocker_max: 2
+
+runtime_acceptance_before_long_training:
+  - lock_resolved_commands_config_sha256_coco_weight_sha256_and_16653_step_exposure_parity
+  - verify_byte_for_byte_shared_parameter_init_between_M_BASE_CLEAN_and_M_OUR_TIER1
+  - verify_M_OUR_TIER1_with_additions_disabled_matches_M_BASE_CLEAN
+  - verify_causal_prediction_only_inputs_and_zero_GT_leakage_at_inference
+  - verify_non_zero_finite_gradients_reach_dual_scale_context_shared_projection_and_tracking_head
+  - verify_bounded_6gpu_smoke_records_per_rank_loss_and_gradient_finiteness_and_zero_gpu_errors
+  - check_projected_wall_hours_of_both_arms_stay_within_22h_132GPUh_before_long_run
+
+not_in_scope:
+  - physical_gpu0_or_gpu5_cuda_use
+  - multi_seed_37_73
+  - route_a_attribution_ablation_arms
+  - dev8_hyperparameter_or_threshold_tuning
+  - dancetrack_test_or_sportsmot
+  - automatic_git_commit_or_push

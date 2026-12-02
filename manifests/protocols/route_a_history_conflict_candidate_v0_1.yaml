@@ -1,0 +1,45 @@
+protocol: route_a_history_conflict
+version: '0.1'
+date: '2026-12-01'
+status: CONDITIONAL_RESEARCH_DRAFT_NOT_DISPATCHED
+task_note: docs/research/route_a_history_conflict_handoff_20261201.md
+current_execution: S16_v1_user_reports_running
+evidence_at_drafting: no_S16_result_bundle_available_locally
+activate_only_after:
+  - S16_C_original_gate_passed_and_comparison_audited
+  - actual_historical_conflict_and_parent_recipe_verified_from_resolved_source
+  - research_owner_versions_task_and_freezes_resolved_protocol_before_new_runs
+split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+frames: all_frames_train32_34231_dev8_7565
+seed: 13
+rounds: {screen: S16_v1, attribution: one_fixed_matrix, further_dev8_tuning: false}
+reuse: [M_BASE_CLEAN, M_OUR_TIER1]
+additional_training:
+  FRAME_MEAN: replace_per_observation_max_neighbor_IoU_by_mean_over_same_source_frame_retained_detections
+  LOCAL_RULE: replace_gate_output_by_one_minus_per_observation_max_neighbor_IoU
+shared:
+  parent: resolved_M_OUR_TIER1_recipe
+  source: same_clean_initial_weights_as_S16_not_trained_tier1_checkpoint
+  conditions: identical_steps_sample_exposure_detector_policy_auxiliary_losses_recent_motion_and_history_span
+  online_inputs: causal_detector_outputs_available_at_the_source_frame
+  calibration: reproduce_S16_train_only_grid_tie_break_and_inference_policy_for_each_arm
+  checkpoint: last_epoch_identical_update_count
+  incompatibility: if_source_or_calibration_or_splits_cannot_be_matched_do_not_reuse_or_launch
+round_1: apply_S16_v1_gates_as_written
+round_2_candidate_gates:
+  scale: official_TrackEval_COMBINED_SEQ_points_0_to_100
+  historical_absolute_floors: {HOTA_min: 59.1, AssA_min: 42.85, IDF1_strictly_above: 60.117313}
+  comparisons: M_OUR_TIER1_minus_each_of_FRAME_MEAN_and_LOCAL_RULE
+  each_comparison: {delta_HOTA_min: 0.5, delta_AssA_min: 0.75, delta_IDF1_strictly_above: 0, strict_HOTA_sequence_wins_min_of_8: 5}
+  mechanism: fewer_post_separation_wrong_identity_frames_than_each_control_with_no_increase_in_missing_frames_on_paired_labelable_windows
+  prerequisites: report_all_window_coverage_and_censoring_and_at_least_two_videos_with_net_reductions_vs_each_control
+  meaning: proposed_investment_thresholds_for_A_only_not_significance_or_S16_regrading
+  fail_or_missing: end_A_development_report_scope_of_attribution_preserve_S16_verdict
+implementation_owner: server_after_freeze_only
+compute: {max_new_training_arms: 2, max_gross_gpu_hours_including_evaluation: 70, physical_gpu_allowed: [1,2,3,4,5,6,7], gpu0_forbidden: true}
+cost_check: project_from_slower_completed_S16_arm_include_eval_and_failures_stop_if_over_cap
+report:
+  template_directory: docs/templates/report_bundle
+  required: [immutable_attempts_and_parent_ids, source_input_config_locks, coverage_and_raw_precision_metrics, per_video_errors_and_missingness, learning_curves_and_checkpoint_selection, effective_parameters_steps_exposure, recovered_harmed_unchanged_examples, compute_and_timing, verified_hashes]
+  expected_final_dev8_rows: {aggregate: 4, per_video: 32, reused_conditions: 2, new_conditions: 2}
+automatic_execution_now: false

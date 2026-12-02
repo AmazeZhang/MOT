@@ -1,0 +1,45 @@
+protocol: route_b_identity_recovery
+version: '0.1'
+date: '2026-12-01'
+status: RESERVE_DESIGN_NOT_DISPATCHED
+task_note: docs/research/route_b_identity_recovery_handoff_20261201.md
+current_task: S16_v1
+automatic_execution_now: false
+priority: apply_original_S16_and_route_A_decisions_first
+claim: recovery_after_an_actual_error_while_both_original_IDs_remain_legal
+split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+scope: {train32_frames: 34231, dev8_frames: 7565, seed: 13}
+round_1:
+  source: calibrated_M_BASE_CLEAN_train32_native_histories
+  inputs: [det_indices_boxes, public_IDs, word_slot_and_generation, visible_history_tokens, legal_assignment_mask]
+  sources_missing: request_existing_exports_first_then_mark_unknown
+  event: reciprocal_switch_after_two_stable_pre_event_anchors_per_person
+  min_detection_gt_IoU: 0.5
+  overlap_IoU_min: 0.30
+  separation: two_successive_visible_frames_IoU_below_0.30
+  decision: second_separated_frame_previous_visible_frame_wrong
+  eligible: both_original_word_generations_jointly_legal_and_pre_conflict_evidence_readable
+  train_gate: {min_pairable_nonoverlapping_error_events: 24, min_distinct_videos: 6, max_single_video_share: 0.5, matched_correct_per_error_without_replacement: 1}
+  stop: if_insufficient_matchable_events_or_inputs_unverifiable
+round_2:
+  initial_weights: same_final_clean_S16_native_checkpoint
+  frozen: [DETR, trajectory_modeling]
+  trainable: native_IDDecoder_only
+  comparison_conditions: [frozen_calibrated_parent, CLEAN, SHIFT, REAL]
+  added_conditions: {CLEAN: restore_anchored_histories, SHIFT: move_same_pair_same_length_swap_block_to_alternate_legal_past_start, REAL: actual_parent_rollout_history}
+  sampling: same_events_and_correct_windows_two_passes_same_order_batches
+  checkpoint: last_update_only
+  calibration: per_arm_same_train32_only_grid_and_tie_break
+  shared_state_probe: roll_forward_10_frames_from_same_predecision_parent_state
+  expected_primary_rows: {aggregate_min: 4, per_sequence_min: 32}
+  additional_reference: include_strongest_compatible_calibrated_reference_if_stronger_than_parent
+promotion:
+  absolute: {HOTA_min: 59.1, AssA_min: 42.85, IDF1_gt: 60.117313}
+  versus_parent_and_any_stronger_compatible_reference: {delta_HOTA_min: 1.5, delta_AssA_min: 2, delta_IDF1_gt: 0}
+  versus_each_new_control: {delta_HOTA_min: 0.5, delta_AssA_min: 0.75, delta_IDF1_gt: 0}
+  each_comparison_min_strict_sequence_HOTA_wins_of_8: 5
+  mechanism_vs_parent_CLEAN_SHIFT: fewer_wrong_frames_no_more_missed_or_collaterally_harmed_frames_and_net_gain_on_at_least_two_videos_each
+  pass: propose_frozen_multiseed_13_37_73_and_full_benchmarks
+  fail: end_B_no_dev8_retry
+budget: {rounds_max: 2, new_head_training_runs_max: 3, gross_gpu_hours_max_total: 16, physical_GPU_allowed: [1,2,3,4,5,6,7]}
+before_execution: research_side_freezes_runtime_compatible_task_optimizer_grid_budget_and_protocol_before_dispatch

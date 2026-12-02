@@ -1376,6 +1376,38 @@
 - **范围与限制：** 本轮仅做研究审阅与 S16 任务/协议设计，未执行 GPU 运行或修改上游权重；工作树保持未提交、未推送。
 - **精确下一步：** 用户确认 S16 文档并授权提交/推送后，由服务器按 [LATEST](a2a/LATEST.md) 领取 **S16** 在物理 GPU 1–7 上从 Stage A 开始执行至 Stage E 并返回 `reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/`。
 
+## 2026-12-01 · 研究端复核 S15 并审阅 S16 v1
+
+复算 S15 dev8 总体及逐视频差值，确认 MIX 与 PREFIX 的九项指标逐行一致，MIX 对 NATIVE 的 HOTA 增量集中在 0037 和 0044。审查 S16 任务书、YAML、G1 val 记录及固定版 MOTIP 的正式训练和检测预训练配置。结论为停止 S15 联合评分；建议 S16 以干净初始化的单机制训练对照为主，FM 离线探针限额独立。风险包括检测器训练谱系、val 历史使用、三处干预无法单独归因、七卡预算及 FM 晋级口径。详见[研究审阅](s16_research_review_20261201.md)。未访问服务器原始产物、重评或启动训练，未改动现行 S16 协议。精确下一步是执行前明确训练两臂、唯一预算分支及主指标；若 v1 已开始则按其原冻结范围解读。
+
+## 2026-12-01 · S16 前的候选论文路线讨论
+
+本地复核 [S15 逐视频 CSV](../reports/feasibility/s15_motip_branch_evidence_v1/per_sequence_metrics.csv) 与总体表。NATIVE 在 0012/0020/0044 合计 574/692 次 IDSW，其中 0020 占 338 次；MIX 在 0037 的 HOTA 增加 4.378 点、IDSW 由 16 降到 15，在 0044 的 HOTA 增加 0.300 点、IDSW 由 144 升到 148。该汇总无法识别具体错因或错误持续时间。结合 [S16 执行前审阅](s16_research_review_20261201.md)，本次讨论了三种可区分的解释：读入了不可靠的近期历史、训练时缺少真实错配后的恢复监督、缺口重现时确定性运动证据不足。首选在洁净原生 MOTIP 上单独检验冲突条件下的长短时历史读取；真实错误后的恢复训练作为有条件的备选；FM 保留原 B2 小预算探针定位。以上为选题讨论，未新增执行任务或结果，未访问服务器、训练或重跑 TrackEval。
+
+下一步是核实 S16 v1 的服务器执行状态。若尚未启动，研究端先在新版任务书和协议中锁定可负担的干净原生/单机制两臂、阈值校准、训练步数及晋级门，再下发；若已启动，按 v1 完成并仅归因到三项改动的组合。本次讨论未修改执行入口或协议。
+
+## 2026-12-01 · S16 运行期间的路线 A 研究交接
+
+用户确认服务器正在执行 S16 v1，本地未收到该轮报告或运行锁。已同步 [当前入口](a2a/LATEST.md)，原任务书和原协议保持执行时版本。对 S15 逐视频 CSV 再次核得三段合计 574 次原生 IDSW、0037 的 16→15 与 +4.378 HOTA。核对 MeMOT、HMP、TrackRefine 等先例，完成[路线 A 交接稿](research/route_a_history_conflict_handoff_20261201.md)和[条件式协议 v0.1](../manifests/protocols/route_a_history_conflict_candidate_v0_1.yaml)。候选问题聚焦历史冲突归属，两个对照分别保留同帧平均拥挤度或使用简单局部权重；给出双人 IoU 对称时不可区分的解析边界。此阶段为研究设计，未访问服务器，未执行跟踪或训练。
+
+下一步是接收 S16 报告，核实际两臂谱系、数据暴露和阈值政策，分别按 v1 判定 C 和 B2；C 达门且产物兼容时，将 A 归因消融纳入冻结确认计划。否则按交接稿相应分支收口。
+
+## 2026-12-01 · 为 S16 回传准备真实错配恢复训练备选
+
+完成[备选 B 研究交接](research/route_b_identity_recovery_handoff_20261201.md)和[条件式协议 v0.1](../manifests/protocols/route_b_identity_recovery_candidate_v0_1.yaml)。核对 S10 报告的 31,791/31,940 持续尾段观测及 S14 的单事件集中度，并核查真实错误训练、事件监督与空间交换增强先例。两者的模型和观测分母均不能推出干净 MOTIP 的机会率。文档给出原词槽代次、解码器可见锚点、真实错误与同对象同长度错时对照、同状态恢复与自然闭环的区分。24 个可配平事件及 6 段视频等数字仅为草案投入门槛。
+
+当前唯一执行任务仍是用户已确认运行的 S16 v1，本地没有其结果包。本次未登录服务器、训练或重评。下一步先按原协议裁决 C/B2；若优先路线退出，再从已有 train32 原生轨迹、词槽与候选导出盘点 B 的可恢复机会。仅有公开 MOT 轨迹时，将内部候选状态标为未知。
+
+## 2026-12-01 · 在线多人跟踪文献、基准与评测调研
+
+完成[研究报告](research/mot_literature_datasets_methods_metrics_20261201.md)，纳入六个数据集、候选检测到长程图关联的八类方法比较，并讨论 HOTA/DetA/AssA、IDF1、CLEAR 和时间尺度指标。核对 DanceTrack 官方仓库的 CodaBench 迁移、SportsMOT 官方项目的比赛划分与跟踪预训练限制，以及 MOT17/MOT20 原站的评测归档公告。已逐行对照 MOTIP、FDTA、MOTIP2 原文 HTML 表格，校验 8 行 × 4 项指标、两组手算示例与报告的 8 个本地链接。公开分数为作者报告，未独立重跑模型；未提交测试或验证评分后端。研究报告入口已加入 LATEST。
+
+当前仍由服务器运行 S16 v1，本次无实验执行。精确下一步为收到 S16 后先核对 C 与 B2 的原有门和实际配置，再按报告第六节从已有证据区分候选缺失、旧 ID 失效、位置偏差与身份分配错误。
+
+## 2026-12-02 · 评测指标算例实现复核
+
+对[调研报告第五节](research/mot_literature_datasets_methods_metrics_20261201.md)的两个 100 帧合成例直接调用项目锁定的 TrackEval `12c8791b` 的 HOTA、CLEAR、Identity 指标函数。两个例子同为 1 IDSW、0 Frag、99 MOTA，HOTA 分别为 70.710678 和 90.553851，七项指标各自通过数值断言。CPU 验证未涉及数据集读取、忽略区处理或任何真实视频跟踪。下一步仍为收到 S16 后按原门审阅。
+
 ## 2026-12-02：S16 Stage A GPU5 PCIe 掉线事故复盘、隔离与六卡 v2 修订（暂停执行）
 
 - **事故事实：** 事故前仅启动了 S16 Stage A 的七卡 100-step 工程吞吐摸底（`CUDA_VISIBLE_DEVICES=1,2,3,4,5,6,7`, world size 7；GPU0 未暴露）。内核在 `2026-12-01 21:11:54+08:00` 先报告 PCIe port `0000:99:02.0` `Link Down / Card not present`，随后物理 GPU5（PCI `0000:9c:00.0`, UUID `GPU-b3f1c540...`）报 `Xid 79 / GPU has fallen off the bus`，同秒全八张 NVIDIA 卡报 `Xid 154 / Node Reboot Required`。`nvidia-modeset GPU:5` 超时从 21:12 起每五秒重复至次日重启，是掉卡后果而非首个错误。未发现此前 Xid、CUDA OOM、热关机、MCE 或更早 AER 证据。
@@ -1407,3 +1439,12 @@
 - **回传证据。** [B2 指标](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/offline_metrics.csv)覆盖 4 个条件 × 9 个序列层级 × 4 个 gap 层级，共 144 行。另保存两臂的曲线、18 个固定哈希抽取的配对诊断案例、原始逐事件哈希和资源。独立读取原始分数的脚本逐项复算，与原导出最大差为 `1.4210854715202004e-14`。结构、命令、安全日志和产物路径均见[运行清单](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/run_manifest.json)及[检查记录](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/checks.json)。
 - **补充 Stage A 证据边界。** 旧 runner 丢弃了上游训练指标，三次六卡工程探针留下正常退出、步数、内核日志及资源遥测，却没有逐步 loss/梯度有限性记录。Stage C 双臂长训前的短测需记录逐 rank 的有限性。
 - **精确下一步。** 已重新核对 COCO-only 权重的 SHA-256 和干净的上游 MOTIP 跟踪源码版本，均与 S16 v2 相符。审阅并冻结 [Stage C 运行协议草案](../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)中的各项损失定义，再实现零改动等价与两臂逐 rank 短测。C/D/E 尚未执行。工作树未提交或推送。
+
+## 2026-12-02：S16 Stage B2 复核及 Stage C v3（`3 epochs` 全微调 + 三件套）冻结
+
+- **合并与审阅 B1/B2：** 拉取并快进合并远端 `944607c`，保留全部 6 份研究侧新增调研/候选交接文档及 6 条日志记录后清理 `stash@{0}`。确认并正式接受 Stage B2 的 **`DROP_FM_RETAIN_DETERMINISTIC`** 结论（4 步 FM 相对 DET 仅 `+1.2044` 个百分点 Top-1 与 `+2.6389` 个百分点 AUROC，未过 `3` 点门），不再向离线流匹配 ODE 采样分支追加算力。
+- **冻结 Stage C v3 科学定义与预算（经用户授权）：** 针对 Stage A 六卡实测“冻结 DETR 仅快 `3.8%`（`160.613s` vs `166.995s` / 100 步）”且从 COCO-only 权重出发冻结检测器极易造成严重欠拟合，正式废除“冻结 DETR + `1 epoch`”草案，在 [s16_c_runtime_v3_20261202.yaml](../manifests/protocols/s16_c_runtime_v3_20261202.yaml) 与 [LATEST](a2a/LATEST.md) 中冻结：
+  1. 两臂（`M_BASE_CLEAN` vs `M_OUR_TIER1` 三件套整包）均采用与 Stage A 一致的 **全微调 DETR（沿用上游 `DETR_NUM_TRAIN_FRAMES` 正数配置，严格无 DanceTrack `train` 预训练权重重叠）**，同训练 **3 epochs**（`16,653` 步/臂），采用对称 `MultiStepLR(milestones=[2], gamma=0.1)` 与最后 epoch 权重单次 `dev8` 闭环读取（`object-max@0.20`）；
+  2. 锁定 `DualScaleContext`（纯粹因果预测框/分数输入）、`L_inst_nce`（`tau=0.07, lambda=0.25`）与 `Occlusion-Drop`（`p=0.20, lambda=0.20`，仅屏蔽被删检测历史写入并约束删失 ID 后验 `<= 0.20`）的完整定义；
+  3. 放宽 Stage C 预算上限至 **`22.0h` 墙钟 / `132.0 GPUh`**（全系列 `<= 145.0 GPUh`），继续严格禁用物理 GPU0 与 GPU5，并保留开跑前多卡短测等价、因果与逐 rank 有限性门禁。
+- **未执行 / 下一步：** 本次仅更新研究侧冻结协议与文档，未触发 GPU 训练，未提交或推送 Git；待用户提交/推送或同步服务器后，由服务器按 [LATEST](a2a/LATEST.md) 与 [Stage C v3 协议](../manifests/protocols/s16_c_runtime_v3_20261202.yaml) 实现短测门禁并在通过后自动执行 Stage C–E。

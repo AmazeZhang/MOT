@@ -1,7 +1,7 @@
 # S16：MOTIP 洁净多卡可训练基线、抗遮挡双尺度上下文与交互 DiT/流匹配探针
 
-> 状态：**Stage A 硬件探针与 B1/B2 已完成，Stage C 等待冻结科学定义。** 当前进度统一见 [LATEST](LATEST.md)。
-> 当前协议：[v2 · GPU5 隔离六卡修订](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml)；历史协议：[v1 · 事故前设计](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)。
+> 状态：**Stage A 硬件探针与 B1/B2 已完成（`DROP_FM_RETAIN_DETERMINISTIC`）；Stage C 已冻结为 v3 运行协议（`3 epochs` 全微调 + 三件套整包），等待服务器实现并通过短测验收后自动跑完 Stage C–E。** 当前进度统一见 [LATEST](LATEST.md)。
+> 当前冻结协议：[v3 · Stage C 运行冻结协议](../../manifests/protocols/s16_c_runtime_v3_20261202.yaml)（替代 [Stage C 草案](../../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)）；基础硬件与 B1/B2 协议：[v2 · GPU5 隔离六卡修订](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml)；历史协议：[v1 · 事故前设计](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)。
 > 硬件注意事项：[GPU5 PCIe Link Down / Xid 79 事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。
 > 前置权威报告：[S14 报告](../../reports/feasibility/s14_online_id_recovery_v1/README.md)、[S15 报告](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md)。
 > 规范依据：[AGENTS.md](../../AGENTS.md)、[研究端任务规范](../experiment_task_contract.md)、[任务书模板](../templates/server_experiment_task.md)、[服务器报告规范](../experiment_reporting.md)。
@@ -59,8 +59,9 @@
        - **② `L_inst_nce`（近邻同装难负例实例对比损失）：** 对送入 `TrajectoryModeling` 前的同帧检测特征（或 ID token 投影头特征），仅在含 `IoU >= 0.15` 空间邻近或同帧 Top-4 近邻不同 GT ID 的样本上计算带温度（$\tau=0.07$）实例对比 InfoNCE 损失（权重 $\lambda_{\text{nce}} = 0.25$），显式拉开同款服饰邻近个体嵌入；
        - **③ `Occlusion-Drop Newborn/Suppress`（遮挡缺检抑制监督）：** 在训练序列采样帧中，对存在 `IoU >= 0.25` 空间重叠干扰者的轨迹以 $p_{\text{occ}}=0.20$ 随机移除其真值目标检测（保留同帧重叠干扰检测），并监督 `IDDecoder` 对这些重叠干扰检测输出该失去目标之 `ID word` 的概率不超过拒识边界（以交叉熵/Hinge 联合引导识别为邻者或 `newborn`，权重 $\lambda_{\text{occ}} = 0.20$）。
 
-- **实现责任与 Stage A 必须锁定的待解析项：**
-  - Stage C 的 InfoNCE 历史正样本、冻结 DETR 后参与跟踪的可训练投影、遮挡拒识概率上限及近端窗口写为[待确认的运行协议](../../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)。这些定义直接改变训练目标，须在主对照开跑前冻结。
+- **Stage C v3 冻结执行修订（2026-12-02 23:40 经用户授权生效）：**
+  - Stage A 六卡实测“冻结 DETR（`160.613s/100步`）仅比全微调（`166.995s/100步`）快 `3.8%`”，从 COCO-only 权重起步冻结 DETR 加 `1 epoch` 将导致严重欠拟合。因此 Stage C 正式按 [s16_c_runtime_v3_20261202.yaml](../../manifests/protocols/s16_c_runtime_v3_20261202.yaml) 冻结执行：两臂均 **全微调 DETR（沿用上游 `DETR_NUM_TRAIN_FRAMES` 正数默认）**、对称训练 **`3 epochs`**（`16,653` 步/臂，`MultiStepLR(milestones=[2], gamma=0.1)`）、取 epoch 3 最终权重按 `object-max@0.20` 单次闭环评估 `dev8`，并按已冻结的 `DualScaleContext` + `L_inst_nce` + `Occlusion-Drop` 完整实现通过短测验收门禁（同源参数一致、开关关闭等价、纯因果无 GT 泄漏、梯度到达可训头/投影、6 卡逐 rank 有限性 + 零 GPU 错误）后自动连续完成 Stage C–E。
+  - 原先 Stage A 时的临时预算降级条文保留作历史审阅记录，Stage C 现以 `v3` 冻结协议及下述新预算为准。
   - 本地仅交付任务书与协议；服务器须在 Stage A 读取 `/media/imc/data/mot-data/third_party/MOTIP`（`ffc0e905`）的 `configs/r50_deformable_detr_motip_dancetrack.yaml`、`train.py`、`submit_and_evaluate.py`、`data/dancetrack.py`（确认其如何读取序列列表）、`models/motip/` 及本地 weights 目录，核清并写入 `source_audit.json`：
     1. COCO-only 权重已核实并下载；事故前七卡吞吐结果无效。用户批准后须重新测六卡 DDP 耗时、显存、温度与功耗，且保存前后内核 Xid/PCIe 错误增量；
     2. **预写算力自适应降级预案（防 Stage C 超时超预算）：** 先执行六卡 10-step 满载 smoke；零新 Xid/Link Down/掉卡且训练有限，才执行六卡 100-step 摸底并投影完整 `motion_train32` epoch。若官方全微调双臂总计 `> 8.0` 墙钟小时（或 `> 55` 总 GPU 卡时），两臂同步冻结 DETR 或同步缩短 epoch；不得沿用事故前七卡投影，且两臂严格同 world size、初始化、步数与样本暴露。
@@ -82,7 +83,7 @@
   - Stage C 6 卡 DDP 可训练主对比：`2` 次完整训练（`M_BASE_CLEAN` vs `M_OUR_TIER1`，`seed=13`）+ `2` 组 `dev8` 闭环评测（`16` 逐视频行）。
 - **预算与安全约束（6 张暂时允许的 RTX 4090）：**
   - 唯一多卡 allowlist：`CUDA_VISIBLE_DEVICES=1,2,3,4,6,7`；**物理 GPU0 与 GPU5 禁用**。应用隔离不能代替 GPU5 的 BIOS/物理隔离，硬件排查属管理员责任。
-  - 预算上限仍为总毛 GPU 卡时 `≤ 70.0` GPUh，并计入事故 attempt 已知下界 `0.334 GPUh`（剩余额度上界 `69.666 GPUh`）；A（含事故）`≤ 2h`、B1 `≤ 2h`、B2 `≤ 6h`、C `≤ 58h`、D/E `≤ 2h`。重新授权后的主动墙钟 `≤ 24` 小时；新增数据盘存储 `≤ 45 GiB`（保留 `≥ 50 GiB` 空闲）。
+  - 预算上限（按 Stage C v3 用户批准修订）：Stage C 放宽至墙钟 `≤ 22.0h` / 卡时 `≤ 132.0 GPUh`（两臂 `3 epochs` 全微调投影约 `15.45h / 92.70 GPUh`，预留额外模块与评测余量）；S16 全系列总毛卡时上限同步放宽至 **`≤ 145.0 GPUh`**（含 A/B1/B2 已花费约 `1.4 GPUh` 与事故下界 `0.334 GPUh`），D/E `≤ 2h`；新增数据盘存储 `≤ 45 GiB`（保留 `≥ 50 GiB` 空闲）。
   - 每项工程阻断最多 `2` 次兼容性修复，保留完整失败 attempt 目录。
 
 ## 回传和停止点
