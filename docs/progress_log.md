@@ -1375,3 +1375,35 @@
   3. **S16 核心三阶段规划：** ① **Stage B1** 建立官方 MOTIP 在未见过官方 `DanceTrack val`（25 段, 25,508 帧）的基准与 `newborn` 断片/在场互换错因比例；② **Stage B2（Tier 3）** 在 `gap ∈ [2,15]` 多智能体交互遮挡缺口上严格对比同构 `FM_INTERACT`（DiT + 流匹配）与确定性 `DET_INTERACT`（禁 GT 选样），给出明确去留证据；③ **Stage C（Tier 1）** 严格禁止加载 `train`/`dev8` 预训练 MOTIP 权重，仅从无泄漏 COCO Deformable-DETR 起步，7 卡 DDP 在 `motion_train32` 对称训练原版 **`M_BASE_CLEAN`** 与 **`M_OUR_TIER1`**（`DualScaleContext` 冲突门控双尺度上下文 + `L_inst_nce` 近邻同装实例对比 + `p_occ_drop` 遮挡删框拒绝），设立 `dev8` `HOTA >= +1.5 / AssA >= +2.0 / 密集三段 IDSW -15%` 晋级门槛，过门即入 S17 多 seed 与官方全量 `val`/`test` + `SportsMOT`。
 - **范围与限制：** 本轮仅做研究审阅与 S16 任务/协议设计，未执行 GPU 运行或修改上游权重；工作树保持未提交、未推送。
 - **精确下一步：** 用户确认 S16 文档并授权提交/推送后，由服务器按 [LATEST](a2a/LATEST.md) 领取 **S16** 在物理 GPU 1–7 上从 Stage A 开始执行至 Stage E 并返回 `reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/`。
+
+## 2026-12-02：S16 Stage A GPU5 PCIe 掉线事故复盘、隔离与六卡 v2 修订（暂停执行）
+
+- **事故事实：** 事故前仅启动了 S16 Stage A 的七卡 100-step 工程吞吐摸底（`CUDA_VISIBLE_DEVICES=1,2,3,4,5,6,7`, world size 7；GPU0 未暴露）。内核在 `2026-12-01 21:11:54+08:00` 先报告 PCIe port `0000:99:02.0` `Link Down / Card not present`，随后物理 GPU5（PCI `0000:9c:00.0`, UUID `GPU-b3f1c540...`）报 `Xid 79 / GPU has fallen off the bus`，同秒全八张 NVIDIA 卡报 `Xid 154 / Node Reboot Required`。`nvidia-modeset GPU:5` 超时从 21:12 起每五秒重复至次日重启，是掉卡后果而非首个错误。未发现此前 Xid、CUDA OOM、热关机、MCE 或更早 AER 证据。
+- **结果与范围：** 100-step 命令虽打印约 `171.566s` 的 nominal completion，但故障发生在完成边界，故 `s16_a_ddp100_v1` 标记为 `INVALID_HARDWARE_CONTAMINATED_ENGINEERING_PROBE`，其吞吐投影不得使用，也不是科研结果。已知训练循环下界约 `0.334 GPUh` 仍计入资源。S16 B1/B2/C/D/E 均未开始；没有 HOTA/AssA/IDF1 新结果。
+- **隔离与科研调整：** 新增 [事故说明](incidents/GPU5_PCIE_LINK_LOSS_20261201.md)和 [S16 v2 协议](../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml)。物理 GPU0 与 GPU5 均禁用，临时 allowlist 固定为 `1,2,3,4,6,7`；科学问题、数据、对照、损失和晋级门不变，Stage C 改为两臂完全对称的六卡 DDP。事故前 v1 原样保留。临时 `run_s16_stage_a.py` 已同步去除 GPU5 并加入 `GPU_EXECUTION_PAUSED=True` 的前置硬守卫，在再次批准和 smoke 实现复核前，benchmark 子命令会在创建 CUDA 工作前拒绝执行。
+- **验证与限制：** 本轮只读核对 previous-boot journal、PCI/UUID 映射、进程状态和 Git 工作树；未启动 `nvidia-smi`、CUDA、GPU health probe，未挂载重启后缺失的 `/media/imc/data`，也未做 BMC/SEL、功耗/温度、riser/slot 或实体硬件诊断。当前只能高置信度定位 GPU5 PCIe 链路掉线这一直接原因，不能区分卡本体、slot/riser/switch、供电瞬态或驱动缺陷。
+- **事故复盘时的停止点。** 当时待用户再次批准六卡安全探针。后续批准和执行记录见下一节。
+
+## 2026-12-02：S16 v2 六卡 Stage A 安全 smoke 与运行时配方锁完成
+
+- **授权与每次运行前检查：** 用户于 `2026-12-02T17:40:47+08:00` 批准在排除 GPU5 后使用六卡继续。入口改为固定 UUID 白名单，仅允许物理 GPU `1/2/3/4/6/7`（逻辑 `cuda:0..5` 同序映射）；每个 attempt 前后均核对 `/proc` 的 physical-index/PCI/UUID 映射、仅对允许 UUID 做定向 NVML 查询、确认无计算进程，并保存当前 boot 内核 Xid/PCIe/modeset 错误差分。GPU0/GPU5 从未进入 CUDA 可见列表。
+- **完成的工程 attempts：** `s16_a_ddp10_sixgpu_v1`（10 步，`22.305773s`）、`s16_a_ddp100_sixgpu_full_v1`（全微调 100 步，`166.994781s`）、`s16_a_ddp100_sixgpu_frozen_detr_v1`（`DETR_NUM_TRAIN_FRAMES=0` 且 DETR 参数冻结，100 步，`160.613205s`）均 6/6 ranks 正常退出。三次 postflight 均为 `PASS`、新增 Xid/Link Down/Card not present/modeset 错误均为 `0`，结束后六卡恢复空闲。遥测最高温度 `66°C`、最高功率 `329.55W`；NVML 观测最高占用 `23,801 MiB`，PyTorch rank 峰值分配最高 `15,209.82 MiB`。
+- **配方与预算决定：** 全微调 10 epoch 双臂线性投影约 `51.495` 墙钟小时 / `308.968 GPUh`；冻结 DETR 仍约 `49.527` 小时 / `297.161 GPUh`。依预写 `8h / 55 GPUh` 门，Stage C 锁定为两臂均冻结 DETR、各 `1 epoch`（投影约 `4.953h / 29.716 GPUh`）。该缩短配方只保证预算对称，不保证充分收敛，最终不得把潜在欠拟合解释成方法机制失败。三个有效六卡 attempt 合计 `0.583190 GPUh`，连同事故 attempt 下界累计 Stage A `0.916789 GPUh <= 2.0 GPUh`；当前运行目录约 `400 KiB`。
+- **验证证据与限制：** `tests/test_s16_stage_a.py` `5 passed`，协议 YAML 解析与 `git diff --check` 通过；原始 summary/preflight/postflight 位于 `/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/`。10-step summary 内旧版脚本给出的 10-epoch外推字段不具权威性（启动/预热占比过高），已保留原 attempt 并在后续源码修正为 `safety_smoke_only`，未覆盖旧证据。首次运行补齐了标准 ResNet-50 ImageNet 缓存 `resnet50-0676ba61.pth`（约 97.8 MiB）。没有进行 BMC/物理硬件修复，因此 GPU5 仍可能在驱动层自发故障；应用白名单只能防实验误用，不能提供电气隔离保证。
+- **精确下一步：** 进入 S16 Stage B1：实现并执行官方 MOTIP 在完整 DanceTrack `val` 25 段上的 `object-max@0.2` 与 `Hungarian@0.3` 两条件闭环评测及错因导出；每个 GPU attempt 继续使用同一映射/空闲/内核前后门。未执行 commit/push。
+
+## 2026-12-02：S16 Stage B1 完整 DanceTrack val 官方基线与 CLEAR 事件分解完成
+
+- **执行与安全：** 新增 `scripts/run_s16_b1.py` 与 `tests/test_s16_b1.py`，复用已验 S15 MOTIP 推理原语但将路径、官方权重和安全守卫绑定至 S16 `val25`。`s16_b1_val_cache_v1` 在物理 GPU1 UUID 上缓存 25 段/25,508 帧（`1083.453s`，峰值 `1,365 MiB`，缓存 `257,908,926 bytes`）；`s16_b1_val_tracking_v1` 复用同一缓存完成两个冻结条件共 50 个序列输出（`665.867s`，峰值 `745 MiB`）。两次运行前后完整允许卡映射/空闲检查均通过，GPU0/GPU5 未暴露，新增 Xid/PCIe/modeset 错误均为 `0`；B1 合计 `0.485922 GPUh <= 2h`。
+- **官方 TrackEval 结果（`COMBINED_SEQ`, 0–100 points）：** `VAL_HUNGARIAN_030` 为 HOTA `64.520341157913` / DetA `75.529789924622` / AssA `55.372500419617` / IDF1 `69.753933841686` / MOTA `85.550837671221` / IDSW `2752` / FP `10455` / FN `19325` / Frag `4256`；`VAL_OFFICIAL_OBJMAX_020` 为 `64.485025405884 / 75.480413436890 / 55.348539352417 / 69.462958012587 / 85.554835041839 / 2795 / 10425 / 19303 / 4270`。两组均覆盖 25/25 序列与全部 25,508 帧，零训练、零 GT 推理输入。
+- **完整 CLEAR@IoU0.5 事件普查：** 逐帧严格复现 TrackEval 的连续优先 Hungarian 匹配，逐序列和总体 IDSW 与官方结果完全相等。Hungarian 的 `2752` 次 IDSW 中 `1107`（`40.23%`）发生在至少一帧未匹配后的重获，`1645`（`59.77%`）为连续帧在场切换，`892`（`32.41%`）切到该帧首次出现的 tracker ID，`1752`（`63.66%`）伴当前 GT 与另一 GT 的 IoU≥0.30；另有 `4256` 次全部重获事件，其中 `1107` 次改变 tracker ID。该分解是离线描述，GT 不进入推理。
+- **报告与验证：** 已导出 [S16 A+B1 部分报告](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md)：`aggregate_metrics.csv` 2 行、`per_sequence_metrics.csv` 50 行、完整诊断与服务器事件哈希；官方 detailed CSV 共 `468` 个值交叉核对最大浮点差 `2.873e-06` points、计数零差异。B2/C/D/E 尚未运行，系列状态保持 `PARTIAL`。
+- **精确下一步：** 按冻结协议实现并执行 B2：`train32 -> dev8` 的 `CONST_VEL`、同构 `DET_INTERACT` 与 `FM_INTERACT`（2/4 Euler、K=8、禁止 GT 选样）分层遮挡缺口探针；不因 B1 的 Hungarian 略优结果改动 B2 设计。未执行 commit/push。
+
+## 2026-12-02：S16 Stage B2 按固定 GPU1 UUID 完成离线探针
+
+- **运行与安全验证。** CPU 构建 `s16_b2_dataset_v1`，按协议生成 train32 的 24,576 个窗口及 dev8 的 9,216 个窗口。DET / FM 共用样本与 1,289,796 参数结构，各执行 40 epoch、7,680 次优化更新，均记录零非有限步。两次训练与一次评估均使用物理 GPU1 的固定 UUID，各自保存启动前和退出后的 PCI/UUID/占用检查。三次退出正常，内核监控均未发现新增 Xid、GPU PCIe Link Down 或掉卡。GPU0 和 GPU5 未参与 CUDA。
+- **运行中落实的设计。** B2 开跑前将共享模型宽度调至任务原定容量带，待匹配的终点框只用于评估和训练标签。开发样本只有 4 个自然断标窗口，其余为人为遮蔽下的真实框轨迹。窗口可能重叠，邻居用 GT 轨迹整理。当前结果只能解释这一套离线输入和样本选择。详见[运行协议](../manifests/protocols/s16_b2_interaction_dit_fm_runtime_20261202.yaml)。
+- **回传证据。** [B2 指标](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/offline_metrics.csv)覆盖 4 个条件 × 9 个序列层级 × 4 个 gap 层级，共 144 行。另保存两臂的曲线、18 个固定哈希抽取的配对诊断案例、原始逐事件哈希和资源。独立读取原始分数的脚本逐项复算，与原导出最大差为 `1.4210854715202004e-14`。结构、命令、安全日志和产物路径均见[运行清单](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/run_manifest.json)及[检查记录](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/checks.json)。
+- **补充 Stage A 证据边界。** 旧 runner 丢弃了上游训练指标，三次六卡工程探针留下正常退出、步数、内核日志及资源遥测，却没有逐步 loss/梯度有限性记录。Stage C 双臂长训前的短测需记录逐 rank 的有限性。
+- **精确下一步。** 已重新核对 COCO-only 权重的 SHA-256 和干净的上游 MOTIP 跟踪源码版本，均与 S16 v2 相符。审阅并冻结 [Stage C 运行协议草案](../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)中的各项损失定义，再实现零改动等价与两臂逐 rank 短测。C/D/E 尚未执行。工作树未提交或推送。

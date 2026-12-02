@@ -1,0 +1,221 @@
+{
+  "files": [
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "b2/cases.jsonl",
+      "bytes": 14439,
+      "sha256": "f52a933adc07229db814bce4ce83494f465b03f8aadcf80e4d3212807da526eb",
+      "role": "cases"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "b2/checks.json",
+      "bytes": 925,
+      "sha256": "5a246a7e70aa321239c4803998eb567e56979779c70ecefb51b2e13da48acf16",
+      "role": "checks"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "b2/learning_curves.csv",
+      "bytes": 11375,
+      "sha256": "e27bdb312ad00425255141e49c13dcd961986629ef91ce14712cf980fcc6896f",
+      "role": "learning_curves"
+    },
+    {
+      "artifact_id": "offline_metrics",
+      "location": "git",
+      "path": "b2/offline_metrics.csv",
+      "bytes": 20594,
+      "sha256": "1ee5ace22f9f6964d9d43b87a93cd33ace28f64d386e4f7703af83ad3ece5ce6",
+      "role": "offline_metrics"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "b2/run_manifest.json",
+      "bytes": 15965,
+      "sha256": "a408e484ce5f05981a5bf3b67e0d1e4ec4507a4e3a0bfbcd437182a31696d835",
+      "role": "run_manifest"
+    },
+    {
+      "artifact_id": "b2_dataset",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_dataset_v1/summary.json",
+      "bytes": 10059,
+      "sha256": "0de23830fdee00b1b5cab10215a6ef4a6a649c763fa911ec46c89ca035127733",
+      "role": "b2_dataset"
+    },
+    {
+      "artifact_id": "b2_eval",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_eval_v1/summary.json",
+      "bytes": 7827,
+      "sha256": "1660d031662aa34a71726c81e9dd020e12193f5d17d9a9230013df1bf3c8f4ab",
+      "role": "b2_eval"
+    },
+    {
+      "artifact_id": "b2_per_event",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_eval_v1/per_event.jsonl",
+      "bytes": 11014174,
+      "sha256": "b17fe2e481c4f5f4f15a7be62248cca0f9b459af511be16d0a036714e6bdaa57",
+      "role": "b2_per_event"
+    },
+    {
+      "artifact_id": "s16_b2_det_seed13_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_det_seed13_v1.before.json",
+      "bytes": 4632,
+      "sha256": "3741e9f4c4014efb4b84c7281a06788df69b4b559cf5cce772ce107cf0875f1c",
+      "role": "s16_b2_det_seed13_v1_before"
+    },
+    {
+      "artifact_id": "s16_b2_det_seed13_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_det_seed13_v1.after.json",
+      "bytes": 3765,
+      "sha256": "81661c430c7750da4c1b9c79247b26ba0d486cc3e1d8a9bb90a30e83d0e40f62",
+      "role": "s16_b2_det_seed13_v1_after"
+    },
+    {
+      "artifact_id": "s16_b2_det_seed13_v1_guard",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_b2_det_seed13_v1/result.json",
+      "bytes": 700,
+      "sha256": "e24ce210ac834d68ef203617d711be4151d381dea776d89f615181a119116d0d",
+      "role": "s16_b2_det_seed13_v1_guard"
+    },
+    {
+      "artifact_id": "s16_b2_det_seed13_v1_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_det_seed13_v1/summary.json",
+      "bytes": 6879,
+      "sha256": "0f6b836a18770441324383696f368e1c976b7fdaeecae45437b0f5a1fed89418",
+      "role": "s16_b2_det_seed13_v1_summary"
+    },
+    {
+      "artifact_id": "s16_b2_det_seed13_v1_checkpoint",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_det_seed13_v1/last.pt",
+      "bytes": 5180088,
+      "sha256": "231bcaee3c7c23d766cae2acb6f2303dfca33087e424f5ec3ef1960a8dcf5e0a",
+      "role": "s16_b2_det_seed13_v1_checkpoint"
+    },
+    {
+      "artifact_id": "s16_b2_fm_seed13_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_fm_seed13_v1.before.json",
+      "bytes": 4631,
+      "sha256": "cf22457c9386354530d9a1426a9415a0d721d259808dab8289cdd14c61ad5d92",
+      "role": "s16_b2_fm_seed13_v1_before"
+    },
+    {
+      "artifact_id": "s16_b2_fm_seed13_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_fm_seed13_v1.after.json",
+      "bytes": 3763,
+      "sha256": "c89388bf8d4b52614c13dd1027481444bf1db2c95733765d973b5ebfcd03d391",
+      "role": "s16_b2_fm_seed13_v1_after"
+    },
+    {
+      "artifact_id": "s16_b2_fm_seed13_v1_guard",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_b2_fm_seed13_v1/result.json",
+      "bytes": 696,
+      "sha256": "be8b0769e190af6549f27c9930598ca2c56d3bee382556eb2a87809ea0b18243",
+      "role": "s16_b2_fm_seed13_v1_guard"
+    },
+    {
+      "artifact_id": "s16_b2_fm_seed13_v1_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_fm_seed13_v1/summary.json",
+      "bytes": 6864,
+      "sha256": "b2e08a6eb175f3217c1b51cf671f98cffc7805d2ec3a40ad168d7e8d4e5f9709",
+      "role": "s16_b2_fm_seed13_v1_summary"
+    },
+    {
+      "artifact_id": "s16_b2_fm_seed13_v1_checkpoint",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_fm_seed13_v1/last.pt",
+      "bytes": 5180088,
+      "sha256": "fc5c9fe80ba8abe54858e53cca75f09bdff432a807af1dd65affbb041c3b0a89",
+      "role": "s16_b2_fm_seed13_v1_checkpoint"
+    },
+    {
+      "artifact_id": "s16_b2_eval_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_eval_v1.before.json",
+      "bytes": 4626,
+      "sha256": "d5d97a66c1ac11c66fe1a2f7ae2b2ecaa957ab6023d3fce3747131317b68e702",
+      "role": "s16_b2_eval_v1_before"
+    },
+    {
+      "artifact_id": "s16_b2_eval_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/preflights/s16_b2_eval_v1.after.json",
+      "bytes": 3759,
+      "sha256": "75c6f2fa1cf25e248dd818624d407491e242a7df117a93aafabc774cdaeb9b67",
+      "role": "s16_b2_eval_v1_after"
+    },
+    {
+      "artifact_id": "s16_b2_eval_v1_guard",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_b2_eval_v1/result.json",
+      "bytes": 661,
+      "sha256": "33c8eae8e3cf59f68c5a1457da4cc4a9516bc5483faa6cb214d3123d75d3ba26",
+      "role": "s16_b2_eval_v1_guard"
+    },
+    {
+      "artifact_id": "s16_b2_eval_v1_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b2_eval_v1/summary.json",
+      "bytes": 7827,
+      "sha256": "1660d031662aa34a71726c81e9dd020e12193f5d17d9a9230013df1bf3c8f4ab",
+      "role": "s16_b2_eval_v1_summary"
+    },
+    {
+      "artifact_id": "exact_training_source",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_b2_det_seed13_v1/executed_source.py",
+      "bytes": 37567,
+      "sha256": "d1269a0820c0f8f83ac3834346e2744858467ff00fa6ea804b04d2e724006822",
+      "role": "exact_training_source"
+    },
+    {
+      "artifact_id": "b2_readme",
+      "location": "git",
+      "path": "b2/README.md",
+      "bytes": 2628,
+      "sha256": "dc1f0417e1f29d21fa8d7d87a33c177f901115a286912467b8e02b8eceebc64a",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "b2_EXPERIMENT_AUDIT_md",
+      "location": "git",
+      "path": "b2/EXPERIMENT_AUDIT.md",
+      "bytes": 1742,
+      "sha256": "9b49018bea17d3788491d5596c5b6e405f7e58f91b5394765233b3e29ff1de31",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "b2_EXPERIMENT_AUDIT_json",
+      "location": "git",
+      "path": "b2/EXPERIMENT_AUDIT.json",
+      "bytes": 1720,
+      "sha256": "5baeb025e3574377be2fd1f657479700cfcef00dec19e2ab5d5564786aee1a0d",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "b2_CLAIMS_FROM_RESULTS_md",
+      "location": "git",
+      "path": "b2/CLAIMS_FROM_RESULTS.md",
+      "bytes": 1548,
+      "sha256": "084b71482e0a4350934159f0ad82a037c10c1cc1019c1bbf95ecda1fd3efee4e",
+      "role": "report_bundle"
+    }
+  ],
+  "self_hash_excluded": true
+}

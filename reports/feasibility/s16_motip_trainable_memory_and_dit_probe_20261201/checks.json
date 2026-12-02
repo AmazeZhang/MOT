@@ -1,0 +1,66 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PARTIAL",
+  "executed_at": "2026-12-02T18:39:06.725604+08:00",
+  "reviewer_or_process": "scripts/export_s16_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "evidence": [
+        "aggregate_rows=2",
+        "per_sequence_rows=50"
+      ]
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "evidence": [
+        "2/2 conditions; 50/50 per-sequence rows; 25,508 frames each"
+      ]
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "evidence": [
+        {
+          "status": "PASS",
+          "values_compared": 468,
+          "max_float_difference_points": 2.8728485119700053e-06,
+          "count_mismatches": []
+        }
+      ]
+    },
+    {
+      "name": "clear_event_trace_matches_official_idsw",
+      "status": "PASS",
+      "evidence": [
+        "per-sequence checks executed during diagnose; combined checks repeated during export"
+      ]
+    },
+    {
+      "name": "gpu_mapping_and_kernel_postflight",
+      "status": "PASS",
+      "evidence": [
+        "five valid GPU attempts have PASS postflight and zero new kernel GPU errors"
+      ]
+    },
+    {
+      "name": "paired_comparison_compatibility",
+      "status": "PASS",
+      "evidence": [
+        "both B1 conditions reuse byte-identical detector cache and official weight"
+      ]
+    },
+    {
+      "name": "b2_c_d_e_completeness",
+      "status": "NOT_RUN",
+      "evidence": [
+        "series remains PARTIAL"
+      ]
+    }
+  ],
+  "limitations": [
+    "Report checks validate exported evidence but are not an independent experiment reproduction."
+  ]
+}

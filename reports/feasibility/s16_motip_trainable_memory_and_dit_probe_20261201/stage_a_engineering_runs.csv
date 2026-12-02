@@ -1,0 +1,4 @@
+run_id,role,status,physical_gpus,steps_per_rank,wall_seconds,gpu_device_hours,torch_peak_allocated_mib,nvml_peak_memory_used_mib,max_temperature_c,max_power_w,postflight_status,new_kernel_gpu_errors
+s16_a_ddp10_sixgpu_v1,10_step_safety_smoke,COMPLETED,1;2;3;4;6;7,10,22.30577278137207,0.03717628796895345,13155.640625,23245,55,294.67,PASS,0
+s16_a_ddp100_sixgpu_full_v1,100_step_full_finetune_runtime_probe,COMPLETED,1;2;3;4;6;7,100,166.99478149414062,0.2783246358235677,15209.8173828125,23801,66,329.55,PASS,0
+s16_a_ddp100_sixgpu_frozen_detr_v1,100_step_frozen_detr_runtime_probe,COMPLETED,1;2;3;4;6;7,100,160.6132049560547,0.2676886749267578,9502.0498046875,23799,66,307.77,PASS,0

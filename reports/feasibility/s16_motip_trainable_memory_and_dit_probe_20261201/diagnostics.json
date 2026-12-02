@@ -1,0 +1,557 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PARTIAL",
+  "comparison_type": "independent_closed_loop",
+  "unit_of_analysis": "official CLEAR@IoU0.5 identity switch and reacquisition event",
+  "definitions": {
+    "idsw": "Exact TrackEval CLEAR@IoU0.5 matching replay; event count is required to equal official per-sequence and COMBINED_SEQ IDSW.",
+    "after_unmatched_gap": "The GT had one or more intervening frames without a CLEAR match before returning with a different tracker ID.",
+    "consecutive_visible_switch": "The GT was CLEAR-matched in the immediately preceding frame and changes tracker ID now.",
+    "newborn_tracker_id": "The newly assigned tracker ID is first observed anywhere in this sequence on the switch/reacquisition frame.",
+    "heavy_gt_overlap_iou030": "The current GT box overlaps another current GT box at IoU >= 0.30; offline diagnostic only.",
+    "reacquisition": "Any GT that regains a CLEAR match after >=1 unmatched frame, regardless of whether its tracker ID changes."
+  },
+  "gt_role": "offline TrackEval matching and descriptive taxonomy only; GT never enters MOTIP inference or tracker decisions",
+  "conditions": {
+    "VAL_OFFICIAL_OBJMAX_020": {
+      "aggregate": {
+        "official_idsw": 2795,
+        "idsw_after_unmatched_gap": 1111,
+        "idsw_consecutive_visible": 1684,
+        "idsw_to_newborn_tracker_id": 874,
+        "idsw_heavy_gt_overlap_iou030": 1861,
+        "reacquisitions_after_unmatched_gap": 4270,
+        "reacquisitions_to_newborn_tracker_id": 223,
+        "reacquisitions_changing_tracker_id": 1111,
+        "reacquisition_count_crosscheck": 4270
+      },
+      "per_sequence": {
+        "dancetrack0004": {
+          "official_idsw": 29,
+          "idsw_after_unmatched_gap": 10,
+          "idsw_consecutive_visible": 19,
+          "idsw_to_newborn_tracker_id": 4,
+          "idsw_heavy_gt_overlap_iou030": 24,
+          "reacquisitions_after_unmatched_gap": 67,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 10
+        },
+        "dancetrack0005": {
+          "official_idsw": 9,
+          "idsw_after_unmatched_gap": 5,
+          "idsw_consecutive_visible": 4,
+          "idsw_to_newborn_tracker_id": 0,
+          "idsw_heavy_gt_overlap_iou030": 7,
+          "reacquisitions_after_unmatched_gap": 32,
+          "reacquisitions_to_newborn_tracker_id": 0,
+          "reacquisitions_changing_tracker_id": 5
+        },
+        "dancetrack0007": {
+          "official_idsw": 15,
+          "idsw_after_unmatched_gap": 6,
+          "idsw_consecutive_visible": 9,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 14,
+          "reacquisitions_after_unmatched_gap": 50,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 6
+        },
+        "dancetrack0010": {
+          "official_idsw": 10,
+          "idsw_after_unmatched_gap": 4,
+          "idsw_consecutive_visible": 6,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 6,
+          "reacquisitions_after_unmatched_gap": 41,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 4
+        },
+        "dancetrack0014": {
+          "official_idsw": 127,
+          "idsw_after_unmatched_gap": 62,
+          "idsw_consecutive_visible": 65,
+          "idsw_to_newborn_tracker_id": 43,
+          "idsw_heavy_gt_overlap_iou030": 109,
+          "reacquisitions_after_unmatched_gap": 223,
+          "reacquisitions_to_newborn_tracker_id": 15,
+          "reacquisitions_changing_tracker_id": 62
+        },
+        "dancetrack0018": {
+          "official_idsw": 13,
+          "idsw_after_unmatched_gap": 1,
+          "idsw_consecutive_visible": 12,
+          "idsw_to_newborn_tracker_id": 1,
+          "idsw_heavy_gt_overlap_iou030": 7,
+          "reacquisitions_after_unmatched_gap": 3,
+          "reacquisitions_to_newborn_tracker_id": 0,
+          "reacquisitions_changing_tracker_id": 1
+        },
+        "dancetrack0019": {
+          "official_idsw": 160,
+          "idsw_after_unmatched_gap": 48,
+          "idsw_consecutive_visible": 112,
+          "idsw_to_newborn_tracker_id": 30,
+          "idsw_heavy_gt_overlap_iou030": 115,
+          "reacquisitions_after_unmatched_gap": 160,
+          "reacquisitions_to_newborn_tracker_id": 10,
+          "reacquisitions_changing_tracker_id": 48
+        },
+        "dancetrack0025": {
+          "official_idsw": 16,
+          "idsw_after_unmatched_gap": 3,
+          "idsw_consecutive_visible": 13,
+          "idsw_to_newborn_tracker_id": 5,
+          "idsw_heavy_gt_overlap_iou030": 12,
+          "reacquisitions_after_unmatched_gap": 112,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 3
+        },
+        "dancetrack0026": {
+          "official_idsw": 242,
+          "idsw_after_unmatched_gap": 100,
+          "idsw_consecutive_visible": 142,
+          "idsw_to_newborn_tracker_id": 67,
+          "idsw_heavy_gt_overlap_iou030": 164,
+          "reacquisitions_after_unmatched_gap": 207,
+          "reacquisitions_to_newborn_tracker_id": 23,
+          "reacquisitions_changing_tracker_id": 100
+        },
+        "dancetrack0030": {
+          "official_idsw": 22,
+          "idsw_after_unmatched_gap": 7,
+          "idsw_consecutive_visible": 15,
+          "idsw_to_newborn_tracker_id": 7,
+          "idsw_heavy_gt_overlap_iou030": 18,
+          "reacquisitions_after_unmatched_gap": 44,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 7
+        },
+        "dancetrack0034": {
+          "official_idsw": 179,
+          "idsw_after_unmatched_gap": 70,
+          "idsw_consecutive_visible": 109,
+          "idsw_to_newborn_tracker_id": 60,
+          "idsw_heavy_gt_overlap_iou030": 121,
+          "reacquisitions_after_unmatched_gap": 265,
+          "reacquisitions_to_newborn_tracker_id": 11,
+          "reacquisitions_changing_tracker_id": 70
+        },
+        "dancetrack0035": {
+          "official_idsw": 30,
+          "idsw_after_unmatched_gap": 17,
+          "idsw_consecutive_visible": 13,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 30,
+          "reacquisitions_after_unmatched_gap": 92,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 17
+        },
+        "dancetrack0041": {
+          "official_idsw": 547,
+          "idsw_after_unmatched_gap": 198,
+          "idsw_consecutive_visible": 349,
+          "idsw_to_newborn_tracker_id": 242,
+          "idsw_heavy_gt_overlap_iou030": 276,
+          "reacquisitions_after_unmatched_gap": 798,
+          "reacquisitions_to_newborn_tracker_id": 38,
+          "reacquisitions_changing_tracker_id": 198
+        },
+        "dancetrack0043": {
+          "official_idsw": 45,
+          "idsw_after_unmatched_gap": 24,
+          "idsw_consecutive_visible": 21,
+          "idsw_to_newborn_tracker_id": 5,
+          "idsw_heavy_gt_overlap_iou030": 21,
+          "reacquisitions_after_unmatched_gap": 70,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 24
+        },
+        "dancetrack0047": {
+          "official_idsw": 86,
+          "idsw_after_unmatched_gap": 26,
+          "idsw_consecutive_visible": 60,
+          "idsw_to_newborn_tracker_id": 13,
+          "idsw_heavy_gt_overlap_iou030": 75,
+          "reacquisitions_after_unmatched_gap": 173,
+          "reacquisitions_to_newborn_tracker_id": 3,
+          "reacquisitions_changing_tracker_id": 26
+        },
+        "dancetrack0058": {
+          "official_idsw": 12,
+          "idsw_after_unmatched_gap": 5,
+          "idsw_consecutive_visible": 7,
+          "idsw_to_newborn_tracker_id": 3,
+          "idsw_heavy_gt_overlap_iou030": 11,
+          "reacquisitions_after_unmatched_gap": 55,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 5
+        },
+        "dancetrack0063": {
+          "official_idsw": 204,
+          "idsw_after_unmatched_gap": 80,
+          "idsw_consecutive_visible": 124,
+          "idsw_to_newborn_tracker_id": 46,
+          "idsw_heavy_gt_overlap_iou030": 164,
+          "reacquisitions_after_unmatched_gap": 394,
+          "reacquisitions_to_newborn_tracker_id": 14,
+          "reacquisitions_changing_tracker_id": 80
+        },
+        "dancetrack0065": {
+          "official_idsw": 25,
+          "idsw_after_unmatched_gap": 2,
+          "idsw_consecutive_visible": 23,
+          "idsw_to_newborn_tracker_id": 6,
+          "idsw_heavy_gt_overlap_iou030": 4,
+          "reacquisitions_after_unmatched_gap": 33,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 2
+        },
+        "dancetrack0073": {
+          "official_idsw": 76,
+          "idsw_after_unmatched_gap": 33,
+          "idsw_consecutive_visible": 43,
+          "idsw_to_newborn_tracker_id": 7,
+          "idsw_heavy_gt_overlap_iou030": 66,
+          "reacquisitions_after_unmatched_gap": 149,
+          "reacquisitions_to_newborn_tracker_id": 4,
+          "reacquisitions_changing_tracker_id": 33
+        },
+        "dancetrack0077": {
+          "official_idsw": 11,
+          "idsw_after_unmatched_gap": 4,
+          "idsw_consecutive_visible": 7,
+          "idsw_to_newborn_tracker_id": 3,
+          "idsw_heavy_gt_overlap_iou030": 6,
+          "reacquisitions_after_unmatched_gap": 24,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 4
+        },
+        "dancetrack0079": {
+          "official_idsw": 150,
+          "idsw_after_unmatched_gap": 58,
+          "idsw_consecutive_visible": 92,
+          "idsw_to_newborn_tracker_id": 78,
+          "idsw_heavy_gt_overlap_iou030": 138,
+          "reacquisitions_after_unmatched_gap": 170,
+          "reacquisitions_to_newborn_tracker_id": 17,
+          "reacquisitions_changing_tracker_id": 58
+        },
+        "dancetrack0081": {
+          "official_idsw": 346,
+          "idsw_after_unmatched_gap": 140,
+          "idsw_consecutive_visible": 206,
+          "idsw_to_newborn_tracker_id": 125,
+          "idsw_heavy_gt_overlap_iou030": 188,
+          "reacquisitions_after_unmatched_gap": 409,
+          "reacquisitions_to_newborn_tracker_id": 31,
+          "reacquisitions_changing_tracker_id": 140
+        },
+        "dancetrack0090": {
+          "official_idsw": 185,
+          "idsw_after_unmatched_gap": 98,
+          "idsw_consecutive_visible": 87,
+          "idsw_to_newborn_tracker_id": 44,
+          "idsw_heavy_gt_overlap_iou030": 139,
+          "reacquisitions_after_unmatched_gap": 341,
+          "reacquisitions_to_newborn_tracker_id": 18,
+          "reacquisitions_changing_tracker_id": 98
+        },
+        "dancetrack0094": {
+          "official_idsw": 247,
+          "idsw_after_unmatched_gap": 107,
+          "idsw_consecutive_visible": 140,
+          "idsw_to_newborn_tracker_id": 76,
+          "idsw_heavy_gt_overlap_iou030": 139,
+          "reacquisitions_after_unmatched_gap": 343,
+          "reacquisitions_to_newborn_tracker_id": 23,
+          "reacquisitions_changing_tracker_id": 107
+        },
+        "dancetrack0097": {
+          "official_idsw": 9,
+          "idsw_after_unmatched_gap": 3,
+          "idsw_consecutive_visible": 6,
+          "idsw_to_newborn_tracker_id": 3,
+          "idsw_heavy_gt_overlap_iou030": 7,
+          "reacquisitions_after_unmatched_gap": 15,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 3
+        }
+      }
+    },
+    "VAL_HUNGARIAN_030": {
+      "aggregate": {
+        "official_idsw": 2752,
+        "idsw_after_unmatched_gap": 1107,
+        "idsw_consecutive_visible": 1645,
+        "idsw_to_newborn_tracker_id": 892,
+        "idsw_heavy_gt_overlap_iou030": 1752,
+        "reacquisitions_after_unmatched_gap": 4256,
+        "reacquisitions_to_newborn_tracker_id": 227,
+        "reacquisitions_changing_tracker_id": 1107,
+        "reacquisition_count_crosscheck": 4256
+      },
+      "per_sequence": {
+        "dancetrack0004": {
+          "official_idsw": 30,
+          "idsw_after_unmatched_gap": 10,
+          "idsw_consecutive_visible": 20,
+          "idsw_to_newborn_tracker_id": 4,
+          "idsw_heavy_gt_overlap_iou030": 28,
+          "reacquisitions_after_unmatched_gap": 68,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 10
+        },
+        "dancetrack0005": {
+          "official_idsw": 7,
+          "idsw_after_unmatched_gap": 5,
+          "idsw_consecutive_visible": 2,
+          "idsw_to_newborn_tracker_id": 0,
+          "idsw_heavy_gt_overlap_iou030": 5,
+          "reacquisitions_after_unmatched_gap": 32,
+          "reacquisitions_to_newborn_tracker_id": 0,
+          "reacquisitions_changing_tracker_id": 5
+        },
+        "dancetrack0007": {
+          "official_idsw": 13,
+          "idsw_after_unmatched_gap": 5,
+          "idsw_consecutive_visible": 8,
+          "idsw_to_newborn_tracker_id": 1,
+          "idsw_heavy_gt_overlap_iou030": 11,
+          "reacquisitions_after_unmatched_gap": 50,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 5
+        },
+        "dancetrack0010": {
+          "official_idsw": 10,
+          "idsw_after_unmatched_gap": 4,
+          "idsw_consecutive_visible": 6,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 6,
+          "reacquisitions_after_unmatched_gap": 40,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 4
+        },
+        "dancetrack0014": {
+          "official_idsw": 127,
+          "idsw_after_unmatched_gap": 67,
+          "idsw_consecutive_visible": 60,
+          "idsw_to_newborn_tracker_id": 33,
+          "idsw_heavy_gt_overlap_iou030": 112,
+          "reacquisitions_after_unmatched_gap": 224,
+          "reacquisitions_to_newborn_tracker_id": 13,
+          "reacquisitions_changing_tracker_id": 67
+        },
+        "dancetrack0018": {
+          "official_idsw": 9,
+          "idsw_after_unmatched_gap": 1,
+          "idsw_consecutive_visible": 8,
+          "idsw_to_newborn_tracker_id": 0,
+          "idsw_heavy_gt_overlap_iou030": 5,
+          "reacquisitions_after_unmatched_gap": 3,
+          "reacquisitions_to_newborn_tracker_id": 0,
+          "reacquisitions_changing_tracker_id": 1
+        },
+        "dancetrack0019": {
+          "official_idsw": 134,
+          "idsw_after_unmatched_gap": 45,
+          "idsw_consecutive_visible": 89,
+          "idsw_to_newborn_tracker_id": 19,
+          "idsw_heavy_gt_overlap_iou030": 100,
+          "reacquisitions_after_unmatched_gap": 157,
+          "reacquisitions_to_newborn_tracker_id": 6,
+          "reacquisitions_changing_tracker_id": 45
+        },
+        "dancetrack0025": {
+          "official_idsw": 14,
+          "idsw_after_unmatched_gap": 3,
+          "idsw_consecutive_visible": 11,
+          "idsw_to_newborn_tracker_id": 4,
+          "idsw_heavy_gt_overlap_iou030": 10,
+          "reacquisitions_after_unmatched_gap": 113,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 3
+        },
+        "dancetrack0026": {
+          "official_idsw": 244,
+          "idsw_after_unmatched_gap": 100,
+          "idsw_consecutive_visible": 144,
+          "idsw_to_newborn_tracker_id": 93,
+          "idsw_heavy_gt_overlap_iou030": 149,
+          "reacquisitions_after_unmatched_gap": 201,
+          "reacquisitions_to_newborn_tracker_id": 29,
+          "reacquisitions_changing_tracker_id": 100
+        },
+        "dancetrack0030": {
+          "official_idsw": 16,
+          "idsw_after_unmatched_gap": 6,
+          "idsw_consecutive_visible": 10,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 13,
+          "reacquisitions_after_unmatched_gap": 45,
+          "reacquisitions_to_newborn_tracker_id": 0,
+          "reacquisitions_changing_tracker_id": 6
+        },
+        "dancetrack0034": {
+          "official_idsw": 183,
+          "idsw_after_unmatched_gap": 69,
+          "idsw_consecutive_visible": 114,
+          "idsw_to_newborn_tracker_id": 60,
+          "idsw_heavy_gt_overlap_iou030": 116,
+          "reacquisitions_after_unmatched_gap": 267,
+          "reacquisitions_to_newborn_tracker_id": 11,
+          "reacquisitions_changing_tracker_id": 69
+        },
+        "dancetrack0035": {
+          "official_idsw": 33,
+          "idsw_after_unmatched_gap": 17,
+          "idsw_consecutive_visible": 16,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 33,
+          "reacquisitions_after_unmatched_gap": 91,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 17
+        },
+        "dancetrack0041": {
+          "official_idsw": 504,
+          "idsw_after_unmatched_gap": 193,
+          "idsw_consecutive_visible": 311,
+          "idsw_to_newborn_tracker_id": 206,
+          "idsw_heavy_gt_overlap_iou030": 232,
+          "reacquisitions_after_unmatched_gap": 794,
+          "reacquisitions_to_newborn_tracker_id": 34,
+          "reacquisitions_changing_tracker_id": 193
+        },
+        "dancetrack0043": {
+          "official_idsw": 36,
+          "idsw_after_unmatched_gap": 19,
+          "idsw_consecutive_visible": 17,
+          "idsw_to_newborn_tracker_id": 5,
+          "idsw_heavy_gt_overlap_iou030": 17,
+          "reacquisitions_after_unmatched_gap": 66,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 19
+        },
+        "dancetrack0047": {
+          "official_idsw": 81,
+          "idsw_after_unmatched_gap": 27,
+          "idsw_consecutive_visible": 54,
+          "idsw_to_newborn_tracker_id": 12,
+          "idsw_heavy_gt_overlap_iou030": 72,
+          "reacquisitions_after_unmatched_gap": 173,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 27
+        },
+        "dancetrack0058": {
+          "official_idsw": 9,
+          "idsw_after_unmatched_gap": 5,
+          "idsw_consecutive_visible": 4,
+          "idsw_to_newborn_tracker_id": 1,
+          "idsw_heavy_gt_overlap_iou030": 8,
+          "reacquisitions_after_unmatched_gap": 56,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 5
+        },
+        "dancetrack0063": {
+          "official_idsw": 181,
+          "idsw_after_unmatched_gap": 71,
+          "idsw_consecutive_visible": 110,
+          "idsw_to_newborn_tracker_id": 34,
+          "idsw_heavy_gt_overlap_iou030": 128,
+          "reacquisitions_after_unmatched_gap": 394,
+          "reacquisitions_to_newborn_tracker_id": 12,
+          "reacquisitions_changing_tracker_id": 71
+        },
+        "dancetrack0065": {
+          "official_idsw": 28,
+          "idsw_after_unmatched_gap": 2,
+          "idsw_consecutive_visible": 26,
+          "idsw_to_newborn_tracker_id": 9,
+          "idsw_heavy_gt_overlap_iou030": 6,
+          "reacquisitions_after_unmatched_gap": 32,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 2
+        },
+        "dancetrack0073": {
+          "official_idsw": 84,
+          "idsw_after_unmatched_gap": 33,
+          "idsw_consecutive_visible": 51,
+          "idsw_to_newborn_tracker_id": 17,
+          "idsw_heavy_gt_overlap_iou030": 73,
+          "reacquisitions_after_unmatched_gap": 149,
+          "reacquisitions_to_newborn_tracker_id": 6,
+          "reacquisitions_changing_tracker_id": 33
+        },
+        "dancetrack0077": {
+          "official_idsw": 10,
+          "idsw_after_unmatched_gap": 4,
+          "idsw_consecutive_visible": 6,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 4,
+          "reacquisitions_after_unmatched_gap": 24,
+          "reacquisitions_to_newborn_tracker_id": 2,
+          "reacquisitions_changing_tracker_id": 4
+        },
+        "dancetrack0079": {
+          "official_idsw": 179,
+          "idsw_after_unmatched_gap": 69,
+          "idsw_consecutive_visible": 110,
+          "idsw_to_newborn_tracker_id": 107,
+          "idsw_heavy_gt_overlap_iou030": 154,
+          "reacquisitions_after_unmatched_gap": 176,
+          "reacquisitions_to_newborn_tracker_id": 29,
+          "reacquisitions_changing_tracker_id": 69
+        },
+        "dancetrack0081": {
+          "official_idsw": 353,
+          "idsw_after_unmatched_gap": 145,
+          "idsw_consecutive_visible": 208,
+          "idsw_to_newborn_tracker_id": 115,
+          "idsw_heavy_gt_overlap_iou030": 192,
+          "reacquisitions_after_unmatched_gap": 406,
+          "reacquisitions_to_newborn_tracker_id": 30,
+          "reacquisitions_changing_tracker_id": 145
+        },
+        "dancetrack0090": {
+          "official_idsw": 159,
+          "idsw_after_unmatched_gap": 92,
+          "idsw_consecutive_visible": 67,
+          "idsw_to_newborn_tracker_id": 26,
+          "idsw_heavy_gt_overlap_iou030": 120,
+          "reacquisitions_after_unmatched_gap": 338,
+          "reacquisitions_to_newborn_tracker_id": 14,
+          "reacquisitions_changing_tracker_id": 92
+        },
+        "dancetrack0094": {
+          "official_idsw": 300,
+          "idsw_after_unmatched_gap": 112,
+          "idsw_consecutive_visible": 188,
+          "idsw_to_newborn_tracker_id": 136,
+          "idsw_heavy_gt_overlap_iou030": 152,
+          "reacquisitions_after_unmatched_gap": 342,
+          "reacquisitions_to_newborn_tracker_id": 28,
+          "reacquisitions_changing_tracker_id": 112
+        },
+        "dancetrack0097": {
+          "official_idsw": 8,
+          "idsw_after_unmatched_gap": 3,
+          "idsw_consecutive_visible": 5,
+          "idsw_to_newborn_tracker_id": 2,
+          "idsw_heavy_gt_overlap_iou030": 6,
+          "reacquisitions_after_unmatched_gap": 15,
+          "reacquisitions_to_newborn_tracker_id": 1,
+          "reacquisitions_changing_tracker_id": 3
+        }
+      }
+    }
+  },
+  "event_evidence": {
+    "server_path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_diagnostics_v1/events.jsonl",
+    "sha256": "36119db509fc99df8738e40a1f009d008c208a2d81aae14b9e2558bc5603fd50",
+    "selection": "complete event census; no sampling"
+  },
+  "limitations": [
+    "CLEAR IDSW taxonomy is exact for CLEAR@IoU0.5 but is not a decomposition of HOTA association errors at every HOTA threshold.",
+    "heavy_gt_overlap_iou030 and newborn labels are offline descriptive annotations and never enter inference.",
+    "B2 and C mechanism evidence is not yet available."
+  ]
+}

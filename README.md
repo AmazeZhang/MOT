@@ -1,6 +1,6 @@
 # MOT 毕业设计研究
 
-**当前待执行（2026-12-01）：** **[S16 任务书](docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)** 与 [S16 协议](manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)（`NOT_RUN`）：全面停止冻结外挂规则路线（[S14 报告](reports/feasibility/s14_online_id_recovery_v1/README.md) `INCONCLUSIVE`、[S15 报告](reports/feasibility/s15_motip_branch_evidence_v1/README.md) `STOP_CURRENT_METHOD`），借助服务器 **7 张可用 RTX 4090（GPU 1–7，GPU 0 禁用）** 并行推进：① **Stage B1** 建立官方 MOTIP 在未见过 `DanceTrack val`（25 段）的基准与错因统计；② **Stage B2（Tier 3）** 多目标交互遮挡补全 DiT/流匹配 vs 同构确定性 DiT 探针；③ **Stage C（Tier 1）** 无 `dev8` 泄漏 COCO 初始化 7 卡可训练对照 **`M_BASE_CLEAN` vs `M_OUR_TIER1`**（双尺度冲突记忆 + 近邻实例对比 + 遮挡删框抑制）。最新导航统一见 [LATEST](docs/a2a/LATEST.md)。
+**当前进度（2026-12-02）**。S16 已完成六卡 Stage A 硬件探针、B1 完整 DanceTrack `val` 基线和 B2 离线交互预测。GPU0/GPU5 继续禁用，六卡 UUID 白名单及 B1/B2 GPU1 作业的所有前后检查均无新增 GPU 错误。Stage C 两臂的预算为冻结 DETR、各 1 epoch，具体损失和短测验收列入待确认草案。[当前交接](docs/a2a/LATEST.md) · [任务书](docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)
 
 ## 核心科研目标与防陷入总纲（所有协作者与 AI 必读）
 

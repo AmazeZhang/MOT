@@ -1,0 +1,121 @@
+protocol_id: s16_b2_interaction_dit_fm_runtime_20261202
+parent_protocol: manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml
+status: FROZEN_BEFORE_B2_DATASET_OR_MODEL_RESULTS
+frozen_at: '2026-12-02T22:23:04+08:00'
+pre_run_revision:
+  prior_draft: 128-dimensional backbone and neighbor observations through the endpoint
+  resolved: use 192 dimensions to meet the parent capacity range and withhold both endpoint candidates from context
+  evidence_seen: code review and synthetic CPU checks only
+known_results_at_freeze:
+  - S16 Stage A safety and runtime probes
+  - S16 B1 official DanceTrack val metrics and CLEAR taxonomy
+  - no B2 sample counts, losses, checkpoints, or evaluation metrics
+question: does conditional flow matching improve causal multi-agent occlusion-gap candidate discrimination over an equal-backbone deterministic regressor
+permitted_claim: bounded_offline_train32_to_dev8_interaction_gap_probe_only
+not_permitted_claim:
+  - closed_loop_tracking_gain
+  - official_val_or_test_gain
+  - best_of_k_or_gt_selected_sample_gain
+
+data:
+  source_split: DanceTrack_train
+  train_sequences: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_train
+  evaluation_sequences: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_dev
+  history_frames: 10
+  delta_t_definition: endpoint_frame_minus_last_target_observation_frame
+  delta_t_buckets: {short: [2, 4], medium: [5, 8], long: [9, 15]}
+  target_requirement: target_present_in_all_10_history_frames_and_at_endpoint
+  interaction_requirement: at_least_one_non_target_track_has_history_IoU_with_target_at_least_0.15
+  neighbor_selection: up_to_8_tracks_ranked_by_minimum_normalized_center_distance_to_target_using_history_only
+  neighbor_input_horizon: observed_boxes_from_history_start_through_endpoint_minus_one
+  natural_gap_flag: all_intervening_target_frames_absent_from_gt
+  target_gap_mask: all_target_tokens_after_last_observation_are_zero_and_masked
+  endpoint_distractor: closest_non_target_GT_box_at_endpoint_by_highest_IoU_then_normalized_center_distance
+  selection_hash: lowercase_SHA256_of_seed13_sequence_track_last_frame_delta_t
+  per_sequence_per_bucket_caps: {train: 256, dev8: 384}
+  minimum_gate_per_bucket: {train: 1000, dev8: 200}
+  storage_dtype: float16_context_float32_targets
+  cache_immutability: one_attempt_no_overwrite
+
+features:
+  box: normalized_cx_cy_w_h
+  velocity: causal_center_delta_per_frame_normalized_by_image_width_height
+  visible_mask: 1_for_observed_agent_box
+  relative_center: center_minus_last_target_center_normalized_by_last_target_width_height
+  is_target: binary
+  relative_time: frame_offset_divided_by_15
+  maximum_agents: 9
+  maximum_time_tokens: 25
+  feature_dimension: 11
+  target_label: [delta_cx_over_w0, delta_cy_over_h0, log_w_ratio, log_h_ratio]
+
+models:
+  shared_backbone:
+    d_model: 192
+    nhead: 4
+    temporal_encoder_layers: 2
+    interaction_encoder_layers: 2
+    dim_feedforward: 384
+    dropout: 0.0
+    query_conditioning: state_4d_plus_scalar_flow_time_plus_delta_t
+  deterministic:
+    condition: B2_DET_INTERACT
+    input_state: zeros_4d
+    input_flow_time: 0
+    loss: smooth_l1_plus_0.5_times_giou
+  flow_matching:
+    condition: B2_FM_INTERACT
+    interpolation: y_s_equals_one_minus_s_times_normal_plus_s_times_target
+    velocity_target: target_minus_normal
+    loss: mean_squared_velocity_error
+    inference_noise_seed: 130073
+    samples_per_event: 8
+    solvers: [euler_2_step, euler_4_step]
+  analytic_control:
+    condition: B2_CONST_VEL
+    method: exponentially_weighted_least_squares_last_4_target_history_boxes_decay_0.9_with_damped_gap_extrapolation
+
+training:
+  seed: 13
+  epochs: 40
+  batch_size: 128
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  precision: FP32
+  checkpoint_rule: final_epoch_only_no_dev_selection
+  conditions_order: [B2_DET_INTERACT, B2_FM_INTERACT]
+  identical_train_samples_and_exposure: true
+  nonfinite_policy: stop_condition_and_do_not_retry_with_changed_science
+
+evaluation:
+  candidate_set: true_endpoint_box_plus_one_frozen_nearest_distractor_box
+  no_gt_sample_selection: true
+  candidate_score: logmeanexp_of_negative_half_squared_scaled_distance_over_all_generated_samples
+  fixed_score_sigma: [0.25, 0.25, 0.15, 0.15]
+  point_prediction: sample_mean_for_FM_single_output_for_DET_and_CONST_VEL
+  primary_metrics: [top1_true_candidate_accuracy, true_minus_distractor_score_margin, candidate_score_AUROC]
+  secondary_metrics: [normalized_center_ADE, endpoint_box_IoU, milliseconds_per_sample]
+  report_strata: [all, short_2_4, medium_5_8, long_9_15]
+  fm_retention_gate:
+    minimum_absolute_top1_accuracy_or_margin_auroc_gain_points_over_deterministic: 3.0
+    endpoint_box_iou_must_improve: true
+    must_beat_deterministic_without_gt_selection: true
+  decision:
+    pass: retain_FM_for_S17_closed_loop_bridge_design
+    fail: permanently_drop_FM_sampling_branch_and_retain_deterministic_interaction_model
+
+gpu_safety:
+  allowed_physical: [1, 2, 3, 4, 6, 7]
+  forbidden_physical: [0, 5]
+  planned_training_gpu: 1
+  planned_training_uuid: GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e
+  preflight_and_postflight_required_for_each_training_attempt: true
+  immediate_stop_events: [any_new_xid, pcie_link_down, card_not_present, gpu_disappearance, node_reboot_required, nonfinite_training_state]
+  automatic_retry_after_hardware_event: forbidden
+budget:
+  total_gpu_hours_max: 6.0
+  implementation_repairs_max: 2
+  model_training_attempts: 2
+  no_hyperparameter_sweep: true

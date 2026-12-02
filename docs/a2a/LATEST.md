@@ -1,8 +1,12 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-更新至 2026-12-01。**当前待执行：** **S16（`s16_motip_trainable_memory_and_dit_probe_20261201`）—— MOTIP 7 卡洁净可训练双尺度记忆与交互 DiT/流匹配探针（`DESIGN_READY_RUNTIME_LOCK_PENDING` / `NOT_RUN`）**。
-- **任务书与协议：** [S16 服务器任务书](S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)；[S16 版本化协议](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)。
-- **执行指令：** 确认物理 GPU 1–7 空闲占用后（**GPU 0 永久禁用**），按顺序完成 Stage A（源码/COCO 权重与 7 卡速度核清、单测）→ Stage B1（官方 MOTIP 在**完全未见过的 `DanceTrack val` 25 段**上的基线与错因结构剖析）→ Stage B2（Tier 3：`gap=2..15` 多目标交互条件流匹配 `FM_INTERACT` vs 同构确定性 `DET_INTERACT` 离线探针）→ Stage C（7 卡 DDP `motion_train32 -> motion_dev8` 洁净 COCO 初始化同配方训练对照 `M_BASE_CLEAN` vs `M_OUR_TIER1`）→ Stage D/E 交付报告与双线裁决后停止（不自动运行 multi-seed 或 `test`）。
+更新至 2026-12-02。**S16 v2 已完成 Stage A 硬件探针与 B1/B2，Stage C 等待冻结科学定义**（`PARTIAL`）。
+- **任务书与协议：** [S16 服务器任务书](S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)；[v2 六卡协议](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml)；[事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。v1 原样保留为事故前历史设计。
+- **事故与当前边界。** 七卡 `s16_a_ddp100_v1` 在完成边界触发物理 GPU5（PCI `0000:9c:00.0`、UUID `GPU-b3f1…`）`Link Down / Card not present / Xid 79`，随后全节点报 `Xid 154 / Node Reboot Required`。该次吞吐结果作废，物理 GPU0 与 GPU5 继续排除在项目 GPU 作业之外。
+- **Stage A。** 固定 UUID 白名单覆盖物理 GPU 1/2/3/4/6/7。三次六卡试运行前后 UUID/PCI/占用均通过检查，新增 Xid/PCIe/modeset 错误为 0。全微调、冻结 DETR 的 100-step 分别用时 166.995 和 160.613 秒。Stage C 预算锁定冻结 DETR、每臂 1 epoch。Stage A 逐步有限性缺少原始记录，C 短测须补齐逐 rank 证据。
+- **Stage B1。** 完整 `val25` 上 `VAL_HUNGARIAN_030` 为 HOTA 64.520341 / AssA 55.372500 / IDF1 69.753934 / IDSW 2752。`VAL_OFFICIAL_OBJMAX_020` 为 64.485025 / 55.348539 / 69.462958 / 2795。CLEAR 逐序列复算和总体与官方 IDSW 一致。[S16 A+B1 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md)
+- **Stage B2。** `s16_b2_eval_v1` 完成 dev8 的 9,216 个离线候选窗口。固定协议判定 `DROP_FM_RETAIN_DETERMINISTIC`。四步 FM 相对 DET 的 Top-1 与 AUROC 增量分别为 +1.2044、+2.6389 个百分点，低于 3 点晋级门。三次 GPU1 作业前后映射检查均通过，新增 GPU 错误为 0。[B2 运行清单](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/run_manifest.json)
+- **下一步。** 确认 [Stage C 草案](../../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)中的 InfoNCE 正样本、可训练投影与遮挡拒识损失，冻结后实现并进行两臂短测。C/D/E 尚未执行。
 
 ---
 

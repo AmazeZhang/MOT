@@ -1,0 +1,135 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PARTIAL",
+  "generated_at": "2026-12-02T18:39:06.735069+08:00",
+  "server_root": "/media/imc/data/mot-data",
+  "self_hash_excluded": true,
+  "files": [
+    {
+      "artifact_id": "git_README_md",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 2641,
+      "sha256": "075f6e6f9d22211cc097a622b75a144bb54313c22b22d5e1b6945c9d21ce70ea",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_aggregate_metrics_csv",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 680,
+      "sha256": "4a704ba1a823460db658392a32b3285d660ea0e36c071ed28dc571ecd3871253",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_per_sequence_metrics_csv",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 13915,
+      "sha256": "7e4f74ee8a930dbee1d0b5eeaa6f9e824072a49f17cc78907de4bab157f7c9be",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_stage_a_engineering_runs_csv",
+      "location": "git",
+      "path": "stage_a_engineering_runs.csv",
+      "bytes": 682,
+      "sha256": "3e1b6392bb9add7ebea7b6981c3bed071e641e4d76651ccc552d241b19d7bbeb",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_diagnostics_json",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 22839,
+      "sha256": "6493e4693b6226ce2c2c2ab45f9b6002866e439cbfb29c546a8524b3a1d0fd36",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_run_manifest_json",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 7386,
+      "sha256": "d503b9451e5a70b0ed27f0224314b4e831c3de32a0d398ebf36ad3e6f8713ce2",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_checks_json",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1710,
+      "sha256": "a5d591650373bb98ce8146325d29c905072a5198c0a06099f83db35cf7c6c71e",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_protocol_snapshot_yaml",
+      "location": "git",
+      "path": "protocol_snapshot.yaml",
+      "bytes": 9902,
+      "sha256": "bf2ae23cfbc7190d8031659187c6ea6e741c6edfb18fe5cb3ff57804ced85ecb",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_source_index_json",
+      "location": "git",
+      "path": "source_index.json",
+      "bytes": 872,
+      "sha256": "e0483a62100f82ed2f0ec0a431882186ba540e29ca34b41a64c15fad5ef4c701",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "git_dirty_patch",
+      "location": "git",
+      "path": "dirty.patch",
+      "bytes": 35194,
+      "sha256": "749ef03b7b75af2480e6a43720921acf120d6f61ac833deedae1aab5a90d448a",
+      "role": "report_bundle"
+    },
+    {
+      "artifact_id": "server_b1_eval_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_eval_v1/summary.json",
+      "bytes": 17110,
+      "sha256": "686793cefecab16dead4346b021c304a2442567f725ab8a6c7102726152cd003",
+      "role": "official TrackEval full-precision source"
+    },
+    {
+      "artifact_id": "server_b1_diagnostics_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_diagnostics_v1/summary.json",
+      "bytes": 22379,
+      "sha256": "b6e3862d784642ce9b11286c6cef8fc8a0744e707c682785bdd7cd1318e366a0",
+      "role": "complete taxonomy summary"
+    },
+    {
+      "artifact_id": "server_b1_events",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_diagnostics_v1/events.jsonl",
+      "bytes": 6040446,
+      "sha256": "36119db509fc99df8738e40a1f009d008c208a2d81aae14b9e2558bc5603fd50",
+      "role": "complete CLEAR event census"
+    },
+    {
+      "artifact_id": "server_b1_cache_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_cache_v1/summary.json",
+      "bytes": 11161,
+      "sha256": "2197936e91a14f12851d04b18e0109ae717322fe40853819df97f2af85a98a8c",
+      "role": "cache file index and hashes"
+    },
+    {
+      "artifact_id": "server_b1_tracking_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_b1_val_tracking_v1/summary.json",
+      "bytes": 70137,
+      "sha256": "4e731e3e1635f2245dccc5b04976c6d1ed85b2f8e1c7b5958aa36a080441f94d",
+      "role": "tracking output index and hashes"
+    }
+  ],
+  "missing_artifacts": [
+    {
+      "artifact": "B2/C/D/E",
+      "reason": "not yet executed"
+    }
+  ]
+}

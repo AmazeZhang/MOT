@@ -1,8 +1,14 @@
 # 创新主张台账
 
-**2026-12-01 · S15 结案与 S16（MOTIP 7 卡可训练双尺度记忆 + 交互 DiT/FM 探针）立项：**
+**2026-12-02 · S16 B2 离线交互探针。** 两个 FM 解算器均未通过相对 DET 的预设晋级门。本轮停止该采样分支，确定性对照保留作参照。结果覆盖 8 个开发视频的 9,216 个离线候选窗口，其中 4 个为自然断标。Stage C 双尺度记忆仍待独立检验。[B2 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md)
+
+**2026-12-02 · S16 GPU5 事故隔离、六卡 v2 修订与 Stage A 安全门：**
+1. 事故前七卡 100-step Stage A 工程摸底在结束边界触发物理 GPU5 `PCIe Link Down / Card not present / Xid 79`，随后全节点 `Xid 154 / Node Reboot Required`；该 attempt 标记为 `INVALID_HARDWARE_CONTAMINATED_ENGINEERING_PROBE`，不构成科研结果，也不得用于训练配方投影。证据与边界见 [事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。
+2. S16 科学问题、两条主张、对照、数据边界和晋级门不变；资源方案修订为物理 GPU `1,2,3,4,6,7` 六卡对称 DDP，GPU0/GPU5 禁用。用户批准后，固定 UUID 白名单连续完成 10-step smoke、100-step 全微调和 100-step 冻结 DETR 工程门，三次新增内核 GPU 错误均为 `0`。全微调/冻结 100-step 分别 `166.995s / 160.613s`，均无法在原 10 epoch 双臂预算内完成，故按预写自适应分支锁定 Stage C 为冻结 DETR、两臂各 1 epoch。该工程门不支持任何 S16 创新主张，当前仍为 `NOT_SUPPORTED_BY_PROVENANCE`。
+
+**2026-12-01 · S15 结案与 S16（MOTIP 可训练双尺度记忆 + 交互 DiT/FM 探针）立项：**
 1. **S15（[报告](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md) / [CLAIMS](../../reports/feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md)）登记为 `REJECTED`（仅限冻结权重有限双分支启发式）：** `MIX`（`72.152` HOTA）与 `PREFIX` `8/8` 逐字节相等（增量 `0.0`），全 `dev8` 仅触发 `26/592,042` 对、在 `0012/0020` 零干预（二者与 `0044` 合计占 `574/692` IDSW）、机理门 `0/0`，`STOP_CURRENT_METHOD`。
-2. **S16 立项（`DESIGN_READY_RUNTIME_LOCK_PENDING` / `NOT_RUN`，状态 `NOT_SUPPORTED_BY_PROVENANCE`）：** 详见 [S16 任务书](../a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md) 与 [协议](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)：① 首次将官方 MOTIP 锚定至完全未见过的 `DanceTrack val`（25 段）并量化 `newborn` 断片 vs 交叉互换结构；② 在 `gap=2..15` 多智能体遮挡缺口上严格比对 `FM_INTERACT`（DiT + Flow Matching）vs 等构 `DET_INTERACT`（验证概率生成相对确定性交互回归是否真有边际收益）；③ 在无 `dev8` 重叠的 COCO 初始化上以 7 卡 DDP 洁净比较 **`M_BASE_CLEAN` vs `M_OUR_TIER1`**（`DualScaleContext` + `L_inst_nce` + `p_occ_drop` 抑制），显式避开 MOTIP2（`arXiv:2610.10391`）静态框位置锚点与 GIoU 随机交换。
+2. **S16 原始立项（历史 v1，执行已因硬件事故暂停，状态仍 `NOT_SUPPORTED_BY_PROVENANCE`）：** 详见 [S16 任务书](../a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md) 与 [历史 v1 协议](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)：① 首次将官方 MOTIP 锚定至完全未见过的 `DanceTrack val`（25 段）并量化 `newborn` 断片 vs 交叉互换结构；② 在 `gap=2..15` 多智能体遮挡缺口上严格比对 `FM_INTERACT`（DiT + Flow Matching）vs 等构 `DET_INTERACT`；③ 在无 `dev8` 重叠的 COCO 初始化上洁净比较 **`M_BASE_CLEAN` vs `M_OUR_TIER1`**。当前资源与执行状态以 2026-12-02 v2 为准。
 
 **2026-11-30 · Route C（S15），待验。** 目标是在固定 MOTIP 上用屏蔽争议写入的共同历史核验两个候选分支。保留候选和独立分支记忆已有直接先例。仅当共同评分优于校准原生、普通双分支和共同历史单独评分且闭环门通过，才进入确认。[先例比较](../research/s15_motip_identity_hypotheses_20261130.md) · [任务](../a2a/S15_MOTIP_TASK.md)
 

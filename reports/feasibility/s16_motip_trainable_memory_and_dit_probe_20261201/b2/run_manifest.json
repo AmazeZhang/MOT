@@ -1,0 +1,468 @@
+{
+  "status": "COMPLETED",
+  "created_at": "2026-12-02T22:33:22.942104+08:00",
+  "protocol_path": "manifests/protocols/s16_b2_interaction_dit_fm_runtime_20261202.yaml",
+  "protocol_sha256": "eebe333b6e0b9fd9597a1439cd80b07178e6b7b60409de9c36c9972910fc7453",
+  "cache": {
+    "run_id": "s16_b2_dataset_v1",
+    "status": "COMPLETED",
+    "stage": "B2_dataset_build",
+    "created_at": "2026-12-02T22:24:49.998340+08:00",
+    "wall_seconds": 84.01404994399854,
+    "cuda_visible_devices": "",
+    "scopes": {
+      "train32": {
+        "samples": 24576,
+        "bucket_counts": {
+          "short_2_4": 8192,
+          "medium_5_8": 8192,
+          "long_9_15": 8192
+        },
+        "per_sequence_counts": {
+          "dancetrack0001": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0002": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0006": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0008": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0015": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0016": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0023": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0027": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0029": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0032": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0039": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0045": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0049": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0051": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0052": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0055": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0057": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0061": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0062": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0066": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0068": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0069": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0072": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0074": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0075": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0080": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0082": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0083": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0087": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0096": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0098": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          },
+          "dancetrack0099": {
+            "short_2_4": 256,
+            "medium_5_8": 256,
+            "long_9_15": 256
+          }
+        },
+        "natural_gaps_per_bucket": {
+          "short_2_4": 9,
+          "medium_5_8": 0,
+          "long_9_15": 1
+        }
+      },
+      "dev8": {
+        "samples": 9216,
+        "bucket_counts": {
+          "short_2_4": 3072,
+          "medium_5_8": 3072,
+          "long_9_15": 3072
+        },
+        "per_sequence_counts": {
+          "dancetrack0012": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0020": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0024": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0033": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0037": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0044": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0053": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          },
+          "dancetrack0086": {
+            "short_2_4": 384,
+            "medium_5_8": 384,
+            "long_9_15": 384
+          }
+        },
+        "natural_gaps_per_bucket": {
+          "short_2_4": 3,
+          "medium_5_8": 1,
+          "long_9_15": 0
+        }
+      }
+    },
+    "cache_path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/cache/b2_interaction_gap_v1/dataset.pt",
+    "cache_bytes": 180875490,
+    "cache_sha256": "0d81632d949f01fa52291e4810c2bfb92dc70d76dd08729d8b35f9e8b8ed7598",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "protocol_sha256": "eebe333b6e0b9fd9597a1439cd80b07178e6b7b60409de9c36c9972910fc7453",
+    "runner_sha256": "d1269a0820c0f8f83ac3834346e2744858467ff00fa6ea804b04d2e724006822",
+    "gt_sha256": {
+      "dancetrack0001": "0b8053212b4aa657cdc9834491c6f156af5ff7c8aad88ab152981b3950d840cc",
+      "dancetrack0002": "3f8d49f7bd61e9fcaffdcac9cf488375f7a50b489467ac66ec84414ab51d80f2",
+      "dancetrack0006": "61468c844f10f9d3966be88850b62a6df541d194836ba4ff399b6529433a97a5",
+      "dancetrack0008": "7a2ec4354287fe0d4ba477ddbe1f29c8c19a5fc5cefc6bcf8eecb963e175f2df",
+      "dancetrack0015": "13f67eda2c11e6f9eba23b6ce4eae387f257886ec7da719cb52478e4ffd9ffd9",
+      "dancetrack0016": "7cd790923e3f0ee03c50e1223164268a3d5b24b23cd97fc0e2de4d4c043a6088",
+      "dancetrack0023": "b09986f5e18f3cdfa5357129dd84168321db9bf22c435ddedb0555e366fba4c5",
+      "dancetrack0027": "e6673b03656c29691ece6b871bb7968b4393e9ce3f1c22b4c997a093bc7e1ed5",
+      "dancetrack0029": "edfbf784e478659a4496edfd8f6521245f5ce56c2575b9b4fb2110bcb2ee0719",
+      "dancetrack0032": "557251cbbaeb8819adecbe8f2117ed4e15c86ab1f5e2e6b60bbeeecfdf374461",
+      "dancetrack0039": "689beaf2dc58480e69aa809978ddb4f26078ed03e79f908ef6095160799e3b08",
+      "dancetrack0045": "ee43fccdfc0b6ea213a55d6bc5bc9f7a046e5d0cd08e36b8beaf61bdc8276495",
+      "dancetrack0049": "af38e2c8617b865a19f932856ee6797c1ebe718272b583fa21a340d18b1baf70",
+      "dancetrack0051": "232a11fc95f5e66d62eb4627e9b975b7b0a12343853067c620a9272152daf1d0",
+      "dancetrack0052": "5a9ff69e1ace07862d6d94a189b82887d12391ecfa9e79a17dffe5bc0befa452",
+      "dancetrack0055": "bde33152b4bbc1e5290cbabc5b04f7200c9187a9e7a99214dab278ac9dbc9dd2",
+      "dancetrack0057": "6f463a9bb5ba6ab6cd7a74e665689edd71e5ada16641d1c90993221b0b9232b9",
+      "dancetrack0061": "fe2f29fd02249c6af350b77705a8be7b908a3165319062906abc0f30c5419107",
+      "dancetrack0062": "b0e351e6bb2e7c0d1204c8a3bfadaf0e23bcc6949d98a75d73d047ef31c217d9",
+      "dancetrack0066": "29dc5182a8fed3fdf92b42da47636c58ab258430a05c5db338f21d23ec4f7900",
+      "dancetrack0068": "20d652746c32cf04f57751ecc30f41a727f14901985da3d8aab14238e6931010",
+      "dancetrack0069": "8a5b4563310113c20dad1038e1916950e12b30bc76195c1bf477ac9cf8d1a537",
+      "dancetrack0072": "eec2d1a848c062f994ec2b34b1b5c45bf00e56b0f2409b888ac13f698e175287",
+      "dancetrack0074": "0cee01618509b900354aadd67fd833a821f7a9166b0b788d6cda85544d46a1fe",
+      "dancetrack0075": "01a731a6f8b3076908cc6c38c558da8144dad6717f8379053a08ad9222f3fce4",
+      "dancetrack0080": "88157a55197c4943f85ee1525309c0e0a986b444577c76f1654b2e5343afabcc",
+      "dancetrack0082": "143d5333a3f79b28cc774f551955c81566165cd93d73c4057dc9684e98125843",
+      "dancetrack0083": "9303fbbb9048536d32a313172fc87a9e08080c8da8c4983860703fdb8db2c13d",
+      "dancetrack0087": "1ed5d362e443873a3dd8276e36ededf645c297fdf05cad6c963448482996a677",
+      "dancetrack0096": "b5d000b95f2a7be6ee519cd394c01473d7f4144787406009b78552686cce347a",
+      "dancetrack0098": "fc4ab4b00fa765db1e989e797cc62414cfb9d93a7360e6ff80ecb2f172e8d89a",
+      "dancetrack0099": "ab6f2dc7dbcde9e8acfc82d5d35392da350c026c11d810da7234b451af804e33",
+      "dancetrack0012": "b8f0e4e45424449161b04113b636e4b8f0dd81ce5c46df3843034e11e88405a6",
+      "dancetrack0020": "c0a33bc598c91f87c86d78464d68af92eba5799e6f54d0e434e7adfc72eee19f",
+      "dancetrack0024": "879c7fe5f9af4717edc6fed89d04bf65270740d2271bdf9a78a16d9fa6ef7e74",
+      "dancetrack0033": "1c640d70c5c64eac046276bdb2dc27a9ab15317fd616467133e92634a0923114",
+      "dancetrack0037": "f3bb39a3ba9a8692c6f107f579b16b89b2b1621d7c5093e540f2b3355471d607",
+      "dancetrack0044": "9f7eb4db67ed1c469e6afef589db12c74e1d083e144475cb0ba15c0ccee1589f",
+      "dancetrack0053": "0f79ce4d07c40af19290d32631d152cdaf2d10c3ab7ddfb4c36ccf0547d45e08",
+      "dancetrack0086": "9f52ec7225974e80916fd22856fbbb656b2810594aede1f9a69302b6b45da0b7"
+    },
+    "causal_checks": {
+      "target_future_masked": true,
+      "no_endpoint_or_later_tokens": true,
+      "neighbor_selection_history_only": true
+    }
+  },
+  "resources": [
+    {
+      "run_id": "s16_b2_det_seed13_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/run_s16_b2.py",
+        "train",
+        "--condition",
+        "det",
+        "--run-id",
+        "s16_b2_det_seed13_v1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-02T22:25:19.398139+08:00",
+      "physical_gpus": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "source_hashes": {
+        "scripts/run_s16_b2.py": "d1269a0820c0f8f83ac3834346e2744858467ff00fa6ea804b04d2e724006822"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-02T22:28:34.545236+08:00",
+      "elapsed_seconds": 195.14708593400064,
+      "exit_code": 0,
+      "nvidia_telemetry": {
+        "sample_count": 161,
+        "peak_memory_used_mib": 1331,
+        "max_utilization_percent": 69,
+        "max_temperature_c": 65,
+        "max_power_w": 248.32,
+        "measurement": "targeted nvidia-smi UUID poll at 1 second"
+      }
+    },
+    {
+      "run_id": "s16_b2_fm_seed13_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/run_s16_b2.py",
+        "train",
+        "--condition",
+        "fm",
+        "--run-id",
+        "s16_b2_fm_seed13_v1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-02T22:28:58.552542+08:00",
+      "physical_gpus": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "source_hashes": {
+        "scripts/run_s16_b2.py": "d1269a0820c0f8f83ac3834346e2744858467ff00fa6ea804b04d2e724006822"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-02T22:32:13.706257+08:00",
+      "elapsed_seconds": 195.1537472309974,
+      "exit_code": 0,
+      "nvidia_telemetry": {
+        "sample_count": 158,
+        "peak_memory_used_mib": 1331,
+        "max_utilization_percent": 75,
+        "max_temperature_c": 65,
+        "max_power_w": 268.72,
+        "measurement": "targeted nvidia-smi UUID poll at 1 second"
+      }
+    },
+    {
+      "run_id": "s16_b2_eval_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/run_s16_b2.py",
+        "evaluate",
+        "--run-id",
+        "s16_b2_eval_v1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-02T22:32:37.966066+08:00",
+      "physical_gpus": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "source_hashes": {
+        "scripts/run_s16_b2.py": "3fd8f723ba9c2c4ef51797c1adcca32e9c9b06bddbaa87335a44a0020fc72f31"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-02T22:33:01.333465+08:00",
+      "elapsed_seconds": 23.367391226001928,
+      "exit_code": 0,
+      "nvidia_telemetry": {
+        "sample_count": 15,
+        "peak_memory_used_mib": 2575,
+        "max_utilization_percent": 100,
+        "max_temperature_c": 67,
+        "max_power_w": 360.5,
+        "measurement": "targeted nvidia-smi UUID poll at 1 second"
+      }
+    }
+  ],
+  "conditions": [
+    "B2_CONST_VEL",
+    "B2_DET_INTERACT",
+    "B2_FM_INTERACT_STEP2_K8",
+    "B2_FM_INTERACT_STEP4_K8"
+  ],
+  "optimizer_seed": 13,
+  "inference_noise_seed": 130073,
+  "inference_ms_per_event": {
+    "B2_DET_INTERACT": 0.032600056117340036,
+    "B2_FM_INTERACT_STEP2_K8": 0.4647452103886537,
+    "B2_FM_INTERACT_STEP4_K8": 0.9276255091316523
+  },
+  "inference_timing_note": "Synchronized prediction only, with first batch excluded. Analytic control was precomputed during dataset build.",
+  "gate_pass": false,
+  "fm_gains_over_deterministic": {
+    "B2_FM_INTERACT_STEP2_K8": {
+      "top1_gain_points": 0.5533854166666572,
+      "auroc_gain_points": 1.9734247231189102,
+      "endpoint_box_iou_gain": 0.0002962480846984139
+    },
+    "B2_FM_INTERACT_STEP4_K8": {
+      "top1_gain_points": 1.2044270833333428,
+      "auroc_gain_points": 2.638901015858579,
+      "endpoint_box_iou_gain": -0.0028544755976547265
+    }
+  },
+  "decision": "DROP_FM_RETAIN_DETERMINISTIC",
+  "paired_decision_counts": [
+    {
+      "condition": "B2_FM_INTERACT_STEP2_K8",
+      "stratum": "improved",
+      "count": 331
+    },
+    {
+      "condition": "B2_FM_INTERACT_STEP2_K8",
+      "stratum": "unchanged",
+      "count": 8605
+    },
+    {
+      "condition": "B2_FM_INTERACT_STEP2_K8",
+      "stratum": "worsened",
+      "count": 280
+    },
+    {
+      "condition": "B2_FM_INTERACT_STEP4_K8",
+      "stratum": "improved",
+      "count": 396
+    },
+    {
+      "condition": "B2_FM_INTERACT_STEP4_K8",
+      "stratum": "unchanged",
+      "count": 8535
+    },
+    {
+      "condition": "B2_FM_INTERACT_STEP4_K8",
+      "stratum": "worsened",
+      "count": 285
+    }
+  ],
+  "case_sampling": "first three per solver and stratum by SHA-256 order",
+  "omissions": [
+    "Official TrackEval metrics do not apply to the offline B2 task."
+  ]
+}

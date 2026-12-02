@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "max_difference_after_recalculation": 1.4210854715202004e-14,
+  "coverage": {
+    "conditions": 4,
+    "samples_per_condition": 9216,
+    "rows": 144
+  },
+  "supplemental_cpu_cache_check": {
+    "status": "PASS",
+    "train_windows": 24576,
+    "dev_windows": 9216,
+    "train_natural_gaps": 10,
+    "dev_natural_gaps": 4,
+    "train_sequence_identity_pairs": 306,
+    "dev_sequence_identity_pairs": 107,
+    "dev_unique_history_anchors": 8311,
+    "dev_unique_endpoints": 8373,
+    "verified": "All target gap and endpoint-or-later tokens are masked and zeroed; window keys are unique within each split."
+  },
+  "checks": [
+    "cache and checkpoint SHA-256",
+    "common event coverage",
+    "paired ID and gap equality",
+    "offline metric recomputation and gate",
+    "identical training source and capacity",
+    "zero recorded nonfinite steps",
+    "three GPU preflights and postflights"
+  ]
+}

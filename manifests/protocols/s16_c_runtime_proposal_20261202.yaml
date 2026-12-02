@@ -1,0 +1,67 @@
+protocol_id: s16_c_runtime_proposal_20261202
+status: PROPOSED_RESEARCH_CHOICES_NOT_FROZEN
+drafted_on: '2026-12-02'
+known_at_draft: [stage_a_runtime, stage_b1_baselines, stage_b2_training_progress_only]
+parent_protocol: manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml
+task: docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md
+stage: C
+
+inherited:
+  conditions: [M_BASE_CLEAN, M_OUR_TIER1]
+  train: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_train
+  evaluate: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml#motion_dev
+  seed: 13
+  input_checkpoint: COCO_only_Deformable_DETR
+  checkpoint_rule: last_epoch_no_dev8_selection
+  epochs_per_arm: 1
+  detr_train_frames: 0
+  gpu_physical_order: [1, 2, 3, 4, 6, 7]
+  stage_gpu_hours_max: 58.0
+  expected_optimizer_steps_per_arm: 5551
+  expected_global_exposures_per_arm_including_ddp_padding: 33306
+  map_check_before_every_gpu_attempt: true
+
+proposed_scientific_choices:
+  dual_scale_context:
+    recent_window_in_sampled_steps: 5
+    long_memory: gated_weighted_average_of_all_available_history_strictly_before_current_query
+    gate_inputs: [past_frame_max_neighbor_iou, past_detector_person_score, age_in_sampled_steps]
+    motion_offset: last_two_observed_centers_constant_velocity_extrapolation_to_current_query
+    no_velocity_fallback: zero_offset
+    one_shared_detector_score_and_cxcywh_definition_for_training_and_inference: true
+  info_nce:
+    anchor: valid_current_matched_detection
+    positive: most_recent_valid_past_matched_detection_of_same_GT_ID_in_sampled_clip
+    negative: union_of_other_current_GT_IDs_at_IoU_ge_0_15_and_four_nearest_current_GT_IDs
+    missing_positive_or_negative: skip_anchor_and_count
+    trained_embedding: shared_learned_projection_on_frozen_DETR_features_used_by_tracking_head
+    temperature: 0.07
+    weight: 0.25
+  occlusion_drop:
+    target: tracked_GT_with_a_prior_valid_ID_word_and_at_least_one_current_matched_competitor_at_IoU_ge_0_25
+    probability: 0.20
+    simultaneous_drops: resolve_in_fixed_order_preserving_at_least_one_current_competitor_per_drop
+    supervision: original_neighbor_or_native_newborn_cross_entropy_plus_hinge_on_missing_ID_word_posterior
+    hinge: max_0_p_missing_ID_word_minus_0_20
+    context_write: withhold_dropped_detection_from_current_and_later_history
+    weight: 0.20
+  common_evaluation:
+    assignment_protocol: object-max
+    id_thresh: 0.20
+    policy: upstream_official_defaults_for_both_arms
+    dev8_use: one_closed_loop_readout_per_final_checkpoint
+  interpretation:
+    permitted: whole_package_effect_in_a_one_epoch_frozen_detector_probe
+    component_attribution: requires_later_controlled_ablation
+    strongest_calibrated_external_reference: T2_TH040_HOTA_57_571535
+    external_reference_scope: report_separately_because_detector_and_association_differ
+
+runtime_acceptance_before_long_training:
+  - resolve_commands_config_hashes_weight_hash_and_exact_sampler_step_and_exposure_counts
+  - match_all_shared_initial_parameters_byte_for_byte
+  - verify_baseline_matches_upstream_with_additions_disabled
+  - verify_causal_features_and_no_GT_at_runtime
+  - verify_new_loss_and_context_gradients_reach_trainable_parameters
+  - record_per_step_loss_and_gradient_finiteness_on_each_rank_in_bounded_smoke
+  - record_no_hardware_errors_and_verify_budget_with_both_arms
+  - freeze_research_choices_before_GPU_stage_C_execution

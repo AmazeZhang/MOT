@@ -1,0 +1,55 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "offline_gt_privilege_and_limited_scope",
+  "summary": "Execution and metric recomputation verified; GT-derived contexts and candidate pairs, mostly masked gaps, fixed development sequences and one seed limit claim scope.",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "reviewer_family": "openai",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "agent_id": "/root/s16_b2_audit",
+  "date": "2026-12-02",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-02_run01/",
+  "audited_input_hashes": {
+    "evaluation_summary": "sha256:1660d031662aa34a71726c81e9dd020e12193f5d17d9a9230013df1bf3c8f4ab",
+    "event_census": "sha256:b17fe2e481c4f5f4f15a7be62248cca0f9b459af511be16d0a036714e6bdaa57"
+  },
+  "checks": {
+    "gt_provenance": {
+      "status": "warn",
+      "matched_gt_hashes": 40,
+      "dev_natural_gaps": 4
+    },
+    "score_normalization": {
+      "status": "pass"
+    },
+    "result_existence": {
+      "status": "warn",
+      "result_rows": 36864,
+      "numeric_recompute": "pass",
+      "report_status_corrected_after_review": true
+    },
+    "dead_code": {
+      "status": "warn",
+      "note": "Defined metrics are called; timing and metric names have scope limitations."
+    },
+    "scope": {
+      "status": "warn",
+      "optimizer_seeds": 1,
+      "dev_sequences": 8
+    },
+    "eval_type": "real_gt_offline_oracle_context_proxy"
+  },
+  "claims": [
+    {
+      "id": "retention_gate_failed",
+      "impact": "supported"
+    },
+    {
+      "id": "general_flow_matching_or_closed_loop_claim",
+      "impact": "unsupported"
+    }
+  ]
+}

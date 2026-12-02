@@ -9,8 +9,11 @@
 ## GPU safety policy
 
 - Physical GPU 0 is reserved for the Ubuntu graphical desktop. Never use GPU 0 for this project's training, evaluation, inference, smoke tests, or other CUDA workloads.
-- Project CUDA jobs must explicitly exclude physical GPU 0. For a single-GPU job, select one of physical GPUs 1-7 after checking current allocation; for example, use `CUDA_VISIBLE_DEVICES=1`.
+- **Physical GPU 5 is quarantined after the 2026-12-01 PCIe link-loss incident.** Until the user explicitly lifts the quarantine after hardware inspection, never use GPU 5 for training, evaluation, inference, smoke tests, health probes, or any other CUDA workload. The evidence and scope are recorded in [`docs/incidents/GPU5_PCIE_LINK_LOSS_20261201.md`](docs/incidents/GPU5_PCIE_LINK_LOSS_20261201.md).
+- Project CUDA jobs must explicitly exclude physical GPUs 0 and 5. The temporary allowed set is physical GPUs `1,2,3,4,6,7`. Before every GPU attempt, verify physical index, PCI address, and UUID mapping plus current allocation. Runtime selection should use the verified allowed UUIDs in physical order so index changes cannot expose a forbidden card; the numeric allowlist `1,2,3,4,6,7` is only the human-readable physical reference.
 - Inside a process started with `CUDA_VISIBLE_DEVICES=1`, `cuda:0` refers to physical GPU 1. Record both the environment variable and the physical GPU selection in run metadata.
+- Inside a process started with the fixed allowed UUID list in physical order `1,2,3,4,6,7`, logical devices `cuda:0..5` map to those physical GPUs respectively. Record the environment variable, complete logical/physical/PCI/UUID mapping, and preflight evidence in run metadata.
+- Do not start any S16 GPU command until the user explicitly approves the revised six-GPU protocol. After approval, begin with the bounded smoke gate in the v2 protocol; any new Xid, PCIe Link Down/Card not present, GPU disappearance, or non-finite training state stops the route immediately and must be preserved as a failed attempt.
 - Do not terminate or interfere with unrelated GPU processes. Inspect allocation before starting a job.
 
 ## Local storage policy

@@ -1,5 +1,11 @@
 # Research findings
 
+## 2026-12-02 · S16 B2 offline flow matching
+
+- Same-family provisional audit `WARN` and result-to-claim `partial` for candidate ranking on the registered offline setup. The frozen promotion gate failed and the stage stops the FM sampling branch. The DET model remains an offline control.
+- FM-4 improves Top-1 by 1.2044 points and pooled candidate AUROC by 2.6389 points over DET. It reduces average paired margin and endpoint IoU, and uses about 28.5 times the batch prediction latency.
+- GT-derived neighbor context and endpoint candidates, one seed, overlapping windows, and 4 natural gaps out of 9,216 limit transfer conclusions. Stage C is a separately specified comparison.
+
 ## 2026-11-11: D2 result-to-claim gate
 
 - Verdict: **partial**, with medium confidence.

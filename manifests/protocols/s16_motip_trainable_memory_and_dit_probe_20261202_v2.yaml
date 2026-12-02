@@ -1,0 +1,191 @@
+protocol_id: s16_motip_trainable_memory_and_dit_probe_20261202_v2
+version: 2
+created_on: '2026-12-02'
+status: FROZEN_ACTIVE
+execution_status: STAGE_A_HARDWARE_PROBE_AND_B1_B2_COMPLETE_STAGE_C_RESEARCH_LOCK_PENDING
+frozen_at: '2026-12-02T17:40:47+08:00'
+supersedes: manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml
+revision_reason: quarantine_physical_gpu5_after_pcie_link_down_xid79_and_relock_s16_for_six_gpu_symmetric_execution
+incident_note: docs/incidents/GPU5_PCIE_LINK_LOSS_20261201.md
+task_document: docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201
+activation: explicit_user_approval_received_2026-12-02T17:40:47+08:00
+automatic_progression: after_activation_A_smoke_to_E_if_predecessor_gates_pass_and_budgets_remain
+stop_after: E_or_first_hardware_safety_event_or_unresolved_gate_or_budget_limit
+
+hardware_incident:
+  contaminated_attempt: s16_a_ddp100_v1
+  attempted_command_visibility: '1,2,3,4,5,6,7'
+  attempted_world_size: 7
+  measured_training_loop_seconds: 171.5657958984375
+  minimum_accounted_gpu_hours: 0.3335990475802951
+  validity: INVALID_HARDWARE_CONTAMINATED_ENGINEERING_PROBE
+  initiating_event:
+    timestamp: '2026-12-01T21:11:54+08:00'
+    physical_gpu: 5
+    pci: '0000:9c:00.0'
+    uuid: GPU-b3f1c540-db26-201e-9276-d21c2f84301c
+    kernel_events: [pcie_link_down, card_not_present, xid_79_gpu_fallen_off_bus]
+  node_effect: all_nvidia_devices_xid_154_node_reboot_required
+  result_policy: do_not_use_throughput_projection_and_do_not_treat_as_scientific_result
+
+purpose: establish_clean_dancetrack_val_baseline_probe_multiagent_dit_fm_vs_det_and_validate_trainable_occlusion_dual_memory_motip
+thesis_gates:
+  tier1_escalate_to_s17_full_benchmark_if:
+    delta_hota_over_clean_base_min: 1.5
+    delta_assa_over_clean_base_min: 2.0
+    crowd_idsw_reduction_0012_0020_0044_pct_min: 15.0
+    per_sequence_wins_min: 5
+  tier3_retain_fm_over_det_dit_if:
+    top1_reid_acc_or_margin_gain_pct_min: 3.0
+    beats_deterministic_dit_without_gt_selection: true
+allowed_claim:
+  - official_dancetrack_val_baseline_and_error_taxonomy_of_native_motip
+  - controlled_offline_occlusion_gap_comparison_of_interacting_fm_dit_vs_deterministic_dit
+  - controlled_zero_leakage_train32_to_dev8_delta_of_dual_scale_memory_contrast_and_occ_drop
+not_allowed_claim:
+  - ablation_claim_using_train_pretrained_weights_on_dev8
+  - best_of_k_trajectory_error_claimed_as_association_gain
+  - final_thesis_sota_without_s17_multiseed_and_unseen_val_test
+  - any_claim_from_s16_a_ddp100_v1
+
+prior_evidence:
+  s14_report: reports/feasibility/s14_online_id_recovery_v1/README.md
+  s15_report: reports/feasibility/s15_motip_branch_evidence_v1/README.md
+  stopped_branches: [P1, R1, R2, E3, E5, S03, S04, S06_NO_SEEDS_37_73, S10_C2_C3, S11_G1_G4, S12_M2_M3_B1_B2, S13_CAMEL_LOCAL_PATCH, S14_FROZEN_REID_SWAP, S15_FROZEN_MOTIP_BRANCHING]
+upstream:
+  motip_repository: https://github.com/MCG-NJU/MOTIP
+  motip_commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  motip_config: configs/r50_deformable_detr_motip_dancetrack.yaml
+  local_checkout_expected: /media/imc/data/mot-data/third_party/MOTIP
+  env_expected: /media/imc/data/mot-data/envs/s01-motip
+  official_dancetrack_ckpt_expected: /media/imc/data/mot-data/weights/motip/r50_deformable_detr_motip_dancetrack.pth
+  official_dancetrack_ckpt_sha256: c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800
+  clean_coco_detr_ckpt_expected: /media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth
+  clean_coco_detr_ckpt_sha256: 64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98
+  rejected_stage_c_init: r50_deformable_detr_coco_dancetrack.pth
+  rejected_reason: upstream_recipe_further_pretrains_detr_on_target_dancetrack_and_would_expose_dev8
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  official_val: {sequences: 25, expected_frames: 25508, role: stage_b1_read_only_baseline_and_error_taxonomy_no_tuning}
+  train32: {sequences: 32, expected_frames: 34231, role: stage_b2_and_stage_c_training_only}
+  dev8: {sequences: 8, expected_frames: 7565, role: stage_b2_and_stage_c_unseen_development_eval_zero_train_overlap}
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  physical_index_allowlist_reference: '1,2,3,4,6,7'
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  visibility_policy: use_uuid_allowlist_after_fresh_proc_and_targeted_nvidia_smi_mapping_check_before_every_gpu_attempt
+  six_gpu_world_size: 6
+  logical_to_physical: {0: 1, 1: 2, 2: 3, 3: 4, 4: 6, 5: 7}
+  gpu5_uuid_quarantined: GPU-b3f1c540-db26-201e-9276-d21c2f84301c
+  no_gpu_before_explicit_user_approval: false
+  user_approval_received_at: '2026-12-02T17:40:47+08:00'
+  application_quarantine_limitation: CUDA_VISIBLE_DEVICES_does_not_electrically_or_driver_isolate_gpu5
+  immediate_stop_events: [any_new_xid, pcie_link_down, card_not_present, gpu_disappearance, node_reboot_required, nonfinite_training_state]
+  automatic_retry_after_hardware_event: forbidden
+
+stages:
+  A0_completed_read_only:
+    action: source_data_and_weight_audit_plus_incident_forensics
+    evidence: docs/incidents/GPU5_PCIE_LINK_LOSS_20261201.md
+    scientific_result: false
+  A1_after_user_approval:
+    action: six_gpu_preflight_and_bounded_10_step_full_load_smoke
+    visibility: 'GPU_UUID_ALLOWLIST_IN_PHYSICAL_ORDER_1_2_3_4_6_7'
+    world_size: 6
+    max_steps_per_rank: 10
+    required_checks:
+      - verify_gpu0_and_gpu5_not_visible_to_cuda_processes
+      - verify_selected_gpu_uuid_mapping_and_no_unrelated_compute_processes
+      - capture_pre_and_post_kernel_xid_and_pcie_error_delta
+      - capture_per_gpu_peak_memory_temperature_power_and_utilization
+      - zero_nonfinite_loss_and_gradients
+    gate: zero_new_hardware_or_training_faults
+  A2_after_A1:
+    action: fresh_six_gpu_100_step_throughput_lock_and_unit_tests
+    visibility: 'GPU_UUID_ALLOWLIST_IN_PHYSICAL_ORDER_1_2_3_4_6_7'
+    world_size: 6
+    result_rule: replace_invalid_seven_gpu_projection_only_if_A1_and_A2_pass
+    adaptive_schedule: if_projected_two_arm_full_finetune_exceeds_8_wall_hours_or_55_gpu_hours_then_symmetrically_freeze_detr_or_symmetrically_shorten_both_arms_with_runtime_lock
+    gate: assets_locked_tests_pass_and_symmetric_stage_c_recipe_frozen
+    completed_runtime_lock:
+      full_finetune_attempt: s16_a_ddp100_sixgpu_full_v1
+      full_finetune_wall_seconds_100_steps: 166.99478149414062
+      frozen_detr_attempt: s16_a_ddp100_sixgpu_frozen_detr_v1
+      frozen_detr_wall_seconds_100_steps: 160.6132049560547
+      selected_stage_c_mode: freeze_detr_shorten_epochs_symmetric
+      selected_epochs_per_arm: 1
+      selected_detr_num_train_frames: 0
+      reason: both_10_epoch_projections_exceed_8_wall_hours_and_55_gpu_hours
+      safety_gate: PASS_ZERO_NEW_KERNEL_GPU_ERRORS_ACROSS_THREE_SIX_GPU_ATTEMPTS
+  B1:
+    purpose: zero_train_official_motip_baseline_and_idsw_taxonomy_on_dancetrack_val
+    ckpt_ref: official_dancetrack_ckpt
+    conditions: [VAL_OFFICIAL_OBJMAX_020, VAL_HUNGARIAN_030]
+    expected_per_sequence_rows: 50
+    expected_aggregate_rows: 2
+    gate: complete_25_val_seqs_zero_gt_leakage
+    completed_result:
+      tracking_run: s16_b1_val_tracking_v1
+      evaluation_run: s16_b1_val_eval_v1
+      diagnostics_run: s16_b1_val_diagnostics_v1
+      coverage: 2_conditions_x_25_sequences
+      selected_descriptive_reference: VAL_HUNGARIAN_030
+      selected_reference_metrics: {HOTA: 64.52034115791321, AssA: 55.3725004196167, IDF1: 69.75393384168581, IDSW: 2752}
+      gate: PASS
+  B2:
+    purpose: tier3_offline_multiagent_occlusion_gap_bridge_probe_fm_dit_vs_deterministic_dit
+    resolved_runtime_protocol: manifests/protocols/s16_b2_interaction_dit_fm_runtime_20261202.yaml
+    gap_buckets: [[2, 4], [5, 8], [9, 15]]
+    neighbor_context_max: 8
+    pre_history_frames: 10
+    conditions: [B2_CONST_VEL, B2_DET_INTERACT, B2_FM_INTERACT_STEP2_K8, B2_FM_INTERACT_STEP4_K8]
+    training: {seed: 13, epochs: 40, gt_selection_at_eval: forbidden}
+    gate: zero_nonfinite_grads_causal_neighbor_mask_verified
+  C:
+    purpose: tier1_symmetric_six_gpu_trainable_comparison_on_motion_train32_to_dev8
+    pending_scientific_runtime_lock: manifests/protocols/s16_c_runtime_proposal_20261202.yaml
+    initialization: coco_pretrained_deformable_detr_strictly_no_dancetrack_train_overlap
+    seed: 13
+    visibility: 'GPU_UUID_ALLOWLIST_IN_PHYSICAL_ORDER_1_2_3_4_6_7'
+    world_size: 6
+    conditions:
+      - {condition: M_BASE_CLEAN, dual_scale_context: false, lambda_inst_nce: 0.0, p_occ_drop: 0.0, lambda_occ: 0.0}
+      - {condition: M_OUR_TIER1, dual_scale_context: true, lambda_inst_nce: 0.25, inst_nce_tau: 0.07, inst_nce_iou_min: 0.15, p_occ_drop: 0.20, occ_conflict_iou: 0.25, lambda_occ: 0.20}
+    expected_train_runs: 2
+    expected_dev8_evals: 2
+    gate: identical_init_steps_data_exposure_world_size_and_reload_diff_0
+  D_and_E:
+    purpose: mechanism_breakdown_paired_cases_report_export_and_s17_decision
+    gate: checks_json_and_artifact_hashes_verified
+
+evaluation:
+  evaluator: official_TrackEval
+  primary_metrics: [HOTA, AssA, IDF1]
+  secondary_metrics: [DetA, MOTA, IDSW, FP, FN, Frag, ms_per_frame, extra_params]
+  aggregation: official_COMBINED_SEQ
+budgets:
+  gpu_count_max_concurrent: 6
+  gpu_hours_total_max_including_invalid_incident: 70.0
+  gpu_hours_already_accounted_lower_bound: 0.3335990475802951
+  gpu_hours_remaining_upper_bound: 69.6664009524197
+  gpu_hours_stage_max: {A_including_incident: 2.0, B1: 2.0, B2: 6.0, C: 58.0, D_and_E: 2.0}
+  elapsed_hours_total_max_after_reauthorization: 24
+  extra_storage_gib_max: 45
+  minimum_remaining_free_gib: 50
+  targeted_compatibility_repairs_per_blocker_max: 2
+not_in_scope:
+  - physical_gpu0_or_gpu5_cuda_use
+  - gpu5_health_probe_or_automatic_retry
+  - multi_seed_37_73
+  - official_dancetrack_test_or_sportsmot
+  - tuning_on_dancetrack_val
+  - frozen_dev8_overlapping_motip_ablation
+  - automatic_git_commit_or_push
