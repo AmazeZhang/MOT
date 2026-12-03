@@ -1,0 +1,167 @@
+{
+  "gt_role": "TrackEval preprocessing and post-inference CLEAR replay only",
+  "newborn_definition": "official IDSW after at least one unmatched frame, to a tracker ID first seen on the switch frame",
+  "case_strata_counts": {
+    "base_only": 4054,
+    "tier1_only": 2165,
+    "both": 1036
+  },
+  "comparison_scope": "event presence at same GT/frame in independent rollouts, not same-state causal change",
+  "metric_units": {
+    "video_metrics": "TrackEval points 0–100",
+    "IDSW": "events",
+    "newborn_splits_after_gap": "events"
+  },
+  "per_sequence": {
+    "M_BASE_CLEAN": {
+      "dancetrack0012": {
+        "idsw": 464,
+        "idsw_after_gap": 150,
+        "newborn_splits_after_gap": 49,
+        "crowd_neighbor_iou_ge_030": 316,
+        "reacquisitions_after_gap": 311
+      },
+      "dancetrack0020": {
+        "idsw": 2197,
+        "idsw_after_gap": 431,
+        "newborn_splits_after_gap": 214,
+        "crowd_neighbor_iou_ge_030": 1377,
+        "reacquisitions_after_gap": 795
+      },
+      "dancetrack0024": {
+        "idsw": 14,
+        "idsw_after_gap": 10,
+        "newborn_splits_after_gap": 0,
+        "crowd_neighbor_iou_ge_030": 11,
+        "reacquisitions_after_gap": 37
+      },
+      "dancetrack0033": {
+        "idsw": 219,
+        "idsw_after_gap": 55,
+        "newborn_splits_after_gap": 10,
+        "crowd_neighbor_iou_ge_030": 165,
+        "reacquisitions_after_gap": 130
+      },
+      "dancetrack0037": {
+        "idsw": 89,
+        "idsw_after_gap": 24,
+        "newborn_splits_after_gap": 4,
+        "crowd_neighbor_iou_ge_030": 68,
+        "reacquisitions_after_gap": 62
+      },
+      "dancetrack0044": {
+        "idsw": 1680,
+        "idsw_after_gap": 382,
+        "newborn_splits_after_gap": 90,
+        "crowd_neighbor_iou_ge_030": 722,
+        "reacquisitions_after_gap": 900
+      },
+      "dancetrack0053": {
+        "idsw": 56,
+        "idsw_after_gap": 14,
+        "newborn_splits_after_gap": 1,
+        "crowd_neighbor_iou_ge_030": 20,
+        "reacquisitions_after_gap": 78
+      },
+      "dancetrack0086": {
+        "idsw": 371,
+        "idsw_after_gap": 101,
+        "newborn_splits_after_gap": 35,
+        "crowd_neighbor_iou_ge_030": 275,
+        "reacquisitions_after_gap": 281
+      }
+    },
+    "M_OUR_TIER1": {
+      "dancetrack0012": {
+        "idsw": 277,
+        "idsw_after_gap": 145,
+        "newborn_splits_after_gap": 41,
+        "crowd_neighbor_iou_ge_030": 210,
+        "reacquisitions_after_gap": 297
+      },
+      "dancetrack0020": {
+        "idsw": 1004,
+        "idsw_after_gap": 351,
+        "newborn_splits_after_gap": 136,
+        "crowd_neighbor_iou_ge_030": 611,
+        "reacquisitions_after_gap": 808
+      },
+      "dancetrack0024": {
+        "idsw": 16,
+        "idsw_after_gap": 9,
+        "newborn_splits_after_gap": 0,
+        "crowd_neighbor_iou_ge_030": 13,
+        "reacquisitions_after_gap": 43
+      },
+      "dancetrack0033": {
+        "idsw": 174,
+        "idsw_after_gap": 50,
+        "newborn_splits_after_gap": 13,
+        "crowd_neighbor_iou_ge_030": 142,
+        "reacquisitions_after_gap": 113
+      },
+      "dancetrack0037": {
+        "idsw": 82,
+        "idsw_after_gap": 23,
+        "newborn_splits_after_gap": 8,
+        "crowd_neighbor_iou_ge_030": 68,
+        "reacquisitions_after_gap": 59
+      },
+      "dancetrack0044": {
+        "idsw": 1371,
+        "idsw_after_gap": 417,
+        "newborn_splits_after_gap": 131,
+        "crowd_neighbor_iou_ge_030": 632,
+        "reacquisitions_after_gap": 967
+      },
+      "dancetrack0053": {
+        "idsw": 49,
+        "idsw_after_gap": 13,
+        "newborn_splits_after_gap": 4,
+        "crowd_neighbor_iou_ge_030": 41,
+        "reacquisitions_after_gap": 78
+      },
+      "dancetrack0086": {
+        "idsw": 228,
+        "idsw_after_gap": 81,
+        "newborn_splits_after_gap": 23,
+        "crowd_neighbor_iou_ge_030": 204,
+        "reacquisitions_after_gap": 241
+      }
+    }
+  },
+  "strata": {
+    "crowd_three": {
+      "M_BASE_CLEAN": {
+        "idsw": 4341,
+        "idsw_after_gap": 963,
+        "newborn_splits_after_gap": 353,
+        "crowd_neighbor_iou_ge_030": 2415,
+        "reacquisitions_after_gap": 2006
+      },
+      "M_OUR_TIER1": {
+        "idsw": 2652,
+        "idsw_after_gap": 913,
+        "newborn_splits_after_gap": 308,
+        "crowd_neighbor_iou_ge_030": 1453,
+        "reacquisitions_after_gap": 2072
+      }
+    },
+    "other_five": {
+      "M_BASE_CLEAN": {
+        "idsw": 749,
+        "idsw_after_gap": 204,
+        "newborn_splits_after_gap": 50,
+        "crowd_neighbor_iou_ge_030": 539,
+        "reacquisitions_after_gap": 588
+      },
+      "M_OUR_TIER1": {
+        "idsw": 549,
+        "idsw_after_gap": 176,
+        "newborn_splits_after_gap": 48,
+        "crowd_neighbor_iou_ge_030": 468,
+        "reacquisitions_after_gap": 534
+      }
+    }
+  }
+}

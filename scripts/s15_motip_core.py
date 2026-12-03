@@ -124,7 +124,10 @@ def mask_disputed_suffix(tracker: Any, words: tuple[int, int], suffix_rows: int)
 
 
 @torch.no_grad()
-def decode_scores(tracker: Any, boxes: torch.Tensor, output_embeds: torch.Tensor) -> torch.Tensor | None:
+def decode_scores(
+    tracker: Any, boxes: torch.Tensor, output_embeds: torch.Tensor,
+    *, trajectory_detector_attrs: torch.Tensor | None = None,
+) -> torch.Tensor | None:
     """Run the exact upstream trajectory_modeling + id_decoder score path."""
     if tracker.trajectory_features.shape[0] == 0:
         return None
@@ -146,6 +149,8 @@ def decode_scores(tracker: Any, boxes: torch.Tensor, output_embeds: torch.Tensor
         "unknown_masks": current_masks[None, None, ...],
         "unknown_times": current_times[None, None, ...],
     }
+    if trajectory_detector_attrs is not None:
+        seq_info["trajectory_detector_attrs"] = trajectory_detector_attrs
     seq_info = tracker.model(seq_info=seq_info, part="trajectory_modeling")
     id_logits, _, _ = tracker.model(seq_info=seq_info, part="id_decoder")
     id_logits = id_logits[0, 0, 0]

@@ -1,0 +1,204 @@
+{
+  "files": [
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 2287,
+      "sha256": "219eba7a34a41df93c30493b989668a30813f69789eb83a7212ddf166394aca7",
+      "role": "Authoritative report and handoff"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 694,
+      "sha256": "fab53a80959bfeb6f9d222432a2ef59c52242bbbf324d8cb8817508ea911f120",
+      "role": "Official combined-sequence metrics"
+    },
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 13024,
+      "sha256": "5efbe7c445fb1933fdf4532ca259a69068ebba8cbecea8397620866cf24b0487",
+      "role": "Offline descriptive cases across independent rollouts"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1484,
+      "sha256": "58e953a12242d9b79c7b443b2d16828e785998bda0df1ca2f5d5d0d8eab5687c",
+      "role": "Source and coverage verification"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 4849,
+      "sha256": "7d9a793e04ba1f30b17630e33107162121ae635b6084c0bb94b0e15a7725fddf",
+      "role": "Offline TrackEval CLEAR replay and taxonomy"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "bytes": 328851,
+      "sha256": "e8d186676a9c9984a2f991842440d0b3f8b3da29e799c2f250585b8f2cef8086",
+      "role": "Training progress and loss summaries"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 4307,
+      "sha256": "e15859fce81e7ed36055ef588845b8737f7213516c69292e47e12ab6b8eade33",
+      "role": "Official per-sequence metrics"
+    },
+    {
+      "artifact_id": "protocol_snapshot",
+      "location": "git",
+      "path": "protocol_snapshot.yaml",
+      "bytes": 7257,
+      "sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+      "role": "Frozen protocol snapshot"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 57940,
+      "sha256": "e053c7b3845f18167ac8b80ad29fb40d4e2f5524894cf9cbe03548aab5790181",
+      "role": "Run, recovery, configuration, resource, numeric gate, and handoff records"
+    },
+    {
+      "artifact_id": "guard_s16_c_base_train_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_c_base_train_v1/result.json",
+      "bytes": 1066,
+      "sha256": "0bd8c9b65ef13607081f3dae2a27ad1213ebac07e8dcf9f13a410ffaea0354e5",
+      "role": "Guarded attempt record"
+    },
+    {
+      "artifact_id": "guard_s16_c_tier1_train_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_c_tier1_train_v1/result.json",
+      "bytes": 1067,
+      "sha256": "88be7b75ef42816dc7fb990ac05e5d5b5fd291131183a70da1b7f1abbeb43090",
+      "role": "Guarded attempt record"
+    },
+    {
+      "artifact_id": "guard_s16_c_base_dev8_v2",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_c_base_dev8_v2/result.json",
+      "bytes": 744,
+      "sha256": "849aec8e9571784309824b8cc8329988d01d3c29087efd0e414f629f6d67edf7",
+      "role": "Guarded attempt record"
+    },
+    {
+      "artifact_id": "guard_s16_c_tier1_dev8_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_c_tier1_dev8_v1/result.json",
+      "bytes": 746,
+      "sha256": "ae4c7dfac7c0fdfb9a6b2b0195cbb6b83a49427fe7478a0ac87c65399a2ce0b7",
+      "role": "Guarded attempt record"
+    },
+    {
+      "artifact_id": "guard_s16_c_base_dev8_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/guarded_attempts/s16_c_base_dev8_v1/result.json",
+      "bytes": 973,
+      "sha256": "7007ed10a34f296785e60dab4a23680eb23629ae56f06c40e303d6c94d84dce0",
+      "role": "Guarded attempt record"
+    },
+    {
+      "artifact_id": "authoritative_trackeval",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/official_dev8/summary.json",
+      "bytes": 5281,
+      "sha256": "671d505752b8620c7336d9435e70fef09063268658e17e9063fad6e88b7c7e35",
+      "role": "Source full-precision official metrics"
+    },
+    {
+      "artifact_id": "runtime_lock",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/runtime_lock.json",
+      "bytes": 31385,
+      "sha256": "5f12fdfdbb4dcb3ea9098b22c0929db08064abf264fb2e8f89a20d396a2d250b",
+      "role": "Pre-training lock and engineering gate records"
+    },
+    {
+      "artifact_id": "original_pipeline_exit",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/result.json",
+      "bytes": 339,
+      "sha256": "c3383e4f82dc65ff0eba180e1e51aa44898ba23de059dd9208d1bd4c7905d909",
+      "role": "Original pipeline exit before any inference frame"
+    },
+    {
+      "artifact_id": "evaluation_retry_plan",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/eval_compatibility_retry_v1/plan.json",
+      "bytes": 1645,
+      "sha256": "bb691ca1faf6c9f4947b793b009bc93c109f17ae38a2ee5d8412aa55230a0f09",
+      "role": "Compatibility recovery plan before successful evaluation"
+    },
+    {
+      "artifact_id": "authoritative_pipeline_exit",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/eval_compatibility_retry_v1/result.json",
+      "bytes": 208,
+      "sha256": "800df1edd09de7f94063afc7524a20c276aa7c4787240ebb5b77d4e91e822f63",
+      "role": "Successful continuation and resource record"
+    },
+    {
+      "artifact_id": "base_final_checkpoint",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_base_train_v1/epoch3.pth",
+      "bytes": 708989392,
+      "sha256": "a6a3f8aea3f852985a47eb46c3d2ba53c1b305b40f181062b9933ff67dc9bd37",
+      "role": "Final checkpoint"
+    },
+    {
+      "artifact_id": "tier1_final_checkpoint",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_tier1_train_v1/epoch3.pth",
+      "bytes": 711367640,
+      "sha256": "cf18e28e7009c2a48c9c26b9ea9707ec0ef70e71215b71533643da5efce07f65",
+      "role": "Final checkpoint"
+    },
+    {
+      "artifact_id": "experiment_audit_md",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "role": "Integrity review",
+      "bytes": 3991,
+      "sha256": "bbed1834a8c6b44769d54048bc39986bb9425522aeae889c3d4aec3802a7075f"
+    },
+    {
+      "artifact_id": "experiment_audit_json",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.json",
+      "role": "Structured integrity review and provenance",
+      "bytes": 4690,
+      "sha256": "11c1a955fab60e4eeefadd04bdf606464e846f55bddb4ee6a7d07b8d747173fa"
+    },
+    {
+      "artifact_id": "claims_from_results",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "role": "Scope of supported claims and handoff decision",
+      "bytes": 2360,
+      "sha256": "d8e186723eb46f0bc7726df8311a1bc99b39d6c019ace400a81cd0893d29d496"
+    },
+    {
+      "artifact_id": "failed_attempt_metrics",
+      "location": "git",
+      "path": "failed_attempt_metrics.csv",
+      "role": "Zero-frame failed evaluation and planned coverage",
+      "bytes": 1783,
+      "sha256": "abebc3442b5dc7e5bcfdef8dd51233a89f7ca6189f6de5afdedf5ecbe85be825"
+    }
+  ]
+}

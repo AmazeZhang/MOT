@@ -1,0 +1,77 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "FAIL",
+  "reason_code": "frozen_training_context_boundary_and_query_fusion_deviation",
+  "summary": "The stored evaluation is real and numerical gates pass. Promotion is held because the actual training context is GT-conditioned.",
+  "audited_input_hashes": {
+    "manifests/protocols/s16_c_runtime_v3_20261202.yaml": "sha256:e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+    "scripts/run_s16_c.py": "sha256:63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9",
+    "scripts/s16_c_core.py": "sha256:e7568412a856dfa5cb6582bb113570efc9c2fc9c3017791feb030a13b13844bd",
+    "scripts/run_s16_c_eval.py": "sha256:6927538dd39a1c9dd2673486e8906b27c16239d14083338cceef84f01ae7cb68",
+    "scripts/resume_s16_c_eval.py": "sha256:9f4a2152d2502aabdddcfd2f9f2467d2af79470411cbd4991617cb8b78ad409c",
+    "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/runtime_lock.json": "sha256:5f12fdfdbb4dcb3ea9098b22c0929db08064abf264fb2e8f89a20d396a2d250b",
+    "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/official_dev8/summary.json": "sha256:671d505752b8620c7336d9435e70fef09063268658e17e9063fad6e88b7c7e35",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/aggregate_metrics.csv": "sha256:fab53a80959bfeb6f9d222432a2ef59c52242bbbf324d8cb8817508ea911f120",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/per_sequence_metrics.csv": "sha256:e15859fce81e7ed36055ef588845b8737f7213516c69292e47e12ab6b8eade33",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/diagnostics.json": "sha256:7d9a793e04ba1f30b17630e33107162121ae635b6084c0bb94b0e15a7725fddf",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/cases.jsonl": "sha256:5efbe7c445fb1933fdf4532ca259a69068ebba8cbecea8397620866cf24b0487",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/checks.json": "sha256:10b1012758a7b51ac51ac91a4d54c2119dc7311e7e6874ce650a37fb3aea195f",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/run_manifest.json": "sha256:aa9065a7b58d7ba51a6826a6c3f50e6057fdbbd2369607845d64389a5cc30085",
+    "reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/artifacts.json": "sha256:1bb2cbbc5654b79054ffddb9df6597aea3a39dfab63530420bba90707deb80dd"
+  },
+  "audited_input_hash_note": "Checks, manifest and artifact index hashes refer to the automated bundle before handoff annotations. Raw metric and trajectory values were retained.",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-03_run01/001-s16-c-v3-review.response.md",
+  "trace_location": "ignored_local",
+  "agent_id": "/root/s16_c_integrity/fresh_integrity_reviewer",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-03T18:06:49+08:00",
+  "date": "2026-12-03",
+  "auditor": "gpt-6.2-sol-ultra",
+  "overall_verdict": "fail",
+  "integrity_status": "fail",
+  "checks": {
+    "gt_provenance": {
+      "status": "fail",
+      "details": "Real DanceTrack assessment GT and inference isolation verified. Frozen training context boundary violated by GT-conditioned history slots and masks."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Official TrackEval HOTA, CLEAR and Identity. Percentage conversion uses factor 100."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "Two complete official evaluations, 16 sequence trajectories, both epoch-3 checkpoints, and one documented zero-frame failure verified."
+    },
+    "dead_code": {
+      "status": "warn",
+      "details": "Five official numerical criteria reconcile. Gap-to-first-seen-ID and GT-overlap counts are offline descriptors."
+    },
+    "scope": {
+      "status": "fail",
+      "details": "GT-conditioned training context and an underspecified fixed distance-weighted query mixture. Seed 13 and reused dev8 bound the evidence."
+    },
+    "eval_type": "real_gt"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "scope": "Executed package versus clean arm on seed 13 and reused dev8",
+      "impact": "needs_qualifier"
+    },
+    {
+      "id": "C2",
+      "scope": "Fidelity to the frozen prediction-only training context",
+      "impact": "unsupported"
+    },
+    {
+      "id": "C3",
+      "scope": "Causal contribution of the long-term memory gate",
+      "impact": "unsupported"
+    }
+  ]
+}

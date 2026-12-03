@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-03 · S16 C v3 whole-package comparison
+
+- On seed 13 and the reused dev8 split, the implemented Tier 1 package gained 1.984 HOTA, 2.674 AssA and 2.604 IDF1 points over the clean MOTIP arm. All five numerical criteria were met. HOTA fell on three sequences, including two of the three crowd sequences.
+- The same-family provisional integrity review found GT-aligned training history slots and an underspecified query fusion step. Official evaluation used GT only after prediction. The implementation comparison is descriptive and promotion is on hold pending research-side protocol review. [Report](reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [Claim review](reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-02 · S16 B2 offline flow matching
 
 - Same-family provisional audit `WARN` and result-to-claim `partial` for candidate ranking on the registered offline setup. The frozen promotion gate failed and the stage stops the FM sampling branch. The DET model remains an offline control.

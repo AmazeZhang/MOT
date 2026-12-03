@@ -1,5 +1,7 @@
 # 创新主张台账
 
+**2026-12-03 · S16 C v3 整包观察。** seed 13、train32 → dev8 的两臂比较五项数值达标。完整性复核发现训练历史由 GT 匹配的槽位组织，查询侧还使用了未明确冻结的运动加权融合。整包观察留档，预测输入机制与组件归因待研究端裁定，晋级暂缓。[闭环报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [完整性审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md)
+
 **2026-12-02 · S16 B2 离线交互探针。** 两个 FM 解算器均未通过相对 DET 的预设晋级门。本轮停止该采样分支，确定性对照保留作参照。结果覆盖 8 个开发视频的 9,216 个离线候选窗口，其中 4 个为自然断标。Stage C 双尺度记忆仍待独立检验。[B2 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md)
 
 **2026-12-02 · S16 GPU5 事故隔离、六卡 v2 修订与 Stage A 安全门：**

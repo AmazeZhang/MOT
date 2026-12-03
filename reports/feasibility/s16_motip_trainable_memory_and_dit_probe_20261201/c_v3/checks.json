@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "coverage": {
+    "conditions": 2,
+    "aggregate_rows": 2,
+    "sequence_rows": 16
+  },
+  "checked": [
+    "final checkpoint hashes and bitwise reload",
+    "GT-free inference entry",
+    "rank and sampler parity",
+    "mapping before and after all guarded attempts",
+    "exact CSV/evaluation metric values",
+    "official IDSW replay equality and crowd coverage"
+  ],
+  "limitations": [
+    "Checks use existing artifacts and source code. No repetition of training, inference, or TrackEval.",
+    "Earlier-stage series ledger and historical peak storage were not independently verified."
+  ],
+  "status_scope": "Engineering acceptance and source export checks",
+  "handoff_verification": {
+    "aggregate_rows": 2,
+    "sequence_rows": 16,
+    "verified_metric_fields": 162,
+    "canonical_trackeval_json_match": "EXACT",
+    "raw_trackeval_detailed_csv_max_abs_difference_points": 2.91687011e-06,
+    "raw_trackeval_detailed_csv_printed_precision": "AUC columns are printed at finite decimal precision",
+    "failure_coverage": {
+      "run_id": "s16_c_base_dev8_v1",
+      "frames": 0,
+      "planned_sequence_rows": 8,
+      "missing_metrics_explained": true
+    },
+    "independent_reproduction": "NOT_RUN"
+  },
+  "protocol_fidelity": {
+    "status": "FAIL",
+    "evidence_artifact_id": "experiment_audit_json",
+    "scope": "Training context source and query fusion. Online inference GT isolation passed.",
+    "acceptance_status": "provisional"
+  }
+}

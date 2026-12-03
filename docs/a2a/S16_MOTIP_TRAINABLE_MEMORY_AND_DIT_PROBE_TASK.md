@@ -1,6 +1,6 @@
 # S16：MOTIP 洁净多卡可训练基线、抗遮挡双尺度上下文与交互 DiT/流匹配探针
 
-> 状态：**Stage A 硬件探针与 B1/B2 已完成（`DROP_FM_RETAIN_DETERMINISTIC`）；Stage C 已冻结为 v3 运行协议（`3 epochs` 全微调 + 三件套整包），等待服务器实现并通过短测验收后自动跑完 Stage C–E。** 当前进度统一见 [LATEST](LATEST.md)。
+> 状态 **已完成 Stage A、B1/B2 和 Stage C v3–E**。B2 判定为 `DROP_FM_RETAIN_DETERMINISTIC`。Stage C 的五项数值达标，训练上下文存在协议偏差，晋级暂缓。当前停在 Stage E，待研究端审阅。[LATEST](LATEST.md) · [Stage C v3 服务器回传](S16_STAGE_C_V3_SERVER_RETURN_20261203.md)
 > 当前冻结协议：[v3 · Stage C 运行冻结协议](../../manifests/protocols/s16_c_runtime_v3_20261202.yaml)（替代 [Stage C 草案](../../manifests/protocols/s16_c_runtime_proposal_20261202.yaml)）；基础硬件与 B1/B2 协议：[v2 · GPU5 隔离六卡修订](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261202_v2.yaml)；历史协议：[v1 · 事故前设计](../../manifests/protocols/s16_motip_trainable_memory_and_dit_probe_20261201.yaml)。
 > 硬件注意事项：[GPU5 PCIe Link Down / Xid 79 事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。
 > 前置权威报告：[S14 报告](../../reports/feasibility/s14_online_id_recovery_v1/README.md)、[S15 报告](../../reports/feasibility/s15_motip_branch_evidence_v1/README.md)。

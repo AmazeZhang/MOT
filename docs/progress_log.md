@@ -1448,3 +1448,15 @@
   2. 锁定 `DualScaleContext`（纯粹因果预测框/分数输入）、`L_inst_nce`（`tau=0.07, lambda=0.25`）与 `Occlusion-Drop`（`p=0.20, lambda=0.20`，仅屏蔽被删检测历史写入并约束删失 ID 后验 `<= 0.20`）的完整定义；
   3. 放宽 Stage C 预算上限至 **`22.0h` 墙钟 / `132.0 GPUh`**（全系列 `<= 145.0 GPUh`），继续严格禁用物理 GPU0 与 GPU5，并保留开跑前多卡短测等价、因果与逐 rank 有限性门禁。
 - **未执行 / 下一步：** 本次仅更新研究侧冻结协议与文档，未触发 GPU 训练，未提交或推送 Git；待用户提交/推送或同步服务器后，由服务器按 [LATEST](a2a/LATEST.md) 与 [Stage C v3 协议](../manifests/protocols/s16_c_runtime_v3_20261202.yaml) 实现短测门禁并在通过后自动执行 Stage C–E。
+
+## 2026-12-03 · S16 Stage C v3 两臂训练完成，dev8 恢复评测
+
+- 从 `290bf1b` 执行冻结协议。六卡短测完成共享参数逐字节比较、关停新增项的输出等价、未来帧扰动与推理输入隔离检查，最终每臂六个 rank 均通过 20 步有限性检查。保留之前的采样索引、张量设备和 NCE 回传失败记录。实际相关命令、代码哈希、短测和预算门禁存档于服务器 `runs/s16_motip_trainable_memory_and_dit_probe_20261201/stage_c_v3/runtime_lock.json`。
+- `s16_c_base_train_v1` 与 `s16_c_tier1_train_v1` 均完成 train32 的 3 epoch。逐 rank 复核每臂 16,653 步，所有记录的 loss、DETR 与跟踪梯度范数均有限。两臂共同参数初始哈希一致，训练仅用物理 GPU 1、2、3、4、6、7，合计 104.1765 GPUh（未含短测和评测）。退出检查未发现新增 GPU 硬件错误。
+- 首个 baseline 评测 `s16_c_base_dev8_v1` 在 checkpoint 加载阶段退出，未产生推理帧。保留原 attempt，针对现有已核验哈希的训练产物修正 PyTorch 路径类型及内置 scheduler 的兼容加载。在 CPU 逐字节核验两个最终 checkpoint 后，由 `eval_compatibility_retry_v1` 接续 baseline `s16_c_base_dev8_v2` 和 Tier 1 `s16_c_tier1_dev8_v1`，均使用 GPU1。下一步等待两组完整输出，完成 TrackEval、离线诊断与交接。
+
+## 2026-12-03T17:51:18.269974+08:00 · S16 Stage C–E 执行与回传
+
+- **执行结果。** 两臂各完成 dev8 的 8 段、7,565 帧。自动导出触发 `PASS_WHOLE_PACKAGE_GATE`，HOTA / AssA / IDF1 分别增加 1.984 / 2.674 / 2.604 个百分点，HOTA 胜出 5/8，拥挤三段 IDSW 减少 38.91%。Stage C 计 105.0935 GPUh，随后在 Stage E 停止。[权威报告](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md)
+- **交接校核。** 两行总体及十六行逐视频的 162 个字段与官方全精度源一致，原始 TrackEval 明细舍入误差最大 0.000002917 个百分点。检查确认报告覆盖、原始和导出产物哈希、正式评测谱系及 GT 使用边界。复核读取已存在的记录，未复跑实验。[校验记录](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/checks.json)
+- **协议偏差及精确下一步。** 同模型家族暂定审计判定 `FAIL`。训练历史使用 GT 匹配的轨迹槽位和掩码，原短测固定槽位，漏掉了该输入边界。Tier 1 的查询还执行协议未明确规定的运动距离加权混合。正式在线评测保持 GT 隔离。晋级暂缓，研究端先裁定偏差及产物可复用范围。执行停止于 Stage E，未开展多种子或 Route A，工作树未提交、未推送。[审计](../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md) · [服务器交接](a2a/S16_STAGE_C_V3_SERVER_RETURN_20261203.md)

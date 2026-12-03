@@ -1,6 +1,6 @@
 # MOT 毕业设计研究
 
-**当前进度（2026-12-02）**。S16 已完成六卡 Stage A 硬件探针、B1 完整 DanceTrack `val` 基线和 B2 离线交互预测。GPU0/GPU5 继续禁用，六卡 UUID 白名单及 B1/B2 GPU1 作业的所有前后检查均无新增 GPU 错误。Stage C 两臂的预算为冻结 DETR、各 1 epoch，具体损失和短测验收列入待确认草案。[当前交接](docs/a2a/LATEST.md) · [任务书](docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)
+**当前进度（2026-12-03）**。S16 Stage C v3 的两臂 3 epoch 全微调、单次 dev8 闭环和 Stage D/E 报告导出均已完成。五项开发集数值达标，训练上下文存在协议偏差，晋级暂缓。GPU0 和 GPU5 继续排除。[当前交接](docs/a2a/LATEST.md) · [任务书](docs/a2a/S16_MOTIP_TRAINABLE_MEMORY_AND_DIT_PROBE_TASK.md)
 
 ## 核心科研目标与防陷入总纲（所有协作者与 AI 必读）
 

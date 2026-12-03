@@ -1,0 +1,1636 @@
+{
+  "status": "COMPLETED",
+  "stage": "S16_C_through_E",
+  "rendered_at": "2026-12-03T17:51:18.264434+08:00",
+  "runtime_lock": {
+    "status": "PASS",
+    "frozen_at": "2026-12-03T00:02:19.349151+08:00",
+    "stage_started_at": "2026-12-02T23:51:23.209202+08:00",
+    "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+    "cpu_acceptance": {
+      "status": "PASS",
+      "shared_initial_parameter_sha256": "b41a2aa64c63969b1c5c7ab7aa0736899d841b8219eb7b4f4dcf7f21650dbe5e",
+      "disabled_decoder_max_difference": 0,
+      "future_perturbation_max_past_difference": 0,
+      "inference_annotation_payload_difference": 0,
+      "dropped_fixture_detections": 4,
+      "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+      "source_sha256": {
+        "scripts/s16_c_core.py": "e7568412a856dfa5cb6582bb113570efc9c2fc9c3017791feb030a13b13844bd",
+        "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9",
+        "tests/test_s16_c.py": "92a847081beee23bc5a068ef740838aed5a558e2a8385cfb1a1a2b18d75eca43"
+      }
+    },
+    "smokes": [
+      {
+        "arm": "M_BASE_CLEAN",
+        "run_id": "s16_c_base_smoke_v4",
+        "guard": {
+          "run_id": "s16_c_base_smoke_v4",
+          "command": [
+            "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+            "launch",
+            "--multi_gpu",
+            "--num_processes",
+            "6",
+            "--mixed_precision",
+            "no",
+            "--main_process_port",
+            "29616",
+            "scripts/run_s16_c.py",
+            "--condition",
+            "M_BASE_CLEAN",
+            "--run-id",
+            "s16_c_base_smoke_v4",
+            "--smoke"
+          ],
+          "cwd": "/home/imc/yzy/MOT",
+          "started_at": "2026-12-02T23:59:34.398617+08:00",
+          "physical_gpus": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "source_hashes": {
+            "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+          },
+          "status": "COMPLETED",
+          "reason": null,
+          "ended_at": "2026-12-03T00:00:39.899337+08:00",
+          "elapsed_seconds": 65.5007132230021,
+          "exit_code": 0
+        },
+        "per_rank": [
+          {
+            "rank": 0,
+            "steps": 20,
+            "sha256": "3bfb87ada84e36dff3377143ff33474ade1c5470db1cd85ccd19645bd46485ee"
+          },
+          {
+            "rank": 1,
+            "steps": 20,
+            "sha256": "3830b1fefeced511380ce22ffb98e3a42b0995cc20167c265e50c2c7355146cb"
+          },
+          {
+            "rank": 2,
+            "steps": 20,
+            "sha256": "85091e42145f71b11378813140f580274031bb569da7cf85f85e6fcf5c13d4b5"
+          },
+          {
+            "rank": 3,
+            "steps": 20,
+            "sha256": "ffe3a23f16b9bd42fed302254f34338d63c3ffa34e1fd36696abfaa8717d968e"
+          },
+          {
+            "rank": 4,
+            "steps": 20,
+            "sha256": "64c4b773d95dcd3d5bb3b7efc6c86769c63db430f5ce89deff74007be4bed5c5"
+          },
+          {
+            "rank": 5,
+            "steps": 20,
+            "sha256": "fd2dfc4fd156592312efb3e86b89cf3bcda385f272c867559b15fa979c87b528"
+          }
+        ],
+        "cold_loop_seconds_per_step": 1.903773307800293,
+        "sample_sha": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+        "launch_config": {
+          "config": {
+            "SUPER_CONFIG_PATH": null,
+            "SEED": 13,
+            "NUM_WORKERS": 2,
+            "PREFETCH_FACTOR": 2,
+            "DEVICE": "cuda",
+            "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+            "DATASETS": [
+              "DanceTrack"
+            ],
+            "DATASET_SPLITS": [
+              "train"
+            ],
+            "SAMPLE_STEPS": [
+              0
+            ],
+            "SAMPLE_LENGTHS": [
+              30
+            ],
+            "SAMPLE_INTERVALS": [
+              4
+            ],
+            "LENGTH_PER_ITERATION": null,
+            "AUG_RESIZE_SCALES": [
+              480,
+              512,
+              544,
+              576,
+              608,
+              640,
+              672,
+              704,
+              736,
+              768,
+              800
+            ],
+            "AUG_MAX_SIZE": 1440,
+            "AUG_RANDOM_RESIZE": [
+              400,
+              500,
+              600
+            ],
+            "AUG_RANDOM_CROP_MIN": 384,
+            "AUG_RANDOM_CROP_MAX": 600,
+            "AUG_MAX_SHIFT_RATIO": 0.06,
+            "AUG_OVERFLOW_BBOX": false,
+            "AUG_BRIGHTNESS": 0.4,
+            "AUG_CONTRAST": 0.4,
+            "AUG_SATURATION": 0.4,
+            "AUG_HUE": 0.2,
+            "AUG_COLOR_JITTER_V2": false,
+            "AUG_NUM_GROUPS": 6,
+            "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+            "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+            "ONLY_DETR": false,
+            "NUM_CLASSES": 1,
+            "NUM_ID_VOCABULARY": 50,
+            "DETR_FRAMEWORK": "deformable_detr",
+            "FEATURE_DIM": 256,
+            "FFN_DIM_RATIO": 2,
+            "ID_DIM": 256,
+            "HEAD_DIM": 32,
+            "NUM_ID_DECODER_LAYERS": 6,
+            "ID_LOSS_WEIGHT": 1.0,
+            "REL_PE_LENGTH": 30,
+            "USE_AUX_LOSS": false,
+            "USE_SHARED_AUX_HEAD": true,
+            "USE_FOCAL_LOSS": false,
+            "BACKBONE": "resnet50",
+            "DILATION": false,
+            "DETR_NUM_QUERIES": 300,
+            "DETR_NUM_FEATURE_LEVELS": 4,
+            "DETR_AUX_LOSS": true,
+            "DETR_WITH_BOX_REFINE": true,
+            "DETR_TWO_STAGE": false,
+            "DETR_HIDDEN_DIM": 256,
+            "DETR_MASKS": false,
+            "DETR_POSITION_EMBEDDING": "sine",
+            "DETR_NUM_HEADS": 8,
+            "DETR_ENC_LAYERS": 6,
+            "DETR_DEC_LAYERS": 6,
+            "DETR_DIM_FEEDFORWARD": 1024,
+            "DETR_DROPOUT": 0.0,
+            "DETR_DEC_N_POINTS": 4,
+            "DETR_ENC_N_POINTS": 4,
+            "DETR_CLS_LOSS_COEF": 2.0,
+            "DETR_BBOX_LOSS_COEF": 5.0,
+            "DETR_GIOU_LOSS_COEF": 2.0,
+            "DETR_FOCAL_ALPHA": 0.25,
+            "DETR_SET_COST_CLASS": 2.0,
+            "DETR_SET_COST_BBOX": 5.0,
+            "DETR_SET_COST_GIOU": 2.0,
+            "DETR_CRITERION_BATCH_LEN": 10,
+            "BATCH_SIZE": 1,
+            "LR": 0.0001,
+            "LR_BACKBONE_NAMES": [
+              "backbone.0"
+            ],
+            "LR_BACKBONE_SCALE": 0.1,
+            "LR_LINEAR_PROJ_NAMES": [
+              "reference_points",
+              "sampling_offsets"
+            ],
+            "LR_LINEAR_PROJ_SCALE": 0.05,
+            "LR_DICTIONARY_NAMES": [
+              "word_to_embed",
+              "embed_to_word"
+            ],
+            "LR_DICTIONARY_SCALE": 1.0,
+            "LR_WARMUP_EPOCHS": 1,
+            "WEIGHT_DECAY": 0.0005,
+            "MAX_CLIP_NORM": 0.1,
+            "EPOCHS": 3,
+            "SCHEDULER_MILESTONES": [
+              2
+            ],
+            "SCHEDULER_GAMMA": 0.1,
+            "DETR_NUM_TRAIN_FRAMES": 4,
+            "DETR_NUM_CHECKPOINT_FRAMES": 5,
+            "USE_DECODER_CHECKPOINT": false,
+            "ACCUMULATE_STEPS": 1,
+            "SEPARATE_CLIP_NORM": true,
+            "USE_ACCELERATE_CLIP_NORM": true,
+            "DETR_PRETRAIN": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+            "RESUME_MODEL": null,
+            "RESUME_OPTIMIZER": true,
+            "RESUME_SCHEDULER": true,
+            "RESUME_STATES": true,
+            "INFERENCE_MODEL": null,
+            "INFERENCE_DATASET": null,
+            "INFERENCE_SPLIT": "val",
+            "INFERENCE_MODE": "evaluate",
+            "INFERENCE_GROUP": "default",
+            "INFERENCE_MAX_LONGER": 1440,
+            "INFERENCE_DTYPE": "FP32",
+            "ASSIGNMENT_PROTOCOL": "object-max",
+            "MISS_TOLERANCE": 30,
+            "DET_THRESH": 0.3,
+            "NEWBORN_THRESH": 0.6,
+            "ID_THRESH": 0.2,
+            "AREA_THRESH": 0,
+            "INFERENCE_ONLY_DETR": null,
+            "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_base_smoke_v4",
+            "USE_WANDB": false,
+            "EXP_OWNER": "hellorpg",
+            "EXP_PROJECT": "MOTIP",
+            "EXP_GROUP": null,
+            "EXP_NAME": "s16_c_base_smoke_v4",
+            "GIT_VERSION": null,
+            "SAVE_CHECKPOINT_PER_EPOCH": 1,
+            "MULTI_LAST_CHECKPOINTS": 0,
+            "USE_PREVIOUS_CHECKPOINT": false
+          },
+          "condition": "M_BASE_CLEAN",
+          "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+          "coco_sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+          "shared_initial_parameter_sha256": "b41a2aa64c63969b1c5c7ab7aa0736899d841b8219eb7b4f4dcf7f21650dbe5e",
+          "trainable": 58919264,
+          "total": 59141664,
+          "started_at": "2026-12-02T23:59:56.709222+08:00"
+        }
+      },
+      {
+        "arm": "M_OUR_TIER1",
+        "run_id": "s16_c_tier1_smoke_v3",
+        "guard": {
+          "run_id": "s16_c_tier1_smoke_v3",
+          "command": [
+            "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+            "launch",
+            "--multi_gpu",
+            "--num_processes",
+            "6",
+            "--mixed_precision",
+            "no",
+            "--main_process_port",
+            "29616",
+            "scripts/run_s16_c.py",
+            "--condition",
+            "M_OUR_TIER1",
+            "--run-id",
+            "s16_c_tier1_smoke_v3",
+            "--smoke"
+          ],
+          "cwd": "/home/imc/yzy/MOT",
+          "started_at": "2026-12-03T00:00:41.305046+08:00",
+          "physical_gpus": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "source_hashes": {
+            "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+          },
+          "status": "COMPLETED",
+          "reason": null,
+          "ended_at": "2026-12-03T00:01:49.627828+08:00",
+          "elapsed_seconds": 68.3227743210009,
+          "exit_code": 0
+        },
+        "per_rank": [
+          {
+            "rank": 0,
+            "steps": 20,
+            "sha256": "97f0f22d51720b4d47e78e133a1aa6087b6ba4bdf163253f2cbb2107dfec9653",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 19413.0,
+            "drops": 992.0,
+            "suppress_edges": 1126.0
+          },
+          {
+            "rank": 1,
+            "steps": 20,
+            "sha256": "7e2030b0baf0971949cc812a81de0f4f8e12ffb8d287e9f21044f1d49caf683c",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 18664.0,
+            "drops": 1260.0,
+            "suppress_edges": 1442.0
+          },
+          {
+            "rank": 2,
+            "steps": 20,
+            "sha256": "b1a21f302130ce9edc842ba7f7e31abc4429f260c07b398aa86e3e89ae2c9a73",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 19415.0,
+            "drops": 985.0,
+            "suppress_edges": 1130.0
+          },
+          {
+            "rank": 3,
+            "steps": 20,
+            "sha256": "9f1b0059877f8b408cd90fb5cd794316ecdb8d8919fea4fa836363d60db3ccbb",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 19431.0,
+            "drops": 935.0,
+            "suppress_edges": 1062.0
+          },
+          {
+            "rank": 4,
+            "steps": 20,
+            "sha256": "f7a3c6afc7c0ac7ef2a53c744a40d7cbb59ac3315e8c5202cb55358c9d2fde26",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 19258.0,
+            "drops": 1097.0,
+            "suppress_edges": 1259.0
+          },
+          {
+            "rank": 5,
+            "steps": 20,
+            "sha256": "0bc870a85ba6e9a0aa44aafe2dc06521bf95f6a4b2bffc591987d3a1e4aa7ef9",
+            "memory_max_grad": 0.02905823476612568,
+            "projection_max_grad": 0.02352885715663433,
+            "id_decoder_max_grad": 0.03522108122706413,
+            "nce_anchors": 22700.0,
+            "drops": 1362.0,
+            "suppress_edges": 1434.0
+          }
+        ],
+        "cold_loop_seconds_per_step": 2.059713935852051,
+        "sample_sha": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+        "launch_config": {
+          "config": {
+            "SUPER_CONFIG_PATH": null,
+            "SEED": 13,
+            "NUM_WORKERS": 2,
+            "PREFETCH_FACTOR": 2,
+            "DEVICE": "cuda",
+            "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+            "DATASETS": [
+              "DanceTrack"
+            ],
+            "DATASET_SPLITS": [
+              "train"
+            ],
+            "SAMPLE_STEPS": [
+              0
+            ],
+            "SAMPLE_LENGTHS": [
+              30
+            ],
+            "SAMPLE_INTERVALS": [
+              4
+            ],
+            "LENGTH_PER_ITERATION": null,
+            "AUG_RESIZE_SCALES": [
+              480,
+              512,
+              544,
+              576,
+              608,
+              640,
+              672,
+              704,
+              736,
+              768,
+              800
+            ],
+            "AUG_MAX_SIZE": 1440,
+            "AUG_RANDOM_RESIZE": [
+              400,
+              500,
+              600
+            ],
+            "AUG_RANDOM_CROP_MIN": 384,
+            "AUG_RANDOM_CROP_MAX": 600,
+            "AUG_MAX_SHIFT_RATIO": 0.06,
+            "AUG_OVERFLOW_BBOX": false,
+            "AUG_BRIGHTNESS": 0.4,
+            "AUG_CONTRAST": 0.4,
+            "AUG_SATURATION": 0.4,
+            "AUG_HUE": 0.2,
+            "AUG_COLOR_JITTER_V2": false,
+            "AUG_NUM_GROUPS": 6,
+            "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+            "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+            "ONLY_DETR": false,
+            "NUM_CLASSES": 1,
+            "NUM_ID_VOCABULARY": 50,
+            "DETR_FRAMEWORK": "deformable_detr",
+            "FEATURE_DIM": 256,
+            "FFN_DIM_RATIO": 2,
+            "ID_DIM": 256,
+            "HEAD_DIM": 32,
+            "NUM_ID_DECODER_LAYERS": 6,
+            "ID_LOSS_WEIGHT": 1.0,
+            "REL_PE_LENGTH": 30,
+            "USE_AUX_LOSS": false,
+            "USE_SHARED_AUX_HEAD": true,
+            "USE_FOCAL_LOSS": false,
+            "BACKBONE": "resnet50",
+            "DILATION": false,
+            "DETR_NUM_QUERIES": 300,
+            "DETR_NUM_FEATURE_LEVELS": 4,
+            "DETR_AUX_LOSS": true,
+            "DETR_WITH_BOX_REFINE": true,
+            "DETR_TWO_STAGE": false,
+            "DETR_HIDDEN_DIM": 256,
+            "DETR_MASKS": false,
+            "DETR_POSITION_EMBEDDING": "sine",
+            "DETR_NUM_HEADS": 8,
+            "DETR_ENC_LAYERS": 6,
+            "DETR_DEC_LAYERS": 6,
+            "DETR_DIM_FEEDFORWARD": 1024,
+            "DETR_DROPOUT": 0.0,
+            "DETR_DEC_N_POINTS": 4,
+            "DETR_ENC_N_POINTS": 4,
+            "DETR_CLS_LOSS_COEF": 2.0,
+            "DETR_BBOX_LOSS_COEF": 5.0,
+            "DETR_GIOU_LOSS_COEF": 2.0,
+            "DETR_FOCAL_ALPHA": 0.25,
+            "DETR_SET_COST_CLASS": 2.0,
+            "DETR_SET_COST_BBOX": 5.0,
+            "DETR_SET_COST_GIOU": 2.0,
+            "DETR_CRITERION_BATCH_LEN": 10,
+            "BATCH_SIZE": 1,
+            "LR": 0.0001,
+            "LR_BACKBONE_NAMES": [
+              "backbone.0"
+            ],
+            "LR_BACKBONE_SCALE": 0.1,
+            "LR_LINEAR_PROJ_NAMES": [
+              "reference_points",
+              "sampling_offsets"
+            ],
+            "LR_LINEAR_PROJ_SCALE": 0.05,
+            "LR_DICTIONARY_NAMES": [
+              "word_to_embed",
+              "embed_to_word"
+            ],
+            "LR_DICTIONARY_SCALE": 1.0,
+            "LR_WARMUP_EPOCHS": 1,
+            "WEIGHT_DECAY": 0.0005,
+            "MAX_CLIP_NORM": 0.1,
+            "EPOCHS": 3,
+            "SCHEDULER_MILESTONES": [
+              2
+            ],
+            "SCHEDULER_GAMMA": 0.1,
+            "DETR_NUM_TRAIN_FRAMES": 4,
+            "DETR_NUM_CHECKPOINT_FRAMES": 5,
+            "USE_DECODER_CHECKPOINT": false,
+            "ACCUMULATE_STEPS": 1,
+            "SEPARATE_CLIP_NORM": true,
+            "USE_ACCELERATE_CLIP_NORM": true,
+            "DETR_PRETRAIN": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+            "RESUME_MODEL": null,
+            "RESUME_OPTIMIZER": true,
+            "RESUME_SCHEDULER": true,
+            "RESUME_STATES": true,
+            "INFERENCE_MODEL": null,
+            "INFERENCE_DATASET": null,
+            "INFERENCE_SPLIT": "val",
+            "INFERENCE_MODE": "evaluate",
+            "INFERENCE_GROUP": "default",
+            "INFERENCE_MAX_LONGER": 1440,
+            "INFERENCE_DTYPE": "FP32",
+            "ASSIGNMENT_PROTOCOL": "object-max",
+            "MISS_TOLERANCE": 30,
+            "DET_THRESH": 0.3,
+            "NEWBORN_THRESH": 0.6,
+            "ID_THRESH": 0.2,
+            "AREA_THRESH": 0,
+            "INFERENCE_ONLY_DETR": null,
+            "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_tier1_smoke_v3",
+            "USE_WANDB": false,
+            "EXP_OWNER": "hellorpg",
+            "EXP_PROJECT": "MOTIP",
+            "EXP_GROUP": null,
+            "EXP_NAME": "s16_c_tier1_smoke_v3",
+            "GIT_VERSION": null,
+            "SAVE_CHECKPOINT_PER_EPOCH": 1,
+            "MULTI_LAST_CHECKPOINTS": 0,
+            "USE_PREVIOUS_CHECKPOINT": false
+          },
+          "condition": "M_OUR_TIER1",
+          "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+          "coco_sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+          "shared_initial_parameter_sha256": "b41a2aa64c63969b1c5c7ab7aa0736899d841b8219eb7b4f4dcf7f21650dbe5e",
+          "trainable": 59116721,
+          "total": 59339121,
+          "started_at": "2026-12-03T00:01:03.107646+08:00"
+        }
+      }
+    ],
+    "source_sha256": {
+      "scripts/run_s15_motip.py": "3a12c1c1f08768fa4e31ea3cd645268e1609cf4fbd7f13ac9e0629625f0b9719",
+      "scripts/s16_c_core.py": "e7568412a856dfa5cb6582bb113570efc9c2fc9c3017791feb030a13b13844bd",
+      "scripts/s15_motip_core.py": "27bc5e31e2e63669c789d1435303d9c0bacfa7905bdf3fa4e3b46482baae4e7d",
+      "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9",
+      "scripts/s16_c_pipeline.py": "47dca6004bebda34c1201adbc184b5b58be896404695d94f72a1aa280714129b",
+      "scripts/run_s16_stage_a.py": "b1a2543131b7283508331cd03888eb80514ee3435d33a0451b39026c853b07f9",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+      "scripts/run_s16_guarded.py": "5dfc7ff6b76aae378320228ed12bf1e42edbac576cc1858cf2e8cee1ea84ed28",
+      "scripts/export_s16_c.py": "08cac44b1e41eabacef329d3b0bfbe7eada1dafebfa5aa3929a0f2593f1f2492",
+      "scripts/run_s16_c_eval.py": "61fa1ca90d68d2155a4f92a08d04fdceb5036d761dc0ac56418672d8eb5de8c0",
+      "scripts/export_s16_report.py": "44ff66230a70922be02c32c229cc96a52b946dbea0c06d03697dd9d2e685ff50"
+    },
+    "all_short_probe_attempts": [
+      {
+        "run_id": "s16_c_base_smoke_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_smoke_v1",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:51:23.209202+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "b06afb4d3548c06b1076e9e3ca9bbef4f2ce84512bd916f500af2ba94dcea061"
+        },
+        "status": "FAILED",
+        "reason": "Command '['/media/imc/data/mot-data/envs/s01-motip/bin/accelerate', 'launch', '--multi_gpu', '--num_processes', '6', '--mixed_precision', 'no', '--main_process_port', '29616', 'scripts/run_s16_c.py', '--condition', 'M_BASE_CLEAN', '--run-id', 's16_c_base_smoke_v1', '--smoke']' returned non-zero exit status 1.",
+        "ended_at": "2026-12-02T23:51:49.557722+08:00",
+        "elapsed_seconds": 26.348542080999323,
+        "exit_code": 1
+      },
+      {
+        "run_id": "s16_c_base_smoke_v2",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_smoke_v2",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:52:19.312800+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "02b7183ddf038a91fdeab30d0e918d4ab9c44f3679d5f2dcc2efe00c7c264c88"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-02T23:53:24.728461+08:00",
+        "elapsed_seconds": 65.41568090000146,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s16_c_base_smoke_v3",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_smoke_v3",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:56:18.047994+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "c57354a0d8f8d0d4ac5c49a4843f6c61bc3f275136065ecfea9522e5b021cb8b"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-02T23:57:23.586361+08:00",
+        "elapsed_seconds": 65.5383594720006,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s16_c_base_smoke_v4",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_smoke_v4",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:59:34.398617+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T00:00:39.899337+08:00",
+        "elapsed_seconds": 65.5007132230021,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s16_c_tier1_smoke_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--run-id",
+          "s16_c_tier1_smoke_v1",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:53:36.251417+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "02b7183ddf038a91fdeab30d0e918d4ab9c44f3679d5f2dcc2efe00c7c264c88"
+        },
+        "status": "FAILED",
+        "reason": "Command '['/media/imc/data/mot-data/envs/s01-motip/bin/accelerate', 'launch', '--multi_gpu', '--num_processes', '6', '--mixed_precision', 'no', '--main_process_port', '29616', 'scripts/run_s16_c.py', '--condition', 'M_OUR_TIER1', '--run-id', 's16_c_tier1_smoke_v1', '--smoke']' returned non-zero exit status 1.",
+        "ended_at": "2026-12-02T23:54:14.710081+08:00",
+        "elapsed_seconds": 38.45865599600074,
+        "exit_code": 1
+      },
+      {
+        "run_id": "s16_c_tier1_smoke_v2",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--run-id",
+          "s16_c_tier1_smoke_v2",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-02T23:57:24.917478+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "c57354a0d8f8d0d4ac5c49a4843f6c61bc3f275136065ecfea9522e5b021cb8b"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-02T23:58:33.216202+08:00",
+        "elapsed_seconds": 68.29874458400081,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s16_c_tier1_smoke_v3",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--run-id",
+          "s16_c_tier1_smoke_v3",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T00:00:41.305046+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T00:01:49.627828+08:00",
+        "elapsed_seconds": 68.3227743210009,
+        "exit_code": 0
+      }
+    ],
+    "predecessor_gpu_seconds": 2387.3008234620356,
+    "projected_total_wall_hours": 19.016692059583136,
+    "projected_total_gpu_hours": 111.66972756519915,
+    "projected_training_seconds": 66003.95306854248,
+    "expected_steps_per_arm": 16653,
+    "expected_global_exposures_per_arm": 99918,
+    "commands": [
+      [
+        "s16_c_base_train_v1",
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_train_v1"
+        ]
+      ],
+      [
+        "s16_c_tier1_train_v1",
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--run-id",
+          "s16_c_tier1_train_v1"
+        ]
+      ],
+      [
+        "s16_c_base_dev8_v1",
+        [
+          1
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s16_c_eval.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--train-id",
+          "s16_c_base_train_v1",
+          "--run-id",
+          "s16_c_base_dev8_v1"
+        ]
+      ],
+      [
+        "s16_c_tier1_dev8_v1",
+        [
+          1
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s16_c_eval.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--train-id",
+          "s16_c_tier1_train_v1",
+          "--run-id",
+          "s16_c_tier1_dev8_v1"
+        ]
+      ]
+    ],
+    "launcher_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+    },
+    "config_sha256": {
+      "s16_c_base_train_v1": "cfd92b924d283acb526c7a30f02f952968b59a843eba6022a2bfd139d1f76533",
+      "s16_c_tier1_train_v1": "4550713e699628dd0ae96a0066fe116787b8b78a397f7848a4733f58bced3d09"
+    },
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+    "coco_checkpoint": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+    "git_commit": "290bf1b69dbedf3c10136d7f851267e5356810f8"
+  },
+  "evaluation_recovery": {
+    "status": "AUTHORIZED_EXISTING_CHECKPOINT_EVAL_RETRY",
+    "created_at": "2026-12-03T17:35:28.712466+08:00",
+    "original_runtime_lock_sha256": "5f12fdfdbb4dcb3ea9098b22c0929db08064abf264fb2e8f89a20d396a2d250b",
+    "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+    "supersedes_failed_eval": "s16_c_base_dev8_v1",
+    "prior_inference_frames": 0,
+    "prior_metrics_seen": false,
+    "reason": "Pinned Torch mmap requires a string filename, and its weights-only loader does not support native MultiStepLR Counter. Each checkpoint is the pipeline's own guarded output and must match its recorded SHA-256 before trusted local load. Evaluation recipe unchanged.",
+    "authoritative_eval_ids": [
+      "s16_c_base_dev8_v2",
+      "s16_c_tier1_dev8_v1"
+    ],
+    "commands": [
+      [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/run_s16_c_eval.py",
+        "--condition",
+        "M_BASE_CLEAN",
+        "--train-id",
+        "s16_c_base_train_v1",
+        "--run-id",
+        "s16_c_base_dev8_v2"
+      ],
+      [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/run_s16_c_eval.py",
+        "--condition",
+        "M_OUR_TIER1",
+        "--train-id",
+        "s16_c_tier1_train_v1",
+        "--run-id",
+        "s16_c_tier1_dev8_v1"
+      ]
+    ],
+    "source_sha256": {
+      "scripts/export_s16_c.py": "53482f063c063f6b8cf500b3ad0cc979251e3695ab0e105b74542fc85f7a75d6",
+      "scripts/run_s16_c_eval.py": "6927538dd39a1c9dd2673486e8906b27c16239d14083338cceef84f01ae7cb68",
+      "scripts/resume_s16_c_eval.py": "9f4a2152d2502aabdddcfd2f9f2467d2af79470411cbd4991617cb8b78ad409c"
+    }
+  },
+  "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+  "conditions": {
+    "M_BASE_CLEAN": {
+      "training_config": {
+        "config": {
+          "SUPER_CONFIG_PATH": null,
+          "SEED": 13,
+          "NUM_WORKERS": 2,
+          "PREFETCH_FACTOR": 2,
+          "DEVICE": "cuda",
+          "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+          "DATASETS": [
+            "DanceTrack"
+          ],
+          "DATASET_SPLITS": [
+            "train"
+          ],
+          "SAMPLE_STEPS": [
+            0
+          ],
+          "SAMPLE_LENGTHS": [
+            30
+          ],
+          "SAMPLE_INTERVALS": [
+            4
+          ],
+          "LENGTH_PER_ITERATION": null,
+          "AUG_RESIZE_SCALES": [
+            480,
+            512,
+            544,
+            576,
+            608,
+            640,
+            672,
+            704,
+            736,
+            768,
+            800
+          ],
+          "AUG_MAX_SIZE": 1440,
+          "AUG_RANDOM_RESIZE": [
+            400,
+            500,
+            600
+          ],
+          "AUG_RANDOM_CROP_MIN": 384,
+          "AUG_RANDOM_CROP_MAX": 600,
+          "AUG_MAX_SHIFT_RATIO": 0.06,
+          "AUG_OVERFLOW_BBOX": false,
+          "AUG_BRIGHTNESS": 0.4,
+          "AUG_CONTRAST": 0.4,
+          "AUG_SATURATION": 0.4,
+          "AUG_HUE": 0.2,
+          "AUG_COLOR_JITTER_V2": false,
+          "AUG_NUM_GROUPS": 6,
+          "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+          "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+          "ONLY_DETR": false,
+          "NUM_CLASSES": 1,
+          "NUM_ID_VOCABULARY": 50,
+          "DETR_FRAMEWORK": "deformable_detr",
+          "FEATURE_DIM": 256,
+          "FFN_DIM_RATIO": 2,
+          "ID_DIM": 256,
+          "HEAD_DIM": 32,
+          "NUM_ID_DECODER_LAYERS": 6,
+          "ID_LOSS_WEIGHT": 1.0,
+          "REL_PE_LENGTH": 30,
+          "USE_AUX_LOSS": false,
+          "USE_SHARED_AUX_HEAD": true,
+          "USE_FOCAL_LOSS": false,
+          "BACKBONE": "resnet50",
+          "DILATION": false,
+          "DETR_NUM_QUERIES": 300,
+          "DETR_NUM_FEATURE_LEVELS": 4,
+          "DETR_AUX_LOSS": true,
+          "DETR_WITH_BOX_REFINE": true,
+          "DETR_TWO_STAGE": false,
+          "DETR_HIDDEN_DIM": 256,
+          "DETR_MASKS": false,
+          "DETR_POSITION_EMBEDDING": "sine",
+          "DETR_NUM_HEADS": 8,
+          "DETR_ENC_LAYERS": 6,
+          "DETR_DEC_LAYERS": 6,
+          "DETR_DIM_FEEDFORWARD": 1024,
+          "DETR_DROPOUT": 0.0,
+          "DETR_DEC_N_POINTS": 4,
+          "DETR_ENC_N_POINTS": 4,
+          "DETR_CLS_LOSS_COEF": 2.0,
+          "DETR_BBOX_LOSS_COEF": 5.0,
+          "DETR_GIOU_LOSS_COEF": 2.0,
+          "DETR_FOCAL_ALPHA": 0.25,
+          "DETR_SET_COST_CLASS": 2.0,
+          "DETR_SET_COST_BBOX": 5.0,
+          "DETR_SET_COST_GIOU": 2.0,
+          "DETR_CRITERION_BATCH_LEN": 10,
+          "BATCH_SIZE": 1,
+          "LR": 0.0001,
+          "LR_BACKBONE_NAMES": [
+            "backbone.0"
+          ],
+          "LR_BACKBONE_SCALE": 0.1,
+          "LR_LINEAR_PROJ_NAMES": [
+            "reference_points",
+            "sampling_offsets"
+          ],
+          "LR_LINEAR_PROJ_SCALE": 0.05,
+          "LR_DICTIONARY_NAMES": [
+            "word_to_embed",
+            "embed_to_word"
+          ],
+          "LR_DICTIONARY_SCALE": 1.0,
+          "LR_WARMUP_EPOCHS": 1,
+          "WEIGHT_DECAY": 0.0005,
+          "MAX_CLIP_NORM": 0.1,
+          "EPOCHS": 3,
+          "SCHEDULER_MILESTONES": [
+            2
+          ],
+          "SCHEDULER_GAMMA": 0.1,
+          "DETR_NUM_TRAIN_FRAMES": 4,
+          "DETR_NUM_CHECKPOINT_FRAMES": 5,
+          "USE_DECODER_CHECKPOINT": false,
+          "ACCUMULATE_STEPS": 1,
+          "SEPARATE_CLIP_NORM": true,
+          "USE_ACCELERATE_CLIP_NORM": true,
+          "DETR_PRETRAIN": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+          "RESUME_MODEL": null,
+          "RESUME_OPTIMIZER": true,
+          "RESUME_SCHEDULER": true,
+          "RESUME_STATES": true,
+          "INFERENCE_MODEL": null,
+          "INFERENCE_DATASET": null,
+          "INFERENCE_SPLIT": "val",
+          "INFERENCE_MODE": "evaluate",
+          "INFERENCE_GROUP": "default",
+          "INFERENCE_MAX_LONGER": 1440,
+          "INFERENCE_DTYPE": "FP32",
+          "ASSIGNMENT_PROTOCOL": "object-max",
+          "MISS_TOLERANCE": 30,
+          "DET_THRESH": 0.3,
+          "NEWBORN_THRESH": 0.6,
+          "ID_THRESH": 0.2,
+          "AREA_THRESH": 0,
+          "INFERENCE_ONLY_DETR": null,
+          "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_base_train_v1",
+          "USE_WANDB": false,
+          "EXP_OWNER": "hellorpg",
+          "EXP_PROJECT": "MOTIP",
+          "EXP_GROUP": null,
+          "EXP_NAME": "s16_c_base_train_v1",
+          "GIT_VERSION": null,
+          "SAVE_CHECKPOINT_PER_EPOCH": 1,
+          "MULTI_LAST_CHECKPOINTS": 0,
+          "USE_PREVIOUS_CHECKPOINT": false
+        },
+        "condition": "M_BASE_CLEAN",
+        "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+        "coco_sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+        "shared_initial_parameter_sha256": "b41a2aa64c63969b1c5c7ab7aa0736899d841b8219eb7b4f4dcf7f21650dbe5e",
+        "trainable": 58919264,
+        "total": 59141664,
+        "started_at": "2026-12-03T00:02:41.532448+08:00"
+      },
+      "expected_steps_per_rank": 16653,
+      "global_sample_exposures": 99918,
+      "checkpoint_policy": "epoch 3 only",
+      "checkpoint_sha256": "a6a3f8aea3f852985a47eb46c3d2ba53c1b305b40f181062b9933ff67dc9bd37",
+      "evaluation": {
+        "status": "COMPLETED",
+        "run_id": "s16_c_base_dev8_v2",
+        "condition": "M_BASE_CLEAN",
+        "checkpoint_sha256": "a6a3f8aea3f852985a47eb46c3d2ba53c1b305b40f181062b9933ff67dc9bd37",
+        "checkpoint_reload_max_abs_difference": 0,
+        "gt_role": "none during inference",
+        "started_at": "2026-12-03T17:35:34.881465+08:00",
+        "ended_at": "2026-12-03T17:42:44.686770+08:00",
+        "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "sequence_rows": [
+          {
+            "sequence": "dancetrack0012",
+            "frames": 1203,
+            "wall_seconds": 68.92573151600664,
+            "mot_sha256": "983730e1a38765380a67b7144873fccd30e9653c81bae100f9c2aa1294921531"
+          },
+          {
+            "sequence": "dancetrack0020",
+            "frames": 583,
+            "wall_seconds": 34.53367372500361,
+            "mot_sha256": "592e453aa08f709411426f198109ff222a9af202516766544d5d8339e1c3b8b3"
+          },
+          {
+            "sequence": "dancetrack0024",
+            "frames": 763,
+            "wall_seconds": 43.12984249199508,
+            "mot_sha256": "1857e2478bc29fd78a814d9dd30a1f62012b83ea6edef573a134fc2c36b91fa5"
+          },
+          {
+            "sequence": "dancetrack0033",
+            "frames": 803,
+            "wall_seconds": 45.46601368699339,
+            "mot_sha256": "e2ad4c12b5caccc8945dedcbcaa636021e1787f5542459c35045e19bcd87c026"
+          },
+          {
+            "sequence": "dancetrack0037",
+            "frames": 1203,
+            "wall_seconds": 67.66787819500314,
+            "mot_sha256": "c1ae6237421d631d051798b9280dfd5619f3cb1b352b2ca6114a998bc31166d0"
+          },
+          {
+            "sequence": "dancetrack0044",
+            "frames": 1203,
+            "wall_seconds": 69.00051624099433,
+            "mot_sha256": "450fe39cbdbac3e410d9ce852642b12b402a385ecc658fcd3003a1a90ffc022b"
+          },
+          {
+            "sequence": "dancetrack0053",
+            "frames": 1204,
+            "wall_seconds": 66.94463605000055,
+            "mot_sha256": "eb60dd0b8f625daf1db41fc9b18ae976d550dd42bb828400119dbbace86353fa"
+          },
+          {
+            "sequence": "dancetrack0086",
+            "frames": 603,
+            "wall_seconds": 34.02806583199708,
+            "mot_sha256": "8e705cdd8e3b036c072fab32e208e80c9d7e414578dd7df36c8dd54ff562adc4"
+          }
+        ]
+      }
+    },
+    "M_OUR_TIER1": {
+      "training_config": {
+        "config": {
+          "SUPER_CONFIG_PATH": null,
+          "SEED": 13,
+          "NUM_WORKERS": 2,
+          "PREFETCH_FACTOR": 2,
+          "DEVICE": "cuda",
+          "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+          "DATASETS": [
+            "DanceTrack"
+          ],
+          "DATASET_SPLITS": [
+            "train"
+          ],
+          "SAMPLE_STEPS": [
+            0
+          ],
+          "SAMPLE_LENGTHS": [
+            30
+          ],
+          "SAMPLE_INTERVALS": [
+            4
+          ],
+          "LENGTH_PER_ITERATION": null,
+          "AUG_RESIZE_SCALES": [
+            480,
+            512,
+            544,
+            576,
+            608,
+            640,
+            672,
+            704,
+            736,
+            768,
+            800
+          ],
+          "AUG_MAX_SIZE": 1440,
+          "AUG_RANDOM_RESIZE": [
+            400,
+            500,
+            600
+          ],
+          "AUG_RANDOM_CROP_MIN": 384,
+          "AUG_RANDOM_CROP_MAX": 600,
+          "AUG_MAX_SHIFT_RATIO": 0.06,
+          "AUG_OVERFLOW_BBOX": false,
+          "AUG_BRIGHTNESS": 0.4,
+          "AUG_CONTRAST": 0.4,
+          "AUG_SATURATION": 0.4,
+          "AUG_HUE": 0.2,
+          "AUG_COLOR_JITTER_V2": false,
+          "AUG_NUM_GROUPS": 6,
+          "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+          "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+          "ONLY_DETR": false,
+          "NUM_CLASSES": 1,
+          "NUM_ID_VOCABULARY": 50,
+          "DETR_FRAMEWORK": "deformable_detr",
+          "FEATURE_DIM": 256,
+          "FFN_DIM_RATIO": 2,
+          "ID_DIM": 256,
+          "HEAD_DIM": 32,
+          "NUM_ID_DECODER_LAYERS": 6,
+          "ID_LOSS_WEIGHT": 1.0,
+          "REL_PE_LENGTH": 30,
+          "USE_AUX_LOSS": false,
+          "USE_SHARED_AUX_HEAD": true,
+          "USE_FOCAL_LOSS": false,
+          "BACKBONE": "resnet50",
+          "DILATION": false,
+          "DETR_NUM_QUERIES": 300,
+          "DETR_NUM_FEATURE_LEVELS": 4,
+          "DETR_AUX_LOSS": true,
+          "DETR_WITH_BOX_REFINE": true,
+          "DETR_TWO_STAGE": false,
+          "DETR_HIDDEN_DIM": 256,
+          "DETR_MASKS": false,
+          "DETR_POSITION_EMBEDDING": "sine",
+          "DETR_NUM_HEADS": 8,
+          "DETR_ENC_LAYERS": 6,
+          "DETR_DEC_LAYERS": 6,
+          "DETR_DIM_FEEDFORWARD": 1024,
+          "DETR_DROPOUT": 0.0,
+          "DETR_DEC_N_POINTS": 4,
+          "DETR_ENC_N_POINTS": 4,
+          "DETR_CLS_LOSS_COEF": 2.0,
+          "DETR_BBOX_LOSS_COEF": 5.0,
+          "DETR_GIOU_LOSS_COEF": 2.0,
+          "DETR_FOCAL_ALPHA": 0.25,
+          "DETR_SET_COST_CLASS": 2.0,
+          "DETR_SET_COST_BBOX": 5.0,
+          "DETR_SET_COST_GIOU": 2.0,
+          "DETR_CRITERION_BATCH_LEN": 10,
+          "BATCH_SIZE": 1,
+          "LR": 0.0001,
+          "LR_BACKBONE_NAMES": [
+            "backbone.0"
+          ],
+          "LR_BACKBONE_SCALE": 0.1,
+          "LR_LINEAR_PROJ_NAMES": [
+            "reference_points",
+            "sampling_offsets"
+          ],
+          "LR_LINEAR_PROJ_SCALE": 0.05,
+          "LR_DICTIONARY_NAMES": [
+            "word_to_embed",
+            "embed_to_word"
+          ],
+          "LR_DICTIONARY_SCALE": 1.0,
+          "LR_WARMUP_EPOCHS": 1,
+          "WEIGHT_DECAY": 0.0005,
+          "MAX_CLIP_NORM": 0.1,
+          "EPOCHS": 3,
+          "SCHEDULER_MILESTONES": [
+            2
+          ],
+          "SCHEDULER_GAMMA": 0.1,
+          "DETR_NUM_TRAIN_FRAMES": 4,
+          "DETR_NUM_CHECKPOINT_FRAMES": 5,
+          "USE_DECODER_CHECKPOINT": false,
+          "ACCUMULATE_STEPS": 1,
+          "SEPARATE_CLIP_NORM": true,
+          "USE_ACCELERATE_CLIP_NORM": true,
+          "DETR_PRETRAIN": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+          "RESUME_MODEL": null,
+          "RESUME_OPTIMIZER": true,
+          "RESUME_SCHEDULER": true,
+          "RESUME_STATES": true,
+          "INFERENCE_MODEL": null,
+          "INFERENCE_DATASET": null,
+          "INFERENCE_SPLIT": "val",
+          "INFERENCE_MODE": "evaluate",
+          "INFERENCE_GROUP": "default",
+          "INFERENCE_MAX_LONGER": 1440,
+          "INFERENCE_DTYPE": "FP32",
+          "ASSIGNMENT_PROTOCOL": "object-max",
+          "MISS_TOLERANCE": 30,
+          "DET_THRESH": 0.3,
+          "NEWBORN_THRESH": 0.6,
+          "ID_THRESH": 0.2,
+          "AREA_THRESH": 0,
+          "INFERENCE_ONLY_DETR": null,
+          "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s16_motip_trainable_memory_and_dit_probe_20261201/attempts/s16_c_tier1_train_v1",
+          "USE_WANDB": false,
+          "EXP_OWNER": "hellorpg",
+          "EXP_PROJECT": "MOTIP",
+          "EXP_GROUP": null,
+          "EXP_NAME": "s16_c_tier1_train_v1",
+          "GIT_VERSION": null,
+          "SAVE_CHECKPOINT_PER_EPOCH": 1,
+          "MULTI_LAST_CHECKPOINTS": 0,
+          "USE_PREVIOUS_CHECKPOINT": false
+        },
+        "condition": "M_OUR_TIER1",
+        "protocol_sha256": "e10b6f5b9be556d1034ec066e58a68fd3c0f190662e33fba1e43b7ddd1ab1072",
+        "coco_sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+        "shared_initial_parameter_sha256": "b41a2aa64c63969b1c5c7ab7aa0736899d841b8219eb7b4f4dcf7f21650dbe5e",
+        "trainable": 59116721,
+        "total": 59339121,
+        "started_at": "2026-12-03T08:24:39.289950+08:00"
+      },
+      "expected_steps_per_rank": 16653,
+      "global_sample_exposures": 99918,
+      "checkpoint_policy": "epoch 3 only",
+      "checkpoint_sha256": "cf18e28e7009c2a48c9c26b9ea9707ec0ef70e71215b71533643da5efce07f65",
+      "evaluation": {
+        "status": "COMPLETED",
+        "run_id": "s16_c_tier1_dev8_v1",
+        "condition": "M_OUR_TIER1",
+        "checkpoint_sha256": "cf18e28e7009c2a48c9c26b9ea9707ec0ef70e71215b71533643da5efce07f65",
+        "checkpoint_reload_max_abs_difference": 0,
+        "gt_role": "none during inference",
+        "started_at": "2026-12-03T17:42:54.195910+08:00",
+        "ended_at": "2026-12-03T17:50:30.163600+08:00",
+        "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "sequence_rows": [
+          {
+            "sequence": "dancetrack0012",
+            "frames": 1203,
+            "wall_seconds": 72.48070254600316,
+            "mot_sha256": "06cdda5a5d0389817a2dce752128a56f66d41e955dc4009ac2f979aa0e39519b"
+          },
+          {
+            "sequence": "dancetrack0020",
+            "frames": 583,
+            "wall_seconds": 36.258867897995515,
+            "mot_sha256": "e2317aedd8fc5caae62bee9c2116843bca0d216373c660d045e8fabbd5ba2400"
+          },
+          {
+            "sequence": "dancetrack0024",
+            "frames": 763,
+            "wall_seconds": 45.85837939300109,
+            "mot_sha256": "498fd72c36dddbe8082e77874f8f99c7eb6847c04582ac142a074102905a4c9c"
+          },
+          {
+            "sequence": "dancetrack0033",
+            "frames": 803,
+            "wall_seconds": 48.65251391399943,
+            "mot_sha256": "0d67274f53152312e76d4cfaab915c10a7d9a431a1638dfe6a61969e7e3dcdc6"
+          },
+          {
+            "sequence": "dancetrack0037",
+            "frames": 1203,
+            "wall_seconds": 72.41884936499991,
+            "mot_sha256": "9bcefef5df6d5948e4961071cb988b003ac1b8361b394d567dcc8c5010628328"
+          },
+          {
+            "sequence": "dancetrack0044",
+            "frames": 1203,
+            "wall_seconds": 72.74472657300066,
+            "mot_sha256": "e017222ea5bd0fb5aa8e2f19cad82e35e4de886910e54cd2e46005d14e9b9353"
+          },
+          {
+            "sequence": "dancetrack0053",
+            "frames": 1204,
+            "wall_seconds": 71.18345418700483,
+            "mot_sha256": "0d3ebc282d53d087ef68ee787f33b1f1507b823a56caafe5f60c5fb3baa7fb8e"
+          },
+          {
+            "sequence": "dancetrack0086",
+            "frames": 603,
+            "wall_seconds": 36.2607408019976,
+            "mot_sha256": "0cb06728192fe20c251dd84fa4fc2ca3ec3b65538ae9b2b5aa604b0f2f1c7802"
+          }
+        ]
+      }
+    }
+  },
+  "resources": {
+    "M_BASE_CLEAN": {
+      "training_guard": {
+        "run_id": "s16_c_base_train_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s16_c_base_train_v1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T00:02:19.373964+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T08:24:17.596226+08:00",
+        "elapsed_seconds": 30118.222292967002,
+        "exit_code": 0
+      },
+      "evaluation_guard": {
+        "run_id": "s16_c_base_dev8_v2",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s16_c_eval.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--train-id",
+          "s16_c_base_train_v1",
+          "--run-id",
+          "s16_c_base_dev8_v2"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T17:35:28.713110+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "scripts/run_s16_c_eval.py": "6927538dd39a1c9dd2673486e8906b27c16239d14083338cceef84f01ae7cb68"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T17:42:47.815114+08:00",
+        "elapsed_seconds": 439.1020525859931,
+        "exit_code": 0
+      },
+      "training_gpu_hours": 50.19703715494501,
+      "evaluation_gpu_hours": 0.12197279238499807
+    },
+    "M_OUR_TIER1": {
+      "training_guard": {
+        "run_id": "s16_c_tier1_train_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29616",
+          "scripts/run_s16_c.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--run-id",
+          "s16_c_tier1_train_v1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T08:24:17.601013+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s16_c.py": "63d83b1da92631ac04c3a5d8b1a61fc0d7b00eb0a18d7bdc66dc8e49c6630cf9"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T17:24:05.283160+08:00",
+        "elapsed_seconds": 32387.682152736998,
+        "exit_code": 0
+      },
+      "evaluation_guard": {
+        "run_id": "s16_c_tier1_dev8_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s16_c_eval.py",
+          "--condition",
+          "M_OUR_TIER1",
+          "--train-id",
+          "s16_c_tier1_train_v1",
+          "--run-id",
+          "s16_c_tier1_dev8_v1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T17:42:47.817208+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "scripts/run_s16_c_eval.py": "6927538dd39a1c9dd2673486e8906b27c16239d14083338cceef84f01ae7cb68"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T17:50:34.056008+08:00",
+        "elapsed_seconds": 466.2387780509889,
+        "exit_code": 0
+      },
+      "training_gpu_hours": 53.97947025456167,
+      "evaluation_gpu_hours": 0.12951077168083025
+    }
+  },
+  "data_scope": {
+    "sequence_names_sha256": "43356c5f5571a9dee2bfb66a1cc860df98c50574bce2af0e2edc1bebdc39e429",
+    "sequence_count": 8,
+    "frame_count": 7565,
+    "sequences": [
+      "dancetrack0012",
+      "dancetrack0020",
+      "dancetrack0024",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0044",
+      "dancetrack0053",
+      "dancetrack0086"
+    ]
+  },
+  "evaluation": "official TrackEval COMBINED_SEQ per final checkpoint",
+  "decision": "PASS_WHOLE_PACKAGE_GATE",
+  "gate": {
+    "delta_hota_ge_1p5": true,
+    "delta_assa_ge_2p0": true,
+    "delta_idf1_positive": true,
+    "hota_wins_ge_5": true,
+    "crowd_idsw_reduction_ge_15_pct": true
+  },
+  "deltas": {
+    "HOTA": 1.9843429327011108,
+    "AssA": 2.673572301864624,
+    "IDF1": 2.60445604544951,
+    "IDSW": -1889
+  },
+  "sequence_hota_wins": 5,
+  "crowd_idsw_reduction_pct": 38.908085694540425,
+  "external_reference_hota_noncomparison": 57.571535,
+  "limitations": [
+    "one seed and previously used dev8",
+    "whole-package comparison",
+    "no GT at inference",
+    "ms/frame includes image loading, detection, tracking and output writing",
+    "formal independent research review pending"
+  ],
+  "handoff_review": {
+    "reviewed_at": "2026-12-03T18:06:49+08:00",
+    "execution_status": "COMPLETED",
+    "numeric_gate_status": "PASS_WHOLE_PACKAGE_GATE",
+    "decision": "HOLD_PROMOTION_PROTOCOL_DEVIATION",
+    "integrity_audit_artifact_id": "experiment_audit_json",
+    "claim_review_artifact_id": "claims_from_results",
+    "deviations_discovered_after_metrics": [
+      "GT matching and annotation-derived slots and masks organize training context.",
+      "Fixed motion-distance query mixing was implemented beyond the stated motion offset."
+    ],
+    "next_action": "Research-side review of the protocol deviations and reuse of existing artifacts before a new protocol or run."
+  }
+}
