@@ -1,12 +1,22 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前交接 · S16 Stage C v3（已完成，停在 Stage E）
+## 当前任务 · S17 无泄漏 `train32` 洁净 Deformable-DETR 检测底座 (`DESIGN_READY_NOT_RUN`)
+
+更新至 2026-12-03（研究端复核 S16 C v3 并下发前置基建任务 **S17**）。
+- **为什么先跑 S17：** S16 C v3 数值虽达五项增量门（`41.553 -> 43.537` HOTA），但完整性审计因训练上下文槽位/未冻入协议的 `softmax(-distance/0.02)` 查询融合判 **`FAIL`**（晋级暂缓）；且 `COCO-only` 起步仅反传 `4/30` 帧 DETR 3 epochs 使两臂检测底盘均严重欠拟合（`DetA ~ 64`、`FN > 13,200`、`0012/0020` HOTA 反跌）。因此先建立 **严格零 `dev8` 泄漏的 `train32` 共享检测底座**，再开 `S18` 修正后洁净追踪与 `Route A` 归因。
+- **任务书与冻结协议：** [S17 服务器任务书](S17_CLEAN_DETR_FOUNDATION_TASK.md)；[S17 冻结协议](../../manifests/protocols/s17_clean_detr_foundation_20261203.yaml)；[GPU5 事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。
+- **执行指令（授权通过 Stage A 预算锁定后自动推进至 E 停止）：**
+  1. 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡评测仅用 **GPU1**）。
+  2. **Stage A：** 核查 `MOTIP@ffc0e905` 的 `configs/pretrain_r50_deformable_detr_dancetrack.yaml`（`ONLY_DETR=True`），验明 `r50_deformable_detr_coco.pth`（SHA256 `64865b1d...ba98`）与 `train32 ∩ dev8 = ∅`，完成 6 卡 10-step smoke + 100-step 测速，按阶梯 **`[上游默认, 15, 12, 10]`** 选出预期总墙钟 `<= 16.0h`、总卡时 `<= 96.0 GPUh` 的最大 epoch 并锁入 `runtime_lock.json`（若 `10 epochs` 仍超 `20h / 120 GPUh` 则停在 Stage A）。
+  3. **Stage B–E：** 完成 `DETR_TRAIN32_CLEAN` 6 卡训练 → 在 `dev8`（7,565 帧）单次对比 `DETR_COCO_INIT` vs `DETR_TRAIN32_CLEAN` 的 `DetA / DetRe / DetPr / LocA / AP` → 导出报告至 `reports/baselines/s17_clean_detr_foundation_20261203/` 并停在 Stage E（禁止擅自启动 S18 追踪或 commit/push）。
+
+---
+
+## 前序阶段 · S16 Stage C v3（`AUDIT_FAIL` / 晋级暂缓）
 
 2026-12-03 17:51（北京时间）完成两臂各 3 epoch 全微调、各一次完整 `motion_dev8` 闭环评测和 Stage D/E 导出。训练使用物理 GPU 1、2、3、4、6、7，评测使用物理 GPU1，GPU0 和 GPU5 全程排除。Stage C 记账为 105.0935 GPUh。[冻结协议](../../manifests/protocols/s16_c_runtime_v3_20261202.yaml) · [服务器交接](S16_STAGE_C_V3_SERVER_RETURN_20261203.md)
 
-**执行完成，晋级暂缓。** 相对 `M_BASE_CLEAN`，`M_OUR_TIER1` 的 HOTA / AssA / IDF1 增加 1.984 / 2.674 / 2.604 个百分点，HOTA 胜出 5/8 段，拥挤三段 IDSW 减少 38.91%。五项数值达标。完整性复核发现训练记忆槽位由 GT 匹配组织，超出冻结协议的输入边界。在线评测保持 GT 隔离，保留 seed 13、dev8 上已执行实现的观察结果。[权威报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md)
-
-下一步由研究端依据审计裁决训练上下文偏差及既有产物的可复用范围。当前执行授权在 Stage E 结束，未开启 Route A、多种子或更大评测。
+**执行完成，晋级暂缓。** 相对 `M_BASE_CLEAN`，`M_OUR_TIER1` 的 HOTA / AssA / IDF1 增加 1.984 / 2.674 / 2.604 个百分点，HOTA 胜出 5/8 段，拥挤三段 IDSW 减少 38.91%。五项数值达到冻结阈值，但完整性复核因训练槽位沿用 GT 匹配且源码额外引入未写明冻结的 `softmax(-distance/0.02)` 查询记忆混入给出 **`FAIL`**，加之 `0012/0020` HOTA 反跌及 `DetA ~ 64` 欠收敛，保留为单 seed 观察记录，由 **S17** 先重建洁净 `train32` 检测底座。[权威报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [完整性审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md)
 
 S16 前置阶段的报告单独保留，B2 仍按 `DROP_FM_RETAIN_DETERMINISTIC` 停止 FM。后续 CUDA 作业继续执行 GPU0/GPU5 排除及预检政策。[Stage A / B1](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md) · [Stage B2](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md) · [GPU5 事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)
 

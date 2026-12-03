@@ -1,5 +1,7 @@
 # 创新主张台账
 
+**2026-12-03 · S16 C v3 研究端复核（`AUDIT_FAIL` / 暂缓晋级）与 S17 检测底座立项。** S16 C v3 虽然五项增量指标达标（`41.553 -> 43.537` HOTA），但研究端核对源码与逐视频拆解后确认：① `M_OUR_TIER1` 状态仍为 `PROVENANCE_INSUFFICIENT`（训练时额外硬编码 `softmax(-distance/0.02)` 注入当前查询特征未写入协议且疑似在 `0012/0020` 拉跌 `AssA`/`HOTA`，同时协议文本与 MOTIP 原生 GT 槽位对齐边界冲突）；② `COCO-only` 起步仅反传 `4/30` 帧 DETR 3 epochs 使两臂 `DetA` 均滞留 ~64。正式立项 **[S17 任务书](../a2a/S17_CLEAN_DETR_FOUNDATION_TASK.md)**（[协议](../../manifests/protocols/s17_clean_detr_foundation_20261203.yaml)，基建先行，无新方法创新主张），先在严格无 `dev8` 重叠的 `motion_train32` 上建好共享 `Deformable-DETR` 检测底座后再推进 `S18`。
+
 **2026-12-03 · S16 C v3 整包观察。** seed 13、train32 → dev8 的两臂比较五项数值达标。完整性复核发现训练历史由 GT 匹配的槽位组织，查询侧还使用了未明确冻结的运动加权融合。整包观察留档，预测输入机制与组件归因待研究端裁定，晋级暂缓。[闭环报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [完整性审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md)
 
 **2026-12-02 · S16 B2 离线交互探针。** 两个 FM 解算器均未通过相对 DET 的预设晋级门。本轮停止该采样分支，确定性对照保留作参照。结果覆盖 8 个开发视频的 9,216 个离线候选窗口，其中 4 个为自然断标。Stage C 双尺度记忆仍待独立检验。[B2 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md)
