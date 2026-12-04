@@ -36,8 +36,8 @@ def terminate_group(process: subprocess.Popen) -> None:
             continue
 
 
-def run(run_id: str, selected: list[int], time_limit_seconds: int, command: list[str]) -> None:
-    records = RUN_ROOT / "guarded_attempts"
+def run(run_id: str, selected: list[int], time_limit_seconds: int, command: list[str], run_root: Path = RUN_ROOT) -> None:
+    records = run_root / "guarded_attempts"
     records.mkdir(parents=True, exist_ok=True)
     with (records / ".launcher.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -51,7 +51,7 @@ def run(run_id: str, selected: list[int], time_limit_seconds: int, command: list
         status = "FAILED"
         reason = None
         try:
-            command_preflight(run_id, selected)
+            command_preflight(run_id, selected, run_root)
             statuses = proc_gpu_inventory()
             expected_devices = {(row["index"], row["uuid"], row["pci_bus_id"]) for row in statuses}
             for index in selected:
@@ -80,7 +80,7 @@ def run(run_id: str, selected: list[int], time_limit_seconds: int, command: list
                     if time.monotonic() - started >= time_limit_seconds:
                         raise TimeoutError(f"attempt exceeded {time_limit_seconds} seconds")
                     time.sleep(3)
-            command_postflight(run_id)
+            command_postflight(run_id, run_root)
             if process.returncode:
                 raise subprocess.CalledProcessError(process.returncode, command)
             status = "COMPLETED"

@@ -1,14 +1,10 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前任务 · S17 无泄漏 `train32` 洁净 Deformable-DETR 检测底座 (`DESIGN_READY_NOT_RUN`)
+## 当前交接 · S17 检测底座（Stage E 已完成）
 
-更新至 2026-12-03（研究端复核 S16 C v3 并下发前置基建任务 **S17**）。
-- **为什么先跑 S17：** S16 C v3 数值虽达五项增量门（`41.553 -> 43.537` HOTA），但完整性审计因训练上下文槽位/未冻入协议的 `softmax(-distance/0.02)` 查询融合判 **`FAIL`**（晋级暂缓）；且 `COCO-only` 起步仅反传 `4/30` 帧 DETR 3 epochs 使两臂检测底盘均严重欠拟合（`DetA ~ 64`、`FN > 13,200`、`0012/0020` HOTA 反跌）。因此先建立 **严格零 `dev8` 泄漏的 `train32` 共享检测底座**，再开 `S18` 修正后洁净追踪与 `Route A` 归因。
-- **任务书与冻结协议：** [S17 服务器任务书](S17_CLEAN_DETR_FOUNDATION_TASK.md)；[S17 冻结协议](../../manifests/protocols/s17_clean_detr_foundation_20261203.yaml)；[GPU5 事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)。
-- **执行指令（授权通过 Stage A 预算锁定后自动推进至 E 停止）：**
-  1. 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡评测仅用 **GPU1**）。
-  2. **Stage A：** 核查 `MOTIP@ffc0e905` 的 `configs/pretrain_r50_deformable_detr_dancetrack.yaml`（`ONLY_DETR=True`），验明 `r50_deformable_detr_coco.pth`（SHA256 `64865b1d...ba98`）与 `train32 ∩ dev8 = ∅`，完成 6 卡 10-step smoke + 100-step 测速，按阶梯 **`[上游默认, 15, 12, 10]`** 选出预期总墙钟 `<= 16.0h`、总卡时 `<= 96.0 GPUh` 的最大 epoch 并锁入 `runtime_lock.json`（若 `10 epochs` 仍超 `20h / 120 GPUh` 则停在 Stage A）。
-  3. **Stage B–E：** 完成 `DETR_TRAIN32_CLEAN` 6 卡训练 → 在 `dev8`（7,565 帧）单次对比 `DETR_COCO_INIT` vs `DETR_TRAIN32_CLEAN` 的 `DetA / DetRe / DetPr / LocA / AP` → 导出报告至 `reports/baselines/s17_clean_detr_foundation_20261203/` 并停在 Stage E（禁止擅自启动 S18 追踪或 commit/push）。
+2026-12-04 02:27（北京时间），S17 完成 Stage E，判定 `FOUNDATION_GATE_NOT_MET`。DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8，距 72.000 的绝对门槛差 4.781 个百分点。拥挤三段末轮 DetA 57.544，其余五段 82.407。[服务器交接](S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [权威报告](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md)
+
+末轮权重归档为候选检测基线。下一步由研究端审阅拥挤三段已有的召回与误检证据，再决定底座路线。S18 尚未启动。
 
 ---
 

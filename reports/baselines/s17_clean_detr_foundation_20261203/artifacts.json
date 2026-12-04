@@ -1,0 +1,428 @@
+{
+  "files": [
+    {
+      "artifact_id": "runtime_lock",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/runtime_lock.json",
+      "role": "Source and run evidence",
+      "bytes": 17593,
+      "sha256": "5e805fd844fc63d8113ef84838168befb3d6cff872e0444e57f39e9a0c244fef"
+    },
+    {
+      "artifact_id": "source_audit",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/source_audit.json",
+      "role": "Source and run evidence",
+      "bytes": 10824,
+      "sha256": "364e059d8d32b8e61f83789aaa2399d334dcedf358c1bbc595b9074c21f1bc28"
+    },
+    {
+      "artifact_id": "evaluation_lock",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/evaluation_lock.json",
+      "role": "Source and run evidence",
+      "bytes": 1490,
+      "sha256": "b9d2e9be96f2684fa443b0e721090fe573ceda45b5e73f40c6d8e5eae7725891"
+    },
+    {
+      "artifact_id": "stage_b_verification",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/stage_b_verification.json",
+      "role": "Source and run evidence",
+      "bytes": 19424,
+      "sha256": "76c58a903731295929d19fbbfe1bdbaf99552d0eb189bd6d2bdaa3ad9aa26d40"
+    },
+    {
+      "artifact_id": "resource_ledger",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/resource_ledger.json",
+      "role": "Source and run evidence",
+      "bytes": 208,
+      "sha256": "ffdcca50766dbbfdb979a4bae3a09219be7f28d5130d3f312d118e1ec57d36ff"
+    },
+    {
+      "artifact_id": "detector_metrics",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/dev8_detection_metrics.json",
+      "role": "Source and run evidence",
+      "bytes": 96632,
+      "sha256": "4ba6b1369e71ed1da96e2d75caa376d24af9b80581d427ca6afe387b630d78ea"
+    },
+    {
+      "artifact_id": "final_checkpoint",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+      "role": "Source and run evidence",
+      "bytes": 490834687,
+      "sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_a_smoke10_v1/result.json",
+      "role": "Source and run evidence",
+      "bytes": 1538,
+      "sha256": "9e17499d022d592e5b49748909845f77044fcba131b8e2055ed37b58988b0ab4"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_smoke10_v1.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4929,
+      "sha256": "967159ae7878680dfbdf729bceb93ae68157d82e5c911b1696d9dc68884f6125"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_smoke10_v1.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3762,
+      "sha256": "fa8e227f6f12d7a3bcdbd9b0405400b17560bccadbcadd21056eb7a355fad970"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v2",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_a_smoke10_v2/result.json",
+      "role": "Source and run evidence",
+      "bytes": 1177,
+      "sha256": "3c9e03eb6a449341b61fd582b47545cd8256a002e51ffb87d9ee91c104e2e681"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v2_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_smoke10_v2.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4928,
+      "sha256": "11ec79ea7c91103846779419a449e1b07af899de4f034cd97e712c0db36c051f"
+    },
+    {
+      "artifact_id": "s17_a_smoke10_v2_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_smoke10_v2.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3763,
+      "sha256": "8cdf8a59609d972191fc69d8b7ce93f7d94b858e7e29a45bdb5a725de09420d3"
+    },
+    {
+      "artifact_id": "s17_a_probe100_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_a_probe100_v1/result.json",
+      "role": "Source and run evidence",
+      "bytes": 1180,
+      "sha256": "a64a140c9b2769fbde8a7604152cbf5073ddefa484c6b59f40b09437bad1b856"
+    },
+    {
+      "artifact_id": "s17_a_probe100_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_probe100_v1.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4931,
+      "sha256": "d5d5dafb050cb65c7ecf6b10ebbebfac260a32bdb8919086f793538e64106ef9"
+    },
+    {
+      "artifact_id": "s17_a_probe100_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_a_probe100_v1.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3763,
+      "sha256": "c2b88e56470739b64bd9a4f0ed5c3092a607e73ebe7b53292beceb38b952ead6"
+    },
+    {
+      "artifact_id": "s17_b_train32_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_b_train32_v1/result.json",
+      "role": "Source and run evidence",
+      "bytes": 1177,
+      "sha256": "9c668f4237db4873e6573e1e6411bd61e5059d8fd59d1e722c2673ae9e602f3b"
+    },
+    {
+      "artifact_id": "s17_b_train32_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_b_train32_v1.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4928,
+      "sha256": "d7c3ba72e9ebcc28f83f01d63e94c424cb9111a4c00b0ac024602da75676b609"
+    },
+    {
+      "artifact_id": "s17_b_train32_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_b_train32_v1.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3762,
+      "sha256": "02243387ea3ce96477699f6067a6e97299027a12e5449169e20fc0dc37510f9c"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_c_coco_dev8_v1/result.json",
+      "role": "Source and run evidence",
+      "bytes": 689,
+      "sha256": "e214fb2a006c788fa866ae2eb8f24bb04ff4e56b132ce7c3ccbc0f6d8996b18b"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_c_coco_dev8_v1.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4631,
+      "sha256": "7db9a61c4bf11e5a88c62157d0a02c35f2aa5415a6ae5769c0868657d326119c"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_c_coco_dev8_v1.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3764,
+      "sha256": "2a022e52757b26e9353ca10054c0e3e48877720a9dd78f1be4e2143deb80d8ea"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/guarded_attempts/s17_c_train32_dev8_v1/result.json",
+      "role": "Source and run evidence",
+      "bytes": 698,
+      "sha256": "c0e7d261b1ce82152298b81c14d672f7a449c8547d52fe1151a7fd2c4ca9d5a3"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_before",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_c_train32_dev8_v1.before.json",
+      "role": "Source and run evidence",
+      "bytes": 4633,
+      "sha256": "6ead3d249cec50c4d5b80b7250c997c424c1c67484f90a69db93dd880ea4c40b"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_after",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/preflights/s17_c_train32_dev8_v1.after.json",
+      "role": "Source and run evidence",
+      "bytes": 3766,
+      "sha256": "d22b1ee2211b2f88208248966856a48e514c70dfc8bc5b0702747b1c077019c7"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0012",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0012.txt",
+      "role": "Source and run evidence",
+      "bytes": 1309150,
+      "sha256": "a63099980df9b460fa8cd4141d0f3e5802d27b8dcdb8b9e1d79cbbe7c871e4f0"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0020",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0020.txt",
+      "role": "Source and run evidence",
+      "bytes": 1351289,
+      "sha256": "1c8b5c15e807e9a1b4da74c6f0a9c3025c5a60308a57efc4ddfe0725835da1b7"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0024",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0024.txt",
+      "role": "Source and run evidence",
+      "bytes": 488773,
+      "sha256": "57e9ebbd04316a3f8be297d3c582692a5b5694113e6f7eab88eda741c7f050a4"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0033",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0033.txt",
+      "role": "Source and run evidence",
+      "bytes": 727070,
+      "sha256": "99ff696f8c39621df999dca709a3860ef3268df444e0d2355d87c52a33ace45a"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0037",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0037.txt",
+      "role": "Source and run evidence",
+      "bytes": 873250,
+      "sha256": "bf4f98d69683948d2ebb6cdccae81f094f829584122ad1f3d5d17f1958dbe9ac"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0044",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0044.txt",
+      "role": "Source and run evidence",
+      "bytes": 1503928,
+      "sha256": "18056b11dab8dd840d18a20fc167d2c1a53c25a959333f11428260c6ddb26476"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0053",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0053.txt",
+      "role": "Source and run evidence",
+      "bytes": 676694,
+      "sha256": "09c3a52bf9bc4b52e0b5629b863841685d07a86985cef129713c2958c37e0f98"
+    },
+    {
+      "artifact_id": "s17_c_coco_dev8_v1_dancetrack0086",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0086.txt",
+      "role": "Source and run evidence",
+      "bytes": 989367,
+      "sha256": "70592eb90f40fe82e38368944ef1a4f8d0f22a69dd8eae4ad978908f77d47c38"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0012",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0012.txt",
+      "role": "Source and run evidence",
+      "bytes": 1251212,
+      "sha256": "d8ef3e8f9c4f285c6db66179e833de9ba35ebb36437490aedb48b59dfc6c708d"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0020",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0020.txt",
+      "role": "Source and run evidence",
+      "bytes": 1694777,
+      "sha256": "e3763ffc56a8390541315f154f21d9b14bdbecb64193b5e9fcfd2202b6f3cec1"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0024",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0024.txt",
+      "role": "Source and run evidence",
+      "bytes": 480704,
+      "sha256": "cdc0b15ac365d9073c32f66e8815ac085ace71d822c8652bdbc0ccbe3433f093"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0033",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0033.txt",
+      "role": "Source and run evidence",
+      "bytes": 669201,
+      "sha256": "c4ebdb850c0abbb916a2710b462294a93552a95486864080b22d8bf70832d402"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0037",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0037.txt",
+      "role": "Source and run evidence",
+      "bytes": 893008,
+      "sha256": "4742bf8e43de24cb718720c49a10fae2e990fc295d8121a18c4d4339adb05eb3"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0044",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0044.txt",
+      "role": "Source and run evidence",
+      "bytes": 1524228,
+      "sha256": "2ecc1586b2da976959807fd50b41de488a1edd80b6ec6dcf4d2a1bf5d25bd8d6"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0053",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0053.txt",
+      "role": "Source and run evidence",
+      "bytes": 643686,
+      "sha256": "9e7f93a0af1de60166416e284a1f919604938fcf5dd5da31ba6b1af6aac6dbe7"
+    },
+    {
+      "artifact_id": "s17_c_train32_dev8_v1_dancetrack0086",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0086.txt",
+      "role": "Source and run evidence",
+      "bytes": 879115,
+      "sha256": "920cb64d7fe62f5a59f298a464c11ffe1bd03e194af3eb1af79867afcfdc0486"
+    },
+    {
+      "artifact_id": "CLAIMS_FROM_RESULTS",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "role": "Report evidence",
+      "bytes": 1708,
+      "sha256": "e94508cd6168930fe19b73974658272d82af9635d0dff104f22bb8cedb96de96"
+    },
+    {
+      "artifact_id": "EXPERIMENT_AUDIT",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "role": "Report evidence",
+      "bytes": 2702,
+      "sha256": "6e80125ab82777a7609c4b3d4b9ca87065b6b3ea26e3388c87ea4c18b3b1d05c"
+    },
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "role": "Report evidence",
+      "bytes": 1998,
+      "sha256": "f04bf2571c4e30eb1730ce0e0f404cfdb96702a94420a16a43d83de4e3d5b147"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "role": "Report evidence",
+      "bytes": 791,
+      "sha256": "a1fff6140334edd9c404755d1b9e1220703fc4cd8c46eb4b3c13c7eefc65fafd"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "role": "Report evidence",
+      "bytes": 865,
+      "sha256": "699ad357cc7b8e21d6cc119a6c90e086c9ca6efbe4e433fdf548e51a2d1cdeca"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "role": "Report evidence",
+      "bytes": 18642,
+      "sha256": "9fb9c64ef539cf75370a8bc0e27b50dd28eecc3440ce35a7a22ae191d5e11e85"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "role": "Report evidence",
+      "bytes": 189294,
+      "sha256": "44c358618ef2a4d42078506b739e08776f794b1ece375707d04b38f1093bb30b"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "role": "Report evidence",
+      "bytes": 5044,
+      "sha256": "48e508a72692387f363705ab37782fd7ca2884f07aac1e971a79c23aedece01a"
+    },
+    {
+      "artifact_id": "protocol_snapshot",
+      "location": "git",
+      "path": "protocol_snapshot.yaml",
+      "role": "Report evidence",
+      "bytes": 7027,
+      "sha256": "9102d3fd8f84f8021120bb79f2d38fef701da2c5f076f5034b62b3428c9949cb"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "role": "Report evidence",
+      "bytes": 63444,
+      "sha256": "eaac4c132745a8f3bf15d43e89ae994872772588ea9e8e81b7e422ad766a0839"
+    },
+    {
+      "artifact_id": "integrity_audit_json",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.json",
+      "role": "Structured experiment integrity audit",
+      "bytes": 4025,
+      "sha256": "5d1cfa5323b9cfda88e4ee58f7a1e9d234695e7a1fba9063e11ab3ef348e84c3"
+    },
+    {
+      "artifact_id": "pipeline_result",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/pipeline_result.json",
+      "role": "Terminal Stage E execution record",
+      "bytes": 127,
+      "sha256": "c46305185694183c08bd34c5f631d5394ac6d1d9f35ace30708a1f39ca990664"
+    }
+  ]
+}

@@ -1466,3 +1466,17 @@
 - **复核结论（晋级暂缓，先建洁净检测底盘）：** 拉取 `72d7ef1` 并复算 `c_v3` `aggregate_metrics.csv` 与 `per_sequence_metrics.csv`：整体 HOTA `41.552716 -> 43.537059`（`+1.984343`）、AssA `27.380973 -> 30.054545`（`+2.673572`）、IDF1 `+2.604456`、IDSW `5090 -> 3201`，拥挤三段 IDSW 降 `38.91%`；但逐视频拆解显示增益集中于中低密段（`0053 +11.187`、`0033 +9.853`、`0086 +3.859`），最拥挤的 `0020`（`-1.929`）与 `0012`（`-1.410`）反而下降且 `FP` 总涨 `+602`、`DetA` 滞留 `63.938 / 64.068`（因 `COCO-only` 起步仅对 clip `4/30` 帧反传 DETR 3 epochs）。核对源码 [s16_c_core.py](../scripts/s16_c_core.py) 与 [run_s16_c.py](../scripts/run_s16_c.py) 确认：审计 `FAIL` 既因原生 MOTIP 训练槽位为 GT 匹配构造（与原协议绝对字面冲突），更因源码额外加入未写入冻结协议的 `softmax(-distance/0.02)` 查询特征混入，无法归因记忆门控且疑似反伤高密 `0012/0020`。故保持晋级暂缓，不启动多 seed 或原地重跑低底盘对比。
 - **立项 S17（[任务书](a2a/S17_CLEAN_DETR_FOUNDATION_TASK.md) / [协议](../manifests/protocols/s17_clean_detr_foundation_20261203.yaml) / [LATEST](a2a/LATEST.md)）：** 经用户确定先执行 **S17 洁净检测器打底**（纯基建无新方法主张）：沿用 `MOTIP@ffc0e905` 官方单帧检测预训练入口（`ONLY_DETR=True`），严格仅用 `motion_train32`（`34,231` 帧，零 `dev8` 重叠）从 `r50_deformable_detr_coco.pth` 微调共享 `DETR_TRAIN32_CLEAN`（物理 GPU `1,2,3,4,6,7`，GPU0/GPU5 禁用；Stage A 测速按阶梯 `[上游默认, 15, 12, 10]` 锁定 `<= 16h / 96 GPUh` 最大周期），并在 `dev8` 上单次对比 `DETR_COCO_INIT` vs `DETR_TRAIN32_CLEAN`（过门条件 `DetA >= 72.0` 且 `>= +8.0`、至少 `7/8` 段胜出）后停在 Stage E 交回研究端锁 `S18`。
 - **范围与限制：** 本轮仅做结果核对与 S17 任务/协议撰写，未运行 GPU，工作树未提交/未推送。
+
+## 2026-12-03 · S17 Stage A 通过，Stage B 已启动
+
+- 从 `origin/main` 快进到 `1575ec3`。核对 MOTIP `ffc0e905` 的官方单帧 `ONLY_DETR` 入口。COCO 初始化和划分 SHA-256 与冻结协议一致，train32 与 dev8 的序列名和解析路径均无交集。证据在数据盘 `runs/s17_clean_detr_foundation_20261203/source_audit.json`。
+- 首个短测因静态 DDP 端口 0 被传给 worker 而停止，未进入优化。固定空闲端口后重试通过。10 步与 100 步两次短测覆盖物理 GPU 1、2、3、4、6、7，逐 rank loss 和梯度范数均有限，前后映射和新增 GPU 错误检查通过。
+- 100 步最慢 rank 用时 35.67 秒。从预算阶梯锁定 20 epoch、每轮 2,853 步和 34,236 帧次曝光（含 5 帧 DDP 补齐），原样保留第 15 epoch 的学习率里程碑。计入短测、缓冲和预留，预计 6.75 小时、36.43 GPUh。锁定配方和精确命令见 `runtime_lock.json`。正式训练 `s17_b_train32_v1` 已启动。
+- 首个完整 epoch 完成 2,853 步。复核了 17,118 条逐 rank 记录的步数连续性及 loss、梯度和学习率有限性。已进入第二个 epoch。评测读取、TrackEval 聚合与报告导出已通过 CPU 合成样例，dev8 正式评测尚未开始。
+- **精确下一步。** 自动核对完整训练和末轮 checkpoint，继续在物理 GPU1 进行两组各一次 dev8 前向，再 CPU 评分与导出后停在 Stage E。此记录仅为工程验收与运行状态。[当前任务](a2a/LATEST.md)
+
+## 2026-12-04T02:27:00.212562+08:00 · S17 执行回传
+
+- 已完成 20 epoch、57,060 步。Stage B 校验 342,360 条有限的逐 rank 记录和末轮权重 CPU 零差重载。两组 GPU1 单次评测各完成 8 段、7,565 帧。GPU0 与 GPU5 全程排除。Stage A 至 E 实测 7.840 小时、46.056 GPUh，2026-12-04 02:27（北京时间）停止。
+- DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8。DetA 距冻结绝对门 72.000 差 4.781 点，判定 `FOUNDATION_GATE_NOT_MET`。拥挤三段的末轮 DetA 为 57.544，其余五段为 82.407。[权威报告](../reports/baselines/s17_clean_detr_foundation_20261203/README.md)
+- 交接前以现有源产物复核 162 个全精度导出字段、22 个阈值统计组、产物哈希及源码快照。末轮权重归档为候选检测基线。下一步由研究端检查已有拥挤场景误差并审定底座路线。未启动 S18 或其他 GPU 作业，未提交、未推送。[服务器交接](a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md)

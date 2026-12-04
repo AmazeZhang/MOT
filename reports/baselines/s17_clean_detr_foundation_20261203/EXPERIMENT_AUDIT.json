@@ -1,0 +1,73 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "reason_code": "single_dev_split_noncomparable_s16_and_dependency_snapshot_limit",
+  "summary": "Positive fixed detector-only comparison with an unmet absolute gate; source and execution reconcile.",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T10:43:48+08:00",
+  "executor_family": "openai",
+  "reviewer_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "ultra",
+  "auditor": "gpt-6.2-sol-ultra",
+  "agent_id": "/root/s17_integrity",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-04_run01/001-s17-integrity-review.response.md",
+  "trace_location": "ignored_local",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "audited_input_hashes": {
+    "reports/baselines/s17_clean_detr_foundation_20261203/aggregate_metrics.csv": "sha256:a1fff6140334edd9c404755d1b9e1220703fc4cd8c46eb4b3c13c7eefc65fafd",
+    "reports/baselines/s17_clean_detr_foundation_20261203/per_sequence_metrics.csv": "sha256:48e508a72692387f363705ab37782fd7ca2884f07aac1e971a79c23aedece01a",
+    "reports/baselines/s17_clean_detr_foundation_20261203/run_manifest.json": "sha256:eaac4c132745a8f3bf15d43e89ae994872772588ea9e8e81b7e422ad766a0839",
+    "reports/baselines/s17_clean_detr_foundation_20261203/diagnostics.json": "sha256:9fb9c64ef539cf75370a8bc0e27b50dd28eecc3440ce35a7a22ae191d5e11e85",
+    "reports/baselines/s17_clean_detr_foundation_20261203/protocol_snapshot.yaml": "sha256:9102d3fd8f84f8021120bb79f2d38fef701da2c5f076f5034b62b3428c9949cb",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/runtime_lock.json": "sha256:5e805fd844fc63d8113ef84838168befb3d6cff872e0444e57f39e9a0c244fef",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/source_audit.json": "sha256:364e059d8d32b8e61f83789aaa2399d334dcedf358c1bbc595b9074c21f1bc28",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/stage_b_verification.json": "sha256:76c58a903731295929d19fbbfe1bdbaf99552d0eb189bd6d2bdaa3ad9aa26d40",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/evaluation_lock.json": "sha256:b9d2e9be96f2684fa443b0e721090fe573ceda45b5e73f40c6d8e5eae7725891",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/dev8_detection_metrics.json": "sha256:4ba6b1369e71ed1da96e2d75caa376d24af9b80581d427ca6afe387b630d78ea",
+    "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/pipeline_result.json": "sha256:c46305185694183c08bd34c5f631d5394ac6d1d9f35ace30708a1f39ca990664"
+  },
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Official DanceTrack GT used after both inference runs; disjoint train32 and dev8 inventories."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Fixed sigmoid score threshold 0.30; TrackEval detection components over 19 IoU alphas."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "18 rows, 162 full-precision fields, 16 detection files, and 343020 finite rank records including the short tests."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Both evaluation attempts and the independent-frame TrackEval scorer executed; AP/AP50 unavailable."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "One seed, previously used dev8, S16 comparison historical, and no contemporaneous full dependency snapshot."
+    },
+    "eval_type": "real_gt"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "impact": "needs_qualifier",
+      "scope": "Detector-only improvement on fixed dev8 after seed-13 train32 adaptation"
+    },
+    {
+      "id": "C2",
+      "impact": "unsupported",
+      "scope": "Foundation ready under the frozen absolute DetA threshold"
+    },
+    {
+      "id": "C3",
+      "impact": "unsupported",
+      "scope": "Controlled comparison with S16 closed loop, tracking gain, or benchmark generalization"
+    }
+  ]
+}

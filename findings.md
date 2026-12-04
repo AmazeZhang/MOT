@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-04 · S17 train32 detector foundation
+
+- The seed-13 detector improved paired dev8 DetA from 55.893 to 67.219 (+11.326 points, 8/8 sequences). The frozen absolute DetA minimum of 72.000 was missed by 4.781 points. Crowded sequences accounted for 10,361 of 12,200 remaining false negatives at IoU 0.50.
+- Same-family claim review is provisional and partial. The result supports improvement over the COCO initialization in the fixed detector-only evaluation. The end-of-training checkpoint is archived as a candidate baseline; the foundation gate keeps S18 on hold. [Report](reports/baselines/s17_clean_detr_foundation_20261203/README.md) · [Claim review](reports/baselines/s17_clean_detr_foundation_20261203/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-03 · S16 C v3 whole-package comparison
 
 - On seed 13 and the reused dev8 split, the implemented Tier 1 package gained 1.984 HOTA, 2.674 AssA and 2.604 IDF1 points over the clean MOTIP arm. All five numerical criteria were met. HOTA fell on three sequences, including two of the three crowd sequences.

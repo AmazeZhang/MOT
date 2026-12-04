@@ -1,6 +1,6 @@
 # S17：无泄漏 `motion_train32` 洁净 Deformable-DETR 检测底座预训练与质量验收
 
-> 状态：**`DESIGN_READY_NOT_RUN`（已定稿，待用户授权推送并由服务器按 `LATEST` 领取执行）。** 当前任务入口统一见 [LATEST](LATEST.md)。
+> 状态 **Stage E 已完成，`FOUNDATION_GATE_NOT_MET`**。末轮权重作为候选检测基线归档。[服务器交接](S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [LATEST](LATEST.md)
 > 冻结协议：[s17_clean_detr_foundation_20261203.yaml](../../manifests/protocols/s17_clean_detr_foundation_20261203.yaml)。
 > 前置关联：[S16 C v3 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [S16 C v3 审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md) · [S16 C v3 交接](S16_STAGE_C_V3_SERVER_RETURN_20261203.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

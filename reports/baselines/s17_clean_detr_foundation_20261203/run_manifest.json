@@ -1,0 +1,1781 @@
+{
+  "status": "COMPLETED",
+  "stop_stage": "E",
+  "decision": "FOUNDATION_GATE_NOT_MET",
+  "at": "2026-12-04T02:26:59.000964+08:00",
+  "source": {
+    "status": "PASS",
+    "checked_at": "2026-12-03T18:36:35.785083+08:00",
+    "project_commit": "1575ec3b39e51526713234939101ae281d1e24a7",
+    "protocol_sha256": "9102d3fd8f84f8021120bb79f2d38fef701da2c5f076f5034b62b3428c9949cb",
+    "upstream_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "upstream_source_hashes": {
+      "configs/pretrain_r50_deformable_detr_dancetrack.yaml": "74654459c62303f8d98df4c4015a2104c39d38cefd269dd24c208d6221b1c2c9",
+      "configs/r50_deformable_detr_motip_dancetrack.yaml": "b01272b169342f074e8dd7bef6068ea8512c826f946f7e7542e0895e18ca871e",
+      "train.py": "1a5f21957d591c23f665ee794b4e6d846a1112a5123c111eeb5208315745e2bd",
+      "data/naive_sampler.py": "9a50886253f4bcf794eb5a66a2be65a42f87d39fc29e4ecc8724aaaad0a3624d",
+      "models/motip/__init__.py": "744260f89927581f7c1671e935ae2d05df9bbc311bb23717ce60eee43636d5a2",
+      "data/seq_dataset.py": "875d642750bded47dbed7005929b18189b47eac4740bca9117abff437507f04f",
+      "models/misc.py": "9e284e124b9ea7dc7fbb823cb479618c86b4a788b2f2be3a71a16ae2f5c994a0"
+    },
+    "training_entry": "train.train_one_epoch(..., only_detr=True); no train_engine validation",
+    "coco": {
+      "path": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+      "sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+      "classifier_index": 1
+    },
+    "split": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "inventories": {
+      "motion_train": {
+        "sequences": [
+          "dancetrack0001",
+          "dancetrack0002",
+          "dancetrack0006",
+          "dancetrack0008",
+          "dancetrack0015",
+          "dancetrack0016",
+          "dancetrack0023",
+          "dancetrack0027",
+          "dancetrack0029",
+          "dancetrack0032",
+          "dancetrack0039",
+          "dancetrack0045",
+          "dancetrack0049",
+          "dancetrack0051",
+          "dancetrack0052",
+          "dancetrack0055",
+          "dancetrack0057",
+          "dancetrack0061",
+          "dancetrack0062",
+          "dancetrack0066",
+          "dancetrack0068",
+          "dancetrack0069",
+          "dancetrack0072",
+          "dancetrack0074",
+          "dancetrack0075",
+          "dancetrack0080",
+          "dancetrack0082",
+          "dancetrack0083",
+          "dancetrack0087",
+          "dancetrack0096",
+          "dancetrack0098",
+          "dancetrack0099"
+        ],
+        "sequence_count": 32,
+        "frame_count": 34231,
+        "name_list_sha256": "768699e7a56aa5b07a00b948fd4ae66d0299ea2a8419eccc926f34ff4cba6ac3",
+        "resolved_paths": {
+          "dancetrack0001": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001",
+          "dancetrack0002": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002",
+          "dancetrack0006": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006",
+          "dancetrack0008": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008",
+          "dancetrack0015": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015",
+          "dancetrack0016": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016",
+          "dancetrack0023": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023",
+          "dancetrack0027": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027",
+          "dancetrack0029": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029",
+          "dancetrack0032": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032",
+          "dancetrack0039": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039",
+          "dancetrack0045": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045",
+          "dancetrack0049": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049",
+          "dancetrack0051": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051",
+          "dancetrack0052": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052",
+          "dancetrack0055": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055",
+          "dancetrack0057": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057",
+          "dancetrack0061": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061",
+          "dancetrack0062": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062",
+          "dancetrack0066": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066",
+          "dancetrack0068": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068",
+          "dancetrack0069": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069",
+          "dancetrack0072": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072",
+          "dancetrack0074": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074",
+          "dancetrack0075": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075",
+          "dancetrack0080": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080",
+          "dancetrack0082": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082",
+          "dancetrack0083": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083",
+          "dancetrack0087": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087",
+          "dancetrack0096": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096",
+          "dancetrack0098": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098",
+          "dancetrack0099": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099"
+        }
+      },
+      "motion_dev": {
+        "sequences": [
+          "dancetrack0012",
+          "dancetrack0020",
+          "dancetrack0024",
+          "dancetrack0033",
+          "dancetrack0037",
+          "dancetrack0044",
+          "dancetrack0053",
+          "dancetrack0086"
+        ],
+        "sequence_count": 8,
+        "frame_count": 7565,
+        "name_list_sha256": "05a0a01b2f316417a388bc4c8d7c677777d39c8da3a6089ea1f8e9ae00ecff1c",
+        "resolved_paths": {
+          "dancetrack0012": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0012",
+          "dancetrack0020": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0020",
+          "dancetrack0024": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0024",
+          "dancetrack0033": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0033",
+          "dancetrack0037": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0037",
+          "dancetrack0044": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0044",
+          "dancetrack0053": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0053",
+          "dancetrack0086": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0086"
+        }
+      }
+    },
+    "train_dev_sequence_name_overlap": [],
+    "train_dev_resolved_path_overlap": [],
+    "upstream_config": {
+      "SUPER_CONFIG_PATH": "./configs/r50_deformable_detr_motip_dancetrack.yaml",
+      "SEED": 42,
+      "NUM_WORKERS": 6,
+      "PREFETCH_FACTOR": 6,
+      "DEVICE": "cuda",
+      "DATA_ROOT": "./datasets/",
+      "DATASETS": [
+        "DanceTrack"
+      ],
+      "DATASET_SPLITS": [
+        "train"
+      ],
+      "SAMPLE_STEPS": [
+        0
+      ],
+      "SAMPLE_LENGTHS": [
+        1
+      ],
+      "SAMPLE_INTERVALS": [
+        4
+      ],
+      "LENGTH_PER_ITERATION": null,
+      "AUG_RESIZE_SCALES": [
+        480,
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        800
+      ],
+      "AUG_MAX_SIZE": 1440,
+      "AUG_RANDOM_RESIZE": [
+        400,
+        500,
+        600
+      ],
+      "AUG_RANDOM_CROP_MIN": 384,
+      "AUG_RANDOM_CROP_MAX": 600,
+      "AUG_MAX_SHIFT_RATIO": 0.06,
+      "AUG_OVERFLOW_BBOX": false,
+      "AUG_BRIGHTNESS": 0.4,
+      "AUG_CONTRAST": 0.4,
+      "AUG_SATURATION": 0.4,
+      "AUG_HUE": 0.2,
+      "AUG_COLOR_JITTER_V2": false,
+      "AUG_NUM_GROUPS": 6,
+      "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+      "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+      "ONLY_DETR": true,
+      "NUM_CLASSES": 1,
+      "NUM_ID_VOCABULARY": 50,
+      "DETR_FRAMEWORK": "deformable_detr",
+      "FEATURE_DIM": 256,
+      "FFN_DIM_RATIO": 2,
+      "ID_DIM": 256,
+      "HEAD_DIM": 32,
+      "NUM_ID_DECODER_LAYERS": 6,
+      "ID_LOSS_WEIGHT": 1.0,
+      "REL_PE_LENGTH": 30,
+      "USE_AUX_LOSS": false,
+      "USE_SHARED_AUX_HEAD": true,
+      "USE_FOCAL_LOSS": false,
+      "BACKBONE": "resnet50",
+      "DILATION": false,
+      "DETR_NUM_QUERIES": 300,
+      "DETR_NUM_FEATURE_LEVELS": 4,
+      "DETR_AUX_LOSS": true,
+      "DETR_WITH_BOX_REFINE": true,
+      "DETR_TWO_STAGE": false,
+      "DETR_HIDDEN_DIM": 256,
+      "DETR_MASKS": false,
+      "DETR_POSITION_EMBEDDING": "sine",
+      "DETR_NUM_HEADS": 8,
+      "DETR_ENC_LAYERS": 6,
+      "DETR_DEC_LAYERS": 6,
+      "DETR_DIM_FEEDFORWARD": 1024,
+      "DETR_DROPOUT": 0.0,
+      "DETR_DEC_N_POINTS": 4,
+      "DETR_ENC_N_POINTS": 4,
+      "DETR_CLS_LOSS_COEF": 2.0,
+      "DETR_BBOX_LOSS_COEF": 5.0,
+      "DETR_GIOU_LOSS_COEF": 2.0,
+      "DETR_FOCAL_ALPHA": 0.25,
+      "DETR_SET_COST_CLASS": 2.0,
+      "DETR_SET_COST_BBOX": 5.0,
+      "DETR_SET_COST_GIOU": 2.0,
+      "DETR_CRITERION_BATCH_LEN": 10,
+      "BATCH_SIZE": 2,
+      "LR": 0.0001,
+      "LR_BACKBONE_NAMES": [
+        "backbone.0"
+      ],
+      "LR_BACKBONE_SCALE": 0.1,
+      "LR_LINEAR_PROJ_NAMES": [
+        "reference_points",
+        "sampling_offsets"
+      ],
+      "LR_LINEAR_PROJ_SCALE": 0.05,
+      "LR_DICTIONARY_NAMES": [
+        "word_to_embed",
+        "embed_to_word"
+      ],
+      "LR_DICTIONARY_SCALE": 1.0,
+      "LR_WARMUP_EPOCHS": 0,
+      "WEIGHT_DECAY": 0.0005,
+      "MAX_CLIP_NORM": 0.1,
+      "EPOCHS": 20,
+      "SCHEDULER_MILESTONES": [
+        15
+      ],
+      "SCHEDULER_GAMMA": 0.1,
+      "DETR_NUM_TRAIN_FRAMES": 100,
+      "DETR_NUM_CHECKPOINT_FRAMES": 5,
+      "USE_DECODER_CHECKPOINT": false,
+      "ACCUMULATE_STEPS": 1,
+      "SEPARATE_CLIP_NORM": true,
+      "USE_ACCELERATE_CLIP_NORM": true,
+      "DETR_PRETRAIN": "./pretrains/r50_deformable_detr_coco.pth",
+      "RESUME_MODEL": null,
+      "RESUME_OPTIMIZER": true,
+      "RESUME_SCHEDULER": true,
+      "RESUME_STATES": true,
+      "INFERENCE_MODEL": null,
+      "INFERENCE_DATASET": "DanceTrack",
+      "INFERENCE_SPLIT": "val",
+      "INFERENCE_MODE": "evaluate",
+      "INFERENCE_GROUP": "default",
+      "INFERENCE_MAX_LONGER": 1440,
+      "INFERENCE_DTYPE": "FP32",
+      "ASSIGNMENT_PROTOCOL": "object-max",
+      "MISS_TOLERANCE": 30,
+      "DET_THRESH": 0.3,
+      "NEWBORN_THRESH": 0.6,
+      "ID_THRESH": 0.2,
+      "AREA_THRESH": 0,
+      "INFERENCE_ONLY_DETR": null,
+      "OUTPUTS_DIR": null,
+      "USE_WANDB": false,
+      "EXP_OWNER": "hellorpg",
+      "EXP_PROJECT": "MOTIP",
+      "EXP_GROUP": null,
+      "EXP_NAME": null,
+      "GIT_VERSION": null,
+      "SAVE_CHECKPOINT_PER_EPOCH": 5,
+      "MULTI_LAST_CHECKPOINTS": 0,
+      "USE_PREVIOUS_CHECKPOINT": false
+    },
+    "storage": {
+      "used_bytes": 0,
+      "free_bytes": 1398571499520
+    }
+  },
+  "runtime_lock": {
+    "status": "PASS",
+    "locked_at": "2026-12-03T18:39:45.194506+08:00",
+    "project_commit": "1575ec3b39e51526713234939101ae281d1e24a7",
+    "protocol_sha256": "9102d3fd8f84f8021120bb79f2d38fef701da2c5f076f5034b62b3428c9949cb",
+    "run_started_at": "2026-12-03T18:36:37.169079+08:00",
+    "checked_storage": {
+      "used_bytes": 157644,
+      "free_bytes": 1398571229184
+    },
+    "smoke": {
+      "guard": {
+        "run_id": "s17_a_smoke10_v2",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--main_process_port",
+          "29617",
+          "--mixed_precision",
+          "no",
+          "--num_cpu_threads_per_process",
+          "2",
+          "/home/imc/yzy/MOT/scripts/run_s17.py",
+          "train",
+          "s17_a_smoke10_v2",
+          "--epochs",
+          "20",
+          "--steps",
+          "10"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T18:38:00.967721+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s17.py": "29b5a8bb3bbee04be4ea7b42008bcc8374e56f2c8ed45ff054d896a1011fbd57"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T18:38:33.446940+08:00",
+        "elapsed_seconds": 32.47923760599224,
+        "exit_code": 0
+      },
+      "summary": {
+        "status": "COMPLETED",
+        "rank_steps": 10,
+        "trainable_params": 40488480,
+        "epochs": [
+          {
+            "epoch": 1,
+            "steps": 10,
+            "full_steps_per_epoch": 2853,
+            "legal_frames_per_epoch": 34231,
+            "sample_sha256": "4a8e08198e134bc3de96f9338122a05abcbb3ef2ab784ea86d11bc362a2b9617",
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ],
+            "seconds_by_rank": [
+              5.990700424998067,
+              5.990912022010889,
+              5.990755154998624,
+              5.990788946000976,
+              5.990524194989121,
+              5.990665873003309
+            ],
+            "peak_allocated_mib_by_rank": [
+              5478.08056640625,
+              6452.234375,
+              5479.2490234375,
+              4986.34716796875,
+              6035.0595703125,
+              5479.3681640625
+            ]
+          }
+        ],
+        "probe_steps": 10,
+        "finished_at": "2026-12-03T18:38:29.078616+08:00"
+      },
+      "verified_rank_records": [
+        {
+          "rank": 0,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank0.jsonl",
+          "sha256": "4a721ec03b097dd2235e95698b77027aeab7931f0eaea343095318c717a651d5"
+        },
+        {
+          "rank": 1,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank1.jsonl",
+          "sha256": "abfff9dd725f04c2ac160fa197527db5991b9cdb03ba960877fea121a9877b2c"
+        },
+        {
+          "rank": 2,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank2.jsonl",
+          "sha256": "929239d19d74f005517053a485740509ffdc43bc3f24f37bb4f74659eaf852c2"
+        },
+        {
+          "rank": 3,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank3.jsonl",
+          "sha256": "d1a51ca2103f7976b6e24ca4bda150aabbaaeed61a0fac2982d637ee23de2198"
+        },
+        {
+          "rank": 4,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank4.jsonl",
+          "sha256": "5ba4181cfd7b8a178b8f6d55ef55adc788814960916fe85d34aff8c449777e52"
+        },
+        {
+          "rank": 5,
+          "rows": 10,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_smoke10_v2/rank5.jsonl",
+          "sha256": "02720ca70e98d03b356af69f0b2eab9b6f90f3dcf8b0144e2b3dce8f3ba0f3cb"
+        }
+      ]
+    },
+    "probe": {
+      "guard": {
+        "run_id": "s17_a_probe100_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--main_process_port",
+          "29617",
+          "--mixed_precision",
+          "no",
+          "--num_cpu_threads_per_process",
+          "2",
+          "/home/imc/yzy/MOT/scripts/run_s17.py",
+          "train",
+          "s17_a_probe100_v1",
+          "--epochs",
+          "20",
+          "--steps",
+          "100"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-03T18:38:33.447977+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s17.py": "29b5a8bb3bbee04be4ea7b42008bcc8374e56f2c8ed45ff054d896a1011fbd57"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-03T18:39:35.874825+08:00",
+        "elapsed_seconds": 62.42684665399429,
+        "exit_code": 0
+      },
+      "summary": {
+        "status": "COMPLETED",
+        "rank_steps": 100,
+        "trainable_params": 40488480,
+        "epochs": [
+          {
+            "epoch": 1,
+            "steps": 100,
+            "full_steps_per_epoch": 2853,
+            "legal_frames_per_epoch": 34231,
+            "sample_sha256": "7269632e9460346bfa411e8a44d768736d1fc4963cd969561d417cbb66ee35d8",
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ],
+            "seconds_by_rank": [
+              35.6701755719987,
+              35.6711588199978,
+              35.67059374898963,
+              35.67072511400329,
+              35.671379544000956,
+              35.671129477996146
+            ],
+            "peak_allocated_mib_by_rank": [
+              5876.59033203125,
+              6452.234375,
+              6564.849609375,
+              6856.17041015625,
+              6035.0595703125,
+              5883.1884765625
+            ]
+          }
+        ],
+        "probe_steps": 100,
+        "finished_at": "2026-12-03T18:39:30.557943+08:00"
+      },
+      "verified_rank_records": [
+        {
+          "rank": 0,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank0.jsonl",
+          "sha256": "3966c93ffae0d6bc55e75520ca34c66d56debb81e91bc389edd8421c53a4e6d6"
+        },
+        {
+          "rank": 1,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank1.jsonl",
+          "sha256": "fe7347f249af3c1d9cbee95cc99ea41ebc6ef759e6aa03c52604efe3ce5dd56d"
+        },
+        {
+          "rank": 2,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank2.jsonl",
+          "sha256": "b911eee311af6a5b1b38436f4f457707ab7f86348260b31236ba0c6a57b1e3b3"
+        },
+        {
+          "rank": 3,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank3.jsonl",
+          "sha256": "2eaa29d9cfd52257f95702bd679095feb9319f5b0a7940a38715e098375128a3"
+        },
+        {
+          "rank": 4,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank4.jsonl",
+          "sha256": "c4b9bfd12fb8cadc11fe03a73cbcd87f07c6055e809264c027c3eba9144bd4d3"
+        },
+        {
+          "rank": 5,
+          "rows": 100,
+          "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_a_probe100_v1/rank5.jsonl",
+          "sha256": "94b55f26ac9d2c576abf9b71be1cb2b1b3eb35b03e3d682da712c462ec17a64d"
+        }
+      ]
+    },
+    "retained_failed_smoke": {
+      "run_id": "s17_a_smoke10_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+        "launch",
+        "--multi_gpu",
+        "--num_processes",
+        "6",
+        "--num_machines",
+        "1",
+        "--main_process_port",
+        "0",
+        "--mixed_precision",
+        "no",
+        "--num_cpu_threads_per_process",
+        "2",
+        "/home/imc/yzy/MOT/scripts/run_s17.py",
+        "train",
+        "s17_a_smoke10_v1",
+        "--epochs",
+        "20",
+        "--steps",
+        "10"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-03T18:36:37.169079+08:00",
+      "physical_gpus": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "source_hashes": {
+        "/home/imc/yzy/MOT/scripts/run_s17.py": "322442f60a5c96487f647d0de9559dd245f4c84ee73d263d445a745b68161072"
+      },
+      "status": "FAILED",
+      "reason": "Command '['/media/imc/data/mot-data/envs/s01-motip/bin/accelerate', 'launch', '--multi_gpu', '--num_processes', '6', '--num_machines', '1', '--main_process_port', '0', '--mixed_precision', 'no', '--num_cpu_threads_per_process', '2', '/home/imc/yzy/MOT/scripts/run_s17.py', 'train', 's17_a_smoke10_v1', '--epochs', '20', '--steps', '10']' returned non-zero exit status 1.",
+      "ended_at": "2026-12-03T18:37:42.954205+08:00",
+      "elapsed_seconds": 65.78514587000245,
+      "exit_code": 1
+    },
+    "initial_smoke_repair": "Accelerate 0.31.0 static rendezvous passed port 0 to workers. Stopped before optimization and retried using unoccupied port 29617.",
+    "slowest_rank_probe_seconds_per_step": 0.3567137954400096,
+    "epoch_seconds_with_5_percent_margin": 1068.5896813098648,
+    "startup_seconds": 26.755467109993333,
+    "stage_a_wall_seconds_charged_to_projection": 188.0254,
+    "stage_a_gpu_seconds": 964.1473807799339,
+    "evaluation_seconds_reserved_at_one_gpu": 1800,
+    "cpu_export_seconds_reserved": 900,
+    "all_candidate_projections": [
+      {
+        "epochs": 20,
+        "training_seconds": 21398.549093307287,
+        "wall_hours": 6.746270692585357,
+        "gpu_hours": 36.43206720572879
+      },
+      {
+        "epochs": 15,
+        "training_seconds": 16055.600686757965,
+        "wall_hours": 5.262118357432768,
+        "gpu_hours": 27.52715319481326
+      },
+      {
+        "epochs": 12,
+        "training_seconds": 12849.83164282837,
+        "wall_hours": 4.371626956341214,
+        "gpu_hours": 22.18420478826393
+      },
+      {
+        "epochs": 10,
+        "training_seconds": 10712.65228020864,
+        "wall_hours": 3.777966022280178,
+        "gpu_hours": 18.622239183897715
+      }
+    ],
+    "selected": {
+      "epochs": 20,
+      "training_seconds": 21398.549093307287,
+      "wall_hours": 6.746270692585357,
+      "gpu_hours": 36.43206720572879
+    },
+    "steps_per_epoch": 2853,
+    "legal_frames_per_epoch": 34231,
+    "global_frame_exposures_per_epoch": 34236,
+    "source_audit_sha256": "364e059d8d32b8e61f83789aaa2399d334dcedf358c1bbc595b9074c21f1bc28",
+    "source_sha256": {
+      "scripts/run_s17.py": "29b5a8bb3bbee04be4ea7b42008bcc8374e56f2c8ed45ff054d896a1011fbd57",
+      "scripts/s17_pipeline.py": "661dedd69e653f1ce5fd314f9059514facfaabb44495c98ddb63e68dbc6ea787",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752"
+    },
+    "stage_c_metric_policy": {
+      "score_threshold": 0.3,
+      "score_activation": "sigmoid",
+      "max_image_short_side": 800,
+      "max_image_long_side": 1440,
+      "assignment": "TrackEval HOTA on independent one-frame sequences after native pedestrian preprocessing",
+      "report_metric_percent": "DetA DetRe DetPr LocA mean over native 19 IoU alphas, from pooled counts",
+      "tp_fp_fn_iou": 0.5,
+      "ap": "unavailable from the pinned MOTIP evaluation path",
+      "sequence_frames_evaluated_once_per_condition": true
+    },
+    "expected_optimizer_steps": 57060,
+    "expected_global_frame_exposures": 684720,
+    "resolved_training_config": {
+      "SUPER_CONFIG_PATH": null,
+      "SEED": 13,
+      "NUM_WORKERS": 6,
+      "PREFETCH_FACTOR": 6,
+      "DEVICE": "cuda",
+      "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+      "DATASETS": [
+        "DanceTrack"
+      ],
+      "DATASET_SPLITS": [
+        "train"
+      ],
+      "SAMPLE_STEPS": [
+        0
+      ],
+      "SAMPLE_LENGTHS": [
+        1
+      ],
+      "SAMPLE_INTERVALS": [
+        4
+      ],
+      "LENGTH_PER_ITERATION": null,
+      "AUG_RESIZE_SCALES": [
+        480,
+        512,
+        544,
+        576,
+        608,
+        640,
+        672,
+        704,
+        736,
+        768,
+        800
+      ],
+      "AUG_MAX_SIZE": 1440,
+      "AUG_RANDOM_RESIZE": [
+        400,
+        500,
+        600
+      ],
+      "AUG_RANDOM_CROP_MIN": 384,
+      "AUG_RANDOM_CROP_MAX": 600,
+      "AUG_MAX_SHIFT_RATIO": 0.06,
+      "AUG_OVERFLOW_BBOX": false,
+      "AUG_BRIGHTNESS": 0.4,
+      "AUG_CONTRAST": 0.4,
+      "AUG_SATURATION": 0.4,
+      "AUG_HUE": 0.2,
+      "AUG_COLOR_JITTER_V2": false,
+      "AUG_NUM_GROUPS": 6,
+      "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+      "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+      "ONLY_DETR": true,
+      "NUM_CLASSES": 1,
+      "NUM_ID_VOCABULARY": 50,
+      "DETR_FRAMEWORK": "deformable_detr",
+      "FEATURE_DIM": 256,
+      "FFN_DIM_RATIO": 2,
+      "ID_DIM": 256,
+      "HEAD_DIM": 32,
+      "NUM_ID_DECODER_LAYERS": 6,
+      "ID_LOSS_WEIGHT": 1.0,
+      "REL_PE_LENGTH": 30,
+      "USE_AUX_LOSS": false,
+      "USE_SHARED_AUX_HEAD": true,
+      "USE_FOCAL_LOSS": false,
+      "BACKBONE": "resnet50",
+      "DILATION": false,
+      "DETR_NUM_QUERIES": 300,
+      "DETR_NUM_FEATURE_LEVELS": 4,
+      "DETR_AUX_LOSS": true,
+      "DETR_WITH_BOX_REFINE": true,
+      "DETR_TWO_STAGE": false,
+      "DETR_HIDDEN_DIM": 256,
+      "DETR_MASKS": false,
+      "DETR_POSITION_EMBEDDING": "sine",
+      "DETR_NUM_HEADS": 8,
+      "DETR_ENC_LAYERS": 6,
+      "DETR_DEC_LAYERS": 6,
+      "DETR_DIM_FEEDFORWARD": 1024,
+      "DETR_DROPOUT": 0.0,
+      "DETR_DEC_N_POINTS": 4,
+      "DETR_ENC_N_POINTS": 4,
+      "DETR_CLS_LOSS_COEF": 2.0,
+      "DETR_BBOX_LOSS_COEF": 5.0,
+      "DETR_GIOU_LOSS_COEF": 2.0,
+      "DETR_FOCAL_ALPHA": 0.25,
+      "DETR_SET_COST_CLASS": 2.0,
+      "DETR_SET_COST_BBOX": 5.0,
+      "DETR_SET_COST_GIOU": 2.0,
+      "DETR_CRITERION_BATCH_LEN": 10,
+      "BATCH_SIZE": 2,
+      "LR": 0.0001,
+      "LR_BACKBONE_NAMES": [
+        "backbone.0"
+      ],
+      "LR_BACKBONE_SCALE": 0.1,
+      "LR_LINEAR_PROJ_NAMES": [
+        "reference_points",
+        "sampling_offsets"
+      ],
+      "LR_LINEAR_PROJ_SCALE": 0.05,
+      "LR_DICTIONARY_NAMES": [
+        "word_to_embed",
+        "embed_to_word"
+      ],
+      "LR_DICTIONARY_SCALE": 1.0,
+      "LR_WARMUP_EPOCHS": 0,
+      "WEIGHT_DECAY": 0.0005,
+      "MAX_CLIP_NORM": 0.1,
+      "EPOCHS": 20,
+      "SCHEDULER_MILESTONES": [
+        15
+      ],
+      "SCHEDULER_GAMMA": 0.1,
+      "DETR_NUM_TRAIN_FRAMES": 100,
+      "DETR_NUM_CHECKPOINT_FRAMES": 5,
+      "USE_DECODER_CHECKPOINT": false,
+      "ACCUMULATE_STEPS": 1,
+      "SEPARATE_CLIP_NORM": true,
+      "USE_ACCELERATE_CLIP_NORM": true,
+      "DETR_PRETRAIN": "/media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth",
+      "RESUME_MODEL": null,
+      "RESUME_OPTIMIZER": true,
+      "RESUME_SCHEDULER": true,
+      "RESUME_STATES": true,
+      "INFERENCE_MODEL": null,
+      "INFERENCE_DATASET": null,
+      "INFERENCE_SPLIT": null,
+      "INFERENCE_MODE": "evaluate",
+      "INFERENCE_GROUP": "default",
+      "INFERENCE_MAX_LONGER": 1440,
+      "INFERENCE_DTYPE": "FP32",
+      "ASSIGNMENT_PROTOCOL": "object-max",
+      "MISS_TOLERANCE": 30,
+      "DET_THRESH": 0.3,
+      "NEWBORN_THRESH": 0.6,
+      "ID_THRESH": 0.2,
+      "AREA_THRESH": 0,
+      "INFERENCE_ONLY_DETR": null,
+      "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1",
+      "USE_WANDB": false,
+      "EXP_OWNER": "hellorpg",
+      "EXP_PROJECT": "MOTIP",
+      "EXP_GROUP": null,
+      "EXP_NAME": "s17_b_train32_v1",
+      "GIT_VERSION": null,
+      "SAVE_CHECKPOINT_PER_EPOCH": 5,
+      "MULTI_LAST_CHECKPOINTS": 0,
+      "USE_PREVIOUS_CHECKPOINT": false
+    },
+    "commands": {
+      "B": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+        "launch",
+        "--multi_gpu",
+        "--num_processes",
+        "6",
+        "--num_machines",
+        "1",
+        "--main_process_port",
+        "29617",
+        "--mixed_precision",
+        "no",
+        "--num_cpu_threads_per_process",
+        "2",
+        "/home/imc/yzy/MOT/scripts/run_s17.py",
+        "train",
+        "s17_b_train32_v1",
+        "--epochs",
+        "20",
+        "--steps",
+        "0"
+      ],
+      "C": [
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+          "s17_c_coco_dev8_v1",
+          "DETR_COCO_INIT"
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+          "s17_c_train32_dev8_v1",
+          "DETR_TRAIN32_CLEAN"
+        ]
+      ],
+      "D_E": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "/home/imc/yzy/MOT/scripts/export_s17.py"
+      ]
+    }
+  },
+  "training": {
+    "guard": {
+      "run_id": "s17_b_train32_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+        "launch",
+        "--multi_gpu",
+        "--num_processes",
+        "6",
+        "--num_machines",
+        "1",
+        "--main_process_port",
+        "29617",
+        "--mixed_precision",
+        "no",
+        "--num_cpu_threads_per_process",
+        "2",
+        "/home/imc/yzy/MOT/scripts/run_s17.py",
+        "train",
+        "s17_b_train32_v1",
+        "--epochs",
+        "20",
+        "--steps",
+        "0"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-03T18:39:45.206050+08:00",
+      "physical_gpus": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "source_hashes": {
+        "/home/imc/yzy/MOT/scripts/run_s17.py": "29b5a8bb3bbee04be4ea7b42008bcc8374e56f2c8ed45ff054d896a1011fbd57"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-04T02:15:52.164881+08:00",
+      "elapsed_seconds": 27366.958870639995,
+      "exit_code": 0
+    },
+    "summary": {
+      "status": "COMPLETED",
+      "rank_steps": 57060,
+      "trainable_params": 40488480,
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": 2853,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "edea26c559502a5e15509ad62d695fb458ab6fff1634f5faa49aba0f5e0d107c",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1141.5226493640075,
+            1141.5229247270036,
+            1141.5230432829994,
+            1141.5224136680044,
+            1141.5237779739982,
+            1141.522955892011
+          ],
+          "peak_allocated_mib_by_rank": [
+            7382.38525390625,
+            7540.74169921875,
+            7621.69140625,
+            7590.5517578125,
+            7040.06298828125,
+            7308.0732421875
+          ]
+        },
+        {
+          "epoch": 2,
+          "steps": 5706,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "33977cd3bdbe9f0daf74092633065c8af63c8a4808e995fb6f5c6853a42eeb1f",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1292.197310168005,
+            1292.1977754239924,
+            1292.1974644889997,
+            1292.1971559079975,
+            1292.1975177230051,
+            1292.1975572239899
+          ],
+          "peak_allocated_mib_by_rank": [
+            7749.27294921875,
+            7576.47509765625,
+            8031.26123046875,
+            8105.0712890625,
+            7991.763671875,
+            8399.49560546875
+          ]
+        },
+        {
+          "epoch": 3,
+          "steps": 8559,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "7b794af0b16b3b4ac57fc28d2b34827823efc2b96156c8028ec93be5001748fb",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1320.9247984079993,
+            1320.924778052009,
+            1320.9256412899995,
+            1320.9246304970002,
+            1320.9253575080074,
+            1320.9251471400057
+          ],
+          "peak_allocated_mib_by_rank": [
+            7789.3134765625,
+            7764.74755859375,
+            7224.49267578125,
+            8238.05224609375,
+            7877.5126953125,
+            8277.54345703125
+          ]
+        },
+        {
+          "epoch": 4,
+          "steps": 11412,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "b0a83e927e4202b799a7c99abd412303f7950fae49de41da7193e08d1c4c85de",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1349.7006008409953,
+            1349.7008121230028,
+            1349.7018381129892,
+            1349.7001177920029,
+            1349.7021831250022,
+            1349.7006031700002
+          ],
+          "peak_allocated_mib_by_rank": [
+            7617.6396484375,
+            7609.2958984375,
+            7918.375,
+            7471.380859375,
+            7786.0791015625,
+            7789.748046875
+          ]
+        },
+        {
+          "epoch": 5,
+          "steps": 14265,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "cfb4f7e3b9366d1f9942a8eb73b6bf20e75601c218b0e427bc9a6eee352e79a2",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1362.9339181250107,
+            1362.9336539740034,
+            1362.9344776139915,
+            1362.934168478998,
+            1362.9341877489933,
+            1362.933757767998
+          ],
+          "peak_allocated_mib_by_rank": [
+            7840.3740234375,
+            7060.326171875,
+            7508.6962890625,
+            7859.7763671875,
+            7742.81640625,
+            7751.345703125
+          ],
+          "checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch5.pth",
+          "checkpoint_sha256": "28a878e950cedd4196712b6bfcb98d2a1582090f377d1d9890e27e5e232a0bb0"
+        },
+        {
+          "epoch": 6,
+          "steps": 17118,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "4d84f916fed1a855ab0aa7234612c68898f39282d9f1e1a2effd5e15b7099665",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1385.742223207999,
+            1385.742471687001,
+            1385.7420584919892,
+            1385.741413680007,
+            1385.7419307390082,
+            1385.7421112470038
+          ],
+          "peak_allocated_mib_by_rank": [
+            8443.32958984375,
+            7881.54150390625,
+            7307.81005859375,
+            7471.22705078125,
+            7723.62744140625,
+            7839.1318359375
+          ]
+        },
+        {
+          "epoch": 7,
+          "steps": 19971,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "edf5f93b925bb287084a2530e362ff1a72f2efad1f907eaa534203ccfab3aa0e",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1378.2290693280083,
+            1378.229870862997,
+            1378.2292557570036,
+            1378.2294520799915,
+            1378.2295898970042,
+            1378.2292424219922
+          ],
+          "peak_allocated_mib_by_rank": [
+            7829.5859375,
+            7059.73388671875,
+            8334.91943359375,
+            7882.56787109375,
+            6875.3662109375,
+            7987.3671875
+          ]
+        },
+        {
+          "epoch": 8,
+          "steps": 22824,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "38c9f631ffe3ed1d5209665b986ea181ba79dc3678588138a0c0c38da5e7b7d5",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1387.2379105639993,
+            1387.2382538730017,
+            1387.2386679839983,
+            1387.2382336589944,
+            1387.2380485510075,
+            1387.2382943450066
+          ],
+          "peak_allocated_mib_by_rank": [
+            7916.814453125,
+            7989.8642578125,
+            7882.3798828125,
+            7321.2412109375,
+            7440.4326171875,
+            6818.54638671875
+          ]
+        },
+        {
+          "epoch": 9,
+          "steps": 25677,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "45498f2fc206ff7654b0dcbb76da9be279a7b7807d95f6813518376ac42eff56",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1379.3005523069878,
+            1379.3004393209994,
+            1379.301520123001,
+            1379.2992423630058,
+            1379.3004036019993,
+            1379.300300739007
+          ],
+          "peak_allocated_mib_by_rank": [
+            8198.64111328125,
+            7906.98681640625,
+            7794.71923828125,
+            7743.76611328125,
+            8003.60009765625,
+            7267.40625
+          ]
+        },
+        {
+          "epoch": 10,
+          "steps": 28530,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "d2b1c26a9165c9355636f22cc12dff15f24caa30ec34f8fdbba3b8bd6ef41697",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1383.5525940080115,
+            1383.5524316009978,
+            1383.5527864229953,
+            1383.5523881760018,
+            1383.5529788089916,
+            1383.5523918139952
+          ],
+          "peak_allocated_mib_by_rank": [
+            7041.35595703125,
+            7351.53369140625,
+            7327.21923828125,
+            8296.70556640625,
+            8040.8310546875,
+            7915.72607421875
+          ],
+          "checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch10.pth",
+          "checkpoint_sha256": "b5a6e4cf3b6f6d586340428258c619a12f2b66184f7c91f97db780ebcbe589ca"
+        },
+        {
+          "epoch": 11,
+          "steps": 31383,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "de881ef27e5397a2b2781ff5165c92863b6ac827fde2f485f6692c5bed4b9dd1",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1392.9760692869895,
+            1392.9783443199995,
+            1392.9771276630054,
+            1392.9766988909978,
+            1392.977635208008,
+            1392.977193453
+          ],
+          "peak_allocated_mib_by_rank": [
+            7168.98828125,
+            7881.72802734375,
+            8142.99951171875,
+            8502.6513671875,
+            7826.20703125,
+            7326.880859375
+          ]
+        },
+        {
+          "epoch": 12,
+          "steps": 34236,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "1148d85e50880d5f59d7109a8eba7621d6bcde994799f15a1de7027d17818727",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1391.4847938599996,
+            1391.4854820570035,
+            1391.4851543510013,
+            1391.4848685859906,
+            1391.4849623129994,
+            1391.4847246950085
+          ],
+          "peak_allocated_mib_by_rank": [
+            7306.3466796875,
+            7916.82275390625,
+            7214.025390625,
+            7659.88134765625,
+            8119.5546875,
+            6923.15234375
+          ]
+        },
+        {
+          "epoch": 13,
+          "steps": 37089,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "8c98e4e34cba5fb9030028b3c1c2d4924e80008e61ab11ad1a88528f82126cef",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1390.3759689280123,
+            1390.375412139998,
+            1390.375829274999,
+            1390.3754428289976,
+            1390.3757097310008,
+            1390.3758082580025
+          ],
+          "peak_allocated_mib_by_rank": [
+            7946.6162109375,
+            7256.1875,
+            7452.0537109375,
+            7615.2880859375,
+            7915.962890625,
+            8123.2958984375
+          ]
+        },
+        {
+          "epoch": 14,
+          "steps": 39942,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "2fd2d6b7d927355d48d187e34950bdd88f7c54e949f91cf348ca63efe491e4f6",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1391.7965118009888,
+            1391.7991492699948,
+            1391.7967279589939,
+            1391.7968121769954,
+            1391.7968007720046,
+            1391.7973155979998
+          ],
+          "peak_allocated_mib_by_rank": [
+            7179.67919921875,
+            7376.03564453125,
+            8394.48046875,
+            6857.5478515625,
+            7610.51904296875,
+            7839.7421875
+          ]
+        },
+        {
+          "epoch": 15,
+          "steps": 42795,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "9c90b886c6a53686f18e7bef2d472716a7fa7f13e364c31a213724b929577ea5",
+          "lr_groups": [
+            1e-05,
+            5e-06,
+            0.0001,
+            0.0001
+          ],
+          "seconds_by_rank": [
+            1406.7935324639984,
+            1406.7934879620007,
+            1406.7941137529997,
+            1406.793585195992,
+            1406.7936068599956,
+            1406.7948742320004
+          ],
+          "peak_allocated_mib_by_rank": [
+            7612.2705078125,
+            7881.54736328125,
+            7823.51171875,
+            7414.46923828125,
+            8289.8681640625,
+            7306.58349609375
+          ],
+          "checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch15.pth",
+          "checkpoint_sha256": "516fc060aa27fc2837bb466709abeb5445cc90b27b55fecfc0047750e70f073b"
+        },
+        {
+          "epoch": 16,
+          "steps": 45648,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "0ed640292cab5aaec8637c14673d3768759ba25e3138636813eea11f98439d98",
+          "lr_groups": [
+            1.0000000000000002e-06,
+            5.000000000000001e-07,
+            1e-05,
+            1e-05
+          ],
+          "seconds_by_rank": [
+            1396.620896214008,
+            1396.621365302999,
+            1396.6251143520058,
+            1396.621021029001,
+            1396.621945701001,
+            1396.6213069140067
+          ],
+          "peak_allocated_mib_by_rank": [
+            7414.45068359375,
+            7918.951171875,
+            8203.46240234375,
+            7361.96240234375,
+            8287.7314453125,
+            7516.4287109375
+          ]
+        },
+        {
+          "epoch": 17,
+          "steps": 48501,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "69b19d11b1fe90ef60a5c09e13d571c07b106064c268156724fc1e1af8405fc5",
+          "lr_groups": [
+            1.0000000000000002e-06,
+            5.000000000000001e-07,
+            1e-05,
+            1e-05
+          ],
+          "seconds_by_rank": [
+            1385.502360022001,
+            1385.5018719280051,
+            1385.5030518450076,
+            1385.5028895300056,
+            1385.5023325609945,
+            1385.5022903070058
+          ],
+          "peak_allocated_mib_by_rank": [
+            7880.06591796875,
+            7352.13134765625,
+            7582.68017578125,
+            7002.3837890625,
+            7049.89892578125,
+            7268.134765625
+          ]
+        },
+        {
+          "epoch": 18,
+          "steps": 51354,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "094498bf08ccbb7eaeefb0fadbb3eea89a9ad4a79a03c1427e3cf5b97abed82e",
+          "lr_groups": [
+            1.0000000000000002e-06,
+            5.000000000000001e-07,
+            1e-05,
+            1e-05
+          ],
+          "seconds_by_rank": [
+            1384.7275569789927,
+            1384.7288527990022,
+            1384.7283367560012,
+            1384.727995977999,
+            1384.728172987001,
+            1384.727914906005
+          ],
+          "peak_allocated_mib_by_rank": [
+            7578.10400390625,
+            7409.56201171875,
+            7581.95849609375,
+            7783.3779296875,
+            7587.1904296875,
+            7446.3740234375
+          ]
+        },
+        {
+          "epoch": 19,
+          "steps": 54207,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "57d7311740fef46733a2d953a7a9c37dd199fa248a2fccde93328374d828a5b4",
+          "lr_groups": [
+            1.0000000000000002e-06,
+            5.000000000000001e-07,
+            1e-05,
+            1e-05
+          ],
+          "seconds_by_rank": [
+            1401.0817407339928,
+            1401.0813795729919,
+            1401.0818496270076,
+            1401.0818882960011,
+            1401.0819312329986,
+            1401.0817025169963
+          ],
+          "peak_allocated_mib_by_rank": [
+            8198.39599609375,
+            7410.8623046875,
+            7581.70263671875,
+            8119.6005859375,
+            8288.7841796875,
+            7882.97412109375
+          ]
+        },
+        {
+          "epoch": 20,
+          "steps": 57060,
+          "full_steps_per_epoch": 2853,
+          "legal_frames_per_epoch": 34231,
+          "sample_sha256": "1e5624af8d22e6e0626776c77579974a0001f3f0bd8876ebd6ce2bee5d633033",
+          "lr_groups": [
+            1.0000000000000002e-06,
+            5.000000000000001e-07,
+            1e-05,
+            1e-05
+          ],
+          "seconds_by_rank": [
+            1395.6754635860125,
+            1395.6761039279954,
+            1395.676438859009,
+            1395.6758036399988,
+            1395.6753896989976,
+            1395.6763098189986
+          ],
+          "peak_allocated_mib_by_rank": [
+            7715.46240234375,
+            7989.84423828125,
+            7882.306640625,
+            7377.2890625,
+            7411.7783203125,
+            7947.88037109375
+          ],
+          "checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+          "checkpoint_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+          "reload_max_abs_diff": 0
+        }
+      ],
+      "probe_steps": 0,
+      "finished_at": "2026-12-04T02:15:45.531729+08:00"
+    },
+    "verified_rank_records": [
+      {
+        "rank": 0,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank0.jsonl",
+        "sha256": "6f8df57032c4140b1a4b8bddae578f4d69c3d7162c457f04e2e157d5fe4b5acc"
+      },
+      {
+        "rank": 1,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank1.jsonl",
+        "sha256": "bb90ccfcc58d0503799a500fa6dad7b083e48791b0fbd63020668f1fc8a12ba7"
+      },
+      {
+        "rank": 2,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank2.jsonl",
+        "sha256": "b2e2e183710ceebfe710eff5d023d7796dbd3dede9ef4ef6bfb7383f36c49fe1"
+      },
+      {
+        "rank": 3,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank3.jsonl",
+        "sha256": "ac0ad8cbe58b23cf255c8e5accb594771fc4d531160824dd01f5ad6c467b0ecf"
+      },
+      {
+        "rank": 4,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank4.jsonl",
+        "sha256": "fd22109b54cfd9a0c6d0baf2fd040f06f63c6bb107f811fb7e8a0617f06bfd45"
+      },
+      {
+        "rank": 5,
+        "rows": 57060,
+        "path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/rank5.jsonl",
+        "sha256": "8d4114c502ee891279e16bec43cea93881903af9b3161a822c8c351e230a16e2"
+      }
+    ]
+  },
+  "eval_lock": {
+    "locked_at": "2026-12-04T02:15:54.635015+08:00",
+    "runtime_lock_sha256": "5e805fd844fc63d8113ef84838168befb3d6cff872e0444e57f39e9a0c244fef",
+    "metric_policy": {
+      "score_threshold": 0.3,
+      "score_activation": "sigmoid",
+      "max_image_short_side": 800,
+      "max_image_long_side": 1440,
+      "assignment": "TrackEval HOTA on independent one-frame sequences after native pedestrian preprocessing",
+      "report_metric_percent": "DetA DetRe DetPr LocA mean over native 19 IoU alphas, from pooled counts",
+      "tp_fp_fn_iou": 0.5,
+      "ap": "unavailable from the pinned MOTIP evaluation path",
+      "sequence_frames_evaluated_once_per_condition": true
+    },
+    "commands": [
+      [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+        "s17_c_coco_dev8_v1",
+        "DETR_COCO_INIT"
+      ],
+      [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+        "s17_c_train32_dev8_v1",
+        "DETR_TRAIN32_CLEAN"
+      ]
+    ],
+    "training_checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+    "training_checkpoint_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+    "source_sha256": {
+      "scripts/run_s17_eval.py": "fd6e4a951156ec88d7fdfae40ad2b0dd0d63ef7f7c292893ca887f5e93ef4aac",
+      "scripts/export_s17.py": "72e6e69787bbe35e28765287eb135d63b64ae4dcff17267118258a9bcc88b1ca"
+    }
+  },
+  "eval_summaries": [
+    {
+      "status": "COMPLETED",
+      "condition": "DETR_COCO_INIT",
+      "run_id": "s17_c_coco_dev8_v1",
+      "frames": 7565,
+      "gt_read_by_inference": false,
+      "checkpoint_sha256": "64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98",
+      "trainable_params": 40488480,
+      "peak_allocated_mib": 589.60791015625,
+      "finished_at": "2026-12-04T02:21:09.174750+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 12359,
+          "synchronized_detector_forward_seconds": 41.56186523003271,
+          "sequence_elapsed_seconds": 48.816197710999404,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0012.txt",
+          "sha256": "a63099980df9b460fa8cd4141d0f3e5802d27b8dcdb8b9e1d79cbbe7c871e4f0"
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "detections_before_trackeval_preprocess": 12649,
+          "synchronized_detector_forward_seconds": 20.002925782158854,
+          "sequence_elapsed_seconds": 23.729312786002993,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0020.txt",
+          "sha256": "1c8b5c15e807e9a1b4da74c6f0a9c3025c5a60308a57efc4ddfe0725835da1b7"
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "detections_before_trackeval_preprocess": 4607,
+          "synchronized_detector_forward_seconds": 26.62864124911721,
+          "sequence_elapsed_seconds": 31.352941055010888,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0024.txt",
+          "sha256": "57e9ebbd04316a3f8be297d3c582692a5b5694113e6f7eab88eda741c7f050a4"
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "detections_before_trackeval_preprocess": 6849,
+          "synchronized_detector_forward_seconds": 27.58353055585758,
+          "sequence_elapsed_seconds": 32.47246308698959,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0033.txt",
+          "sha256": "99ff696f8c39621df999dca709a3860ef3268df444e0d2355d87c52a33ace45a"
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 8213,
+          "synchronized_detector_forward_seconds": 41.33242320494901,
+          "sequence_elapsed_seconds": 48.49604393800837,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0037.txt",
+          "sha256": "bf4f98d69683948d2ebb6cdccae81f094f829584122ad1f3d5d17f1958dbe9ac"
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 14099,
+          "synchronized_detector_forward_seconds": 41.24704077816568,
+          "sequence_elapsed_seconds": 49.641926026000874,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0044.txt",
+          "sha256": "18056b11dab8dd840d18a20fc167d2c1a53c25a959333f11428260c6ddb26476"
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "detections_before_trackeval_preprocess": 6352,
+          "synchronized_detector_forward_seconds": 42.0247196827404,
+          "sequence_elapsed_seconds": 48.94578093699238,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0053.txt",
+          "sha256": "09c3a52bf9bc4b52e0b5629b863841685d07a86985cef129713c2958c37e0f98"
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "detections_before_trackeval_preprocess": 9274,
+          "synchronized_detector_forward_seconds": 20.837426710757427,
+          "sequence_elapsed_seconds": 25.388456483007758,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_coco_dev8_v1/detections/dancetrack0086.txt",
+          "sha256": "70592eb90f40fe82e38368944ef1a4f8d0f22a69dd8eae4ad978908f77d47c38"
+        }
+      }
+    },
+    {
+      "status": "COMPLETED",
+      "condition": "DETR_TRAIN32_CLEAN",
+      "run_id": "s17_c_train32_dev8_v1",
+      "frames": 7565,
+      "gt_read_by_inference": false,
+      "checkpoint_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+      "trainable_params": 40488480,
+      "peak_allocated_mib": 589.60791015625,
+      "finished_at": "2026-12-04T02:26:27.778480+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 11815,
+          "synchronized_detector_forward_seconds": 41.52017552169855,
+          "sequence_elapsed_seconds": 48.83272858300188,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0012.txt",
+          "sha256": "d8ef3e8f9c4f285c6db66179e833de9ba35ebb36437490aedb48b59dfc6c708d"
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "detections_before_trackeval_preprocess": 15898,
+          "synchronized_detector_forward_seconds": 19.957175363248098,
+          "sequence_elapsed_seconds": 23.67516174199409,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0020.txt",
+          "sha256": "e3763ffc56a8390541315f154f21d9b14bdbecb64193b5e9fcfd2202b6f3cec1"
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "detections_before_trackeval_preprocess": 4531,
+          "synchronized_detector_forward_seconds": 26.701790977094788,
+          "sequence_elapsed_seconds": 31.405411201005336,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0024.txt",
+          "sha256": "cdc0b15ac365d9073c32f66e8815ac085ace71d822c8652bdbc0ccbe3433f093"
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "detections_before_trackeval_preprocess": 6314,
+          "synchronized_detector_forward_seconds": 27.675676689876127,
+          "sequence_elapsed_seconds": 32.68411142300465,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0033.txt",
+          "sha256": "c4ebdb850c0abbb916a2710b462294a93552a95486864080b22d8bf70832d402"
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 8407,
+          "synchronized_detector_forward_seconds": 41.468981409911066,
+          "sequence_elapsed_seconds": 48.809907426999416,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0037.txt",
+          "sha256": "4742bf8e43de24cb718720c49a10fae2e990fc295d8121a18c4d4339adb05eb3"
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "detections_before_trackeval_preprocess": 14316,
+          "synchronized_detector_forward_seconds": 41.065867153185536,
+          "sequence_elapsed_seconds": 48.19110065700079,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0044.txt",
+          "sha256": "2ecc1586b2da976959807fd50b41de488a1edd80b6ec6dcf4d2a1bf5d25bd8d6"
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "detections_before_trackeval_preprocess": 6040,
+          "synchronized_detector_forward_seconds": 42.0512234448106,
+          "sequence_elapsed_seconds": 49.46620415500365,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0053.txt",
+          "sha256": "9e7f93a0af1de60166416e284a1f919604938fcf5dd5da31ba6b1af6aac6dbe7"
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "detections_before_trackeval_preprocess": 8260,
+          "synchronized_detector_forward_seconds": 20.74995310616214,
+          "sequence_elapsed_seconds": 25.602971746004187,
+          "artifact_path": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_c_train32_dev8_v1/detections/dancetrack0086.txt",
+          "sha256": "920cb64d7fe62f5a59f298a464c11ffe1bd03e194af3eb1af79867afcfdc0486"
+        }
+      }
+    }
+  ],
+  "eval_guards": [
+    {
+      "run_id": "s17_c_coco_dev8_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+        "s17_c_coco_dev8_v1",
+        "DETR_COCO_INIT"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-04T02:15:54.638037+08:00",
+      "physical_gpus": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "source_hashes": {
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py": "fd6e4a951156ec88d7fdfae40ad2b0dd0d63ef7f7c292893ca887f5e93ef4aac"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-04T02:21:13.298669+08:00",
+      "elapsed_seconds": 318.66066998100723,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s17_c_train32_dev8_v1",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py",
+        "s17_c_train32_dev8_v1",
+        "DETR_TRAIN32_CLEAN"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "started_at": "2026-12-04T02:21:13.305565+08:00",
+      "physical_gpus": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "source_hashes": {
+        "/home/imc/yzy/MOT/scripts/run_s17_eval.py": "fd6e4a951156ec88d7fdfae40ad2b0dd0d63ef7f7c292893ca887f5e93ef4aac"
+      },
+      "status": "COMPLETED",
+      "reason": null,
+      "ended_at": "2026-12-04T02:26:32.117620+08:00",
+      "elapsed_seconds": 318.8120750399976,
+      "exit_code": 0
+    }
+  ],
+  "ledger": {
+    "gpu_seconds": 165803.37334964093,
+    "gpu_hours": 46.05649259712248,
+    "checked_at": "2026-12-04T02:26:32.118947+08:00",
+    "storage": {
+      "used_bytes": 2031543886,
+      "free_bytes": 1396539576320
+    }
+  },
+  "omissions": {
+    "AP/AP50": "No COCO evaluator in pinned MOTIP path",
+    "cases.jsonl": "No identity mechanism claims",
+    "intermediate_dev8": "Only the final checkpoint is eligible"
+  }
+}

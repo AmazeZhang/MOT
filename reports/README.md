@@ -57,3 +57,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - `feasibility/s06_component_selector_seed13_20261123/`：seed 13 前置特征仪表在空 tracker 边界两次工程失败；按冻结的一次修复上限停止。未训练、未评测、无科学结论，所有 GPU 均未使用。
 - `feasibility/s06_component_selector_seed13_retry3_20261124/`：经透明 retry 完成 seed 13 七条件自然闭环；冻结 Context+risk 主门仅过 2/8，决定 `STOP_S06_NO_SEEDS_37_73`。Context-no-risk 有单 seed 描述性正结果，但不替换主门；报告含完整精度逐视频表、曲线、checkpoint、案例、偏离和独立审计。
 - `diagnostics/s07_s06_checkpoint_postmortem_20261124/`：CPU-only 读取 S06 全部 12 个 checkpoint，在固定 train18/internal-dev6 上复算 g/h、排序和拒绝。后期模型降低标量 MSE，但 Context epoch30 的 internal-dev6 决策不胜 always-M；结果后 action-type 常数 MSE 更低。保留案例 attempt1 无效谱系、权威 attempt2、分母偏差和同家族暂定 WARN 审计；不授权新性能实验。
+
+- S17 检测底座 `FOUNDATION_GATE_NOT_MET`。DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8，距离绝对门槛 72.000 差 4.781 点。已停在 Stage E 并归档候选权重。[报告](baselines/s17_clean_detr_foundation_20261203/README.md) · [服务器交接](../docs/a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md)

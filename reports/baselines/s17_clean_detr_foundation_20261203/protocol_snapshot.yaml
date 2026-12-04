@@ -1,0 +1,150 @@
+protocol_id: s17_clean_detr_foundation_20261203
+version: 1
+created_on: '2026-12-03'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S17_CLEAN_DETR_FOUNDATION_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/baselines/s17_clean_detr_foundation_20261203
+claim_level: BASELINE_INFRASTRUCTURE_ONLY_NO_METHOD_INNOVATION_CLAIM
+
+purpose: >
+  Train one leakage-free Deformable-DETR detector strictly on motion_train32 from the
+  official COCO-only initialization, eliminating the severe underfitting observed in S16 c_v3
+  (DetA ~64 under 4/30-frame joint backprop for 3 epochs) so future S18 tracking and Route A
+  attribution experiments run on a healthy, shared, dev8-clean detector foundation.
+
+predecessor:
+  report: reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md
+  audit: reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md
+  server_return: docs/a2a/S16_STAGE_C_V3_SERVER_RETURN_20261203.md
+  finding_motivating_s17: >
+    S16 c_v3 ran both arms from COCO-only DETR for 3 epochs with upstream DETR_NUM_TRAIN_FRAMES=4
+    out of 30-frame clips, leaving baseline DetA at 63.938 (AssA 27.381, HOTA 41.553) and holding
+    promotion due to training-context audit FAIL. Before testing clean tracking or Route A on
+    normal trajectories, a shared train32-only DanceTrack detector must be established cleanly.
+
+upstream:
+  motip_repository: https://github.com/MCG-NJU/MOTIP
+  motip_commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  upstream_pretrain_config: configs/pretrain_r50_deformable_detr_dancetrack.yaml
+  local_checkout_expected: /media/imc/data/mot-data/third_party/MOTIP
+  env_expected: /media/imc/data/mot-data/envs/s01-motip
+  init_ckpt_expected: /media/imc/data/mot-data/weights/motip/r50_deformable_detr_coco.pth
+  init_ckpt_sha256: 64865b1d03d5f421eb12d243917e72c003467b630434c0ae79d256309f2dba98
+  forbidden_init_ckpts:
+    - r50_deformable_detr_coco_dancetrack.pth
+    - r50_deformable_detr_motip_dancetrack.pth
+  forbidden_reason: pretrained_on_official_dancetrack_train_which_contains_dev8
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_overlap_required: true
+  dev8_prior_exposure_disclosure: previously_inspected_in_s10_through_s16_used_here_for_read_only_detection_gate
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  map_and_idle_check_before_and_after_every_gpu_attempt: true
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+training_and_schedule_policy:
+  seed: 13
+  conditions_in_eval:
+    - condition: DETR_COCO_INIT
+      role: zero_finetune_starting_detector_baseline
+      ckpt: init_ckpt_expected
+      training_steps: 0
+    - condition: DETR_TRAIN32_CLEAN
+      role: train32_only_dancetrack_adapted_shared_detector_foundation
+      training_split: motion_train
+      world_size: 6
+      checkpoint_selection: final_epoch_exact_no_dev8_selection
+  schedule_resolution_in_stage_a:
+    mode: inspect_upstream_pretrain_config_and_run_6gpu_100step_probe
+    candidate_epoch_ladder_descending: [upstream_default, 15, 12, 10]
+    selection_rule: >
+      Choose the largest epoch count from candidate_epoch_ladder_descending whose
+      projected 6-GPU training + eval wall time <= 16.0 hours AND GPU hours <= 96.0 GPUh.
+      Scale LR milestones proportionally (~75%-80% progress if shortened from upstream default),
+      lock resolved epochs, steps/epoch, global sample exposure, LR, and milestones in
+      runtime_lock.json before launching Stage B.
+    hard_stop_if_even_10_epochs_exceeds: {wall_hours: 20.0, gpu_hours: 120.0}
+  per_rank_logging_required: true
+  zero_nonfinite_steps_required: true
+
+stages:
+  A_source_and_runtime_lock:
+    actions:
+      - audit_upstream_pretrain_config_and_training_entry_in_MOTIP_ffc0e905
+      - verify_coco_weight_sha256_and_train32_dev8_disjointness
+      - run_6gpu_10step_bounded_smoke_recording_per_rank_loss_grad_and_zero_gpu_errors
+      - run_6gpu_100step_pretrain_probe_and_freeze_runtime_lock_json_under_epoch_ladder
+    gate: zero_gpu_errors_finite_steps_and_runtime_lock_within_budget
+  B_train32_detector_foundation:
+    actions:
+      - train_DETR_TRAIN32_CLEAN_on_6gpus_for_locked_epochs
+      - verify_final_checkpoint_sha256_and_zero_abs_diff_cpu_reload
+    gate: 100pct_steps_finite_zero_gpu_errors_final_ckpt_saved
+  C_dev8_detection_eval:
+    actions:
+      - evaluate_DETR_COCO_INIT_and_DETR_TRAIN32_CLEAN_once_on_dev8_8seqs_7565frames
+      - compute_detection_DetA_DetRe_DetPr_LocA_TP_FP_FN_at_upstream_DET_THRESH
+      - also_record_COCO_AP_and_AP50_if_upstream_evaluator_provides_it
+      - record_detector_latency_ms_per_frame_on_physical_GPU1
+    gate: complete_2x8_16_per_sequence_rows_zero_gt_in_forward
+  D_and_E_report_and_handoff:
+    actions:
+      - export_report_bundle_under_reports_baselines_s17_clean_detr_foundation_20261203
+      - verify_checks_json_and_artifact_hashes
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_always_stop_before_any_s18_tracking_run
+
+evaluation_and_gates:
+  primary_metrics: [DetA, DetRe, DetPr, LocA]
+  secondary_metrics: [TP, FP, FN, COCO_AP, COCO_AP50, ms_per_frame, trainable_params]
+  stratum_breakdown_required:
+    crowd_three_seqs: [dancetrack0012, dancetrack0020, dancetrack0044]
+    other_five_seqs: remaining_five_dev8_sequences
+  foundation_ready_gate_for_s18:
+    description: >
+      Proceed to design S18 clean tracking and Route A only if DETR_TRAIN32_CLEAN cleanly
+      upgrades dev8 detection quality over both COCO-only init and S16 c_v3 baseline DetA (63.938).
+    delta_deta_over_coco_init_min: 8.0
+    deta_at_upstream_det_thresh_min: 72.0
+    per_sequence_deta_wins_min: 7
+    zero_dev8_training_overlap: true
+
+budgets:
+  wall_hours_target_max: 16.0
+  gpu_hours_target_max: 96.0
+  hard_stop_wall_hours_max: 20.0
+  hard_stop_gpu_hours_max: 120.0
+  extra_storage_gib_max: 25
+  minimum_remaining_free_gib: 50
+  targeted_compatibility_repairs_per_blocker_max: 2
+
+not_in_scope:
+  - physical_gpu0_or_gpu5_cuda_use
+  - training_with_dev8_or_val25_images
+  - motip_tracking_training_or_s18_arms
+  - dev8_threshold_tuning
+  - automatic_git_commit_or_push

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "coverage": {
+    "aggregate_rows": 2,
+    "per_sequence_rows": 16,
+    "frames_per_eval": 7565,
+    "learning_curve_rows": 1773
+  },
+  "rank_records": 342360,
+  "csv_vs_source": "EXACT",
+  "trackeval_count_formulas": "PASS",
+  "gpu_preflight_postflight": "PASS",
+  "inference_gt": "DISABLED",
+  "independent_reproduction": "NOT_RUN",
+  "handoff_verification": {
+    "status": "PASS",
+    "metric_fields_exact": 162,
+    "trackeval_array_groups": 22,
+    "iou_thresholds": 19,
+    "rank_log_hashes": 6,
+    "source_snapshot_files": 6,
+    "verified_evidence_precheck_values": 22,
+    "scope": "Read-only verification of preserved outputs and source; no training, inference or TrackEval rerun."
+  },
+  "semantic_integrity_audit": {
+    "status": "WARN",
+    "acceptance_status": "provisional",
+    "artifact_id": "integrity_audit_json"
+  }
+}

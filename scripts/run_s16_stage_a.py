@@ -196,8 +196,8 @@ def validate_gpu_mapping_and_idle() -> dict[str, Any]:
     return {"proc_inventory": proc_rows, "allowed_gpu_status": allowed, "compute_apps": apps}
 
 
-def command_preflight(run_id: str, selected_physical_gpus: list[int]) -> None:
-    preflight_path = RUN_ROOT / "preflights" / f"{run_id}.before.json"
+def command_preflight(run_id: str, selected_physical_gpus: list[int], run_root: Path = RUN_ROOT) -> None:
+    preflight_path = run_root / "preflights" / f"{run_id}.before.json"
     if preflight_path.exists():
         raise FileExistsError(preflight_path)
     if not selected_physical_gpus or any(index not in PHYSICAL_GPUS for index in selected_physical_gpus):
@@ -229,9 +229,9 @@ def command_preflight(run_id: str, selected_physical_gpus: list[int]) -> None:
     print(json.dumps({"run_id": run_id, "status": "PASS", "preflight": str(preflight_path), "physical_gpus": selected_physical_gpus}))
 
 
-def command_postflight(run_id: str) -> None:
-    preflight_path = RUN_ROOT / "preflights" / f"{run_id}.before.json"
-    postflight_path = RUN_ROOT / "preflights" / f"{run_id}.after.json"
+def command_postflight(run_id: str, run_root: Path = RUN_ROOT) -> None:
+    preflight_path = run_root / "preflights" / f"{run_id}.before.json"
+    postflight_path = run_root / "preflights" / f"{run_id}.after.json"
     if not preflight_path.exists():
         raise FileNotFoundError(preflight_path)
     if postflight_path.exists():
