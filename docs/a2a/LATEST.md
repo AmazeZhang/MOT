@@ -1,10 +1,15 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前交接 · S17 检测底座（Stage E 已完成）
+## 当前任务 · S18 温启动洁净追踪对照 + 阈值补充诊断 (`DESIGN_READY_NOT_RUN`)
 
-2026-12-04 02:27（北京时间），S17 完成 Stage E，判定 `FOUNDATION_GATE_NOT_MET`。DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8，距 72.000 的绝对门槛差 4.781 个百分点。拥挤三段末轮 DetA 57.544，其余五段 82.407。[服务器交接](S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [权威报告](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md)
+更新至 2026-12-04（研究端审阅 S17 报告并立项 **S18**）。
+- **核心指令：** 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡仅用 **GPU1**）。按 **[S18 服务器任务书](S18_CLEAN_WARM_MOTIP_MEMORY_TASK.md)** 与 **[S18 冻结协议](../../manifests/protocols/s18_clean_warm_motip_memory_20261204.yaml)** 顺序执行：**① Stage A1（~5 分钟，GPU1 零训练）** 扫 `S17 epoch20.pth`（SHA256 `8438540dd3...cd6e`）在 `dev8` 五档阈值 `{0.15, 0.20, 0.25, 0.30, 0.40}` 下的 `0020/0044` 漏检与误检分布 → **② Stage A2（~2 分钟）** 确认删除 `S16 c_v3` 中未写进协议的 `unknown_features += mixture @ memory`（`softmax(-distance/0.02)`）硬混入、对齐“原生 clip GT 匹配槽位 + 纯因果预测上下文属性 + 零 GT 推理”边界，通过 6 卡 20-step 逐 rank 有限性/等价/梯度门禁 → **③ Stage B–E** 从同一洁净 `S17 epoch20.pth` 起步，对称 3 epochs（`16,653` 步/臂，`milestones=[2]`, `DETR_NUM_TRAIN_FRAMES=4`）训 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** → `dev8` 单次闭环（`object-max@0.20`）+ 附带 CPU `Route A` 差异率预检 → 导出至 `reports/feasibility/s18_clean_warm_motip_memory_20261204/` 并**严格停在 Stage E**（不开启 `Route A` 训练、多种子或自动 `commit/push`）。
 
-末轮权重归档为候选检测基线。下一步由研究端审阅拥挤三段已有的召回与误检证据，再决定底座路线。S18 尚未启动。
+---
+
+## 前序阶段 · S17 检测底座 (`FOUNDATION_GATE_NOT_MET` / 归档候选底座)
+
+2026-12-04 02:27（北京时间），S17 完成 Stage A–E 并停止（`7.840h / 46.056 GPUh`，审计 `WARN` 无 `FAIL`，物理 GPU `1,2,3,4,6,7` 零报错）。`motion_train32` 20 epochs 单帧微调使 `dev8 DetA` 55.893 → 67.219（+11.326 点，8/8 胜出；非拥挤五段达 82.407、`0012` 达 74.860），距绝对门 72.000 差 4.781 点（全部由未见过的极端密集 `0020=53.405` 与 `0044=49.943` 拉低）。原判定维持 `FOUNDATION_GATE_NOT_MET`，其末轮权重 `epoch20.pth` 作为 **S18** 共享检测起点启用，不改写 S17 判定。[服务器交接](S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [权威报告](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md) · [完整性审计](../../reports/baselines/s17_clean_detr_foundation_20261203/EXPERIMENT_AUDIT.md)
 
 ---
 

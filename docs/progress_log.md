@@ -1480,3 +1480,11 @@
 - 已完成 20 epoch、57,060 步。Stage B 校验 342,360 条有限的逐 rank 记录和末轮权重 CPU 零差重载。两组 GPU1 单次评测各完成 8 段、7,565 帧。GPU0 与 GPU5 全程排除。Stage A 至 E 实测 7.840 小时、46.056 GPUh，2026-12-04 02:27（北京时间）停止。
 - DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8。DetA 距冻结绝对门 72.000 差 4.781 点，判定 `FOUNDATION_GATE_NOT_MET`。拥挤三段的末轮 DetA 为 57.544，其余五段为 82.407。[权威报告](../reports/baselines/s17_clean_detr_foundation_20261203/README.md)
 - 交接前以现有源产物复核 162 个全精度导出字段、22 个阈值统计组、产物哈希及源码快照。末轮权重归档为候选检测基线。下一步由研究端检查已有拥挤场景误差并审定底座路线。未启动 S18 或其他 GPU 作业，未提交、未推送。[服务器交接](a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md)
+
+## 2026-12-04 · S17 检测底座复核与 S18 温启动纯净追踪对照立项
+
+- **S17 复核结果（保留 `FOUNDATION_GATE_NOT_MET`，启用为 S18 共用温启动起点）：** 拉取 `08830ec` 并复算 `S17` `aggregate_metrics.csv`、`per_sequence_metrics.csv` 与 `learning_curves.csv`：20 epochs `ONLY_DETR=True` 训练平滑收敛（第 15 epoch 后 `lr` 降至 `1e-6`，末段 loss 约 `1.68~1.82`），`dev8 DetA` 由 `55.893132` 提至 `67.219162`（`+11.326030`，8/8 胜出、`FP 13737->6682`、`FN 20434->12200`）；非拥挤五段达 `82.407`（`0037=89.181 / 0024=88.558 / 0053=88.201 / 0033=83.779`）且 `0012` 达 `74.860`，仅因未在训练中见过的极端密集 `0020`（`53.405`、`FN=5801`）与 `0044`（`49.943`、`FP=4032`、`FN=3105`）拉低总盘至 `67.219 < 72.0`。维持 S17 判定不变，同时因 `epoch20.pth`（SHA256 `8438540dd3...cd6e`）已消除 COCO 欠收敛且审计仅 `WARN` 无 `FAIL`，决定采用其作为 **S18** 共用洁净底座起点。
+- **立项 S18（[任务书](a2a/S18_CLEAN_WARM_MOTIP_MEMORY_TASK.md) / [协议](../manifests/protocols/s18_clean_warm_motip_memory_20261204.yaml) / [LATEST](a2a/LATEST.md)）：**
+  1. **Stage A1（~5 分钟零训练补充检查）：** 物理 GPU1 单次前向扫描 `S17 epoch20.pth` 在 `{0.15, 0.20, 0.25, 0.30, 0.40}` 下 `0020/0044` 与全 `dev8` 的召回/误检分布；
+  2. **Stage A2–E（修正合规 + 温启动 3 epochs 对称主对照）：** 从同一 `S17 epoch20.pth` 起步，**彻底删除 `S16 c_v3` 中未写进协议的 `unknown_features += mixture @ memory`（`softmax(-distance/0.02)`）空间混入**并对齐 MOTIP 原生训练槽位语义条款，经短测门禁后自动在物理 GPU `1,2,3,4,6,7`（严格禁用 GPU0 与 GPU5）对称训练 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** 各 3 epochs（`16,653` 步/臂，`milestones=[2]`, `DETR_NUM_TRAIN_FRAMES=4`）→ `dev8` 单次 `object-max@0.20` 闭环评测 → 附带 CPU `Route A` 冲突差异率预检与报告导出后停在 Stage E（预算上限 `Stage A1 <= 0.5 GPUh`、`A2–E <= 24h / 144 GPUh`）。
+- **范围与限制：** 本轮未执行新 GPU 作业，尚未提交/推送。
