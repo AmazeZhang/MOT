@@ -1,9 +1,10 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前任务 · S18 温启动洁净追踪对照 + 阈值补充诊断 (`DESIGN_READY_NOT_RUN`)
+## 当前交接 · S18 温启动洁净追踪（Stage E 已完成）
 
-更新至 2026-12-04（研究端审阅 S17 报告并立项 **S18**）。
-- **核心指令：** 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡仅用 **GPU1**）。按 **[S18 服务器任务书](S18_CLEAN_WARM_MOTIP_MEMORY_TASK.md)** 与 **[S18 冻结协议](../../manifests/protocols/s18_clean_warm_motip_memory_20261204.yaml)** 顺序执行：**① Stage A1（~5 分钟，GPU1 零训练）** 扫 `S17 epoch20.pth`（SHA256 `8438540dd3...cd6e`）在 `dev8` 五档阈值 `{0.15, 0.20, 0.25, 0.30, 0.40}` 下的 `0020/0044` 漏检与误检分布 → **② Stage A2（~2 分钟）** 确认删除 `S16 c_v3` 中未写进协议的 `unknown_features += mixture @ memory`（`softmax(-distance/0.02)`）硬混入、对齐“原生 clip GT 匹配槽位 + 纯因果预测上下文属性 + 零 GT 推理”边界，通过 6 卡 20-step 逐 rank 有限性/等价/梯度门禁 → **③ Stage B–E** 从同一洁净 `S17 epoch20.pth` 起步，对称 3 epochs（`16,653` 步/臂，`milestones=[2]`, `DETR_NUM_TRAIN_FRAMES=4`）训 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** → `dev8` 单次闭环（`object-max@0.20`）+ 附带 CPU `Route A` 差异率预检 → 导出至 `reports/feasibility/s18_clean_warm_motip_memory_20261204/` 并**严格停在 Stage E**（不开启 `Route A` 训练、多种子或自动 `commit/push`）。
+2026-12-05 05:00（北京时间）完成 Stage E。五项数值门均达到。HOTA 40.192 → 47.347（+7.154），AssA +9.121，IDF1 +8.057，逐视频 HOTA 胜出 8/8，拥挤三段 IDSW 下降 25.36%。[权威报告](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md)
+
+后续晋级待研究端裁决。原生温启动基线 HOTA 40.192，低于 S16 C v3 历史基线 41.553，`0020` 的 AssA 下降 1.504 点。接手时先复核现有温启动基线和拥挤序列的错误证据。Route A 只完成 CPU 输入差异率预检。同模型家族暂定审计为 `WARN`。[诊断](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/diagnostics.json) · [审计](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md)
 
 ---
 

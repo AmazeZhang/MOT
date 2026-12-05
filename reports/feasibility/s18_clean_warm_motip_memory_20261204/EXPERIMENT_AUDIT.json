@@ -1,0 +1,73 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "reason_code": "bounded_scope_missing_infonce_skip_counts_and_score_distributions",
+  "summary": "Official single-seed package comparison and five internal numerical gates verified. Promotion remains held for foundation and crowd review.",
+  "generated_at": "2026-12-05T10:58:25+08:00",
+  "date": "2026-12-05",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "ultra",
+  "reviewer_family": "openai",
+  "executor_family": "openai",
+  "agent_id": "/root/s18_integrity",
+  "auditor": "gpt-6.2-sol-ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-05_run01/001-s18-integrity-review.response.md",
+  "trace_location": "ignored_local",
+  "audited_input_hashes": {
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/aggregate_metrics.csv": "sha256:5866278df0aa665fd125242468a95037b7143178e53c673b9486720858b73e95",
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/per_sequence_metrics.csv": "sha256:228aa3ae4561edb9e493a56ca0f45de08f39fc07e7803df2b7036e1cd524fd5c",
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/diagnostics.json": "sha256:75a54112b37f9af82e76c7b5bd73057384a650b2d04cb75877fd76ad95427c32",
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/run_manifest.json": "sha256:f131f6b3604779c0ec2a63d0756c4cbd15203a372d6b7062dba377e979caee88",
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/protocol_snapshot.yaml": "sha256:750db233961eda1e754e027cdd240e8c210a1fabe7024d62ad71a6bb8e79c1c9",
+    "reports/feasibility/s18_clean_warm_motip_memory_20261204/stage_a_det_threshold_sweep.csv": "sha256:0e6daea152551b39488834caf28b5f2c1f026ce1c7a61edc49691d850c629644",
+    "/media/imc/data/mot-data/runs/s18_clean_warm_motip_memory_20261204/official_dev8/summary.json": "sha256:bf068b2f34ddd8a6b16117198722fd3129d922a65f5d4ad92d51d7acd36453dd",
+    "/media/imc/data/mot-data/runs/s18_clean_warm_motip_memory_20261204/runtime_lock.json": "sha256:bced7a217ade48a670e2ff4bb91836e65b48b4aa7e75c17030c7eefc857ae34a",
+    "/media/imc/data/mot-data/runs/s18_clean_warm_motip_memory_20261204/training_verification.json": "sha256:7c5d1c787fab595f77868a2f6ca9011c7a616019689a4965bb6e7106644b4c0f",
+    "/media/imc/data/mot-data/runs/s18_clean_warm_motip_memory_20261204/pipeline_result.json": "sha256:fda17041c5d28e7fed11c924099bad95bb11ca1b1aeb063b3986efbb5b3d53e6"
+  },
+  "audited_input_hash_note": "run_manifest.json hash is the pre-review automated export. Metrics, protocol and server evidence were retained.",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Training uses protocol-permitted native GT slots and prediction-only memory attributes. Online dev8 inference loads no GT."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Native scores and fixed thresholds. Standard TrackEval units."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "162 source metric fields, 18 source hashes, 199836 training records, final checkpoint SHA and CPU reloads, and all GPU guard pairs reconcile."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Both official closed loops, CLEAR taxonomy, A1 sweep and CPU Route A precheck executed."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "One seed and reused dev8; only accepted InfoNCE anchors logged, no post-finetune score distributions, dependency versions observed during execution."
+    },
+    "eval_type": "real_gt_closed_loop_real_gt_detector_diagnostic_and_input_only_route_precheck"
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "impact": "needs_qualifier",
+      "scope": "Five numeric gates on the fixed seed-13 S18 package comparison"
+    },
+    {
+      "id": "C2",
+      "impact": "unsupported",
+      "scope": "Warm baseline improved over S16 historical reference or stronger calibrated historical baseline"
+    },
+    {
+      "id": "C3",
+      "impact": "unsupported",
+      "scope": "Component attribution and Route A decision gains"
+    }
+  ]
+}

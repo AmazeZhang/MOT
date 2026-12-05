@@ -1,0 +1,525 @@
+{
+  "stage_a1": {
+    "status": "COMPLETED",
+    "prediction_run_id": "s18_a1_det_sweep_v1",
+    "seconds_gpu1": 321.6299344940053,
+    "gt_role": "offline TrackEval MOT pedestrian preprocessing and framewise scoring",
+    "covered_sequences": 8,
+    "frames": 7565,
+    "rows": 55,
+    "diagnostics_iou": 0.5,
+    "target_sequence_score_bands": {
+      "dancetrack0020": {
+        "fn_at_030": 5801,
+        "fn_outcomes_at_015": {
+          "matched_to_low_score_at_015": 886,
+          "matched_to_high_score_after_assignment_changed": 117,
+          "still_unmatched_at_015": 4798
+        },
+        "fp_at_030": 1525,
+        "fp_at_030_by_score": {
+          "gt_030_le_040": 348,
+          "gt_040": 1177
+        }
+      },
+      "dancetrack0044": {
+        "fn_at_030": 3105,
+        "fn_outcomes_at_015": {
+          "matched_to_low_score_at_015": 831,
+          "matched_to_high_score_after_assignment_changed": 66,
+          "still_unmatched_at_015": 2208
+        },
+        "fp_at_030": 4032,
+        "fp_at_030_by_score": {
+          "gt_030_le_040": 1103,
+          "gt_040": 2929
+        }
+      }
+    },
+    "stage_c_score_threshold": 0.3,
+    "stage_c_newborn_threshold": 0.6,
+    "used_for_threshold_selection": false
+  },
+  "stage_d_clear": {
+    "gt_role": "TrackEval preprocessing and post-inference CLEAR replay only",
+    "newborn_definition": "official IDSW after at least one unmatched frame, to a tracker ID first seen on the switch frame",
+    "case_strata_counts": {
+      "base_only": 3825,
+      "tier1_only": 2416,
+      "both": 1084
+    },
+    "comparison_scope": "event presence at same GT/frame in independent rollouts, not same-state causal change",
+    "metric_units": {
+      "video_metrics": "TrackEval points 0–100",
+      "IDSW": "events",
+      "newborn_splits_after_gap": "events"
+    },
+    "per_sequence": {
+      "M_BASE_CLEAN": {
+        "dancetrack0012": {
+          "idsw": 406,
+          "idsw_after_gap": 140,
+          "newborn_splits_after_gap": 44,
+          "crowd_neighbor_iou_ge_030": 280,
+          "reacquisitions_after_gap": 274
+        },
+        "dancetrack0020": {
+          "idsw": 1776,
+          "idsw_after_gap": 441,
+          "newborn_splits_after_gap": 253,
+          "crowd_neighbor_iou_ge_030": 1055,
+          "reacquisitions_after_gap": 857
+        },
+        "dancetrack0024": {
+          "idsw": 26,
+          "idsw_after_gap": 10,
+          "newborn_splits_after_gap": 0,
+          "crowd_neighbor_iou_ge_030": 14,
+          "reacquisitions_after_gap": 28
+        },
+        "dancetrack0033": {
+          "idsw": 250,
+          "idsw_after_gap": 41,
+          "newborn_splits_after_gap": 11,
+          "crowd_neighbor_iou_ge_030": 180,
+          "reacquisitions_after_gap": 100
+        },
+        "dancetrack0037": {
+          "idsw": 78,
+          "idsw_after_gap": 23,
+          "newborn_splits_after_gap": 4,
+          "crowd_neighbor_iou_ge_030": 56,
+          "reacquisitions_after_gap": 53
+        },
+        "dancetrack0044": {
+          "idsw": 1871,
+          "idsw_after_gap": 437,
+          "newborn_splits_after_gap": 122,
+          "crowd_neighbor_iou_ge_030": 806,
+          "reacquisitions_after_gap": 923
+        },
+        "dancetrack0053": {
+          "idsw": 68,
+          "idsw_after_gap": 8,
+          "newborn_splits_after_gap": 0,
+          "crowd_neighbor_iou_ge_030": 21,
+          "reacquisitions_after_gap": 63
+        },
+        "dancetrack0086": {
+          "idsw": 434,
+          "idsw_after_gap": 120,
+          "newborn_splits_after_gap": 37,
+          "crowd_neighbor_iou_ge_030": 289,
+          "reacquisitions_after_gap": 310
+        }
+      },
+      "M_OUR_CLEAN": {
+        "dancetrack0012": {
+          "idsw": 213,
+          "idsw_after_gap": 122,
+          "newborn_splits_after_gap": 25,
+          "crowd_neighbor_iou_ge_030": 171,
+          "reacquisitions_after_gap": 272
+        },
+        "dancetrack0020": {
+          "idsw": 1175,
+          "idsw_after_gap": 361,
+          "newborn_splits_after_gap": 162,
+          "crowd_neighbor_iou_ge_030": 680,
+          "reacquisitions_after_gap": 825
+        },
+        "dancetrack0024": {
+          "idsw": 14,
+          "idsw_after_gap": 7,
+          "newborn_splits_after_gap": 0,
+          "crowd_neighbor_iou_ge_030": 10,
+          "reacquisitions_after_gap": 34
+        },
+        "dancetrack0033": {
+          "idsw": 162,
+          "idsw_after_gap": 40,
+          "newborn_splits_after_gap": 9,
+          "crowd_neighbor_iou_ge_030": 139,
+          "reacquisitions_after_gap": 103
+        },
+        "dancetrack0037": {
+          "idsw": 64,
+          "idsw_after_gap": 13,
+          "newborn_splits_after_gap": 2,
+          "crowd_neighbor_iou_ge_030": 46,
+          "reacquisitions_after_gap": 53
+        },
+        "dancetrack0044": {
+          "idsw": 1637,
+          "idsw_after_gap": 429,
+          "newborn_splits_after_gap": 149,
+          "crowd_neighbor_iou_ge_030": 670,
+          "reacquisitions_after_gap": 921
+        },
+        "dancetrack0053": {
+          "idsw": 29,
+          "idsw_after_gap": 8,
+          "newborn_splits_after_gap": 2,
+          "crowd_neighbor_iou_ge_030": 21,
+          "reacquisitions_after_gap": 65
+        },
+        "dancetrack0086": {
+          "idsw": 206,
+          "idsw_after_gap": 96,
+          "newborn_splits_after_gap": 32,
+          "crowd_neighbor_iou_ge_030": 174,
+          "reacquisitions_after_gap": 273
+        }
+      }
+    },
+    "strata": {
+      "crowd_three": {
+        "M_BASE_CLEAN": {
+          "idsw": 4053,
+          "idsw_after_gap": 1018,
+          "newborn_splits_after_gap": 419,
+          "crowd_neighbor_iou_ge_030": 2141,
+          "reacquisitions_after_gap": 2054
+        },
+        "M_OUR_CLEAN": {
+          "idsw": 3025,
+          "idsw_after_gap": 912,
+          "newborn_splits_after_gap": 336,
+          "crowd_neighbor_iou_ge_030": 1521,
+          "reacquisitions_after_gap": 2018
+        }
+      },
+      "other_five": {
+        "M_BASE_CLEAN": {
+          "idsw": 856,
+          "idsw_after_gap": 202,
+          "newborn_splits_after_gap": 52,
+          "crowd_neighbor_iou_ge_030": 560,
+          "reacquisitions_after_gap": 554
+        },
+        "M_OUR_CLEAN": {
+          "idsw": 475,
+          "idsw_after_gap": 164,
+          "newborn_splits_after_gap": 45,
+          "crowd_neighbor_iou_ge_030": 390,
+          "reacquisitions_after_gap": 528
+        }
+      }
+    }
+  },
+  "route_a_precheck": {
+    "status": "COMPLETED",
+    "tolerance": 1e-06,
+    "conflict": "Maximum predicted box IoU with a different active detection in the same frame",
+    "reference": "Mean conflict among all detections with score > 0.30 in the frame, zero with empty active set",
+    "train_scope": "Treatment 20-step smoke only, six ranks, post-drop GT-aligned valid slots with a later valid query, counting group occurrences",
+    "train_smoke": {
+      "overall": {
+        "frame_records": 3600,
+        "observations": 117784,
+        "different": 113730,
+        "observations_with_empty_reference": 0,
+        "fraction_different": 0.9655810636419208
+      },
+      "by_rank": [
+        {
+          "frame_records": 600,
+          "observations": 19091,
+          "different": 18573,
+          "observations_with_empty_reference": 0
+        },
+        {
+          "frame_records": 600,
+          "observations": 18504,
+          "different": 17781,
+          "observations_with_empty_reference": 0
+        },
+        {
+          "frame_records": 600,
+          "observations": 19336,
+          "different": 18328,
+          "observations_with_empty_reference": 0
+        },
+        {
+          "frame_records": 600,
+          "observations": 19284,
+          "different": 18117,
+          "observations_with_empty_reference": 0
+        },
+        {
+          "frame_records": 600,
+          "observations": 19071,
+          "different": 18657,
+          "observations_with_empty_reference": 0
+        },
+        {
+          "frame_records": 600,
+          "observations": 22498,
+          "different": 22274,
+          "observations_with_empty_reference": 0
+        }
+      ]
+    },
+    "dev_scope": "Every retained detection written to the native tracker history, stratified by independent evaluation arm",
+    "dev8": {
+      "M_BASE_CLEAN": {
+        "overall": {
+          "frame_records": 7565,
+          "observations": 72792,
+          "different": 70847,
+          "observations_with_empty_reference": 0,
+          "fraction_different": 0.9732800307726124
+        },
+        "per_sequence": {
+          "dancetrack0012": {
+            "frame_records": 1203,
+            "observations": 11675,
+            "different": 11675,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0020": {
+            "frame_records": 583,
+            "observations": 14121,
+            "different": 14121,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0024": {
+            "frame_records": 763,
+            "observations": 4469,
+            "different": 3319,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0033": {
+            "frame_records": 803,
+            "observations": 6266,
+            "different": 6266,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0037": {
+            "frame_records": 1203,
+            "observations": 8343,
+            "different": 8330,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0044": {
+            "frame_records": 1203,
+            "observations": 13930,
+            "different": 13930,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0053": {
+            "frame_records": 1204,
+            "observations": 5984,
+            "different": 5202,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0086": {
+            "frame_records": 603,
+            "observations": 8004,
+            "different": 8004,
+            "observations_with_empty_reference": 0
+          }
+        }
+      },
+      "M_OUR_CLEAN": {
+        "overall": {
+          "frame_records": 7565,
+          "observations": 72397,
+          "different": 70440,
+          "observations_with_empty_reference": 0,
+          "fraction_different": 0.9729684931696064
+        },
+        "per_sequence": {
+          "dancetrack0012": {
+            "frame_records": 1203,
+            "observations": 11705,
+            "different": 11705,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0020": {
+            "frame_records": 583,
+            "observations": 14556,
+            "different": 14556,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0024": {
+            "frame_records": 763,
+            "observations": 4475,
+            "different": 3315,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0033": {
+            "frame_records": 803,
+            "observations": 6235,
+            "different": 6235,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0037": {
+            "frame_records": 1203,
+            "observations": 8363,
+            "different": 8356,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0044": {
+            "frame_records": 1203,
+            "observations": 13127,
+            "different": 13127,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0053": {
+            "frame_records": 1204,
+            "observations": 5957,
+            "different": 5167,
+            "observations_with_empty_reference": 0
+          },
+          "dancetrack0086": {
+            "frame_records": 603,
+            "observations": 7979,
+            "different": 7979,
+            "observations_with_empty_reference": 0
+          }
+        }
+      }
+    },
+    "decision_replay": false,
+    "additional_gpu_training_or_inference": false
+  },
+  "gates": {
+    "gates": {
+      "delta_hota": true,
+      "delta_assa": true,
+      "delta_idf1": true,
+      "crowd_idsw": true,
+      "hota_wins": true
+    },
+    "deltas": {
+      "HOTA": 7.154420018196106,
+      "AssA": 9.120669960975647,
+      "IDF1": 8.05730887316259,
+      "DetA": 1.9546568393707275,
+      "IDSW": -1409,
+      "FP": -946,
+      "FN": -551,
+      "Frag": -62
+    },
+    "per_sequence_deltas": {
+      "dancetrack0012": {
+        "HOTA": 4.3616414070129395,
+        "AssA": 4.416117072105408,
+        "IDSW": -193,
+        "FP": -22,
+        "FN": -52
+      },
+      "dancetrack0020": {
+        "HOTA": 0.12515783309936523,
+        "AssA": -1.503896713256836,
+        "IDSW": -601,
+        "FP": 55,
+        "FN": -380
+      },
+      "dancetrack0024": {
+        "HOTA": 1.8331408500671387,
+        "AssA": 3.7688374519348145,
+        "IDSW": -12,
+        "FP": 7,
+        "FN": 1
+      },
+      "dancetrack0033": {
+        "HOTA": 21.62352204322815,
+        "AssA": 25.786784291267395,
+        "IDSW": -88,
+        "FP": -16,
+        "FN": 15
+      },
+      "dancetrack0037": {
+        "HOTA": 15.928435325622559,
+        "AssA": 19.190162420272827,
+        "IDSW": -14,
+        "FP": 5,
+        "FN": -15
+      },
+      "dancetrack0044": {
+        "HOTA": 0.5232363939285278,
+        "AssA": 0.3096356987953186,
+        "IDSW": -234,
+        "FP": -636,
+        "FN": 167
+      },
+      "dancetrack0053": {
+        "HOTA": 18.111571669578552,
+        "AssA": 26.073426008224487,
+        "IDSW": -39,
+        "FP": -18,
+        "FN": 9
+      },
+      "dancetrack0086": {
+        "HOTA": 6.897115707397461,
+        "AssA": 7.335388660430908,
+        "IDSW": -228,
+        "FP": -321,
+        "FN": -296
+      }
+    },
+    "wins": 8,
+    "crowd_idsw_reduction_pct": 25.36392795460153,
+    "decision": "NUMERIC_PASS_PENDING_AUDIT",
+    "crowd": {
+      "M_BASE_CLEAN": {
+        "combined": {
+          "HOTA": 29.437938332557678,
+          "DetA": 52.119237184524536,
+          "AssA": 17.110519111156464,
+          "IDF1": 30.391214188899575,
+          "MOTA": 53.548664019744606,
+          "IDSW": 4053,
+          "FP": 5361,
+          "FN": 12230,
+          "Frag": 2054
+        },
+        "mean_sequence_hota": 28.404895961284637,
+        "mean_sequence_assa": 16.220333923896153,
+        "mean_sequence_fp": 1787.0
+      },
+      "M_OUR_CLEAN": {
+        "combined": {
+          "HOTA": 31.098461151123047,
+          "DetA": 53.95516753196716,
+          "AssA": 18.499718606472015,
+          "IDF1": 32.28079969296257,
+          "MOTA": 57.617770147011484,
+          "IDSW": 3025,
+          "FP": 4758,
+          "FN": 11965,
+          "Frag": 2018
+        },
+        "mean_sequence_hota": 30.07490783929825,
+        "mean_sequence_assa": 17.294285943110783,
+        "mean_sequence_fp": 1586.0
+      }
+    },
+    "other_five_combined": {
+      "M_BASE_CLEAN": {
+        "HOTA": 52.14463472366333,
+        "DetA": 77.87038683891296,
+        "AssA": 34.98959839344025,
+        "IDF1": 53.224803907059346,
+        "MOTA": 87.68258752608394,
+        "IDSW": 856,
+        "FP": 978,
+        "FN": 2416,
+        "Frag": 554
+      },
+      "M_OUR_CLEAN": {
+        "HOTA": 64.24455642700195,
+        "DetA": 79.98691201210022,
+        "AssA": 51.65390372276306,
+        "IDF1": 69.09780338601455,
+        "MOTA": 90.60978437282634,
+        "IDSW": 475,
+        "FP": 635,
+        "FN": 2130,
+        "Frag": 528
+      }
+    }
+  }
+}

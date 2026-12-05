@@ -1,6 +1,6 @@
 # S18：基于洁净 `S17` 检测底座的纯轨迹侧记忆对照 + `dev8` 阈值分布诊断
 
-> 状态：**`DESIGN_READY_NOT_RUN`（已定稿，待用户授权提交推送后由服务器按 `LATEST` 领取执行）。** 当前任务入口统一见 [LATEST](LATEST.md)。
+> 状态 **Stage E 已完成，五项数值门达到，后续晋级待研究端裁决。** [结果与交接](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [LATEST](LATEST.md)
 > 冻结协议：[s18_clean_warm_motip_memory_20261204.yaml](../../manifests/protocols/s18_clean_warm_motip_memory_20261204.yaml)。
 > 前置依据：[S17 报告](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md) · [S16 C v3 报告](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [S16 C v3 审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

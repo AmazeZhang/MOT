@@ -37,14 +37,14 @@ def official_eval(tracker_root, sequences):
     return result_directory, results
 
 
-def trackeval_dataset(tracker_root, evaluation_dir):
+def trackeval_dataset(tracker_root, evaluation_dir, *, data_root=None, conditions=CONDITIONS):
     sys.path.insert(0, str(MOTIP_ROOT / "TrackEval"))
     import trackeval
 
     config = trackeval.datasets.MotChallenge2DBox.get_default_dataset_config()
     config.update(
-        GT_FOLDER=str(native.DATA_ROOT), TRACKERS_FOLDER=str(tracker_root),
-        TRACKERS_TO_EVAL=CONDITIONS, TRACKER_DISPLAY_NAMES=CONDITIONS, TRACKER_SUB_FOLDER="",
+        GT_FOLDER=str(native.DATA_ROOT if data_root is None else data_root), TRACKERS_FOLDER=str(tracker_root),
+        TRACKERS_TO_EVAL=conditions, TRACKER_DISPLAY_NAMES=conditions, TRACKER_SUB_FOLDER="",
         BENCHMARK="MOT17", SPLIT_TO_EVAL="train", SKIP_SPLIT_FOL=True,
         SEQMAP_FILE=str(evaluation_dir / "seqmap.txt"), GT_LOC_FORMAT="{gt_folder}/{seq}/gt/gt.txt",
         DO_PREPROC=True, PRINT_CONFIG=False,
@@ -52,10 +52,10 @@ def trackeval_dataset(tracker_root, evaluation_dir):
     return trackeval.datasets.MotChallenge2DBox(config)
 
 
-def taxonomy(tracker_root, evaluation_dir, results, sequences, crowd):
-    dataset = trackeval_dataset(tracker_root, evaluation_dir)
+def taxonomy(tracker_root, evaluation_dir, results, sequences, crowd, *, data_root=None, conditions=CONDITIONS):
+    dataset = trackeval_dataset(tracker_root, evaluation_dir, data_root=data_root, conditions=conditions)
     paired, diagnostics = {}, {}
-    for condition in CONDITIONS:
+    for condition in conditions:
         paired[condition], diagnostics[condition] = {}, {}
         for seq in sequences:
             preprocessed = dataset.get_preprocessed_seq_data(dataset.get_raw_seq_data(condition, seq), "pedestrian")
@@ -73,8 +73,8 @@ def taxonomy(tracker_root, evaluation_dir, results, sequences, crowd):
                 "reacquisitions_after_gap": len(trace["reacquisition_events"]),
             }
     case_candidates = {"base_only": [], "tier1_only": [], "both": []}
-    for key in sorted(paired[CONDITIONS[0]].keys() | paired[CONDITIONS[1]].keys()):
-        before, after = [paired[condition].get(key) for condition in CONDITIONS]
+    for key in sorted(paired[conditions[0]].keys() | paired[conditions[1]].keys()):
+        before, after = [paired[condition].get(key) for condition in conditions]
         label = "both" if before and after else "base_only" if before else "tier1_only"
         order = hashlib.sha256(f"13:{label}:{key}".encode()).hexdigest()
         case_candidates[label].append((order, key, before, after))
@@ -94,16 +94,16 @@ def taxonomy(tracker_root, evaluation_dir, results, sequences, crowd):
         "strata": {
             name: {
                 cond: {key: sum(diagnostics[cond][seq][key] for seq in members) for key in next(iter(diagnostics[cond].values()))}
-                for cond in CONDITIONS
+                for cond in conditions
             } for name, members in (("crowd_three", crowd), ("other_five", [seq for seq in sequences if seq not in crowd]))
         },
     }, cases
 
 
-def training_check_and_curves(lock):
+def training_check_and_curves(lock, *, run_root=RUN_ROOT, conditions=CONDITIONS, train_ids=TRAIN_IDS):
     exposure = []
-    for condition, run_id in zip(CONDITIONS, TRAIN_IDS):
-        stage = RUN_ROOT / "attempts" / run_id
+    for condition, run_id in zip(conditions, train_ids):
+        stage = run_root / "attempts" / run_id
         summary = read_json(stage / "summary.json")
         config = read_json(stage / "launch_config.json")
         exposure.append([row["unsharded_sample_sha256"] for row in summary["epochs"]])
@@ -129,7 +129,7 @@ def training_check_and_curves(lock):
                 continue
             epoch = rank_rows[0]["epoch"]
             available = ("loss", "detr_grad_norm", "tracking_grad_norm", "lr")
-            if condition == CONDITIONS[1]:
+            if condition == conditions[1]:
                 available += ("nce_loss", "occ_loss", "nce_anchors", "drops", "suppress_edges")
             for metric in available:
                 yield {

@@ -692,7 +692,10 @@ def project_metrics(value: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def evaluate_trackers(tracker_root: Path, conditions: list[str], sequences: list[str], output: Path) -> dict[str, Any]:
+def evaluate_trackers(
+    tracker_root: Path, conditions: list[str], sequences: list[str], output: Path, *,
+    data_root=None, strata=None,
+) -> dict[str, Any]:
     require_cpu()
     trackeval_root = MOTIP_ROOT / "TrackEval"
     sys.path.insert(0, str(trackeval_root))
@@ -709,7 +712,7 @@ def evaluate_trackers(tracker_root: Path, conditions: list[str], sequences: list
     })
     dataset_config = trackeval.datasets.MotChallenge2DBox.get_default_dataset_config()
     dataset_config.update({
-        "GT_FOLDER": str(DATA_ROOT), "TRACKERS_FOLDER": str(tracker_root),
+        "GT_FOLDER": str(DATA_ROOT if data_root is None else data_root), "TRACKERS_FOLDER": str(tracker_root),
         "OUTPUT_FOLDER": str(output / "official"), "TRACKERS_TO_EVAL": conditions,
         "TRACKER_DISPLAY_NAMES": conditions, "TRACKER_SUB_FOLDER": "", "OUTPUT_SUB_FOLDER": "",
         "CLASSES_TO_EVAL": ["pedestrian"], "BENCHMARK": "MOT17", "SPLIT_TO_EVAL": "train",
@@ -727,6 +730,14 @@ def evaluate_trackers(tracker_root: Path, conditions: list[str], sequences: list
             "COMBINED_SEQ": project_metrics(value["COMBINED_SEQ"]["pedestrian"]),
             "per_sequence": {seq: project_metrics(value[seq]["pedestrian"]) for seq in sequences},
         }
+        if strata:
+            results[condition]["strata"] = {
+                name: project_metrics({
+                    metric.get_name(): metric.combine_sequences({
+                        seq: value[seq]["pedestrian"][metric.get_name()] for seq in group
+                    }) for metric in metrics
+                }) for name,group in strata.items()
+            }
     return results
 
 

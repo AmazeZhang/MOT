@@ -3,6 +3,7 @@
 
 import argparse
 from collections import deque
+import json
 import os
 import time
 
@@ -73,7 +74,10 @@ def load_final_checkpoint(condition, train_id, config):
 
 
 @torch.no_grad()
-def evaluate(condition, train_id, run_id):
+def evaluate(
+    condition, train_id, run_id, *, run_root=RUN_ROOT, conditions=CONDITIONS,
+    config_for=common_config, checkpoint_loader=load_final_checkpoint, export_conflicts=False,
+):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != GPU_UUIDS[1] or os.environ.get("CUDA_DEVICE_ORDER") != "PCI_BUS_ID":
         raise RuntimeError("dev8 inference requires guarded physical GPU1 selection")
     if torch.cuda.device_count() != 1:
@@ -82,12 +86,12 @@ def evaluate(condition, train_id, run_id):
     torch.manual_seed(13)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    stage = RUN_ROOT / "attempts" / run_id
-    config = common_config(stage)
-    model, expected_hash = load_final_checkpoint(condition, train_id, config)
+    stage = run_root / "attempts" / run_id
+    config = config_for(stage)
+    model, expected_hash = checkpoint_loader(condition, train_id, config)
     stage.mkdir(parents=True, exist_ok=False)
     model.to(device)
-    use_memory = condition == CONDITIONS[1]
+    use_memory = condition == conditions[1]
     sequences = yaml.safe_load(SPLIT_PATH.read_text())["motion_dev"]["sequences"]
     tracks = stage / "trackers" / condition
     tracks.mkdir(parents=True)
@@ -116,6 +120,7 @@ def evaluate(condition, train_id, run_id):
         torch.cuda.synchronize()
         started = time.monotonic()
         path = tracks / f"{sequence}.txt"
+        conflict_rows = []
         with path.open("x") as output:
             for frame, (image, _) in enumerate(loader, 1):
                 detections = model(frames=image.to(device), part="detr")
@@ -126,14 +131,25 @@ def evaluate(condition, train_id, run_id):
                 applied = advance_with_predictions(tracker, scores, categories, boxes, features, labels)
                 result = tracker.current_track_results
                 ids = result["id"].tolist()
-                if use_memory:
+                if use_memory or export_conflicts:
                     attrs = detector_attributes(boxes, scores, torch.ones_like(scores, dtype=torch.bool))
-                    retained_attrs.append(dict(zip(ids, attrs[applied.kept_detection_indices].cpu().tolist())))
+                    kept_attrs = attrs[applied.kept_detection_indices].cpu().tolist()
+                    if use_memory:
+                        retained_attrs.append(dict(zip(ids, kept_attrs)))
+                    if export_conflicts:
+                        conflict_rows.append({"frame": frame, "reference": attrs[:, 0].cpu().tolist(),
+                                              "observations": [pair[0] for pair in kept_attrs]})
                 for object_id, bbox in zip(ids, result["bbox"].tolist()):
                     output.write(f'{frame},{object_id},{",".join(map(str, bbox))},1,-1,-1,-1\n')
         torch.cuda.synchronize()
         row = {"sequence": sequence, "frames": len(images), "wall_seconds": time.monotonic() - started,
                "mot_sha256": sha256_file(path)}
+        if export_conflicts:
+            conflicts = stage / "conflicts" / f"{sequence}.jsonl"
+            conflicts.parent.mkdir(exist_ok=True)
+            with conflicts.open("x") as out:
+                out.writelines(json.dumps(item, allow_nan=False) + "\n" for item in conflict_rows)
+            row["conflicts_sha256"] = sha256_file(conflicts)
         print(row, flush=True)
         rows.append(row)
     if sum(row["frames"] for row in rows) != 7565:
@@ -142,6 +158,8 @@ def evaluate(condition, train_id, run_id):
         "status": "COMPLETED", "run_id": run_id, "condition": condition, "checkpoint_sha256": expected_hash,
         "checkpoint_reload_max_abs_difference": 0, "gt_role": "none during inference", "started_at": began, "ended_at": now(),
         "cuda_visible_devices": os.environ["CUDA_VISIBLE_DEVICES"], "sequence_rows": rows,
+        **({"policy": {key: config[key] for key in ("ASSIGNMENT_PROTOCOL", "ID_THRESH", "DET_THRESH", "NEWBORN_THRESH")}}
+           if export_conflicts else {}),
     })
 
 

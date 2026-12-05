@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "rows": {
+    "aggregate": 2,
+    "per_sequence": 16,
+    "sweep": 55,
+    "curve": 2210
+  },
+  "cases": 15,
+  "training_rank_steps": 199836,
+  "expected_exposures_per_arm": 99918,
+  "metric_export_exact": true,
+  "official_idsw_replay_match": true,
+  "semantic_review": {
+    "status": "WARN",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "artifact_id": "integrity_audit_json"
+  },
+  "independent_reproduction": "NOT_RUN",
+  "handoff_verification": {
+    "status": "PASS",
+    "tracking_metric_fields_exact": 162,
+    "trackeval_detailed_csv_rounding_tolerance_points": 5.1e-06,
+    "sweep_rows": 55,
+    "s17_030_fields_exact": 77,
+    "source_snapshot_files": 18,
+    "verified_rank_log_hashes": 12,
+    "cited_values_present": 31,
+    "independent_reproduction": "NOT_RUN"
+  }
+}

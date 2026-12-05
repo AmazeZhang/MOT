@@ -102,7 +102,7 @@ def validate_assets():
 class Tier1Hooks:
     """Adapt native detector matches and the ID loss while keeping the native training loop."""
 
-    def __init__(self, upstream_prepare, native_id_loss, model, rank):
+    def __init__(self, upstream_prepare, native_id_loss, model, rank, *, capture_context=None):
         self.upstream_prepare = upstream_prepare
         self.native_id_loss = native_id_loss
         self.model = model
@@ -110,13 +110,13 @@ class Tier1Hooks:
         self.rng = torch.Generator().manual_seed(9130613 + rank)
         self.supervision = None
         self.step_totals = None
+        self.capture_context = capture_context
 
     def prepare(self, detr_outputs, annotations, detr_indices):
         info = self.upstream_prepare(detr_outputs, annotations, detr_indices)
-        attributes = detector_attributes(
-            detr_outputs["pred_boxes"].detach(), detr_outputs["pred_logits"].detach().sigmoid().amax(-1),
-            detr_outputs["pred_logits"].detach().sigmoid().amax(-1) > 0.3,
-        )
+        scores = detr_outputs["pred_logits"].detach().sigmoid().amax(-1)
+        active = scores > 0.3
+        attributes = detector_attributes(detr_outputs["pred_boxes"].detach(), scores, active)
         shape = info["trajectory_masks"].shape
         batch, groups, length, slots = shape
         device = attributes.device
@@ -161,6 +161,8 @@ class Tier1Hooks:
             "true_ids": true_ids, "edges": edges.transpose(-1, -2), "words": words, "drop_count": dropped.sum().detach(),
         }
         info["s16_supervision"] = self.supervision
+        if self.capture_context is not None:
+            self.capture_context(attributes[..., 0], active, info)
         return info
 
     def __call__(self, id_logits, id_labels, id_masks):
@@ -249,7 +251,11 @@ class QuietLogger:
         pass
 
 
-def train(args):
+def train(
+    args, *, run_root=RUN_ROOT, protocol=PROTOCOL, conditions=CONDITIONS,
+    config_for=common_config, create_model=model_config, check_assets=validate_assets,
+    hook_factory=Tier1Hooks, init_evidence=None, verify_final_reload=False,
+):
     from accelerate import Accelerator
     from data.util import collate_fn
     from models.motip.id_criterion import build as build_id_criterion
@@ -261,37 +267,38 @@ def train(args):
 
     if os.environ.get("CUDA_VISIBLE_DEVICES") != GPU_UUID_VISIBILITY or os.environ.get("CUDA_DEVICE_ORDER") != "PCI_BUS_ID":
         raise RuntimeError("use guarded launcher with all six allowed UUIDs")
-    stage = RUN_ROOT / "attempts" / args.run_id
+    stage = run_root / "attempts" / args.run_id
     accelerator = Accelerator(mixed_precision="no")
     if accelerator.num_processes != 6 or torch.cuda.device_count() != 6:
         raise RuntimeError("Stage C requires six ranks and six visible devices")
     if accelerator.is_main_process:
-        validate_assets()
+        check_assets()
         stage.mkdir(parents=True, exist_ok=False)
     accelerator.wait_for_everyone()
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     torch.multiprocessing.set_sharing_strategy("file_system")
     set_seed(13)
-    config = common_config(stage)
+    config = config_for(stage)
     dataset, sampler = sampler_for(config)
     sampler.prepare_for_epoch(0)
     loader = DataLoader(
         dataset, sampler=sampler, batch_size=1, collate_fn=collate_fn, pin_memory=True,
         num_workers=config["NUM_WORKERS"], prefetch_factor=config["PREFETCH_FACTOR"],
     )
-    model, detr_criterion = model_config(config, args.condition)
+    model, detr_criterion = create_model(config, args.condition)
     if accelerator.is_main_process:
         json_dump(stage / "launch_config.json", {
-            "config": config, "condition": args.condition, "protocol_sha256": sha256_file(PROTOCOL),
-            "coco_sha256": EXPECTED_COCO_SHA, "shared_initial_parameter_sha256": shared_parameter_sha(model),
+            "config": config, "condition": args.condition, "protocol_sha256": sha256_file(protocol),
+            **(init_evidence if init_evidence is not None else {"coco_sha256": EXPECTED_COCO_SHA}),
+            "shared_initial_parameter_sha256": shared_parameter_sha(model),
             "trainable": sum(p.numel() for p in model.parameters() if p.requires_grad),
             "total": sum(p.numel() for p in model.parameters()), "started_at": now(),
         })
     native_id_loss = build_id_criterion(config=config)
     hooks = None
-    if args.condition == CONDITIONS[1]:
-        hooks = Tier1Hooks(upstream.prepare_for_motip, native_id_loss, model, accelerator.process_index)
+    if args.condition == conditions[1]:
+        hooks = hook_factory(upstream.prepare_for_motip, native_id_loss, model, accelerator.process_index)
         upstream.prepare_for_motip = hooks.prepare
     optimizer = AdamW(upstream.get_param_groups(model, config), lr=config["LR"], weight_decay=config["WEIGHT_DECAY"])
     scheduler = MultiStepLR(optimizer, milestones=[2], gamma=0.1)
@@ -341,13 +348,22 @@ def train(args):
             if not args.smoke:
                 path = stage / f"epoch{epoch + 1}.pth"
                 temporary = path.with_suffix(".partial")
+                state = accelerator.unwrap_model(model).state_dict()
+                if verify_final_reload and epoch + 1 == epochs:
+                    state = {name: tensor.detach().cpu() for name, tensor in state.items()}
                 torch.save({
-                    "model": accelerator.unwrap_model(model).state_dict(), "condition": args.condition,
-                    "epoch": epoch + 1, "global_step": recorder.optimizer_step, "protocol": sha256_file(PROTOCOL),
+                    "model": state, "condition": args.condition,
+                    "epoch": epoch + 1, "global_step": recorder.optimizer_step, "protocol": sha256_file(protocol),
                     "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
                 }, temporary)
                 temporary.replace(path)
-                json_dump(stage / f"epoch{epoch + 1}.json", rows | {"checkpoint_sha256": sha256_file(path)})
+                evidence = rows | {"checkpoint_sha256": sha256_file(path)}
+                if verify_final_reload and epoch + 1 == epochs:
+                    saved = torch.load(str(path), map_location="cpu", weights_only=False, mmap=True)["model"]
+                    if saved.keys() != state.keys() or not all(torch.equal(saved[name], tensor) for name, tensor in state.items()):
+                        raise RuntimeError("final checkpoint CPU reload mismatch")
+                    evidence["cpu_reload_max_abs_difference"] = 0
+                json_dump(stage / f"epoch{epoch + 1}.json", evidence)
         accelerator.wait_for_everyone()
     recorder.close()
     if recorder.optimizer_step != (SMOKE_STEPS if args.smoke else 16653):

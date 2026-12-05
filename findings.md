@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-05 · S18 clean warm-start MOTIP comparison
+
+- The seed-13 three-part package gained 7.154 HOTA, 9.121 AssA, and 8.057 IDF1 points on reused dev8 with eight sequence wins. It reached all five within-run numerical thresholds.
+- The warm native baseline scored 40.192 HOTA against S16 C v3's historical 41.553, and the treatment lost 1.504 AssA on crowded sequence 0020. The Route A precheck measures input variation only. The same-family provisional claim review is partial. Stage E retains a bounded package result and leaves any promotion for research-side review. [Report](reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [Claim review](reports/feasibility/s18_clean_warm_motip_memory_20261204/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-04 · S17 train32 detector foundation
 
 - The seed-13 detector improved paired dev8 DetA from 55.893 to 67.219 (+11.326 points, 8/8 sequences). The frozen absolute DetA minimum of 72.000 was missed by 4.781 points. Crowded sequences accounted for 10,361 of 12,200 remaining false negatives at IoU 0.50.
