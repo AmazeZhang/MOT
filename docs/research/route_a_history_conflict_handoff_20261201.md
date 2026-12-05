@@ -1,5 +1,7 @@
 # S16 回传后，是否集中做冲突历史的身份读取？
 
+> **条件备选，待研究端审定。** 本页保留 S16 时的归因草案。[S16 C v3 审计](../../reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md)为 `FAIL`。是否另立 S19，由研究端按 S18 主门、审计和 Stage D 差异率预检裁决。S18 的自动步骤停在 Stage E 回传。[S18 任务书](../a2a/S18_CLEAN_WARM_MOTIP_MEMORY_TASK.md) · [当前交接](../a2a/LATEST.md)
+
 2026-12-01，研究端候选交接 v0.1。用户确认 S16 v1 已在服务器运行。起草时本地尚无该轮结果包，实际阶段、配置和完成度待回传确认。当前唯一服务器任务见 [LATEST](../a2a/LATEST.md)。本文供接收结果的人作决定，配套[条件式协议草案](../../manifests/protocols/route_a_history_conflict_candidate_v0_1.yaml)尚待核对实际实现与资源后冻结。
 
 ## 值得用一章回答的问题

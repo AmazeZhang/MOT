@@ -1,5 +1,7 @@
 # 备选 B：从真实错配历史中学会找回原身份
 
+> **条件备选。** 本页保留 S16 时的预案。是否另立任务，需研究端复核洁净父模型谱系，以及既有导出能否核对旧身份可达性与案例覆盖。当前执行见 [A2A 交接](../a2a/LATEST.md)。
+
 2026-12-01，研究端预案 v0.1。S16 v1 正在服务器执行，起草时本地尚无结果包。本页的 B 指本轮讨论的 **MOTIP 恢复训练**；历史 S14 的 Route B 是冻结 CAMEL 后修改输出 ID，两者须用全名交接。[当前任务](../a2a/LATEST.md) · [路线 A](route_a_history_conflict_handoff_20261201.md) · [B 条件式协议](../../manifests/protocols/route_b_identity_recovery_candidate_v0_1.yaml)
 
 ## 什么时候 B 值得接替

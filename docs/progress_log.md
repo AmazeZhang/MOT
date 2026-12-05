@@ -1489,6 +1489,12 @@
   2. **Stage A2–E（修正合规 + 温启动 3 epochs 对称主对照）：** 从同一 `S17 epoch20.pth` 起步，**彻底删除 `S16 c_v3` 中未写进协议的 `unknown_features += mixture @ memory`（`softmax(-distance/0.02)`）空间混入**并对齐 MOTIP 原生训练槽位语义条款，经短测门禁后自动在物理 GPU `1,2,3,4,6,7`（严格禁用 GPU0 与 GPU5）对称训练 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** 各 3 epochs（`16,653` 步/臂，`milestones=[2]`, `DETR_NUM_TRAIN_FRAMES=4`）→ `dev8` 单次 `object-max@0.20` 闭环评测 → 附带 CPU `Route A` 冲突差异率预检与报告导出后停在 Stage E（预算上限 `Stage A1 <= 0.5 GPUh`、`A2–E <= 24h / 144 GPUh`）。
 - **范围与限制：** 本轮未执行新 GPU 作业，尚未提交/推送。
 
+## 2026-12-04 · 文档导航与 A2A 模板整理
+
+- [首页](../README.md)集中提供当前交接、权威报告和备选路线入口。[LATEST](a2a/LATEST.md)折叠 S15 及更早的交接详情，[报告索引](../reports/README.md)补上 S14–S17 裁决与对应证据，更新 S01/S04 已由 S05 补齐的状态。早期快照和手册补充历史提示，[服务器配置指南](../服务器环境配置指南.md)和目录说明已对齐 GPU 0、GPU 5 排除及 UUID 预检要求。
+- [任务模板](templates/server_experiment_task.md)明确区分可执行硬门、研究端审阅项和最后自动步骤。[报告模板](templates/report_bundle/README.md)分别记录执行覆盖、审计、科学门和停止点，并给出门槛实测与证据表。规范和模板改动用于后续交接。
+- 已检查变更文档的本地链接、Markdown 差异及 S01/S04 补齐文件的记录数，核对 `LATEST` 中 S18–S16 原段落、S18 任务书、版本化协议与既有结果包保持原样。本轮只做文档核查，没有访问服务器、执行实验或独立复验结果。服务器 Stage E 回传后，先核对其任务版本、运行状态、裁决和权威报告，再与本地导航和日志条目合并。
+
 ## 2026-12-04 · S18 Stage A1 完成，A2 验收
 
 - 快进至 `760edc0`，验明 S17 第 20 轮权重 SHA-256、上游 MOTIP 版本及 train32 与 dev8 的名称和解析路径无重叠。GPU1 单次前向完成 8 段、7,565 帧，耗用 0.0893 GPUh，前后硬件检查通过。五档离线评分共 55 行，0.30 的七项数值在 11 个范围均与 S17 精确一致。报告源为数据盘 `runs/s18_clean_warm_motip_memory_20261204/a1_sweep/`。

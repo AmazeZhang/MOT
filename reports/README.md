@@ -1,5 +1,19 @@
 # Experiment evidence snapshots
 
+## 近期权威报告
+
+| 阶段 | 回传结论 | 证据 |
+| --- | --- | --- |
+| S18 温启动洁净追踪 | 五项数值达门（HOTA 40.192 → 47.347，`+7.154`，`8/8` 胜），审计 `WARN`，后续待研究端裁决 | [报告](feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [审计](feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s18_clean_warm_motip_memory_20261204/CLAIMS_FROM_RESULTS.md) |
+| S17 检测底座 | `FOUNDATION_GATE_NOT_MET`，末轮权重归档为候选底座 | [报告](baselines/s17_clean_detr_foundation_20261203/README.md) · [服务器交接](../docs/a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [审计](baselines/s17_clean_detr_foundation_20261203/EXPERIMENT_AUDIT.md) |
+| S16 可训练记忆与离线探针 | C v3 数值达门、审计 `FAIL`，晋级暂缓。B2 停止 FM，保留确定性对照。 | [A/B1 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md) · [B2 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md) · [C v3 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [C v3 审计](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md) |
+| S15 双候选分支 | `STOP_CURRENT_METHOD` | [报告](feasibility/s15_motip_branch_evidence_v1/README.md) · [主张边界](feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md) |
+| S14 在线身份恢复 | 执行有偏离，原机制判为 `INCONCLUSIVE` | [报告](feasibility/s14_online_id_recovery_v1/README.md) · [研究端复盘](../docs/s14_research_review_20261130.md) |
+
+当前任务状态与停止点见 [A2A 交接](../docs/a2a/LATEST.md)。
+
+## 报告规范与前期复盘
+
 S14 的[研究端复盘](../docs/s14_research_review_20261130.md)补充了校准基线比较与唯一错误窗口定位。
 
 2026-11-30 的[S08–S13 研究复核](../docs/research_status_review_20261130.md)基于既有 Git 结果；S14 已完成，但因缺失观测被误当轨迹终止的执行偏离，任务级裁决为 `INCONCLUSIVE`。
@@ -14,9 +28,9 @@ S14 的[研究端复盘](../docs/s14_research_review_20261130.md)补充了校准
 
 S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 的五项数值达标，HOTA / AssA / IDF1 分别增加 1.984 / 2.674 / 2.604 个百分点，逐视频 HOTA 胜出 5/8。训练上下文存在协议偏差，晋级暂缓。[Stage C v3 权威报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [A+B1 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md) · [B2 完整精度指标](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/offline_metrics.csv)
 
-2026-11-23 起新增报告遵循 [报告规范 v1](../docs/experiment_reporting.md) 和 [报告包模板](../docs/templates/report_bundle/README.md)：完整精度汇总/逐视频指标随 Git 回传，负结果与未完成组也保留。历史 S01/S04 机器可读补齐尚待服务器执行，不代表本地已有原始数值。[当前交接与下一步](../docs/a2a/LATEST.md)。
+2026-11-23 起新增报告遵循 [报告规范 v1](../docs/experiment_reporting.md) 和 [报告包模板](../docs/templates/report_bundle/README.md)。完整精度汇总、逐视频指标、负结果与未完成组随 Git 回传。S05 已从既有权威产物补齐 S01 的 [总体指标](feasibility/s01_visual_association_20261120/backfill_20261123/aggregate_metrics.csv)和[逐视频指标](feasibility/s01_visual_association_20261120/backfill_20261123/per_sequence_metrics.csv)，以及 S04 的 [逐事件结果](diagnostics/s04_bounded_memory_freeze_20261122/backfill_20261123/per_event_results.jsonl)与[覆盖统计](diagnostics/s04_bounded_memory_freeze_20261122/backfill_20261123/diagnostics.json)。
 
-当前快照：
+## 报告快照明细
 
 - `feasibility/s15_motip_branch_evidence_v1/`：S15 冻结官方 MOTIP 双候选分支与共同历史证据（`0` 优化步、`0` 新增可训练参数，推理 `seed13`，物理 GPU 1 完成全部 GPU 阶段，逐阶段墙钟求和下界 `1.853 GPUh` [未含计时器外前置构建]，数据盘约 `589.5 MiB`，GPU0 禁用且未触碰）：`train32` 选定 `Hungarian@0.3`（AssA `83.151895`、HOTA `87.327576`）并通过因果枚举资源门（`47` 事件 / `45` 可评分 / `7` 规则分歧）；单次 `dev8` 闭环中 `MIX` 得 `72.152436` HOTA / `61.393893` AssA / `75.554738` IDF1（`+0.533748` vs `NATIVE 71.618688`，`2/6/0` 逐视频），但与 `PREFIX` `8/8` 轨迹**逐字节完全一致**（相对增量 `0`、`0/8` 胜），IDF1 略低于 `SELF`（`75.606676`，`-0.051938`）；同状态 `26` 事件中仅 `6` 个在决胜帧双方可标注且 A/B 最终映射均一致，相对 `SELF`/`PREFIX` 净收益均为 `0/0/0`；200 帧同步计时 `MIX/NATIVE = 1.314x`（`<=1.5x`）。C/D 晋级与机制门均失败，裁决 **`STOP_CURRENT_METHOD`**。同家族临时完整性审计 [EXPERIMENT_AUDIT.md](feasibility/s15_motip_branch_evidence_v1/EXPERIMENT_AUDIT.md) 为 `WARN`（数字/GT/输出均实算无伪造，披露运行时未同步哈希未跟踪源码、存在 `train` 重叠及三项潜伏代码限制），配合 [CLAIMS_FROM_RESULTS.md](feasibility/s15_motip_branch_evidence_v1/CLAIMS_FROM_RESULTS.md)。包含 `10` 行总体、`224` 行逐视频、`3` 例案例及 `32` 项校验产物哈希。
 - `feasibility/s14_online_id_recovery_v1/`：S14 冻结 T2@0.40 物理轨迹后的在线身份恢复实验（物理 GPU 1 仅重放一次 train32 父轨迹，`0.478648` 跟踪循环 GPUh、峰值 `847.13 MiB`，运行时显式排除 GPU 0；完整毛卡时未测；总数据盘 `0.313 GiB`）。train32 按 AssA→HOTA→较大阈值为 SINGLE/ACCUM4 均选择 `0.10`；dev8 上两者在已执行事件流的 `334` 个候选、`40` 个共同决策事件中均为 `0` swap，故与 T2 相同：`57.571535` HOTA / `40.845335` AssA / `60.117313` IDF1。40/40 决策事件均可离线 GT 锚定，1,480 个共同可标注观测中两者各错 18、改善 0、误伤 0。完整性审计为 `WARN`：80 次 `participant_missing` 退出中 79 次同一底层 ID 后续重现，实际实现错误地把缺测当终止，缩小覆盖。故已执行严格缺测实现的门为 `STOP_CURRENT_METHOD`，而原任务机制为 **`INCONCLUSIVE`**；禁止在已查看 dev8 后直接修补重跑。报告另纳入失败 attempt 的 1 行总体/32 行逐视频，合计 `11/280` 行，并保留一次离线日志初始化失败及一次零语义兼容修复。

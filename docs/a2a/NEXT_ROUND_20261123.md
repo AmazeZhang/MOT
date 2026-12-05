@@ -1,6 +1,8 @@
 # 下一轮：有界验证视觉竞争决策，而非继续冻结记忆
 
-日期：2026-11-23。状态：**研究建议 / NOT_RUN**。用户当前要求规划和报告规范；没有在本轮启动服务器实验。下述 S05 可由服务器 agent 据此补配置和执行入口，S06 是有条件的核心方法设计，参数与预算必须在执行前落入实际运行协议，不能当成已验收代码。
+> **历史任务设计（2026-11-23）。** S05 已完成覆盖检查，S06 seed 13 未过冻结主门，后续 S07 完成 checkpoint 复盘。查阅 [S05 报告](../../reports/diagnostics/s05_visual_decision_coverage_20261123/README.md)、[S06 报告](../../reports/feasibility/s06_component_selector_seed13_retry3_20261124/README.md)及 [S07 复盘](../research_status_review_20261125.md)。当前执行从 [LATEST](LATEST.md) 领取。
+
+2026-11-23 制定本建议时，设计状态为 **`NOT_RUN`**。下述 S05 由服务器补配置和执行入口，S06 是有条件的核心方法设计，参数与预算须在执行前落入实际运行协议。
 
 ## 1. 当前判断与研究问题
 

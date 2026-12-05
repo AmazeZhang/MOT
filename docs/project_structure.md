@@ -62,4 +62,4 @@ runs/<run_id>/
 
 ## GPU 约束
 
-物理 GPU 0 永久保留给 Ubuntu 图形界面。项目任务必须显式选择物理 GPU 1–7，并在 run provenance 中记录 `CUDA_VISIBLE_DEVICES` 与物理编号。
+物理 GPU 0 保留给 Ubuntu 图形界面，物理 GPU 5 在用户明确解除前保持隔离。项目 CUDA 作业的物理卡范围为 `1,2,3,4,6,7`，实际使用任务允许且已分配的设备。每次尝试前核对编号、PCI 地址、UUID 和当前占用，使用已核验的 UUID 设置 `CUDA_VISIBLE_DEVICES`。运行记录保留环境变量、逻辑到物理映射、PCI 地址、UUID 及预检证据。[GPU 安全规则](../AGENTS.md#gpu-safety-policy) · [GPU5 事故记录](incidents/GPU5_PCIE_LINK_LOSS_20261201.md)

@@ -24,6 +24,8 @@
 
 运行状态统一使用 `NOT_RUN / RUNNING / PARTIAL / COMPLETED / FAILED`；`TEMPLATE` 只属于模板。状态表示工作完成情况，不表示研究成功。科学决定另写 `CONTINUE / STOP_CURRENT_METHOD / INCONCLUSIVE / ENGINEERING_ONLY` 及理由。报告系列有多组时，缺任何计划组即不得称整个系列 `COMPLETED`；取消组须记录协议修订，不能事后删除计划。
 
+报告首屏分别写执行状态与覆盖、完整性审计和限制、科学门判定、实际停止点。对冻结硬门逐项列出门槛、实测、判定与证据链接。需要研究端审阅的事项给出对应的分层或案例证据，说明缺口能否从现有产物补齐，以及缺口影响哪个决定。
+
 ## 2. 开跑前锁定什么
 
 协议至少包含：可否定假设、最强对照、唯一变化因素、在线可用输入、GT 使用边界、完整序列列表与历史使用情况、训练/开发/最终评估职责、种子、主指标和代价指标、调参/选 checkpoint 规则、继续/停止规则与预算。新方案先登记到 [创新台账](research_governance/innovation_registry.md)，候选不能写成已成立结论。
@@ -89,4 +91,4 @@ manifest 至少逐项提供：
 
 ## 7. 历史报告如何补齐
 
-优先补 S01 全 24 段 G/Z/L/M 原始完整精度表和 S04 的逐事件机器可读结果/有效覆盖；从原有权威 summary、分支输出、审计索引导出，不从 README 反推精度，不重跑训练。新增 `backfill` 目录/报告修订说明，记录提取时间、原始 run/eval ID 和输入哈希，不改旧结论或旧运行时间。原始文件不可用则明确列为缺口。历史规范欠缺不自动使已有结果失效。
+2026-11-23 的 [S05 回传](../reports/diagnostics/s05_visual_decision_coverage_20261123/README.md)已补齐 [S01 完整精度表](../reports/feasibility/s01_visual_association_20261120/backfill_20261123/per_sequence_metrics.csv)与 [S04 逐事件结果](../reports/diagnostics/s04_bounded_memory_freeze_20261122/backfill_20261123/per_event_results.jsonl)及[有效覆盖](../reports/diagnostics/s04_bounded_memory_freeze_20261122/backfill_20261123/diagnostics.json)。以后补齐历史证据时，从原有权威 summary、分支输出或审计索引导出，保留原始可用精度。用 `backfill` 目录或报告修订说明记录提取时间、原始 run/eval ID 和输入哈希，保留旧结论和运行时间。原始产物缺失时记录可核验范围和缺口。历史规范欠缺不自动使已有结果失效。
