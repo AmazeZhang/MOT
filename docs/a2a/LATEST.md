@@ -1,10 +1,19 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前交接 · S18 温启动洁净追踪（Stage E 已完成）
+## 当前任务 · S19 6 Epoch 充分收敛温启动洁净对照 (`DESIGN_READY_NOT_RUN`)
 
-2026-12-05 05:00（北京时间）完成 Stage E。五项数值门均达到。HOTA 40.192 → 47.347（+7.154），AssA +9.121，IDF1 +8.057，逐视频 HOTA 胜出 8/8，拥挤三段 IDSW 下降 25.36%。[权威报告](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md)
+更新至 2026-12-05（研究端复核 S18 并立项 **S19**）。
+- **为什么先跑 S19 6 Epoch：** S18 在 `3 epochs` 下证明纯轨迹侧修正包相对原生 `M_BASE_CLEAN` 大涨 **HOTA `+7.154`（`40.192 → 47.347`）、AssA `+9.121`、`8/8` 全胜**，且审计无 `FAIL`、`Route A` 差异预检达 **`96.56% / 97.33%`**；但 `3 epochs` 时原生基线仅 `40.192`（`0053 AssA 28.464` vs 我方 `54.537`），仍可能存在“原生头尚未收敛而 `L_inst_nce` 只是前期加速”的质疑。因此 **S19** 直接将同配方翻倍至 **`6 epochs`（`33,306` 步/臂，`milestones=[4, 5], gamma=0.1`）**，正面验证充分收敛后的真实差距与是否冲破历史基准 `T2_TH040 = 57.572`。
+- **执行指令（通过 Stage A 短测门禁后自动连续跑完 B–E 后停止）：**
+  1. 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡评测 GPU1）。
+  2. **Stage A：** 按 **[S19 服务器任务书](S19_CONVERGED_WARM_MOTIP_TASK.md)** 与 **[S19 冻结协议](../../manifests/protocols/s19_converged_warm_motip_20261205.yaml)** 记录完整依赖版本，补齐训练 `nce_skipped` 计数与评测分数分位数摘要，通过 6 卡 20 步短测与预算校验（预算上限 **`42.0h / 252.0 GPUh`**）。
+  3. **Stage B–E：** 从 `S17 epoch20.pth`（SHA256 `8438540dd3...cd6e`）对称训 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** 各 `6 epochs`（`epoch4.pth` 仅留存不测 `dev8`，仅评测末轮 **`epoch6.pth`**）→ `dev8` 单次 `object-max@0.20` 闭环 + Stage D/E 报告导出至 `reports/feasibility/s19_converged_warm_motip_20261205/` 并**严格停在 Stage E**（禁止未授权开启 `Route A` 训练、多种子或 `commit/push`）。
 
-后续晋级待研究端裁决。原生温启动基线 HOTA 40.192，低于 S16 C v3 历史基线 41.553，`0020` 的 AssA 下降 1.504 点。接手时先复核现有温启动基线和拥挤序列的错误证据。Route A 只完成 CPU 输入差异率预检。同模型家族暂定审计为 `WARN`。[诊断](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/diagnostics.json) · [审计](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md)
+---
+
+## 前序阶段 · S18 温启动洁净追踪（`COMPLETED` / 3 Epoch 数值与审计通过）
+
+2026-12-05 05:00（北京时间）完成 Stage E（`17.564h / 104.048 GPUh`，审计 `WARN` 无 `FAIL`）。五项数值门均达到：HOTA `40.192 → 47.347`（`+7.154`）、AssA `26.397 → 35.517`（`+9.121`）、IDF1 `40.417 → 48.474`（`+8.057`）、`IDSW 4,909 → 3,500`、FP `6,339 → 5,393`、逐视频 HOTA **`8/8` 全胜**、拥挤三段 IDSW 下降 `25.36%`。`Stage A1` 扫表证实 `0020` 在 `0.15` 仍有 `4,798` 个 GT 漏检、`0044` 在 `0.30` 有 `2,929` 个高分误检；`Route A` 差异预检达 `96.56% / 97.33% / 97.30%`。因 3 epoch 下原生基线仅 `40.192` 疑似未收敛且 `0020` AssA `-1.504`，暂缓直接 `Route A`/多种子，先由 **S19** 检验 6 epoch 充分收敛表现。[权威报告](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [诊断](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/diagnostics.json) · [审计](../../reports/feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md)
 
 ---
 

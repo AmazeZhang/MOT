@@ -1,8 +1,8 @@
 # MOT 毕业设计研究
 
-当前任务是 **S18 温启动 MOTIP 记忆对照**。两臂共用 S17 检测权重，比较原生 MOTIP 与修正版记忆整包在 `motion_dev8` 上的表现。服务器执行状态和停止点以 [当前交接](docs/a2a/LATEST.md) 为准，设计见 [S18 任务书](docs/a2a/S18_CLEAN_WARM_MOTIP_MEMORY_TASK.md)。
+当前任务是 **S19 6 Epoch 充分收敛温启动 MOTIP 对照**。两臂继续共用 S17 检测权重，从 S18 的 `3 epochs` 翻倍至 `6 epochs`（`milestones=[4, 5]`），正面验证充分收敛后的真实上限与差距稳定性。服务器执行状态和停止点以 [当前交接](docs/a2a/LATEST.md) 为准，设计见 [S19 任务书](docs/a2a/S19_CONVERGED_WARM_MOTIP_TASK.md)。
 
-最近已回传的是 **S17 检测底座**。`dev8 DetA` 从 55.893 升到 67.219，未达到冻结门槛 72.000。末轮权重作为候选底座归档，并用作 S18 共享起点。[S17 权威报告](reports/baselines/s17_clean_detr_foundation_20261203/README.md)
+最近已回传的是 **S18 温启动洁净追踪对照（`3 epochs`）**。去掉空间硬混入后，`M_OUR_CLEAN` 相对原生 `M_BASE_CLEAN` 在 `dev8` 实现 **HOTA 40.192 → 47.347（`+7.154`）、AssA `+9.121`、`IDF1 +8.057`、逐视频 `8/8` 全胜**且审计通过（仅 `WARN`），但 `3 epochs` 原生基线仍处欠收敛区（`40.192`）。[S18 权威报告](reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [S17 检测底座](reports/baselines/s17_clean_detr_foundation_20261203/README.md)
 
 ## 科研目标与实验边界
 
@@ -17,7 +17,7 @@
 | 当前任务、执行状态和停止点 | [A2A 当前交接](docs/a2a/LATEST.md) |
 | 怎样下发任务、怎样交付证据 | [任务规范](docs/experiment_task_contract.md) · [任务模板](docs/templates/server_experiment_task.md) · [报告规范](docs/experiment_reporting.md) · [报告包模板](docs/templates/report_bundle/README.md) |
 | 已有结果、审计和逐阶段记录 | [报告索引](reports/README.md) · [进展日志](docs/progress_log.md) · [创新主张台账](docs/research_governance/innovation_registry.md) |
-| 待研究端裁决的备选 | [Route A 冲突历史归因](docs/research/route_a_history_conflict_handoff_20261201.md) 待 S18 主门、审计和差异率预检回传后审定 · [Route B 真实错配恢复](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
+| 待研究端裁决的备选 | [Route A 冲突历史归因](docs/research/route_a_history_conflict_handoff_20261201.md) S18 差异率预检达 `96.5%~97.3%`，待 S19 6-epoch 充分收敛主门通过后启动 · [Route B 真实错配恢复](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
 | 服务器环境、数据和目录 | [服务器配置指南](服务器环境配置指南.md) · [项目目录约定](docs/project_structure.md) · [来源与划分清单](manifests/README.md) |
 
 数据、权重和大型原始输出放在数据盘。Git 保留代码、配置、来源哈希和可核验的小型报告。
