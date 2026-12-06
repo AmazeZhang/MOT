@@ -1,6 +1,16 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前交接 · S19 六轮温启动对照（Stage E 已完成）
+## 当前任务 · S20 无泄漏 `train32` 洁净 `YOLOX-X` 检测底座与零训练 `OC-SORT` 基准 (`DESIGN_READY_NOT_RUN`)
+
+更新至 2026-12-07（研究端复核 S19 后按路线一立项 **S20**，并储备 **路线二**）。
+- **为什么转向 S20 路线一：** S19 六轮对照（`48.421 -> 49.457`, `+1.036 < 1.5`）证实 `R50-DETR` 上 `DualScaleContext + InfoNCE + OccDrop` 已按门关闭；根本瓶颈在 `train32` `R50-DETR` 底座 `DetA ~ 64` 过弱（对比 `YOLOX` 流历史 `T2_TH040 = 81.394 DetA / 57.572 HOTA`）。先建严格无 `dev8` 重叠的强检测流底座，通过后再启动 **路线二**（**2A 失配断片跨缺口重锚定** 或 **2B 局部遮挡可见性代理与中心偏移修正**）。
+- **执行指令（严格禁用物理 GPU0 与 GPU5，仅用物理 GPU `1,2,3,4,6,7` / 单卡 `GPU1`）：**
+  1. **Stage A：** 读取 `OC_SORT@bb2f686` 上游 DanceTrack `YOLOX-X` 训练与 `mot-det` 环境配置，校验官方 COCO-only `yolox_x.pth`（禁 `bytetrack_dance_model.pth.tar`），仅用 `motion_train32`（`32` 段、`34,231` 帧）构造 COCO JSON 并断言与 `dev8` 重叠为 `0`；跑 6 卡 `10-step` smoke + `100-step` 测速，从 `[上游默认 max_epoch, 12, 10, 8, 6]` 选满足 **`<= 10.0h / 60.0 GPUh`**（硬上限 `14.0h / 84.0 GPUh`）的最大 epoch 锁定至 `runtime_lock.json`。
+  2. **Stage B–E：** 完成 **[S20 任务书](S20_CLEAN_YOLOX_FOUNDATION_TASK.md)** 与 **[S20 冻结协议](../../manifests/protocols/s20_clean_yolox_foundation_20261207.yaml)** 训练 → GPU1 导出 `dev8`（`conf>=0.10, nms=0.70`）缓存并统计 `0.30 / 0.60` 检测质量与原版零训练 `OC-SORT@0.60` 闭环指标 → 输出 CLEAR 错因分解（`newborn` 断片 vs 高交叠切换）至 `reports/baselines/s20_clean_yolox_foundation_20261207/` 后**严格停在 Stage E**（不开启 S21 训练或 `commit/push`）。
+
+---
+
+## 前序阶段 · S19 六轮温启动对照（`STOP_AT_FROZEN_NUMERIC_GATE` / 当前记忆包关闭）
 
 北京时间 2026-12-07 00:17 完成并停在 Stage E。两臂各完成六轮训练和末轮 dev8 单次评测，总墙钟 35.114 小时、209.002 GPUh。冻结裁决为 **`STOP_AT_FROZEN_NUMERIC_GATE`**。HOTA 48.421 → 49.457（+1.036 < 1.5），AssA +1.310 < 2.0。IDF1 +1.124，逐视频 HOTA 胜出 6/8，拥挤三段 IDSW 2,969 → 2,077（−30.04%）。[权威报告](../../reports/feasibility/s19_converged_warm_motip_20261205/README.md)
 

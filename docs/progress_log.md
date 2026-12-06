@@ -1528,3 +1528,10 @@
 - **`STOP_AT_FROZEN_NUMERIC_GATE`。** HOTA 48.421 → 49.457（+1.036 < 1.5），AssA +1.310 < 2.0。IDF1 +1.124，逐视频 HOTA 胜出 6/8，拥挤三段 IDSW 2,969 → 2,077（−30.04%）。`0020` 的 HOTA、AssA 下降，`0044` 的 AssA 下降。相对 S18 两臂差距收窄，但训练轮数与 LR 日程同时变化，单次末轮结果只能描述该配方在这批视频上的表现。[权威报告](../reports/feasibility/s19_converged_warm_motip_20261205/README.md)
 - 只读复核了全精度总体及逐视频 162 个指标值、21 份锁定源码、399,672 条训练 rank 日志、末轮 checkpoint 与评测关联，以及 16 份分数轨迹的 968 个分位数。完整性审计为同家族暂定 `WARN`。本次复核未独立重跑。[检查记录](../reports/feasibility/s19_converged_warm_motip_20261205/checks.json) · [完整性审计](../reports/feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md)
 - **下一步。** 研究端按冻结规则结束当前记忆变体，再审议单独立项的 S20 新假设。S19 已停在 Stage E，未启动 Route A 或多种子，未提交或推送。[当前交接](a2a/LATEST.md)
+
+## 2026-12-07 · S19 复核收束与 S20（路线一：洁净 `YOLOX-X` 底座）+ 路线二储备立项
+
+- **S19 复核结论（按冻结门停止当前 MOTIP 记忆变体）：** 拉取 `3f6a5e0` 并复算 `S19` 逐视频指标与 `diagnostics.json`：6 轮（`milestones=[4, 5]`）下原生 `M_BASE_CLEAN` 从 S18 的 `40.192` 跳至 `48.421`（`+8.229`，AssA `+10.998`），`M_OUR_CLEAN` 仅 `47.347 -> 49.457`（`+2.110`），净差距缩至 `+1.036 < 1.5` HOTA / `+1.310 < 2.0` AssA，七段中位数仅 `+0.234`（主要依赖 `0053 +7.863`，而 `0037` 反跌 `-1.390`、`0020` `-0.381`），正式终止该记忆变体并登记 `REJECTED`，暂停基于该包的 `Route A` 跟进。
+- **立项 S20 路线一（[任务书](a2a/S20_CLEAN_YOLOX_FOUNDATION_TASK.md) / [协议](../manifests/protocols/s20_clean_yolox_foundation_20261207.yaml) / [LATEST](a2a/LATEST.md)）：** 确认 `MOTIP2` 代码未开源而 `OC_SORT@bb2f686` 源码已就位，立项先用官方 COCO-only `yolox_x.pth` 严格仅在 `motion_train32`（34,231 帧，零 `dev8` 重叠）微调 **`YOLOX_TRAIN32_CLEAN`**（6 卡 `1,2,3,4,6,7`，禁用 GPU0/5，预算目标 `<= 10.0h / 60.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`）并导出 `dev8` 检测缓存 + 运行零训练原版 `OC-SORT@0.60` 基准与 CLEAR 错因剖解（底座门槛 `DetA >= 75.0`、拥挤三段 `>= 66.0`、`6/8` 胜过 S17）。
+- **同步储备路线二：** 在 [创新主张台账](research_governance/innovation_registry.md) 记录 S20 底座站稳后的 `S21` 候选创新：**2A（失配断片后的时空交互跨缺口重锚定）** 与 **2B（局部遮挡可见性代理与中心漂移解耦，必要时接入 `PersonPath22`）**。
+- **未执行 / 下一步：** 本轮仅做研究调研、结果核对与 S20 文档起草，未运行新 GPU 作业；等待用户确认提交推送后交由服务器今夜启动 S20。

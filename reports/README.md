@@ -4,6 +4,7 @@
 
 | 阶段 | 回传结论 | 证据 |
 | --- | --- | --- |
+| S19 六轮温启动追踪 | `STOP_AT_FROZEN_NUMERIC_GATE`（HOTA 48.421 → 49.457，`+1.036 < 1.5`），审计 `WARN`，MOTIP 记忆路线终止 | [报告](feasibility/s19_converged_warm_motip_20261205/README.md) · [审计](feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md) · [结论边界](feasibility/s19_converged_warm_motip_20261205/CLAIMS_FROM_RESULTS.md) |
 | S18 温启动洁净追踪 | 五项数值达门（HOTA 40.192 → 47.347，`+7.154`，`8/8` 胜），审计 `WARN`，后续待研究端裁决 | [报告](feasibility/s18_clean_warm_motip_memory_20261204/README.md) · [审计](feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s18_clean_warm_motip_memory_20261204/CLAIMS_FROM_RESULTS.md) |
 | S17 检测底座 | `FOUNDATION_GATE_NOT_MET`，末轮权重归档为候选底座 | [报告](baselines/s17_clean_detr_foundation_20261203/README.md) · [服务器交接](../docs/a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md) · [审计](baselines/s17_clean_detr_foundation_20261203/EXPERIMENT_AUDIT.md) |
 | S16 可训练记忆与离线探针 | C v3 数值达门、审计 `FAIL`，晋级暂缓。B2 停止 FM，保留确定性对照。 | [A/B1 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md) · [B2 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/b2/README.md) · [C v3 报告](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/README.md) · [C v3 审计](feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/c_v3/EXPERIMENT_AUDIT.md) |

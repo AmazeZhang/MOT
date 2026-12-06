@@ -1,0 +1,149 @@
+protocol_id: s20_clean_yolox_foundation_20261207
+version: 1
+created_on: '2026-12-07'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S20_CLEAN_YOLOX_FOUNDATION_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/baselines/s20_clean_yolox_foundation_20261207
+claim_level: BASELINE_INFRASTRUCTURE_AND_ZERO_TRAIN_DIAGNOSTIC_NO_INNOVATION_CLAIM
+
+purpose: >
+  Establish a leakage-free strong detection foundation (YOLOX-X initialized from COCO-only
+  weights and trained strictly on motion_train32) after S19 terminated R50-Deformable-DETR
+  MOTIP memory tuning (DetA ~64 bottleneck). Verify dev8 detection quality (DetA >= 75.0)
+  and record an exact zero-train OC-SORT closed-loop baseline + error taxonomy on top of the
+  clean YOLOX detections to guide S21 Route 2 association research.
+
+predecessors:
+  s19_report: reports/feasibility/s19_converged_warm_motip_20261205/README.md
+  s19_decision: STOP_AT_FROZEN_NUMERIC_GATE_CLOSE_MOTIP_MEMORY_VARIANT
+  s17_report: reports/baselines/s17_clean_detr_foundation_20261203/README.md
+  g1_ocsort_val_manifest: manifests/detections/ocsort_yolox_dance_val.yaml
+  s08_camel_report: reports/baselines/s08_camel_baseline_20261125/README.md
+
+upstream:
+  detector_code_repo: https://github.com/noahcao/OC_SORT
+  detector_code_commit: bb2f6867a41082558d95ab47a854a3918de7831b
+  local_checkout_expected_or_verify: /media/imc/data/mot-data/third_party/OC_SORT
+  coco_init_url: https://github.com/Megvii-BaseDetection/storage/releases/download/0.0.1/yolox_x.pth
+  coco_init_expected_storage: /media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth
+  forbidden_init_ckpts:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+  forbidden_reason: trained_on_full_dancetrack_train40_which_contains_dev8
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_training_overlap: true
+  dev8_prior_exposure_disclosure: previously_inspected_in_s10_through_s19_used_here_for_read_only_gate_and_diagnostics
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  eval_physical_gpu: 1
+  map_and_idle_check_before_and_after_every_gpu_attempt: true
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+training_and_schedule_policy:
+  seed: 13
+  input_size: [800, 1440]
+  num_classes: 1
+  precision: fp16_or_fp32_record_exact_resolved_setting_in_runtime_lock
+  init_checkpoint: COCO_only_yolox_x_pth
+  checkpoint_selection: exact_final_epoch_checkpoint_no_dev8_epoch_selection
+  schedule_resolution_in_stage_a:
+    mode: inspect_ocsort_dancetrack_yolox_exp_and_run_6gpu_10step_smoke_and_100step_probe
+    candidate_epoch_ladder_descending: [upstream_max_epoch, 12, 10, 8, 6]
+    selection_rule: >
+      Choose the largest epoch count from candidate_epoch_ladder_descending whose
+      projected 6-GPU training + dev8 eval wall time <= 10.0 hours AND GPU hours <= 60.0 GPUh.
+      Scale no_aug_epochs and warmup_epochs cleanly if shortened from upstream default, and
+      follow YOLOX linear LR scaling (lr = basic_lr_per_img * global_batch_size) identically
+      across resolved batch size. Lock exact config, COCO SHA256, and package versions in
+      runtime_lock.json before Stage B.
+    hard_stop_if_even_6_epochs_exceeds: {wall_hours: 14.0, gpu_hours: 84.0}
+  per_rank_or_step_logging_required: true
+  zero_nonfinite_steps_required: true
+
+stages:
+  A_source_coco_download_train32_json_and_smoke:
+    actions:
+      - audit_OC_SORT_bb2f686_dancetrack_yolox_x_exp_and_training_entry
+      - obtain_and_verify_official_COCO_only_yolox_x_pth_sha256
+      - build_coco_format_train32_json_strictly_from_32_sequences_34231_frames_zero_dev8_images
+      - run_6gpu_10step_smoke_and_100step_timing_probe_lock_runtime_lock_json
+    gate: zero_gpu_errors_zero_dev8_overlap_finite_steps_within_budget
+  B_train32_yolox_x_foundation:
+    actions:
+      - train_YOLOX_TRAIN32_CLEAN_on_6gpus_for_locked_epochs
+      - verify_final_checkpoint_sha256_and_zero_abs_diff_cpu_reload
+    gate: 100pct_steps_finite_zero_gpu_errors_final_ckpt_saved
+  C_dev8_detection_cache_and_zero_train_ocsort:
+    actions:
+      - export_dev8_detection_caches_at_conf_0_10_nms_0_70_for_YOLOX_COCO_INIT_and_YOLOX_TRAIN32_CLEAN
+      - evaluate_detection_DetA_DetRe_DetPr_LocA_TP_FP_FN_at_conf_0_30_and_0_60
+      - run_unmodified_OC_SORT_bb2f686_det_thresh_0_6_iou_0_3_delta_t_3_inertia_0_2_once_on_dev8_for_both
+      - optionally_cache_train32_detections_of_YOLOX_TRAIN32_CLEAN_for_future_s21_if_budget_allows
+    gate: 8_of_8_sequences_7565_frames_exact_export_zero_gt_in_inference
+  D_and_E_taxonomy_export_and_stop:
+    actions:
+      - export_clear_idsw_newborn_gap_and_crowd_overlap_taxonomy_for_YOLOX_OCSORT
+      - compare_against_S17_R50DETR_DetA_67_219_and_S19_MOTIP_49_457
+      - export_report_bundle_under_reports_baselines_s20_clean_yolox_foundation_20261207
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_always_wait_for_research_decision_before_s21_route2
+
+evaluation_and_gates:
+  detection_thresholds_reported: [0.30, 0.60]
+  detection_primary_gate_threshold: 0.60
+  detection_crossref_threshold_s17: 0.30
+  tracking_baseline: unmodified_OC_SORT_det_thresh_0_60_use_byte_false
+  primary_metrics: [DetA, DetRe, DetPr, LocA, HOTA, AssA, IDF1]
+  secondary_metrics: [MOTA, IDSW, FP, FN, Frag, ms_per_frame, params]
+  stratum_breakdown_required:
+    crowd_three_seqs: [dancetrack0012, dancetrack0020, dancetrack0044]
+    other_five_seqs: remaining_five_dev8_sequences
+  foundation_ready_gate_for_s21_route2:
+    description: >
+      Proceed to S21 Route 2 (association innovation on fixed clean YOLOX detections) if
+      YOLOX_TRAIN32_CLEAN clears strong detection foundation without dev8 leakage.
+    deta_at_0_30_or_0_60_min: 75.0
+    crowd_three_deta_min: 66.0
+    per_sequence_deta_wins_over_s17_r50detr_min: 6
+
+budgets:
+  wall_hours_target_max: 10.0
+  gpu_hours_target_max: 60.0
+  hard_stop_wall_hours_max: 14.0
+  hard_stop_gpu_hours_max: 84.0
+  extra_storage_gib_max: 30
+  minimum_remaining_free_gib: 50
+  targeted_compatibility_repairs_per_blocker_max: 2
+
+not_in_scope:
+  - physical_gpu0_or_gpu5_cuda_use
+  - training_with_dev8_or_val25_images
+  - s21_route2_association_training_before_review
+  - dev8_hyperparameter_tuning
+  - official_dancetrack_val_test_or_sportsmot
+  - automatic_git_commit_or_push
