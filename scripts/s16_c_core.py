@@ -107,7 +107,7 @@ class DualScaleContext(nn.Module):
         return self.native(info)
 
 
-def instance_nce(projected, boxes, valid, true_ids):
+def instance_nce(projected, boxes, valid, true_ids, *, count_skips=False):
     steps = torch.arange(projected.shape[2], device=projected.device)
     # Native unknown columns are aligned by GT instance across a clip.
     candidate = ((steps[None, None, :, None, None] > steps[None, None, None, :, None])
@@ -126,7 +126,11 @@ def instance_nce(projected, boxes, valid, true_ids):
     logits = (normalized @ normalized.transpose(-1, -2)) / 0.07
     combined = torch.cat((positive.unsqueeze(-1), logits.masked_fill(~negatives, -1e4)), dim=-1)
     terms = (combined.logsumexp(-1) - positive) * use
-    return terms.sum() / use.sum().clamp_min(1), use.sum().detach()
+    count = use.sum()
+    result = terms.sum() / count.clamp_min(1), count.detach()
+    if count_skips:
+        return (*result, (valid & ~use).sum().detach())
+    return result
 
 
 def occlusion_choices(boxes, unknown_mask, unknown_indices, trajectory_mask, trajectory_indices, words, rng):

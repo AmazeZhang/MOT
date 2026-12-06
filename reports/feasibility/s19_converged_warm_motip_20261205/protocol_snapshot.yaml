@@ -1,0 +1,167 @@
+protocol_id: s19_converged_warm_motip_20261205
+version: 1
+created_on: '2026-12-05'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S19_CONVERGED_WARM_MOTIP_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s19_converged_warm_motip_20261205
+
+purpose: >
+  Test whether the large S18 gain (+7.154 HOTA, +9.121 AssA, 8/8 wins) over warm-started
+  M_BASE_CLEAN persists and clears historical baseline T2_TH040 (57.572) when both arms are
+  trained to a converged 6-epoch schedule (33,306 steps/arm, milestones=[4, 5], doubling S18's
+  3-epoch budget), ruling out mere early-epoch convergence speedup of L_inst_nce.
+
+predecessors:
+  s17_report: reports/baselines/s17_clean_detr_foundation_20261203/README.md
+  s18_report: reports/feasibility/s18_clean_warm_motip_memory_20261204/README.md
+  s18_audit: reports/feasibility/s18_clean_warm_motip_memory_20261204/EXPERIMENT_AUDIT.md
+  s18_finding_motivating_s19: >
+    In S18 (3 epochs), M_OUR_CLEAN beat M_BASE_CLEAN by +7.154 HOTA (40.192 -> 47.347), +9.121 AssA,
+    and 8/8 per-sequence wins with clean audit (WARN). However, 3-epoch warm M_BASE_CLEAN stayed at
+    40.192 (AssA 26.397; 0053 AssA only 28.464 despite DetA 87.185), still far below MOTIP's
+    10-epoch operating regime and below T2_TH040 (57.572). S19 doubles the schedule to 6 epochs
+    with proportional [4, 5] LR decay to test converged performance.
+
+shared_detector_init:
+  checkpoint_expected: /media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth
+  checkpoint_sha256: 8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e
+  provenance: trained_strictly_on_motion_train32_20epochs_only_detr_zero_dev8_overlap
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_training_overlap: true
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  eval_physical_gpu: 1
+  map_and_idle_check_before_and_after_every_gpu_attempt: true
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+stage_a_acceptance_before_long_training:
+  actions:
+    - record_full_runtime_environment_packages_and_torch_cuda_versions_in_runtime_lock_json
+    - verify_s17_epoch20_sha256_and_train32_dev8_disjointness
+    - verify_byte_for_byte_shared_parameter_init_between_M_BASE_CLEAN_and_M_OUR_CLEAN
+    - verify_M_OUR_CLEAN_with_additions_disabled_matches_M_BASE_CLEAN
+    - verify_unknown_features_has_no_distance_mixture_addition
+    - verify_nce_skipped_counter_and_nonzero_grad_flow_to_memory_projection_and_id_decoder
+    - run_6gpu_20step_smoke_recording_per_rank_finiteness_and_zero_gpu_errors
+    - project_two_arm_6ep_wall_and_gpu_hours_within_42h_252GPUh_cap
+  gate: all_checks_pass_and_projected_total_within_42h_252GPUh
+
+stage_b_training_recipe:
+  conditions: [M_BASE_CLEAN, M_OUR_CLEAN]
+  seed: 13
+  upstream_motip_commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  detr_init: shared_detector_init.checkpoint_expected
+  detr_num_train_frames: upstream_config_default_4
+  epochs_per_arm: 6
+  lr_schedule:
+    base_lr_and_warmup: upstream_default_with_warmup_capped_at_1_epoch_identical_both_arms
+    scheduler_type: MultiStepLR
+    milestones_epoch_zero_based: [4, 5]
+    gamma: 0.1
+    description: train epochs 0..3 at base LR, 0.1x at epoch 4 (5th), 0.01x at epoch 5 (6th)
+  checkpoint_save_epochs: [4, 6]
+  checkpoint_eval_rule: exact_epoch_6_final_checkpoint_only_no_dev8_checkpoint_selection
+  expected_optimizer_steps_per_epoch: 5551
+  expected_optimizer_steps_per_arm_total: 33306
+  expected_global_exposures_per_arm_total_including_ddp_padding: 199836
+  required_extra_step_metrics: [nce_anchors, nce_skipped, drops, suppress_edges, nce_loss, occ_loss]
+
+frozen_scientific_definitions:
+  identical_to_s18: true
+  training_slot_provenance_boundary: >
+    Identical to S18: both arms use native MOTIP clip-level DETR-GT Hungarian matching solely to
+    organize training trajectory columns/slots and validity masks. DualScaleContext historical boxes,
+    confidences, max neighbor IoUs, and causal velocity offsets use strictly predicted DETR outputs
+    with future masking. Inference uses zero GT.
+  M_BASE_CLEAN:
+    description: unmodified upstream MOTIP@ffc0e905 trained 6 epochs from S17 epoch20.pth
+    dual_scale_context: false
+    lambda_inst_nce: 0.0
+    p_occ_drop: 0.0
+    lambda_occ: 0.0
+  M_OUR_CLEAN:
+    description: >
+      Identical S17 epoch20 init, sampler, 6-epoch schedule, and training slots plus trajectory-side
+      DualScaleContext (no unknown_features distance mixture), L_inst_nce (tau=0.07, lambda=0.25),
+      and Occlusion-Drop (p=0.20, lambda=0.20).
+    dual_scale_context_enabled: true
+    query_distance_mixture_hack_removed: true
+    lambda_inst_nce: 0.25
+    inst_nce_tau: 0.07
+    p_occ_drop: 0.20
+    lambda_occ: 0.20
+
+stage_c_and_d_evaluation_and_gates:
+  assignment_protocol: object-max
+  id_thresh: 0.20
+  det_thresh: upstream_default_0_30
+  newborn_thresh: upstream_default_0_60
+  dev8_use: single_closed_loop_eval_on_final_epoch_6_checkpoint_per_arm
+  primary_metrics: [HOTA, AssA, IDF1]
+  secondary_metrics: [DetA, MOTA, IDSW, FP, FN, Frag, ms_per_frame, extra_params]
+  required_extra_eval_diagnostics:
+    - detector_and_id_posterior_score_quantiles_in_diagnostics_json
+    - clear_iou05_switch_taxonomy_and_newborn_splits_after_gap
+    - route_a_conflict_fraction_on_final_epoch_6_rollouts
+    - crowd_three_vs_other_five_stratum_metrics
+    - paired_event_cases_jsonl
+  promotion_gates_for_s20_route_a_attribution_and_multiseed:
+    integrity_audit_must_not_fail: true
+    delta_hota_over_converged_m_base_clean_min: 1.5
+    delta_assa_over_converged_m_base_clean_min: 2.0
+    delta_idf1_strictly_positive: true
+    crowd_idsw_reduction_0012_0020_0044_pct_min: 15.0
+    per_sequence_hota_wins_min: 5
+    converged_absolute_check: >
+      Compare converged M_BASE_CLEAN and M_OUR_CLEAN explicitly against S18 3-epoch results
+      (40.192 -> 47.347) and calibrated historical reference T2_TH040 (57.572) to verify whether
+      the package achieves strong absolute convergence beyond speed-up.
+  stop_and_pivot_rule: >
+    If converged 6-epoch M_BASE_CLEAN closes the gap such that delta_HOTA < +1.5 or delta_AssA < +2.0
+    (or if crowd 0020/0044 bottlenecks stall both arms far below viable thesis gains), stop expanding
+    current MOTIP memory heuristics and pivot in S20 rather than tuning on dev8.
+
+stage_e_stop:
+  export_dir: reports/feasibility/s19_converged_warm_motip_20261205
+  stop_after: stage_e_handoff_always_wait_for_research_decision
+
+budgets:
+  projected_wall_hours_two_arms: 35.2
+  projected_gpu_hours_two_arms: 208.0
+  stage_a_to_e_wall_hours_max: 42.0
+  stage_a_to_e_gpu_hours_max: 252.0
+  extra_storage_gib_max: 35
+  minimum_remaining_free_gib: 50
+  targeted_compatibility_repairs_per_blocker_max: 2
+
+not_in_scope:
+  - physical_gpu0_or_gpu5_cuda_use
+  - dev8_eval_on_intermediate_epoch4_checkpoint
+  - route_a_attribution_arms_before_s19_review
+  - multi_seed_37_73
+  - official_dancetrack_val_test_or_sportsmot
+  - automatic_git_commit_or_push

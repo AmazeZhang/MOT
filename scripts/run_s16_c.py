@@ -173,11 +173,11 @@ class Tier1Hooks:
         context = self.model.trajectory_modeling
         if context.auxiliary is None:
             raise RuntimeError("tracking context did not return the step's NCE supervision")
-        nce, nce_count = context.auxiliary
+        nce, nce_count, *skip_count = context.auxiliary
         context.auxiliary = None
         occ = occlusion_loss(id_logits, id_labels, ~id_masks, supervision["edges"], supervision["words"])
         self.step_totals = torch.stack((nce.detach(), occ.detach(), nce_count, supervision["drop_count"],
-                                       supervision["edges"].sum()))
+                                       supervision["edges"].sum(), *skip_count))
         return base + 0.25 * nce + 0.20 * occ
 
 
@@ -226,7 +226,7 @@ class RankRecorder:
         }
         if self.hooks is not None:
             values = self.hooks.step_totals.tolist()
-            row.update(zip(("nce_loss", "occ_loss", "nce_anchors", "drops", "suppress_edges"), values))
+            row.update(zip(("nce_loss", "occ_loss", "nce_anchors", "drops", "suppress_edges", "nce_skipped"), values))
             if self.smoke:
                 context = self.model.trajectory_modeling
                 modules = {
@@ -254,7 +254,7 @@ class QuietLogger:
 def train(
     args, *, run_root=RUN_ROOT, protocol=PROTOCOL, conditions=CONDITIONS,
     config_for=common_config, create_model=model_config, check_assets=validate_assets,
-    hook_factory=Tier1Hooks, init_evidence=None, verify_final_reload=False,
+    hook_factory=Tier1Hooks, init_evidence=None, verify_final_reload=False, checkpoint_epochs=None,
 ):
     from accelerate import Accelerator
     from data.util import collate_fn
@@ -301,13 +301,13 @@ def train(
         hooks = hook_factory(upstream.prepare_for_motip, native_id_loss, model, accelerator.process_index)
         upstream.prepare_for_motip = hooks.prepare
     optimizer = AdamW(upstream.get_param_groups(model, config), lr=config["LR"], weight_decay=config["WEIGHT_DECAY"])
-    scheduler = MultiStepLR(optimizer, milestones=[2], gamma=0.1)
+    scheduler = MultiStepLR(optimizer, milestones=config["SCHEDULER_MILESTONES"], gamma=config["SCHEDULER_GAMMA"])
     recorder = RankRecorder(accelerator, stage, args.smoke, model, hooks)
     optimizer.register_step_pre_hook(recorder.before_update)
     model, optimizer, loader = accelerator.prepare(model, optimizer, loader)
     states = {"start_epoch": 0, "global_step": 0}
     epoch_rows = []
-    epochs = 1 if args.smoke else 3
+    epochs = 1 if args.smoke else config["EPOCHS"]
     for epoch in range(epochs):
         recorder.epoch = epoch
         sampler.prepare_for_epoch(epoch)
@@ -345,7 +345,7 @@ def train(
         scheduler.step()
         if accelerator.is_main_process:
             print(json.dumps(rows), flush=True)
-            if not args.smoke:
+            if not args.smoke and (checkpoint_epochs is None or epoch + 1 in checkpoint_epochs):
                 path = stage / f"epoch{epoch + 1}.pth"
                 temporary = path.with_suffix(".partial")
                 state = accelerator.unwrap_model(model).state_dict()
@@ -366,7 +366,7 @@ def train(
                 json_dump(stage / f"epoch{epoch + 1}.json", evidence)
         accelerator.wait_for_everyone()
     recorder.close()
-    if recorder.optimizer_step != (SMOKE_STEPS if args.smoke else 16653):
+    if recorder.optimizer_step != (SMOKE_STEPS if args.smoke else epochs * STEPS_PER_EPOCH):
         raise RuntimeError(f"unexpected optimizer steps: {recorder.optimizer_step}")
     if accelerator.is_main_process:
         json_dump(stage / "summary.json", {

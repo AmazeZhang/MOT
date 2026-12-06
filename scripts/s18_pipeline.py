@@ -37,19 +37,24 @@ def train_command(condition, run_id, smoke=False):
     return command + (["--smoke"] if smoke else [])
 
 
-def verify_training(run_id, condition, steps, smoke):
-    guard = guarded_result(run_id, PHYSICAL_GPUS)
-    attempt = RUN_ROOT/"attempts"/run_id
+def verify_training(
+    run_id, condition, steps, smoke, *, run_root=RUN_ROOT, guard_result=guarded_result,
+    training_config=config_for, final_epoch=3, capture_conflicts=True, extra_metrics=(),
+):
+    guard = guard_result(run_id, PHYSICAL_GPUS)
+    attempt = run_root/"attempts"/run_id
     summary, config = (read(attempt/f"{name}.json") for name in ("summary", "launch_config"))
     if (summary["status"] != "COMPLETED" or summary["condition"] != condition
             or summary["steps"] != steps or summary["smoke"] != smoke
-            or config["config"] != config_for(attempt) or config["detector_init_sha256"] != CHECKPOINT_SHA):
+            or config["config"] != training_config(attempt) or config["detector_init_sha256"] != CHECKPOINT_SHA):
         raise RuntimeError(f"incomplete or incompatible S18 attempt {run_id}")
     records = []
     for rank in range(6):
         path = attempt/f"rank{rank}.jsonl"
         maxima = dict.fromkeys(("memory_max_grad", "projection_max_grad", "id_decoder_max_grad"),0.0)
         events = dict.fromkeys(("nce_anchors", "drops", "suppress_edges"),0)
+        if "nce_skipped" in extra_metrics:
+            events["nce_skipped"] = 0
         count = 0
         with path.open() as handle:
             for count,line in enumerate(handle,1):
@@ -58,7 +63,11 @@ def verify_training(run_id, condition, steps, smoke):
                         or not all(math.isfinite(row[k]) for k in ("loss","detr_grad_norm","tracking_grad_norm","lr"))):
                     raise RuntimeError(f"incomplete/nonfinite S18 row {path}:{count}")
                 if condition == CONDITIONS[1]:
+                    if not all(math.isfinite(row[key]) for key in extra_metrics):
+                        raise RuntimeError(f"nonfinite auxiliary metric {path}:{count}")
                     for key in events:
+                        if row[key] < 0 or not float(row[key]).is_integer():
+                            raise RuntimeError(f"invalid auxiliary count {path}:{count}:{key}")
                         events[key] += row[key]
                     if smoke:
                         for name in maxima:
@@ -74,14 +83,16 @@ def verify_training(run_id, condition, steps, smoke):
                 if min(maxima.values()) <= 0 or min(events.values()) <= 0:
                     raise RuntimeError(f"missing S18 learning signal, {run_id} rank {rank}: {maxima} {events}")
                 record.update(maxima)
-                trace = attempt/f"conflicts_rank{rank}.jsonl"
-                record["conflicts_sha256"] = sha256_file(trace)
+                if capture_conflicts:
+                    trace = attempt/f"conflicts_rank{rank}.jsonl"
+                    record["conflicts_sha256"] = sha256_file(trace)
         records.append(record)
     result = {"run_id":run_id, "condition":condition, "guard":guard, "rank_records":records,
               "summary":summary, "launch_config":config}
     if not smoke:
-        evidence = read(attempt/"epoch3.json")
-        if evidence["cpu_reload_max_abs_difference"] != 0 or sha256_file(attempt/"epoch3.pth") != evidence["checkpoint_sha256"]:
+        evidence = read(attempt/f"epoch{final_epoch}.json")
+        if (evidence["cpu_reload_max_abs_difference"] != 0
+                or sha256_file(attempt/f"epoch{final_epoch}.pth") != evidence["checkpoint_sha256"]):
             raise RuntimeError(f"end-of-training CPU reload or hash check failed for {run_id}")
         result["final_checkpoint"] = evidence
     return result

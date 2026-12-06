@@ -1514,3 +1514,17 @@
 - **S18 复核结论（五项门禁与审计通过，但须排除“仅加速收敛”解释）：** 复算 `S18` 总体与逐视频 CSV：`M_OUR_CLEAN` 去掉未申报空间查询混入后在 `dev8` 取得 `HOTA 40.192342 -> 47.346762`（`+7.154420`）、`AssA 26.396644 -> 35.517314`（`+9.120670`）、`IDF1 +8.057309`、`IDSW 4909 -> 3500`、`FP 6339 -> 5393`、`FN 14646 -> 14095`，逐视频 HOTA 与 IDF1 均 `8/8` 全胜，拥挤三段 IDSW 降 `25.36%`（`0012` 翻红 `+4.362`），`Route A` 个体冲突差异率达 `96.56% / 97.33%`，审计仅 `WARN` 无 `FAIL`。但原生 `3-epoch` 基线仅 `40.192`（如 `0053 DetA 87.185` 下 `AssA` 仅 `28.464` 对比我方 `54.537`），远低于上游 MOTIP 10-epoch 正常区与 `T2_TH040 (57.572)`，尚不能排除 `L_inst_nce` 主要加快早期收敛。
 - **立项 S19（[任务书](a2a/S19_CONVERGED_WARM_MOTIP_TASK.md) / [协议](../manifests/protocols/s19_converged_warm_motip_20261205.yaml) / [LATEST](a2a/LATEST.md)）：** 按用户确认执行 **方案 A**：保持 `S17 epoch20.pth` 共享起点、无空间查询混入实现及 `object-max@0.20` 评测口径完全不变，将两臂训练翻倍至 **`6 epochs`（`33,306` 步/臂，`MultiStepLR(milestones=[4, 5], gamma=0.1)`）**（仅评测末轮 `epoch6.pth`，`epoch4.pth` 仅留存），补齐 `nce_skipped` 与评测分位数日志及环境依赖锁，在物理 GPU `1,2,3,4,6,7`（严格禁用 GPU0/GPU5，预算上限 **`42.0h / 252.0 GPUh`**）完成后停在 Stage E，正面验证 `M_BASE_CLEAN` 收敛后是否仍明显落后于 `M_OUR_CLEAN`（过门再转 `S20 Route A` 与多 seed）。
 - **已先完成本地文档合流提交 `e0215e6`；S19 待本轮校验后一并提交推送。**
+
+## 2026-12-05 · S19 Stage A 通过，六轮正式训练启动
+
+- 从 `367c81e` 执行冻结协议。核对 S17 末轮权重 SHA-256、train32/dev8 划分与 MOTIP 源码。保存 67 项 Python 包版本、CUDA 构建、驱动、二进制扩展哈希及 21 份执行源码快照。首次基线短测在优化前触发依赖快照检查，GPU 后检通过。将旧环境、源码及退出记录归档，改为在分布式初始化前核验规范化后的依赖身份，重试通过。
+- 两臂各跑六卡 20 步，逐 rank loss 和梯度记录均有限，GPU 前后检查没有新增错误。处理臂共有 116,860 个有效 InfoNCE 锚点、5,505 个跳过锚点，每 rank 的记忆、共享投影与 ID 解码器梯度均有限且非零。CPU 合成样例核对新增计数不改变损失，并验证检测和 ID 后验分位数的分母及聚合。
+- 采用短测全段速度并预留评测与导出资源，锁定 37.026 小时、217.810 GPUh，低于 42 小时、252 GPUh。正式基线 `s19_b_base_v1` 已启动。两臂各 6 轮、33,306 步，原样使用 LR 里程碑 `[4, 5]`。记录存于数据盘 `runs/s19_converged_warm_motip_20261205/`。
+- **精确下一步。** 后台依次训练两臂，保留 `epoch4.pth` 用于恢复，正式闭环只读 `epoch6.pth`，在物理 GPU1 评测两臂一次，再完成 CPU 评分和 Stage E 交接。暂无 S19 闭环结果，未启动后续实验，未提交或推送。[当前任务](a2a/LATEST.md)
+
+## 2026-12-07 · S19 Stage E 完成与复核
+
+- 北京时间 00:17 完成。共享 S17 检测初始化，seed 13，两臂各完成六轮、33,306 次更新、199,836 个片段曝光。`epoch4.pth` 留作恢复，`epoch6.pth` 各跑一次 dev8（8/8 段、7,565 帧）。训练用物理 GPU 1、2、3、4、6、7，评测用 GPU1，已归档的 14 份前后检查无新增 GPU 错误。总墙钟 35.114 小时、209.002 GPUh，低于 42 小时和 252 GPUh 上限。源数据在 `/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/`。[运行谱系](../reports/feasibility/s19_converged_warm_motip_20261205/run_manifest.json)
+- **`STOP_AT_FROZEN_NUMERIC_GATE`。** HOTA 48.421 → 49.457（+1.036 < 1.5），AssA +1.310 < 2.0。IDF1 +1.124，逐视频 HOTA 胜出 6/8，拥挤三段 IDSW 2,969 → 2,077（−30.04%）。`0020` 的 HOTA、AssA 下降，`0044` 的 AssA 下降。相对 S18 两臂差距收窄，但训练轮数与 LR 日程同时变化，单次末轮结果只能描述该配方在这批视频上的表现。[权威报告](../reports/feasibility/s19_converged_warm_motip_20261205/README.md)
+- 只读复核了全精度总体及逐视频 162 个指标值、21 份锁定源码、399,672 条训练 rank 日志、末轮 checkpoint 与评测关联，以及 16 份分数轨迹的 968 个分位数。完整性审计为同家族暂定 `WARN`。本次复核未独立重跑。[检查记录](../reports/feasibility/s19_converged_warm_motip_20261205/checks.json) · [完整性审计](../reports/feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md)
+- **下一步。** 研究端按冻结规则结束当前记忆变体，再审议单独立项的 S20 新假设。S19 已停在 Stage E，未启动 Route A 或多种子，未提交或推送。[当前交接](a2a/LATEST.md)

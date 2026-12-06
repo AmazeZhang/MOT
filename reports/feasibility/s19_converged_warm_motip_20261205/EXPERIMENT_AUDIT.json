@@ -1,0 +1,90 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "reason_code": "bounded_scope_raw_data_lock_and_repair_documentation",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T00:37:19+08:00",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_family": "openai",
+  "executor_family": "openai",
+  "agent_id": "/root/s19_integrity",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-07_run01/001-s19-integrity-review.response.md",
+  "trace_location": "ignored_local",
+  "audited_input_hashes": {
+    "reports/feasibility/s19_converged_warm_motip_20261205/aggregate_metrics.csv": "sha256:79bb1b5efeda52a7c7d2282433c4bdbf655a6d28e33cfc762b460c24e3b85ca1",
+    "reports/feasibility/s19_converged_warm_motip_20261205/per_sequence_metrics.csv": "sha256:3cd12452f3c38f0f89615a1fc02bc38c847d82a6d75011344adf2133e7c80f5b",
+    "reports/feasibility/s19_converged_warm_motip_20261205/diagnostics.json": "sha256:4430238b6f42cca4c86ec215aaec35b742151d76d982d789fc51349598f43b3f",
+    "reports/feasibility/s19_converged_warm_motip_20261205/protocol_snapshot.yaml": "sha256:8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+    "reports/feasibility/s19_converged_warm_motip_20261205/historical_comparison.csv": "sha256:0c0c7395716d5fc23d97cc51c2bfab05c2d6a910fddaf639ff42814215fe0574",
+    "reports/feasibility/s19_converged_warm_motip_20261205/cases.jsonl": "sha256:5448d2731e6aeae222ae790f826b6bd8a0f297cb5d8ddea790ed0541012e3d5f",
+    "reports/feasibility/s19_converged_warm_motip_20261205/learning_curves.csv": "sha256:75124e210dd59c4576ab6cba8da0c9e60d232c80d3a604c196f6e47a90b5bbd8",
+    "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/official_dev8/summary.json": "sha256:1e543fefab8559db856e550249b7542c82d145832f64371731539520c5126460",
+    "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/runtime_lock.json": "sha256:7103630cb6767f16758d45a53475543146c0b206616c1c3793728bb978d28174",
+    "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/training_verification.json": "sha256:1833dabc1f8dcdf56039c208dde757476bc7f3f1e2ba236714ace3c3220b9c86",
+    "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/pipeline_result.json": "sha256:b68a4cb4c2c4be6f1d1c6ac0434b8d1232e3c80ef45e45b084cda0f04fdc5c89",
+    "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/stage_a_repair.json": "sha256:100e30f7aee02a1e7eb65854fd04dc038267448a910343c6790ed2ec0e0982f3"
+  },
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "evidence": [
+        "scripts/run_s16_c_eval.py:95",
+        "scripts/run_s16_c.py:115",
+        "scripts/run_s15_motip.py:713"
+      ],
+      "details": "Dataset train32 GT supervises training including identity labels and slot masks. Stage C inference is GT-free. Automated prose was qualified to distinguish training from inference."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "evidence": [
+        "scripts/export_s19.py:34",
+        "scripts/s15_motip_core.py:127",
+        "diagnostics.json"
+      ],
+      "details": "Native score scales and official TrackEval. 968 saved score quantiles recomputed."
+    },
+    "result_existence": {
+      "status": "pass",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "artifacts.json",
+        "run_manifest.json"
+      ],
+      "details": "162 full-precision fields, 16 saved tracks, recovery and evaluated checkpoint hashes, and seven historical rows checked."
+    },
+    "dead_code": {
+      "status": "pass",
+      "evidence": [
+        "scripts/export_s19.py:120",
+        "scripts/export_s16_c.py:55",
+        "training_verification.json",
+        "learning_curves.csv"
+      ],
+      "details": "Both frozen tracking runs and scoring verified. 399672 finite rank records and 4760 learning-curve rows checked. CLEAR and input-only precheck present."
+    },
+    "scope": {
+      "status": "warn",
+      "evidence": [
+        "protocol_snapshot.yaml:73",
+        "historical_comparison.csv",
+        "stage_a_repair.json"
+      ],
+      "details": "Reused dev8, seed 13, whole-package comparison, a single epoch6 endpoint, no raw data content hashes in the runtime lock, and original repair ledger omitting the crowd lookup compatibility fix."
+    },
+    "eval_type": {
+      "status": "pass",
+      "official_tracking": "real_gt",
+      "stage_d_clear": "real_gt_offline_diagnostic",
+      "route_a_precheck": "input_only_diagnostic"
+    }
+  },
+  "numeric_decision": "STOP_AT_FROZEN_NUMERIC_GATE",
+  "promotion_claim_supported": "no",
+  "independent_reproduction": "NOT_RUN"
+}

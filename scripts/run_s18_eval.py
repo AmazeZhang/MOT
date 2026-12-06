@@ -12,26 +12,29 @@ from s18_protocol import (
 )
 
 
-def load_final(condition, train_id, config):
+def load_final(
+    condition, train_id, config, *, run_root=RUN_ROOT, conditions=CONDITIONS, train_ids=TRAIN_IDS,
+    protocol=PROTOCOL, final_epoch=3, steps=STEPS, guard=guarded_result,
+):
     from models.motip import build
 
-    if train_id != TRAIN_IDS[CONDITIONS.index(condition)]:
-        raise RuntimeError("incorrect S18 condition checkpoint")
-    guarded_result(train_id, PHYSICAL_GPUS)
-    attempt = RUN_ROOT/"attempts"/train_id
-    evidence = read(attempt/"epoch3.json")
-    checkpoint = attempt/"epoch3.pth"
+    if train_id != train_ids[conditions.index(condition)]:
+        raise RuntimeError("incorrect condition checkpoint")
+    guard(train_id, PHYSICAL_GPUS)
+    attempt = run_root/"attempts"/train_id
+    evidence = read(attempt/f"epoch{final_epoch}.json")
+    checkpoint = attempt/f"epoch{final_epoch}.pth"
     expected = evidence["checkpoint_sha256"]
     if evidence["cpu_reload_max_abs_difference"] != 0 or sha256_file(checkpoint) != expected:
-        raise RuntimeError("S18 final checkpoint reload or SHA gate failed")
+        raise RuntimeError("final checkpoint reload or SHA gate failed")
     # Inputs are this experiment's completed guarded output, checked by SHA above.
     saved = torch.load(str(checkpoint), map_location="cpu", weights_only=False, mmap=True)
     if (saved["condition"], saved["epoch"], saved["global_step"], saved["protocol"]) != (
-        condition, 3, STEPS, sha256_file(PROTOCOL),
+        condition, final_epoch, steps, sha256_file(protocol),
     ):
-        raise RuntimeError("checkpoint metadata differs from S18")
+        raise RuntimeError("checkpoint metadata differs from the frozen final-epoch policy")
     model, _ = build(config)
-    if condition == CONDITIONS[1]:
+    if condition == conditions[1]:
         model.trajectory_modeling = CleanTrajectoryContext(model.trajectory_modeling)
     model.load_state_dict(saved["model"], strict=True)
     if not all(torch.equal(value, saved["model"][name]) for name,value in model.state_dict().items()):

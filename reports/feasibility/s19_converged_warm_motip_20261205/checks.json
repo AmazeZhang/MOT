@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "aggregate_rows": 2,
+  "sequence_rows": 16,
+  "curve_rows": 4760,
+  "cases": 15,
+  "finite_training_rank_records": 399672,
+  "expected_exposures_per_arm": 199836,
+  "checkpoint_evaluated_per_arm": "epoch6.pth",
+  "metric_export_exact": true,
+  "score_trace_coverage": "PASS",
+  "route_a_input_trace_coverage": "PASS",
+  "semantic_review": "WARN_SAME_FAMILY_PROVISIONAL",
+  "independent_reproduction": "NOT_RUN",
+  "authoritative_metric_fields_exact": 162,
+  "official_detailed_csv_crosscheck": "PASS",
+  "score_quantiles_recomputed": 968,
+  "runtime_source_hashes_checked": 21,
+  "checkpoint_hashes_checked": 4,
+  "gpu_preflight_postflight_records_checked": 14,
+  "claim_evidence_presence_checks_passed": 25,
+  "frozen_numeric_decision_recomputed": "STOP_AT_FROZEN_NUMERIC_GATE"
+}

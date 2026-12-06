@@ -76,7 +76,7 @@ def load_final_checkpoint(condition, train_id, config):
 @torch.no_grad()
 def evaluate(
     condition, train_id, run_id, *, run_root=RUN_ROOT, conditions=CONDITIONS,
-    config_for=common_config, checkpoint_loader=load_final_checkpoint, export_conflicts=False,
+    config_for=common_config, checkpoint_loader=load_final_checkpoint, export_conflicts=False, score_capture=None,
 ):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != GPU_UUIDS[1] or os.environ.get("CUDA_DEVICE_ORDER") != "PCI_BUS_ID":
         raise RuntimeError("dev8 inference requires guarded physical GPU1 selection")
@@ -121,12 +121,15 @@ def evaluate(
         started = time.monotonic()
         path = tracks / f"{sequence}.txt"
         conflict_rows = []
+        telemetry = score_capture() if score_capture is not None else None
         with path.open("x") as output:
             for frame, (image, _) in enumerate(loader, 1):
                 detections = model(frames=image.to(device), part="detr")
                 scores, categories, boxes, features = tracker._get_activate_detections(detections)
                 past_attrs = history_attributes(tracker, retained_attrs, device) if use_memory else None
                 id_scores = decode_scores(tracker, boxes, features, trajectory_detector_attrs=past_attrs)
+                if telemetry is not None:
+                    telemetry.observe(detections, scores, id_scores)
                 labels = native_pred_labels(tracker, id_scores, len(boxes))
                 applied = advance_with_predictions(tracker, scores, categories, boxes, features, labels)
                 result = tracker.current_track_results
@@ -150,6 +153,8 @@ def evaluate(
             with conflicts.open("x") as out:
                 out.writelines(json.dumps(item, allow_nan=False) + "\n" for item in conflict_rows)
             row["conflicts_sha256"] = sha256_file(conflicts)
+        if telemetry is not None:
+            row["score_trace"] = telemetry.save(stage / "scores" / f"{sequence}.npz")
         print(row, flush=True)
         rows.append(row)
     if sum(row["frames"] for row in rows) != 7565:

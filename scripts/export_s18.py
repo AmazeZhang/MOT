@@ -48,6 +48,21 @@ def sum_observations(items):
     return total
 
 
+def dev_conflict_stats(evaluations, artifact_paths, *, run_root=RUN_ROOT):
+    development = {}
+    for condition, evaluation in evaluations.items():
+        per_seq = {}
+        for row in evaluation["sequence_rows"]:
+            seq = row["sequence"]
+            path = run_root/"attempts"/evaluation["run_id"]/"conflicts"/f"{seq}.jsonl"
+            per_seq[seq] = count_observations(path,row["conflicts_sha256"])
+            artifact_paths[f"{evaluation['run_id']}_{seq}_conflicts"] = path
+            if per_seq[seq]["frame_records"] != row["frames"]:
+                raise RuntimeError(f"incorrect dev8 observation-frame coverage in {path}")
+        development[condition] = {"overall":sum_observations(list(per_seq.values())),"per_sequence":per_seq}
+    return development
+
+
 def route_precheck(lock, evaluations, artifact_paths):
     train = RUN_ROOT/"attempts"/SMOKE_IDS[1]
     probes = []
@@ -58,17 +73,6 @@ def route_precheck(lock, evaluations, artifact_paths):
         artifact_paths[f"train_conflicts_rank{rank}"] = path
         if probes[-1]["frame_records"] != 20*30:
             raise RuntimeError(f"incorrect smoke clip coverage in {path}")
-    development = {}
-    for condition, evaluation in evaluations.items():
-        per_seq = {}
-        for row in evaluation["sequence_rows"]:
-            seq = row["sequence"]
-            path = RUN_ROOT/"attempts"/evaluation["run_id"]/"conflicts"/f"{seq}.jsonl"
-            per_seq[seq] = count_observations(path,row["conflicts_sha256"])
-            artifact_paths[f"{evaluation['run_id']}_{seq}_conflicts"] = path
-            if per_seq[seq]["frame_records"] != row["frames"]:
-                raise RuntimeError(f"incorrect dev8 observation-frame coverage in {path}")
-        development[condition] = {"overall":sum_observations(list(per_seq.values())),"per_sequence":per_seq}
     return {
         "status":"COMPLETED", "tolerance":TOLERANCE,
         "conflict":"Maximum predicted box IoU with a different active detection in the same frame",
@@ -76,19 +80,20 @@ def route_precheck(lock, evaluations, artifact_paths):
         "train_scope":"Treatment 20-step smoke only, six ranks, post-drop GT-aligned valid slots with a later valid query, counting group occurrences",
         "train_smoke":{"overall":sum_observations(probes),"by_rank":probes},
         "dev_scope":"Every retained detection written to the native tracker history, stratified by independent evaluation arm",
-        "dev8":development,"decision_replay":False,"additional_gpu_training_or_inference":False,
+        "dev8":dev_conflict_stats(evaluations, artifact_paths),"decision_replay":False,"additional_gpu_training_or_inference":False,
     }
 
 
-def prepare_tracks(lock, artifact_paths):
-    pair = RUN_ROOT/"joint_trackers"
+def prepare_tracks(lock, artifact_paths, *, run_root=RUN_ROOT, train_ids=TRAIN_IDS, eval_ids=EVAL_IDS,
+                   guard=guarded_result, final_epoch=3):
+    pair = run_root/"joint_trackers"
     pair.mkdir(exist_ok=True)
     evaluations = {}
     sequences = lock["cpu_acceptance"]["dev8"]["sequences"]
-    training = read(RUN_ROOT/"training_verification.json")
-    for condition, train_id, run_id in zip(CONDITIONS,TRAIN_IDS,EVAL_IDS):
-        guarded_result(run_id,[1])
-        attempt = RUN_ROOT/"attempts"/run_id
+    training = read(run_root/"training_verification.json")
+    for condition, train_id, run_id in zip(CONDITIONS,train_ids,eval_ids):
+        guard(run_id,[1])
+        attempt = run_root/"attempts"/run_id
         summary = read(attempt/"summary.json")
         rows = summary["sequence_rows"]
         frame_counts = {row["sequence"]:row["frames"] for row in rows}
@@ -108,13 +113,13 @@ def prepare_tracks(lock, artifact_paths):
             link.symlink_to(source,target_is_directory=True)
         if link.resolve()!=source.resolve():
             raise RuntimeError("existing tracker link differs from locked attempt")
-        artifact_paths[f"{train_id}_final_checkpoint"] = RUN_ROOT/"attempts"/train_id/"epoch3.pth"
+        artifact_paths[f"{train_id}_final_checkpoint"] = run_root/"attempts"/train_id/f"epoch{final_epoch}.pth"
         artifact_paths[f"{run_id}_summary"] = attempt/"summary.json"
         evaluations[condition] = summary
     return pair,evaluations,training
 
 
-def grade(results, diagnostic, sequences, crowd):
+def grade(results, diagnostic, sequences, crowd, *, rule=None, baseline_key="m_base_clean"):
     left,right = (results[c] for c in CONDITIONS)
     deltas = {k:right["COMBINED_SEQ"][k]-left["COMBINED_SEQ"][k] for k in ("HOTA","AssA","IDF1","DetA","IDSW","FP","FN","Frag")}
     paired = {seq:{k:right["per_sequence"][seq][k]-left["per_sequence"][seq][k] for k in ("HOTA","AssA","IDSW","FP","FN")}
@@ -122,10 +127,11 @@ def grade(results, diagnostic, sequences, crowd):
     wins = sum(row["HOTA"]>0 for row in paired.values())
     first,second = (diagnostic["strata"]["crowd_three"][c]["idsw"] for c in CONDITIONS)
     reduction = 100*(first-second)/first if first else None
-    rule = SCORING["promotion_gates_for_s19_route_a_and_multiseed"]
+    if rule is None:
+        rule = SCORING["promotion_gates_for_s19_route_a_and_multiseed"]
     gates = {
-        "delta_hota":deltas["HOTA"]>=rule["delta_hota_over_m_base_clean_min"],
-        "delta_assa":deltas["AssA"]>=rule["delta_assa_over_m_base_clean_min"],
+        "delta_hota":deltas["HOTA"]>=rule[f"delta_hota_over_{baseline_key}_min"],
+        "delta_assa":deltas["AssA"]>=rule[f"delta_assa_over_{baseline_key}_min"],
         "delta_idf1":deltas["IDF1"]>0,
         "crowd_idsw":reduction is not None and reduction>=rule["crowd_idsw_reduction_0012_0020_0044_pct_min"],
         "hota_wins":wins>=rule["per_sequence_hota_wins_min"],

@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-07 · S19 six-epoch warm-start MOTIP comparison
+
+- The package gained 1.036 HOTA, 1.310 AssA, and 1.124 IDF1 points on reused dev8 at seed 13. Six sequence wins and a 30.04% reduction in crowd-three IDSW passed. The HOTA and AssA minima were missed, so the reviewer found no support for promotion. Sequence 0020 contributed 826 of the 892 fewer crowd ID switches and lost HOTA and AssA.
+- The HOTA gap fell from 7.154 points in S18 to 1.036 in S19. The changed schedule and single final evaluation limit conclusions about training speed, convergence and the individual package components. The same-family provisional judgments archive a bounded positive observation and a failed promotion gate. Close this variant and leave any different hypothesis to a separately frozen task. [Report](reports/feasibility/s19_converged_warm_motip_20261205/README.md) · [Claim review](reports/feasibility/s19_converged_warm_motip_20261205/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-05 · S18 clean warm-start MOTIP comparison
 
 - The seed-13 three-part package gained 7.154 HOTA, 9.121 AssA, and 8.057 IDF1 points on reused dev8 with eight sequence wins. It reached all five within-run numerical thresholds.

@@ -100,23 +100,34 @@ def taxonomy(tracker_root, evaluation_dir, results, sequences, crowd, *, data_ro
     }, cases
 
 
-def training_check_and_curves(lock, *, run_root=RUN_ROOT, conditions=CONDITIONS, train_ids=TRAIN_IDS):
+def training_check_and_curves(
+    lock, *, run_root=RUN_ROOT, conditions=CONDITIONS, train_ids=TRAIN_IDS,
+    checkpoints=None, extra_metrics=("nce_loss", "occ_loss", "nce_anchors", "drops", "suppress_edges"),
+):
     exposure = []
     for condition, run_id in zip(conditions, train_ids):
         stage = run_root / "attempts" / run_id
         summary = read_json(stage / "summary.json")
         config = read_json(stage / "launch_config.json")
         exposure.append([row["unsharded_sample_sha256"] for row in summary["epochs"]])
-        if ([row["global_step_per_rank"] for row in summary["epochs"]] != [5551, 11102, 16653]
+        epochs = config["config"]["EPOCHS"]
+        steps = 5551 * epochs
+        if ([row["global_step_per_rank"] for row in summary["epochs"]] != [5551*n for n in range(1, epochs+1)]
                 or config["shared_initial_parameter_sha256"] != lock["cpu_acceptance"]["shared_initial_parameter_sha256"]):
             raise RuntimeError(f"training exposure mismatch for {condition}")
-        if not math.isclose(summary["epochs"][2]["lr_groups"][-1], summary["epochs"][1]["lr_groups"][-1] / 10):
-            raise RuntimeError("last-epoch learning rate disagrees with frozen scheduler")
+        schedule = config["config"]["SCHEDULER_MILESTONES"]
+        gamma = config["config"]["SCHEDULER_GAMMA"]
+        for epoch in range(1, epochs):
+            prior = summary["epochs"][epoch-1]["lr_groups"]
+            current = summary["epochs"][epoch]["lr_groups"]
+            multiplier = gamma if epoch in schedule else 1
+            if len(prior) != len(current) or any(not math.isclose(a*multiplier,b) for a,b in zip(prior,current)):
+                raise RuntimeError("actual learning rates disagree with the frozen scheduler")
         rows_by_step = {}
         for rank in range(6):
             log = stage / f"rank{rank}.jsonl"
             rows = [json.loads(line) for line in log.read_text().splitlines()]
-            if [row["step"] for row in rows] != list(range(1, 16654)):
+            if [row["step"] for row in rows] != list(range(1, steps+1)):
                 raise RuntimeError(f"incomplete training rank {rank} for {run_id}")
             for row in rows:
                 if not all(math.isfinite(row[key]) for key in ("loss", "detr_grad_norm", "tracking_grad_norm")):
@@ -130,15 +141,16 @@ def training_check_and_curves(lock, *, run_root=RUN_ROOT, conditions=CONDITIONS,
             epoch = rank_rows[0]["epoch"]
             available = ("loss", "detr_grad_norm", "tracking_grad_norm", "lr")
             if condition == conditions[1]:
-                available += ("nce_loss", "occ_loss", "nce_anchors", "drops", "suppress_edges")
+                available += tuple(extra_metrics)
+            checkpoint = step % 5551 == 0 and (checkpoints is None or epoch in checkpoints)
             for metric in available:
                 yield {
                     "run_id": run_id, "seed": 13, "epoch": epoch, "step": step, "split": "motion_train32",
                     "metric": metric, "value": statistics.mean(row[metric] for row in rank_rows),
                     "unit": "mean_of_six_rank_values", "samples_seen": step * 6,
                     "elapsed_seconds": max(row["elapsed_seconds"] for row in rank_rows),
-                    "checkpoint_id": f"{run_id}/epoch{epoch}" if step % 5551 == 0 else "",
-                    "missing_reason": "" if step % 5551 == 0 else "epoch-end checkpoints only",
+                    "checkpoint_id": f"{run_id}/epoch{epoch}" if checkpoint else "",
+                    "missing_reason": "" if checkpoint else "checkpoints only at scheduled epoch ends",
                 }
     if exposure[0] != exposure[1]:
         raise RuntimeError("arms saw different unsharded clips")

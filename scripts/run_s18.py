@@ -18,6 +18,10 @@ from s18_protocol import (
 class CleanTrajectoryContext(DualScaleContext):
     """The current query receives only its learned detector-feature projection."""
 
+    def __init__(self, native, enabled=True, *, count_nce_skips=False):
+        super().__init__(native, enabled=enabled)
+        self.count_nce_skips = count_nce_skips
+
     def forward(self, info):
         self.auxiliary = None
         if not self.enabled:
@@ -40,10 +44,13 @@ class CleanTrajectoryContext(DualScaleContext):
             if query.shape[-2] and query.shape[2]:
                 self.auxiliary = instance_nce(
                     query, info["unknown_boxes"], ~info["unknown_masks"], info["s16_supervision"]["true_ids"],
+                    count_skips=self.count_nce_skips,
                 )
             else:
                 zero = query.sum() * 0
                 self.auxiliary = zero, zero.detach()
+                if self.count_nce_skips:
+                    self.auxiliary = (*self.auxiliary, zero.detach())
         return self.native(info)
 
 
@@ -51,7 +58,7 @@ def config_for(stage):
     return native_config(stage) | {"DETR_PRETRAIN": str(CHECKPOINT)}
 
 
-def create_model(config, condition, enabled=True):
+def create_model(config, condition, enabled=True, *, count_nce_skips=False):
     from models.misc import load_detr_pretrain
     from models.motip import build
 
@@ -60,7 +67,9 @@ def create_model(config, condition, enabled=True):
     if condition == CONDITIONS[1]:
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(106013)
-            model.trajectory_modeling = CleanTrajectoryContext(model.trajectory_modeling, enabled=enabled)
+            model.trajectory_modeling = CleanTrajectoryContext(
+                model.trajectory_modeling, enabled=enabled, count_nce_skips=count_nce_skips,
+            )
     return model, criterion
 
 
@@ -91,7 +100,10 @@ class ObservationCapture:
                     }, allow_nan=False)+"\n")
 
 
-def cpu_acceptance():
+def cpu_acceptance(
+    *, run_root=RUN_ROOT, check_assets=validate_assets,
+    training_config=config_for, model_factory=create_model, extra_evidence=None,
+):
     if os.environ.get("CUDA_VISIBLE_DEVICES") != "":
         raise RuntimeError("CPU acceptance requires CUDA hidden")
     # Reuse the sequence-info fixture, with the real S18 warm start and clean module.
@@ -101,12 +113,12 @@ def cpu_acceptance():
     from test_s16_c import synthetic, torch_copy
 
     torch.set_num_threads(2)
-    assets = validate_assets()
-    cfg = config_for(RUN_ROOT/"cpu_acceptance")
+    assets = check_assets()
+    cfg = training_config(run_root/"cpu_acceptance")
     torch.manual_seed(13)
-    base, _ = create_model(cfg, CONDITIONS[0])
+    base, _ = model_factory(cfg, CONDITIONS[0])
     torch.manual_seed(13)
-    ours, _ = create_model(cfg, CONDITIONS[1], enabled=False)
+    ours, _ = model_factory(cfg, CONDITIONS[1], enabled=False)
     shared = shared_parameter_sha(base)
     if shared != shared_parameter_sha(ours):
         raise RuntimeError("shared parameter initialization differs")
@@ -151,11 +163,13 @@ def cpu_acceptance():
         bogus = torch_copy(tracker_inputs)
         bogus["s16_supervision"] = {"true_ids": torch.full_like(bogus["unknown_times"], 123456)}
         assert torch.equal(prediction, decode(ours, bogus))
-    output = RUN_ROOT/"cpu_acceptance"
+    output = run_root/"cpu_acceptance"
     output.mkdir()
     assets.update(shared_initial_parameter_sha256=shared, disabled_decoder_max_abs_diff=0,
                   future_perturbation_max_past_difference=0, unknown_projection_only=True,
                   inference_annotation_payload_max_abs_diff=0)
+    if extra_evidence is not None:
+        assets.update(extra_evidence)
     json_dump(output/"summary.json", assets)
     print(assets["status"], shared, flush=True)
 

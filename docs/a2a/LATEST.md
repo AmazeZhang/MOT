@@ -1,13 +1,12 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前任务 · S19 6 Epoch 充分收敛温启动洁净对照 (`DESIGN_READY_NOT_RUN`)
+## 当前交接 · S19 六轮温启动对照（Stage E 已完成）
 
-更新至 2026-12-05（研究端复核 S18 并立项 **S19**）。
-- **为什么先跑 S19 6 Epoch：** S18 在 `3 epochs` 下证明纯轨迹侧修正包相对原生 `M_BASE_CLEAN` 大涨 **HOTA `+7.154`（`40.192 → 47.347`）、AssA `+9.121`、`8/8` 全胜**，且审计无 `FAIL`、`Route A` 差异预检达 **`96.56% / 97.33%`**；但 `3 epochs` 时原生基线仅 `40.192`（`0053 AssA 28.464` vs 我方 `54.537`），仍可能存在“原生头尚未收敛而 `L_inst_nce` 只是前期加速”的质疑。因此 **S19** 直接将同配方翻倍至 **`6 epochs`（`33,306` 步/臂，`milestones=[4, 5], gamma=0.1`）**，正面验证充分收敛后的真实差距与是否冲破历史基准 `T2_TH040 = 57.572`。
-- **执行指令（通过 Stage A 短测门禁后自动连续跑完 B–E 后停止）：**
-  1. 严格排除物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 **GPU `1,2,3,4,6,7`**（单卡评测 GPU1）。
-  2. **Stage A：** 按 **[S19 服务器任务书](S19_CONVERGED_WARM_MOTIP_TASK.md)** 与 **[S19 冻结协议](../../manifests/protocols/s19_converged_warm_motip_20261205.yaml)** 记录完整依赖版本，补齐训练 `nce_skipped` 计数与评测分数分位数摘要，通过 6 卡 20 步短测与预算校验（预算上限 **`42.0h / 252.0 GPUh`**）。
-  3. **Stage B–E：** 从 `S17 epoch20.pth`（SHA256 `8438540dd3...cd6e`）对称训 **`M_BASE_CLEAN` vs `M_OUR_CLEAN`** 各 `6 epochs`（`epoch4.pth` 仅留存不测 `dev8`，仅评测末轮 **`epoch6.pth`**）→ `dev8` 单次 `object-max@0.20` 闭环 + Stage D/E 报告导出至 `reports/feasibility/s19_converged_warm_motip_20261205/` 并**严格停在 Stage E**（禁止未授权开启 `Route A` 训练、多种子或 `commit/push`）。
+北京时间 2026-12-07 00:17 完成并停在 Stage E。两臂各完成六轮训练和末轮 dev8 单次评测，总墙钟 35.114 小时、209.002 GPUh。冻结裁决为 **`STOP_AT_FROZEN_NUMERIC_GATE`**。HOTA 48.421 → 49.457（+1.036 < 1.5），AssA +1.310 < 2.0。IDF1 +1.124，逐视频 HOTA 胜出 6/8，拥挤三段 IDSW 2,969 → 2,077（−30.04%）。[权威报告](../../reports/feasibility/s19_converged_warm_motip_20261205/README.md)
+
+源指标和执行证据已复核，语义审计为同家族暂定 `WARN`。结果限于 seed 13 和复用 dev8。相对 S18，HOTA 差距缩至 1.036 点，两次训练日程不同，六轮只有一个正式评测点。拥挤三段减少的 892 次 IDSW 中有 826 次来自 `0020`，该段 HOTA 和 AssA 均下降。[完整性审计](../../reports/feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md) · [结论边界](../../reports/feasibility/s19_converged_warm_motip_20261205/CLAIMS_FROM_RESULTS.md)
+
+下一步由研究端按冻结规则关闭当前记忆变体，审议以新假设单独立项的 S20。S19 保持停止，Route A、多种子和新训练均未启动。[冻结协议](../../manifests/protocols/s19_converged_warm_motip_20261205.yaml)
 
 ---
 

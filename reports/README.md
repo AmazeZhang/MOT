@@ -75,3 +75,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - S17 检测底座 `FOUNDATION_GATE_NOT_MET`。DetA 55.893 → 67.219（+11.326 个百分点），逐视频胜出 8/8，距离绝对门槛 72.000 差 4.781 点。已停在 Stage E 并归档候选权重。[报告](baselines/s17_clean_detr_foundation_20261203/README.md) · [服务器交接](../docs/a2a/S17_CLEAN_DETR_FOUNDATION_SERVER_RETURN_20261204.md)
 
 - S18 温启动闭环已完成 Stage E，五项冻结数值达标。HOTA 40.192 → 47.347（+7.154），AssA +9.121，IDF1 +8.057，8/8 段 HOTA 胜出。温启动基线低于 S16 历史读数，后续晋级待研究端裁决。[报告](feasibility/s18_clean_warm_motip_memory_20261204/README.md)
+
+- S19 六轮对照已完成 Stage E，裁决为 `STOP_AT_FROZEN_NUMERIC_GATE`，同家族暂定审计为 `WARN`。HOTA 48.421 → 49.457（+1.036）、AssA +1.310，均未达冻结门槛。IDF1 +1.124、HOTA 胜出 6/8、拥挤三段 IDSW 减少 30.04%。结果限于 seed 13 和复用 dev8。归档当前变体并交研究端审议新假设。[报告](feasibility/s19_converged_warm_motip_20261205/README.md) · [结论边界](feasibility/s19_converged_warm_motip_20261205/CLAIMS_FROM_RESULTS.md)

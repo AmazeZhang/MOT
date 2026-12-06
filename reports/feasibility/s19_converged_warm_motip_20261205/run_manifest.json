@@ -1,0 +1,2798 @@
+{
+  "status": "COMPLETED",
+  "stop_stage": "E",
+  "numeric_decision": "STOP_AT_FROZEN_NUMERIC_GATE",
+  "epoch4_evaluated": false,
+  "runtime_lock": {
+    "status": "PASS",
+    "locked_at": "2026-12-05T13:16:36.667647+08:00",
+    "stage_a_started_at": "2026-12-05T13:10:40.708226+08:00",
+    "project_commit": "367c81ec2e2a4dd15268a799497171cfb6a58a3b",
+    "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+    "detector_init_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+    "source_sha256": {
+      "scripts/run_s19.py": "7315269eaa993eaf2c4f2a3df9613c3a30d2fca360d5d254e2967fd8620e6253",
+      "scripts/run_s19_eval.py": "d7d9b4adc0af4d8cc72da885d630a18217f8644e08688125a8b9433280f93e61",
+      "scripts/s19_pipeline.py": "ab06c63bad5fdf5401fabb5776c5bf814a2b1230e5c5b454762bc64cfa28ff3c",
+      "scripts/export_s19.py": "fd439b6e01ce68041cac48c7341aca1218c4af40e99058e381e96a8f5693a1f8",
+      "scripts/run_s18.py": "0af2d8ea1a0194172c5e505a915651e05b44329002479e765ddf5a030a711550",
+      "scripts/run_s18_eval.py": "325d98b5f88e4c7765bf51e9f0afe7696ce2160268eac711fae1a32428bb7e89",
+      "scripts/s18_protocol.py": "7ed36a0fff05c05646e8d66bd2514c3d3ef3132e0e73d5b87ce8cc4dcb298b49",
+      "scripts/s18_pipeline.py": "deed07bf5ea5020a67ef441ffef8b00bb44969ee9b80bf935402133d28d65d1a",
+      "scripts/export_s18.py": "86cd39379d6f0301bc5a6dfded15ed9c60bb7a4ca9730485cff8b644000db62c",
+      "scripts/export_s17.py": "72e6e69787bbe35e28765287eb135d63b64ae4dcff17267118258a9bcc88b1ca",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de",
+      "scripts/export_s16_report.py": "44ff66230a70922be02c32c229cc96a52b946dbea0c06d03697dd9d2e685ff50",
+      "scripts/run_s16_c.py": "a951f79e5244179179aba61adb6378c7e8cc097a3a2df113ab86644ad1718e6a",
+      "scripts/run_s16_c_eval.py": "f4e401cbb5b48f9cc2dc9ee8bddcfd35a4d20e0d7a292b80134ecb1055676f4a",
+      "scripts/s16_c_core.py": "1684a3a9d00b5c0007c3da1d61b4efaa8b75ebd0a3e558a397cdf66fe3498e47",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/s15_motip_core.py": "27bc5e31e2e63669c789d1435303d9c0bacfa7905bdf3fa4e3b46482baae4e7d",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+      "tests/test_s16_c.py": "92a847081beee23bc5a068ef740838aed5a558e2a8385cfb1a1a2b18d75eca43"
+    },
+    "dependency_snapshot": {
+      "observed_at": "2026-12-05T13:14:15.878505+08:00",
+      "environment": {
+        "python": "3.12.2",
+        "python_executable": "/home/imc/anaconda3/envs/pytorch/bin/python3.12",
+        "python_abi": "cpython-312-x86_64-linux-gnu",
+        "system": "Linux-6.5.0-27-generic-x86_64-with-glibc2.35",
+        "pytorch": "2.2.2",
+        "cuda_build": "12.1",
+        "nvidia_driver": [
+          "NVRM version: NVIDIA UNIX x86_64 Kernel Module  595.45.04  Fri Feb 27 17:46:57 UTC 2026",
+          "GCC version:  gcc version 12.3.0 (Ubuntu 12.3.0-1ubuntu1~22.04) "
+        ],
+        "torch_build": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2023.1-Product Build 20230303 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.3.2 (Git Hash 2dc95a2ad0841e29db8b22fbccaf3e5da7992b01)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=2.2.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+        "packages": [
+          {
+            "name": "Brotli",
+            "version": "1.0.9"
+          },
+          {
+            "name": "GitPython",
+            "version": "3.2.1"
+          },
+          {
+            "name": "Jinja2",
+            "version": "3.1.3"
+          },
+          {
+            "name": "MarkupSafe",
+            "version": "2.1.3"
+          },
+          {
+            "name": "PySocks",
+            "version": "1.7.1"
+          },
+          {
+            "name": "PyYAML",
+            "version": "6.0.1"
+          },
+          {
+            "name": "accelerate",
+            "version": "0.31.0"
+          },
+          {
+            "name": "anyio",
+            "version": "4.16.0"
+          },
+          {
+            "name": "certifi",
+            "version": "2024.2.2"
+          },
+          {
+            "name": "charset-normalizer",
+            "version": "2.0.4"
+          },
+          {
+            "name": "click",
+            "version": "8.5.1"
+          },
+          {
+            "name": "contourpy",
+            "version": "1.3.3"
+          },
+          {
+            "name": "cycler",
+            "version": "0.12.1"
+          },
+          {
+            "name": "docker-pycreds",
+            "version": "0.4.0"
+          },
+          {
+            "name": "einops",
+            "version": "0.8.0"
+          },
+          {
+            "name": "filelock",
+            "version": "3.13.1"
+          },
+          {
+            "name": "fonttools",
+            "version": "4.68.0"
+          },
+          {
+            "name": "fsspec",
+            "version": "2026.9.0"
+          },
+          {
+            "name": "gitdb",
+            "version": "4.0.12"
+          },
+          {
+            "name": "h11",
+            "version": "0.16.0"
+          },
+          {
+            "name": "hf-xet",
+            "version": "1.8.0"
+          },
+          {
+            "name": "httpcore2",
+            "version": "2.16.2"
+          },
+          {
+            "name": "httpx2",
+            "version": "2.16.2"
+          },
+          {
+            "name": "huggingface_hub",
+            "version": "2.4.0"
+          },
+          {
+            "name": "idna",
+            "version": "3.20"
+          },
+          {
+            "name": "idna",
+            "version": "3.4"
+          },
+          {
+            "name": "kiwisolver",
+            "version": "1.5.1"
+          },
+          {
+            "name": "matplotlib",
+            "version": "3.9.4"
+          },
+          {
+            "name": "mkl-fft",
+            "version": "1.3.8"
+          },
+          {
+            "name": "mkl-random",
+            "version": "1.2.4"
+          },
+          {
+            "name": "mkl-service",
+            "version": "2.4.0"
+          },
+          {
+            "name": "mpmath",
+            "version": "1.3.0"
+          },
+          {
+            "name": "networkx",
+            "version": "3.1"
+          },
+          {
+            "name": "numpy",
+            "version": "1.26.4"
+          },
+          {
+            "name": "opencv-python-headless",
+            "version": "4.10.0.84"
+          },
+          {
+            "name": "packaging",
+            "version": "26.3"
+          },
+          {
+            "name": "pandas",
+            "version": "2.2.3"
+          },
+          {
+            "name": "pillow",
+            "version": "10.2.0"
+          },
+          {
+            "name": "pip",
+            "version": "23.3.1"
+          },
+          {
+            "name": "pip",
+            "version": "24.0"
+          },
+          {
+            "name": "platformdirs",
+            "version": "4.14.8"
+          },
+          {
+            "name": "protobuf",
+            "version": "5.29.6"
+          },
+          {
+            "name": "psutil",
+            "version": "7.2.2"
+          },
+          {
+            "name": "pyparsing",
+            "version": "3.3.3"
+          },
+          {
+            "name": "python-dateutil",
+            "version": "4.0.0"
+          },
+          {
+            "name": "pytz",
+            "version": "2026.6"
+          },
+          {
+            "name": "requests",
+            "version": "2.31.0"
+          },
+          {
+            "name": "safetensors",
+            "version": "0.8.0"
+          },
+          {
+            "name": "scipy",
+            "version": "1.14.1"
+          },
+          {
+            "name": "sentry-sdk",
+            "version": "2.75.0"
+          },
+          {
+            "name": "setproctitle",
+            "version": "1.3.8"
+          },
+          {
+            "name": "setuptools",
+            "version": "68.2.2"
+          },
+          {
+            "name": "six",
+            "version": "1.17.0"
+          },
+          {
+            "name": "smmap",
+            "version": "5.0.3"
+          },
+          {
+            "name": "sympy",
+            "version": "1.12"
+          },
+          {
+            "name": "torch",
+            "version": "2.2.2"
+          },
+          {
+            "name": "torchaudio",
+            "version": "2.2.2"
+          },
+          {
+            "name": "torchvision",
+            "version": "0.17.2"
+          },
+          {
+            "name": "tqdm",
+            "version": "4.70.1"
+          },
+          {
+            "name": "triton",
+            "version": "2.2.0"
+          },
+          {
+            "name": "truststore",
+            "version": "0.10.5"
+          },
+          {
+            "name": "typing_extensions",
+            "version": "4.16.0"
+          },
+          {
+            "name": "typing_extensions",
+            "version": "4.9.0"
+          },
+          {
+            "name": "tzdata",
+            "version": "2026.6"
+          },
+          {
+            "name": "urllib3",
+            "version": "2.1.0"
+          },
+          {
+            "name": "wandb",
+            "version": "0.18.7"
+          },
+          {
+            "name": "wheel",
+            "version": "0.41.2"
+          }
+        ],
+        "key_packages": {
+          "torch": "2.2.2",
+          "torchvision": "0.17.2",
+          "pyyaml": "6.0.1",
+          "scipy": "1.14.1",
+          "accelerate": "0.31.0",
+          "numpy": "1.26.4"
+        },
+        "motip_extension": {
+          "path": "/media/imc/data/mot-data/third_party/MOTIP/models/ops/MultiScaleDeformableAttention.cpython-312-x86_64-linux-gnu.so",
+          "sha256": "3084274b92efe9a8bb1f01d56696ff6547cd6724511ac1d1752b0ec0dbb246cf"
+        }
+      }
+    },
+    "cpu_acceptance": {
+      "status": "PASS",
+      "checked_at": "2026-12-05T13:14:18.104115+08:00",
+      "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+      "checkpoint": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+      "checkpoint_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+      "upstream": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "train32": {
+        "sequences": [
+          "dancetrack0001",
+          "dancetrack0002",
+          "dancetrack0006",
+          "dancetrack0008",
+          "dancetrack0015",
+          "dancetrack0016",
+          "dancetrack0023",
+          "dancetrack0027",
+          "dancetrack0029",
+          "dancetrack0032",
+          "dancetrack0039",
+          "dancetrack0045",
+          "dancetrack0049",
+          "dancetrack0051",
+          "dancetrack0052",
+          "dancetrack0055",
+          "dancetrack0057",
+          "dancetrack0061",
+          "dancetrack0062",
+          "dancetrack0066",
+          "dancetrack0068",
+          "dancetrack0069",
+          "dancetrack0072",
+          "dancetrack0074",
+          "dancetrack0075",
+          "dancetrack0080",
+          "dancetrack0082",
+          "dancetrack0083",
+          "dancetrack0087",
+          "dancetrack0096",
+          "dancetrack0098",
+          "dancetrack0099"
+        ],
+        "sequence_count": 32,
+        "frame_count": 34231,
+        "name_list_sha256": "768699e7a56aa5b07a00b948fd4ae66d0299ea2a8419eccc926f34ff4cba6ac3",
+        "resolved_paths": {
+          "dancetrack0001": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001",
+          "dancetrack0002": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002",
+          "dancetrack0006": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006",
+          "dancetrack0008": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008",
+          "dancetrack0015": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015",
+          "dancetrack0016": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016",
+          "dancetrack0023": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023",
+          "dancetrack0027": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027",
+          "dancetrack0029": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029",
+          "dancetrack0032": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032",
+          "dancetrack0039": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039",
+          "dancetrack0045": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045",
+          "dancetrack0049": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049",
+          "dancetrack0051": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051",
+          "dancetrack0052": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052",
+          "dancetrack0055": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055",
+          "dancetrack0057": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057",
+          "dancetrack0061": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061",
+          "dancetrack0062": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062",
+          "dancetrack0066": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066",
+          "dancetrack0068": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068",
+          "dancetrack0069": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069",
+          "dancetrack0072": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072",
+          "dancetrack0074": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074",
+          "dancetrack0075": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075",
+          "dancetrack0080": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080",
+          "dancetrack0082": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082",
+          "dancetrack0083": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083",
+          "dancetrack0087": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087",
+          "dancetrack0096": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096",
+          "dancetrack0098": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098",
+          "dancetrack0099": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099"
+        }
+      },
+      "dev8": {
+        "sequences": [
+          "dancetrack0012",
+          "dancetrack0020",
+          "dancetrack0024",
+          "dancetrack0033",
+          "dancetrack0037",
+          "dancetrack0044",
+          "dancetrack0053",
+          "dancetrack0086"
+        ],
+        "sequence_count": 8,
+        "frame_count": 7565,
+        "name_list_sha256": "05a0a01b2f316417a388bc4c8d7c677777d39c8da3a6089ea1f8e9ae00ecff1c",
+        "resolved_paths": {
+          "dancetrack0012": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0012",
+          "dancetrack0020": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0020",
+          "dancetrack0024": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0024",
+          "dancetrack0033": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0033",
+          "dancetrack0037": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0037",
+          "dancetrack0044": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0044",
+          "dancetrack0053": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0053",
+          "dancetrack0086": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0086"
+        }
+      },
+      "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+      "shared_initial_parameter_sha256": "695937fd0b096c9a5e9cc17d06f5d050194c2877b354308d1affa409f35ad78a",
+      "disabled_decoder_max_abs_diff": 0,
+      "future_perturbation_max_past_difference": 0,
+      "unknown_projection_only": true,
+      "inference_annotation_payload_max_abs_diff": 0,
+      "nce_valid_anchors": 5,
+      "nce_anchors": 3,
+      "nce_skipped": 2,
+      "unchanged_nce_loss_with_counter": true
+    },
+    "a_probes": [
+      {
+        "run_id": "s19_a_base20_v2",
+        "condition": "M_BASE_CLEAN",
+        "guard": {
+          "run_id": "s19_a_base20_v2",
+          "command": [
+            "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+            "launch",
+            "--multi_gpu",
+            "--num_processes",
+            "6",
+            "--num_machines",
+            "1",
+            "--mixed_precision",
+            "no",
+            "--main_process_port",
+            "29619",
+            "scripts/run_s19.py",
+            "--condition",
+            "M_BASE_CLEAN",
+            "--run-id",
+            "s19_a_base20_v2",
+            "--smoke"
+          ],
+          "cwd": "/home/imc/yzy/MOT",
+          "started_at": "2026-12-05T13:14:22.320509+08:00",
+          "physical_gpus": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "source_hashes": {
+            "scripts/run_s19.py": "7315269eaa993eaf2c4f2a3df9613c3a30d2fca360d5d254e2967fd8620e6253"
+          },
+          "status": "COMPLETED",
+          "reason": null,
+          "ended_at": "2026-12-05T13:15:27.997691+08:00",
+          "elapsed_seconds": 65.67721004100167,
+          "exit_code": 0
+        },
+        "rank_records": [
+          {
+            "rank": 0,
+            "steps": 20,
+            "sha256": "69a8d1922927e1201c80fee4aba6c3b211d85018a41e5718eb09d821b45fa3e4"
+          },
+          {
+            "rank": 1,
+            "steps": 20,
+            "sha256": "1bb1760196bf9ee1102bceda2393a31aba15ce931619a262f2a78c968c3a11bb"
+          },
+          {
+            "rank": 2,
+            "steps": 20,
+            "sha256": "10ad3d51aca53f69d22ae7e6aafdfef9c6fd92dbb7f91f661e0dcc227f741997"
+          },
+          {
+            "rank": 3,
+            "steps": 20,
+            "sha256": "fc173c30cf9d6faf154555c4e1716420a3b0e778f0a9aa7764d3bfe68b0f4971"
+          },
+          {
+            "rank": 4,
+            "steps": 20,
+            "sha256": "223f185cd1e3701e6d224a38bb4c84a5469818af46efe9af788be6c1ce4d3e50"
+          },
+          {
+            "rank": 5,
+            "steps": 20,
+            "sha256": "ea7c62df0f33d1fdb300c4544b1e6025206128f94b4f3b2448c5f6e3d52e3a68"
+          }
+        ],
+        "summary": {
+          "status": "COMPLETED",
+          "condition": "M_BASE_CLEAN",
+          "epochs": [
+            {
+              "epoch": 1,
+              "global_step_per_rank": 20,
+              "unsharded_sample_sha256": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+              "gpu_seconds_per_rank": [
+                38.047462463378906,
+                38.04448318481445,
+                38.043418884277344,
+                38.047935485839844,
+                38.04926681518555,
+                38.04460144042969
+              ],
+              "peak_allocated_mib_per_rank": [
+                10337.392578125,
+                10014.193359375,
+                13152.361328125,
+                11659.4560546875,
+                12155.810546875,
+                11662.416015625
+              ],
+              "lr_groups": [
+                1e-05,
+                5e-06,
+                0.0001,
+                0.0001
+              ]
+            }
+          ],
+          "finished_at": "2026-12-05T13:15:23.550740+08:00",
+          "steps": 20,
+          "smoke": true,
+          "projection_excludes_short_smoke_warmup": false
+        },
+        "launch_config": {
+          "config": {
+            "SUPER_CONFIG_PATH": null,
+            "SEED": 13,
+            "NUM_WORKERS": 2,
+            "PREFETCH_FACTOR": 2,
+            "DEVICE": "cuda",
+            "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+            "DATASETS": [
+              "DanceTrack"
+            ],
+            "DATASET_SPLITS": [
+              "train"
+            ],
+            "SAMPLE_STEPS": [
+              0
+            ],
+            "SAMPLE_LENGTHS": [
+              30
+            ],
+            "SAMPLE_INTERVALS": [
+              4
+            ],
+            "LENGTH_PER_ITERATION": null,
+            "AUG_RESIZE_SCALES": [
+              480,
+              512,
+              544,
+              576,
+              608,
+              640,
+              672,
+              704,
+              736,
+              768,
+              800
+            ],
+            "AUG_MAX_SIZE": 1440,
+            "AUG_RANDOM_RESIZE": [
+              400,
+              500,
+              600
+            ],
+            "AUG_RANDOM_CROP_MIN": 384,
+            "AUG_RANDOM_CROP_MAX": 600,
+            "AUG_MAX_SHIFT_RATIO": 0.06,
+            "AUG_OVERFLOW_BBOX": false,
+            "AUG_BRIGHTNESS": 0.4,
+            "AUG_CONTRAST": 0.4,
+            "AUG_SATURATION": 0.4,
+            "AUG_HUE": 0.2,
+            "AUG_COLOR_JITTER_V2": false,
+            "AUG_NUM_GROUPS": 6,
+            "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+            "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+            "ONLY_DETR": false,
+            "NUM_CLASSES": 1,
+            "NUM_ID_VOCABULARY": 50,
+            "DETR_FRAMEWORK": "deformable_detr",
+            "FEATURE_DIM": 256,
+            "FFN_DIM_RATIO": 2,
+            "ID_DIM": 256,
+            "HEAD_DIM": 32,
+            "NUM_ID_DECODER_LAYERS": 6,
+            "ID_LOSS_WEIGHT": 1.0,
+            "REL_PE_LENGTH": 30,
+            "USE_AUX_LOSS": false,
+            "USE_SHARED_AUX_HEAD": true,
+            "USE_FOCAL_LOSS": false,
+            "BACKBONE": "resnet50",
+            "DILATION": false,
+            "DETR_NUM_QUERIES": 300,
+            "DETR_NUM_FEATURE_LEVELS": 4,
+            "DETR_AUX_LOSS": true,
+            "DETR_WITH_BOX_REFINE": true,
+            "DETR_TWO_STAGE": false,
+            "DETR_HIDDEN_DIM": 256,
+            "DETR_MASKS": false,
+            "DETR_POSITION_EMBEDDING": "sine",
+            "DETR_NUM_HEADS": 8,
+            "DETR_ENC_LAYERS": 6,
+            "DETR_DEC_LAYERS": 6,
+            "DETR_DIM_FEEDFORWARD": 1024,
+            "DETR_DROPOUT": 0.0,
+            "DETR_DEC_N_POINTS": 4,
+            "DETR_ENC_N_POINTS": 4,
+            "DETR_CLS_LOSS_COEF": 2.0,
+            "DETR_BBOX_LOSS_COEF": 5.0,
+            "DETR_GIOU_LOSS_COEF": 2.0,
+            "DETR_FOCAL_ALPHA": 0.25,
+            "DETR_SET_COST_CLASS": 2.0,
+            "DETR_SET_COST_BBOX": 5.0,
+            "DETR_SET_COST_GIOU": 2.0,
+            "DETR_CRITERION_BATCH_LEN": 10,
+            "BATCH_SIZE": 1,
+            "LR": 0.0001,
+            "LR_BACKBONE_NAMES": [
+              "backbone.0"
+            ],
+            "LR_BACKBONE_SCALE": 0.1,
+            "LR_LINEAR_PROJ_NAMES": [
+              "reference_points",
+              "sampling_offsets"
+            ],
+            "LR_LINEAR_PROJ_SCALE": 0.05,
+            "LR_DICTIONARY_NAMES": [
+              "word_to_embed",
+              "embed_to_word"
+            ],
+            "LR_DICTIONARY_SCALE": 1.0,
+            "LR_WARMUP_EPOCHS": 1,
+            "WEIGHT_DECAY": 0.0005,
+            "MAX_CLIP_NORM": 0.1,
+            "EPOCHS": 6,
+            "SCHEDULER_MILESTONES": [
+              4,
+              5
+            ],
+            "SCHEDULER_GAMMA": 0.1,
+            "DETR_NUM_TRAIN_FRAMES": 4,
+            "DETR_NUM_CHECKPOINT_FRAMES": 5,
+            "USE_DECODER_CHECKPOINT": false,
+            "ACCUMULATE_STEPS": 1,
+            "SEPARATE_CLIP_NORM": true,
+            "USE_ACCELERATE_CLIP_NORM": true,
+            "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+            "RESUME_MODEL": null,
+            "RESUME_OPTIMIZER": true,
+            "RESUME_SCHEDULER": true,
+            "RESUME_STATES": true,
+            "INFERENCE_MODEL": null,
+            "INFERENCE_DATASET": null,
+            "INFERENCE_SPLIT": "val",
+            "INFERENCE_MODE": "evaluate",
+            "INFERENCE_GROUP": "default",
+            "INFERENCE_MAX_LONGER": 1440,
+            "INFERENCE_DTYPE": "FP32",
+            "ASSIGNMENT_PROTOCOL": "object-max",
+            "MISS_TOLERANCE": 30,
+            "DET_THRESH": 0.3,
+            "NEWBORN_THRESH": 0.6,
+            "ID_THRESH": 0.2,
+            "AREA_THRESH": 0,
+            "INFERENCE_ONLY_DETR": null,
+            "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_a_base20_v2",
+            "USE_WANDB": false,
+            "EXP_OWNER": "hellorpg",
+            "EXP_PROJECT": "MOTIP",
+            "EXP_GROUP": null,
+            "EXP_NAME": "s19_a_base20_v2",
+            "GIT_VERSION": null,
+            "SAVE_CHECKPOINT_PER_EPOCH": 1,
+            "MULTI_LAST_CHECKPOINTS": 0,
+            "USE_PREVIOUS_CHECKPOINT": false
+          },
+          "condition": "M_BASE_CLEAN",
+          "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+          "detector_init_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+          "shared_initial_parameter_sha256": "695937fd0b096c9a5e9cc17d06f5d050194c2877b354308d1affa409f35ad78a",
+          "trainable": 58919264,
+          "total": 59141664,
+          "started_at": "2026-12-05T13:14:44.349201+08:00"
+        }
+      },
+      {
+        "run_id": "s19_a_ours20_v1",
+        "condition": "M_OUR_CLEAN",
+        "guard": {
+          "run_id": "s19_a_ours20_v1",
+          "command": [
+            "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+            "launch",
+            "--multi_gpu",
+            "--num_processes",
+            "6",
+            "--num_machines",
+            "1",
+            "--mixed_precision",
+            "no",
+            "--main_process_port",
+            "29619",
+            "scripts/run_s19.py",
+            "--condition",
+            "M_OUR_CLEAN",
+            "--run-id",
+            "s19_a_ours20_v1",
+            "--smoke"
+          ],
+          "cwd": "/home/imc/yzy/MOT",
+          "started_at": "2026-12-05T13:15:28.038202+08:00",
+          "physical_gpus": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "source_hashes": {
+            "scripts/run_s19.py": "7315269eaa993eaf2c4f2a3df9613c3a30d2fca360d5d254e2967fd8620e6253"
+          },
+          "status": "COMPLETED",
+          "reason": null,
+          "ended_at": "2026-12-05T13:16:36.532853+08:00",
+          "elapsed_seconds": 68.49465314598638,
+          "exit_code": 0
+        },
+        "rank_records": [
+          {
+            "rank": 0,
+            "steps": 20,
+            "sha256": "bca4063ebdf0e28b079639bf9768e1d19fa81a25b677c9a00dfc284df70b78f5",
+            "nce_anchors": 18936.0,
+            "drops": 1469.0,
+            "suppress_edges": 1694.0,
+            "nce_skipped": 891.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          },
+          {
+            "rank": 1,
+            "steps": 20,
+            "sha256": "cfe44e4f1afd4aa0e6dbe81b903ee00d2644412ddf574b650fe94540ca4fcf17",
+            "nce_anchors": 18362.0,
+            "drops": 1556.0,
+            "suppress_edges": 1769.0,
+            "nce_skipped": 884.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          },
+          {
+            "rank": 2,
+            "steps": 20,
+            "sha256": "3dd5f3584dfcd072e5aebbe86cb82327a5b758617cf5b00683f87e850ab36bea",
+            "nce_anchors": 19182.0,
+            "drops": 1219.0,
+            "suppress_edges": 1393.0,
+            "nce_skipped": 903.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          },
+          {
+            "rank": 3,
+            "steps": 20,
+            "sha256": "81247cef4c028e965c364430060a8c9f45db18598826c54af4e9bebe14ecebfa",
+            "nce_anchors": 19141.0,
+            "drops": 1223.0,
+            "suppress_edges": 1467.0,
+            "nce_skipped": 902.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          },
+          {
+            "rank": 4,
+            "steps": 20,
+            "sha256": "99c587cc436af7ef98ae20fe753670078151773260bcd482925fcd47895be664",
+            "nce_anchors": 18890.0,
+            "drops": 1459.0,
+            "suppress_edges": 1796.0,
+            "nce_skipped": 908.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          },
+          {
+            "rank": 5,
+            "steps": 20,
+            "sha256": "0e2011e569d3b3657042f199eb82e545dcf457f4aea34fc58903407a396668f8",
+            "nce_anchors": 22349.0,
+            "drops": 1712.0,
+            "suppress_edges": 1836.0,
+            "nce_skipped": 1017.0,
+            "memory_max_grad": 0.02292240969836712,
+            "projection_max_grad": 0.02152998559176922,
+            "id_decoder_max_grad": 0.03489693999290466
+          }
+        ],
+        "summary": {
+          "status": "COMPLETED",
+          "condition": "M_OUR_CLEAN",
+          "epochs": [
+            {
+              "epoch": 1,
+              "global_step_per_rank": 20,
+              "unsharded_sample_sha256": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+              "gpu_seconds_per_rank": [
+                40.1237678527832,
+                40.12139892578125,
+                40.11846160888672,
+                40.1231689453125,
+                40.122554779052734,
+                40.11970901489258
+              ],
+              "peak_allocated_mib_per_rank": [
+                10378.087890625,
+                10027.224609375,
+                13209.224609375,
+                11681.083984375,
+                12162.162109375,
+                11681.203125
+              ],
+              "lr_groups": [
+                1e-05,
+                5e-06,
+                0.0001,
+                0.0001
+              ]
+            }
+          ],
+          "finished_at": "2026-12-05T13:16:30.973070+08:00",
+          "steps": 20,
+          "smoke": true,
+          "projection_excludes_short_smoke_warmup": false
+        },
+        "launch_config": {
+          "config": {
+            "SUPER_CONFIG_PATH": null,
+            "SEED": 13,
+            "NUM_WORKERS": 2,
+            "PREFETCH_FACTOR": 2,
+            "DEVICE": "cuda",
+            "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+            "DATASETS": [
+              "DanceTrack"
+            ],
+            "DATASET_SPLITS": [
+              "train"
+            ],
+            "SAMPLE_STEPS": [
+              0
+            ],
+            "SAMPLE_LENGTHS": [
+              30
+            ],
+            "SAMPLE_INTERVALS": [
+              4
+            ],
+            "LENGTH_PER_ITERATION": null,
+            "AUG_RESIZE_SCALES": [
+              480,
+              512,
+              544,
+              576,
+              608,
+              640,
+              672,
+              704,
+              736,
+              768,
+              800
+            ],
+            "AUG_MAX_SIZE": 1440,
+            "AUG_RANDOM_RESIZE": [
+              400,
+              500,
+              600
+            ],
+            "AUG_RANDOM_CROP_MIN": 384,
+            "AUG_RANDOM_CROP_MAX": 600,
+            "AUG_MAX_SHIFT_RATIO": 0.06,
+            "AUG_OVERFLOW_BBOX": false,
+            "AUG_BRIGHTNESS": 0.4,
+            "AUG_CONTRAST": 0.4,
+            "AUG_SATURATION": 0.4,
+            "AUG_HUE": 0.2,
+            "AUG_COLOR_JITTER_V2": false,
+            "AUG_NUM_GROUPS": 6,
+            "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+            "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+            "ONLY_DETR": false,
+            "NUM_CLASSES": 1,
+            "NUM_ID_VOCABULARY": 50,
+            "DETR_FRAMEWORK": "deformable_detr",
+            "FEATURE_DIM": 256,
+            "FFN_DIM_RATIO": 2,
+            "ID_DIM": 256,
+            "HEAD_DIM": 32,
+            "NUM_ID_DECODER_LAYERS": 6,
+            "ID_LOSS_WEIGHT": 1.0,
+            "REL_PE_LENGTH": 30,
+            "USE_AUX_LOSS": false,
+            "USE_SHARED_AUX_HEAD": true,
+            "USE_FOCAL_LOSS": false,
+            "BACKBONE": "resnet50",
+            "DILATION": false,
+            "DETR_NUM_QUERIES": 300,
+            "DETR_NUM_FEATURE_LEVELS": 4,
+            "DETR_AUX_LOSS": true,
+            "DETR_WITH_BOX_REFINE": true,
+            "DETR_TWO_STAGE": false,
+            "DETR_HIDDEN_DIM": 256,
+            "DETR_MASKS": false,
+            "DETR_POSITION_EMBEDDING": "sine",
+            "DETR_NUM_HEADS": 8,
+            "DETR_ENC_LAYERS": 6,
+            "DETR_DEC_LAYERS": 6,
+            "DETR_DIM_FEEDFORWARD": 1024,
+            "DETR_DROPOUT": 0.0,
+            "DETR_DEC_N_POINTS": 4,
+            "DETR_ENC_N_POINTS": 4,
+            "DETR_CLS_LOSS_COEF": 2.0,
+            "DETR_BBOX_LOSS_COEF": 5.0,
+            "DETR_GIOU_LOSS_COEF": 2.0,
+            "DETR_FOCAL_ALPHA": 0.25,
+            "DETR_SET_COST_CLASS": 2.0,
+            "DETR_SET_COST_BBOX": 5.0,
+            "DETR_SET_COST_GIOU": 2.0,
+            "DETR_CRITERION_BATCH_LEN": 10,
+            "BATCH_SIZE": 1,
+            "LR": 0.0001,
+            "LR_BACKBONE_NAMES": [
+              "backbone.0"
+            ],
+            "LR_BACKBONE_SCALE": 0.1,
+            "LR_LINEAR_PROJ_NAMES": [
+              "reference_points",
+              "sampling_offsets"
+            ],
+            "LR_LINEAR_PROJ_SCALE": 0.05,
+            "LR_DICTIONARY_NAMES": [
+              "word_to_embed",
+              "embed_to_word"
+            ],
+            "LR_DICTIONARY_SCALE": 1.0,
+            "LR_WARMUP_EPOCHS": 1,
+            "WEIGHT_DECAY": 0.0005,
+            "MAX_CLIP_NORM": 0.1,
+            "EPOCHS": 6,
+            "SCHEDULER_MILESTONES": [
+              4,
+              5
+            ],
+            "SCHEDULER_GAMMA": 0.1,
+            "DETR_NUM_TRAIN_FRAMES": 4,
+            "DETR_NUM_CHECKPOINT_FRAMES": 5,
+            "USE_DECODER_CHECKPOINT": false,
+            "ACCUMULATE_STEPS": 1,
+            "SEPARATE_CLIP_NORM": true,
+            "USE_ACCELERATE_CLIP_NORM": true,
+            "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+            "RESUME_MODEL": null,
+            "RESUME_OPTIMIZER": true,
+            "RESUME_SCHEDULER": true,
+            "RESUME_STATES": true,
+            "INFERENCE_MODEL": null,
+            "INFERENCE_DATASET": null,
+            "INFERENCE_SPLIT": "val",
+            "INFERENCE_MODE": "evaluate",
+            "INFERENCE_GROUP": "default",
+            "INFERENCE_MAX_LONGER": 1440,
+            "INFERENCE_DTYPE": "FP32",
+            "ASSIGNMENT_PROTOCOL": "object-max",
+            "MISS_TOLERANCE": 30,
+            "DET_THRESH": 0.3,
+            "NEWBORN_THRESH": 0.6,
+            "ID_THRESH": 0.2,
+            "AREA_THRESH": 0,
+            "INFERENCE_ONLY_DETR": null,
+            "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_a_ours20_v1",
+            "USE_WANDB": false,
+            "EXP_OWNER": "hellorpg",
+            "EXP_PROJECT": "MOTIP",
+            "EXP_GROUP": null,
+            "EXP_NAME": "s19_a_ours20_v1",
+            "GIT_VERSION": null,
+            "SAVE_CHECKPOINT_PER_EPOCH": 1,
+            "MULTI_LAST_CHECKPOINTS": 0,
+            "USE_PREVIOUS_CHECKPOINT": false
+          },
+          "condition": "M_OUR_CLEAN",
+          "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+          "detector_init_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+          "shared_initial_parameter_sha256": "695937fd0b096c9a5e9cc17d06f5d050194c2877b354308d1affa409f35ad78a",
+          "trainable": 59116721,
+          "total": 59339121,
+          "started_at": "2026-12-05T13:15:49.709193+08:00"
+        }
+      }
+    ],
+    "charged_a_gpu_seconds": 891.9031971000368,
+    "cold_seconds_per_step_by_arm": [
+      1.9024633407592773,
+      2.00618839263916
+    ],
+    "stage_a_repair": {
+      "status": "RETRY_BEFORE_OPTIMIZATION",
+      "failed_guard": {
+        "run_id": "s19_a_base20_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29619",
+          "scripts/run_s19.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s19_a_base20_v1",
+          "--smoke"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-05T13:10:47.216505+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s19.py": "a9f46fb0ec06d5944d708262e6ea76d244628ea1a16f7bf03c3610b8d08cafd7"
+        },
+        "status": "FAILED",
+        "reason": "Command '['/media/imc/data/mot-data/envs/s01-motip/bin/accelerate', 'launch', '--multi_gpu', '--num_processes', '6', '--num_machines', '1', '--mixed_precision', 'no', '--main_process_port', '29619', 'scripts/run_s19.py', '--condition', 'M_BASE_CLEAN', '--run-id', 's19_a_base20_v1', '--smoke']' returned non-zero exit status 1.",
+        "ended_at": "2026-12-05T13:11:01.695125+08:00",
+        "elapsed_seconds": 14.478669663018081,
+        "exit_code": 1
+      },
+      "original_artifacts": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/stage_a_attempt_v1",
+      "repair": "Compare canonical dependency identities before accelerator initialization and retain runtime/build descriptions in the snapshot.",
+      "first_short_attempt": "s19_a_base20_v1",
+      "retry_short_attempt": "s19_a_base20_v2",
+      "archive_at": "2026-12-05T13:14:15.872007+08:00"
+    },
+    "projected_wall_hours": 37.02597579671625,
+    "projected_gpu_hours": 217.81033998989562,
+    "evaluation_wall_reserve_seconds": 2700,
+    "evaluation_gpu_reserve_seconds": 1800,
+    "expected_steps_per_arm": 33306,
+    "expected_exposures_per_arm": 199836,
+    "checkpoint_epochs": [
+      4,
+      6
+    ],
+    "evaluation_checkpoint_epoch": 6,
+    "training_configs": {
+      "s19_b_base_v1": {
+        "SUPER_CONFIG_PATH": null,
+        "SEED": 13,
+        "NUM_WORKERS": 2,
+        "PREFETCH_FACTOR": 2,
+        "DEVICE": "cuda",
+        "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+        "DATASETS": [
+          "DanceTrack"
+        ],
+        "DATASET_SPLITS": [
+          "train"
+        ],
+        "SAMPLE_STEPS": [
+          0
+        ],
+        "SAMPLE_LENGTHS": [
+          30
+        ],
+        "SAMPLE_INTERVALS": [
+          4
+        ],
+        "LENGTH_PER_ITERATION": null,
+        "AUG_RESIZE_SCALES": [
+          480,
+          512,
+          544,
+          576,
+          608,
+          640,
+          672,
+          704,
+          736,
+          768,
+          800
+        ],
+        "AUG_MAX_SIZE": 1440,
+        "AUG_RANDOM_RESIZE": [
+          400,
+          500,
+          600
+        ],
+        "AUG_RANDOM_CROP_MIN": 384,
+        "AUG_RANDOM_CROP_MAX": 600,
+        "AUG_MAX_SHIFT_RATIO": 0.06,
+        "AUG_OVERFLOW_BBOX": false,
+        "AUG_BRIGHTNESS": 0.4,
+        "AUG_CONTRAST": 0.4,
+        "AUG_SATURATION": 0.4,
+        "AUG_HUE": 0.2,
+        "AUG_COLOR_JITTER_V2": false,
+        "AUG_NUM_GROUPS": 6,
+        "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+        "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+        "ONLY_DETR": false,
+        "NUM_CLASSES": 1,
+        "NUM_ID_VOCABULARY": 50,
+        "DETR_FRAMEWORK": "deformable_detr",
+        "FEATURE_DIM": 256,
+        "FFN_DIM_RATIO": 2,
+        "ID_DIM": 256,
+        "HEAD_DIM": 32,
+        "NUM_ID_DECODER_LAYERS": 6,
+        "ID_LOSS_WEIGHT": 1.0,
+        "REL_PE_LENGTH": 30,
+        "USE_AUX_LOSS": false,
+        "USE_SHARED_AUX_HEAD": true,
+        "USE_FOCAL_LOSS": false,
+        "BACKBONE": "resnet50",
+        "DILATION": false,
+        "DETR_NUM_QUERIES": 300,
+        "DETR_NUM_FEATURE_LEVELS": 4,
+        "DETR_AUX_LOSS": true,
+        "DETR_WITH_BOX_REFINE": true,
+        "DETR_TWO_STAGE": false,
+        "DETR_HIDDEN_DIM": 256,
+        "DETR_MASKS": false,
+        "DETR_POSITION_EMBEDDING": "sine",
+        "DETR_NUM_HEADS": 8,
+        "DETR_ENC_LAYERS": 6,
+        "DETR_DEC_LAYERS": 6,
+        "DETR_DIM_FEEDFORWARD": 1024,
+        "DETR_DROPOUT": 0.0,
+        "DETR_DEC_N_POINTS": 4,
+        "DETR_ENC_N_POINTS": 4,
+        "DETR_CLS_LOSS_COEF": 2.0,
+        "DETR_BBOX_LOSS_COEF": 5.0,
+        "DETR_GIOU_LOSS_COEF": 2.0,
+        "DETR_FOCAL_ALPHA": 0.25,
+        "DETR_SET_COST_CLASS": 2.0,
+        "DETR_SET_COST_BBOX": 5.0,
+        "DETR_SET_COST_GIOU": 2.0,
+        "DETR_CRITERION_BATCH_LEN": 10,
+        "BATCH_SIZE": 1,
+        "LR": 0.0001,
+        "LR_BACKBONE_NAMES": [
+          "backbone.0"
+        ],
+        "LR_BACKBONE_SCALE": 0.1,
+        "LR_LINEAR_PROJ_NAMES": [
+          "reference_points",
+          "sampling_offsets"
+        ],
+        "LR_LINEAR_PROJ_SCALE": 0.05,
+        "LR_DICTIONARY_NAMES": [
+          "word_to_embed",
+          "embed_to_word"
+        ],
+        "LR_DICTIONARY_SCALE": 1.0,
+        "LR_WARMUP_EPOCHS": 1,
+        "WEIGHT_DECAY": 0.0005,
+        "MAX_CLIP_NORM": 0.1,
+        "EPOCHS": 6,
+        "SCHEDULER_MILESTONES": [
+          4,
+          5
+        ],
+        "SCHEDULER_GAMMA": 0.1,
+        "DETR_NUM_TRAIN_FRAMES": 4,
+        "DETR_NUM_CHECKPOINT_FRAMES": 5,
+        "USE_DECODER_CHECKPOINT": false,
+        "ACCUMULATE_STEPS": 1,
+        "SEPARATE_CLIP_NORM": true,
+        "USE_ACCELERATE_CLIP_NORM": true,
+        "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+        "RESUME_MODEL": null,
+        "RESUME_OPTIMIZER": true,
+        "RESUME_SCHEDULER": true,
+        "RESUME_STATES": true,
+        "INFERENCE_MODEL": null,
+        "INFERENCE_DATASET": null,
+        "INFERENCE_SPLIT": "val",
+        "INFERENCE_MODE": "evaluate",
+        "INFERENCE_GROUP": "default",
+        "INFERENCE_MAX_LONGER": 1440,
+        "INFERENCE_DTYPE": "FP32",
+        "ASSIGNMENT_PROTOCOL": "object-max",
+        "MISS_TOLERANCE": 30,
+        "DET_THRESH": 0.3,
+        "NEWBORN_THRESH": 0.6,
+        "ID_THRESH": 0.2,
+        "AREA_THRESH": 0,
+        "INFERENCE_ONLY_DETR": null,
+        "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_b_base_v1",
+        "USE_WANDB": false,
+        "EXP_OWNER": "hellorpg",
+        "EXP_PROJECT": "MOTIP",
+        "EXP_GROUP": null,
+        "EXP_NAME": "s19_b_base_v1",
+        "GIT_VERSION": null,
+        "SAVE_CHECKPOINT_PER_EPOCH": 1,
+        "MULTI_LAST_CHECKPOINTS": 0,
+        "USE_PREVIOUS_CHECKPOINT": false
+      },
+      "s19_b_ours_v1": {
+        "SUPER_CONFIG_PATH": null,
+        "SEED": 13,
+        "NUM_WORKERS": 2,
+        "PREFETCH_FACTOR": 2,
+        "DEVICE": "cuda",
+        "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+        "DATASETS": [
+          "DanceTrack"
+        ],
+        "DATASET_SPLITS": [
+          "train"
+        ],
+        "SAMPLE_STEPS": [
+          0
+        ],
+        "SAMPLE_LENGTHS": [
+          30
+        ],
+        "SAMPLE_INTERVALS": [
+          4
+        ],
+        "LENGTH_PER_ITERATION": null,
+        "AUG_RESIZE_SCALES": [
+          480,
+          512,
+          544,
+          576,
+          608,
+          640,
+          672,
+          704,
+          736,
+          768,
+          800
+        ],
+        "AUG_MAX_SIZE": 1440,
+        "AUG_RANDOM_RESIZE": [
+          400,
+          500,
+          600
+        ],
+        "AUG_RANDOM_CROP_MIN": 384,
+        "AUG_RANDOM_CROP_MAX": 600,
+        "AUG_MAX_SHIFT_RATIO": 0.06,
+        "AUG_OVERFLOW_BBOX": false,
+        "AUG_BRIGHTNESS": 0.4,
+        "AUG_CONTRAST": 0.4,
+        "AUG_SATURATION": 0.4,
+        "AUG_HUE": 0.2,
+        "AUG_COLOR_JITTER_V2": false,
+        "AUG_NUM_GROUPS": 6,
+        "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+        "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+        "ONLY_DETR": false,
+        "NUM_CLASSES": 1,
+        "NUM_ID_VOCABULARY": 50,
+        "DETR_FRAMEWORK": "deformable_detr",
+        "FEATURE_DIM": 256,
+        "FFN_DIM_RATIO": 2,
+        "ID_DIM": 256,
+        "HEAD_DIM": 32,
+        "NUM_ID_DECODER_LAYERS": 6,
+        "ID_LOSS_WEIGHT": 1.0,
+        "REL_PE_LENGTH": 30,
+        "USE_AUX_LOSS": false,
+        "USE_SHARED_AUX_HEAD": true,
+        "USE_FOCAL_LOSS": false,
+        "BACKBONE": "resnet50",
+        "DILATION": false,
+        "DETR_NUM_QUERIES": 300,
+        "DETR_NUM_FEATURE_LEVELS": 4,
+        "DETR_AUX_LOSS": true,
+        "DETR_WITH_BOX_REFINE": true,
+        "DETR_TWO_STAGE": false,
+        "DETR_HIDDEN_DIM": 256,
+        "DETR_MASKS": false,
+        "DETR_POSITION_EMBEDDING": "sine",
+        "DETR_NUM_HEADS": 8,
+        "DETR_ENC_LAYERS": 6,
+        "DETR_DEC_LAYERS": 6,
+        "DETR_DIM_FEEDFORWARD": 1024,
+        "DETR_DROPOUT": 0.0,
+        "DETR_DEC_N_POINTS": 4,
+        "DETR_ENC_N_POINTS": 4,
+        "DETR_CLS_LOSS_COEF": 2.0,
+        "DETR_BBOX_LOSS_COEF": 5.0,
+        "DETR_GIOU_LOSS_COEF": 2.0,
+        "DETR_FOCAL_ALPHA": 0.25,
+        "DETR_SET_COST_CLASS": 2.0,
+        "DETR_SET_COST_BBOX": 5.0,
+        "DETR_SET_COST_GIOU": 2.0,
+        "DETR_CRITERION_BATCH_LEN": 10,
+        "BATCH_SIZE": 1,
+        "LR": 0.0001,
+        "LR_BACKBONE_NAMES": [
+          "backbone.0"
+        ],
+        "LR_BACKBONE_SCALE": 0.1,
+        "LR_LINEAR_PROJ_NAMES": [
+          "reference_points",
+          "sampling_offsets"
+        ],
+        "LR_LINEAR_PROJ_SCALE": 0.05,
+        "LR_DICTIONARY_NAMES": [
+          "word_to_embed",
+          "embed_to_word"
+        ],
+        "LR_DICTIONARY_SCALE": 1.0,
+        "LR_WARMUP_EPOCHS": 1,
+        "WEIGHT_DECAY": 0.0005,
+        "MAX_CLIP_NORM": 0.1,
+        "EPOCHS": 6,
+        "SCHEDULER_MILESTONES": [
+          4,
+          5
+        ],
+        "SCHEDULER_GAMMA": 0.1,
+        "DETR_NUM_TRAIN_FRAMES": 4,
+        "DETR_NUM_CHECKPOINT_FRAMES": 5,
+        "USE_DECODER_CHECKPOINT": false,
+        "ACCUMULATE_STEPS": 1,
+        "SEPARATE_CLIP_NORM": true,
+        "USE_ACCELERATE_CLIP_NORM": true,
+        "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+        "RESUME_MODEL": null,
+        "RESUME_OPTIMIZER": true,
+        "RESUME_SCHEDULER": true,
+        "RESUME_STATES": true,
+        "INFERENCE_MODEL": null,
+        "INFERENCE_DATASET": null,
+        "INFERENCE_SPLIT": "val",
+        "INFERENCE_MODE": "evaluate",
+        "INFERENCE_GROUP": "default",
+        "INFERENCE_MAX_LONGER": 1440,
+        "INFERENCE_DTYPE": "FP32",
+        "ASSIGNMENT_PROTOCOL": "object-max",
+        "MISS_TOLERANCE": 30,
+        "DET_THRESH": 0.3,
+        "NEWBORN_THRESH": 0.6,
+        "ID_THRESH": 0.2,
+        "AREA_THRESH": 0,
+        "INFERENCE_ONLY_DETR": null,
+        "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_b_ours_v1",
+        "USE_WANDB": false,
+        "EXP_OWNER": "hellorpg",
+        "EXP_PROJECT": "MOTIP",
+        "EXP_GROUP": null,
+        "EXP_NAME": "s19_b_ours_v1",
+        "GIT_VERSION": null,
+        "SAVE_CHECKPOINT_PER_EPOCH": 1,
+        "MULTI_LAST_CHECKPOINTS": 0,
+        "USE_PREVIOUS_CHECKPOINT": false
+      }
+    },
+    "commands": {
+      "B": [
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29619",
+          "scripts/run_s19.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s19_b_base_v1"
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29619",
+          "scripts/run_s19.py",
+          "--condition",
+          "M_OUR_CLEAN",
+          "--run-id",
+          "s19_b_ours_v1"
+        ]
+      ],
+      "C": [
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s19_eval.py",
+          "M_BASE_CLEAN",
+          "s19_c_base_dev8_v1"
+        ],
+        [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-u",
+          "scripts/run_s19_eval.py",
+          "M_OUR_CLEAN",
+          "s19_c_ours_dev8_v1"
+        ]
+      ],
+      "D_E": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-u",
+        "scripts/export_s19.py"
+      ]
+    }
+  },
+  "training": {
+    "M_BASE_CLEAN": {
+      "run_id": "s19_b_base_v1",
+      "condition": "M_BASE_CLEAN",
+      "guard": {
+        "run_id": "s19_b_base_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29619",
+          "scripts/run_s19.py",
+          "--condition",
+          "M_BASE_CLEAN",
+          "--run-id",
+          "s19_b_base_v1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-05T13:16:36.770751+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s19.py": "7315269eaa993eaf2c4f2a3df9613c3a30d2fca360d5d254e2967fd8620e6253"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-06T06:10:33.352423+08:00",
+        "elapsed_seconds": 60836.58169660898,
+        "exit_code": 0
+      },
+      "rank_records": [
+        {
+          "rank": 0,
+          "steps": 33306,
+          "sha256": "2b21acfb7452150bec8ceb3fbf422c8c311e4bd213fdc5b0677694c414504633"
+        },
+        {
+          "rank": 1,
+          "steps": 33306,
+          "sha256": "c378c0a3d4eaa70508cf8ed4dcb00e8231e63b98d91d4124bce1fbc5e9fba2ee"
+        },
+        {
+          "rank": 2,
+          "steps": 33306,
+          "sha256": "60d73f7077f6e9f0d783b9f5849bdc02dfe7ec70ebf68af05436bae534cc1182"
+        },
+        {
+          "rank": 3,
+          "steps": 33306,
+          "sha256": "f20fdfc2815159c91986ce4d8fcc9f750658a9ccb2c9d3f3531218e937b704d5"
+        },
+        {
+          "rank": 4,
+          "steps": 33306,
+          "sha256": "aac6b883d3ce5e7231ad8f990be44e2d0de22ba86f5a5f00b4e801fd4d266981"
+        },
+        {
+          "rank": 5,
+          "steps": 33306,
+          "sha256": "52abe92f80bcb4452e53d377d9f18b7d1966cc23106ca3fd10578d8010da596d"
+        }
+      ],
+      "summary": {
+        "status": "COMPLETED",
+        "condition": "M_BASE_CLEAN",
+        "epochs": [
+          {
+            "epoch": 1,
+            "global_step_per_rank": 5551,
+            "unsharded_sample_sha256": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+            "gpu_seconds_per_rank": [
+              9776.8095703125,
+              9776.8134765625,
+              9776.8076171875,
+              9776.8134765625,
+              9776.80859375,
+              9776.8115234375
+            ],
+            "peak_allocated_mib_per_rank": [
+              18105.53125,
+              19652.533203125,
+              18808.04296875,
+              15870.7451171875,
+              19662.1796875,
+              19652.171875
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 2,
+            "global_step_per_rank": 11102,
+            "unsharded_sample_sha256": "326a696be67337a3c195f96898c628cce568ffcd14d0c5620b4754e3a5d4d927",
+            "gpu_seconds_per_rank": [
+              10202.0693359375,
+              10202.0693359375,
+              10202.064453125,
+              10202.06640625,
+              10202.0634765625,
+              10202.060546875
+            ],
+            "peak_allocated_mib_per_rank": [
+              18820.3984375,
+              18038.908203125,
+              19280.021484375,
+              18841.16796875,
+              18796.73828125,
+              19661.0390625
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 3,
+            "global_step_per_rank": 16653,
+            "unsharded_sample_sha256": "33aa73511781f1ac37cb3ecd43f521404e275e7320e915e8bd920c91d9429ebd",
+            "gpu_seconds_per_rank": [
+              10203.2939453125,
+              10203.30078125,
+              10203.3056640625,
+              10203.29296875,
+              10203.2939453125,
+              10203.291015625
+            ],
+            "peak_allocated_mib_per_rank": [
+              19649.541015625,
+              18841.05859375,
+              19660.259765625,
+              19663.072265625,
+              18024.609375,
+              18935.0
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 4,
+            "global_step_per_rank": 22204,
+            "unsharded_sample_sha256": "876ce5539f080e7908e5d926b2e523299930d5ea92e1b420c418247369bc8324",
+            "gpu_seconds_per_rank": [
+              10180.7216796875,
+              10180.716796875,
+              10180.7119140625,
+              10180.72265625,
+              10180.7197265625,
+              10180.7177734375
+            ],
+            "peak_allocated_mib_per_rank": [
+              18839.52734375,
+              18825.44921875,
+              18841.533203125,
+              18802.11328125,
+              18800.8671875,
+              19634.390625
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 5,
+            "global_step_per_rank": 27755,
+            "unsharded_sample_sha256": "72f98211f3e4870651c73518f70addfca089dbf6774235e94f27d8e548688c5c",
+            "gpu_seconds_per_rank": [
+              10179.1787109375,
+              10179.181640625,
+              10179.185546875,
+              10179.1884765625,
+              10179.1865234375,
+              10179.1796875
+            ],
+            "peak_allocated_mib_per_rank": [
+              18839.787109375,
+              19661.59765625,
+              19661.53125,
+              19660.21484375,
+              17651.1875,
+              19266.125
+            ],
+            "lr_groups": [
+              1.0000000000000002e-06,
+              5.000000000000001e-07,
+              1e-05,
+              1e-05
+            ]
+          },
+          {
+            "epoch": 6,
+            "global_step_per_rank": 33306,
+            "unsharded_sample_sha256": "e4eaf05f8dfedd813f9774557cfac835f9ccabd236e776126938477a7380f6dc",
+            "gpu_seconds_per_rank": [
+              10254.783203125,
+              10254.7890625,
+              10254.783203125,
+              10254.7939453125,
+              10254.7822265625,
+              10254.783203125
+            ],
+            "peak_allocated_mib_per_rank": [
+              18007.966796875,
+              19276.88671875,
+              19626.25390625,
+              19658.255859375,
+              19628.53125,
+              17655.68359375
+            ],
+            "lr_groups": [
+              1.0000000000000002e-07,
+              5.000000000000001e-08,
+              1.0000000000000002e-06,
+              1.0000000000000002e-06
+            ]
+          }
+        ],
+        "finished_at": "2026-12-06T06:10:26.484594+08:00",
+        "steps": 33306,
+        "smoke": false,
+        "projection_excludes_short_smoke_warmup": false
+      },
+      "launch_config": {
+        "config": {
+          "SUPER_CONFIG_PATH": null,
+          "SEED": 13,
+          "NUM_WORKERS": 2,
+          "PREFETCH_FACTOR": 2,
+          "DEVICE": "cuda",
+          "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+          "DATASETS": [
+            "DanceTrack"
+          ],
+          "DATASET_SPLITS": [
+            "train"
+          ],
+          "SAMPLE_STEPS": [
+            0
+          ],
+          "SAMPLE_LENGTHS": [
+            30
+          ],
+          "SAMPLE_INTERVALS": [
+            4
+          ],
+          "LENGTH_PER_ITERATION": null,
+          "AUG_RESIZE_SCALES": [
+            480,
+            512,
+            544,
+            576,
+            608,
+            640,
+            672,
+            704,
+            736,
+            768,
+            800
+          ],
+          "AUG_MAX_SIZE": 1440,
+          "AUG_RANDOM_RESIZE": [
+            400,
+            500,
+            600
+          ],
+          "AUG_RANDOM_CROP_MIN": 384,
+          "AUG_RANDOM_CROP_MAX": 600,
+          "AUG_MAX_SHIFT_RATIO": 0.06,
+          "AUG_OVERFLOW_BBOX": false,
+          "AUG_BRIGHTNESS": 0.4,
+          "AUG_CONTRAST": 0.4,
+          "AUG_SATURATION": 0.4,
+          "AUG_HUE": 0.2,
+          "AUG_COLOR_JITTER_V2": false,
+          "AUG_NUM_GROUPS": 6,
+          "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+          "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+          "ONLY_DETR": false,
+          "NUM_CLASSES": 1,
+          "NUM_ID_VOCABULARY": 50,
+          "DETR_FRAMEWORK": "deformable_detr",
+          "FEATURE_DIM": 256,
+          "FFN_DIM_RATIO": 2,
+          "ID_DIM": 256,
+          "HEAD_DIM": 32,
+          "NUM_ID_DECODER_LAYERS": 6,
+          "ID_LOSS_WEIGHT": 1.0,
+          "REL_PE_LENGTH": 30,
+          "USE_AUX_LOSS": false,
+          "USE_SHARED_AUX_HEAD": true,
+          "USE_FOCAL_LOSS": false,
+          "BACKBONE": "resnet50",
+          "DILATION": false,
+          "DETR_NUM_QUERIES": 300,
+          "DETR_NUM_FEATURE_LEVELS": 4,
+          "DETR_AUX_LOSS": true,
+          "DETR_WITH_BOX_REFINE": true,
+          "DETR_TWO_STAGE": false,
+          "DETR_HIDDEN_DIM": 256,
+          "DETR_MASKS": false,
+          "DETR_POSITION_EMBEDDING": "sine",
+          "DETR_NUM_HEADS": 8,
+          "DETR_ENC_LAYERS": 6,
+          "DETR_DEC_LAYERS": 6,
+          "DETR_DIM_FEEDFORWARD": 1024,
+          "DETR_DROPOUT": 0.0,
+          "DETR_DEC_N_POINTS": 4,
+          "DETR_ENC_N_POINTS": 4,
+          "DETR_CLS_LOSS_COEF": 2.0,
+          "DETR_BBOX_LOSS_COEF": 5.0,
+          "DETR_GIOU_LOSS_COEF": 2.0,
+          "DETR_FOCAL_ALPHA": 0.25,
+          "DETR_SET_COST_CLASS": 2.0,
+          "DETR_SET_COST_BBOX": 5.0,
+          "DETR_SET_COST_GIOU": 2.0,
+          "DETR_CRITERION_BATCH_LEN": 10,
+          "BATCH_SIZE": 1,
+          "LR": 0.0001,
+          "LR_BACKBONE_NAMES": [
+            "backbone.0"
+          ],
+          "LR_BACKBONE_SCALE": 0.1,
+          "LR_LINEAR_PROJ_NAMES": [
+            "reference_points",
+            "sampling_offsets"
+          ],
+          "LR_LINEAR_PROJ_SCALE": 0.05,
+          "LR_DICTIONARY_NAMES": [
+            "word_to_embed",
+            "embed_to_word"
+          ],
+          "LR_DICTIONARY_SCALE": 1.0,
+          "LR_WARMUP_EPOCHS": 1,
+          "WEIGHT_DECAY": 0.0005,
+          "MAX_CLIP_NORM": 0.1,
+          "EPOCHS": 6,
+          "SCHEDULER_MILESTONES": [
+            4,
+            5
+          ],
+          "SCHEDULER_GAMMA": 0.1,
+          "DETR_NUM_TRAIN_FRAMES": 4,
+          "DETR_NUM_CHECKPOINT_FRAMES": 5,
+          "USE_DECODER_CHECKPOINT": false,
+          "ACCUMULATE_STEPS": 1,
+          "SEPARATE_CLIP_NORM": true,
+          "USE_ACCELERATE_CLIP_NORM": true,
+          "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+          "RESUME_MODEL": null,
+          "RESUME_OPTIMIZER": true,
+          "RESUME_SCHEDULER": true,
+          "RESUME_STATES": true,
+          "INFERENCE_MODEL": null,
+          "INFERENCE_DATASET": null,
+          "INFERENCE_SPLIT": "val",
+          "INFERENCE_MODE": "evaluate",
+          "INFERENCE_GROUP": "default",
+          "INFERENCE_MAX_LONGER": 1440,
+          "INFERENCE_DTYPE": "FP32",
+          "ASSIGNMENT_PROTOCOL": "object-max",
+          "MISS_TOLERANCE": 30,
+          "DET_THRESH": 0.3,
+          "NEWBORN_THRESH": 0.6,
+          "ID_THRESH": 0.2,
+          "AREA_THRESH": 0,
+          "INFERENCE_ONLY_DETR": null,
+          "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_b_base_v1",
+          "USE_WANDB": false,
+          "EXP_OWNER": "hellorpg",
+          "EXP_PROJECT": "MOTIP",
+          "EXP_GROUP": null,
+          "EXP_NAME": "s19_b_base_v1",
+          "GIT_VERSION": null,
+          "SAVE_CHECKPOINT_PER_EPOCH": 1,
+          "MULTI_LAST_CHECKPOINTS": 0,
+          "USE_PREVIOUS_CHECKPOINT": false
+        },
+        "condition": "M_BASE_CLEAN",
+        "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+        "detector_init_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+        "shared_initial_parameter_sha256": "695937fd0b096c9a5e9cc17d06f5d050194c2877b354308d1affa409f35ad78a",
+        "trainable": 58919264,
+        "total": 59141664,
+        "started_at": "2026-12-05T13:16:58.446804+08:00"
+      },
+      "final_checkpoint": {
+        "epoch": 6,
+        "global_step_per_rank": 33306,
+        "unsharded_sample_sha256": "e4eaf05f8dfedd813f9774557cfac835f9ccabd236e776126938477a7380f6dc",
+        "gpu_seconds_per_rank": [
+          10254.783203125,
+          10254.7890625,
+          10254.783203125,
+          10254.7939453125,
+          10254.7822265625,
+          10254.783203125
+        ],
+        "peak_allocated_mib_per_rank": [
+          18007.966796875,
+          19276.88671875,
+          19626.25390625,
+          19658.255859375,
+          19628.53125,
+          17655.68359375
+        ],
+        "lr_groups": [
+          1.0000000000000002e-07,
+          5.000000000000001e-08,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06
+        ],
+        "checkpoint_sha256": "e9ed008a3b46edca7cc21aca44db74b67b865da41d59b69ece088128bd0795db",
+        "cpu_reload_max_abs_difference": 0
+      },
+      "retained_intermediate_checkpoint": {
+        "epoch": 4,
+        "global_step_per_rank": 22204,
+        "unsharded_sample_sha256": "876ce5539f080e7908e5d926b2e523299930d5ea92e1b420c418247369bc8324",
+        "gpu_seconds_per_rank": [
+          10180.7216796875,
+          10180.716796875,
+          10180.7119140625,
+          10180.72265625,
+          10180.7197265625,
+          10180.7177734375
+        ],
+        "peak_allocated_mib_per_rank": [
+          18839.52734375,
+          18825.44921875,
+          18841.533203125,
+          18802.11328125,
+          18800.8671875,
+          19634.390625
+        ],
+        "lr_groups": [
+          1e-05,
+          5e-06,
+          0.0001,
+          0.0001
+        ],
+        "checkpoint_sha256": "22a1326f8e47576a82c22495b916140a22c7c00d1423ab2fa3300a49a96fcd86"
+      }
+    },
+    "M_OUR_CLEAN": {
+      "run_id": "s19_b_ours_v1",
+      "condition": "M_OUR_CLEAN",
+      "guard": {
+        "run_id": "s19_b_ours_v1",
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/accelerate",
+          "launch",
+          "--multi_gpu",
+          "--num_processes",
+          "6",
+          "--num_machines",
+          "1",
+          "--mixed_precision",
+          "no",
+          "--main_process_port",
+          "29619",
+          "scripts/run_s19.py",
+          "--condition",
+          "M_OUR_CLEAN",
+          "--run-id",
+          "s19_b_ours_v1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-06T06:10:36.356958+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "scripts/run_s19.py": "7315269eaa993eaf2c4f2a3df9613c3a30d2fca360d5d254e2967fd8620e6253"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T00:01:43.778804+08:00",
+        "elapsed_seconds": 64267.42187273601,
+        "exit_code": 0
+      },
+      "rank_records": [
+        {
+          "rank": 0,
+          "steps": 33306,
+          "sha256": "3ae0fa82377a29707773f16a904b7f898e034d013d4337f2f2eaceed4675e3db",
+          "nce_anchors": 32736343.0,
+          "drops": 2418198.0,
+          "suppress_edges": 2855621.0,
+          "nce_skipped": 1583319.0
+        },
+        {
+          "rank": 1,
+          "steps": 33306,
+          "sha256": "9920d1e990a82cf24d4de9f57adf3cb090395921ef73f44a47a0a50cc415b329",
+          "nce_anchors": 32790629.0,
+          "drops": 2436721.0,
+          "suppress_edges": 2888260.0,
+          "nce_skipped": 1583311.0
+        },
+        {
+          "rank": 2,
+          "steps": 33306,
+          "sha256": "42e493ac16b325314be7f14112166c6c9ec762ce13a14a211bb373aafe82e59e",
+          "nce_anchors": 32715786.0,
+          "drops": 2407469.0,
+          "suppress_edges": 2843856.0,
+          "nce_skipped": 1582050.0
+        },
+        {
+          "rank": 3,
+          "steps": 33306,
+          "sha256": "6eb6764fc9bd737e3f45e81b9986a94f40dd590ce7a72185efbbcb7b5e73741e",
+          "nce_anchors": 32790791.0,
+          "drops": 2392948.0,
+          "suppress_edges": 2831155.0,
+          "nce_skipped": 1583943.0
+        },
+        {
+          "rank": 4,
+          "steps": 33306,
+          "sha256": "ab3041f07870199d4aa2fd604b090192fa5c072e8089ee8fa93732b9c8aeaa76",
+          "nce_anchors": 32723003.0,
+          "drops": 2422808.0,
+          "suppress_edges": 2865572.0,
+          "nce_skipped": 1585177.0
+        },
+        {
+          "rank": 5,
+          "steps": 33306,
+          "sha256": "caab52a616f2e82e56d36ccd1839b85192563c5948b2eeebdacf25a64576c35e",
+          "nce_anchors": 32880283.0,
+          "drops": 2427571.0,
+          "suppress_edges": 2874012.0,
+          "nce_skipped": 1585442.0
+        }
+      ],
+      "summary": {
+        "status": "COMPLETED",
+        "condition": "M_OUR_CLEAN",
+        "epochs": [
+          {
+            "epoch": 1,
+            "global_step_per_rank": 5551,
+            "unsharded_sample_sha256": "75d323191f287386d8ce5a6dad3167023e9467337d85c50d0a9d388c1909fb00",
+            "gpu_seconds_per_rank": [
+              10457.1044921875,
+              10457.1083984375,
+              10457.1015625,
+              10457.109375,
+              10457.1064453125,
+              10457.111328125
+            ],
+            "peak_allocated_mib_per_rank": [
+              18198.423828125,
+              19750.234375,
+              18901.93359375,
+              15965.646484375,
+              19757.69921875,
+              19748.841796875
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 2,
+            "global_step_per_rank": 11102,
+            "unsharded_sample_sha256": "326a696be67337a3c195f96898c628cce568ffcd14d0c5620b4754e3a5d4d927",
+            "gpu_seconds_per_rank": [
+              10741.9716796875,
+              10741.970703125,
+              10741.9697265625,
+              10741.9697265625,
+              10741.962890625,
+              10741.9638671875
+            ],
+            "peak_allocated_mib_per_rank": [
+              18917.123046875,
+              18135.662109375,
+              19369.935546875,
+              18940.51171875,
+              18890.40234375,
+              19759.814453125
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 3,
+            "global_step_per_rank": 16653,
+            "unsharded_sample_sha256": "33aa73511781f1ac37cb3ecd43f521404e275e7320e915e8bd920c91d9429ebd",
+            "gpu_seconds_per_rank": [
+              10740.82421875,
+              10740.8330078125,
+              10740.8388671875,
+              10740.826171875,
+              10740.8271484375,
+              10740.8271484375
+            ],
+            "peak_allocated_mib_per_rank": [
+              19745.69140625,
+              18933.29296875,
+              19757.513671875,
+              19756.5625,
+              18118.7734375,
+              19029.30859375
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 4,
+            "global_step_per_rank": 22204,
+            "unsharded_sample_sha256": "876ce5539f080e7908e5d926b2e523299930d5ea92e1b420c418247369bc8324",
+            "gpu_seconds_per_rank": [
+              10771.904296875,
+              10771.8955078125,
+              10771.890625,
+              10771.9013671875,
+              10771.8974609375,
+              10771.896484375
+            ],
+            "peak_allocated_mib_per_rank": [
+              18938.306640625,
+              18917.515625,
+              18936.20703125,
+              18898.3046875,
+              18893.15234375,
+              19729.048828125
+            ],
+            "lr_groups": [
+              1e-05,
+              5e-06,
+              0.0001,
+              0.0001
+            ]
+          },
+          {
+            "epoch": 5,
+            "global_step_per_rank": 27755,
+            "unsharded_sample_sha256": "72f98211f3e4870651c73518f70addfca089dbf6774235e94f27d8e548688c5c",
+            "gpu_seconds_per_rank": [
+              10753.9189453125,
+              10753.9189453125,
+              10753.9228515625,
+              10753.9267578125,
+              10753.9248046875,
+              10753.91796875
+            ],
+            "peak_allocated_mib_per_rank": [
+              18935.23046875,
+              19755.435546875,
+              19754.35546875,
+              19756.3046875,
+              17744.0390625,
+              19363.326171875
+            ],
+            "lr_groups": [
+              1.0000000000000002e-06,
+              5.000000000000001e-07,
+              1e-05,
+              1e-05
+            ]
+          },
+          {
+            "epoch": 6,
+            "global_step_per_rank": 33306,
+            "unsharded_sample_sha256": "e4eaf05f8dfedd813f9774557cfac835f9ccabd236e776126938477a7380f6dc",
+            "gpu_seconds_per_rank": [
+              10759.6669921875,
+              10759.673828125,
+              10759.6689453125,
+              10759.67578125,
+              10759.6669921875,
+              10759.6669921875
+            ],
+            "peak_allocated_mib_per_rank": [
+              18098.734375,
+              19367.345703125,
+              19725.73828125,
+              19756.2734375,
+              19722.16015625,
+              17757.015625
+            ],
+            "lr_groups": [
+              1.0000000000000002e-07,
+              5.000000000000001e-08,
+              1.0000000000000002e-06,
+              1.0000000000000002e-06
+            ]
+          }
+        ],
+        "finished_at": "2026-12-07T00:01:35.653588+08:00",
+        "steps": 33306,
+        "smoke": false,
+        "projection_excludes_short_smoke_warmup": false
+      },
+      "launch_config": {
+        "config": {
+          "SUPER_CONFIG_PATH": null,
+          "SEED": 13,
+          "NUM_WORKERS": 2,
+          "PREFETCH_FACTOR": 2,
+          "DEVICE": "cuda",
+          "DATA_ROOT": "/media/imc/data/mot-data/datasets/s16_motip_clean",
+          "DATASETS": [
+            "DanceTrack"
+          ],
+          "DATASET_SPLITS": [
+            "train"
+          ],
+          "SAMPLE_STEPS": [
+            0
+          ],
+          "SAMPLE_LENGTHS": [
+            30
+          ],
+          "SAMPLE_INTERVALS": [
+            4
+          ],
+          "LENGTH_PER_ITERATION": null,
+          "AUG_RESIZE_SCALES": [
+            480,
+            512,
+            544,
+            576,
+            608,
+            640,
+            672,
+            704,
+            736,
+            768,
+            800
+          ],
+          "AUG_MAX_SIZE": 1440,
+          "AUG_RANDOM_RESIZE": [
+            400,
+            500,
+            600
+          ],
+          "AUG_RANDOM_CROP_MIN": 384,
+          "AUG_RANDOM_CROP_MAX": 600,
+          "AUG_MAX_SHIFT_RATIO": 0.06,
+          "AUG_OVERFLOW_BBOX": false,
+          "AUG_BRIGHTNESS": 0.4,
+          "AUG_CONTRAST": 0.4,
+          "AUG_SATURATION": 0.4,
+          "AUG_HUE": 0.2,
+          "AUG_COLOR_JITTER_V2": false,
+          "AUG_NUM_GROUPS": 6,
+          "AUG_TRAJECTORY_OCCLUSION_PROB": 0.5,
+          "AUG_TRAJECTORY_SWITCH_PROB": 0.5,
+          "ONLY_DETR": false,
+          "NUM_CLASSES": 1,
+          "NUM_ID_VOCABULARY": 50,
+          "DETR_FRAMEWORK": "deformable_detr",
+          "FEATURE_DIM": 256,
+          "FFN_DIM_RATIO": 2,
+          "ID_DIM": 256,
+          "HEAD_DIM": 32,
+          "NUM_ID_DECODER_LAYERS": 6,
+          "ID_LOSS_WEIGHT": 1.0,
+          "REL_PE_LENGTH": 30,
+          "USE_AUX_LOSS": false,
+          "USE_SHARED_AUX_HEAD": true,
+          "USE_FOCAL_LOSS": false,
+          "BACKBONE": "resnet50",
+          "DILATION": false,
+          "DETR_NUM_QUERIES": 300,
+          "DETR_NUM_FEATURE_LEVELS": 4,
+          "DETR_AUX_LOSS": true,
+          "DETR_WITH_BOX_REFINE": true,
+          "DETR_TWO_STAGE": false,
+          "DETR_HIDDEN_DIM": 256,
+          "DETR_MASKS": false,
+          "DETR_POSITION_EMBEDDING": "sine",
+          "DETR_NUM_HEADS": 8,
+          "DETR_ENC_LAYERS": 6,
+          "DETR_DEC_LAYERS": 6,
+          "DETR_DIM_FEEDFORWARD": 1024,
+          "DETR_DROPOUT": 0.0,
+          "DETR_DEC_N_POINTS": 4,
+          "DETR_ENC_N_POINTS": 4,
+          "DETR_CLS_LOSS_COEF": 2.0,
+          "DETR_BBOX_LOSS_COEF": 5.0,
+          "DETR_GIOU_LOSS_COEF": 2.0,
+          "DETR_FOCAL_ALPHA": 0.25,
+          "DETR_SET_COST_CLASS": 2.0,
+          "DETR_SET_COST_BBOX": 5.0,
+          "DETR_SET_COST_GIOU": 2.0,
+          "DETR_CRITERION_BATCH_LEN": 10,
+          "BATCH_SIZE": 1,
+          "LR": 0.0001,
+          "LR_BACKBONE_NAMES": [
+            "backbone.0"
+          ],
+          "LR_BACKBONE_SCALE": 0.1,
+          "LR_LINEAR_PROJ_NAMES": [
+            "reference_points",
+            "sampling_offsets"
+          ],
+          "LR_LINEAR_PROJ_SCALE": 0.05,
+          "LR_DICTIONARY_NAMES": [
+            "word_to_embed",
+            "embed_to_word"
+          ],
+          "LR_DICTIONARY_SCALE": 1.0,
+          "LR_WARMUP_EPOCHS": 1,
+          "WEIGHT_DECAY": 0.0005,
+          "MAX_CLIP_NORM": 0.1,
+          "EPOCHS": 6,
+          "SCHEDULER_MILESTONES": [
+            4,
+            5
+          ],
+          "SCHEDULER_GAMMA": 0.1,
+          "DETR_NUM_TRAIN_FRAMES": 4,
+          "DETR_NUM_CHECKPOINT_FRAMES": 5,
+          "USE_DECODER_CHECKPOINT": false,
+          "ACCUMULATE_STEPS": 1,
+          "SEPARATE_CLIP_NORM": true,
+          "USE_ACCELERATE_CLIP_NORM": true,
+          "DETR_PRETRAIN": "/media/imc/data/mot-data/runs/s17_clean_detr_foundation_20261203/attempts/s17_b_train32_v1/epoch20.pth",
+          "RESUME_MODEL": null,
+          "RESUME_OPTIMIZER": true,
+          "RESUME_SCHEDULER": true,
+          "RESUME_STATES": true,
+          "INFERENCE_MODEL": null,
+          "INFERENCE_DATASET": null,
+          "INFERENCE_SPLIT": "val",
+          "INFERENCE_MODE": "evaluate",
+          "INFERENCE_GROUP": "default",
+          "INFERENCE_MAX_LONGER": 1440,
+          "INFERENCE_DTYPE": "FP32",
+          "ASSIGNMENT_PROTOCOL": "object-max",
+          "MISS_TOLERANCE": 30,
+          "DET_THRESH": 0.3,
+          "NEWBORN_THRESH": 0.6,
+          "ID_THRESH": 0.2,
+          "AREA_THRESH": 0,
+          "INFERENCE_ONLY_DETR": null,
+          "OUTPUTS_DIR": "/media/imc/data/mot-data/runs/s19_converged_warm_motip_20261205/attempts/s19_b_ours_v1",
+          "USE_WANDB": false,
+          "EXP_OWNER": "hellorpg",
+          "EXP_PROJECT": "MOTIP",
+          "EXP_GROUP": null,
+          "EXP_NAME": "s19_b_ours_v1",
+          "GIT_VERSION": null,
+          "SAVE_CHECKPOINT_PER_EPOCH": 1,
+          "MULTI_LAST_CHECKPOINTS": 0,
+          "USE_PREVIOUS_CHECKPOINT": false
+        },
+        "condition": "M_OUR_CLEAN",
+        "protocol_sha256": "8814909b3e7a34b0c816121fa3c0e1a1c608cf5bfa1e59727760e81a1209f59b",
+        "detector_init_sha256": "8438540dd343d09a0dc54a2fe5764bea9a13283fcff7942499cef2f73d74cd6e",
+        "shared_initial_parameter_sha256": "695937fd0b096c9a5e9cc17d06f5d050194c2877b354308d1affa409f35ad78a",
+        "trainable": 59116721,
+        "total": 59339121,
+        "started_at": "2026-12-06T06:10:58.810167+08:00"
+      },
+      "final_checkpoint": {
+        "epoch": 6,
+        "global_step_per_rank": 33306,
+        "unsharded_sample_sha256": "e4eaf05f8dfedd813f9774557cfac835f9ccabd236e776126938477a7380f6dc",
+        "gpu_seconds_per_rank": [
+          10759.6669921875,
+          10759.673828125,
+          10759.6689453125,
+          10759.67578125,
+          10759.6669921875,
+          10759.6669921875
+        ],
+        "peak_allocated_mib_per_rank": [
+          18098.734375,
+          19367.345703125,
+          19725.73828125,
+          19756.2734375,
+          19722.16015625,
+          17757.015625
+        ],
+        "lr_groups": [
+          1.0000000000000002e-07,
+          5.000000000000001e-08,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06
+        ],
+        "checkpoint_sha256": "3f163c54a47ed3ef4d87c3657e445a20069712a5d0fda726b10c273a75a0fc7b",
+        "cpu_reload_max_abs_difference": 0
+      },
+      "retained_intermediate_checkpoint": {
+        "epoch": 4,
+        "global_step_per_rank": 22204,
+        "unsharded_sample_sha256": "876ce5539f080e7908e5d926b2e523299930d5ea92e1b420c418247369bc8324",
+        "gpu_seconds_per_rank": [
+          10771.904296875,
+          10771.8955078125,
+          10771.890625,
+          10771.9013671875,
+          10771.8974609375,
+          10771.896484375
+        ],
+        "peak_allocated_mib_per_rank": [
+          18938.306640625,
+          18917.515625,
+          18936.20703125,
+          18898.3046875,
+          18893.15234375,
+          19729.048828125
+        ],
+        "lr_groups": [
+          1e-05,
+          5e-06,
+          0.0001,
+          0.0001
+        ],
+        "checkpoint_sha256": "352636d122a83d50d08ed7e11dc1c15ff90a383e5c1c497ba45a851e64aabc1e"
+      }
+    }
+  },
+  "evaluations": {
+    "M_BASE_CLEAN": {
+      "status": "COMPLETED",
+      "run_id": "s19_c_base_dev8_v1",
+      "condition": "M_BASE_CLEAN",
+      "checkpoint_sha256": "e9ed008a3b46edca7cc21aca44db74b67b865da41d59b69ece088128bd0795db",
+      "checkpoint_reload_max_abs_difference": 0,
+      "gt_role": "none during inference",
+      "started_at": "2026-12-07T00:01:53.865354+08:00",
+      "ended_at": "2026-12-07T00:09:04.288795+08:00",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "sequence_rows": [
+        {
+          "sequence": "dancetrack0012",
+          "frames": 1203,
+          "wall_seconds": 69.12005130498437,
+          "mot_sha256": "898d34ca8aa1dd3ddc0c129bfb56a18d8b8f6f6a88ac0e0c8fb80f18839ba149",
+          "conflicts_sha256": "9728b40b09ff6ac37082c56f54c9ff47e506e4d22f9fa787ab4bf940b591bf03",
+          "score_trace": {
+            "sha256": "e40b71cb9d3e0db4b8205eb6b269a406152d80469106a3110639c434d2fda2e0",
+            "frames": 1203,
+            "active_without_decoder": 11,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 11718,
+              "id_top_posterior": 11707,
+              "id_newborn_posterior": 11707
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0020",
+          "frames": 583,
+          "wall_seconds": 34.06983085698448,
+          "mot_sha256": "c23014e0b3e65ec067bea8a60182fe8a9968a9d9368ed54c70218c9636a7a2b0",
+          "conflicts_sha256": "c2cb721e7ffe6ba0f222fc82329f622fc029d0a1c9d8b4a593a53544af70abe2",
+          "score_trace": {
+            "sha256": "18cd026fd67dacd1d97da97d33407e9d2e46a51d0d81559a18d8691800a4c44c",
+            "frames": 583,
+            "active_without_decoder": 25,
+            "counts": {
+              "detector_all": 174900,
+              "detector_active": 15681,
+              "id_top_posterior": 15656,
+              "id_newborn_posterior": 15656
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0024",
+          "frames": 763,
+          "wall_seconds": 43.27798779698787,
+          "mot_sha256": "e03de420e16d787d31c640365f04c2603b20fc9f2749ffa5f450554b41f69cec",
+          "conflicts_sha256": "2db12649266c4989c54e7f155715f3163dd8bb6fa5a857496aa0b001022abe10",
+          "score_trace": {
+            "sha256": "f739d45427e1085069b208a0d434e7a90ed4f6e485a07e6c89b3f6318b9b8067",
+            "frames": 763,
+            "active_without_decoder": 6,
+            "counts": {
+              "detector_all": 228900,
+              "detector_active": 4503,
+              "id_top_posterior": 4497,
+              "id_newborn_posterior": 4497
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0033",
+          "frames": 803,
+          "wall_seconds": 44.645318800001405,
+          "mot_sha256": "9cf7599503779cebc8ae10b8a33afc6269c343a0ad86de3ee91073ecffca3d90",
+          "conflicts_sha256": "06d015b00a482a4bad53bd0c8669381680658ab26b1c913b57b03388f34c7037",
+          "score_trace": {
+            "sha256": "aaad3cb871c4a4c7303a29c16c35b3905fcbdec69ec23d991d428b7cb6bf6eaf",
+            "frames": 803,
+            "active_without_decoder": 8,
+            "counts": {
+              "detector_all": 240900,
+              "detector_active": 6304,
+              "id_top_posterior": 6296,
+              "id_newborn_posterior": 6296
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0037",
+          "frames": 1203,
+          "wall_seconds": 68.31836253998335,
+          "mot_sha256": "53799b5c3b9eb49dab23440275c25ff4796a87af725476c9bac4a6fd8fd05024",
+          "conflicts_sha256": "5160980bb8183d77dcb7ca053b96597bd9131a7252748d56531d9d4966b19aba",
+          "score_trace": {
+            "sha256": "b46c8d48592d68c9155ea2cdcfa592c72158d05a60a70e7f9d8e1f183e4ea031",
+            "frames": 1203,
+            "active_without_decoder": 7,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 8463,
+              "id_top_posterior": 8456,
+              "id_newborn_posterior": 8456
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0044",
+          "frames": 1203,
+          "wall_seconds": 68.89048814499984,
+          "mot_sha256": "26840b018144c6d1c06bc2ec7950cefdc180242c8ae18836b43e0eb39f08892f",
+          "conflicts_sha256": "5ba26d92c593b6b60dc03e2bfc89fee9541e9bcbe81a6f3471e883ac202e7a9a",
+          "score_trace": {
+            "sha256": "b9e3a42f6f89f007e4981d231e12b97efd52f76ee2f882922b439fcb408e368c",
+            "frames": 1203,
+            "active_without_decoder": 14,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 15006,
+              "id_top_posterior": 14992,
+              "id_newborn_posterior": 14992
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0053",
+          "frames": 1204,
+          "wall_seconds": 67.1343895860482,
+          "mot_sha256": "2d00da6616edfa1fb20b5013a8c5fb573d880dc020a7c37d2d49787a1edf3ca1",
+          "conflicts_sha256": "a1a703ea35430f92f06ee2a13617590ff0072a9b2676e3fb8dc089ca12771b54",
+          "score_trace": {
+            "sha256": "cc75a7a4e726212b3a6dbec3f88c076be49f0b88901e51ddf3ad50c693067fb0",
+            "frames": 1204,
+            "active_without_decoder": 6,
+            "counts": {
+              "detector_all": 361200,
+              "detector_active": 6011,
+              "id_top_posterior": 6005,
+              "id_newborn_posterior": 6005
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0086",
+          "frames": 603,
+          "wall_seconds": 34.139606502023526,
+          "mot_sha256": "2e379bacbdb5be71535c9b8c76c0d157356ef154622f84c705d00839a337fbd3",
+          "conflicts_sha256": "8bf2c7188b01fda08d9df8726a695d2a2ad75cac45cea0bab2c46fe4d5fcf15d",
+          "score_trace": {
+            "sha256": "c28a466497a73c602cd4c7ec0ce2457b6526774bf5254ca038a3c1e1abf63304",
+            "frames": 603,
+            "active_without_decoder": 14,
+            "counts": {
+              "detector_all": 180900,
+              "detector_active": 8281,
+              "id_top_posterior": 8267,
+              "id_newborn_posterior": 8267
+            }
+          }
+        }
+      ],
+      "policy": {
+        "ASSIGNMENT_PROTOCOL": "object-max",
+        "ID_THRESH": 0.2,
+        "DET_THRESH": 0.3,
+        "NEWBORN_THRESH": 0.6
+      }
+    },
+    "M_OUR_CLEAN": {
+      "status": "COMPLETED",
+      "run_id": "s19_c_ours_dev8_v1",
+      "condition": "M_OUR_CLEAN",
+      "checkpoint_sha256": "3f163c54a47ed3ef4d87c3657e445a20069712a5d0fda726b10c273a75a0fc7b",
+      "checkpoint_reload_max_abs_difference": 0,
+      "gt_role": "none during inference",
+      "started_at": "2026-12-07T00:09:13.109082+08:00",
+      "ended_at": "2026-12-07T00:16:36.267968+08:00",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "sequence_rows": [
+        {
+          "sequence": "dancetrack0012",
+          "frames": 1203,
+          "wall_seconds": 70.79350608796813,
+          "mot_sha256": "a333c2cde83afa7c14b2a3f07b321e78bfae8a4edb1c4a2421d65aabad8f0a3c",
+          "conflicts_sha256": "ce522c81d6fa2b9c2c8a51354e9c65e1a2509a9d7f7e3e6e836a3adf39abd26e",
+          "score_trace": {
+            "sha256": "064d116c6ef1d8f0de5a1523d95d24488be850a31e11ee031e637db14a3d3eae",
+            "frames": 1203,
+            "active_without_decoder": 11,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 11849,
+              "id_top_posterior": 11838,
+              "id_newborn_posterior": 11838
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0020",
+          "frames": 583,
+          "wall_seconds": 35.18817617499735,
+          "mot_sha256": "edee981495eb78213f71ade241bde5fdc76bb66dca8f931d97ca8e705713c6f9",
+          "conflicts_sha256": "b847ab3c86fdb3cee69f13ceb20ad8f2d90a2b5949f63e8a1a78628d9da6c6f6",
+          "score_trace": {
+            "sha256": "6d279932b6d23b14a6bb8aad612a46ccaee4b8b433188443450f5c447a3cda12",
+            "frames": 583,
+            "active_without_decoder": 27,
+            "counts": {
+              "detector_all": 174900,
+              "detector_active": 15628,
+              "id_top_posterior": 15601,
+              "id_newborn_posterior": 15601
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0024",
+          "frames": 763,
+          "wall_seconds": 44.22144561103778,
+          "mot_sha256": "df4ad3e69b3af1fd1592fcfd3838bd81edcb929aecd841e1e7a9a9db75fcbbb5",
+          "conflicts_sha256": "3b96f9230b0ec2d6fd05373431293844170ff958810c2566e805ad13cd825032",
+          "score_trace": {
+            "sha256": "cf0f94ded3fdb7ec75d0baee0210d36730585495994643acb0708da0c45d405e",
+            "frames": 763,
+            "active_without_decoder": 6,
+            "counts": {
+              "detector_all": 228900,
+              "detector_active": 4522,
+              "id_top_posterior": 4516,
+              "id_newborn_posterior": 4516
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0033",
+          "frames": 803,
+          "wall_seconds": 46.366087527014315,
+          "mot_sha256": "8af857cd4df3593a9c90c40f1accd1641b6263a0e22244f9de3e1c22c9439052",
+          "conflicts_sha256": "70f2bb1a81aa528a25e2c8b1189ffd6ecb9d2ffb8d406787eaae400498d03afa",
+          "score_trace": {
+            "sha256": "b5d8243f8b872bc871a113ac3e33875182050edad416fd5a9c5f1638dd39a6e1",
+            "frames": 803,
+            "active_without_decoder": 8,
+            "counts": {
+              "detector_all": 240900,
+              "detector_active": 6317,
+              "id_top_posterior": 6309,
+              "id_newborn_posterior": 6309
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0037",
+          "frames": 1203,
+          "wall_seconds": 70.37613568198867,
+          "mot_sha256": "b0e6756a0b53840f67fd1ddc7d4494c7d28c91f5182c181d23332bb1eb65113d",
+          "conflicts_sha256": "2193c382bd633d21a9e8e07d9a24d5fe486a52cd0d1c70f313a898363274bc87",
+          "score_trace": {
+            "sha256": "cbf2a7a8da3dd4f0657b77bc8c8349b61cc6eb2909bbccc8cd4a6264f912600e",
+            "frames": 1203,
+            "active_without_decoder": 7,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 8466,
+              "id_top_posterior": 8459,
+              "id_newborn_posterior": 8459
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0044",
+          "frames": 1203,
+          "wall_seconds": 71.31824053096352,
+          "mot_sha256": "6a5b211ed01fa44d4d7e69b4884083de361b90e64a237967eb6eb96fa6c84768",
+          "conflicts_sha256": "25b199debdca55f5947f8dcbd9fd116f5426fd82a19eee30a54f06023acd30a9",
+          "score_trace": {
+            "sha256": "686b1d83de506604e9defead2a25a0f61c173eeeb3df6adc3c164eed91cb7a06",
+            "frames": 1203,
+            "active_without_decoder": 12,
+            "counts": {
+              "detector_all": 360900,
+              "detector_active": 14384,
+              "id_top_posterior": 14372,
+              "id_newborn_posterior": 14372
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0053",
+          "frames": 1204,
+          "wall_seconds": 68.55009658500785,
+          "mot_sha256": "ed5d31facd3782b09ed59d053a2d7d950e1cc91b979b022e6a8dcb4f7fb731ea",
+          "conflicts_sha256": "0db45eab9fd19c32d012cd0426c159820b330e7185735c3b3774eaa368ede5ea",
+          "score_trace": {
+            "sha256": "60f3de72108c27c18297dc8f1970e0359eef9efbd020b2ea2cad90e3f5fb1ccb",
+            "frames": 1204,
+            "active_without_decoder": 5,
+            "counts": {
+              "detector_all": 361200,
+              "detector_active": 6043,
+              "id_top_posterior": 6038,
+              "id_newborn_posterior": 6038
+            }
+          }
+        },
+        {
+          "sequence": "dancetrack0086",
+          "frames": 603,
+          "wall_seconds": 35.38168488902738,
+          "mot_sha256": "44361fb86778ace384154e30dbd98bedfb645847161bc6d3d62ea5fda53cf3a0",
+          "conflicts_sha256": "2a0b56049ef82568276832a16a3f042046150cdbf698c23b984b0c9e3063d9da",
+          "score_trace": {
+            "sha256": "66726d4b1095bd8729a3bd091f15242c7a2228c0743222d1545279dcb3b38638",
+            "frames": 603,
+            "active_without_decoder": 14,
+            "counts": {
+              "detector_all": 180900,
+              "detector_active": 8566,
+              "id_top_posterior": 8552,
+              "id_newborn_posterior": 8552
+            }
+          }
+        }
+      ],
+      "policy": {
+        "ASSIGNMENT_PROTOCOL": "object-max",
+        "ID_THRESH": 0.2,
+        "DET_THRESH": 0.3,
+        "NEWBORN_THRESH": 0.6
+      }
+    }
+  },
+  "resource_ledger": {
+    "a_to_e_gpu_hours": 209.00179354838303,
+    "a_to_export_wall_hours": 35.09929398867819,
+    "storage": {
+      "used_bytes": 2992244142,
+      "free_bytes": 1389153021952
+    }
+  },
+  "handoff_review": {
+    "terminal_artifact_id": "pipeline_result",
+    "ended_at": "2026-12-07T00:17:31.410361+08:00",
+    "a_to_e_wall_hours": 35.11408394912878,
+    "a_to_e_gpu_hours": 209.00179354838303,
+    "integrity_status": "warn",
+    "promotion_claim_supported": "no",
+    "promotion_decision": "STOP_AT_FROZEN_NUMERIC_GATE",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "dataset_content_lock": "sequence lists and resolved paths; no S19 frozen image or GT file content hashes",
+    "stage_a_compatibility_repair_note": "Archived source diff also corrects export crowd-stratum lookup. The parsed S18 IDs 0012/0020/0044 are the S19 frozen stratum.",
+    "audit": "EXPERIMENT_AUDIT.json",
+    "claim_review": "CLAIMS_FROM_RESULTS.md"
+  }
+}
