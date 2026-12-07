@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-07 · S20 clean YOLOX-X detection foundation
+
+- On reused dev8 at seed 13, the train32 detector improved DetA at 0.60 from 61.936 to 72.509, with crowd-three DetA 55.040 to 64.448. It won 7/8 sequences against the historical S17 detector using the 0.30 cutoff. Both absolute marks missed the frozen minima, so the same-family provisional claim review found no support for promotion to S21.
+- Fixed OC-SORT gained 2.947 HOTA points, with nearly unchanged AssA and 73 more ID switches. Crowd AssA fell 2.819 points. Among 1,070 switches on the clean stream, 755 had high overlap and 181 followed a gap into a newly seen track, with 96 shared. These observed event frequencies leave the recoverable fraction unknown. Archive the detector and inspect the existing evidence before separately scoping a new foundation attempt or tracker route. [Report](reports/baselines/s20_clean_yolox_foundation_20261207/README.md) · [Claim review](reports/baselines/s20_clean_yolox_foundation_20261207/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-07 · S19 six-epoch warm-start MOTIP comparison
 
 - The package gained 1.036 HOTA, 1.310 AssA, and 1.124 IDF1 points on reused dev8 at seed 13. Six sequence wins and a 30.04% reduction in crowd-three IDSW passed. The HOTA and AssA minima were missed, so the reviewer found no support for promotion. Sequence 0020 contributed 826 of the 892 fewer crowd ID switches and lost HOTA and AssA.

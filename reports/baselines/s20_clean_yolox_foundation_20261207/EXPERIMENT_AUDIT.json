@@ -1,0 +1,63 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "reason_code": "bounded_dev_scope_delayed_postflight_scoring_dependency_lock",
+  "generated_at": "2026-12-07T11:15:19+08:00",
+  "agent_id": "/root/s20_integrity",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-07_run01/002-s20-integrity-review.response.md",
+  "trace_location": "ignored_local",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "ultra",
+  "audited_input_hashes": {
+    "reports/baselines/s20_clean_yolox_foundation_20261207/protocol_snapshot.yaml": "sha256:2bf8545e22c9cc3039aab81c42f6a4eb255e2cb67666d7e5669b9e0e2ee0074c",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/aggregate_metrics.csv": "sha256:cc910a06dbc20035fb6047239333ebeef7e030e903f989b66a67cf5f3c00caa1",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/per_sequence_metrics.csv": "sha256:d95ddc8337c76ddc3f369f8be1f0ceb9c9eecb7fbf25c310449e525052b99a24",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/diagnostics.json": "sha256:d720e57f85d2dd8c9968f2cb4291dd26790cf7075f36158d1515442a5374ed83",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/cases.jsonl": "sha256:b3343bddfa3793dfbb65fc3d1bf5a1d0cbfb82f4924d3e5cbfd194e30f0a96ca",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/learning_curves.csv": "sha256:7b434fe8a429925da1aa58b84907c62a082dbe968fc7e12ff5cea8696fb60f57",
+    "reports/baselines/s20_clean_yolox_foundation_20261207/historical_comparison.csv": "sha256:f6341832525da26d51b9b4fdbbd0bb69e1ceaa36578245e4e54e0df1c2a40ee5",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/pipeline_result.json": "sha256:857c868958e186db8014d1a5a42f248cb6328dfd46d8c80cb66a714a93a7c593",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/source_audit.json": "sha256:84018270c49d2ba58573f3f17854da35c5706db666723eec2c4aefbfff3ea5b3",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/runtime_lock.json": "sha256:206c92f1d957c164d7f5c7b03ce252ff860428398ae4033d622c8f5a56b289ac",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/training_verification.json": "sha256:68cf4cfab5e2e35eff75b9274dbc6c2264739176750f48131a5373094d9a52a6",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/detection_metrics.json": "sha256:71bbee50a0426dd3f79220c0e8d364e0d932b2f8a7bc53ed0e05138c212b2ca4",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/official_dev8/summary.json": "sha256:cb0f8f0629481be1b769eb94056242c26e590b9a75d276bdb84b261af3a3f00d",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/stage_c_recovery/recovery.json": "sha256:3d08845cceca635c54cb66b8b591700af69802e0fc25585b626e194b71fce686",
+    "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/stage_c_recovery/pipeline_result_after_initial_stop.json": "sha256:6d15dc60ad6559b49b5f53dcd9c6e0eb1f9a5dda76f94237131e3a0cfe0c785f"
+  },
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Disjoint train32 JSON, 34231 images, 267831 annotations; official dataset GT loaded after dev8 inference. All 40 GT and sequence metadata identities checked."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Native detection confidence and TrackEval units. Reconciled 44 detection rows with saved IoU count arrays."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "66 CSV rows and 594 populated values exactly matched source JSON; 162 archived official tracking-detail fields matched within print precision."
+    },
+    "executed_pipeline": {
+      "status": "pass",
+      "details": "205416 finite records, both 8-video evals, exact CLEAR IDSW, and 24 case samples verified."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "One trained seed and reused dev8. Historical baselines use different detectors/tracker pipelines. Delayed COCO postflight and 10-hour target overrun documented. Scoring package inventory was not frozen."
+    },
+    "evaluation_type": {
+      "status": "pass",
+      "detection": "real_gt_framewise",
+      "tracking": "real_gt_closed_loop",
+      "clear": "offline_gt_conditioned_descriptive"
+    }
+  },
+  "numeric_decision": "FOUNDATION_GATE_NOT_MET",
+  "promotion_claim_supported": "no",
+  "independent_reproduction": "NOT_RUN"
+}

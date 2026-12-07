@@ -1,0 +1,387 @@
+{
+  "gates": {
+    "primary_threshold": 0.6,
+    "s17_reference_yolox_threshold": 0.3,
+    "checks": {
+      "aggregate_deta": false,
+      "crowd_deta": false,
+      "same_score_cutoff_s17_wins": true
+    },
+    "wins_over_s17_at_030": 7,
+    "per_sequence_deta_delta_at_030": {
+      "dancetrack0012": 4.269268402927807,
+      "dancetrack0020": 8.576923471532375,
+      "dancetrack0024": 3.8093850800865567,
+      "dancetrack0033": 0.6942300420058416,
+      "dancetrack0037": -1.4152824878692627,
+      "dancetrack0044": 10.407468578533127,
+      "dancetrack0053": 2.0972836958734717,
+      "dancetrack0086": 2.7901878482417004
+    },
+    "absolute_030": {
+      "COMBINED_SEQ": 72.95346495352292,
+      "crowd_three": 65.85864836448117
+    },
+    "absolute_060": {
+      "COMBINED_SEQ": 72.508552278343,
+      "crowd_three": 64.44810193620229
+    },
+    "decision": "FOUNDATION_GATE_NOT_MET"
+  },
+  "clear": {
+    "definition": {
+      "newborn_split_after_gap": "official IDSW, at least one unmatched frame, and new output track first seen on switch frame",
+      "high_overlap_idsw": "official IDSW with another visible GT box at IoU >= 0.30",
+      "opportunities": "descriptive proxy event counts, with overlap and both categories reported",
+      "gt_usage": "offline CLEAR diagnostic after inference and replay"
+    },
+    "conditions": {
+      "YOLOX_COCO_INIT": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 172,
+            "reacquisitions": 259,
+            "newborn_after_gap": 55,
+            "high_overlap": 111,
+            "both": 27,
+            "neither": 33,
+            "idsw_after_gap": 164
+          },
+          "dancetrack0020": {
+            "idsw": 187,
+            "reacquisitions": 503,
+            "newborn_after_gap": 78,
+            "high_overlap": 127,
+            "both": 41,
+            "neither": 23,
+            "idsw_after_gap": 183
+          },
+          "dancetrack0024": {
+            "idsw": 20,
+            "reacquisitions": 42,
+            "newborn_after_gap": 6,
+            "high_overlap": 9,
+            "both": 4,
+            "neither": 9,
+            "idsw_after_gap": 17
+          },
+          "dancetrack0033": {
+            "idsw": 100,
+            "reacquisitions": 156,
+            "newborn_after_gap": 22,
+            "high_overlap": 72,
+            "both": 11,
+            "neither": 17,
+            "idsw_after_gap": 95
+          },
+          "dancetrack0037": {
+            "idsw": 71,
+            "reacquisitions": 132,
+            "newborn_after_gap": 27,
+            "high_overlap": 49,
+            "both": 18,
+            "neither": 13,
+            "idsw_after_gap": 69
+          },
+          "dancetrack0044": {
+            "idsw": 290,
+            "reacquisitions": 660,
+            "newborn_after_gap": 116,
+            "high_overlap": 112,
+            "both": 29,
+            "neither": 91,
+            "idsw_after_gap": 285
+          },
+          "dancetrack0053": {
+            "idsw": 63,
+            "reacquisitions": 164,
+            "newborn_after_gap": 23,
+            "high_overlap": 28,
+            "both": 7,
+            "neither": 19,
+            "idsw_after_gap": 60
+          },
+          "dancetrack0086": {
+            "idsw": 94,
+            "reacquisitions": 277,
+            "newborn_after_gap": 34,
+            "high_overlap": 78,
+            "both": 23,
+            "neither": 5,
+            "idsw_after_gap": 93
+          }
+        },
+        "combined": {
+          "idsw": 997,
+          "reacquisitions": 2193,
+          "newborn_after_gap": 361,
+          "high_overlap": 586,
+          "both": 160,
+          "neither": 210,
+          "idsw_after_gap": 966
+        },
+        "exclusive_case_populations": {
+          "newborn_after_gap": 201,
+          "high_overlap": 426,
+          "both": 160,
+          "neither": 210
+        },
+        "fractions_of_idsw": {
+          "newborn_after_gap": 0.362086258776329,
+          "high_overlap": 0.5877632898696088,
+          "both": 0.160481444332999,
+          "neither": 0.21063189568706117
+        }
+      },
+      "YOLOX_TRAIN32_CLEAN": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 146,
+            "reacquisitions": 255,
+            "newborn_after_gap": 19,
+            "high_overlap": 114,
+            "both": 12,
+            "neither": 25,
+            "idsw_after_gap": 139
+          },
+          "dancetrack0020": {
+            "idsw": 302,
+            "reacquisitions": 548,
+            "newborn_after_gap": 45,
+            "high_overlap": 233,
+            "both": 30,
+            "neither": 54,
+            "idsw_after_gap": 260
+          },
+          "dancetrack0024": {
+            "idsw": 18,
+            "reacquisitions": 30,
+            "newborn_after_gap": 7,
+            "high_overlap": 15,
+            "both": 7,
+            "neither": 3,
+            "idsw_after_gap": 14
+          },
+          "dancetrack0033": {
+            "idsw": 106,
+            "reacquisitions": 139,
+            "newborn_after_gap": 7,
+            "high_overlap": 87,
+            "both": 5,
+            "neither": 17,
+            "idsw_after_gap": 82
+          },
+          "dancetrack0037": {
+            "idsw": 82,
+            "reacquisitions": 113,
+            "newborn_after_gap": 10,
+            "high_overlap": 72,
+            "both": 9,
+            "neither": 9,
+            "idsw_after_gap": 70
+          },
+          "dancetrack0044": {
+            "idsw": 281,
+            "reacquisitions": 589,
+            "newborn_after_gap": 72,
+            "high_overlap": 128,
+            "both": 22,
+            "neither": 103,
+            "idsw_after_gap": 264
+          },
+          "dancetrack0053": {
+            "idsw": 31,
+            "reacquisitions": 79,
+            "newborn_after_gap": 8,
+            "high_overlap": 19,
+            "both": 3,
+            "neither": 7,
+            "idsw_after_gap": 28
+          },
+          "dancetrack0086": {
+            "idsw": 104,
+            "reacquisitions": 187,
+            "newborn_after_gap": 13,
+            "high_overlap": 87,
+            "both": 8,
+            "neither": 12,
+            "idsw_after_gap": 96
+          }
+        },
+        "combined": {
+          "idsw": 1070,
+          "reacquisitions": 1940,
+          "newborn_after_gap": 181,
+          "high_overlap": 755,
+          "both": 96,
+          "neither": 230,
+          "idsw_after_gap": 953
+        },
+        "exclusive_case_populations": {
+          "newborn_after_gap": 85,
+          "high_overlap": 659,
+          "both": 96,
+          "neither": 230
+        },
+        "fractions_of_idsw": {
+          "newborn_after_gap": 0.1691588785046729,
+          "high_overlap": 0.705607476635514,
+          "both": 0.08971962616822429,
+          "neither": 0.21495327102803738
+        }
+      }
+    }
+  },
+  "detector_strata": {
+    "YOLOX_COCO_INIT_0.30": {
+      "crowd_three": {
+        "DetA": 58.39815018208403,
+        "DetRe": 67.8572919807936,
+        "DetPr": 74.0089541987369,
+        "LocA": 84.3662120793995,
+        "TP": 35427,
+        "FP": 7295,
+        "FN": 11168,
+        "ms_per_frame": 26.215814060029754,
+        "trainable_params": 99071455
+      },
+      "other_five": {
+        "DetA": 65.21411098931965,
+        "DetRe": 81.7676366944062,
+        "DetPr": 73.57509387166876,
+        "LocA": 89.24061185435245,
+        "TP": 30601,
+        "FP": 7745,
+        "FN": 3903,
+        "ms_per_frame": 26.095181791158844,
+        "trainable_params": 99071455
+      }
+    },
+    "YOLOX_COCO_INIT_0.60": {
+      "crowd_three": {
+        "DetA": 55.04036643787435,
+        "DetRe": 58.96510215182054,
+        "DetPr": 82.92023123879181,
+        "LocA": 86.36778279354698,
+        "TP": 30989,
+        "FP": 2145,
+        "FN": 15606,
+        "ms_per_frame": 26.215814060029754,
+        "trainable_params": 99071455
+      },
+      "other_five": {
+        "DetA": 71.1289379157518,
+        "DetRe": 78.38008121440285,
+        "DetPr": 85.24053081085808,
+        "LocA": 90.03477410266274,
+        "TP": 29390,
+        "FP": 2337,
+        "FN": 5114,
+        "ms_per_frame": 26.095181791158844,
+        "trainable_params": 99071455
+      }
+    },
+    "YOLOX_TRAIN32_CLEAN_0.30": {
+      "crowd_three": {
+        "DetA": 65.85864836448117,
+        "DetRe": 73.13185859667627,
+        "DetPr": 80.18021434545517,
+        "LocA": 85.93787143104954,
+        "TP": 39054,
+        "FP": 3445,
+        "FN": 7541,
+        "ms_per_frame": 26.092858258045133,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 83.58345345446938,
+        "DetRe": 90.40873991815668,
+        "DetPr": 89.93695127336603,
+        "LocA": 92.94040265836215,
+        "TP": 32975,
+        "FP": 1710,
+        "FN": 1529,
+        "ms_per_frame": 25.98484020193616,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_TRAIN32_CLEAN_0.60": {
+      "crowd_three": {
+        "DetA": 64.44810193620229,
+        "DetRe": 69.03270553601416,
+        "DetPr": 84.03205353962747,
+        "LocA": 86.65595744785509,
+        "TP": 36740,
+        "FP": 1538,
+        "FN": 9855,
+        "ms_per_frame": 26.092858258045133,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 84.21168939063423,
+        "DetRe": 89.06290060595462,
+        "DetPr": 92.16959037278828,
+        "LocA": 93.17220135738975,
+        "TP": 32426,
+        "FP": 915,
+        "FN": 2078,
+        "ms_per_frame": 25.98484020193616,
+        "trainable_params": 98995378
+      }
+    }
+  },
+  "tracking_strata": {
+    "YOLOX_COCO_INIT": {
+      "crowd_three": {
+        "HOTA": 31.67421519756317,
+        "DetA": 49.51297342777252,
+        "AssA": 20.478570461273193,
+        "IDF1": 31.29928327327367,
+        "MOTA": 55.587509389419466,
+        "IDSW": 649,
+        "FP": 1029,
+        "FN": 19016,
+        "Frag": 1422
+      },
+      "other_five": {
+        "HOTA": 41.11512005329132,
+        "DetA": 67.84685254096985,
+        "AssA": 25.003567337989807,
+        "IDF1": 40.69331667707683,
+        "MOTA": 75.19707859958265,
+        "IDSW": 348,
+        "FP": 1621,
+        "FN": 6589,
+        "Frag": 771
+      }
+    },
+    "YOLOX_TRAIN32_CLEAN": {
+      "crowd_three": {
+        "HOTA": 31.994441151618958,
+        "DetA": 58.5055410861969,
+        "AssA": 17.659670114517212,
+        "IDF1": 33.12183208355322,
+        "MOTA": 69.55896555424401,
+        "IDSW": 729,
+        "FP": 873,
+        "FN": 12582,
+        "Frag": 1392
+      },
+      "other_five": {
+        "HOTA": 46.908971667289734,
+        "DetA": 79.11023497581482,
+        "AssA": 27.84513235092163,
+        "IDF1": 45.9232811773354,
+        "MOTA": 87.86227683746813,
+        "IDSW": 341,
+        "FP": 749,
+        "FN": 3098,
+        "Frag": 548
+      }
+    }
+  },
+  "units": {
+    "metrics": "TrackEval 0–100 points",
+    "TP_FP_FN_detection": "counts at IoU 0.50"
+  }
+}

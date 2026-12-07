@@ -1,0 +1,769 @@
+{
+  "status": "COMPLETED",
+  "gates": {
+    "primary_threshold": 0.6,
+    "s17_reference_yolox_threshold": 0.3,
+    "checks": {
+      "aggregate_deta": false,
+      "crowd_deta": false,
+      "same_score_cutoff_s17_wins": true
+    },
+    "wins_over_s17_at_030": 7,
+    "per_sequence_deta_delta_at_030": {
+      "dancetrack0012": 4.269268402927807,
+      "dancetrack0020": 8.576923471532375,
+      "dancetrack0024": 3.8093850800865567,
+      "dancetrack0033": 0.6942300420058416,
+      "dancetrack0037": -1.4152824878692627,
+      "dancetrack0044": 10.407468578533127,
+      "dancetrack0053": 2.0972836958734717,
+      "dancetrack0086": 2.7901878482417004
+    },
+    "absolute_030": {
+      "COMBINED_SEQ": 72.95346495352292,
+      "crowd_three": 65.85864836448117
+    },
+    "absolute_060": {
+      "COMBINED_SEQ": 72.508552278343,
+      "crowd_three": 64.44810193620229
+    },
+    "decision": "FOUNDATION_GATE_NOT_MET"
+  },
+  "lock": {
+    "status": "PASS",
+    "locked_at": "2026-12-07T01:08:24.150773+08:00",
+    "project_commit": "f2b23cbb3808d3008076b68987f310694c976f01",
+    "source_audit_sha256": "84018270c49d2ba58573f3f17854da35c5706db666723eec2c4aefbfff3ea5b3",
+    "protocol_sha256": "2bf8545e22c9cc3039aab81c42f6a4eb255e2cb67666d7e5669b9e0e2ee0074c",
+    "source_sha256": {
+      "scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6",
+      "scripts/run_s20_eval.py": "60d6fbc1f448a5b3d4d1934327fd547b044470936ff5b47bde419172866f6d6a",
+      "scripts/s20_pipeline.py": "60ab2be01d585eab6b65ceca5860dc1af26a408f8db1b329df055ee71eb6556f",
+      "scripts/export_s20.py": "435f729faac734263556c2425e3fad549214bfc02cd5e6b48cacf801da2c1fe9",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/export_s17.py": "72e6e69787bbe35e28765287eb135d63b64ae4dcff17267118258a9bcc88b1ca",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f"
+    },
+    "smoke": {
+      "id": "s20_a_smoke10_v2",
+      "steps_per_rank": 10,
+      "train_seconds": 4.099710175010841,
+      "peak_allocated_mib": 10704.8544921875,
+      "rank_records": [
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank0.jsonl",
+          "sha256": "eeb994c9383331f01a829c13aef138d1a7d4d0ab476c6c8f9a1974b7b001289f"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank1.jsonl",
+          "sha256": "1cbce7e2aeb2becc9bbe1936cf8e3323679829bf52768b7a6806159fcd36ac1c"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank2.jsonl",
+          "sha256": "9009c8b09425d149447bf6ea9b655d1cb14d2834ca172df6beb15abf76d38ded"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank3.jsonl",
+          "sha256": "33c13472260033758ae9402f8fd3719d4850eacafea33838a90a8f36d27eb7c6"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank4.jsonl",
+          "sha256": "fd799e3c77d8297c87325e63a0fd2c3672e6ddfa3151208998a1e90973c885cc"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_smoke10_v2/rank5.jsonl",
+          "sha256": "05f89fd14b12a0ee4f2b57277e3fea3249c54a718f53dc9694360c87fcae9567"
+        }
+      ]
+    },
+    "probe": {
+      "id": "s20_a_probe100_v1",
+      "steps_per_rank": 100,
+      "train_seconds": 36.655470343946945,
+      "peak_allocated_mib": 16166.01318359375,
+      "rank_records": [
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank0.jsonl",
+          "sha256": "7ee3fe71e174e04babbb30850f5fb8ab4cf33d5c9e932fd4873fa36b0e7c26fa"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank1.jsonl",
+          "sha256": "ba9a86cdc6e7e47d7d0c4f5802640dddd70b7ff398d982c0a5d9f81de8d46790"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank2.jsonl",
+          "sha256": "88d6dcce11d26f199cd380d348cc876c7865ae319d790f934e4af4de991983c7"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank3.jsonl",
+          "sha256": "7da925339aaf9e45d705b1a48fcfa32c0e4ed05f1028538ffa8f825f1c52966a"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank4.jsonl",
+          "sha256": "cf7547938d7776209efd3b03cfbd3ba7c4b7b40f40949b4a14bba05c0d66a80d"
+        },
+        {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_a_probe100_v1/rank5.jsonl",
+          "sha256": "14cd96ada5bab482ae7d95705ddf2cbdf96be9fb7b5acf3ab230fc9a9558f2a6"
+        }
+      ]
+    },
+    "seconds_per_step": 0.36655470343946944,
+    "estimates": [
+      {
+        "epochs": 12,
+        "wall_hours": 4.370976445526488,
+        "gpu_hours": 22.05482479451111
+      },
+      {
+        "epochs": 10,
+        "wall_hours": 3.789987240574929,
+        "gpu_hours": 18.568889564801754
+      },
+      {
+        "epochs": 8,
+        "wall_hours": 3.20899803562337,
+        "gpu_hours": 15.0829543350924
+      },
+      {
+        "epochs": 6,
+        "wall_hours": 2.628008830671811,
+        "gpu_hours": 11.597019105383046
+      }
+    ],
+    "candidate_ladder_as_written": [
+      8,
+      12,
+      10,
+      8,
+      6
+    ],
+    "timing_basis": "full 100-step wall, includes production resizing, CPU data and GPU synchronization",
+    "evaluation_wall_and_gpu_seconds_reserved": 2400,
+    "training_setup_seconds_reserved": 180,
+    "environment": {
+      "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+      "executable": "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "torch_cuda": "12.4",
+      "packages": {
+        "Cython": "3.0.11",
+        "ImageIO": "2.38.0",
+        "Jinja2": "3.1.6",
+        "Markdown": "3.10.3",
+        "MarkupSafe": "3.0.3",
+        "PyYAML": "6.0.2",
+        "Werkzeug": "3.1.9",
+        "absl-py": "2.5.1",
+        "autocommand": "2.2.2",
+        "backports.tarfile": "1.2.0",
+        "contourpy": "1.3.2",
+        "cycler": "0.12.1",
+        "cython_bbox": "0.1.5",
+        "exceptiongroup": "1.3.1",
+        "filelock": "4.1.0",
+        "filterpy": "1.4.5",
+        "fonttools": "4.65.0",
+        "fsspec": "2026.9.0",
+        "grpcio": "1.85.1",
+        "h5py": "3.12.1",
+        "importlib_metadata": "8.7.1",
+        "iniconfig": "2.3.1",
+        "jaraco.context": "6.1.0",
+        "jaraco.functools": "4.4.0",
+        "jaraco.text": "4.0.0",
+        "kiwisolver": "1.5.1",
+        "lap": "0.5.12",
+        "lazy-loader": "0.6",
+        "loguru": "0.7.3",
+        "matplotlib": "3.10.9",
+        "more-itertools": "10.8.0",
+        "motmetrics": "1.4.0",
+        "mpmath": "1.3.0",
+        "networkx": "3.4.2",
+        "ninja": "1.11.1.3",
+        "numpy": "1.26.4",
+        "nvidia-cublas-cu12": "12.4.5.8",
+        "nvidia-cuda-cupti-cu12": "12.4.127",
+        "nvidia-cuda-nvrtc-cu12": "12.4.127",
+        "nvidia-cuda-runtime-cu12": "12.4.127",
+        "nvidia-cudnn-cu12": "9.1.0.70",
+        "nvidia-cufft-cu12": "11.2.1.3",
+        "nvidia-curand-cu12": "10.3.5.147",
+        "nvidia-cusolver-cu12": "11.6.1.9",
+        "nvidia-cusparse-cu12": "12.3.1.170",
+        "nvidia-cusparselt-cu12": "0.6.2",
+        "nvidia-nccl-cu12": "2.21.5",
+        "nvidia-nvjitlink-cu12": "12.4.127",
+        "nvidia-nvtx-cu12": "12.4.127",
+        "opencv-python-headless": "4.10.0.84",
+        "packaging": "26.3",
+        "pandas": "2.2.3",
+        "pillow": "12.3.0",
+        "pip": "26.2.2",
+        "platformdirs": "4.4.0",
+        "pluggy": "1.7.0",
+        "protobuf": "7.36.2",
+        "pycocotools": "2.0.10",
+        "pyparsing": "3.3.3",
+        "pytest": "8.3.5",
+        "python-dateutil": "3.0.0",
+        "pytz": "2026.6",
+        "scikit-image": "0.24.0",
+        "scipy": "1.13.1",
+        "setuptools": "84.2.1",
+        "six": "1.17.0",
+        "sympy": "1.13.1",
+        "tabulate": "0.9.0",
+        "tensorboard": "2.18.0",
+        "tensorboard-data-server": "0.7.2",
+        "thop": "0.1.1-2209072238",
+        "tifffile": "2025.5.10",
+        "tomli": "2.4.0",
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "tqdm": "4.67.1",
+        "triton": "3.2.0",
+        "typing_extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "wheel": "0.46.3",
+        "xmltodict": "0.14.2",
+        "zipp": "3.23.0"
+      }
+    },
+    "coco": {
+      "asset_id": 40804888,
+      "asset_bytes": 793388371,
+      "url": "https://github.com/Megvii-BaseDetection/storage/releases/download/0.0.1/yolox_x.pth",
+      "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+      "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+      "COCO_classifier_shape": 80,
+      "native_single_class_init_skips": [
+        "head.cls_preds.0.bias",
+        "head.cls_preds.0.weight",
+        "head.cls_preds.1.bias",
+        "head.cls_preds.1.weight",
+        "head.cls_preds.2.bias",
+        "head.cls_preds.2.weight"
+      ]
+    },
+    "train_coco": {
+      "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/data/dancetrack/annotations/motion_train32.json",
+      "sha256": "1f08c26025bd3f0061bed5b4ca33fa00a84a6d520608f9f40d0d7cb7036e4ed4",
+      "images": 34231,
+      "annotations": 267831,
+      "dev8_images": 0
+    },
+    "stage_a_repairs": {
+      "cpu_environment": "Unset PYTHONPATH and set PYTHONNOUSERSITE=1 after an inherited incomplete user-site av namespace prevented torchvision import. Kept the original mot-det packages.",
+      "first_gpu_attempt": "s20_a_smoke10_v1",
+      "failed_after": "Each rank logged one finite step. Only the upstream float-valued num_fg metric failed in the added progress meter.",
+      "repair": "Detach Tensor metrics and keep scalar metrics as-is. Data, model, gradients, optimizer and scheduler are unchanged.",
+      "source_before": "stage_a_attempt_v1/run_s20.py",
+      "replacement_gpu_attempt": "s20_a_smoke10_v2",
+      "probe_attempt": "s20_a_probe100_v1",
+      "hardware_errors": 0
+    },
+    "trackeval_source": "/media/imc/data/mot-data/third_party/MOTIP/TrackEval",
+    "scoring_python": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "selected": {
+      "epochs": 12,
+      "wall_hours": 4.370976445526488,
+      "gpu_hours": 22.05482479451111
+    },
+    "training_config": {
+      "epochs": 12,
+      "no_aug_epochs": 2,
+      "warmup_epochs": 2,
+      "batch": 12,
+      "lr": 0.0001875,
+      "workers_per_rank": 4,
+      "seed": 13,
+      "precision": "fp32_tf32_matmul_and_cudnn",
+      "input_size": [
+        800,
+        1440
+      ],
+      "steps_per_epoch": 2853,
+      "ema": true
+    },
+    "training_command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nproc-per-node=6",
+      "/home/imc/yzy/MOT/scripts/run_s20.py",
+      "train",
+      "s20_b_train32_v1",
+      "12",
+      "0"
+    ]
+  },
+  "training": {
+    "steps_per_rank": 34236,
+    "train_seconds": 10830.78124743799,
+    "peak_allocated_mib": 16318.82275390625,
+    "rank_records": [
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank0.jsonl",
+        "sha256": "65d495c2fc04f336a57ccec4622743b9dfb2008f1b8544c74446f5826d49851f"
+      },
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank1.jsonl",
+        "sha256": "b19fe3ace76946e57a9749ce2d802818cad4eb6bbcf6e0a475421ee7f154c87d"
+      },
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank2.jsonl",
+        "sha256": "5925a4c931d9420967a899c8adf81284459071fd8a38d9941d7d48b01d3c736a"
+      },
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank3.jsonl",
+        "sha256": "e696d24a428bcce028259d2b99b2f20e4707e67c531fa2eb2f9a1e2597d4af13"
+      },
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank4.jsonl",
+        "sha256": "33c2cb12220bddd36d243288867ad106f2372ce716c83c8f96af30826bee0745"
+      },
+      {
+        "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/rank5.jsonl",
+        "sha256": "53422978c141992572d186e40ec3fd13d0ad436912fba299dab23e2c84dac91a"
+      }
+    ],
+    "checkpoint": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_b_train32_v1/final.pth",
+    "checkpoint_sha256": "8ff92aebaaa62a02908f834a89ce4fdf7cd00ee8b2edb74445f1e9dfdb319743",
+    "checkpoint_reload_max_abs_difference": 0.0,
+    "epochs": 12,
+    "sample_exposure": 410832,
+    "trainable_params": 98995378
+  },
+  "evaluations": [
+    {
+      "status": "COMPLETED",
+      "run_id": "s20_c_coco_dev8_v1",
+      "condition": "YOLOX_COCO_INIT",
+      "checkpoint_sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+      "gt_read_by_inference": false,
+      "precision": "fp32",
+      "input_size": [
+        800,
+        1440
+      ],
+      "cache_conf": 0.1,
+      "nms_iou": 0.7,
+      "trainable_parameters": 99071455,
+      "started_at": "2026-12-07T04:09:27.776247+08:00",
+      "ended_at": "2026-12-07T04:21:28.185350+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0012.csv",
+          "sha256": "ed253c70ea4d77904ca708320bf694360bfc91ff979d3f0a343fa7edcfcd038d",
+          "frames": 1203,
+          "boxes": 13718,
+          "empty_frames": 0,
+          "detector_seconds": 31.777396987832617,
+          "wall_seconds": 114.62067467602901
+        },
+        "dancetrack0020": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0020.csv",
+          "sha256": "85a5352fa701e70daa53305aaa81a4bf8a554b007dacbeb073c54a2cdfccb4d8",
+          "frames": 583,
+          "boxes": 24209,
+          "empty_frames": 0,
+          "detector_seconds": 15.221425761992577,
+          "wall_seconds": 56.46609739802079
+        },
+        "dancetrack0024": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0024.csv",
+          "sha256": "9295c995d3fd56cf50e5b2485dd149137893e8de48b7d7eeca23c3ad1048c5f5",
+          "frames": 763,
+          "boxes": 4821,
+          "empty_frames": 0,
+          "detector_seconds": 19.91039834835101,
+          "wall_seconds": 69.65916094102431
+        },
+        "dancetrack0033": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0033.csv",
+          "sha256": "42fb2f5a0dd25f8a6a496e2bfe04b7f6a588b074c31db814da0798c3b31fbf10",
+          "frames": 803,
+          "boxes": 10582,
+          "empty_frames": 0,
+          "detector_seconds": 20.96131650300231,
+          "wall_seconds": 76.91690124600427
+        },
+        "dancetrack0037": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0037.csv",
+          "sha256": "64a04a63798ce41578764b14b20b9f721d82f618e05edea9a424ebd2aa137c6e",
+          "frames": 1203,
+          "boxes": 13713,
+          "empty_frames": 0,
+          "detector_seconds": 31.387036317086313,
+          "wall_seconds": 116.6034846380353
+        },
+        "dancetrack0044": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0044.csv",
+          "sha256": "0f6b21e9b76006897a16eecff4da0f435694e1f42607bb1dad5c40ad00c4fa11",
+          "frames": 1203,
+          "boxes": 18836,
+          "empty_frames": 0,
+          "detector_seconds": 31.360245475603733,
+          "wall_seconds": 116.26079588005086
+        },
+        "dancetrack0053": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0053.csv",
+          "sha256": "c9644d6ab391d347f6a36985ef2a3b94b60229109464e08c97db9ba0d6129880",
+          "frames": 1204,
+          "boxes": 9290,
+          "empty_frames": 0,
+          "detector_seconds": 31.423058036831208,
+          "wall_seconds": 110.62426599801984
+        },
+        "dancetrack0086": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_coco_dev8_v1/cache/dancetrack0086.csv",
+          "sha256": "5470d25450ea3dbe1826a57a20932c111f234fa67a629dab360ec30491318f5d",
+          "frames": 603,
+          "boxes": 12585,
+          "empty_frames": 0,
+          "detector_seconds": 15.729742671072017,
+          "wall_seconds": 59.25737449497683
+        }
+      }
+    },
+    {
+      "status": "COMPLETED",
+      "run_id": "s20_c_clean_dev8_v1",
+      "condition": "YOLOX_TRAIN32_CLEAN",
+      "checkpoint_sha256": "8ff92aebaaa62a02908f834a89ce4fdf7cd00ee8b2edb74445f1e9dfdb319743",
+      "gt_read_by_inference": false,
+      "precision": "fp32",
+      "input_size": [
+        800,
+        1440
+      ],
+      "cache_conf": 0.1,
+      "nms_iou": 0.7,
+      "trainable_parameters": 98995378,
+      "started_at": "2026-12-07T10:54:41.592736+08:00",
+      "ended_at": "2026-12-07T11:06:46.130043+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0012.csv",
+          "sha256": "84ed4f3cbda545096ad2adafa81c95030ae9c4b2a5e8739254b126efe92aae3d",
+          "frames": 1203,
+          "boxes": 12514,
+          "empty_frames": 0,
+          "detector_seconds": 31.58066667447565,
+          "wall_seconds": 116.69677457102807
+        },
+        "dancetrack0020": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0020.csv",
+          "sha256": "01758739cd09d9b46024cccf76f0fba466a06c13db4adb4b9f4f75b719ca984b",
+          "frames": 583,
+          "boxes": 19137,
+          "empty_frames": 0,
+          "detector_seconds": 15.143847943865694,
+          "wall_seconds": 56.76280012400821
+        },
+        "dancetrack0024": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0024.csv",
+          "sha256": "f6df2bc47735614549f95a47c373642f19c9f8943de52a610e0b83c0fcbf72bb",
+          "frames": 763,
+          "boxes": 4521,
+          "empty_frames": 0,
+          "detector_seconds": 19.82847179856617,
+          "wall_seconds": 70.39987134799594
+        },
+        "dancetrack0033": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0033.csv",
+          "sha256": "c0bfd12eeda4bcdc3413af465fcea65d1b0744124843a8142321aacffcfe1ad8",
+          "frames": 803,
+          "boxes": 6146,
+          "empty_frames": 0,
+          "detector_seconds": 20.845938915968873,
+          "wall_seconds": 77.24967045203084
+        },
+        "dancetrack0037": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0037.csv",
+          "sha256": "69af50153460b124ae50ed517df8be42caa5808b44121eb8132138a958225569",
+          "frames": 1203,
+          "boxes": 8698,
+          "empty_frames": 0,
+          "detector_seconds": 31.246436858200468,
+          "wall_seconds": 117.25648670003284
+        },
+        "dancetrack0044": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0044.csv",
+          "sha256": "dd8551c2516d5f673fe9175d3b0c049fe2e755177e7270258ba90b0ecedb21c0",
+          "frames": 1203,
+          "boxes": 14885,
+          "empty_frames": 0,
+          "detector_seconds": 31.26703871495556,
+          "wall_seconds": 116.33037588797743
+        },
+        "dancetrack0053": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0053.csv",
+          "sha256": "0ad60e9d7f72a3709c68369d5d78903df51200714922cf745dc73a9727545814",
+          "frames": 1204,
+          "boxes": 6010,
+          "empty_frames": 0,
+          "detector_seconds": 31.299684767320286,
+          "wall_seconds": 110.34864131401991
+        },
+        "dancetrack0086": {
+          "path": "/media/imc/data/mot-data/runs/s20_clean_yolox_foundation_20261207/attempts/s20_c_clean_dev8_v1/cache/dancetrack0086.csv",
+          "sha256": "59262409549e6073aca9eb5c63d7ed55e3885363177b09b3ececbeb7b7d1483a",
+          "frames": 603,
+          "boxes": 15017,
+          "empty_frames": 0,
+          "detector_seconds": 15.686096424004063,
+          "wall_seconds": 59.49234873300884
+        }
+      }
+    }
+  ],
+  "trackeval_tree": "/media/imc/data/mot-data/third_party/MOTIP/TrackEval",
+  "tracker_parameters": {
+    "det_thresh": 0.6,
+    "iou_threshold": 0.3,
+    "delta_t": 3,
+    "inertia": 0.2,
+    "use_byte": false
+  },
+  "attempts_reference": "pipeline_result",
+  "eval_gt_role": "post-inference metrics and CLEAR only",
+  "omitted_optional_train32_cache": "Stage E handoff prioritizes frozen dev8 scope and reserved budget",
+  "terminal": {
+    "status": "COMPLETED",
+    "stop_stage": "E",
+    "ended_at": "2026-12-07T11:08:58.242926+08:00",
+    "wall_hours": 10.17784529003832,
+    "gpu_hours": 18.66639389201522,
+    "reason": null,
+    "attempts": [
+      {
+        "run_id": "s20_a_probe100_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s20.py",
+          "train",
+          "s20_a_probe100_v1",
+          "8",
+          "100"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T01:05:55.513444+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T01:06:52.037231+08:00",
+        "elapsed_seconds": 56.52380467701005,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s20_b_train32_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s20.py",
+          "train",
+          "s20_b_train32_v1",
+          "12",
+          "0"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T01:08:24.160448+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T04:09:16.490305+08:00",
+        "elapsed_seconds": 10852.32988705096,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s20_c_coco_dev8_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s20_eval.py",
+          "0"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T04:09:21.105607+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20_eval.py": "60d6fbc1f448a5b3d4d1934327fd547b044470936ff5b47bde419172866f6d6a"
+        },
+        "status": "FAILED",
+        "reason": "an allowlisted GPU is occupied: [{'index': 1, 'uuid': 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e', 'pci_bus_id': '0000:35:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 21, 'temperature_c': 52, 'power_w': 88.92}, {'index': 2, 'uuid': 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d', 'pci_bus_id': '0000:36:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 0, 'temperature_c': 34, 'power_w': 23.34}, {'index': 3, 'uuid': 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b', 'pci_bus_id': '0000:37:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 0, 'temperature_c': 31, 'power_w': 12.97}, {'index': 4, 'uuid': 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05', 'pci_bus_id': '0000:9b:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 0, 'temperature_c': 32, 'power_w': 13.09}, {'index': 6, 'uuid': 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d', 'pci_bus_id': '0000:9d:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 0, 'temperature_c': 33, 'power_w': 6.76}, {'index': 7, 'uuid': 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c', 'pci_bus_id': '0000:9e:00.0', 'name': 'NVIDIA GeForce RTX 4090 D', 'memory_total_mib': 24564, 'memory_used_mib': 18, 'utilization_percent': 0, 'temperature_c': 31, 'power_w': 13.56}]",
+        "ended_at": "2026-12-07T04:21:30.245508+08:00",
+        "elapsed_seconds": 729.1399388190475,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s20_a_smoke10_v2",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s20.py",
+          "train",
+          "s20_a_smoke10_v2",
+          "8",
+          "10"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T01:03:53.504599+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T01:04:17.059612+08:00",
+        "elapsed_seconds": 23.555002901994158,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s20_c_clean_dev8_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s20_eval.py",
+          "1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T10:54:35.439541+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20_eval.py": "60d6fbc1f448a5b3d4d1934327fd547b044470936ff5b47bde419172866f6d6a"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T11:06:50.169981+08:00",
+        "elapsed_seconds": 734.7304516120348,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s20_a_smoke10_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s20.py",
+          "train",
+          "s20_a_smoke10_v1",
+          "8",
+          "10"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T01:02:54.949774+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s20.py": "3c0ddaab6803469c97b2e7c27c9b62567b8b41f15b5ac0a6806e2574d56a30cd"
+        },
+        "status": "FAILED",
+        "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '-m', 'torch.distributed.run', '--standalone', '--nproc-per-node=6', '/home/imc/yzy/MOT/scripts/run_s20.py', 'train', 's20_a_smoke10_v1', '8', '10']' returned non-zero exit status 1.",
+        "ended_at": "2026-12-07T01:03:18.398996+08:00",
+        "elapsed_seconds": 23.449242173985112,
+        "exit_code": 1
+      }
+    ],
+    "storage": {
+      "used_bytes": 1340771910,
+      "free_bytes": 1387750416384
+    }
+  },
+  "handoff_review": {
+    "integrity_status": "warn",
+    "promotion_claim_supported": "no",
+    "numeric_decision": "FOUNDATION_GATE_NOT_MET",
+    "audit": "EXPERIMENT_AUDIT.json",
+    "claim_review": "CLAIMS_FROM_RESULTS.md",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "reviewer_model": "gpt-6.2-sol",
+    "reviewer_reasoning": "ultra",
+    "recovery": {
+      "status": "PASS",
+      "checked_at": "2026-12-07T10:54:35.427960+08:00",
+      "reused_coco": {
+        "run_id": "s20_c_coco_dev8_v1",
+        "summary_sha256": "537437a388bbd00a1e94fa53bebeb9d5eecadb25fc5839c89d0a76e4f0a34088",
+        "sequences": 8,
+        "frames": 7565,
+        "boxes": 107754,
+        "guard_exit_code": 0,
+        "original_guard_status": "FAILED"
+      },
+      "delayed_coco_postflight_at": "2026-12-07T10:54:35.427099+08:00",
+      "controller_sha256": "e105ec7820b798ca7bdcb50e9a45a08439991e7d0122ef97e8ec794086ea09df",
+      "change": "Repeat the unchanged idle test for up to 30 seconds on utilization-only postflight failures; preserve initial failure. Inference, thresholds and scoring remain frozen.",
+      "started_at_original": "2026-12-07T00:58:17.999958+08:00",
+      "interruption_seconds": 23585.181955575943,
+      "planned_clean_run": "s20_c_clean_dev8_v1"
+    },
+    "original_stop_artifact_id": "stage_c_initial_failed_result",
+    "trackeval_checkout_reviewed": {
+      "motip_git_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "trackeval_git_tree": "4655811a2121c481a6cefca39a0459d87be914e1",
+      "frozen_scoring_package_inventory": false
+    },
+    "no_aug_scope": "Native inclusive transition starts at epoch 10 of 12 with no_aug_epochs=2.",
+    "table_empty_cells": "Evaluation-type fields that do not apply are blank, including tracking-only fields for detection and detection-only fields for tracking."
+  }
+}

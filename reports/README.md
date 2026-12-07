@@ -78,3 +78,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - S18 温启动闭环已完成 Stage E，五项冻结数值达标。HOTA 40.192 → 47.347（+7.154），AssA +9.121，IDF1 +8.057，8/8 段 HOTA 胜出。温启动基线低于 S16 历史读数，后续晋级待研究端裁决。[报告](feasibility/s18_clean_warm_motip_memory_20261204/README.md)
 
 - S19 六轮对照已完成 Stage E，裁决为 `STOP_AT_FROZEN_NUMERIC_GATE`，同家族暂定审计为 `WARN`。HOTA 48.421 → 49.457（+1.036）、AssA +1.310，均未达冻结门槛。IDF1 +1.124、HOTA 胜出 6/8、拥挤三段 IDSW 减少 30.04%。结果限于 seed 13 和复用 dev8。归档当前变体并交研究端审议新假设。[报告](feasibility/s19_converged_warm_motip_20261205/README.md) · [结论边界](feasibility/s19_converged_warm_motip_20261205/CLAIMS_FROM_RESULTS.md)
+
+- S20 完成 Stage E，裁决为 `FOUNDATION_GATE_NOT_MET`。洁净检测在 0.60 的总体 DetA 72.509、拥挤 DetA 64.448，均低于冻结门，两种阈值的完整结果已回传。OC-SORT 的 HOTA 36.063 → 39.009，IDSW 997 → 1,070。归档候选底座，等待研究端复核。[权威报告](baselines/s20_clean_yolox_foundation_20261207/README.md) · [结论边界](baselines/s20_clean_yolox_foundation_20261207/CLAIMS_FROM_RESULTS.md)

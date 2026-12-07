@@ -1,6 +1,6 @@
 # S20：无泄漏 `motion_train32` 洁净 `YOLOX-X` 检测底座预训练与零训练 `OC-SORT` 基准
 
-> 状态：**`DESIGN_READY_NOT_RUN`（已定稿，待提交推送后由服务器按 `LATEST` 领取执行）。** 当前任务入口统一见 [LATEST](LATEST.md)。
+> 当前执行状态为 `COMPLETED`。[当前交接](LATEST.md) · [S20 报告](../../reports/baselines/s20_clean_yolox_foundation_20261207/README.md)
 > 冻结协议：[s20_clean_yolox_foundation_20261207.yaml](../../manifests/protocols/s20_clean_yolox_foundation_20261207.yaml)。
 > 前置依据：[S19 收尾报告](../../reports/feasibility/s19_converged_warm_motip_20261205/README.md) · [S17 R50-DETR 底座](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md) · [G1 OC-SORT 清单](../../manifests/detections/ocsort_yolox_dance_val.yaml) · [OC-SORT 上游锁](../../manifests/upstreams/oc_sort.yaml)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

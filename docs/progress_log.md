@@ -1535,3 +1535,22 @@
 - **立项 S20 路线一（[任务书](a2a/S20_CLEAN_YOLOX_FOUNDATION_TASK.md) / [协议](../manifests/protocols/s20_clean_yolox_foundation_20261207.yaml) / [LATEST](a2a/LATEST.md)）：** 确认 `MOTIP2` 代码未开源而 `OC_SORT@bb2f686` 源码已就位，立项先用官方 COCO-only `yolox_x.pth` 严格仅在 `motion_train32`（34,231 帧，零 `dev8` 重叠）微调 **`YOLOX_TRAIN32_CLEAN`**（6 卡 `1,2,3,4,6,7`，禁用 GPU0/5，预算目标 `<= 10.0h / 60.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`）并导出 `dev8` 检测缓存 + 运行零训练原版 `OC-SORT@0.60` 基准与 CLEAR 错因剖解（底座门槛 `DetA >= 75.0`、拥挤三段 `>= 66.0`、`6/8` 胜过 S17）。
 - **同步储备路线二：** 在 [创新主张台账](research_governance/innovation_registry.md) 记录 S20 底座站稳后的 `S21` 候选创新：**2A（失配断片后的时空交互跨缺口重锚定）** 与 **2B（局部遮挡可见性代理与中心漂移解耦，必要时接入 `PersonPath22`）**。
 - **未执行 / 下一步：** 本轮仅做研究调研、结果核对与 S20 文档起草，未运行新 GPU 作业；等待用户确认提交推送后交由服务器今夜启动 S20。
+
+## 2026-12-07 · S20 Stage A 通过，正式训练已启动
+
+- 拉取 `f2b23cb`，另建干净的 `OC_SORT@bb2f686` checkout。按 Megvii 官方发布核对 80 类 COCO-only 权重，SHA-256 为 `6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161`。按冻结清单生成 train32 COCO-person 标注，覆盖 32 段、34,231 帧，dev8 图像为 0。
+- 初次 CPU 核查受继承的用户包路径中残缺的 `av` 模块阻塞，通过隔离该路径恢复。首次 GPU 短测各 rank 完成一个有限更新后，新增日志将原生标量当作张量处理而退出。保留失败记录与源文件，改正日志后 10 步重试及 100 步测速通过。三次 GPU 作业的前后检查均通过，未记录新增 GPU 错误。
+- 100 步测速用时 36.655 秒，峰值 PyTorch 分配 16,166 MiB。从冻结候选中取满足目标预算的最大值 12 轮，锁定全局 batch 12、步数 34,236、FP32（允许 TF32）、初始计划基本学习率 0.0001875、按比例取整的 2 轮 warmup 和 2 轮 no-aug 配置。预算估算含评测与导出预留，为 4.371 小时、22.055 GPUh。实际进度和锁文件在数据盘 `runs/s20_clean_yolox_foundation_20261207/`。
+- Stage B 已于 01:08 通过物理 GPU 1、2、3、4、6、7 预检后开始。下一步按计划校验末轮权重，在 GPU1 完成两个 dev8 检测缓存，CPU 运行基准评测和 CLEAR 错因导出后停在 Stage E。当前没有 dev8 数值。无 S21 作业或 Git 提交、推送。[当前交接](a2a/LATEST.md)
+
+## 2026-12-07 · S20 Stage C 空闲检查退出及恢复
+
+- Stage B 于北京时间 04:09 完成 12 轮、34,236 步，410,832 次片段曝光，末轮 EMA 权重的 CPU 重载差为 0。训练后 GPU 检查通过。
+- 04:21，COCO 推理进程写完 8 段、7,565 帧并以退出码 0 结束。GPU1 的一次退出后采样报告 21% 利用率和 18 MiB 显存，空闲门中止管线。首次 `FAILED` 结果保存在数据盘 `stage_c_recovery/pipeline_result_after_initial_stop.json`，相同 boot 内从对应预检时点起未发现 GPU 内核错误。
+- 10:54 核验八份缓存哈希、107,754 条框记录、固定 UUID 映射和 GPU 空闲，复用原 COCO 缓存。恢复控制器对退出后占用采样在 30 秒内重查同一门槛，保留采样和原始失败记录。洁净权重评测已在物理 GPU1 启动，下一步自动完成 CPU TrackEval、CLEAR 错因及 Stage E 交接。累计墙钟包含停机时间，继续受 14 小时硬上限约束。[当前交接](a2a/LATEST.md)
+
+## 2026-12-07 · S20 Stage E 完成
+
+- 北京时间 11:08:58 完成 Stage E。两组各有一次完整的 dev8 缓存推理及原版 OC-SORT 闭环。洁净组 GPU1 后检通过。实际墙钟 10.178 小时，含 6.551 小时中断，超过目标 10 小时但低于 14 小时硬上限，GPU 记账 18.666 GPUh。[运行谱系](../reports/baselines/s20_clean_yolox_foundation_20261207/run_manifest.json)
+- 冻结裁决为 `FOUNDATION_GATE_NOT_MET`。DetA@0.60 总体 72.509、拥挤三段 64.448，分别低于 75.0 和 66.0，0.30 绝对值亦未达门。0.30 阈值下的 S17 逐段对比达 7/8。零训练 OC-SORT 的 HOTA 从 36.063 升至 39.009，拥挤三段的 AssA 从 20.479 降至 17.660。已核对 594 个总体、分层和逐视频导出数值及 TrackEval 原始跟踪明细中的 162 个字段。[权威报告](../reports/baselines/s20_clean_yolox_foundation_20261207/README.md)
+- **下一步。** 研究端复核洁净检测配方与替代底座证据。S21、完整验证集及 Git 提交推送均未启动。[当前交接](a2a/LATEST.md)
