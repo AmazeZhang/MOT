@@ -1,10 +1,18 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S22 方案 X（COMPLETED）
+## 当前任务 · S22b（方案 X 第 2 轮收官修复）：`ImageNet-1K ViT-B/16` + 校准解耦 `VDA`（`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`）
+
+1. **前置决策依据：** 用户复核 [S22 权威报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md)（`PROMOTION_GATE_NOT_MET`）及源码后，确认 S22 失败主因是四处可精确定位的硬伤（`DINOv2` 遭拒退回缺身份信息的 `PAFPN`、`row_null` softmax logits 误用与 `t-1` 过拟合致 `0053` 从 `22 → 1,034 IDSW`、无条件 `shift` 致 `0024` 跌 `10.06`），且 `B2_VDA_MASK_ONLY` 仍相对等参数 `B1` 净胜 `+3.080 HOTA / +3.328 AssA（7/8）`；遂批准按冻结止损规则启动 **方案 X 最后一轮定向修复 S22b**。
+2. **本轮核心改动与冻结协议：** 请按 **[S22b 服务端任务书](S22B_SCHEME_X_VIT_VDA_V2_TASK.md)** 与冻结协议 **[s22b_scheme_x_vit_vda_v2_20261207.yaml](../../manifests/protocols/s22b_scheme_x_vit_vda_v2_20261207.yaml)**（状态 `DESIGN_READY_NOT_RUN`），另建 `s22b_*.py`（不覆盖 S22 产物）：① 使用 **2012 年 ILSVRC ImageNet-1K `vit_b_16`（早于 DanceTrack 十年，零暴露可自证）** 6 卡并发抽取 `224×224` 框裁切 `7×7` token；② 训练改为变步长 `1..12` + `±4%` 框抖动 + 邻居 `cut-paste` 遮挡 + `L_shift_null`，打分改为经 `train32` 尾部标定的 **几何 + 余弦 + 有界残差**；③ 推理 `shift` 严格仅在高遮挡/重叠门限内触发；④ 4 卡异步训练并评测 `B1a / B1 / B2 / X`（通过 `1..200` 前缀因果验收与 `±5%` 等参数校验）。
+3. **硬止损门、硬件与停止线：** `X_OUR_FULL` 或 `B2_VDA_MASK_ONLY` 须相对最强 `max(B1, B1a)` 净胜 `>= +1.5 HOTA / >= +2.0 AssA`（`>= 6/8`）且超越 `B0 (43.168)` 才进 `S23`，否则 **永久止损方案 X（禁止 `S22c`）** 并转向方案 Y 或 `CAMEL+2B/2A`。物理 **GPU0 与 GPU5 永久禁用**，仅用允许物理 GPU `1,2,3,4,6,7`（目标 `<= 8.0h / 45.0 GPUh`、硬上限 `12.0h / 70.0 GPUh`）；停在 Stage E，禁止自动 `commit`/`push` 或接触 `val/test`。
+
+---
+
+## 前序阶段 · S22 方案 X 第一轮（`PROMOTION_GATE_NOT_MET` / 审计 `WARN`）
 
 北京时间 2026-12-07 20:19:50 完成并停在 Stage E，裁决为 **`PROMOTION_GATE_NOT_MET`**。完整组 X 对最强静态对照 B1a 的 HOTA 和 AssA 分别低 3.491 和 4.439 点。对等容量学习对照 B1 分别高 0.762 和 0.744 点，未达门。掩码组 B2 对 B1 分别高 3.080 和 3.328 点，总体 HOTA 仍低于 B1a。结论限于 S21 冻结 PAFPN 特征、seed 13 与复用 dev8。[权威报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md)
 
-下一步由研究端核对现有失败证据，再按冻结止损规则决定一次有证据的修订或转向。S23 未启动。[结论范围](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)
+研究端已定位 PAFPN 回退、`row_null` logits 未校准与无条件 `shift` 根因，并正式立项 **S22b** 作为方案 X 收官修订轮。S23 未启动。[结论范围](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)
 
 ---
 

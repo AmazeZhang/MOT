@@ -1,8 +1,8 @@
 # MOT 毕业设计研究
 
-当前任务是 **S22（方案 X 第 1 轮）：`ViT-VDA` 邻居感知遮挡可见性解耦与时空关联协同**（依托 S21 冻结选定的 `YOLOX_MOT17CH_TRAIN32_CLEAN` 洁净检测底座，开展等参数 ViT 时序基线对照与遮挡解耦消融）。此前 **S21** 已顺利完成并获审计 `PASS`（`FOUNDATION_GATE_MET`：`MOT17CH` 底座 `dev8 DetA@0.30 = 76.493`，拥挤 `69.974`，`train32` 与 `dev8` 缓存已全面导出）。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S22 任务书](docs/a2a/S22_SCHEME_X_VIT_VDA_TASK.md)。
+当前任务是 **S22b（方案 X 第 2 轮收官修复）：`ImageNet-1K ViT-B/16` + 校准解耦 `VDA`**（修复 S22 暴露的四项代码与表征错配，验证方案 X 能否相对最强静态/等参数基线稳定打正并决定晋级 `S23` 还是止损转向）。此前 **S22**（`1.216h / 3.607 GPUh`，审计 `WARN`）因 `DINOv2` 遭拒退回单类 `PAFPN` 且未校准 `row_null` 打分与无条件偏移，完整组 `X=40.962` 未过门（`B1a=44.453`），但掩码组 `B2=43.281` 仍稳定赢过等参数学习对照 `B1=40.201`（`+3.080 HOTA / +3.328 AssA`，`7/8` 胜出）。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S22b 任务书](docs/a2a/S22B_SCHEME_X_VIT_VDA_V2_TASK.md)。
 
-最近已回传的是 **S21 洁净 `YOLOX-X` 底座第二轮**（总墙钟 `6.962h / 34.032 GPUh`，审计 `PASS`）：开启原生 `Byte@0.60` 将 `newborn_after_gap` 降低 `32.3%`，但纯运动 `OC-SORT` 整体仍仅 `43.168 HOTA / 25.915 AssA`，`71.4%` 的 IDSW 伴随 `IoU>=0.30` 高交叠、直指方案 X 的特征/几何解耦切入点。[S21 权威报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [S20 报告](reports/baselines/s20_clean_yolox_foundation_20261207/README.md) · [S19 报告](reports/feasibility/s19_converged_warm_motip_20261205/README.md)
+最近已回传的是 **S22 方案 X 第一轮**（[S22 报告](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S22 结论边界](reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)），依托的洁净检测底座来自 **S21**（`YOLOX_MOT17CH_TRAIN32_CLEAN`，`DetA@0.30 = 76.493`，审计 `PASS`，[S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)）。
 
 ## 科研目标与实验边界
 
@@ -17,7 +17,7 @@
 | 当前任务、执行状态和停止点 | [A2A 当前交接](docs/a2a/LATEST.md) |
 | 怎样下发任务、怎样交付证据 | [任务规范](docs/experiment_task_contract.md) · [任务模板](docs/templates/server_experiment_task.md) · [报告规范](docs/experiment_reporting.md) · [报告包模板](docs/templates/report_bundle/README.md) |
 | 已有结果、审计和逐阶段记录 | [报告索引](reports/README.md) · [进展日志](docs/progress_log.md) · [创新主张台账](docs/research_governance/innovation_registry.md) |
-| 待研究端裁决的备选 | **已激活 S22 主线：方案 X（[调研](docs/research/s22_arch_e2e_vit_dit_survey_20261207.md) / `2B` 架构级升级，ViT 遮挡解耦 + 时空关联）** · 备选候补：**候补 1（强洁净关联基座 + `2B/2A` 轻量机制）**、**候补 2（方案 Y：`DEIMv2-DINOv3` 全端到端）**、**候补 3（方案 Z：`Consistency-DiT`）** · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
+| 待研究端裁决的备选 | **已激活 S22b 收官修复：方案 X v2（[调研](docs/research/s22_arch_e2e_vit_dit_survey_20261207.md) / `2012 ImageNet-1K ViT-B/16` + 校准 `VDA`）** · 若 S22b 未过门则立即止损并切换：**候补 1（强洁净关联基座 + `2B/2A` 轻量机制）**、**候补 2（方案 Y：`DEIM / FDTA / LA-MOTR`）**、**候补 3（方案 Z：`Consistency-DiT`）** · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
 | 服务器环境、数据和目录 | [服务器配置指南](服务器环境配置指南.md) · [项目目录约定](docs/project_structure.md) · [来源与划分清单](manifests/README.md) |
 
 数据、权重和大型原始输出放在数据盘。Git 保留代码、配置、来源哈希和可核验的小型报告。
