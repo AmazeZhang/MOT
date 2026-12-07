@@ -1554,3 +1554,10 @@
 - 北京时间 11:08:58 完成 Stage E。两组各有一次完整的 dev8 缓存推理及原版 OC-SORT 闭环。洁净组 GPU1 后检通过。实际墙钟 10.178 小时，含 6.551 小时中断，超过目标 10 小时但低于 14 小时硬上限，GPU 记账 18.666 GPUh。[运行谱系](../reports/baselines/s20_clean_yolox_foundation_20261207/run_manifest.json)
 - 冻结裁决为 `FOUNDATION_GATE_NOT_MET`。DetA@0.60 总体 72.509、拥挤三段 64.448，分别低于 75.0 和 66.0，0.30 绝对值亦未达门。0.30 阈值下的 S17 逐段对比达 7/8。零训练 OC-SORT 的 HOTA 从 36.063 升至 39.009，拥挤三段的 AssA 从 20.479 降至 17.660。已核对 594 个总体、分层和逐视频导出数值及 TrackEval 原始跟踪明细中的 162 个字段。[权威报告](../reports/baselines/s20_clean_yolox_foundation_20261207/README.md)
 - **下一步。** 研究端复核洁净检测配方与替代底座证据。S21、完整验证集及 Git 提交推送均未启动。[当前交接](a2a/LATEST.md)
+
+
+## 2026-12-07 · S20 复核归档与 S21（路线一收官：洁净 `YOLOX-X` 底座强化）立项
+
+- **S20 复核结论（`FOUNDATION_GATE_NOT_MET`，但明确暴露两项可修空间与强关联需求）：** 拉取 `fa565e8` 并复核 `S20` 全量精度表、学习曲线与错因诊断：① 检测侧，`YOLOX_TRAIN32_CLEAN` 仅用 `12` 轮 COCO `fp32` 微调（训练本身 `3.01h`、`18.666 GPUh`），在 `0.30` 达 `DetA=72.953`（拥挤三段 `65.859`，距 `66.0` 门仅差 `-0.141`；非拥挤五段 `84.212 @ 0.60`），相对 `S17 R50-DETR (67.219)` 净增 `+5.734` 并 **`7/8` 胜出**，且 `epoch 10` 开启 `no_aug+L1` 时余弦 LR 已跌至 `9.375e-6`、末步 loss `1.038` 仍在下降；② 跟踪侧，纯运动 `OC-SORT@0.60` 从 `36.063 → 39.009` HOTA（`AssA 22.848` 几乎无增量，拥挤 `AssA` 反跌 `-2.819`），`1,070` 次 IDSW 中 `953` 次（`89.07%`）发生于断链之后、`755` 次（`70.56%`）伴随 `IoU>=0.30` 邻框竞争，进一步印证路线二（`2A/2B`）切中主瓶颈。
+- **立项 S21（[任务书](a2a/S21_CLEAN_YOLOX_FOUNDATION_V2_TASK.md) / [协议](../manifests/protocols/s21_clean_yolox_foundation_v2_20261207.yaml) / [LATEST](a2a/LATEST.md)）：** 按用户确认选 **选项 A**，定位为路线一 `YOLOX-X` 最后一轮有界收官（物理 GPU `1,2,3,4,6,7`，严禁 GPU0/5，目标 `<= 10.0h / 60.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`）：Stage A 在 15 分钟内尝试下载并核验零 DanceTrack 重叠的 `bytetrack_x_mot17.pth.tar`（`CrowdHuman+MOT17`），按 `bf16 -> fp16 -> fp32` 阶梯与 `min_lr_ratio=0.10` 锁定 **Arm 2（`16ep, no_aug=4`）** 与/或 **Arm 1（`24ep COCO, no_aug=5`）**；Stage C 补测 `0.30/0.45/0.60` 检测指标及原生 `OC_SORT` `060_NOBYTE` / `060_USEBYTE` / `045_NOBYTE`，过门且余算充足时同步导出 `train32` 缓存以衔接 `S22 路线二`。
+- **未执行 / 下一步：** 本轮仅做研究复核与 S21 文档冻结，未运行新 GPU 作业；待用户确认后提交并推送至 `origin/main` 交由服务器运行。

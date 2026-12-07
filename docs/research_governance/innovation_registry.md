@@ -2,8 +2,11 @@
 
 **2026-12-07 · S19 结案退出（MOTIP 轨迹记忆包关闭）与 S20 路线一立项 + 路线二储备：**
 1. **S16–S19 MOTIP 轨迹记忆包正式登记为 `REJECTED`（关闭当前变体，禁止再调超参重跑）：** S19 六轮充分收敛对照（[报告](../../reports/feasibility/s19_converged_warm_motip_20261205/README.md) / [审计](../../reports/feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md) `WARN`）显示 `M_BASE_CLEAN` 从 S18 3 轮的 `40.192` 追至 `48.421`（`+8.229`），`M_OUR_CLEAN` 仅 `47.347 -> 49.457`（`+2.110`），净差距缩至 **`+1.036 < 1.5` HOTA / `+1.310 < 2.0` AssA**（触发 `STOP_AT_FROZEN_NUMERIC_GATE`），且仍远低于 `T2_TH040 = 57.572`（受限 `R50-DETR` `DetA ~ 64` 底座）。同步暂停基于该包的 `Route A` 跟进。
-2. **激活路线一（S20 洁净 `YOLOX-X` 检测底座）：** 立项 **[S20 任务书](../a2a/S20_CLEAN_YOLOX_FOUNDATION_TASK.md)**（[协议](../../manifests/protocols/s20_clean_yolox_foundation_20261207.yaml)，`DESIGN_READY_NOT_RUN`，基建先行无新方法主张）：从 COCO-only `yolox_x.pth` 严格仅用 `motion_train32` 微调 `YOLOX-X` 并做 `dev8` 检测与零训练 `OC-SORT` 基准；同时保留 **`DEIM`（CVPR 2025）** 作为若需重返端到端 DETR 框架时的备用检测骨干调研结论。
-3. **永久储备路线二（S21 候选关联新机制，状态 `NOT_SUPPORTED_BY_PROVENANCE`）：** 待 S20 将干净 `dev8 DetA` 站稳 `>= 75.0` 后，依托同检测流公平平台择一启动：
+
+**2026-12-07 · S20 复核（`FOUNDATION_GATE_NOT_MET`，相对 S17 全面提速提分）与 S21（路线一第 2 轮收官：洁净 `YOLOX-X` 底座强化）立项：**
+1. **S20 基建归档（[报告](../../reports/baselines/s20_clean_yolox_foundation_20261207/README.md) / [审计](../../reports/baselines/s20_clean_yolox_foundation_20261207/EXPERIMENT_AUDIT.md) `WARN`）：** 纯 COCO 起步 `12` 轮 `train32`（`18.666 GPUh`）在 `0.30` 达 `DetA=72.953`（拥挤 `65.859`，`7/8` 胜出 S17 `67.219`），虽微弱未过 `75.0/66.0` 绝对门，但已证实 `YOLOX-X` 显著优于 `R50-DETR`；同时零训练 `OC-SORT@0.60`（HOTA `39.009`, AssA `22.848`, IDSW `1,070`）暴露出 **`89.07%` 断链后切换** 与 **`70.56%` 高重叠互换**，直接实证了路线二 `2A`/`2B` 的必要性。
+2. **S21 立项（路线一 `YOLOX-X` 最后一轮冲刺，[任务书](../a2a/S21_CLEAN_YOLOX_FOUNDATION_V2_TASK.md) / [协议](../../manifests/protocols/s21_clean_yolox_foundation_v2_20261207.yaml)，`DESIGN_READY_NOT_RUN`）：** 通过干净无 DanceTrack 重叠的 `bytetrack_x_mot17.pth.tar`（`CrowdHuman+MOT17`）预训练与/或 `24` 轮 COCO 延长微调（`no_aug=5, min_lr_ratio=0.10`）攻克 `75.0/66.0` 底座门，并在 Stage C 补齐 `OC_SORT (use_byte=True)` 与 `0.45` 标定；若仍未过门则永久终止 `YOLOX-X` 检测微调（保留 **`DEIM`（CVPR 2025）** 备用替代骨干）。
+3. **永久储备路线二（S22 候选关联新机制，状态 `NOT_SUPPORTED_BY_PROVENANCE`）：** 待 S21 完成底座锁后，依托同检测流公平平台择一启动：
    - **2A · 失配断片后的时空交互跨缺口重锚定：** 针对遮挡丢失 `newborn` 分裂与长尾断连，在重现时刻利用存活旧身份时空可行域与交互拓扑直接完成跨缺口重连；
    - **2B · 局部遮挡可见性代理与框中心漂移修正：** 突破 2D 整框 IoU 对称不可分边界，估计可见区域比例与可见中心偏移以修正严重遮挡代次，必要时引入 `PersonPath22`（完整框/可见框标注）做直接机理验证（对标 `OA-SORT` / `FDTA`）。
 

@@ -1,0 +1,181 @@
+protocol_id: s21_clean_yolox_foundation_v2_20261207
+version: 1
+created_on: '2026-12-07'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S21_CLEAN_YOLOX_FOUNDATION_V2_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/baselines/s21_clean_yolox_foundation_v2_20261207
+claim_level: BASELINE_INFRASTRUCTURE_AND_ZERO_TRAIN_DIAGNOSTIC_NO_INNOVATION_CLAIM
+route_round: route_1_round_2_final_yolox_foundation_attempt
+
+purpose: >
+  Second and final Route 1 iteration to establish a leakage-free strong YOLOX-X
+  detection foundation (>= 75.0 DetA overall, >= 66.0 crowd_three DetA) on
+  motion_train32 -> motion_dev8 before launching S22 Route 2 (2A/2B association).
+  S20 achieved 72.953 DetA@0.30 (65.859 crowd_three, 7/8 wins over S17 R50-DETR)
+  in only 12 fp32 epochs (3.01h train, 18.67 GPUh) with a starved LR (9.375e-6)
+  during the 3-epoch no_aug+L1 phase and without dense-crowd pedestrian pretraining.
+  S21 tests (1) dense-crowd person initialization (CrowdHuman+MOT17 bytetrack_x_mot17,
+  zero DanceTrack frames) and/or (2) an extended 24-epoch schedule with no_aug_epochs=5
+  and min_lr_ratio=0.10, plus native OC-SORT use_byte calibration on dev8.
+
+predecessors:
+  s20_report: reports/baselines/s20_clean_yolox_foundation_20261207/README.md
+  s20_decision: FOUNDATION_GATE_NOT_MET
+  s19_report: reports/feasibility/s19_converged_warm_motip_20261205/README.md
+  s17_report: reports/baselines/s17_clean_detr_foundation_20261203/README.md
+  g1_ocsort_val_manifest: manifests/detections/ocsort_yolox_dance_val.yaml
+
+upstream:
+  detector_code_repo: https://github.com/noahcao/OC_SORT
+  detector_code_commit: bb2f6867a41082558d95ab47a854a3918de7831b
+  local_checkout_expected_or_verify: /media/imc/data/mot-data/third_party/OC_SORT
+  coco_init_url: https://github.com/Megvii-BaseDetection/storage/releases/download/0.0.1/yolox_x.pth
+  coco_init_expected_storage: /media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth
+  coco_init_sha256: 6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161
+  mot17_crowd_init_source:
+    repo: https://github.com/ifzhang/ByteTrack
+    file_name: bytetrack_x_mot17.pth.tar
+    google_drive_id: 1P4mY0Yyd3PPTybgZkjMYhFri88nTmJX5
+    expected_storage: /media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar
+    training_datasets_documented: [CrowdHuman, MOT17, Cityperson, ETHZ]
+    dancetrack_frames: 0
+    provenance_caveat: upstream_documented_not_checkpoint_self_attested
+  forbidden_init_ckpts:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+  forbidden_reason: trained_on_full_dancetrack_train40_which_contains_dev8
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_training_overlap: true
+  dev8_prior_exposure_disclosure: previously_inspected_in_s10_through_s20_used_here_for_read_only_gate_and_diagnostics
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_visibility: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  eval_physical_gpu: 1
+  map_and_idle_check_before_and_after_every_gpu_attempt: true
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+training_and_schedule_policy:
+  seed: 13
+  input_size: [800, 1440]
+  num_classes: 1
+  checkpoint_selection: exact_final_epoch_ema_checkpoint_no_dev8_epoch_selection
+  precision_and_batch_resolution_in_stage_a:
+    ladder:
+      - {precision: bf16_autocast, batch_global: 24, basic_lr_per_img_scale: true}
+      - {precision: fp16_grad_scaler, batch_global: 24, basic_lr_per_img_scale: true}
+      - {precision: fp32_tf32_matmul_and_cudnn, batch_global: 12, basic_lr_per_img_scale: true}
+    selection_rule: >
+      Test candidate precision+batch options in Stage A 10-step smoke (top-down); pick
+      the first candidate that runs 10 steps with 0 nonfinite loss/grad and fits 24.5 GiB
+      VRAM, then measure 100-step wall speed.
+  min_lr_ratio_override: 0.10
+  arms:
+    arm_mot17ch_clean:
+      condition_id: YOLOX_MOT17CH_TRAIN32_CLEAN
+      init_checkpoint: bytetrack_x_mot17.pth.tar
+      strict_1class_head_load_required: true
+      epoch_ladder_descending: [16, 12]
+      warmup_epochs: 1
+      no_aug_epochs: 4
+    arm_coco_ext_clean:
+      condition_id: YOLOX_COCO_EXT24_CLEAN
+      init_checkpoint: yolox_x_coco.pth
+      native_80to1_cls_head_reinit: true
+      epoch_ladder_descending: [24, 20, 18]
+      warmup_epochs: 2
+      no_aug_epochs: 5
+  stage_a_branch_and_budget_rule: >
+    1. Attempt acquiring bytetrack_x_mot17.pth.tar within max 15 minutes CPU time,
+       verifying SHA256 != b8d1afba... and 100% strict 1-class YOLOX-X key/shape match.
+    2. If mot17_crowd_init passes AND both arms fit target budget (wall <= 10.0h,
+       gpu <= 60.0 GPUh): run arm_mot17ch_clean (16ep) + arm_coco_ext_clean (24ep).
+    3. If mot17_crowd_init passes AND only one arm fits target budget: run
+       arm_mot17ch_clean at its largest epoch in [16, 12] fitting <= 10.0h / 60.0 GPUh.
+    4. If mot17_crowd_init download fails or fails audit: log failure cleanly and run
+       arm_coco_ext_clean at its largest epoch in [24, 20, 18] fitting <= 10.0h / 60.0 GPUh.
+    Lock exact resolved precision, batch, lr, min_lr_ratio, arms, and checkpoint hashes
+    in runtime_lock.json before Stage B.
+
+stages:
+  A_source_weights_probe_and_runtime_lock:
+    actions:
+      - reuse_and_verify_s20_motion_train32_json_and_coco_weights_sha256
+      - attempt_download_and_audit_bytetrack_x_mot17_0_dancetrack_overlap_check
+      - run_6gpu_10step_smoke_and_100step_probe_to_resolve_precision_batch_and_arms
+      - write_runtime_lock_json_before_stage_b
+    gate: zero_gpu_errors_zero_dev8_overlap_finite_steps_within_budget
+  B_train32_yolox_x_v2:
+    actions:
+      - train_locked_arm_or_arms_on_6gpus
+      - verify_final_ema_checkpoints_sha256_and_zero_abs_diff_cpu_reload
+    gate: 100pct_steps_finite_zero_gpu_errors_final_ckpts_saved
+  C_dev8_cache_multithresh_det_and_ocsort_byte:
+    actions:
+      - export_dev8_detection_caches_at_conf_0_10_nms_0_70_on_gpu1
+      - evaluate_detection_metrics_at_conf_0_30_0_45_0_60
+      - run_unmodified_OC_SORT_bb2f686_on_dev8_at_det060_nobyte_det060_usebyte_and_det045_nobyte
+      - export_train32_cache_for_best_arm_only_if_foundation_gate_passed_and_under_budget
+    gate: 8_of_8_sequences_7565_frames_exact_export_zero_gt_in_inference
+  D_and_E_taxonomy_comparison_and_stop:
+    actions:
+      - compute_s21_vs_s20_and_s17_paired_comparisons_and_clear_idsw_taxonomy
+      - export_report_bundle_under_reports_baselines_s21_clean_yolox_foundation_v2_20261207
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_always_wait_for_research_decision
+
+evaluation_and_gates:
+  detection_thresholds_reported: [0.30, 0.45, 0.60]
+  tracker_baselines_on_same_cache:
+    - {name: OCSORT_060_NOBYTE, det_thresh: 0.60, iou_threshold: 0.30, delta_t: 3, inertia: 0.20, use_byte: false}
+    - {name: OCSORT_060_USEBYTE, det_thresh: 0.60, iou_threshold: 0.30, delta_t: 3, inertia: 0.20, use_byte: true}
+    - {name: OCSORT_045_NOBYTE, det_thresh: 0.45, iou_threshold: 0.30, delta_t: 3, inertia: 0.20, use_byte: false}
+  foundation_ready_gate_for_s22_route2:
+    deta_at_0_30_or_0_60_min: 75.0
+    crowd_three_deta_min: 66.0
+    per_sequence_deta_wins_over_s17_r50detr_min: 6
+    s17_r50detr_dev8_deta_reference: 67.21916167359603
+    s20_yolox_clean_030_reference: 72.95346495352292
+    s20_yolox_clean_060_reference: 72.508552278343
+  anti_rabbit_hole_exit_rule:
+    round_2_stop_decision: >
+      If even S21's best clean YOLOX-X arm fails DetA >= 75.0 or crowd_three >= 66.0,
+      STOP YOLOX-X detection foundation tuning permanently (no S22 YOLOX tuning) and
+      either pivot Route 1 to DEIM or directly lock the strongest clean detector for Route 2.
+
+budgets:
+  wall_hours_target_max: 10.0
+  gpu_hours_target_max: 60.0
+  hard_stop_wall_hours: 14.0
+  hard_stop_gpu_hours: 84.0
+  stage_a_external_download_minutes_max: 15
+  compatibility_repair_budget: 2
+  extra_storage_gib_max: 35.0
+  minimum_remaining_free_gib: 50.0
+  multi_seed_authorized: false
+  val25_or_test35_authorized: false
+  route2_training_authorized_here: false
