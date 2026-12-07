@@ -1,0 +1,1267 @@
+{
+  "status": "COMPLETED",
+  "lock": {
+    "status": "PASS",
+    "locked_at": "2026-12-07T11:50:34.596850+08:00",
+    "project_commit": "9c807af98bac7659ee149a03f16b3d23b6a8f5f4",
+    "source_sha256": {
+      "scripts/run_s21.py": "13e7f7e035a7a3c512bc5f1ad35fecd70cb1b1cd793bd20ca37bbe60df4a54ad",
+      "scripts/s21_pipeline.py": "609f66472b32ed3ac30974a11b6f5b65eae0b61cbcecf9395c8d90d706c10082",
+      "scripts/run_s21_eval.py": "ff59a20a6688d82e1a873387baded4e28649761b89cfad66f956a6b40a1071b7",
+      "scripts/export_s21.py": "69261773512955471b8c51001a2716a6e3754e0664e2fda59e00b7c1f79c794f",
+      "scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6",
+      "scripts/s20_pipeline.py": "60ab2be01d585eab6b65ceca5860dc1af26a408f8db1b329df055ee71eb6556f",
+      "scripts/export_s20.py": "435f729faac734263556c2425e3fad549214bfc02cd5e6b48cacf801da2c1fe9",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/export_s17.py": "72e6e69787bbe35e28765287eb135d63b64ae4dcff17267118258a9bcc88b1ca",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f"
+    },
+    "protocol_sha256": "1bcd9789c5b827251e51777b577e0141b675ad8678fd52ca6a1f0404eee934c7",
+    "source_audit_sha256": "563b49bdaabbba99fddebccad8c59b130235c6d33b27d1d64042edfb95bf22b0",
+    "probe": {
+      "status": "PASS",
+      "candidate": {
+        "precision": "bf16_autocast",
+        "batch_global": 24,
+        "basic_lr_per_img_scale": true
+      },
+      "probe_init": "arm_mot17ch_clean",
+      "attempts": [
+        {
+          "run_id": "s21_a_p1_smoke10_v1",
+          "steps_per_rank": 10,
+          "rank_records": [
+            {
+              "status": "COMPLETED",
+              "rank": 0,
+              "steps": 10,
+              "train_seconds": 5.48331107001286,
+              "peak_mib": 11044.8984375,
+              "peak_reserved_mib": 11090.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank0.jsonl",
+              "sha256": "af52236f37d3c3aa702ac47f0afd435dc48795a5c38dc451a7bb20d684105798"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 1,
+              "steps": 10,
+              "train_seconds": 5.49023880797904,
+              "peak_mib": 11079.8603515625,
+              "peak_reserved_mib": 11128.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank1.jsonl",
+              "sha256": "8aaa8f1813c8723ffd81517985f5b63db52e0f1c59dca38c1d7228e9944016c0"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 2,
+              "steps": 10,
+              "train_seconds": 5.489790024003014,
+              "peak_mib": 11066.6044921875,
+              "peak_reserved_mib": 11126.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank2.jsonl",
+              "sha256": "bdcdbeb8396f8eb06e1b7fcc6e7f0fa33f90af05f4f7261124001b771fb2a424"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 3,
+              "steps": 10,
+              "train_seconds": 5.480724752007518,
+              "peak_mib": 11038.34130859375,
+              "peak_reserved_mib": 11090.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank3.jsonl",
+              "sha256": "dedd7834a95facf75f2ffab3a03867b2e561a6124cbb697ac6e57547fba0ea5d"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 4,
+              "steps": 10,
+              "train_seconds": 5.452057468995918,
+              "peak_mib": 11038.3408203125,
+              "peak_reserved_mib": 11090.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank4.jsonl",
+              "sha256": "53ada18b6e2dd324e9b877b22f9d66ff3ee24624f0fa771dc72bfca357ca370b"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 5,
+              "steps": 10,
+              "train_seconds": 5.49192341795424,
+              "peak_mib": 11038.3408203125,
+              "peak_reserved_mib": 11088.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_smoke10_v1/rank5.jsonl",
+              "sha256": "6a9b725dc1ff0a90d76cc8dc198f271426b446db9c4df33e753b44818557f764"
+            }
+          ],
+          "seconds": 5.49192341795424,
+          "max_allocated_mib": 11079.8603515625,
+          "max_reserved_mib": 11128.0,
+          "status": "PASS"
+        },
+        {
+          "run_id": "s21_a_p1_probe100_v1",
+          "steps_per_rank": 100,
+          "rank_records": [
+            {
+              "status": "COMPLETED",
+              "rank": 0,
+              "steps": 100,
+              "train_seconds": 40.586504484992474,
+              "peak_mib": 16640.39208984375,
+              "peak_reserved_mib": 16688.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank0.jsonl",
+              "sha256": "44111d89a2cf15d171256cac369f3122910ec36491a3a6e3c9c3228e592967ad"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 1,
+              "steps": 100,
+              "train_seconds": 40.515647599997465,
+              "peak_mib": 16622.67724609375,
+              "peak_reserved_mib": 16688.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank1.jsonl",
+              "sha256": "509e7ce4336f3f2f36b05d7e475cb0d025b3779bc7ebd82975154e0dc77a9604"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 2,
+              "steps": 100,
+              "train_seconds": 40.59316618996672,
+              "peak_mib": 16619.134765625,
+              "peak_reserved_mib": 16728.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank2.jsonl",
+              "sha256": "c68dfe07f62e2c44583d3d4ffbeda59c6493c54602c688f4e4973c88452443a9"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 3,
+              "steps": 100,
+              "train_seconds": 40.58514786296291,
+              "peak_mib": 16605.19091796875,
+              "peak_reserved_mib": 16688.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank3.jsonl",
+              "sha256": "c89ad4da1f9ae1e6e63324e1aec396dfbf27190687270b4b05cd1cdb69c4c6e0"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 4,
+              "steps": 100,
+              "train_seconds": 40.58492883096915,
+              "peak_mib": 16612.16259765625,
+              "peak_reserved_mib": 16670.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank4.jsonl",
+              "sha256": "85e4a1ea9e681bba3c1e846208f83fe71ea4d3f8026cda708845e97cd348da89"
+            },
+            {
+              "status": "COMPLETED",
+              "rank": 5,
+              "steps": 100,
+              "train_seconds": 40.59093994501745,
+              "peak_mib": 16608.50341796875,
+              "peak_reserved_mib": 16674.0,
+              "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank5.jsonl",
+              "sha256": "a075231eafb8eeb4c9f84dd8792b5014f176d95cc2cc419745fbf55ecde17152"
+            }
+          ],
+          "seconds": 40.59316618996672,
+          "max_allocated_mib": 16640.39208984375,
+          "max_reserved_mib": 16728.0,
+          "status": "PASS"
+        }
+      ],
+      "chosen_timing": {
+        "run_id": "s21_a_p1_probe100_v1",
+        "steps_per_rank": 100,
+        "rank_records": [
+          {
+            "status": "COMPLETED",
+            "rank": 0,
+            "steps": 100,
+            "train_seconds": 40.586504484992474,
+            "peak_mib": 16640.39208984375,
+            "peak_reserved_mib": 16688.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank0.jsonl",
+            "sha256": "44111d89a2cf15d171256cac369f3122910ec36491a3a6e3c9c3228e592967ad"
+          },
+          {
+            "status": "COMPLETED",
+            "rank": 1,
+            "steps": 100,
+            "train_seconds": 40.515647599997465,
+            "peak_mib": 16622.67724609375,
+            "peak_reserved_mib": 16688.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank1.jsonl",
+            "sha256": "509e7ce4336f3f2f36b05d7e475cb0d025b3779bc7ebd82975154e0dc77a9604"
+          },
+          {
+            "status": "COMPLETED",
+            "rank": 2,
+            "steps": 100,
+            "train_seconds": 40.59316618996672,
+            "peak_mib": 16619.134765625,
+            "peak_reserved_mib": 16728.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank2.jsonl",
+            "sha256": "c68dfe07f62e2c44583d3d4ffbeda59c6493c54602c688f4e4973c88452443a9"
+          },
+          {
+            "status": "COMPLETED",
+            "rank": 3,
+            "steps": 100,
+            "train_seconds": 40.58514786296291,
+            "peak_mib": 16605.19091796875,
+            "peak_reserved_mib": 16688.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank3.jsonl",
+            "sha256": "c89ad4da1f9ae1e6e63324e1aec396dfbf27190687270b4b05cd1cdb69c4c6e0"
+          },
+          {
+            "status": "COMPLETED",
+            "rank": 4,
+            "steps": 100,
+            "train_seconds": 40.58492883096915,
+            "peak_mib": 16612.16259765625,
+            "peak_reserved_mib": 16670.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank4.jsonl",
+            "sha256": "85e4a1ea9e681bba3c1e846208f83fe71ea4d3f8026cda708845e97cd348da89"
+          },
+          {
+            "status": "COMPLETED",
+            "rank": 5,
+            "steps": 100,
+            "train_seconds": 40.59093994501745,
+            "peak_mib": 16608.50341796875,
+            "peak_reserved_mib": 16674.0,
+            "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_a_p1_probe100_v1/rank5.jsonl",
+            "sha256": "a075231eafb8eeb4c9f84dd8792b5014f176d95cc2cc419745fbf55ecde17152"
+          }
+        ],
+        "seconds": 40.59316618996672,
+        "max_allocated_mib": 16640.39208984375,
+        "max_reserved_mib": 16728.0,
+        "status": "PASS"
+      }
+    },
+    "budget_candidates": [
+      {
+        "arms": [
+          [
+            "arm_mot17ch_clean",
+            16
+          ],
+          [
+            "arm_coco_ext_clean",
+            24
+          ]
+        ],
+        "projected_wall_hours": 7.504172578633271,
+        "projected_gpu_hours": 40.03254213986504,
+        "eligible": true
+      },
+      {
+        "arms": [
+          [
+            "arm_mot17ch_clean",
+            16
+          ]
+        ],
+        "projected_wall_hours": 3.2590761783442668,
+        "projected_gpu_hours": 16.228629545298713,
+        "eligible": true
+      },
+      {
+        "arms": [
+          [
+            "arm_mot17ch_clean",
+            12
+          ]
+        ],
+        "projected_wall_hours": 2.6154490609508088,
+        "projected_gpu_hours": 12.36686633509321,
+        "eligible": true
+      }
+    ],
+    "seconds_per_step": 0.40593166189966723,
+    "arms": {
+      "YOLOX_MOT17CH_TRAIN32_CLEAN": {
+        "training_config": {
+          "arm": "arm_mot17ch_clean",
+          "condition": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+          "epochs": 16,
+          "precision": "bf16_autocast",
+          "batch_global": 24,
+          "batch_per_rank": 4,
+          "workers_per_rank": 4,
+          "seed": 13,
+          "base_lr": 0.000375,
+          "basic_lr_per_img": 1.5625e-05,
+          "min_lr_ratio": 0.1,
+          "min_lr": 3.7500000000000003e-05,
+          "warmup_epochs": 1,
+          "no_aug_epochs": 4,
+          "native_mosaic_close_epoch": 12,
+          "input_size": [
+            800,
+            1440
+          ],
+          "random_resize": [
+            18,
+            32
+          ],
+          "steps_per_epoch": 1427,
+          "ema": true
+        },
+        "train_run_id": "s21_b_mot17ch_v1",
+        "eval_run_id": "s21_c_mot17ch_dev8_v1",
+        "config_path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_mot17ch_v1.json",
+        "train_config_sha256": "3ce3279da29b54d737125c30d0e7aff3d28248429efc63156752298d0d9cb1f4",
+        "training_command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_b_mot17ch_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_mot17ch_v1.json",
+          "0"
+        ],
+        "eval_command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py",
+          "YOLOX_MOT17CH_TRAIN32_CLEAN",
+          "dev"
+        ]
+      },
+      "YOLOX_COCO_EXT24_CLEAN": {
+        "training_config": {
+          "arm": "arm_coco_ext_clean",
+          "condition": "YOLOX_COCO_EXT24_CLEAN",
+          "epochs": 24,
+          "precision": "bf16_autocast",
+          "batch_global": 24,
+          "batch_per_rank": 4,
+          "workers_per_rank": 4,
+          "seed": 13,
+          "base_lr": 0.000375,
+          "basic_lr_per_img": 1.5625e-05,
+          "min_lr_ratio": 0.1,
+          "min_lr": 3.7500000000000003e-05,
+          "warmup_epochs": 2,
+          "no_aug_epochs": 5,
+          "native_mosaic_close_epoch": 19,
+          "input_size": [
+            800,
+            1440
+          ],
+          "random_resize": [
+            18,
+            32
+          ],
+          "steps_per_epoch": 1427,
+          "ema": true
+        },
+        "train_run_id": "s21_b_cocoext_v1",
+        "eval_run_id": "s21_c_cocoext_dev8_v1",
+        "config_path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_cocoext_v1.json",
+        "train_config_sha256": "a00e99c3d9218305ed263cfaa7bbef015d5edd8dc98c353f90c6a2ec73aa1d2e",
+        "training_command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_b_cocoext_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_cocoext_v1.json",
+          "0"
+        ],
+        "eval_command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py",
+          "YOLOX_COCO_EXT24_CLEAN",
+          "dev"
+        ]
+      }
+    },
+    "training_order": [
+      "YOLOX_MOT17CH_TRAIN32_CLEAN",
+      "YOLOX_COCO_EXT24_CLEAN"
+    ],
+    "checkpoint_audit": {
+      "arm_coco_ext_clean": {
+        "status": "PASS",
+        "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+        "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+        "cls_head_policy": "six COCO 80-class classifier weight/bias tensors use fresh 1-class init"
+      },
+      "arm_mot17ch_clean": {
+        "official_repo": "https://github.com/ifzhang/ByteTrack",
+        "drive_id": "1P4mY0Yyd3PPTybgZkjMYhFri88nTmJX5",
+        "official_url": "https://drive.google.com/file/d/1P4mY0Yyd3PPTybgZkjMYhFri88nTmJX5/view",
+        "documented_datasets": [
+          "CrowdHuman",
+          "MOT17",
+          "Cityperson",
+          "ETHZ"
+        ],
+        "overlap_provenance": "upstream_documented_not_checkpoint_self_attested",
+        "download_log": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/mot17_gdown.log",
+        "status": "PASS",
+        "path": "/media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar",
+        "sha256": "e3945f3523fde1e107708aacd64dab0670c34e371d136e54587cac7a50d3cfba",
+        "bytes": 792835731,
+        "documented_dancetrack_frames": 0,
+        "strict_load": true,
+        "skipped_tensors": 0
+      }
+    },
+    "eval_wall_seconds_reserved_per_arm": 1200,
+    "cpu_scoring_seconds_reserved": 600,
+    "train_setup_seconds_reserved_per_arm": 180,
+    "training_environment": {
+      "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+      "executable": "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "torch_cuda": "12.4",
+      "packages": {
+        "Cython": "3.0.11",
+        "ImageIO": "2.38.0",
+        "Jinja2": "3.1.6",
+        "Markdown": "3.10.3",
+        "MarkupSafe": "3.0.3",
+        "PyYAML": "6.0.2",
+        "Werkzeug": "3.1.9",
+        "absl-py": "2.5.1",
+        "autocommand": "2.2.2",
+        "backports.tarfile": "1.2.0",
+        "contourpy": "1.3.2",
+        "cycler": "0.12.1",
+        "cython_bbox": "0.1.5",
+        "exceptiongroup": "1.3.1",
+        "filelock": "4.1.0",
+        "filterpy": "1.4.5",
+        "fonttools": "4.65.0",
+        "fsspec": "2026.9.0",
+        "grpcio": "1.85.1",
+        "h5py": "3.12.1",
+        "importlib_metadata": "8.7.1",
+        "iniconfig": "2.3.1",
+        "jaraco.context": "6.1.0",
+        "jaraco.functools": "4.4.0",
+        "jaraco.text": "4.0.0",
+        "kiwisolver": "1.5.1",
+        "lap": "0.5.12",
+        "lazy-loader": "0.6",
+        "loguru": "0.7.3",
+        "matplotlib": "3.10.9",
+        "more-itertools": "10.8.0",
+        "motmetrics": "1.4.0",
+        "mpmath": "1.3.0",
+        "networkx": "3.4.2",
+        "ninja": "1.11.1.3",
+        "numpy": "1.26.4",
+        "nvidia-cublas-cu12": "12.4.5.8",
+        "nvidia-cuda-cupti-cu12": "12.4.127",
+        "nvidia-cuda-nvrtc-cu12": "12.4.127",
+        "nvidia-cuda-runtime-cu12": "12.4.127",
+        "nvidia-cudnn-cu12": "9.1.0.70",
+        "nvidia-cufft-cu12": "11.2.1.3",
+        "nvidia-curand-cu12": "10.3.5.147",
+        "nvidia-cusolver-cu12": "11.6.1.9",
+        "nvidia-cusparse-cu12": "12.3.1.170",
+        "nvidia-cusparselt-cu12": "0.6.2",
+        "nvidia-nccl-cu12": "2.21.5",
+        "nvidia-nvjitlink-cu12": "12.4.127",
+        "nvidia-nvtx-cu12": "12.4.127",
+        "opencv-python-headless": "4.10.0.84",
+        "packaging": "26.3",
+        "pandas": "2.2.3",
+        "pillow": "12.3.0",
+        "pip": "26.2.2",
+        "platformdirs": "4.4.0",
+        "pluggy": "1.7.0",
+        "protobuf": "7.36.2",
+        "pycocotools": "2.0.10",
+        "pyparsing": "3.3.3",
+        "pytest": "8.3.5",
+        "python-dateutil": "3.0.0",
+        "pytz": "2026.6",
+        "scikit-image": "0.24.0",
+        "scipy": "1.13.1",
+        "setuptools": "84.2.1",
+        "six": "1.17.0",
+        "sympy": "1.13.1",
+        "tabulate": "0.9.0",
+        "tensorboard": "2.18.0",
+        "tensorboard-data-server": "0.7.2",
+        "thop": "0.1.1-2209072238",
+        "tifffile": "2025.5.10",
+        "tomli": "2.4.0",
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "tqdm": "4.67.1",
+        "triton": "3.2.0",
+        "typing_extensions": "4.16.0",
+        "tzdata": "2026.6",
+        "wheel": "0.46.3",
+        "xmltodict": "0.14.2",
+        "zipp": "3.23.0"
+      }
+    },
+    "cuda_allocator": "expandable_segments:True",
+    "scoring_environment": {
+      "python": "3.12.2 | packaged by Anaconda, Inc. | (main, Feb 27 2024, 17:35:02) [GCC 11.2.0]",
+      "packages": {
+        "Brotli": "1.0.9",
+        "GitPython": "3.2.1",
+        "Jinja2": "3.1.3",
+        "MarkupSafe": "2.1.3",
+        "PySocks": "1.7.1",
+        "PyYAML": "6.0.1",
+        "accelerate": "0.31.0",
+        "anyio": "4.16.0",
+        "certifi": "2024.2.2",
+        "charset-normalizer": "2.0.4",
+        "click": "8.5.1",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "docker-pycreds": "0.4.0",
+        "einops": "0.8.0",
+        "filelock": "3.13.1",
+        "fonttools": "4.68.0",
+        "fsspec": "2026.9.0",
+        "gitdb": "4.0.12",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.16.2",
+        "httpx2": "2.16.2",
+        "huggingface_hub": "2.4.0",
+        "idna": "3.4",
+        "kiwisolver": "1.5.1",
+        "matplotlib": "3.9.4",
+        "mkl-fft": "1.3.8",
+        "mkl-random": "1.2.4",
+        "mkl-service": "2.4.0",
+        "mpmath": "1.3.0",
+        "networkx": "3.1",
+        "numpy": "1.26.4",
+        "opencv-python-headless": "4.10.0.84",
+        "packaging": "26.3",
+        "pandas": "2.2.3",
+        "pillow": "10.2.0",
+        "pip": "24.0",
+        "platformdirs": "4.14.8",
+        "protobuf": "5.29.6",
+        "psutil": "7.2.2",
+        "pyparsing": "3.3.3",
+        "python-dateutil": "4.0.0",
+        "pytz": "2026.6",
+        "requests": "2.31.0",
+        "safetensors": "0.8.0",
+        "scipy": "1.14.1",
+        "sentry-sdk": "2.75.0",
+        "setproctitle": "1.3.8",
+        "setuptools": "68.2.2",
+        "six": "1.17.0",
+        "smmap": "5.0.3",
+        "sympy": "1.12",
+        "torch": "2.2.2",
+        "torchaudio": "2.2.2",
+        "torchvision": "0.17.2",
+        "tqdm": "4.70.1",
+        "triton": "2.2.0",
+        "truststore": "0.10.5",
+        "typing_extensions": "4.9.0",
+        "tzdata": "2026.6",
+        "urllib3": "2.1.0",
+        "wandb": "0.18.7",
+        "wheel": "0.41.2"
+      }
+    },
+    "scoring_python": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "trackeval_repo_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "trackeval_tree": "4655811a2121c481a6cefca39a0459d87be914e1",
+    "gate_resolution": {
+      "absolute_thresholds_checked_jointly": [
+        0.3,
+        0.6
+      ],
+      "per_sequence_wins_vs_s17_at": 0.3,
+      "selected_optional_cache_arm": "only jointly passing threshold; choose highest DetA, then crowd DetA and condition name"
+    }
+  },
+  "training": {
+    "YOLOX_MOT17CH_TRAIN32_CLEAN": {
+      "run_id": "s21_b_mot17ch_v1",
+      "steps_per_rank": 22832,
+      "rank_records": [
+        {
+          "status": "COMPLETED",
+          "rank": 0,
+          "steps": 22832,
+          "train_seconds": 7798.528454719984,
+          "peak_mib": 16725.5517578125,
+          "peak_reserved_mib": 16790.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank0.jsonl",
+          "sha256": "f0abd95f940ca4dcccfd6db486055d6e9378cc704756117808fdc3db58510d85"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 1,
+          "steps": 22832,
+          "train_seconds": 7798.53278025199,
+          "peak_mib": 16718.578125,
+          "peak_reserved_mib": 16786.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank1.jsonl",
+          "sha256": "86fbe17117fe792fd31af514f1572224f084d8abb7fe640ff551bbc7d9a30d0e"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 2,
+          "steps": 22832,
+          "train_seconds": 7798.534930488968,
+          "peak_mib": 16725.552734375,
+          "peak_reserved_mib": 16786.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank2.jsonl",
+          "sha256": "17251deb5f174d0e037deb0928b410efe4607ce3e99469302ae79bbb3ce3630f"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 3,
+          "steps": 22832,
+          "train_seconds": 7798.540428427979,
+          "peak_mib": 16739.49267578125,
+          "peak_reserved_mib": 16808.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank3.jsonl",
+          "sha256": "d163ec5cb626b1f69e1cab56aaf07516ad28f1afd4d16f94a8d759f60b586418"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 4,
+          "steps": 22832,
+          "train_seconds": 7798.532375878014,
+          "peak_mib": 16718.58203125,
+          "peak_reserved_mib": 16768.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank4.jsonl",
+          "sha256": "dc8fa91151c833ba5c8df29e74bf55c52b93151f23ccc714d38e594fe6bbe2b7"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 5,
+          "steps": 22832,
+          "train_seconds": 7798.51894499996,
+          "peak_mib": 16728.9814453125,
+          "peak_reserved_mib": 16788.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/rank5.jsonl",
+          "sha256": "6c43a43873eed483580c0cc2e08687cfd900de7f7a5566c731eedf90b919f338"
+        }
+      ],
+      "seconds": 7798.540428427979,
+      "max_allocated_mib": 16739.49267578125,
+      "max_reserved_mib": 16808.0,
+      "checkpoint": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_mot17ch_v1/final.pth",
+      "checkpoint_sha256": "fdc735fba6197cb301dc626d3c3e67a00d5cb72fc2bf5daeb86950fe099f94b4",
+      "checkpoint_reload_max_abs_difference": 0.0,
+      "epochs": 16,
+      "primary_image_exposures": 547968,
+      "trainable_params": 98995378
+    },
+    "YOLOX_COCO_EXT24_CLEAN": {
+      "run_id": "s21_b_cocoext_v1",
+      "steps_per_rank": 34248,
+      "rank_records": [
+        {
+          "status": "COMPLETED",
+          "rank": 0,
+          "steps": 34248,
+          "train_seconds": 11700.450686088006,
+          "peak_mib": 16725.5517578125,
+          "peak_reserved_mib": 16790.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank0.jsonl",
+          "sha256": "db53a9b0dfc2cf8faa8c3c73a86184868043bca8491060b1cd5129abe8172a59"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 1,
+          "steps": 34248,
+          "train_seconds": 11700.445482094947,
+          "peak_mib": 16760.75634765625,
+          "peak_reserved_mib": 16810.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank1.jsonl",
+          "sha256": "13a27a1decd4b9400997280aadba2f89fb50adb7762867b6c830a373b6ae872f"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 2,
+          "steps": 34248,
+          "train_seconds": 11700.401003760053,
+          "peak_mib": 16725.552734375,
+          "peak_reserved_mib": 16790.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank2.jsonl",
+          "sha256": "369ceb85b00f4e783409685a9b4ca3c1e17d159c397436560f7b8039a6b4d344"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 3,
+          "steps": 34248,
+          "train_seconds": 11700.40893359104,
+          "peak_mib": 16743.26611328125,
+          "peak_reserved_mib": 16788.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank3.jsonl",
+          "sha256": "e387709022a52a6658f99a5aa4e28b95f1b30fb3f9207c4cb39efe0e4bad2d0e"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 4,
+          "steps": 34248,
+          "train_seconds": 11700.403266179026,
+          "peak_mib": 16718.58203125,
+          "peak_reserved_mib": 16790.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank4.jsonl",
+          "sha256": "bc3b0634c7863ea44bff719635d3b15e01842eb8feed45ce1290a4594252848f"
+        },
+        {
+          "status": "COMPLETED",
+          "rank": 5,
+          "steps": 34248,
+          "train_seconds": 11700.447122999001,
+          "peak_mib": 16728.9814453125,
+          "peak_reserved_mib": 16788.0,
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/rank5.jsonl",
+          "sha256": "0ae20a5918f257ea49146c59728af91eaa90c1a0eb05db809b68102f30fc452b"
+        }
+      ],
+      "seconds": 11700.450686088006,
+      "max_allocated_mib": 16760.75634765625,
+      "max_reserved_mib": 16810.0,
+      "checkpoint": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_b_cocoext_v1/final.pth",
+      "checkpoint_sha256": "9453d19f96226080b84cd95e755d8dd4da3a70b9260673659ac9bd6c8a2b4a68",
+      "checkpoint_reload_max_abs_difference": 0.0,
+      "epochs": 24,
+      "primary_image_exposures": 821952,
+      "trainable_params": 98995378
+    }
+  },
+  "evaluations": {
+    "YOLOX_MOT17CH_TRAIN32_CLEAN": {
+      "status": "COMPLETED",
+      "run_id": "s21_c_mot17ch_dev8_v1",
+      "condition": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+      "scope": "dev",
+      "checkpoint_sha256": "fdc735fba6197cb301dc626d3c3e67a00d5cb72fc2bf5daeb86950fe099f94b4",
+      "gt_read_by_inference": false,
+      "precision": "fp32",
+      "input_size": [
+        800,
+        1440
+      ],
+      "cache_conf": 0.1,
+      "nms_iou": 0.7,
+      "trainable_parameters": 98995378,
+      "started_at": "2026-12-07T17:16:29.826061+08:00",
+      "ended_at": "2026-12-07T17:28:20.961030+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0012.csv",
+          "sha256": "b9e4e10a7f941f805f6d1d9b9fc7f6076b5b48b9d4c5174fc1aee337d1ab9cf6",
+          "frames": 1203,
+          "boxes": 12513,
+          "empty_frames": 0,
+          "detector_seconds": 31.573699213098735,
+          "wall_seconds": 113.65683265798725
+        },
+        "dancetrack0020": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0020.csv",
+          "sha256": "1fe58e5a7a4017c2e67fa38db7d9f40381e9c3a9eaf412d3f8fb012abce2cba0",
+          "frames": 583,
+          "boxes": 20573,
+          "empty_frames": 0,
+          "detector_seconds": 15.145671235921327,
+          "wall_seconds": 55.60156287800055
+        },
+        "dancetrack0024": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0024.csv",
+          "sha256": "d34edb688fe058f275a8227b585a0a9623cf03297cff48230a5ce0203b484ad2",
+          "frames": 763,
+          "boxes": 4533,
+          "empty_frames": 0,
+          "detector_seconds": 19.813737102027517,
+          "wall_seconds": 68.74964025401277
+        },
+        "dancetrack0033": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0033.csv",
+          "sha256": "09e84d81bb45c0626c4326e97cd4d122dc85c94a6173a535a8251bc5c8cbb046",
+          "frames": 803,
+          "boxes": 6023,
+          "empty_frames": 0,
+          "detector_seconds": 20.854133972141426,
+          "wall_seconds": 76.05223823402775
+        },
+        "dancetrack0037": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0037.csv",
+          "sha256": "3b157793634aa170f2da4d92a3a55039ba6ffebfe3202d28e0c2cc71671e69a0",
+          "frames": 1203,
+          "boxes": 8397,
+          "empty_frames": 0,
+          "detector_seconds": 31.2275532563217,
+          "wall_seconds": 115.58243050199235
+        },
+        "dancetrack0044": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0044.csv",
+          "sha256": "74ec5541d3ccc723e794be6a1f1bdf221b395d74d3456f6fa760d8d9b43c9cf5",
+          "frames": 1203,
+          "boxes": 14612,
+          "empty_frames": 0,
+          "detector_seconds": 31.232657977729104,
+          "wall_seconds": 114.87623396795243
+        },
+        "dancetrack0053": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0053.csv",
+          "sha256": "9031f26611e7bdc8ca12bc6c4a59bf82b1be3f5dede618b155f9d8c6246ffcfe",
+          "frames": 1204,
+          "boxes": 6013,
+          "empty_frames": 0,
+          "detector_seconds": 31.2611083384254,
+          "wall_seconds": 108.45614504197147
+        },
+        "dancetrack0086": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_dev8_v1/cache/dancetrack0086.csv",
+          "sha256": "f75c6dcd607f95ee66a469c15524ad021b20c89a5f6e591490048fb358774a27",
+          "frames": 603,
+          "boxes": 9575,
+          "empty_frames": 0,
+          "detector_seconds": 15.662353730935138,
+          "wall_seconds": 58.15954849199625
+        }
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN": {
+      "status": "COMPLETED",
+      "run_id": "s21_c_cocoext_dev8_v1",
+      "condition": "YOLOX_COCO_EXT24_CLEAN",
+      "scope": "dev",
+      "checkpoint_sha256": "9453d19f96226080b84cd95e755d8dd4da3a70b9260673659ac9bd6c8a2b4a68",
+      "gt_read_by_inference": false,
+      "precision": "fp32",
+      "input_size": [
+        800,
+        1440
+      ],
+      "cache_conf": 0.1,
+      "nms_iou": 0.7,
+      "trainable_parameters": 98995378,
+      "started_at": "2026-12-07T17:28:29.793980+08:00",
+      "ended_at": "2026-12-07T17:40:28.731624+08:00",
+      "sequences": {
+        "dancetrack0012": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0012.csv",
+          "sha256": "05b997c13cdafcf6f4373e355ab3fd489746abf6c7944f843c14dab4ffff6992",
+          "frames": 1203,
+          "boxes": 12479,
+          "empty_frames": 0,
+          "detector_seconds": 31.585520866326988,
+          "wall_seconds": 113.55041621398414
+        },
+        "dancetrack0020": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0020.csv",
+          "sha256": "fc68ae406162fb599313c922e1ab047af18cb6b3c3b34cca72a28d3de76b4f99",
+          "frames": 583,
+          "boxes": 20285,
+          "empty_frames": 0,
+          "detector_seconds": 15.163451165368315,
+          "wall_seconds": 55.60285298404051
+        },
+        "dancetrack0024": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0024.csv",
+          "sha256": "2c08e0a92fa9970c74c60f4bd21d5f53c24c3798806f5b09621ba16d531b2a90",
+          "frames": 763,
+          "boxes": 4524,
+          "empty_frames": 0,
+          "detector_seconds": 19.821950390120037,
+          "wall_seconds": 69.17210154299391
+        },
+        "dancetrack0033": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0033.csv",
+          "sha256": "923c4cb8ccdea3da478bc4cad413c569f9d0d395857b40321f9b9b859f08d5f9",
+          "frames": 803,
+          "boxes": 6077,
+          "empty_frames": 0,
+          "detector_seconds": 20.871058396529406,
+          "wall_seconds": 76.05720817297697
+        },
+        "dancetrack0037": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0037.csv",
+          "sha256": "0e5b2079a291577f1a0b4b8b89ae7d4f4aa3c7fc3222c6ce145337a60ce47dbc",
+          "frames": 1203,
+          "boxes": 8458,
+          "empty_frames": 0,
+          "detector_seconds": 31.285820182121824,
+          "wall_seconds": 117.0278614720446
+        },
+        "dancetrack0044": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0044.csv",
+          "sha256": "20df44b86de2673728bc9259ced0609d37e024c4ecf7bcb83acb5eb621b5ed72",
+          "frames": 1203,
+          "boxes": 15389,
+          "empty_frames": 0,
+          "detector_seconds": 31.26950687880162,
+          "wall_seconds": 117.37478376197396
+        },
+        "dancetrack0053": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0053.csv",
+          "sha256": "748dcabbb384e6d2751d398b947ee892fbb9d077f13e7715a2776dc2e2818cb9",
+          "frames": 1204,
+          "boxes": 6041,
+          "empty_frames": 0,
+          "detector_seconds": 31.274683445808478,
+          "wall_seconds": 111.16990425204858
+        },
+        "dancetrack0086": {
+          "path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_cocoext_dev8_v1/cache/dancetrack0086.csv",
+          "sha256": "59dbcb155fb94b68449fe62992c55466598242b0db07b779d77556a45f0e42ba",
+          "frames": 603,
+          "boxes": 14779,
+          "empty_frames": 0,
+          "detector_seconds": 15.663416369294282,
+          "wall_seconds": 58.98216956597753
+        }
+      }
+    }
+  },
+  "gate": {
+    "decision": "FOUNDATION_GATE_MET",
+    "best_condition": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+    "best_threshold": 0.3,
+    "checks": {
+      "YOLOX_MOT17CH_TRAIN32_CLEAN": {
+        "wins_vs_s17_at_030": 7,
+        "thresholds": {
+          "0.30": {
+            "deta": 76.49307862708443,
+            "crowd_deta": 69.97379413560817,
+            "absolute_pair_pass": true,
+            "eligible": true
+          },
+          "0.45": {
+            "deta": 76.43896137413225,
+            "crowd_deta": 69.83801506851849,
+            "absolute_pair_pass": true,
+            "eligible": false
+          },
+          "0.60": {
+            "deta": 75.71062547595876,
+            "crowd_deta": 68.66466203018238,
+            "absolute_pair_pass": true,
+            "eligible": true
+          }
+        },
+        "passed": true
+      },
+      "YOLOX_COCO_EXT24_CLEAN": {
+        "wins_vs_s17_at_030": 7,
+        "thresholds": {
+          "0.30": {
+            "deta": 75.26132040902188,
+            "crowd_deta": 68.16700504798638,
+            "absolute_pair_pass": true,
+            "eligible": true
+          },
+          "0.45": {
+            "deta": 75.38133443970429,
+            "crowd_deta": 68.1074198531477,
+            "absolute_pair_pass": true,
+            "eligible": false
+          },
+          "0.60": {
+            "deta": 74.74219046140972,
+            "crowd_deta": 66.9390618801117,
+            "absolute_pair_pass": false,
+            "eligible": false
+          }
+        },
+        "passed": true
+      }
+    },
+    "selection": "absolute metrics must jointly pass at .30 or .60; nominal .30 sequence wins vs S17",
+    "requires_pivot": false
+  },
+  "tracker_policies": [
+    {
+      "name": "OCSORT_060_NOBYTE",
+      "det_thresh": 0.6,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "inertia": 0.2,
+      "use_byte": false
+    },
+    {
+      "name": "OCSORT_060_USEBYTE",
+      "det_thresh": 0.6,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "inertia": 0.2,
+      "use_byte": true
+    },
+    {
+      "name": "OCSORT_045_NOBYTE",
+      "det_thresh": 0.45,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "inertia": 0.2,
+      "use_byte": false
+    }
+  ],
+  "checkpoint_selection": "final epoch EMA, no dev8 selection within arms",
+  "baseline_scope": "one trained seed and reused motion_dev8; no tracker training",
+  "comparability": "same nominal thresholds for S20 and S17 comparisons; scores/recipes are not calibration matched",
+  "terminal": {
+    "status": "COMPLETED",
+    "stop_stage": "E",
+    "ended_at": "2026-12-07T18:40:12.486153+08:00",
+    "wall_hours": 6.961801723241806,
+    "gpu_hours": 34.03162867648362,
+    "attempts": [
+      {
+        "run_id": "s21_a_p1_probe100_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_a_p1_probe100_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_a_p1_probe100_v1.json",
+          "100"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T11:46:00.755204+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21.py": "13e7f7e035a7a3c512bc5f1ad35fecd70cb1b1cd793bd20ca37bbe60df4a54ad"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T11:47:03.277187+08:00",
+        "elapsed_seconds": 62.521981431986205,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_a_p1_smoke10_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_a_p1_smoke10_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_a_p1_smoke10_v1.json",
+          "10"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T11:45:34.322831+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21.py": "13e7f7e035a7a3c512bc5f1ad35fecd70cb1b1cd793bd20ca37bbe60df4a54ad"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T11:46:00.746852+08:00",
+        "elapsed_seconds": 26.424041254038457,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_b_cocoext_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_b_cocoext_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_cocoext_v1.json",
+          "0"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T14:00:59.009009+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21.py": "13e7f7e035a7a3c512bc5f1ad35fecd70cb1b1cd793bd20ca37bbe60df4a54ad"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T17:16:20.337430+08:00",
+        "elapsed_seconds": 11721.32843640697,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_b_mot17ch_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node=6",
+          "/home/imc/yzy/MOT/scripts/run_s21.py",
+          "train",
+          "s21_b_mot17ch_v1",
+          "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/configs/s21_b_mot17ch_v1.json",
+          "0"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T11:50:34.622521+08:00",
+        "physical_gpus": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21.py": "13e7f7e035a7a3c512bc5f1ad35fecd70cb1b1cd793bd20ca37bbe60df4a54ad"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T14:00:55.852531+08:00",
+        "elapsed_seconds": 7821.230017048016,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_c_cocoext_dev8_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py",
+          "YOLOX_COCO_EXT24_CLEAN",
+          "dev"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T17:28:23.767748+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py": "ff59a20a6688d82e1a873387baded4e28649761b89cfad66f956a6b40a1071b7"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T17:40:32.544102+08:00",
+        "elapsed_seconds": 728.7763293969911,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_c_mot17ch_dev8_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py",
+          "YOLOX_MOT17CH_TRAIN32_CLEAN",
+          "dev"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T17:16:24.045143+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py": "ff59a20a6688d82e1a873387baded4e28649761b89cfad66f956a6b40a1071b7"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T17:28:23.747546+08:00",
+        "elapsed_seconds": 719.7024195819977,
+        "exit_code": 0
+      },
+      {
+        "run_id": "s21_c_mot17ch_train32_v1",
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py",
+          "YOLOX_MOT17CH_TRAIN32_CLEAN",
+          "train"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "started_at": "2026-12-07T17:45:36.126765+08:00",
+        "physical_gpus": [
+          1
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "source_hashes": {
+          "/home/imc/yzy/MOT/scripts/run_s21_eval.py": "ff59a20a6688d82e1a873387baded4e28649761b89cfad66f956a6b40a1071b7"
+        },
+        "status": "COMPLETED",
+        "reason": null,
+        "ended_at": "2026-12-07T18:40:12.484367+08:00",
+        "elapsed_seconds": 3276.3576295159874,
+        "exit_code": 0
+      }
+    ],
+    "reason": null,
+    "storage": {
+      "bytes_used": 1866572326,
+      "bytes_free": 1385882869760
+    }
+  },
+  "optional_train_cache": {
+    "condition": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+    "projected_seconds": 4250.7424859073635,
+    "target_wall_remaining_seconds": 14213.887373209,
+    "target_gpu_remaining_seconds": 96762.49439417495,
+    "status": "COMPLETED",
+    "run_id": "s21_c_mot17ch_train32_v1",
+    "summary_path": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_train32_v1/summary.json"
+  },
+  "handoff_review": {
+    "integrity_status": "pass",
+    "numeric_decision": "FOUNDATION_GATE_MET",
+    "foundation_readiness_supported": "yes",
+    "claim_scope": "one seed on reused dev8",
+    "detector_selected": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+    "optional_cache_verified": {
+      "sequences": 32,
+      "frames": 34231,
+      "detection_records": 269354,
+      "empty_frames": 0
+    },
+    "guard_pairs_checked": 7,
+    "audit": "EXPERIMENT_AUDIT.json",
+    "claim_review": "CLAIMS_FROM_RESULTS.md",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "reviewer_model": "gpt-6.2-sol",
+    "reviewer_reasoning": "ultra"
+  }
+}

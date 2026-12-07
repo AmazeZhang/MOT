@@ -1,6 +1,6 @@
 # S21：路线一第 2 轮收官冲刺——洁净 `YOLOX-X` 底座强化与 `OC-SORT + Byte` 标定
 
-> 当前执行状态为 **`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`**（仅提交任务与冻结协议，S21 运行脚本由服务器端基于 S20 已验证源码实现并锁入 `runtime_lock.json`）。
+> 当前状态为 **`COMPLETED`**。[交接](LATEST.md) · [权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 > 冻结协议：[s21_clean_yolox_foundation_v2_20261207.yaml](../../manifests/protocols/s21_clean_yolox_foundation_v2_20261207.yaml)。
 > 前置依据：[S20 权威报告](../../reports/baselines/s20_clean_yolox_foundation_20261207/README.md) · [S20 学习曲线](../../reports/baselines/s20_clean_yolox_foundation_20261207/learning_curves.csv) · [S20 错因诊断](../../reports/baselines/s20_clean_yolox_foundation_20261207/diagnostics.json) · [S17 报告](../../reports/baselines/s17_clean_detr_foundation_20261203/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

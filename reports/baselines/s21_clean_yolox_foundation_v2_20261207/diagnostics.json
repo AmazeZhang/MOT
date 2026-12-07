@@ -1,0 +1,893 @@
+{
+  "foundation": {
+    "decision": "FOUNDATION_GATE_MET",
+    "best_condition": "YOLOX_MOT17CH_TRAIN32_CLEAN",
+    "best_threshold": 0.3,
+    "checks": {
+      "YOLOX_MOT17CH_TRAIN32_CLEAN": {
+        "wins_vs_s17_at_030": 7,
+        "thresholds": {
+          "0.30": {
+            "deta": 76.49307862708443,
+            "crowd_deta": 69.97379413560817,
+            "absolute_pair_pass": true,
+            "eligible": true
+          },
+          "0.45": {
+            "deta": 76.43896137413225,
+            "crowd_deta": 69.83801506851849,
+            "absolute_pair_pass": true,
+            "eligible": false
+          },
+          "0.60": {
+            "deta": 75.71062547595876,
+            "crowd_deta": 68.66466203018238,
+            "absolute_pair_pass": true,
+            "eligible": true
+          }
+        },
+        "passed": true
+      },
+      "YOLOX_COCO_EXT24_CLEAN": {
+        "wins_vs_s17_at_030": 7,
+        "thresholds": {
+          "0.30": {
+            "deta": 75.26132040902188,
+            "crowd_deta": 68.16700504798638,
+            "absolute_pair_pass": true,
+            "eligible": true
+          },
+          "0.45": {
+            "deta": 75.38133443970429,
+            "crowd_deta": 68.1074198531477,
+            "absolute_pair_pass": true,
+            "eligible": false
+          },
+          "0.60": {
+            "deta": 74.74219046140972,
+            "crowd_deta": 66.9390618801117,
+            "absolute_pair_pass": false,
+            "eligible": false
+          }
+        },
+        "passed": true
+      }
+    },
+    "selection": "absolute metrics must jointly pass at .30 or .60; nominal .30 sequence wins vs S17",
+    "requires_pivot": false
+  },
+  "clear": {
+    "conditions": {
+      "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_060_NOBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 161,
+            "after_gap": 149,
+            "newborn_after_gap": 23,
+            "high_overlap": 128,
+            "both": 17,
+            "reacquisitions": 245
+          },
+          "dancetrack0020": {
+            "idsw": 278,
+            "after_gap": 250,
+            "newborn_after_gap": 40,
+            "high_overlap": 212,
+            "both": 28,
+            "reacquisitions": 540
+          },
+          "dancetrack0024": {
+            "idsw": 13,
+            "after_gap": 13,
+            "newborn_after_gap": 3,
+            "high_overlap": 10,
+            "both": 2,
+            "reacquisitions": 26
+          },
+          "dancetrack0033": {
+            "idsw": 108,
+            "after_gap": 80,
+            "newborn_after_gap": 6,
+            "high_overlap": 82,
+            "both": 3,
+            "reacquisitions": 129
+          },
+          "dancetrack0037": {
+            "idsw": 54,
+            "after_gap": 42,
+            "newborn_after_gap": 10,
+            "high_overlap": 44,
+            "both": 6,
+            "reacquisitions": 91
+          },
+          "dancetrack0044": {
+            "idsw": 253,
+            "after_gap": 235,
+            "newborn_after_gap": 62,
+            "high_overlap": 118,
+            "both": 16,
+            "reacquisitions": 587
+          },
+          "dancetrack0053": {
+            "idsw": 25,
+            "after_gap": 21,
+            "newborn_after_gap": 5,
+            "high_overlap": 20,
+            "both": 2,
+            "reacquisitions": 74
+          },
+          "dancetrack0086": {
+            "idsw": 76,
+            "after_gap": 66,
+            "newborn_after_gap": 12,
+            "high_overlap": 70,
+            "both": 10,
+            "reacquisitions": 155
+          }
+        },
+        "combined": {
+          "idsw": 968,
+          "after_gap": 856,
+          "newborn_after_gap": 161,
+          "high_overlap": 684,
+          "both": 84,
+          "reacquisitions": 1847
+        },
+        "crowd_three": {
+          "idsw": 692,
+          "after_gap": 634,
+          "newborn_after_gap": 125,
+          "high_overlap": 458,
+          "both": 61,
+          "reacquisitions": 1372
+        }
+      },
+      "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_060_USEBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 187,
+            "after_gap": 163,
+            "newborn_after_gap": 16,
+            "high_overlap": 150,
+            "both": 11,
+            "reacquisitions": 263
+          },
+          "dancetrack0020": {
+            "idsw": 322,
+            "after_gap": 245,
+            "newborn_after_gap": 23,
+            "high_overlap": 251,
+            "both": 16,
+            "reacquisitions": 505
+          },
+          "dancetrack0024": {
+            "idsw": 8,
+            "after_gap": 5,
+            "newborn_after_gap": 1,
+            "high_overlap": 6,
+            "both": 1,
+            "reacquisitions": 22
+          },
+          "dancetrack0033": {
+            "idsw": 97,
+            "after_gap": 61,
+            "newborn_after_gap": 5,
+            "high_overlap": 77,
+            "both": 2,
+            "reacquisitions": 114
+          },
+          "dancetrack0037": {
+            "idsw": 49,
+            "after_gap": 37,
+            "newborn_after_gap": 6,
+            "high_overlap": 41,
+            "both": 4,
+            "reacquisitions": 91
+          },
+          "dancetrack0044": {
+            "idsw": 350,
+            "after_gap": 283,
+            "newborn_after_gap": 48,
+            "high_overlap": 178,
+            "both": 14,
+            "reacquisitions": 626
+          },
+          "dancetrack0053": {
+            "idsw": 21,
+            "after_gap": 12,
+            "newborn_after_gap": 3,
+            "high_overlap": 18,
+            "both": 2,
+            "reacquisitions": 54
+          },
+          "dancetrack0086": {
+            "idsw": 93,
+            "after_gap": 77,
+            "newborn_after_gap": 7,
+            "high_overlap": 84,
+            "both": 6,
+            "reacquisitions": 149
+          }
+        },
+        "combined": {
+          "idsw": 1127,
+          "after_gap": 883,
+          "newborn_after_gap": 109,
+          "high_overlap": 805,
+          "both": 56,
+          "reacquisitions": 1824
+        },
+        "crowd_three": {
+          "idsw": 859,
+          "after_gap": 691,
+          "newborn_after_gap": 87,
+          "high_overlap": 579,
+          "both": 41,
+          "reacquisitions": 1394
+        }
+      },
+      "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_045_NOBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 169,
+            "after_gap": 155,
+            "newborn_after_gap": 20,
+            "high_overlap": 131,
+            "both": 13,
+            "reacquisitions": 250
+          },
+          "dancetrack0020": {
+            "idsw": 305,
+            "after_gap": 265,
+            "newborn_after_gap": 39,
+            "high_overlap": 240,
+            "both": 28,
+            "reacquisitions": 529
+          },
+          "dancetrack0024": {
+            "idsw": 15,
+            "after_gap": 13,
+            "newborn_after_gap": 5,
+            "high_overlap": 11,
+            "both": 3,
+            "reacquisitions": 27
+          },
+          "dancetrack0033": {
+            "idsw": 105,
+            "after_gap": 72,
+            "newborn_after_gap": 6,
+            "high_overlap": 84,
+            "both": 3,
+            "reacquisitions": 131
+          },
+          "dancetrack0037": {
+            "idsw": 55,
+            "after_gap": 45,
+            "newborn_after_gap": 8,
+            "high_overlap": 45,
+            "both": 5,
+            "reacquisitions": 95
+          },
+          "dancetrack0044": {
+            "idsw": 294,
+            "after_gap": 270,
+            "newborn_after_gap": 64,
+            "high_overlap": 131,
+            "both": 22,
+            "reacquisitions": 636
+          },
+          "dancetrack0053": {
+            "idsw": 20,
+            "after_gap": 16,
+            "newborn_after_gap": 6,
+            "high_overlap": 16,
+            "both": 4,
+            "reacquisitions": 66
+          },
+          "dancetrack0086": {
+            "idsw": 81,
+            "after_gap": 68,
+            "newborn_after_gap": 9,
+            "high_overlap": 73,
+            "both": 7,
+            "reacquisitions": 152
+          }
+        },
+        "combined": {
+          "idsw": 1044,
+          "after_gap": 904,
+          "newborn_after_gap": 157,
+          "high_overlap": 731,
+          "both": 85,
+          "reacquisitions": 1886
+        },
+        "crowd_three": {
+          "idsw": 768,
+          "after_gap": 690,
+          "newborn_after_gap": 123,
+          "high_overlap": 502,
+          "both": 63,
+          "reacquisitions": 1415
+        }
+      },
+      "YOLOX_COCO_EXT24_CLEAN__OCSORT_060_NOBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 153,
+            "after_gap": 146,
+            "newborn_after_gap": 20,
+            "high_overlap": 122,
+            "both": 16,
+            "reacquisitions": 256
+          },
+          "dancetrack0020": {
+            "idsw": 284,
+            "after_gap": 254,
+            "newborn_after_gap": 56,
+            "high_overlap": 208,
+            "both": 35,
+            "reacquisitions": 560
+          },
+          "dancetrack0024": {
+            "idsw": 12,
+            "after_gap": 10,
+            "newborn_after_gap": 4,
+            "high_overlap": 10,
+            "both": 3,
+            "reacquisitions": 23
+          },
+          "dancetrack0033": {
+            "idsw": 112,
+            "after_gap": 84,
+            "newborn_after_gap": 9,
+            "high_overlap": 94,
+            "both": 5,
+            "reacquisitions": 137
+          },
+          "dancetrack0037": {
+            "idsw": 65,
+            "after_gap": 51,
+            "newborn_after_gap": 8,
+            "high_overlap": 52,
+            "both": 6,
+            "reacquisitions": 96
+          },
+          "dancetrack0044": {
+            "idsw": 284,
+            "after_gap": 262,
+            "newborn_after_gap": 75,
+            "high_overlap": 133,
+            "both": 26,
+            "reacquisitions": 624
+          },
+          "dancetrack0053": {
+            "idsw": 19,
+            "after_gap": 17,
+            "newborn_after_gap": 6,
+            "high_overlap": 11,
+            "both": 1,
+            "reacquisitions": 69
+          },
+          "dancetrack0086": {
+            "idsw": 79,
+            "after_gap": 68,
+            "newborn_after_gap": 7,
+            "high_overlap": 68,
+            "both": 4,
+            "reacquisitions": 150
+          }
+        },
+        "combined": {
+          "idsw": 1008,
+          "after_gap": 892,
+          "newborn_after_gap": 185,
+          "high_overlap": 698,
+          "both": 96,
+          "reacquisitions": 1915
+        },
+        "crowd_three": {
+          "idsw": 721,
+          "after_gap": 662,
+          "newborn_after_gap": 151,
+          "high_overlap": 463,
+          "both": 77,
+          "reacquisitions": 1440
+        }
+      },
+      "YOLOX_COCO_EXT24_CLEAN__OCSORT_060_USEBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 172,
+            "after_gap": 149,
+            "newborn_after_gap": 14,
+            "high_overlap": 136,
+            "both": 8,
+            "reacquisitions": 252
+          },
+          "dancetrack0020": {
+            "idsw": 405,
+            "after_gap": 301,
+            "newborn_after_gap": 38,
+            "high_overlap": 304,
+            "both": 23,
+            "reacquisitions": 578
+          },
+          "dancetrack0024": {
+            "idsw": 14,
+            "after_gap": 11,
+            "newborn_after_gap": 4,
+            "high_overlap": 7,
+            "both": 2,
+            "reacquisitions": 26
+          },
+          "dancetrack0033": {
+            "idsw": 101,
+            "after_gap": 62,
+            "newborn_after_gap": 6,
+            "high_overlap": 89,
+            "both": 4,
+            "reacquisitions": 126
+          },
+          "dancetrack0037": {
+            "idsw": 59,
+            "after_gap": 39,
+            "newborn_after_gap": 5,
+            "high_overlap": 50,
+            "both": 4,
+            "reacquisitions": 89
+          },
+          "dancetrack0044": {
+            "idsw": 401,
+            "after_gap": 314,
+            "newborn_after_gap": 59,
+            "high_overlap": 199,
+            "both": 15,
+            "reacquisitions": 662
+          },
+          "dancetrack0053": {
+            "idsw": 18,
+            "after_gap": 11,
+            "newborn_after_gap": 1,
+            "high_overlap": 12,
+            "both": 1,
+            "reacquisitions": 49
+          },
+          "dancetrack0086": {
+            "idsw": 85,
+            "after_gap": 64,
+            "newborn_after_gap": 8,
+            "high_overlap": 75,
+            "both": 6,
+            "reacquisitions": 138
+          }
+        },
+        "combined": {
+          "idsw": 1255,
+          "after_gap": 951,
+          "newborn_after_gap": 135,
+          "high_overlap": 872,
+          "both": 63,
+          "reacquisitions": 1920
+        },
+        "crowd_three": {
+          "idsw": 978,
+          "after_gap": 764,
+          "newborn_after_gap": 111,
+          "high_overlap": 639,
+          "both": 46,
+          "reacquisitions": 1492
+        }
+      },
+      "YOLOX_COCO_EXT24_CLEAN__OCSORT_045_NOBYTE": {
+        "per_sequence": {
+          "dancetrack0012": {
+            "idsw": 163,
+            "after_gap": 151,
+            "newborn_after_gap": 19,
+            "high_overlap": 136,
+            "both": 15,
+            "reacquisitions": 257
+          },
+          "dancetrack0020": {
+            "idsw": 336,
+            "after_gap": 294,
+            "newborn_after_gap": 53,
+            "high_overlap": 246,
+            "both": 30,
+            "reacquisitions": 587
+          },
+          "dancetrack0024": {
+            "idsw": 11,
+            "after_gap": 9,
+            "newborn_after_gap": 4,
+            "high_overlap": 7,
+            "both": 2,
+            "reacquisitions": 23
+          },
+          "dancetrack0033": {
+            "idsw": 103,
+            "after_gap": 71,
+            "newborn_after_gap": 8,
+            "high_overlap": 85,
+            "both": 4,
+            "reacquisitions": 134
+          },
+          "dancetrack0037": {
+            "idsw": 58,
+            "after_gap": 42,
+            "newborn_after_gap": 6,
+            "high_overlap": 47,
+            "both": 4,
+            "reacquisitions": 91
+          },
+          "dancetrack0044": {
+            "idsw": 347,
+            "after_gap": 309,
+            "newborn_after_gap": 66,
+            "high_overlap": 162,
+            "both": 28,
+            "reacquisitions": 669
+          },
+          "dancetrack0053": {
+            "idsw": 26,
+            "after_gap": 20,
+            "newborn_after_gap": 9,
+            "high_overlap": 17,
+            "both": 4,
+            "reacquisitions": 65
+          },
+          "dancetrack0086": {
+            "idsw": 88,
+            "after_gap": 77,
+            "newborn_after_gap": 10,
+            "high_overlap": 78,
+            "both": 7,
+            "reacquisitions": 156
+          }
+        },
+        "combined": {
+          "idsw": 1132,
+          "after_gap": 973,
+          "newborn_after_gap": 175,
+          "high_overlap": 778,
+          "both": 94,
+          "reacquisitions": 1982
+        },
+        "crowd_three": {
+          "idsw": 846,
+          "after_gap": 754,
+          "newborn_after_gap": 138,
+          "high_overlap": 544,
+          "both": 73,
+          "reacquisitions": 1513
+        }
+      }
+    },
+    "event_presence_comparison": {
+      "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_060_USEBYTE": {
+        "base_only": 582,
+        "alternative_only": 741,
+        "both": 386
+      },
+      "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_045_NOBYTE": {
+        "base_only": 487,
+        "alternative_only": 563,
+        "both": 481
+      },
+      "YOLOX_COCO_EXT24_CLEAN__OCSORT_060_USEBYTE": {
+        "base_only": 586,
+        "alternative_only": 833,
+        "both": 422
+      },
+      "YOLOX_COCO_EXT24_CLEAN__OCSORT_045_NOBYTE": {
+        "base_only": 503,
+        "alternative_only": 627,
+        "both": 505
+      }
+    },
+    "definitions": {
+      "newborn_after_gap": "IDSW after >=1 unmatched frame to an output ID first seen on the switch frame",
+      "high_overlap": "IDSW with another visible GT box at IoU >=0.30",
+      "both": "intersection; categories overlap",
+      "units": "event counts; all fields describe outcomes of independent rollouts",
+      "gt_boundary": "offline TrackEval/CLEAR after GT-free cache and tracker replay"
+    }
+  },
+  "detector_strata": {
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__DET_0.30": {
+      "crowd_three": {
+        "DetA": 69.97379413560817,
+        "DetRe": 77.72327018411535,
+        "DetPr": 81.49958997964859,
+        "LocA": 86.88790076657345,
+        "TP": 41040,
+        "FP": 3396,
+        "FN": 5555,
+        "ms_per_frame": 26.079634803194768,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.48070504790859,
+        "DetRe": 91.13619202061703,
+        "DetPr": 92.66430453250283,
+        "LocA": 93.18177605930128,
+        "TP": 33165,
+        "FP": 770,
+        "FN": 1339,
+        "ms_per_frame": 25.965665734233212,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__DET_0.45": {
+      "crowd_three": {
+        "DetA": 69.83801506851849,
+        "DetRe": 76.1960002936815,
+        "DetPr": 83.24976296801316,
+        "LocA": 87.11808700310556,
+        "TP": 40152,
+        "FP": 2495,
+        "FN": 6443,
+        "ms_per_frame": 26.079634803194768,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.38024785016712,
+        "DetRe": 90.65005465557701,
+        "DetPr": 93.09728490678889,
+        "LocA": 93.26932932201186,
+        "TP": 32969,
+        "FP": 628,
+        "FN": 1535,
+        "ms_per_frame": 25.965665734233212,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__DET_0.60": {
+      "crowd_three": {
+        "DetA": 68.66466203018238,
+        "DetRe": 73.65043720132427,
+        "DetPr": 85.04937000964817,
+        "LocA": 87.49259459344965,
+        "TP": 38722,
+        "FP": 1628,
+        "FN": 7873,
+        "ms_per_frame": 26.079634803194768,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.07914918347409,
+        "DetRe": 89.99139635186447,
+        "DetPr": 93.50346671907526,
+        "LocA": 93.38066075977525,
+        "TP": 32686,
+        "FP": 522,
+        "FN": 1818,
+        "ms_per_frame": 25.965665734233212,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__DET_0.30": {
+      "crowd_three": {
+        "DetA": 68.16700504798638,
+        "DetRe": 76.34589264267369,
+        "DetPr": 80.28293534329063,
+        "LocA": 86.50283719363966,
+        "TP": 40491,
+        "FP": 3819,
+        "FN": 6104,
+        "ms_per_frame": 26.101866480594488,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.16199540464503,
+        "DetRe": 91.21001990217911,
+        "DetPr": 92.21221083088925,
+        "LocA": 93.17385742538853,
+        "TP": 33203,
+        "FP": 926,
+        "FN": 1301,
+        "ms_per_frame": 25.98709108039205,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__DET_0.45": {
+      "crowd_three": {
+        "DetA": 68.1074198531477,
+        "DetRe": 74.70758620061373,
+        "DetPr": 82.29508996009827,
+        "LocA": 86.75085745359722,
+        "TP": 39580,
+        "FP": 2719,
+        "FN": 7015,
+        "ms_per_frame": 26.101866480594488,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.35523680009341,
+        "DetRe": 90.77925368359215,
+        "DetPr": 92.91469737103111,
+        "LocA": 93.24318233289218,
+        "TP": 33025,
+        "FP": 686,
+        "FN": 1479,
+        "ms_per_frame": 25.98709108039205,
+        "trainable_params": 98995378
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__DET_0.60": {
+      "crowd_three": {
+        "DetA": 66.9390618801117,
+        "DetRe": 72.07086823488537,
+        "DetPr": 84.28013756086952,
+        "LocA": 87.16822235207809,
+        "TP": 38077,
+        "FP": 1768,
+        "FN": 8518,
+        "ms_per_frame": 26.101866480594488,
+        "trainable_params": 98995378
+      },
+      "other_five": {
+        "DetA": 86.24404213930431,
+        "DetRe": 90.11190125816746,
+        "DetPr": 93.54979678204185,
+        "LocA": 93.35322285953322,
+        "TP": 32745,
+        "FP": 491,
+        "FN": 1759,
+        "ms_per_frame": 25.98709108039205,
+        "trainable_params": 98995378
+      }
+    }
+  },
+  "tracking_strata": {
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_060_NOBYTE": {
+      "crowd_three": {
+        "HOTA": 34.442511200904846,
+        "DetA": 62.268948554992676,
+        "AssA": 19.239667057991028,
+        "IDF1": 34.97004553079319,
+        "MOTA": 73.57227170297243,
+        "IDSW": 692,
+        "FP": 946,
+        "FN": 10676,
+        "Frag": 1372
+      },
+      "other_five": {
+        "HOTA": 50.03994107246399,
+        "DetA": 80.7503879070282,
+        "AssA": 31.03727102279663,
+        "IDF1": 47.08847088470885,
+        "MOTA": 90.02434500347786,
+        "IDSW": 276,
+        "FP": 412,
+        "FN": 2754,
+        "Frag": 475
+      }
+    },
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_060_USEBYTE": {
+      "crowd_three": {
+        "HOTA": 36.54555380344391,
+        "DetA": 65.68675637245178,
+        "AssA": 20.59151381254196,
+        "IDF1": 36.55052970152275,
+        "MOTA": 77.2915548878635,
+        "IDSW": 859,
+        "FP": 2725,
+        "FN": 6997,
+        "Frag": 1394
+      },
+      "other_five": {
+        "HOTA": 51.17632746696472,
+        "DetA": 82.81006217002869,
+        "AssA": 31.664198637008667,
+        "IDF1": 48.472955826374346,
+        "MOTA": 91.86181312311616,
+        "IDSW": 268,
+        "FP": 655,
+        "FN": 1885,
+        "Frag": 430
+      }
+    },
+    "YOLOX_MOT17CH_TRAIN32_CLEAN__OCSORT_045_NOBYTE": {
+      "crowd_three": {
+        "HOTA": 36.30146086215973,
+        "DetA": 64.47964906692505,
+        "AssA": 20.626254379749298,
+        "IDF1": 36.588076990580944,
+        "MOTA": 75.85363236398756,
+        "IDSW": 768,
+        "FP": 1379,
+        "FN": 9104,
+        "Frag": 1415
+      },
+      "other_five": {
+        "HOTA": 49.33326244354248,
+        "DetA": 82.13717341423035,
+        "AssA": 29.664358496665955,
+        "IDF1": 46.351240593100364,
+        "MOTA": 90.72861117551588,
+        "IDSW": 276,
+        "FP": 510,
+        "FN": 2413,
+        "Frag": 471
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__OCSORT_060_NOBYTE": {
+      "crowd_three": {
+        "HOTA": 33.929839730262756,
+        "DetA": 60.84446907043457,
+        "AssA": 19.122116267681122,
+        "IDF1": 34.20352912738699,
+        "MOTA": 71.9948492327503,
+        "IDSW": 721,
+        "FP": 939,
+        "FN": 11389,
+        "Frag": 1440
+      },
+      "other_five": {
+        "HOTA": 51.97742581367493,
+        "DetA": 81.80031776428223,
+        "AssA": 33.05492401123047,
+        "IDF1": 51.1565849636459,
+        "MOTA": 90.38952005564572,
+        "IDSW": 287,
+        "FP": 363,
+        "FN": 2666,
+        "Frag": 475
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__OCSORT_060_USEBYTE": {
+      "crowd_three": {
+        "HOTA": 36.07199192047119,
+        "DetA": 63.499194383621216,
+        "AssA": 20.76251059770584,
+        "IDF1": 36.764872136929924,
+        "MOTA": 75.44371713703187,
+        "IDSW": 978,
+        "FP": 2864,
+        "FN": 7600,
+        "Frag": 1492
+      },
+      "other_five": {
+        "HOTA": 52.488815784454346,
+        "DetA": 82.7158510684967,
+        "AssA": 33.344873785972595,
+        "IDF1": 52.44597640196208,
+        "MOTA": 91.90238812891259,
+        "IDSW": 277,
+        "FP": 698,
+        "FN": 1819,
+        "Frag": 428
+      }
+    },
+    "YOLOX_COCO_EXT24_CLEAN__OCSORT_045_NOBYTE": {
+      "crowd_three": {
+        "HOTA": 34.46214199066162,
+        "DetA": 63.04923892021179,
+        "AssA": 19.044677913188934,
+        "IDF1": 33.98077716846512,
+        "MOTA": 74.27835604678613,
+        "IDSW": 846,
+        "FP": 1372,
+        "FN": 9767,
+        "Frag": 1513
+      },
+      "other_five": {
+        "HOTA": 51.152294874191284,
+        "DetA": 81.90579414367676,
+        "AssA": 31.984448432922363,
+        "IDF1": 50.769780530657215,
+        "MOTA": 90.95757013679572,
+        "IDSW": 286,
+        "FP": 494,
+        "FN": 2340,
+        "Frag": 469
+      }
+    }
+  },
+  "units": {
+    "closed_loop": "TrackEval points 0–100, counts in events or boxes",
+    "detection": "Framewise TrackEval HOTA family over 19 IoU thresholds; TP/FP/FN at IoU 0.50"
+  },
+  "native_oc_sort_note": "upstream None behavior retained; use_byte selects scores strictly between 0.10 and 0.60"
+}

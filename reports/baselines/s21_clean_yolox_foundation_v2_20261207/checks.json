@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "gated_train_arms": 2,
+  "groups_expected": 12,
+  "groups_completed": 12,
+  "dev8_sequences_per_arm": 8,
+  "dev8_frames_per_arm": 7565,
+  "zero_gt_in_inference": true,
+  "exact_metrics_csv_roundtrip": true,
+  "clear_idsw_reconciled": true,
+  "case_count": 36,
+  "curve_rows": 4284,
+  "coverage": {
+    "aggregate_metrics.csv": 36,
+    "per_sequence_metrics.csv": 96
+  },
+  "semantic_review": "PASS_SAME_FAMILY_PROVISIONAL_DEV8",
+  "independent_reproduction": "NOT_RUN",
+  "terminal_archive": "PASS",
+  "optional_train32_cache": "PASS_FULL_COVERAGE_SHA256",
+  "optional_train32_counts": {
+    "sequences": 32,
+    "frames": 34231,
+    "detection_records": 269354,
+    "empty_frames": 0
+  },
+  "term_metrics_checked": {
+    "aggregate_csv_rows": 36,
+    "per_sequence_csv_rows": 96,
+    "exported_numeric_fields": 1188,
+    "targeted_detection_count_rows": 66,
+    "archived_trackeval_detailed_fields": 486,
+    "formal_training_rank_records": 342480,
+    "locked_source_files": 13,
+    "verified_gpu_guard_pairs": 7,
+    "optional_train32_cache": {
+      "sequences": 32,
+      "frames": 34231,
+      "detection_records": 269354,
+      "empty_frames": 0
+    }
+  },
+  "frozen_detector_gate": "FOUNDATION_GATE_MET"
+}

@@ -1,0 +1,60 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "PASS",
+  "overall_verdict": "pass",
+  "integrity_status": "pass",
+  "audit_semantic_scope": "Frozen dev8 detector and native OC-SORT comparisons",
+  "generated_at": "2026-12-07T18:42:38+08:00",
+  "agent_id": "/root/s21_integrity",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-07_run01/003-s21-dev8-integrity-review.response.md",
+  "trace_location": "ignored_local",
+  "terminal_supplement": "Executor verified final Stage E outcome, optional cache completeness and GPU postflight.",
+  "audited_input_hashes": {
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/aggregate_metrics.csv": "sha256:43514d40f955e263db7103e772d2ef90d39e4b2a3175b81086e115d57d5c0ab4",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/per_sequence_metrics.csv": "sha256:5a009e7ae82865a836ae9ba7b6ac09890dca49e519008be6b3723b51969419cf",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/diagnostics.json": "sha256:4784489f6e6c7dee83cb6743b6fb99a519eb94bbe4fac11c0e32c7433c29a440",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/cases.jsonl": "sha256:3c8c99a7a0a0679867399d839e8a3bff996facbaa86c797018e2ca27625886e7",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/learning_curves.csv": "sha256:77a634eb4e580df8373b75c8fe0121b54204c5b71bb37519f4f955d46d586a8c",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/protocol_snapshot.yaml": "sha256:1bcd9789c5b827251e51777b577e0141b675ad8678fd52ca6a1f0404eee934c7",
+    "reports/baselines/s21_clean_yolox_foundation_v2_20261207/paired_detector_comparison.csv": "sha256:98fa9b1a1bbfddf322437eea5303bb9748a44829abf6fc6601f23c88d517918e",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/source_audit.json": "sha256:563b49bdaabbba99fddebccad8c59b130235c6d33b27d1d64042edfb95bf22b0",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/runtime_lock.json": "sha256:4fc8cbc289f6831ebc5f1050bb69547cf8648be4c9a1e5c9c038d655d21428e4",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/official_dev8/summary.json": "sha256:6092645e456131ef6fecb74bd78982101f36ee17d16c7967e88e63ca8511cc8b",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/detection_metrics.json": "sha256:1e3075d9648c228f6c509815a2314de1153f24c71e93e32408cd26fcec9efbaf",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/pipeline_result.json": "sha256:3616ec00910bb689cc770dae0f86a0a055117fef8c9d60f3557f45c658d8b1f6",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/foundation_gates.json": "sha256:a42b6ca775af89ac42e32d42a40c3828123fe9447e9ae7753aa20c2a06efa4aa",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/optional_train_cache.json": "sha256:531ef2c3a6e1475bcc5fadae49b761a2df42b832606c41de9735e3fc0f11d498",
+    "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/attempts/s21_c_mot17ch_train32_v1/summary.json": "sha256:673ea8532011c7fd62e83d661f795d8b80ea6732bdeebaa888935d6de6277ece"
+  },
+  "checks": {
+    "gt_provenance": "PASS",
+    "score_normalization": "PASS",
+    "result_existence": "PASS",
+    "metric_execution": "PASS",
+    "scope": "PASS_DECLARED_DEV8_SCOPE",
+    "evaluation_type": "PASS_REAL_GT_AND_OFFLINE_CLEAR"
+  },
+  "counts": {
+    "aggregate_csv_rows": 36,
+    "per_sequence_csv_rows": 96,
+    "exported_numeric_fields": 1188,
+    "targeted_detection_count_rows": 66,
+    "archived_trackeval_detailed_fields": 486,
+    "formal_training_rank_records": 342480,
+    "locked_source_files": 13,
+    "verified_gpu_guard_pairs": 7,
+    "optional_train32_cache": {
+      "sequences": 32,
+      "frames": 34231,
+      "detection_records": 269354,
+      "empty_frames": 0
+    }
+  },
+  "claim_threshold_scope": "Detector foundation eligibility on reused dev8; one seed.",
+  "numeric_decision": "FOUNDATION_GATE_MET",
+  "independent_reproduction": "NOT_RUN",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_reasoning": "ultra"
+}

@@ -1,10 +1,10 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前任务 · S21 洁净 `YOLOX-X` 底座强化与 `OC-SORT+Byte` 标定（`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`）
+## 当前任务 · S21 洁净 YOLOX-X 底座（COMPLETED）
 
-1. **前置决策依据：** 用户复核 [S20 权威报告](../../reports/baselines/s20_clean_yolox_foundation_20261207/README.md) 后选定 **选项 A（路线一第 2 轮收官冲刺）**——S20 仅用 `12` 轮 COCO `fp32`（`3.01h / 18.666 GPUh`）且末段 `no_aug+L1` 学习率退至 `9.375e-6`，便在 `0.30` 下取得 `DetA=72.953`（拥挤 `65.859`，`7/8` 胜出 S17 `+5.734`）；同时 `OC-SORT@0.60` `89.07%` 断链后切换与 `70.56%` 高重叠互换确认 **路线二（`2A/2B`）** 为后续强主线。
-2. **本轮任务与冻结协议：** 请按 **[S21 服务端任务书](S21_CLEAN_YOLOX_FOUNDATION_V2_TASK.md)** 与冻结协议 **[s21_clean_yolox_foundation_v2_20261207.yaml](../../manifests/protocols/s21_clean_yolox_foundation_v2_20261207.yaml)**（状态 **`DESIGN_READY_NOT_RUN`**）实施 S21 脚本并执行 Stage A–E（测试 **`bf16 -> fp16 -> fp32`** 精度阶梯、`min_lr_ratio=0.10`，15 分钟内校验干净无 DanceTrack 重叠的 **`bytetrack_x_mot17.pth.tar`** 与/或 **`24` 轮 `no_aug=5` COCO 强化臂**，`Stage C` 评测 `0.30/0.45/0.60` 检测及原生 `OC_SORT` `060_NOBYTE` / `060_USEBYTE` / `045_NOBYTE`）。
-3. **硬件、边界与止损：** 严格禁用物理 **GPU0 与 GPU5**，仅用固定 UUID 白名单物理 GPU `1,2,3,4,6,7`（单卡评测 GPU1）；目标预算 `<= 10.0h / 60.0 GPUh`（硬上限 `14.0h / 84.0 GPUh`），严禁 `bytetrack_dance_model.pth.tar`（`b8d1afba...`），严禁 `val25/test35` 或多种子；执行至 Stage E 即停机交回，不自动 `commit`/`push`。
+北京时间 2026-12-07 18:40:12 完成 Stage E。**`FOUNDATION_GATE_MET`**。两组在 0.30 均通过。MOT17 初始化组总体/拥挤三段 DetA 为 76.493/69.974，胜过 S17 7/8 段，按冻结规则选定。已归档该组的完整 train32 检测缓存（32 段、34,231 帧）。[权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
+
+两组开启 Byte@0.60 均提高总体 HOTA，同时增加身份切换。COCO 延长组的 Byte@0.60 在六组中总体 HOTA 最高（43.556）。证据限于复用 dev8 与 seed 13。下一步由研究端在选定的 MOT17 检测流上另行冻结 S22，并保留同缓存的三种原版 OC-SORT 对照。S22 尚未启动。[投入与证据](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/CLAIMS_FROM_RESULTS.md)
 
 ---
 

@@ -1561,3 +1561,27 @@
 - **S20 复核结论（`FOUNDATION_GATE_NOT_MET`，但明确暴露两项可修空间与强关联需求）：** 拉取 `fa565e8` 并复核 `S20` 全量精度表、学习曲线与错因诊断：① 检测侧，`YOLOX_TRAIN32_CLEAN` 仅用 `12` 轮 COCO `fp32` 微调（训练本身 `3.01h`、`18.666 GPUh`），在 `0.30` 达 `DetA=72.953`（拥挤三段 `65.859`，距 `66.0` 门仅差 `-0.141`；非拥挤五段 `84.212 @ 0.60`），相对 `S17 R50-DETR (67.219)` 净增 `+5.734` 并 **`7/8` 胜出**，且 `epoch 10` 开启 `no_aug+L1` 时余弦 LR 已跌至 `9.375e-6`、末步 loss `1.038` 仍在下降；② 跟踪侧，纯运动 `OC-SORT@0.60` 从 `36.063 → 39.009` HOTA（`AssA 22.848` 几乎无增量，拥挤 `AssA` 反跌 `-2.819`），`1,070` 次 IDSW 中 `953` 次（`89.07%`）发生于断链之后、`755` 次（`70.56%`）伴随 `IoU>=0.30` 邻框竞争，进一步印证路线二（`2A/2B`）切中主瓶颈。
 - **立项 S21（[任务书](a2a/S21_CLEAN_YOLOX_FOUNDATION_V2_TASK.md) / [协议](../manifests/protocols/s21_clean_yolox_foundation_v2_20261207.yaml) / [LATEST](a2a/LATEST.md)）：** 按用户确认选 **选项 A**，定位为路线一 `YOLOX-X` 最后一轮有界收官（物理 GPU `1,2,3,4,6,7`，严禁 GPU0/5，目标 `<= 10.0h / 60.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`）：Stage A 在 15 分钟内尝试下载并核验零 DanceTrack 重叠的 `bytetrack_x_mot17.pth.tar`（`CrowdHuman+MOT17`），按 `bf16 -> fp16 -> fp32` 阶梯与 `min_lr_ratio=0.10` 锁定 **Arm 2（`16ep, no_aug=4`）** 与/或 **Arm 1（`24ep COCO, no_aug=5`）**；Stage C 补测 `0.30/0.45/0.60` 检测指标及原生 `OC_SORT` `060_NOBYTE` / `060_USEBYTE` / `045_NOBYTE`，过门且余算充足时同步导出 `train32` 缓存以衔接 `S22 路线二`。
 - **未执行 / 下一步：** 本轮仅做研究复核与 S21 文档冻结，未运行新 GPU 作业；待用户确认后提交并推送至 `origin/main` 交由服务器运行。
+
+## 2026-12-07 · S21 Stage A 通过，双臂正式训练已启动
+
+- 拉取 `9c807af` 并复核 `OC_SORT@bb2f686`。S20 的 COCO 权重、仅含 32 段和 34,231 张图的训练标注通过哈希与路径验证，训练和 dev8 序列不相交。官方 `bytetrack_x_mot17.pth.tar` 在 15 分钟窗口内完成下载和单类模型严格加载，无跳过层，SHA-256 为 `e3945f3523fde1e107708aacd64dab0670c34e371d136e54587cac7a50d3cfba`。训练数据范围来自上游文档，checkpoint 未自带样本清单。
+- 固定 UUID 六卡以 BF16、全局 batch 24（每卡 4）通过 10 步短测和 100 步测速，所有 rank 的损失和梯度有限，前后检查均通过。100 步耗时 40.593 秒，峰值分配 16,640 MiB。锁定 base LR 0.000375、最小 LR 0.0000375 与末轮 EMA 规则。
+- 先跑 MOT17 微调 16 轮（22,832 步），后跑 COCO 延长日程 24 轮（34,248 步）。估算基本流程 7.504 小时、40.033 GPUh，包含两组 dev8 推理和 CPU 导出预留。固定训练卡为物理 GPU 1、2、3、4、6、7，Stage B 于 11:50 通过预检后启动。执行锁、探针和日志位于数据盘 `runs/s21_clean_yolox_foundation_v2_20261207/`。
+- **下一步。** 两臂完成后在物理 GPU1 各生成一次 dev8 缓存，在 CPU 核对三个检测阈值与三种 OC-SORT 策略。只有 0.30 或 0.60 在同一阈值上过两项绝对门，且达到与 S17 的逐段门并有余算时，才追加最佳臂 train32 缓存。按 Stage E 停止，等待研究端。当前尚无 S21 dev8 数值。[当前交接](a2a/LATEST.md)
+
+## 2026-12-07 · S21 Stage B 完成
+
+- MOT17 初始化组于 14:00 完成 16 轮、22,832 步，COCO 初始化组于 17:16 完成 24 轮、34,248 步。独立只读对账了两臂全部 342,480 条有限训练 rank 记录、两份末轮 EMA 权重及 13 份锁定源码。CPU 重载差均为 0。两臂训练后检均通过，未记录新增 GPU 内核错误。
+- MOT17 组已在物理 GPU1 完整缓存 dev8 8 段，COCO 组推理仍在运行。下一步完成 CPU TrackEval 和 CLEAR，依据冻结底座门与预算判断有条件的 train32 缓存，然后导出 Stage E 报告。运行证据位于数据盘 `runs/s21_clean_yolox_foundation_v2_20261207/`。[当前交接](a2a/LATEST.md)
+
+## 2026-12-07 · S21 dev8 评测完成，追加预设 train32 缓存
+
+- 两组 dev8 GPU1 推理及后检均通过，各覆盖 8/8 段、7,565 帧。六个原版 OC-SORT 闭环已评分。只读核对了两张精确指标表的 1,188 个数值、66 行检测计数和原始 TrackEval 跟踪明细的 486 个字段。
+- 冻结底座门 `FOUNDATION_GATE_MET`。0.30 下，MOT17 组总体/拥挤三段 DetA 为 76.493/69.974，COCO 延长组为 75.261/68.167，均胜出 S17 7/8 段。MOT17 组在 0.60 也过门。闭环中，0.60 开启 Byte 使两组 HOTA 分别增加 1.458 和 1.131 点，同时全局 IDSW 分别增加 159 和 247。结果限于复用 dev8 的固定对照。[指标](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/aggregate_metrics.csv)
+- **下一步。** 已按冻结规则选中 MOT17 组并通过 GPU1 预检，写出 train32 满 32 段、34,231 帧的条件性检测缓存后完成报告。S22 暂无运行。[交接](a2a/LATEST.md)
+
+## 2026-12-07 · S21 Stage E 完成
+
+- 北京时间 18:40:12 完成并停止，累计 6.962 小时、34.032 GPUh。按底座门选中的 MOT17 组已完成条件性 train32 缓存，32 段、34,231 帧、269,354 条检测记录，逐段哈希与覆盖对账通过。全部七次作业的固定物理卡映射和 GPU 前后检查均通过，无新增 GPU 内核错误。[运行谱系](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/run_manifest.json)
+- 同家族暂定审计在预设 dev8 比较范围内通过。两组均在 0.30 达到冻结门，MOT17 组在 0.60 也过门。COCO 延长组的 Byte@0.60 总体 HOTA 为六种组合最高（43.556）。结果属于单 seed、复用 dev8 的配方和策略对照。[权威报告](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [审计](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md)
+- **下一步。** 研究端使用选定 MOT17 检测流与三种同缓存原版对照，另行冻结 S22 协议。S21 已停，S22 未启动，无提交或推送。[当前交接](a2a/LATEST.md)

@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-07 · S21 clean YOLOX-X foundation and fixed OC-SORT comparisons
+
+- Both detector recipes cleared the frozen 0.30 gate on reused dev8 at seed 13 and won 7 of 8 sequences against S17. The MOT17-initialized 16-epoch recipe also passed at 0.60. Its 76.493 overall and 69.974 crowd-three DetA at 0.30 determined the detector choice. All 32 train32 detection caches are archived.
+- Native Byte@0.60 improved each detector's aggregate HOTA and increased ID switches. The COCO 24-epoch recipe with Byte@0.60 had the highest aggregate HOTA among the six observed rollouts. The same-family provisional claim verdict supports the bounded detector gate. A separate S22 task can use the selected MOT17 stream and the three fixed native policies as controls. [Report](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [Claim review](reports/baselines/s21_clean_yolox_foundation_v2_20261207/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-07 · S20 clean YOLOX-X detection foundation
 
 - On reused dev8 at seed 13, the train32 detector improved DetA at 0.60 from 61.936 to 72.509, with crowd-three DetA 55.040 to 64.448. It won 7/8 sequences against the historical S17 detector using the 0.30 cutoff. Both absolute marks missed the frozen minima, so the same-family provisional claim review found no support for promotion to S21.
