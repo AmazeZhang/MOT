@@ -1585,3 +1585,10 @@
 - 北京时间 18:40:12 完成并停止，累计 6.962 小时、34.032 GPUh。按底座门选中的 MOT17 组已完成条件性 train32 缓存，32 段、34,231 帧、269,354 条检测记录，逐段哈希与覆盖对账通过。全部七次作业的固定物理卡映射和 GPU 前后检查均通过，无新增 GPU 内核错误。[运行谱系](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/run_manifest.json)
 - 同家族暂定审计在预设 dev8 比较范围内通过。两组均在 0.30 达到冻结门，MOT17 组在 0.60 也过门。COCO 延长组的 Byte@0.60 总体 HOTA 为六种组合最高（43.556）。结果属于单 seed、复用 dev8 的配方和策略对照。[权威报告](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [审计](../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md)
 - **下一步。** 研究端使用选定 MOT17 检测流与三种同缓存原版对照，另行冻结 S22 协议。S21 已停，S22 未启动，无提交或推送。[当前交接](a2a/LATEST.md)
+
+
+## 2026-12-07 · S21 复核过门（`FOUNDATION_GATE_MET`）与 S22（方案 X 第 1 轮：`ViT-VDA`）立项
+
+- **S21 复核结论（`FOUNDATION_GATE_MET`，审计 `PASS`）：** 拉取 `1237037` 并复核 `S21` 完整导出：`bf16 (batch=24)` 在 6 卡（物理 GPU `1,2,3,4,6,7`，0 报错，总墙钟 `6.962h / 34.032 GPUh`）使双臂双双过门——主选 **`YOLOX_MOT17CH_TRAIN32_CLEAN`** 达 `DetA@0.30 = 76.493`（拥挤三段 `69.974`、`7/8` 胜 S17 `67.219`、`0020` 涨 `+15.71`、`0044` 涨 `+12.30`），且 `0.60` 也过门（`75.711 / 68.665`）；纯 COCO **`YOLOX_COCO_EXT24_CLEAN`** 在 `0.30` 亦达 `75.261 / 68.167`。已校验并归档 `MOT17CH` 组 `train32` 完整洁净缓存（`32` 段、`34,231` 帧、`269,354` 框、0 空帧）。同检测流零训练 `OCSORT_060_USEBYTE` 得 `43.168 HOTA / 25.915 AssA / 1,127 IDSW`（`newborn_after_gap` 降 `32.3%` 至 `109`，但 `805/1,127 = 71.4%` 伴随 `IoU>=0.30` 高交叠、`883/1,127 = 78.3%` 在缺口后）。
+- **汇总方案调研并立项 S22 方案 X（[任务书](a2a/S22_SCHEME_X_VIT_VDA_TASK.md) / [协议](../manifests/protocols/s22_scheme_x_vit_vda_20261207.yaml) / [调研](research/s22_arch_e2e_vit_dit_survey_20261207.md) / [LATEST](a2a/LATEST.md)）：** 在 `12-01` 调研并入方案 X/Y/Z 决策矩阵及 6 卡同步/异步调度规则，并按用户确认选 **方案 X**：在 `S21 MOT17CH` 洁净缓存上 6 卡异步抽取 `dinov2_vits14` `7×7` 空间 token（hub 受阻则回退 S21 冻结 FPN），随后 4 卡异步并发训练并公平评测 `B1a_VIT_STATIC_BYTE`、`B1_WHOLEBOX_VIT`（`±5%` 等参数强对照）、`B2_VDA_MASK_ONLY` 与 `X_OUR_FULL`（`VDA` 邻居交叉注意力可见掩码 + 中心偏移修正 + 软锚点时序关联），目标 `<= 10.0h / 50.0 GPUh`（硬上限 `14.0h / 75.0 GPUh`），硬门要求 `X_OUR_FULL` 相对最强 `B1` 净胜 `>= +1.5 HOTA / +2.0 AssA` 且 `>= 6/8` 胜出，同步保留 `CAMEL+2B/2A` 与方案 Y/Z 候补退路。
+- **未执行 / 下一步：** 本轮仅做研究调研、S21 复核与 S22 文档冻结，未启动新 GPU 作业；等待用户确认后提交推送并交由服务器实施运行 S22。

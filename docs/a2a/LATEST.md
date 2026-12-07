@@ -1,10 +1,18 @@
 # Latest Experiment Handoff (`a2a/LATEST`)
 
-## 当前任务 · S21 洁净 YOLOX-X 底座（COMPLETED）
+## 当前任务 · S22（方案 X 第 1 轮）：`ViT-VDA` 遮挡可见性解耦与时空关联协同（`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`）
+
+1. **前置决策依据：** 用户复核 [S21 权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)（`FOUNDATION_GATE_MET`，审计 `PASS`，`YOLOX_MOT17CH_TRAIN32_CLEAN` 达 `76.493 / 69.974`、`OCSORT_060_USEBYTE` 为 `43.168 HOTA / 25.915 AssA / 1,127 IDSW` 且 `71.4%` 切换伴随高交叠）后，正式选定 **方案 X** 启动论文级架构创新第 1 轮验证。
+2. **本轮任务与冻结协议：** 请按 **[S22 服务端任务书](S22_SCHEME_X_VIT_VDA_TASK.md)** 与冻结协议 **[s22_scheme_x_vit_vda_20261207.yaml](../../manifests/protocols/s22_scheme_x_vit_vda_20261207.yaml)**（状态 `DESIGN_READY_NOT_RUN`），直接复用 `S21 MOT17CH` 洁净 `train32`（34,231 帧 / 269,354 框）与 `dev8`（7,565 帧）检测缓存：在 Stage A 用 `6` 卡并发抽取 `dinov2_vits14`（7×7 patch token， hub 受阻则回退 S21 冻结 FPN）并完成 `1..200` 前缀因果验收与 `±5%` 等容量校验；Stage B 用允许卡异步并发训练并评测 **`B1a_VIT_STATIC_BYTE`、`B1_WHOLEBOX_VIT`（等参数强对照）、`B2_VDA_MASK_ONLY` 与 `X_OUR_FULL`**。
+3. **晋级门、硬件与停止线：** `X_OUR_FULL` 须相对最强 `B1` 净胜 `>= +1.5 HOTA` 与 `>= +2.0 AssA`（逐视频 `>= 6/8`）才进 `S23`（多种子/`val`/`test`/`SportsMOT`/`PersonPath22`）；严格禁用物理 **GPU0 与 GPU5**，仅用物理 GPU `1,2,3,4,6,7`（目标 `<= 10.0h / 50.0 GPUh`、硬上限 `14.0h / 75.0 GPUh`）；停在 Stage E 交回，禁止自动 `commit`/`push` 或接触 `val/test`。
+
+---
+
+## 前序阶段 · S21 洁净 YOLOX-X 底座（`FOUNDATION_GATE_MET` / 审计 `PASS`）
 
 北京时间 2026-12-07 18:40:12 完成 Stage E。**`FOUNDATION_GATE_MET`**。两组在 0.30 均通过。MOT17 初始化组总体/拥挤三段 DetA 为 76.493/69.974，胜过 S17 7/8 段，按冻结规则选定。已归档该组的完整 train32 检测缓存（32 段、34,231 帧）。[权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 
-两组开启 Byte@0.60 均提高总体 HOTA，同时增加身份切换。COCO 延长组的 Byte@0.60 在六组中总体 HOTA 最高（43.556）。证据限于复用 dev8 与 seed 13。下一步由研究端在选定的 MOT17 检测流上另行冻结 S22，并保留同缓存的三种原版 OC-SORT 对照。S22 尚未启动。[投入与证据](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/CLAIMS_FROM_RESULTS.md)
+两组开启 Byte@0.60 均提高总体 HOTA，同时增加身份切换。COCO 延长组的 Byte@0.60 在六组中总体 HOTA 最高（43.556）。证据限于复用 dev8 与 seed 13。研究端已基于选定的 MOT17 检测流冻结 **S22 方案 X**。[投入与证据](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/CLAIMS_FROM_RESULTS.md)
 
 ---
 
