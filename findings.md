@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-07 · S22b B2 passes the frozen development gate
+
+- With the same S21 detections and ImageNet-1K ViT-B/16 tokens, B2 reached 47.741 HOTA, 31.087 AssA and 46.427 IDF1 on reused `motion_dev8` at seed 13. Relative to B1 it gained 3.168 HOTA, 3.885 AssA and 4.513 IDF1, won 7/8 sequences and produced 76 fewer high-overlap switches. Relative to S21 B0 it gained 4.572 HOTA and added 189 total switches and 119 high-overlap switches. [Official metrics](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/aggregate_metrics.csv) · [Diagnostics](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/diagnostics.json)
+- B2 meets the local gate. Full X passes two of six clauses and trails B2 by 2.047 HOTA and 2.400 AssA. The claim review supports a seed-13 bundled-policy observation and leaves single-mechanism attribution and benchmark generalization open. Advance only B2 as a candidate to the research side for a separate S23 confirmation protocol with matched controls, a compatibility bridge to the historical thesis baseline and identity-switch harm gates. Stage E is closed, and S23 has not started. [Claim review](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-07 · S22 PAFPN fallback and Scheme X first-round gate
 
 - On reused dev8 at seed 13, full X scored 40.962 HOTA and 22.849 AssA. The strongest static control scored 44.453 and 27.288. Full X also missed the required gains against capacity-matched B1, so the same-family provisional claim review rejected S23 promotion.

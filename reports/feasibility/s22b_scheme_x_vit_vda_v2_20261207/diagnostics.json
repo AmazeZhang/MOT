@@ -1,0 +1,1105 @@
+{
+  "gate": {
+    "strongest_control": "B1_WHOLEBOX_VIT",
+    "qualifying_conditions": [
+      "B2_VDA_MASK_ONLY"
+    ],
+    "comparisons": {
+      "B2_VDA_MASK_ONLY": {
+        "checks": {
+          "hota": true,
+          "assa": true,
+          "hota_wins": true,
+          "deta": true,
+          "high_overlap_idsw": true,
+          "exceeds_b0_hota": true
+        },
+        "by_reference": {
+          "B0_OCSORT_USEBYTE": {
+            "deltas": {
+              "HOTA": 4.572349786758423,
+              "DetA": 1.3795435428619385,
+              "AssA": 5.172073841094971,
+              "IDF1": 4.719724299191,
+              "MOTA": 0.9950800873007069,
+              "IDSW": 189,
+              "FP": 1288,
+              "FN": -2284,
+              "Frag": 55
+            },
+            "hota_wins": 7,
+            "high_overlap_idsw_delta": 119
+          },
+          "B1a_VIT_STATIC_BYTE": {
+            "deltas": {
+              "HOTA": 5.3147464990615845,
+              "DetA": 0.5611598491668701,
+              "AssA": 6.292086839675903,
+              "IDF1": 3.642011025457357,
+              "MOTA": -0.26634113860836806,
+              "IDSW": -31,
+              "FP": 307,
+              "FN": -60,
+              "Frag": -12
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": -49
+          },
+          "B1_WHOLEBOX_VIT": {
+            "deltas": {
+              "HOTA": 3.167995810508728,
+              "DetA": 0.16373395919799805,
+              "AssA": 3.8850635290145874,
+              "IDF1": 4.512740299698429,
+              "MOTA": 0.14180199509242186,
+              "IDSW": -58,
+              "FP": -41,
+              "FN": -16,
+              "Frag": -16
+            },
+            "hota_wins": 7,
+            "high_overlap_idsw_delta": -76
+          },
+          "X_OUR_FULL": {
+            "deltas": {
+              "HOTA": 2.046579122543335,
+              "DetA": 0.4794180393218994,
+              "AssA": 2.3999273777008057,
+              "IDF1": 1.664439045460398,
+              "MOTA": 0.2688072602621361,
+              "IDSW": -128,
+              "FP": -116,
+              "FN": 26,
+              "Frag": -8
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": -99
+          }
+        }
+      },
+      "X_OUR_FULL": {
+        "checks": {
+          "hota": false,
+          "assa": false,
+          "hota_wins": false,
+          "deta": true,
+          "high_overlap_idsw": false,
+          "exceeds_b0_hota": true
+        },
+        "by_reference": {
+          "B0_OCSORT_USEBYTE": {
+            "deltas": {
+              "HOTA": 2.525770664215088,
+              "DetA": 0.9001255035400391,
+              "AssA": 2.772146463394165,
+              "IDF1": 3.0552852537306023,
+              "MOTA": 0.7262728270385708,
+              "IDSW": 317,
+              "FP": 1404,
+              "FN": -2310,
+              "Frag": 63
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": 218
+          },
+          "B1a_VIT_STATIC_BYTE": {
+            "deltas": {
+              "HOTA": 3.2681673765182495,
+              "DetA": 0.0817418098449707,
+              "AssA": 3.8921594619750977,
+              "IDF1": 1.9775719799969593,
+              "MOTA": -0.5351483988705041,
+              "IDSW": 97,
+              "FP": 423,
+              "FN": -86,
+              "Frag": -4
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": 50
+          },
+          "B1_WHOLEBOX_VIT": {
+            "deltas": {
+              "HOTA": 1.121416687965393,
+              "DetA": -0.31568408012390137,
+              "AssA": 1.4851361513137817,
+              "IDF1": 2.848301254238031,
+              "MOTA": -0.12700526516971422,
+              "IDSW": 70,
+              "FP": 75,
+              "FN": -42,
+              "Frag": -8
+            },
+            "hota_wins": 5,
+            "high_overlap_idsw_delta": 23
+          },
+          "B2_VDA_MASK_ONLY": {
+            "deltas": {
+              "HOTA": -2.046579122543335,
+              "DetA": -0.4794180393218994,
+              "AssA": -2.3999273777008057,
+              "IDF1": -1.664439045460398,
+              "MOTA": -0.2688072602621361,
+              "IDSW": 128,
+              "FP": 116,
+              "FN": -26,
+              "Frag": 8
+            },
+            "hota_wins": 2,
+            "high_overlap_idsw_delta": 99
+          }
+        }
+      }
+    },
+    "status": "PROMOTION_GATE_MET",
+    "s22_historical_deltas": {
+      "B1a_VIT_STATIC_BYTE": {
+        "HOTA": -2.0269304513931274,
+        "AssA": -2.4923771619796753,
+        "IDF1": -1.1539147455225134,
+        "DetA": 0.16678571701049805,
+        "IDSW": 15.0
+      },
+      "B1_WHOLEBOX_VIT": {
+        "HOTA": 4.372093081474304,
+        "AssA": 5.097433924674988,
+        "IDF1": 5.487439184318561,
+        "DetA": 0.03445744514465332,
+        "IDSW": -2742.0
+      },
+      "B2_VDA_MASK_ONLY": {
+        "HOTA": 4.4601887464523315,
+        "AssA": 5.65495491027832,
+        "IDF1": 8.867805908652954,
+        "DetA": -0.30930042266845703,
+        "IDSW": -1563.0
+      },
+      "X_OUR_FULL": {
+        "HOTA": 4.731780290603638,
+        "AssA": 5.8389246463775635,
+        "IDF1": 8.958802411730524,
+        "DetA": -0.5308032035827637,
+        "IDSW": -1571.0
+      }
+    },
+    "case_populations": {
+      "B2_VDA_MASK_ONLY": {
+        "reference_only": 674,
+        "candidate_only": 616,
+        "both": 700
+      },
+      "X_OUR_FULL": {
+        "candidate_only": 783,
+        "reference_only": 713,
+        "both": 661
+      }
+    },
+    "b0_clause": "strictly greater official combined HOTA than S21 B0"
+  },
+  "clear": {
+    "B1a_VIT_STATIC_BYTE": {
+      "per_sequence": {
+        "dancetrack0012": {
+          "idsw": 237,
+          "high_overlap": 202,
+          "after_gap": 117,
+          "newborn_after_gap": 13,
+          "both": 11,
+          "reacquisitions": 247
+        },
+        "dancetrack0020": {
+          "idsw": 335,
+          "high_overlap": 274,
+          "after_gap": 201,
+          "newborn_after_gap": 23,
+          "both": 18,
+          "reacquisitions": 525
+        },
+        "dancetrack0024": {
+          "idsw": 21,
+          "high_overlap": 16,
+          "after_gap": 8,
+          "newborn_after_gap": 0,
+          "both": 0,
+          "reacquisitions": 23
+        },
+        "dancetrack0033": {
+          "idsw": 115,
+          "high_overlap": 96,
+          "after_gap": 47,
+          "newborn_after_gap": 5,
+          "both": 3,
+          "reacquisitions": 118
+        },
+        "dancetrack0037": {
+          "idsw": 62,
+          "high_overlap": 54,
+          "after_gap": 28,
+          "newborn_after_gap": 2,
+          "both": 2,
+          "reacquisitions": 90
+        },
+        "dancetrack0044": {
+          "idsw": 452,
+          "high_overlap": 226,
+          "after_gap": 253,
+          "newborn_after_gap": 35,
+          "both": 6,
+          "reacquisitions": 669
+        },
+        "dancetrack0053": {
+          "idsw": 24,
+          "high_overlap": 19,
+          "after_gap": 7,
+          "newborn_after_gap": 1,
+          "both": 1,
+          "reacquisitions": 56
+        },
+        "dancetrack0086": {
+          "idsw": 101,
+          "high_overlap": 86,
+          "after_gap": 50,
+          "newborn_after_gap": 7,
+          "both": 7,
+          "reacquisitions": 163
+        }
+      },
+      "combined": {
+        "idsw": 1347,
+        "high_overlap": 973,
+        "after_gap": 711,
+        "newborn_after_gap": 86,
+        "both": 48,
+        "reacquisitions": 1891
+      }
+    },
+    "B1_WHOLEBOX_VIT": {
+      "per_sequence": {
+        "dancetrack0012": {
+          "idsw": 208,
+          "high_overlap": 178,
+          "after_gap": 119,
+          "newborn_after_gap": 20,
+          "both": 16,
+          "reacquisitions": 235
+        },
+        "dancetrack0020": {
+          "idsw": 372,
+          "high_overlap": 302,
+          "after_gap": 205,
+          "newborn_after_gap": 35,
+          "both": 26,
+          "reacquisitions": 537
+        },
+        "dancetrack0024": {
+          "idsw": 8,
+          "high_overlap": 7,
+          "after_gap": 5,
+          "newborn_after_gap": 1,
+          "both": 1,
+          "reacquisitions": 25
+        },
+        "dancetrack0033": {
+          "idsw": 130,
+          "high_overlap": 106,
+          "after_gap": 52,
+          "newborn_after_gap": 11,
+          "both": 8,
+          "reacquisitions": 117
+        },
+        "dancetrack0037": {
+          "idsw": 59,
+          "high_overlap": 49,
+          "after_gap": 27,
+          "newborn_after_gap": 8,
+          "both": 4,
+          "reacquisitions": 97
+        },
+        "dancetrack0044": {
+          "idsw": 476,
+          "high_overlap": 262,
+          "after_gap": 239,
+          "newborn_after_gap": 64,
+          "both": 23,
+          "reacquisitions": 663
+        },
+        "dancetrack0053": {
+          "idsw": 34,
+          "high_overlap": 24,
+          "after_gap": 17,
+          "newborn_after_gap": 9,
+          "both": 5,
+          "reacquisitions": 60
+        },
+        "dancetrack0086": {
+          "idsw": 87,
+          "high_overlap": 72,
+          "after_gap": 41,
+          "newborn_after_gap": 9,
+          "both": 8,
+          "reacquisitions": 161
+        }
+      },
+      "combined": {
+        "idsw": 1374,
+        "high_overlap": 1000,
+        "after_gap": 705,
+        "newborn_after_gap": 157,
+        "both": 91,
+        "reacquisitions": 1895
+      }
+    },
+    "B2_VDA_MASK_ONLY": {
+      "per_sequence": {
+        "dancetrack0012": {
+          "idsw": 201,
+          "high_overlap": 172,
+          "after_gap": 117,
+          "newborn_after_gap": 24,
+          "both": 20,
+          "reacquisitions": 243
+        },
+        "dancetrack0020": {
+          "idsw": 362,
+          "high_overlap": 285,
+          "after_gap": 204,
+          "newborn_after_gap": 40,
+          "both": 26,
+          "reacquisitions": 528
+        },
+        "dancetrack0024": {
+          "idsw": 9,
+          "high_overlap": 8,
+          "after_gap": 6,
+          "newborn_after_gap": 2,
+          "both": 2,
+          "reacquisitions": 21
+        },
+        "dancetrack0033": {
+          "idsw": 101,
+          "high_overlap": 84,
+          "after_gap": 47,
+          "newborn_after_gap": 13,
+          "both": 9,
+          "reacquisitions": 113
+        },
+        "dancetrack0037": {
+          "idsw": 60,
+          "high_overlap": 49,
+          "after_gap": 36,
+          "newborn_after_gap": 8,
+          "both": 5,
+          "reacquisitions": 90
+        },
+        "dancetrack0044": {
+          "idsw": 470,
+          "high_overlap": 235,
+          "after_gap": 252,
+          "newborn_after_gap": 71,
+          "both": 26,
+          "reacquisitions": 671
+        },
+        "dancetrack0053": {
+          "idsw": 35,
+          "high_overlap": 21,
+          "after_gap": 16,
+          "newborn_after_gap": 10,
+          "both": 4,
+          "reacquisitions": 58
+        },
+        "dancetrack0086": {
+          "idsw": 78,
+          "high_overlap": 70,
+          "after_gap": 44,
+          "newborn_after_gap": 9,
+          "both": 8,
+          "reacquisitions": 155
+        }
+      },
+      "combined": {
+        "idsw": 1316,
+        "high_overlap": 924,
+        "after_gap": 722,
+        "newborn_after_gap": 177,
+        "both": 100,
+        "reacquisitions": 1879
+      }
+    },
+    "X_OUR_FULL": {
+      "per_sequence": {
+        "dancetrack0012": {
+          "idsw": 189,
+          "high_overlap": 163,
+          "after_gap": 118,
+          "newborn_after_gap": 23,
+          "both": 18,
+          "reacquisitions": 231
+        },
+        "dancetrack0020": {
+          "idsw": 401,
+          "high_overlap": 325,
+          "after_gap": 220,
+          "newborn_after_gap": 36,
+          "both": 28,
+          "reacquisitions": 532
+        },
+        "dancetrack0024": {
+          "idsw": 8,
+          "high_overlap": 7,
+          "after_gap": 4,
+          "newborn_after_gap": 1,
+          "both": 1,
+          "reacquisitions": 22
+        },
+        "dancetrack0033": {
+          "idsw": 108,
+          "high_overlap": 93,
+          "after_gap": 52,
+          "newborn_after_gap": 14,
+          "both": 10,
+          "reacquisitions": 117
+        },
+        "dancetrack0037": {
+          "idsw": 61,
+          "high_overlap": 50,
+          "after_gap": 33,
+          "newborn_after_gap": 12,
+          "both": 9,
+          "reacquisitions": 89
+        },
+        "dancetrack0044": {
+          "idsw": 543,
+          "high_overlap": 278,
+          "after_gap": 268,
+          "newborn_after_gap": 59,
+          "both": 22,
+          "reacquisitions": 680
+        },
+        "dancetrack0053": {
+          "idsw": 41,
+          "high_overlap": 26,
+          "after_gap": 17,
+          "newborn_after_gap": 7,
+          "both": 2,
+          "reacquisitions": 58
+        },
+        "dancetrack0086": {
+          "idsw": 93,
+          "high_overlap": 81,
+          "after_gap": 46,
+          "newborn_after_gap": 6,
+          "both": 5,
+          "reacquisitions": 158
+        }
+      },
+      "combined": {
+        "idsw": 1444,
+        "high_overlap": 1023,
+        "after_gap": 758,
+        "newborn_after_gap": 158,
+        "both": 95,
+        "reacquisitions": 1887
+      }
+    },
+    "B0_OCSORT_USEBYTE": {
+      "per_sequence": {
+        "dancetrack0012": {
+          "idsw": 187,
+          "after_gap": 163,
+          "newborn_after_gap": 16,
+          "high_overlap": 150,
+          "both": 11,
+          "reacquisitions": 263
+        },
+        "dancetrack0020": {
+          "idsw": 322,
+          "after_gap": 245,
+          "newborn_after_gap": 23,
+          "high_overlap": 251,
+          "both": 16,
+          "reacquisitions": 505
+        },
+        "dancetrack0024": {
+          "idsw": 8,
+          "after_gap": 5,
+          "newborn_after_gap": 1,
+          "high_overlap": 6,
+          "both": 1,
+          "reacquisitions": 22
+        },
+        "dancetrack0033": {
+          "idsw": 97,
+          "after_gap": 61,
+          "newborn_after_gap": 5,
+          "high_overlap": 77,
+          "both": 2,
+          "reacquisitions": 114
+        },
+        "dancetrack0037": {
+          "idsw": 49,
+          "after_gap": 37,
+          "newborn_after_gap": 6,
+          "high_overlap": 41,
+          "both": 4,
+          "reacquisitions": 91
+        },
+        "dancetrack0044": {
+          "idsw": 350,
+          "after_gap": 283,
+          "newborn_after_gap": 48,
+          "high_overlap": 178,
+          "both": 14,
+          "reacquisitions": 626
+        },
+        "dancetrack0053": {
+          "idsw": 21,
+          "after_gap": 12,
+          "newborn_after_gap": 3,
+          "high_overlap": 18,
+          "both": 2,
+          "reacquisitions": 54
+        },
+        "dancetrack0086": {
+          "idsw": 93,
+          "after_gap": 77,
+          "newborn_after_gap": 7,
+          "high_overlap": 84,
+          "both": 6,
+          "reacquisitions": 149
+        }
+      },
+      "combined": {
+        "idsw": 1127,
+        "after_gap": 883,
+        "newborn_after_gap": 109,
+        "high_overlap": 805,
+        "both": 56,
+        "reacquisitions": 1824
+      },
+      "crowd_three": {
+        "idsw": 859,
+        "after_gap": 691,
+        "newborn_after_gap": 87,
+        "high_overlap": 579,
+        "both": 41,
+        "reacquisitions": 1394
+      }
+    }
+  },
+  "visibility_proxy": {
+    "definition": "offline GT IoU>=0.50 match, higher y2 boxes as occluder proxy, 10 equal-width bins",
+    "scope": "development proxy, no direct measured visibility or calibration-based selection",
+    "conditions": {
+      "B1a_VIT_STATIC_BYTE": {
+        "tokens": 3702342,
+        "mean_prediction": 1.0,
+        "mean_proxy": 0.6959397592118718,
+        "brier": 0.30406024078812816,
+        "ece": 0.30406024078812816,
+        "bins": [
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 3702342,
+            "prediction_sum": 3702342.0,
+            "proxy_sum": 2576607.0,
+            "squared_error_sum": 1125735.0
+          }
+        ]
+      },
+      "B1_WHOLEBOX_VIT": {
+        "tokens": 3702342,
+        "mean_prediction": 1.0,
+        "mean_proxy": 0.6959397592118718,
+        "brier": 0.30406024078812816,
+        "ece": 0.30406024078812816,
+        "bins": [
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 0,
+            "prediction_sum": 0.0,
+            "proxy_sum": 0.0,
+            "squared_error_sum": 0.0
+          },
+          {
+            "count": 3702342,
+            "prediction_sum": 3702342.0,
+            "proxy_sum": 2576607.0,
+            "squared_error_sum": 1125735.0
+          }
+        ]
+      },
+      "B2_VDA_MASK_ONLY": {
+        "tokens": 3702342,
+        "mean_prediction": 0.6435878854480509,
+        "mean_proxy": 0.6959397592118718,
+        "brier": 0.09382838108378057,
+        "ece": 0.052351873763820986,
+        "bins": [
+          {
+            "count": 664870,
+            "prediction_sum": 20243.83056753874,
+            "proxy_sum": 61673.0,
+            "squared_error_sum": 57184.85887126347
+          },
+          {
+            "count": 193028,
+            "prediction_sum": 28161.1806640625,
+            "proxy_sum": 50521.0,
+            "squared_error_sum": 39661.37474703044
+          },
+          {
+            "count": 136786,
+            "prediction_sum": 33952.722900390625,
+            "proxy_sum": 51725.0,
+            "squared_error_sum": 34345.01232007146
+          },
+          {
+            "count": 119225,
+            "prediction_sum": 41640.33154296875,
+            "proxy_sum": 57332.0,
+            "squared_error_sum": 31742.604481577873
+          },
+          {
+            "count": 116700,
+            "prediction_sum": 52549.877197265625,
+            "proxy_sum": 66986.0,
+            "squared_error_sum": 30238.02264124155
+          },
+          {
+            "count": 125467,
+            "prediction_sum": 69098.1171875,
+            "proxy_sum": 83076.0,
+            "squared_error_sum": 29568.915731430054
+          },
+          {
+            "count": 149670,
+            "prediction_sum": 97550.171875,
+            "proxy_sum": 111534.0,
+            "squared_error_sum": 29650.53328227997
+          },
+          {
+            "count": 207214,
+            "prediction_sum": 156153.23583984375,
+            "proxy_sum": 171768.0,
+            "squared_error_sum": 30458.722259759903
+          },
+          {
+            "count": 375786,
+            "prediction_sum": 321924.6435546875,
+            "proxy_sum": 341365.0,
+            "squared_error_sum": 32143.182412147522
+          },
+          {
+            "count": 1613596,
+            "prediction_sum": 1561508.34765625,
+            "proxy_sum": 1580627.0,
+            "squared_error_sum": 32391.529331684113
+          }
+        ]
+      },
+      "X_OUR_FULL": {
+        "tokens": 3702342,
+        "mean_prediction": 0.6462940885416264,
+        "mean_proxy": 0.6959397592118718,
+        "brier": 0.09376245036126767,
+        "ece": 0.04964567067024544,
+        "bins": [
+          {
+            "count": 654520,
+            "prediction_sum": 20366.17090576887,
+            "proxy_sum": 61184.0,
+            "squared_error_sum": 56790.14288268993
+          },
+          {
+            "count": 195723,
+            "prediction_sum": 28549.242614746094,
+            "proxy_sum": 49907.0,
+            "squared_error_sum": 39316.13771522418
+          },
+          {
+            "count": 138204,
+            "prediction_sum": 34296.91857910156,
+            "proxy_sum": 51333.0,
+            "squared_error_sum": 34233.492927119136
+          },
+          {
+            "count": 120430,
+            "prediction_sum": 42079.785888671875,
+            "proxy_sum": 57001.0,
+            "squared_error_sum": 31756.717563331127
+          },
+          {
+            "count": 117292,
+            "prediction_sum": 52801.73046875,
+            "proxy_sum": 66781.0,
+            "squared_error_sum": 30358.616392612457
+          },
+          {
+            "count": 124821,
+            "prediction_sum": 68745.3916015625,
+            "proxy_sum": 81771.0,
+            "squared_error_sum": 29483.876103401184
+          },
+          {
+            "count": 147564,
+            "prediction_sum": 96193.80029296875,
+            "proxy_sum": 109397.0,
+            "squared_error_sum": 29398.116435289383
+          },
+          {
+            "count": 203524,
+            "prediction_sum": 153346.068359375,
+            "proxy_sum": 167556.0,
+            "squared_error_sum": 30514.283061027527
+          },
+          {
+            "count": 364874,
+            "prediction_sum": 312567.77392578125,
+            "proxy_sum": 330200.0,
+            "squared_error_sum": 32072.398574590683
+          },
+          {
+            "count": 1635390,
+            "prediction_sum": 1583854.8657226562,
+            "proxy_sum": 1601477.0,
+            "squared_error_sum": 33216.87634015083
+          }
+        ]
+      }
+    }
+  },
+  "calibration_shadow": {
+    "B1a_VIT_STATIC_BYTE": {
+      "dancetrack0012": {
+        "default_matches": 12275,
+        "calibrated_matches": 12274,
+        "changed_assignment_count": 22,
+        "gated_boxes": 0,
+        "candidate_pairs": 144578
+      },
+      "dancetrack0020": {
+        "default_matches": 19446,
+        "calibrated_matches": 19442,
+        "changed_assignment_count": 58,
+        "gated_boxes": 0,
+        "candidate_pairs": 754206
+      },
+      "dancetrack0024": {
+        "default_matches": 4507,
+        "calibrated_matches": 4507,
+        "changed_assignment_count": 0,
+        "gated_boxes": 0,
+        "candidate_pairs": 27457
+      },
+      "dancetrack0033": {
+        "default_matches": 5960,
+        "calibrated_matches": 5958,
+        "changed_assignment_count": 6,
+        "gated_boxes": 0,
+        "candidate_pairs": 48839
+      },
+      "dancetrack0037": {
+        "default_matches": 8285,
+        "calibrated_matches": 8285,
+        "changed_assignment_count": 4,
+        "gated_boxes": 0,
+        "candidate_pairs": 60999
+      },
+      "dancetrack0044": {
+        "default_matches": 13106,
+        "calibrated_matches": 13093,
+        "changed_assignment_count": 100,
+        "gated_boxes": 0,
+        "candidate_pairs": 217949
+      },
+      "dancetrack0053": {
+        "default_matches": 5920,
+        "calibrated_matches": 5919,
+        "changed_assignment_count": 2,
+        "gated_boxes": 0,
+        "candidate_pairs": 30550
+      },
+      "dancetrack0086": {
+        "default_matches": 9378,
+        "calibrated_matches": 9377,
+        "changed_assignment_count": 6,
+        "gated_boxes": 0,
+        "candidate_pairs": 160871
+      }
+    },
+    "B1_WHOLEBOX_VIT": {
+      "dancetrack0012": {
+        "default_matches": 12231,
+        "calibrated_matches": 12236,
+        "changed_assignment_count": 38,
+        "gated_boxes": 0,
+        "candidate_pairs": 148922
+      },
+      "dancetrack0020": {
+        "default_matches": 19693,
+        "calibrated_matches": 19698,
+        "changed_assignment_count": 90,
+        "gated_boxes": 0,
+        "candidate_pairs": 819291
+      },
+      "dancetrack0024": {
+        "default_matches": 4507,
+        "calibrated_matches": 4507,
+        "changed_assignment_count": 0,
+        "gated_boxes": 0,
+        "candidate_pairs": 27524
+      },
+      "dancetrack0033": {
+        "default_matches": 5928,
+        "calibrated_matches": 5941,
+        "changed_assignment_count": 37,
+        "gated_boxes": 0,
+        "candidate_pairs": 50402
+      },
+      "dancetrack0037": {
+        "default_matches": 8276,
+        "calibrated_matches": 8278,
+        "changed_assignment_count": 7,
+        "gated_boxes": 0,
+        "candidate_pairs": 62925
+      },
+      "dancetrack0044": {
+        "default_matches": 13405,
+        "calibrated_matches": 13405,
+        "changed_assignment_count": 136,
+        "gated_boxes": 0,
+        "candidate_pairs": 258818
+      },
+      "dancetrack0053": {
+        "default_matches": 5900,
+        "calibrated_matches": 5908,
+        "changed_assignment_count": 19,
+        "gated_boxes": 0,
+        "candidate_pairs": 32883
+      },
+      "dancetrack0086": {
+        "default_matches": 9373,
+        "calibrated_matches": 9378,
+        "changed_assignment_count": 15,
+        "gated_boxes": 0,
+        "candidate_pairs": 162768
+      }
+    },
+    "B2_VDA_MASK_ONLY": {
+      "dancetrack0012": {
+        "default_matches": 12257,
+        "calibrated_matches": 12264,
+        "changed_assignment_count": 36,
+        "gated_boxes": 0,
+        "candidate_pairs": 151164
+      },
+      "dancetrack0020": {
+        "default_matches": 19694,
+        "calibrated_matches": 19723,
+        "changed_assignment_count": 128,
+        "gated_boxes": 0,
+        "candidate_pairs": 834039
+      },
+      "dancetrack0024": {
+        "default_matches": 4506,
+        "calibrated_matches": 4507,
+        "changed_assignment_count": 6,
+        "gated_boxes": 0,
+        "candidate_pairs": 28088
+      },
+      "dancetrack0033": {
+        "default_matches": 5919,
+        "calibrated_matches": 5938,
+        "changed_assignment_count": 42,
+        "gated_boxes": 0,
+        "candidate_pairs": 51393
+      },
+      "dancetrack0037": {
+        "default_matches": 8265,
+        "calibrated_matches": 8270,
+        "changed_assignment_count": 8,
+        "gated_boxes": 0,
+        "candidate_pairs": 63181
+      },
+      "dancetrack0044": {
+        "default_matches": 13325,
+        "calibrated_matches": 13376,
+        "changed_assignment_count": 206,
+        "gated_boxes": 0,
+        "candidate_pairs": 261156
+      },
+      "dancetrack0053": {
+        "default_matches": 5909,
+        "calibrated_matches": 5922,
+        "changed_assignment_count": 26,
+        "gated_boxes": 0,
+        "candidate_pairs": 33425
+      },
+      "dancetrack0086": {
+        "default_matches": 9363,
+        "calibrated_matches": 9367,
+        "changed_assignment_count": 27,
+        "gated_boxes": 0,
+        "candidate_pairs": 162601
+      }
+    },
+    "X_OUR_FULL": {
+      "dancetrack0012": {
+        "default_matches": 12228,
+        "calibrated_matches": 12256,
+        "changed_assignment_count": 43,
+        "gated_boxes": 7985,
+        "candidate_pairs": 148572
+      },
+      "dancetrack0020": {
+        "default_matches": 19663,
+        "calibrated_matches": 19759,
+        "changed_assignment_count": 203,
+        "gated_boxes": 15942,
+        "candidate_pairs": 825817
+      },
+      "dancetrack0024": {
+        "default_matches": 4501,
+        "calibrated_matches": 4504,
+        "changed_assignment_count": 3,
+        "gated_boxes": 1167,
+        "candidate_pairs": 27650
+      },
+      "dancetrack0033": {
+        "default_matches": 5915,
+        "calibrated_matches": 5938,
+        "changed_assignment_count": 40,
+        "gated_boxes": 3098,
+        "candidate_pairs": 51579
+      },
+      "dancetrack0037": {
+        "default_matches": 8255,
+        "calibrated_matches": 8269,
+        "changed_assignment_count": 18,
+        "gated_boxes": 3340,
+        "candidate_pairs": 63727
+      },
+      "dancetrack0044": {
+        "default_matches": 13307,
+        "calibrated_matches": 13458,
+        "changed_assignment_count": 264,
+        "gated_boxes": 9163,
+        "candidate_pairs": 261687
+      },
+      "dancetrack0053": {
+        "default_matches": 5902,
+        "calibrated_matches": 5928,
+        "changed_assignment_count": 39,
+        "gated_boxes": 1562,
+        "candidate_pairs": 32799
+      },
+      "dancetrack0086": {
+        "default_matches": 9357,
+        "calibrated_matches": 9371,
+        "changed_assignment_count": 32,
+        "gated_boxes": 6005,
+        "candidate_pairs": 161316
+      }
+    }
+  },
+  "shadow_scope": "same selected state; no GT and no extra dev8 rollout"
+}

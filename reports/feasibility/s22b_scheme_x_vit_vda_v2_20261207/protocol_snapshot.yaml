@@ -1,0 +1,199 @@
+protocol_id: s22b_scheme_x_vit_vda_v2_20261207
+version: 1
+created_on: '2026-12-07'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S22B_SCHEME_X_VIT_VDA_V2_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207
+claim_level: THESIS_INNOVATION_CANDIDATE_DEV8_ROUND_2_FINAL_FOR_SCHEME_X
+scheme: scheme_x_round_2_cured_vit_vda
+
+purpose: >
+  Second and FINAL Scheme X round curing the exact four root causes diagnosed in S22:
+  (1) replace identity-invariant YOLOX PAFPN fallback and post-2022 DINOv2 with
+  ImageNet-1K (ILSVRC 2012, published 10 years prior to DanceTrack) ViT-B/16 crop
+  patch tokens for provable zero DanceTrack exposure and strong visual identity cues;
+  (2) replace uncalibrated softmax row_null logit scoring and t-1 overfitting with
+  variable-gap noisy-box training + cosine-metric + bounded residual scoring calibrated
+  strictly on held-out motion_train32 suffixes (curing the 0053 collapse: 22 -> 1,034 IDSW);
+  (3) replace naive zero-strip cutout and unconditional Kalman shift with neighbor-patch
+  cut-paste occlusion + unoccluded zero-shift regularization + occlusion-gated shift
+  at inference (curing the 0024 regression: 76.50 -> 66.44). Builds directly on the
+  frozen S21 clean YOLOX-X detections and B2's +3.080 HOTA / +3.328 AssA signal over B1.
+
+predecessors:
+  s22_report: reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md
+  s22_decision: PROMOTION_GATE_NOT_MET
+  s22_b1a_static_hota: 44.45289373397827
+  s22_b1_wholebox_hota: 40.200620889663696
+  s22_b2_vda_mask_hota: 43.2805210351944
+  s22_x_full_hota: 40.962350368499756
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+  s21_selected_detector: YOLOX_MOT17CH_TRAIN32_CLEAN
+  s21_ocsort_byte_hota: 43.168359994888306
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_training_overlap: true
+  frozen_detection_source:
+    run_id_train32: s21_c_mot17ch_train32_v1
+    run_id_dev8: s21_c_mot17ch_dev8_v1
+    detector_condition: YOLOX_MOT17CH_TRAIN32_CLEAN
+    cache_conf_min: 0.10
+    cache_nms_iou: 0.70
+    strict_sha256_verify_required: true
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+    - dinov2_vits14_pretrain.pth
+  dev8_prior_exposure_disclosure: previously_inspected_for_s21_s22_diagnostics_used_here_for_round2_gate_only
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    6-GPU async extraction of ImageNet-1K ViT-B/16 crop patch tokens across 40 sequences;
+    4-GPU async single-GPU training of B1_WHOLEBOX_VIT, B2_VDA_MASK_ONLY, X_OUR_FULL plus
+    held-out train32 calibration (never touching GPU 0 or GPU 5).
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+visual_token_extractor:
+  primary_backbone:
+    name: torchvision_vit_b_16_imagenet1k_v1
+    weights_enum: ViT_B_16_Weights.IMAGENET1K_V1
+    pretraining_dataset: ILSVRC_2012_ImageNet_1K
+    pretraining_release_year: 2012
+    dancetrack_release_year: 2022
+    temporal_exclusion_proof: ImageNet_1K_frozen_10_years_before_DanceTrack_0_overlap_guaranteed
+    crop_size: [224, 224]
+    native_patch_grid: [14, 14]
+    pooled_grid: [7, 7]
+    token_dim: 768
+    precision: bf16_or_fp16_storage_float16
+    gt_read_during_extraction: false
+  secondary_pre2022_fallback_only:
+    name: torchvision_resnet50_imagenet1k_v1
+    pretraining_dataset: ILSVRC_2012_ImageNet_1K
+    pooled_grid: [7, 7]
+    notes: Do NOT fall back to identity-invariant YOLOX PAFPN features unless both ViT-B/16 and ResNet50 ImageNet-1K downloads fail cleanly.
+
+model_and_training_policy:
+  seed: 13
+  required_bug_fixes_over_s22:
+    1_realistic_gap_and_box_jitter_training: >
+      Replace fixed t-1 PAST=(-12,-6,-3,-1) oracle boxes with variable-gap causal history
+      windows (gaps 1..12, random frame dropout, and realistic Kalman-scale box jitter +-4%
+      center/size) so assoc and metric heads generalize to closed-loop Kalman noise.
+    2_calibrated_metric_plus_bounded_residual_scoring: >
+      Replace uncalibrated sigmoid(softmax_logits - 0.5*(row_null+col_null)) with explicit
+      calibrated score: (1 - w_app) * geo + w_app * cosine01(feature, temporal) +
+      alpha_res * tanh(pair_residual), with binary/focal pair matching loss + symmetric
+      InfoNCE metric loss, and calibrate (w_app, high_min_score, low_min_score) per arm
+      strictly on held-out motion_train32 suffixes.
+    3_neighbor_cutpaste_and_occlusion_gated_shift: >
+      Train L_vis and L_shift with real neighbor-patch cut-paste occlusion (plus unoccluded
+      zero-shift penalty L_shift_null on clean dancers). At inference, gate shift strictly by
+      predicted occlusion severity and overlap, never shifting clean unoccluded tracks (curing
+      S22 0024 -10.06 HOTA drop).
+  capacity_matching_rule: >
+    B1_WHOLEBOX_VIT must match X_OUR_FULL trainable parameter count within +-5%.
+  causal_inference_requirement: >
+    Online 1..T rollout on cached S21 detections + causal ViT crop tokens, zero GT access,
+    with 1..200 physical truncation prefix equivalence verified per arm and sequence.
+
+  conditions:
+    B0_OCSORT_USEBYTE:
+      type: frozen_s21_reference_baseline
+      rerun_required: false
+      reference_hota: 43.168359994888306
+    B1a_VIT_STATIC_BYTE:
+      type: static_imagenet1k_vit_cosine_plus_byte_motion
+      description: Uniform mean-pooled ImageNet-1K ViT-B/16 embedding cosine + Kalman/Byte calibrated strictly on held-out train32 suffixes
+    B1_WHOLEBOX_VIT:
+      type: capacity_matched_wholebox_vit_temporal
+      description: Parameter-matched (+-5%) single-box ViT adapter + VisAssoc temporal encoder + cured calibrated metric/residual head (m=1, shift=0)
+    B2_VDA_MASK_ONLY:
+      type: ablation_vda_visibility_mask_no_shift
+      description: Neighbor cross-attention VDA patch visibility mask m_i + asymmetric anchor update + cured calibrated scoring (shift=0)
+    X_OUR_FULL:
+      type: full_cured_scheme_x_vit_vda
+      description: Full cured Scheme X (ImageNet-1K ViT-B/16 tokens + Neighbor VDA m_i + occlusion-gated center shift + calibrated VisAssoc)
+
+stages:
+  A_vit_weights_6gpu_crop_extraction_and_smoke:
+    actions:
+      - verify_s21_train32_dev8_cache_hashes_and_imagenet1k_vit_b_16_pre2022_provenance
+      - extract_40seq_7x7_vit_crop_tokens_via_6gpu_async_zero_gt
+      - implement_cured_s22b_models_trainer_calibrator_tracker
+      - verify_100step_smoke_param_match_within_5pct_and_prefix_equivalence
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_zero_dev8_overlap_matched_params_prefix_identical
+  B_async_train32_and_heldout_train_calibration:
+    actions:
+      - train_B1_B2_X_async_on_allowed_single_gpus
+      - calibrate_scoring_weights_and_cutoffs_per_arm_strictly_on_held_out_train32_suffixes
+      - verify_exact_final_ckpt_cpu_reload_diff_0
+    gate: 100pct_steps_finite_zero_gpu_errors_calibration_complete
+  C_dev8_closed_loop_and_clear_diagnostics:
+    actions:
+      - run_strictly_online_gt_free_dev8_closed_loop_for_B1a_B1_B2_X_on_same_s21_cache
+      - score_all_arms_with_official_TrackEval_and_CLEAR_idsw_breakdown
+    gate: 8_of_8_seqs_7565_frames_exact_export_zero_gt_in_inference
+  D_and_E_ablation_audit_and_stop:
+    actions:
+      - compare_s22b_arms_against_B1_B1a_B0_and_s22_history
+      - export_report_bundle_under_reports_feasibility_s22b_scheme_x_vit_vda_v2_20261207
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_gate_decision
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, IDSW]
+  round2_final_promotion_gate_to_s23_confirmation:
+    hota_gain_over_strongest_b1_min: 1.5
+    assa_gain_over_strongest_b1_min: 2.0
+    per_sequence_hota_wins_over_b1_min: 6
+    deta_max_drop_vs_b1: 0.5
+    high_overlap_idsw_reduction_required: true
+    must_exceed_b0_ocsort_byte: true
+  strict_round2_stop_or_pivot_rule: >
+    S22b is the FINAL Scheme X revision on dev8. If neither X_OUR_FULL nor B2_VDA_MASK_ONLY
+    passes the promotion gate over strongest baseline max(B1_WHOLEBOX_VIT, B1a_VIT_STATIC_BYTE)
+    with genuine AssA/IDSW gains, STOP Scheme X permanently (no S22c) and pivot to
+    Scheme Y (DEIM/FDTA/LA-MOTR) or Fallback Tier 1 (clean CAMEL+2B/2A).
+
+budgets:
+  wall_hours_target_max: 8.0
+  gpu_hours_target_max: 45.0
+  hard_stop_wall_hours: 12.0
+  hard_stop_gpu_hours: 70.0
+  extra_storage_gib_max: 35.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  val25_or_test35_authorized: false

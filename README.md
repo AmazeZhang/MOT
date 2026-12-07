@@ -2,7 +2,7 @@
 
 当前任务是 **S22b（方案 X 第 2 轮收官修复）：`ImageNet-1K ViT-B/16` + 校准解耦 `VDA`**（修复 S22 暴露的四项代码与表征错配，验证方案 X 能否相对最强静态/等参数基线稳定打正并决定晋级 `S23` 还是止损转向）。此前 **S22**（`1.216h / 3.607 GPUh`，审计 `WARN`）因 `DINOv2` 遭拒退回单类 `PAFPN` 且未校准 `row_null` 打分与无条件偏移，完整组 `X=40.962` 未过门（`B1a=44.453`），但掩码组 `B2=43.281` 仍稳定赢过等参数学习对照 `B1=40.201`（`+3.080 HOTA / +3.328 AssA`，`7/8` 胜出）。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S22b 任务书](docs/a2a/S22B_SCHEME_X_VIT_VDA_V2_TASK.md)。
 
-最近已回传的是 **S22 方案 X 第一轮**（[S22 报告](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S22 结论边界](reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)），依托的洁净检测底座来自 **S21**（`YOLOX_MOT17CH_TRAIN32_CLEAN`，`DetA@0.30 = 76.493`，审计 `PASS`，[S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)）。
+最新回传的 **S22b** 在复用 dev8 上只有 B2 通过晋级门，完整组 X 未通过。研究端待冻结以 B2 为候选的 S23 确认协议。两轮均使用 S21 的洁净 `YOLOX_MOT17CH_TRAIN32_CLEAN` 检测底座。[S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S22 报告](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 
 ## 科研目标与实验边界
 

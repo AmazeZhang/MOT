@@ -1,0 +1,1416 @@
+{
+  "status": "COMPLETED",
+  "lock": {
+    "status": "PASS",
+    "created_at": "2026-12-07T21:16:27.464205+08:00",
+    "project_commit": "9d652847e1516098eabbfcbb5d14ba915693beaf",
+    "protocol_sha256": "141296c7334b851c8d9be04ad53d58d21ed995be811a6ecb52f5a5e1647efc71",
+    "source_sha256": {
+      "scripts/s22b_assets.py": "f365a464b530e6666cda0b6aea0638dd4c6ed8c3e170c97f38e754355f14d0df",
+      "scripts/s22b_guard.py": "2e65f30a317586c5b4c4930020b1e1cd5b5d9b17c87f9cfa763043d8e61387eb",
+      "scripts/s22b_model.py": "25ae6948d09355eef6e361429ba144f81bd80a88cb8b91a3d5f12f5f6740a348",
+      "scripts/s22b_pipeline.py": "54a0c4b776b2bf810be681fd8e620d9653cf4136c307be005097e4211ca3fbee",
+      "scripts/s22b_train.py": "466ccc7e9a9c4fe5c2237479705ddfb10eb93703028bfc82b4c2087a3e427964",
+      "scripts/s22b_track.py": "6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80",
+      "scripts/export_s22b.py": "cce3f9708cf6c9066062d69b13d82ee3d2c4c33090e60359436b969e234e9296",
+      "scripts/s22_assets.py": "73b1151a467452b944cf2389a1c261632d4afe208129d5f64097051ed6f2f5c9",
+      "scripts/s22_guard.py": "1094bb34301589fe436b8702be8fd96fb7a042084b5f5823288db848a64c0399",
+      "scripts/s22_model.py": "8679e7a473ef0b0fb11aa9f7be644df66dd643de8c93bd79f4de2b143d326f27",
+      "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+      "scripts/s22_track.py": "c02db32c6d407e5085d9601fc48a9fe5aa3504bed4cf29fa46119001f035c16c",
+      "scripts/export_s22.py": "402cbba7299d7844dba48a088e636a0bcaa7ad6f301294a2ff042d271c267bee",
+      "scripts/export_s20.py": "435f729faac734263556c2425e3fad549214bfc02cd5e6b48cacf801da2c1fe9",
+      "scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de"
+    },
+    "feature_origin": {
+      "name": "torchvision_vit_b_16_imagenet1k_v1",
+      "path": "/media/imc/data/mot-data/weights/s22b/vit_b_16-c867db91.pth",
+      "sha256": "c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9",
+      "weight_enum": "ViT_B_16_Weights.IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/vit_b_16-c867db91.pth",
+      "weight_http_last_modified": "Fri, 31 Dec 2021 01:29:39 GMT",
+      "dataset": "ILSVRC 2012 ImageNet-1K",
+      "dataset_release_year": 2012,
+      "crop_size": [
+        224,
+        224
+      ],
+      "provenance_detail": "Official from-scratch ImageNet-1K recipe and 2012 training corpus; no DanceTrack fine-tuning or external pretrain. Image-level duplicate inventory was unavailable.",
+      "provenance_sources": [
+        "https://github.com/pytorch/vision/blob/v0.21.0/torchvision/models/vision_transformer.py",
+        "https://github.com/pytorch/vision/tree/v0.21.0/references/classification#vit_b_16",
+        "https://www.image-net.org/challenges/LSVRC/2012/",
+        "https://arxiv.org/abs/2111.14690"
+      ],
+      "download_basename": "vit_b_16-c867db91.pth",
+      "grid": [
+        7,
+        7
+      ],
+      "native_patch_grid": [
+        14,
+        14
+      ],
+      "token_dim": 768,
+      "projection": "none",
+      "pooling": "2x2 mean of final patch tokens, CLS discarded",
+      "crop": "clipped floor/ceil xyxy; direct bilinear square resize; ImageNet mean/std",
+      "storage_dtype": "float16",
+      "autocast": "bfloat16",
+      "crop_batch": 64,
+      "torchvision_optional_pyav_disabled": true,
+      "gt_read_during_extraction": false
+    },
+    "source_audit_sha256": "1a743bace3bf66ca3797e1c146c1359d11ad802956117c5d1bcd42813a0ba39c",
+    "token_coverage_sha256": "f440f59615d57729c3f02e5721cadc2cfaa3d4ec1d6e9f92e7183f1f07441b22",
+    "extraction_plan_sha256": "be558e28c4b94be5b76e196aa74112db8e3f1e2a684fa9d6928f8188a7673631",
+    "extraction_v1": {
+      "status": "FAILED",
+      "error": "'str' object has no attribute 'open'",
+      "ended_at": "2026-12-07T21:05:12.790468+08:00"
+    },
+    "execution_revision": "pipeline_v2_with_extraction_v2",
+    "training": {
+      "B1_WHOLEBOX_VIT": {
+        "run_id": "s22b_b_train1_v1",
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "B1_WHOLEBOX_VIT",
+          "s22b_b_train1_v1",
+          "1"
+        ],
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681
+      },
+      "B2_VDA_MASK_ONLY": {
+        "run_id": "s22b_b_train2_v1",
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "B2_VDA_MASK_ONLY",
+          "s22b_b_train2_v1",
+          "2"
+        ],
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681
+      },
+      "X_OUR_FULL": {
+        "run_id": "s22b_b_train3_v1",
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "X_OUR_FULL",
+          "s22b_b_train3_v1",
+          "3"
+        ],
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681
+      }
+    },
+    "calibration": {
+      "B1a_VIT_STATIC_BYTE": {
+        "run_id": "s22b_b_calibrate0_v1",
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "calibrate",
+          "B1a_VIT_STATIC_BYTE",
+          "s22b_b_calibrate0_v1",
+          "4"
+        ]
+      },
+      "B1_WHOLEBOX_VIT": {
+        "run_id": "s22b_b_calibrate1_v1",
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "s22b_b_calibrate1_v1",
+          "1"
+        ]
+      },
+      "B2_VDA_MASK_ONLY": {
+        "run_id": "s22b_b_calibrate2_v1",
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "s22b_b_calibrate2_v1",
+          "2"
+        ]
+      },
+      "X_OUR_FULL": {
+        "run_id": "s22b_b_calibrate3_v1",
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "calibrate",
+          "X_OUR_FULL",
+          "s22b_b_calibrate3_v1",
+          "3"
+        ]
+      }
+    },
+    "evaluation": {
+      "B1a_VIT_STATIC_BYTE": {
+        "run_id": "s22b_c_rollout0_v1",
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B1a_VIT_STATIC_BYTE",
+          "s22b_c_rollout0_v1",
+          "4"
+        ]
+      },
+      "B1_WHOLEBOX_VIT": {
+        "run_id": "s22b_c_rollout1_v1",
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B1_WHOLEBOX_VIT",
+          "s22b_c_rollout1_v1",
+          "1"
+        ]
+      },
+      "B2_VDA_MASK_ONLY": {
+        "run_id": "s22b_c_rollout2_v1",
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B2_VDA_MASK_ONLY",
+          "s22b_c_rollout2_v1",
+          "2"
+        ]
+      },
+      "X_OUR_FULL": {
+        "run_id": "s22b_c_rollout3_v1",
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "X_OUR_FULL",
+          "s22b_c_rollout3_v1",
+          "3"
+        ]
+      }
+    },
+    "smoke": {
+      "B1_WHOLEBOX_VIT": {
+        "run_id": "s22b_a_smoke1_v1",
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "B1_WHOLEBOX_VIT",
+          "s22b_a_smoke1_v1",
+          "1",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_VDA_MASK_ONLY": {
+        "run_id": "s22b_a_smoke2_v1",
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "B2_VDA_MASK_ONLY",
+          "s22b_a_smoke2_v1",
+          "2",
+          "--smoke",
+          "100"
+        ]
+      },
+      "X_OUR_FULL": {
+        "run_id": "s22b_a_smoke3_v1",
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_train.py",
+          "X_OUR_FULL",
+          "s22b_a_smoke3_v1",
+          "3",
+          "--smoke",
+          "100"
+        ]
+      }
+    },
+    "prefix": {
+      "B1a_VIT_STATIC_BYTE": {
+        "run_id": "s22b_a_prefix0_v1",
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B1a_VIT_STATIC_BYTE",
+          "s22b_a_prefix0_v1",
+          "4",
+          "--smoke"
+        ]
+      },
+      "B1_WHOLEBOX_VIT": {
+        "run_id": "s22b_a_prefix1_v1",
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B1_WHOLEBOX_VIT",
+          "s22b_a_prefix1_v1",
+          "1",
+          "--smoke"
+        ]
+      },
+      "B2_VDA_MASK_ONLY": {
+        "run_id": "s22b_a_prefix2_v1",
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "B2_VDA_MASK_ONLY",
+          "s22b_a_prefix2_v1",
+          "2",
+          "--smoke"
+        ]
+      },
+      "X_OUR_FULL": {
+        "run_id": "s22b_a_prefix3_v1",
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s22b_track.py",
+          "run",
+          "X_OUR_FULL",
+          "s22b_a_prefix3_v1",
+          "3",
+          "--smoke"
+        ]
+      }
+    },
+    "recipe": {
+      "seed": 13,
+      "epochs": 6,
+      "batch": 3,
+      "fit_stride": 2,
+      "first_eligible_frame": 13,
+      "optimizer": "AdamW",
+      "weight_decay": 0.01,
+      "peak_lr": 0.0003,
+      "floor_lr": 2.9999999999999997e-05,
+      "lr_schedule": "cosine",
+      "gap_range": [
+        1,
+        12
+      ],
+      "window_draws_without_replacement": 4,
+      "gap_keep_probability": 0.75,
+      "box_jitter_center_and_size": 0.04,
+      "train_loss_weights": {
+        "association": 1.0,
+        "contrastive": 0.5,
+        "visibility": 0.35,
+        "shift": 0.5,
+        "shift_null": 0.25,
+        "separation": 0.1
+      },
+      "calibration_suffixes": {
+        "dancetrack0001": [
+          576,
+          703
+        ],
+        "dancetrack0029": [
+          1136,
+          1263
+        ],
+        "dancetrack0057": [
+          495,
+          622
+        ],
+        "dancetrack0075": [
+          676,
+          803
+        ]
+      },
+      "preselection": "S22 recipe inherits 6 epochs, AdamW and frame stride; fixed final checkpoint",
+      "calibration_selection": "closed-loop matched-IDF1 proxy, then fewer switches and tuple order",
+      "cut_paste": "current-frame other labeled person token strip; never zeros for pasted content",
+      "kalman_training_proxy": "latest two causal detector-IoU centers extrapolated, then center/size jitter"
+    },
+    "compatibility_repairs": [
+      {
+        "failed_attempt": "extraction_v1",
+        "change": "pass a Path to the source SHA helper",
+        "gpu_work_started": false,
+        "scientific_change": false
+      },
+      {
+        "failed_attempt": "pipeline_v1",
+        "change": "distinguish source changes from generated TrackEval bytecode",
+        "gpu_work_started": false,
+        "scientific_change": false
+      }
+    ],
+    "inference": {
+      "bounded_residual": 0.15,
+      "shift_severity_min": 0.15,
+      "shift_neighbor_iou_min": 0.1,
+      "default": [
+        0.4,
+        0.43,
+        0.36
+      ],
+      "calibration_grid": [
+        [
+          0.25,
+          0.35,
+          0.3
+        ],
+        [
+          0.25,
+          0.43,
+          0.3
+        ],
+        [
+          0.25,
+          0.43,
+          0.36
+        ],
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.25,
+          0.51,
+          0.3
+        ],
+        [
+          0.25,
+          0.51,
+          0.36
+        ],
+        [
+          0.25,
+          0.51,
+          0.42
+        ],
+        [
+          0.4,
+          0.35,
+          0.3
+        ],
+        [
+          0.4,
+          0.43,
+          0.3
+        ],
+        [
+          0.4,
+          0.43,
+          0.36
+        ],
+        [
+          0.4,
+          0.43,
+          0.42
+        ],
+        [
+          0.4,
+          0.51,
+          0.3
+        ],
+        [
+          0.4,
+          0.51,
+          0.36
+        ],
+        [
+          0.4,
+          0.51,
+          0.42
+        ],
+        [
+          0.55,
+          0.35,
+          0.3
+        ],
+        [
+          0.55,
+          0.43,
+          0.3
+        ],
+        [
+          0.55,
+          0.43,
+          0.36
+        ],
+        [
+          0.55,
+          0.43,
+          0.42
+        ],
+        [
+          0.55,
+          0.51,
+          0.3
+        ],
+        [
+          0.55,
+          0.51,
+          0.36
+        ],
+        [
+          0.55,
+          0.51,
+          0.42
+        ]
+      ],
+      "high_detection_score_strict": 0.6,
+      "low_detection_score_strict": 0.1,
+      "legal_high_iou_min": 0.05,
+      "legal_high_center_distance_max": 1.25,
+      "legal_low_iou_min": 0.3,
+      "max_age": 30,
+      "min_hits": 3,
+      "output_first_three_frame_grace": true,
+      "low_can_birth": false,
+      "geometry": "Kalman update and legality use gated shift; raw detector boxes exported",
+      "dev8_default_comparison": "same observed rollout state, unsaved counterfactual policy edges, no additional dev8 rollout"
+    },
+    "capacity": {
+      "B1_WHOLEBOX_VIT": 422913,
+      "B2_VDA_MASK_ONLY": 423042,
+      "X_OUR_FULL": 427236
+    },
+    "capacity_error": 0.010118529337415416,
+    "shared_initial_tensors": 41,
+    "software": {
+      "detector_environment": {
+        "python": "3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]",
+        "executable": "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "torch_cuda": "12.4",
+        "packages": {
+          "ConfigArgParse": "1.7.1",
+          "Cython": "3.0.11",
+          "DataProperty": "1.1.0",
+          "Faker": "30.8.1",
+          "Farama-Notifications": "0.0.4",
+          "Flask": "3.0.3",
+          "GitPython": "3.1.44",
+          "ImageIO": "2.38.0",
+          "Jinja2": "3.1.6",
+          "Markdown": "3.10.3",
+          "MarkupSafe": "3.0.3",
+          "PySocks": "1.7.1",
+          "PyYAML": "6.0.2",
+          "SQLAlchemy": "2.0.38",
+          "Send2Trash": "1.8.3",
+          "Shimmy": "2.0.0",
+          "Werkzeug": "3.1.9",
+          "absl-py": "2.5.1",
+          "addict": "2.4.0",
+          "aiofiles": "23.2.1",
+          "aiohttp": "3.9.4",
+          "aiosignal": "1.3.1",
+          "alembic": "1.14.1",
+          "aliyun-python-sdk-core": "2.15.1",
+          "aliyun-python-sdk-kms": "2.16.2",
+          "altair": "5.3.0",
+          "annotated-doc": "0.0.4",
+          "annotated-types": "0.6.0",
+          "antlr4-python3-runtime": "4.9.3",
+          "argon2-cffi": "23.1.0",
+          "argon2-cffi-bindings": "21.2.0",
+          "arrow": "1.3.0",
+          "asciitree": "0.3.3",
+          "asttokens": "3.0.0",
+          "async-lru": "2.0.4",
+          "async-timeout": "4.0.3",
+          "attrs": "23.2.0",
+          "autocommand": "2.2.2",
+          "babel": "2.16.0",
+          "backports.tarfile": "1.2.0",
+          "beautifulsoup4": "4.12.3",
+          "bleach": "6.2.0",
+          "blessed": "1.20.0",
+          "blinker": "1.9.0",
+          "cachetools": "5.3.3",
+          "charset-normalizer": "3.3.2",
+          "click": "8.4.2",
+          "cloudpickle": "3.0.0",
+          "cmake": "3.31.6",
+          "colorlog": "6.9.0",
+          "comm": "0.2.2",
+          "contourpy": "1.3.2",
+          "crcmod": "1.7",
+          "cycler": "0.12.1",
+          "cython_bbox": "0.1.5",
+          "dash": "3.0.4",
+          "debugpy": "1.8.11",
+          "decorator": "5.1.1",
+          "decord": "0.6.0",
+          "deepdiff": "8.4.2",
+          "defusedxml": "0.7.1",
+          "diffusers": "0.32.2",
+          "dill": "0.3.8",
+          "diskcache": "5.6.3",
+          "dm-env": "1.6",
+          "dm-tree": "0.1.9",
+          "docker-pycreds": "0.4.0",
+          "docstring_parser": "0.16",
+          "easyocr": "1.7.2",
+          "et_xmlfile": "2.0.0",
+          "etils": "1.12.0",
+          "exceptiongroup": "1.3.1",
+          "executing": "2.1.0",
+          "fastjsonschema": "2.21.1",
+          "ffmpy": "0.3.2",
+          "filelock": "4.1.0",
+          "filterpy": "1.4.5",
+          "fire": "0.6.0",
+          "fonttools": "4.65.0",
+          "fqdn": "1.5.1",
+          "frozenlist": "1.4.1",
+          "fsspec": "2026.9.0",
+          "gast": "0.5.4",
+          "gdown": "5.2.0",
+          "gitdb": "4.0.12",
+          "glfw": "2.8.0",
+          "gpustat": "1.1.1",
+          "greenlet": "3.1.1",
+          "grpcio": "1.85.1",
+          "gym-lowcostrobot": "0.0.1",
+          "h11": "0.14.0",
+          "h5py": "3.12.1",
+          "hf-xet": "1.5.1",
+          "hf_transfer": "0.1.9",
+          "hjson": "3.1.0",
+          "httpcore": "1.0.5",
+          "httpx": "0.27.0",
+          "huggingface-sb3": "3.0",
+          "huggingface_hub": "0.36.2",
+          "hydra-core": "1.3.2",
+          "imageio": "2.36.0",
+          "imageio-ffmpeg": "0.6.0",
+          "importlib_metadata": "8.7.1",
+          "importlib_resources": "6.4.0",
+          "iniconfig": "2.3.1",
+          "inquirerpy": "0.3.4",
+          "interegular": "0.3.3",
+          "ipykernel": "6.29.5",
+          "ipython": "8.31.0",
+          "ipywidgets": "8.1.7",
+          "isoduration": "20.11.0",
+          "itsdangerous": "2.2.0",
+          "jaraco.context": "6.1.0",
+          "jaraco.functools": "4.4.0",
+          "jaraco.text": "4.0.0",
+          "jedi": "0.19.2",
+          "jieba": "0.42.1",
+          "jmespath": "0.10.0",
+          "joblib": "1.4.2",
+          "json5": "0.10.0",
+          "jsonlines": "4.0.0",
+          "jsonpointer": "3.0.0",
+          "jsonschema": "4.21.1",
+          "jsonschema-specifications": "2023.12.1",
+          "jupyter-events": "0.11.0",
+          "jupyter-lsp": "2.2.5",
+          "jupyter_client": "8.6.3",
+          "jupyter_core": "5.7.2",
+          "jupyter_server": "2.15.0",
+          "jupyter_server_terminals": "0.5.3",
+          "jupyterlab_pygments": "0.3.0",
+          "jupyterlab_widgets": "3.0.15",
+          "kiwisolver": "1.5.1",
+          "labmaze": "1.0.6",
+          "lap": "0.5.12",
+          "lark": "1.2.2",
+          "lazy-loader": "0.6",
+          "lazy_loader": "0.4",
+          "libero": "0.1.0",
+          "llamafactory": "0.8.2.dev0",
+          "lmdeploy": "0.6.0",
+          "loguru": "0.7.3",
+          "lxml": "5.3.1",
+          "markdown-it-py": "3.0.0",
+          "matplotlib": "3.10.9",
+          "matplotlib-inline": "0.1.7",
+          "mbstrdecoder": "1.1.4",
+          "mdurl": "0.1.2",
+          "mistune": "3.1.0",
+          "mmengine-lite": "0.10.4",
+          "more-itertools": "10.8.0",
+          "motmetrics": "1.4.0",
+          "mpmath": "1.3.0",
+          "multidict": "6.0.5",
+          "multiprocess": "0.70.16",
+          "narwhals": "1.41.0",
+          "nbclient": "0.10.2",
+          "nbconvert": "7.16.5",
+          "nbformat": "5.10.4",
+          "nest-asyncio": "1.6.0",
+          "networkx": "3.4.2",
+          "ninja": "1.11.1.3",
+          "nltk": "3.8.1",
+          "nodejs-wheel": "24.16.0",
+          "nodejs-wheel-binaries": "24.16.0",
+          "notebook_shim": "0.2.4",
+          "numcodecs": "0.13.1",
+          "numpy": "1.26.4",
+          "nvidia-cublas-cu12": "12.4.5.8",
+          "nvidia-cuda-cupti-cu12": "12.4.127",
+          "nvidia-cuda-nvrtc-cu12": "12.4.127",
+          "nvidia-cuda-runtime-cu12": "12.4.127",
+          "nvidia-cudnn-cu12": "9.1.0.70",
+          "nvidia-cufft-cu12": "11.2.1.3",
+          "nvidia-curand-cu12": "10.3.5.147",
+          "nvidia-cusolver-cu12": "11.6.1.9",
+          "nvidia-cusparse-cu12": "12.3.1.170",
+          "nvidia-cusparselt-cu12": "0.6.2",
+          "nvidia-ml-py": "12.535.133",
+          "nvidia-nccl-cu12": "2.21.5",
+          "nvidia-nvjitlink-cu12": "12.4.127",
+          "nvidia-nvtx-cu12": "12.4.127",
+          "nvitop": "1.3.2",
+          "omegaconf": "2.3.0",
+          "open3d": "0.19.0",
+          "opencv-python": "4.11.0.86",
+          "opencv-python-headless": "4.10.0.84",
+          "openpyxl": "3.1.5",
+          "optuna": "4.2.1",
+          "orderly-set": "5.3.0",
+          "orjson": "3.10.1",
+          "oss2": "2.18.4",
+          "outlines": "0.0.46",
+          "overrides": "7.7.0",
+          "packaging": "26.3",
+          "pandas": "2.2.3",
+          "pandocfilters": "1.5.1",
+          "parso": "0.8.4",
+          "pathvalidate": "3.2.3",
+          "peft": "0.19.1",
+          "pfzy": "0.3.4",
+          "pillow": "12.3.0",
+          "pip": "26.2.2",
+          "platformdirs": "4.4.0",
+          "plotly": "6.1.2",
+          "pluggy": "1.7.0",
+          "poml": "0.0.8",
+          "prometheus_client": "0.21.1",
+          "prompt_toolkit": "3.0.48",
+          "protobuf": "7.36.2",
+          "psutil": "5.9.8",
+          "pure_eval": "0.2.3",
+          "py-cpuinfo": "9.0.0",
+          "pyairports": "2.1.1",
+          "pyarrow-hotfix": "0.6",
+          "pyav": "14.2.1",
+          "pyclipper": "1.3.0.post6",
+          "pycocotools": "2.0.10",
+          "pycountry": "24.6.1",
+          "pycparser": "2.22",
+          "pycryptodome": "3.20.0",
+          "pydub": "0.25.1",
+          "pygame": "2.6.1",
+          "pymunk": "6.11.1",
+          "pynvml": "11.5.0",
+          "pyparsing": "3.3.3",
+          "pyquaternion": "0.9.9",
+          "pytablewriter": "1.2.1",
+          "pytesseract": "0.3.13",
+          "pytest": "8.3.5",
+          "python-bidi": "0.6.3",
+          "python-dateutil": "3.0.0",
+          "python-json-logger": "3.2.1",
+          "pytz": "2026.6",
+          "qwen-vl-utils": "0.0.5",
+          "referencing": "0.34.0",
+          "regex": "2026.6.28",
+          "requests": "2.32.3",
+          "retrying": "1.3.4",
+          "rfc3339-validator": "0.1.4",
+          "rfc3986-validator": "0.1.1",
+          "rich": "15.0.0",
+          "rl_zoo3": "2.5.0",
+          "rouge-chinese": "1.0.3",
+          "rpds-py": "0.18.0",
+          "ruff": "0.3.7",
+          "safetensors": "0.4.3",
+          "sb3_contrib": "2.5.0",
+          "scikit-image": "0.24.0",
+          "scikit-learn": "1.6.1",
+          "scipy": "1.13.1",
+          "semantic-version": "2.10.0",
+          "sentry-sdk": "2.24.0",
+          "setproctitle": "1.3.5",
+          "setuptools": "84.2.1",
+          "shapely": "2.0.6",
+          "shellingham": "1.5.4",
+          "shortuuid": "1.0.13",
+          "shtab": "1.7.1",
+          "simplejson": "3.19.2",
+          "six": "1.17.0",
+          "smmap": "5.0.2",
+          "sniffio": "1.3.1",
+          "sortedcontainers": "2.4.0",
+          "soupsieve": "2.6",
+          "sse-starlette": "2.1.0",
+          "stable_baselines3": "2.5.0",
+          "stack-data": "0.6.3",
+          "sympy": "1.13.1",
+          "tabledata": "1.3.4",
+          "tabulate": "0.9.0",
+          "tcolorpy": "0.1.7",
+          "tensorboard": "2.18.0",
+          "tensorboard-data-server": "0.7.2",
+          "termcolor": "2.4.0",
+          "terminado": "0.18.1",
+          "thop": "0.1.1-2209072238",
+          "threadpoolctl": "3.6.0",
+          "tifffile": "2025.5.10",
+          "tiktoken": "0.7.0",
+          "tinycss2": "1.4.0",
+          "tokenizers": "0.22.2",
+          "tomli": "2.4.0",
+          "tomlkit": "0.12.0",
+          "toolz": "0.12.1",
+          "torch": "2.6.0+cu124",
+          "torchvision": "0.21.0+cu124",
+          "tornado": "6.4.2",
+          "tqdm": "4.67.1",
+          "traitlets": "5.14.3",
+          "transformers": "4.57.6",
+          "triton": "3.2.0",
+          "trl": "0.9.3",
+          "typepy": "1.3.4",
+          "typer": "0.25.1",
+          "types-python-dateutil": "2.9.0.20241206",
+          "typing_extensions": "4.16.0",
+          "tyro": "0.8.3",
+          "tzdata": "2026.6",
+          "uri-template": "1.3.0",
+          "urllib3": "2.2.1",
+          "uvicorn": "0.29.0",
+          "wasabi": "1.1.3",
+          "wcwidth": "0.2.13",
+          "webcolors": "24.11.1",
+          "webencodings": "0.5.1",
+          "websocket-client": "1.8.0",
+          "websockets": "11.0.3",
+          "wheel": "0.46.3",
+          "widgetsnbextension": "4.0.14",
+          "xmltodict": "0.14.2",
+          "xxhash": "3.4.1",
+          "yapf": "0.40.2",
+          "yarl": "1.9.4",
+          "yt-dlp": "2026.6.9",
+          "zarr": "2.18.3",
+          "zipp": "3.23.0"
+        }
+      },
+      "scorer_python": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "scorer_versions": "3.12.2 | packaged by Anaconda, Inc. | (main, Feb 27 2024, 17:35:02) [GCC 11.2.0] 2.2.2 1.26.4 1.14.1",
+      "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "trackeval_tree": "4655811a2121c481a6cefca39a0459d87be914e1",
+      "ocsort_commit": "bb2f6867a41082558d95ab47a854a3918de7831b",
+      "ocsort_source_sha256": "abc6fbfcf052acad21074225259ae34d4535bb6b085e40cd8d6bca357d653ff7"
+    },
+    "locked_at": "2026-12-07T21:16:59.128212+08:00",
+    "projection": {
+      "wall_hours": 1.8104973033393714,
+      "gpu_hours": 4.598800245012427,
+      "reserve_seconds": [
+        1200,
+        3600
+      ],
+      "train_seconds": [
+        3181.9111575111383,
+        4083.0453848718025,
+        4500.359386373738
+      ],
+      "eval_seconds": [
+        43.303671061047346,
+        87.37046791569585,
+        102.92789648680335,
+        109.30085141254098
+      ]
+    }
+  },
+  "training": {
+    "B1_WHOLEBOX_VIT": {
+      "status": "COMPLETED",
+      "epochs": 6,
+      "steps": 33366,
+      "samples": 100086,
+      "seed": 13,
+      "elapsed_seconds": 2479.4410141489934,
+      "max_allocated_mib": 175.240234375,
+      "parameters": 422913,
+      "fit_items_per_epoch": 16681,
+      "gap_counts": {
+        "1": 25188,
+        "2": 25216,
+        "3": 24973,
+        "4": 25004,
+        "5": 24903,
+        "6": 25121,
+        "7": 25064,
+        "8": 24696,
+        "9": 25091,
+        "10": 25047,
+        "11": 25117,
+        "12": 24805
+      },
+      "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train1_v1/final.pt",
+      "checkpoint_sha256": "02fb1f22579e0db4500e3f37a9e15a439eccafa5bbf1bcd8905180a7b49257d8",
+      "cpu_reload_difference": 0
+    },
+    "B2_VDA_MASK_ONLY": {
+      "status": "COMPLETED",
+      "epochs": 6,
+      "steps": 33366,
+      "samples": 100086,
+      "seed": 13,
+      "elapsed_seconds": 3169.6432654809905,
+      "max_allocated_mib": 209.4462890625,
+      "parameters": 423042,
+      "fit_items_per_epoch": 16681,
+      "gap_counts": {
+        "1": 25188,
+        "2": 25216,
+        "3": 24973,
+        "4": 25004,
+        "5": 24903,
+        "6": 25121,
+        "7": 25064,
+        "8": 24696,
+        "9": 25091,
+        "10": 25047,
+        "11": 25117,
+        "12": 24805
+      },
+      "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train2_v1/final.pt",
+      "checkpoint_sha256": "71481188d15e04a8fe09ac36000b6077751f617f2ebf310e8bccf2b66a6a1c91",
+      "cpu_reload_difference": 0
+    },
+    "X_OUR_FULL": {
+      "status": "COMPLETED",
+      "epochs": 6,
+      "steps": 33366,
+      "samples": 100086,
+      "seed": 13,
+      "elapsed_seconds": 3428.836482291983,
+      "max_allocated_mib": 209.755859375,
+      "parameters": 427236,
+      "fit_items_per_epoch": 16681,
+      "gap_counts": {
+        "1": 25188,
+        "2": 25216,
+        "3": 24973,
+        "4": 25004,
+        "5": 24903,
+        "6": 25121,
+        "7": 25064,
+        "8": 24696,
+        "9": 25091,
+        "10": 25047,
+        "11": 25117,
+        "12": 24805
+      },
+      "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train3_v1/final.pt",
+      "checkpoint_sha256": "8a27320bd04744d1ef5e830d1fa040c2dd00522896428ab25d6bdf3c9ca2e286",
+      "cpu_reload_difference": 0
+    }
+  },
+  "calibration": {
+    "B1a_VIT_STATIC_BYTE": {
+      "status": "COMPLETED",
+      "condition": "B1a_VIT_STATIC_BYTE",
+      "run_id": "s22b_b_calibrate0_v1",
+      "selected": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "chosen": {
+        "parameters": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3125,
+        "switches_proxy": 2,
+        "idtp_proxy": 3085,
+        "matched_idf1_proxy": 99.00513478818999
+      },
+      "default": {
+        "parameters": [
+          0.4,
+          0.43,
+          0.36
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3125,
+        "switches_proxy": 2,
+        "idtp_proxy": 3085,
+        "matched_idf1_proxy": 99.00513478818999
+      },
+      "suffixes": {
+        "dancetrack0001": [
+          576,
+          703
+        ],
+        "dancetrack0029": [
+          1136,
+          1263
+        ],
+        "dancetrack0057": [
+          495,
+          622
+        ],
+        "dancetrack0075": [
+          676,
+          803
+        ]
+      },
+      "elapsed_seconds": 27.025427322019823,
+      "objective": "pooled matched-IDF1 proxy after per-frame IoU>=0.50 one-to-one GT matching on four train32 suffix rollouts reset at suffix start; tie by fewer proxy switches then tuple order",
+      "split": "held-out train32 suffixes only",
+      "dev8_read": false
+    },
+    "B1_WHOLEBOX_VIT": {
+      "status": "COMPLETED",
+      "condition": "B1_WHOLEBOX_VIT",
+      "run_id": "s22b_b_calibrate1_v1",
+      "selected": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "chosen": {
+        "parameters": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3124,
+        "switches_proxy": 3,
+        "idtp_proxy": 3063,
+        "matched_idf1_proxy": 98.31487722676938
+      },
+      "default": {
+        "parameters": [
+          0.4,
+          0.43,
+          0.36
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3122,
+        "switches_proxy": 4,
+        "idtp_proxy": 3041,
+        "matched_idf1_proxy": 97.64007063734147
+      },
+      "suffixes": {
+        "dancetrack0001": [
+          576,
+          703
+        ],
+        "dancetrack0029": [
+          1136,
+          1263
+        ],
+        "dancetrack0057": [
+          495,
+          622
+        ],
+        "dancetrack0075": [
+          676,
+          803
+        ]
+      },
+      "elapsed_seconds": 61.759392066975124,
+      "objective": "pooled matched-IDF1 proxy after per-frame IoU>=0.50 one-to-one GT matching on four train32 suffix rollouts reset at suffix start; tie by fewer proxy switches then tuple order",
+      "split": "held-out train32 suffixes only",
+      "dev8_read": false
+    },
+    "B2_VDA_MASK_ONLY": {
+      "status": "COMPLETED",
+      "condition": "B2_VDA_MASK_ONLY",
+      "run_id": "s22b_b_calibrate2_v1",
+      "selected": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "chosen": {
+        "parameters": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3126,
+        "switches_proxy": 2,
+        "idtp_proxy": 3090,
+        "matched_idf1_proxy": 99.1496871490454
+      },
+      "default": {
+        "parameters": [
+          0.4,
+          0.43,
+          0.36
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3124,
+        "switches_proxy": 3,
+        "idtp_proxy": 3068,
+        "matched_idf1_proxy": 98.4753651099342
+      },
+      "suffixes": {
+        "dancetrack0001": [
+          576,
+          703
+        ],
+        "dancetrack0029": [
+          1136,
+          1263
+        ],
+        "dancetrack0057": [
+          495,
+          622
+        ],
+        "dancetrack0075": [
+          676,
+          803
+        ]
+      },
+      "elapsed_seconds": 61.529249426967,
+      "objective": "pooled matched-IDF1 proxy after per-frame IoU>=0.50 one-to-one GT matching on four train32 suffix rollouts reset at suffix start; tie by fewer proxy switches then tuple order",
+      "split": "held-out train32 suffixes only",
+      "dev8_read": false
+    },
+    "X_OUR_FULL": {
+      "status": "COMPLETED",
+      "condition": "X_OUR_FULL",
+      "run_id": "s22b_b_calibrate3_v1",
+      "selected": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "chosen": {
+        "parameters": [
+          0.4,
+          0.35,
+          0.3
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3126,
+        "switches_proxy": 2,
+        "idtp_proxy": 3090,
+        "matched_idf1_proxy": 99.1496871490454
+      },
+      "default": {
+        "parameters": [
+          0.4,
+          0.43,
+          0.36
+        ],
+        "frames": 512,
+        "gt": 3107,
+        "predicted": 3122,
+        "switches_proxy": 4,
+        "idtp_proxy": 3039,
+        "matched_idf1_proxy": 97.57585487237117
+      },
+      "suffixes": {
+        "dancetrack0001": [
+          576,
+          703
+        ],
+        "dancetrack0029": [
+          1136,
+          1263
+        ],
+        "dancetrack0057": [
+          495,
+          622
+        ],
+        "dancetrack0075": [
+          676,
+          803
+        ]
+      },
+      "elapsed_seconds": 61.99691583600361,
+      "objective": "pooled matched-IDF1 proxy after per-frame IoU>=0.50 one-to-one GT matching on four train32 suffix rollouts reset at suffix start; tie by fewer proxy switches then tuple order",
+      "split": "held-out train32 suffixes only",
+      "dev8_read": false
+    }
+  },
+  "gate": {
+    "strongest_control": "B1_WHOLEBOX_VIT",
+    "qualifying_conditions": [
+      "B2_VDA_MASK_ONLY"
+    ],
+    "comparisons": {
+      "B2_VDA_MASK_ONLY": {
+        "checks": {
+          "hota": true,
+          "assa": true,
+          "hota_wins": true,
+          "deta": true,
+          "high_overlap_idsw": true,
+          "exceeds_b0_hota": true
+        },
+        "by_reference": {
+          "B0_OCSORT_USEBYTE": {
+            "deltas": {
+              "HOTA": 4.572349786758423,
+              "DetA": 1.3795435428619385,
+              "AssA": 5.172073841094971,
+              "IDF1": 4.719724299191,
+              "MOTA": 0.9950800873007069,
+              "IDSW": 189,
+              "FP": 1288,
+              "FN": -2284,
+              "Frag": 55
+            },
+            "hota_wins": 7,
+            "high_overlap_idsw_delta": 119
+          },
+          "B1a_VIT_STATIC_BYTE": {
+            "deltas": {
+              "HOTA": 5.3147464990615845,
+              "DetA": 0.5611598491668701,
+              "AssA": 6.292086839675903,
+              "IDF1": 3.642011025457357,
+              "MOTA": -0.26634113860836806,
+              "IDSW": -31,
+              "FP": 307,
+              "FN": -60,
+              "Frag": -12
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": -49
+          },
+          "B1_WHOLEBOX_VIT": {
+            "deltas": {
+              "HOTA": 3.167995810508728,
+              "DetA": 0.16373395919799805,
+              "AssA": 3.8850635290145874,
+              "IDF1": 4.512740299698429,
+              "MOTA": 0.14180199509242186,
+              "IDSW": -58,
+              "FP": -41,
+              "FN": -16,
+              "Frag": -16
+            },
+            "hota_wins": 7,
+            "high_overlap_idsw_delta": -76
+          },
+          "X_OUR_FULL": {
+            "deltas": {
+              "HOTA": 2.046579122543335,
+              "DetA": 0.4794180393218994,
+              "AssA": 2.3999273777008057,
+              "IDF1": 1.664439045460398,
+              "MOTA": 0.2688072602621361,
+              "IDSW": -128,
+              "FP": -116,
+              "FN": 26,
+              "Frag": -8
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": -99
+          }
+        }
+      },
+      "X_OUR_FULL": {
+        "checks": {
+          "hota": false,
+          "assa": false,
+          "hota_wins": false,
+          "deta": true,
+          "high_overlap_idsw": false,
+          "exceeds_b0_hota": true
+        },
+        "by_reference": {
+          "B0_OCSORT_USEBYTE": {
+            "deltas": {
+              "HOTA": 2.525770664215088,
+              "DetA": 0.9001255035400391,
+              "AssA": 2.772146463394165,
+              "IDF1": 3.0552852537306023,
+              "MOTA": 0.7262728270385708,
+              "IDSW": 317,
+              "FP": 1404,
+              "FN": -2310,
+              "Frag": 63
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": 218
+          },
+          "B1a_VIT_STATIC_BYTE": {
+            "deltas": {
+              "HOTA": 3.2681673765182495,
+              "DetA": 0.0817418098449707,
+              "AssA": 3.8921594619750977,
+              "IDF1": 1.9775719799969593,
+              "MOTA": -0.5351483988705041,
+              "IDSW": 97,
+              "FP": 423,
+              "FN": -86,
+              "Frag": -4
+            },
+            "hota_wins": 6,
+            "high_overlap_idsw_delta": 50
+          },
+          "B1_WHOLEBOX_VIT": {
+            "deltas": {
+              "HOTA": 1.121416687965393,
+              "DetA": -0.31568408012390137,
+              "AssA": 1.4851361513137817,
+              "IDF1": 2.848301254238031,
+              "MOTA": -0.12700526516971422,
+              "IDSW": 70,
+              "FP": 75,
+              "FN": -42,
+              "Frag": -8
+            },
+            "hota_wins": 5,
+            "high_overlap_idsw_delta": 23
+          },
+          "B2_VDA_MASK_ONLY": {
+            "deltas": {
+              "HOTA": -2.046579122543335,
+              "DetA": -0.4794180393218994,
+              "AssA": -2.3999273777008057,
+              "IDF1": -1.664439045460398,
+              "MOTA": -0.2688072602621361,
+              "IDSW": 128,
+              "FP": 116,
+              "FN": -26,
+              "Frag": 8
+            },
+            "hota_wins": 2,
+            "high_overlap_idsw_delta": 99
+          }
+        }
+      }
+    },
+    "status": "PROMOTION_GATE_MET",
+    "s22_historical_deltas": {
+      "B1a_VIT_STATIC_BYTE": {
+        "HOTA": -2.0269304513931274,
+        "AssA": -2.4923771619796753,
+        "IDF1": -1.1539147455225134,
+        "DetA": 0.16678571701049805,
+        "IDSW": 15.0
+      },
+      "B1_WHOLEBOX_VIT": {
+        "HOTA": 4.372093081474304,
+        "AssA": 5.097433924674988,
+        "IDF1": 5.487439184318561,
+        "DetA": 0.03445744514465332,
+        "IDSW": -2742.0
+      },
+      "B2_VDA_MASK_ONLY": {
+        "HOTA": 4.4601887464523315,
+        "AssA": 5.65495491027832,
+        "IDF1": 8.867805908652954,
+        "DetA": -0.30930042266845703,
+        "IDSW": -1563.0
+      },
+      "X_OUR_FULL": {
+        "HOTA": 4.731780290603638,
+        "AssA": 5.8389246463775635,
+        "IDF1": 8.958802411730524,
+        "DetA": -0.5308032035827637,
+        "IDSW": -1571.0
+      }
+    },
+    "case_populations": {
+      "B2_VDA_MASK_ONLY": {
+        "reference_only": 674,
+        "candidate_only": 616,
+        "both": 700
+      },
+      "X_OUR_FULL": {
+        "candidate_only": 783,
+        "reference_only": 713,
+        "both": 661
+      }
+    },
+    "b0_clause": "strictly greater official combined HOTA than S21 B0"
+  },
+  "b0_reused": true,
+  "terminal": {
+    "status": "COMPLETED",
+    "stop_stage": "E",
+    "ended_at": "2026-12-07T22:18:59.059855+08:00",
+    "reason": null,
+    "wall_hours": 1.230017139646742,
+    "gpu_hours": 2.9309226671192383,
+    "storage": {
+      "used_bytes": 26580634109,
+      "free_bytes": 1345526669312
+    }
+  },
+  "handoff_review": {
+    "integrity_report": "EXPERIMENT_AUDIT.json",
+    "claim_report": "CLAIMS_FROM_RESULTS.md",
+    "integrity_status": "warn",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "gate_decision": "PROMOTION_GATE_MET",
+    "qualifying_conditions": [
+      "B2_VDA_MASK_ONLY"
+    ],
+    "full_x_qualified": false,
+    "scope": "fixed S21 detections, ImageNet-1K ViT-B/16, seed 13, reused dev8",
+    "scientific_limitations": [
+      "Verified official weights and zero train32/dev8 sequence-membership overlap; no image-level pretraining duplicate inventory.",
+      "Association suffix calibration excludes those frames from association fitting, while the earlier frozen detector was trained on the full train32 split.",
+      "Cut-paste uses real tokens from a different labeled detection in the frame, without a spatial-neighbor requirement.",
+      "The dev8 default-parameter shadow compares edge decisions on the calibrated policy state and supplies no separate closed-loop result.",
+      "Local gate B0 clause compares HOTA. Historical T2_TH040 needs a compatible comparison before thesis-level promotion."
+    ],
+    "s23_started": false,
+    "independent_reproduction": "NOT_RUN"
+  }
+}

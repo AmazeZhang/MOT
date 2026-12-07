@@ -1,10 +1,8 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S22b（方案 X 第 2 轮收官修复）：`ImageNet-1K ViT-B/16` + 校准解耦 `VDA`（`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`）
+## 当前任务 · S22b 方案 X 第 2 轮（`COMPLETED`）
 
-1. **前置决策依据：** 用户复核 [S22 权威报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md)（`PROMOTION_GATE_NOT_MET`）及源码后，确认 S22 失败主因是四处可精确定位的硬伤（`DINOv2` 遭拒退回缺身份信息的 `PAFPN`、`row_null` softmax logits 误用与 `t-1` 过拟合致 `0053` 从 `22 → 1,034 IDSW`、无条件 `shift` 致 `0024` 跌 `10.06`），且 `B2_VDA_MASK_ONLY` 仍相对等参数 `B1` 净胜 `+3.080 HOTA / +3.328 AssA（7/8）`；遂批准按冻结止损规则启动 **方案 X 最后一轮定向修复 S22b**。
-2. **本轮核心改动与冻结协议：** 请按 **[S22b 服务端任务书](S22B_SCHEME_X_VIT_VDA_V2_TASK.md)** 与冻结协议 **[s22b_scheme_x_vit_vda_v2_20261207.yaml](../../manifests/protocols/s22b_scheme_x_vit_vda_v2_20261207.yaml)**（状态 `DESIGN_READY_NOT_RUN`），另建 `s22b_*.py`（不覆盖 S22 产物）：① 使用 **2012 年 ILSVRC ImageNet-1K `vit_b_16`（早于 DanceTrack 十年，零暴露可自证）** 6 卡并发抽取 `224×224` 框裁切 `7×7` token；② 训练改为变步长 `1..12` + `±4%` 框抖动 + 邻居 `cut-paste` 遮挡 + `L_shift_null`，打分改为经 `train32` 尾部标定的 **几何 + 余弦 + 有界残差**；③ 推理 `shift` 严格仅在高遮挡/重叠门限内触发；④ 4 卡异步训练并评测 `B1a / B1 / B2 / X`（通过 `1..200` 前缀因果验收与 `±5%` 等参数校验）。
-3. **硬止损门、硬件与停止线：** `X_OUR_FULL` 或 `B2_VDA_MASK_ONLY` 须相对最强 `max(B1, B1a)` 净胜 `>= +1.5 HOTA / >= +2.0 AssA`（`>= 6/8`）且超越 `B0 (43.168)` 才进 `S23`，否则 **永久止损方案 X（禁止 `S22c`）** 并转向方案 Y 或 `CAMEL+2B/2A`。物理 **GPU0 与 GPU5 永久禁用**，仅用允许物理 GPU `1,2,3,4,6,7`（目标 `<= 8.0h / 45.0 GPUh`、硬上限 `12.0h / 70.0 GPUh`）；停在 Stage E，禁止自动 `commit`/`push` 或接触 `val/test`。
+北京时间 2026-12-07 22:18:59 完成并停在 Stage E。**`PROMOTION_GATE_MET` 仅适用于 B2**。相对最强学习对照 B1，B2 的 HOTA / AssA 提升 3.168 / 3.885 点，7/8 段胜出，高交叠 IDSW 减少 76 次。B2 的 HOTA 高于冻结 B0 4.572 点，总 IDSW 多 189 次。完整组 X 未通过全部门槛。结论限于 seed 13、复用 dev8 和冻结 S21 检测。研究端下一步单独冻结以 B2 为候选的 S23 确认协议。S23 未启动。[权威报告](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [结论范围](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/CLAIMS_FROM_RESULTS.md)
 
 ---
 

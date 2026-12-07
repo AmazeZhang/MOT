@@ -1,6 +1,6 @@
 # S22b（方案 X 第 2 轮收官修复）：`ImageNet-1K ViT-B/16` + 校准解耦 `VDA`
 
-> 当前执行状态为 **`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`**（仅立项与冻结协议；基于 [s22_assets.py](../../scripts/s22_assets.py)、[s22_model.py](../../scripts/s22_model.py)、[s22_train.py](../../scripts/s22_train.py)、[s22_track.py](../../scripts/s22_track.py) 另建 `s22b_*.py` 实施以下修复并锁入 `runtime_lock.json`，严禁覆盖既有 `S22` 产物）。
+> 当前执行状态为 **`COMPLETED`**，B2 通过冻结晋级门，完整组 X 未过门。执行停在 Stage E。[报告](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md)
 > 冻结协议：[s22b_scheme_x_vit_vda_v2_20261207.yaml](../../manifests/protocols/s22b_scheme_x_vit_vda_v2_20261207.yaml)。
 > 前置依据：[S22 权威报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S22 审计](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/EXPERIMENT_AUDIT.md) · [S22 结论范围](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md) · [S21 报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

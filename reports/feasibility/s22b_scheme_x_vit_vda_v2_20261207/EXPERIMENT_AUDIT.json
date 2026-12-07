@@ -1,0 +1,108 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "reused_development_scope_provenance_and_bundled_policy",
+  "summary": "The performed S22b development comparison numerically qualifies B2 only. Image duplicate exclusion, isolated mechanism effects and a compatible project-wide baseline comparison remain open.",
+  "audited_input_hashes": {
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/aggregate_metrics.csv": "sha256:97abf6ccb5a43415760035268e5258aebd11a5b1cf6e3fcba30384f37425640c",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/per_sequence_metrics.csv": "sha256:ec3c590278820d87e5c0721a18d19918e8807c567279e34e013ac75e0da60f07",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/paired_sequence_deltas.csv": "sha256:ecf87d289e359d5cd7609c2c1976643cfb7006e6c20859ad458c3643193301a0",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/diagnostics.json": "sha256:70f4f94d39184def56beb81dde3ba9c22d17cbe19be97d76a899dd96796d19e3",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/calibration.csv": "sha256:bdb7e5d5efee9bc63c7b8aecd3ee8ac3ba5aad7bcdcb52d577b5dc30df4137a3",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/learning_curves.csv": "sha256:df6741c7a5c012b63c860d29e2f0d28da10f2b3b723dd2aed6169db14258f48d",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/cases.jsonl": "sha256:b2f243cf8304ed7d3f20fcfb91e8be008447d245aff4b3595b81eea489f103f7",
+    "reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/protocol_snapshot.yaml": "sha256:141296c7334b851c8d9be04ad53d58d21ed995be811a6ecb52f5a5e1647efc71",
+    "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/source_audit.json": "sha256:1a743bace3bf66ca3797e1c146c1359d11ad802956117c5d1bcd42813a0ba39c",
+    "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/runtime_lock.json": "sha256:01f84a8df804ed555561a3e8d9f2ea374fe781f5da5b476ae45d56d1cb83d0e5",
+    "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/pipeline_result.json": "sha256:5b7c2de85ec9c733a93d1179bbe802a88ce1766f750837a9c9b2ccb21a70c796",
+    "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/official_dev8/summary.json": "sha256:03199f27ff4a4b69a145bd0e420054da3111c0eba2428315813811651e45e6df"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-07_run01/005-s22b-integrity-review.response.md",
+  "agent_id": "/root/s22b_integrity",
+  "verdict_id": "005-s22b-integrity-review",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-07T15:00:53Z",
+  "date": "2026-12-07",
+  "auditor": "gpt-6.2-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Frozen RGB/detections for online inference, official GT for post-rollout scoring only."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Official TrackEval standard percentage scaling and integer CLEAR counts."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "Source CSV/table, paired deltas, CLEAR and archived run evidence reconcile."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Official scorer, CLEAR taxonomy, calibration and offline geometry proxy executed."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "One learned seed, reused dev8, frozen-cache local comparator, bundled visibility and shift interventions, no image duplicate inventory."
+    },
+    "eval_type": "real_gt",
+    "auxiliary_eval_types": [
+      "gt_derived_geometry_proxy",
+      "train_suffix_matched_idf1_proxy",
+      "causal_engineering_checks"
+    ]
+  },
+  "deterministic_checks": {
+    "exact_export_fields": 495,
+    "raw_trackeval_fields": 405,
+    "max_trackeval_csv_error_percentage_points": 2.868e-06,
+    "paired_rows": 64,
+    "paired_fields": 576,
+    "per_sequence_clear_counts": 40,
+    "case_records": 18,
+    "archived_frame_logs": 30260,
+    "trajectory_prefix_hashes": 32,
+    "calibration_candidate_rows": 84,
+    "calibration_selections": 4,
+    "finite_training_steps": 100098,
+    "finite_smoke_steps": 300,
+    "curve_rows": 9180,
+    "indexed_server_hashes": 453,
+    "gpu_guard_pairs": 24,
+    "failed_prelaunch_gpu_reservations": 6,
+    "source_snapshot_files": 20,
+    "evidence_precheck_values": 125,
+    "independent_reproduction": "NOT_RUN"
+  },
+  "claims": [
+    {
+      "id": "frozen_dev8_gate",
+      "condition": "B2_VDA_MASK_ONLY",
+      "impact": "supported"
+    },
+    {
+      "id": "frozen_dev8_gate",
+      "condition": "X_OUR_FULL",
+      "impact": "unsupported"
+    },
+    {
+      "id": "bundled_b2_policy_observation",
+      "impact": "needs_qualifier"
+    },
+    {
+      "id": "isolated_shift_or_real_visibility",
+      "impact": "unsupported"
+    },
+    {
+      "id": "project_wide_baseline_or_generalization",
+      "impact": "unsupported"
+    }
+  ]
+}
