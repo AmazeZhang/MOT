@@ -1,5 +1,10 @@
 # 创新主张台账
 
+**2026-12-07 · S22b 复核裁决（`B2_VDA_MASK_ONLY` 全部过门晋级，正式弃用 `X_OUR_FULL` 偏移头）与 S23 确认协议立项：**
+1. **`X_OUR_FULL`（预测边界框中心偏移 `shift_head` 分支）登记为 `REJECTED`（停止继续投入）：** S22b（[报告](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) / [边界](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/CLAIMS_FROM_RESULTS.md)）引入切贴合成遮挡与零偏移正则后，推理侧仍有 `48,262 / 82,239`（`58.7%`）检测框触发 `shift`，反使 `X_OUR_FULL (45.694)` 低于 `B2_VDA_MASK_ONLY (47.741)` `-2.047` HOTA 且高交叠 `IDSW` 多于 `B1`。后续版本冻结保留无偏移的 **`B2`** 路线。
+2. **`B2_VDA_MASK_ONLY` 晋级为 `CANDIDATE_DEV8_SEED13_PROMOTED`：** 跨两套视觉底座均相对等参数 `B1` 净胜 `+3` 点以上 HOTA（S22 `PAFPN`: `+3.080`；S22b `ImageNet-1K ViT-B/16`: **`+3.168 HOTA / +3.885 AssA / +4.513 IDF1`、`7/8` 胜出、高交叠 `IDSW 1,000 -> 924`**，超过 `B0=43.168` `+4.572`）。暂保持待确认标签直至补充多种子、`2×2` 组件拆解及未触碰 `val25` 证据。
+3. **立项 S23（`s23_b2_confirm_and_scale_20261208`，状态 `DESIGN_READY_NOT_RUN`）：** 见 **[S23 任务书](../a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md)** 与 **[S23 协议](../../manifests/protocols/s23_b2_confirm_and_scale_20261208.yaml)**。在 10h 过夜多卡预算内一次完成：`seeds 13/37/73` 确认、`B2_MASK_POOL_UNIFORM_MEM` vs `B2_QMEM_ONLY_WHOLEBOX` 组件消融、`B1_LONG / B2_LONG`（`WIDTH=256, HIST=12, MAX_AGE=60`）尺度门槛，以及完整 `DanceTrack val25` 零调参盲测（严禁触碰 `test35`）。
+
 **2026-12-07 · S19 结案退出（MOTIP 轨迹记忆包关闭）与 S20 路线一立项 + 路线二储备：**
 1. **S16–S19 MOTIP 轨迹记忆包正式登记为 `REJECTED`（关闭当前变体，禁止再调超参重跑）：** S19 六轮充分收敛对照（[报告](../../reports/feasibility/s19_converged_warm_motip_20261205/README.md) / [审计](../../reports/feasibility/s19_converged_warm_motip_20261205/EXPERIMENT_AUDIT.md) `WARN`）显示 `M_BASE_CLEAN` 从 S18 3 轮的 `40.192` 追至 `48.421`（`+8.229`），`M_OUR_CLEAN` 仅 `47.347 -> 49.457`（`+2.110`），净差距缩至 **`+1.036 < 1.5` HOTA / `+1.310 < 2.0` AssA**（触发 `STOP_AT_FROZEN_NUMERIC_GATE`），且仍远低于 `T2_TH040 = 57.572`（受限 `R50-DETR` `DetA ~ 64` 底座）。同步暂停基于该包的 `Route A` 跟进。
 

@@ -1,0 +1,287 @@
+protocol_id: s23_b2_confirm_and_scale_20261208
+version: 1
+created_on: '2026-12-07'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s23_b2_confirm_and_scale_20261208
+claim_level: MULTI_SEED_CONFIRMATION_COMPONENT_ABLA_AND_UNTOUCHED_VAL25_EVALUATION
+scheme: scheme_x_b2_vda_mask_only_confirmation_and_scaling
+
+purpose: >
+  Confirm and characterize the S22b promotion winner B2_VDA_MASK_ONLY under an overnight
+  multi-GPU budget across four predeclared scientific axes without touching test35:
+  (1) Multi-seed paired confirmation on seeds {13 (reused S22b), 37, 73} against matched
+  B1_WHOLEBOX_VIT; (2) 2x2 factorial component disentanglement on motion_dev8 isolating
+  neighbor-conditioned VDA spatial masking (B2_MASK_POOL_UNIFORM_MEM) vs quality-weighted
+  temporal/anchor memory (B2_QMEM_ONLY_WHOLEBOX); (3) bounded capacity/horizon scaling
+  (B1_LONG vs B2_LONG: WIDTH=256, HISTORY=12, MAX_GAP=24, MAX_AGE=60, 12 epochs) gated on
+  dev8; and (4) one-shot zero-tuning holdout evaluation on the full untouched DanceTrack
+  val split (25 sequences, 25,508 frames) using exact S21 clean YOLOX_MOT17CH_TRAIN32_CLEAN
+  detections and 2012 ILSVRC ImageNet-1K ViT-B/16 crop tokens.
+
+predecessors:
+  s22b_report: reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md
+  s22b_decision: PROMOTION_GATE_MET_FOR_B2_ONLY
+  s22b_b0_hota: 43.168359994888306
+  s22b_b1a_hota: 42.425819396972656
+  s22b_b1_seed13_hota: 44.572654724121094
+  s22b_b2_seed13_hota: 47.74115753173828
+  s22b_x_seed13_hota: 45.69412612915039
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+  s21_selected_detector: YOLOX_MOT17CH_TRAIN32_CLEAN
+  historical_ocsort_note: >
+    T2_TH040 = 57.572 on dev8 used pre-existing ByteTrack-YOLOX-X weights and remains an
+    authoritative ceiling/reference context only (explicitly audited separately from the
+    strictly clean S21 YOLOX_MOT17CH_TRAIN32_CLEAN foundation).
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_dev_split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  train_dev_split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  dev_split: motion_dev
+  dev_sequences: 8
+  dev_frames: 7565
+  holdout_val_split: val
+  holdout_val_sequences: 25
+  holdout_val_frames: 25508
+  zero_dev8_training_overlap: true
+  zero_val25_training_or_calibration_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_forbidden_in_s23: true
+  reused_assets_must_verify_sha256_and_never_mutate:
+    s21_detector_run_id: s21_c_mot17ch_train32_v1
+    detector_condition: YOLOX_MOT17CH_TRAIN32_CLEAN
+    cache_conf_min: 0.10
+    cache_nms_iou: 0.70
+    s22b_vit_tokens_train32_and_dev8: runs/s22b_scheme_x_vit_vda_v2_20261207
+    s22b_seed13_checkpoints_to_reuse: [B1_WHOLEBOX_VIT, B2_VDA_MASK_ONLY]
+    s22b_seed13_calibrated_tuple: [0.25, 0.35, 0.30]
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+    - dinov2_vits14_pretrain.pth
+  val25_prior_exposure_disclosure: strictly_untouched_holdout_zero_tuning_one_shot_evaluation
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Stage A runs 6-GPU async YOLOX detection + ImageNet-1K ViT-B/16 token extraction across
+    25 DanceTrack val sequences plus smoke/reuse verification. Stage B runs Wave B1 on 6 GPUs
+    simultaneously (B1/B2 seeds 37 & 73 + two B2 component ablations on seed 13), followed by
+    Wave B2 (B1_LONG & B2_LONG on 2 GPUs while idle allowed GPUs calibrate/eval Wave B1).
+    Stage D runs 6-GPU async val25 zero-tuning closed-loop rollout across all core arms.
+    Never touch physical GPU 0 or GPU 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+visual_token_extractor:
+  primary_backbone:
+    name: torchvision_vit_b_16_imagenet1k_v1
+    weights_enum: ViT_B_16_Weights.IMAGENET1K_V1
+    weights_sha256_expected: c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9
+    pretraining_dataset: ILSVRC_2012_ImageNet_1K
+    crop_size: [224, 224]
+    native_patch_grid: [14, 14]
+    pooled_grid: [7, 7]
+    token_dim: 768
+    storage_dtype: float16
+    gt_read_during_extraction: false
+
+model_and_training_policy:
+  confirmation_seeds: [13, 37, 73]
+  seed_13_origin: reused_immutable_verified_s22b_checkpoints
+  ablation_and_scaling_seed: 13
+  calibration_policy: >
+    Every newly trained arm selects (w_app, high_min, low_min) over exact S22b grid
+    GRID_WEIGHTS=(0.25, 0.40, 0.55) x GRID_HIGH=(0.35, 0.43, 0.51) x
+    GRID_LOW=(0.30, 0.36, 0.42) with low<=high strictly on the 4 held-out motion_train32
+    suffixes (sequence in sorted(train32)[::8], last 128 frames), using the arm's matched
+    MAX_AGE and WIDTH/HISTORY configuration. Zero dev8 and zero val25 tuning.
+  capacity_matching_rule: >
+    Within the WIDTH=128 family, B2_MASK_POOL_UNIFORM_MEM and B2_QMEM_ONLY_WHOLEBOX must match
+    B1_WHOLEBOX_VIT / B2_VDA_MASK_ONLY trainable parameter count within +-5%. Within the LONG
+    family (WIDTH=256), B1_LONG and B2_LONG must match trainable parameter count within +-5%.
+  causal_inference_requirement: >
+    Strictly online 1..T rollout on cached clean S21 detections + causal ViT crop tokens,
+    zero GT access, with 1..200 physical truncation byte-prefix equivalence verified on
+    dancetrack0001 (dev8) AND the first alphabetical val25 sequence for every evaluated arm.
+
+  conditions:
+    B0_OCSORT_USEBYTE:
+      family: reference_motion
+      dev8_reference_hota: 43.168359994888306
+      val25_evaluated: true
+    B1a_VIT_STATIC_BYTE:
+      family: static_appearance
+      calibrated_tuple: [0.25, 0.35, 0.30]
+      dev8_reference_hota: 42.425819396972656
+      val25_evaluated: true
+    B1_WHOLEBOX_VIT:
+      family: width128_base
+      seeds: [13, 37, 73]
+      width: 128
+      history: 4
+      max_gap: 12
+      epochs: 6
+      max_age: 30
+      spatial_mask: false
+      quality_memory: false
+      val25_evaluated: true
+    B2_VDA_MASK_ONLY:
+      family: width128_base
+      seeds: [13, 37, 73]
+      width: 128
+      history: 4
+      max_gap: 12
+      epochs: 6
+      max_age: 30
+      spatial_mask: true
+      quality_memory: true
+      val25_evaluated: true
+    B2_MASK_POOL_UNIFORM_MEM:
+      family: width128_ablation
+      seeds: [13]
+      width: 128
+      history: 4
+      max_gap: 12
+      epochs: 6
+      max_age: 30
+      spatial_mask: true
+      quality_memory: false
+      description: >
+        Isolates neighbor-conditioned VDA spatial masking + L_vis/L_sep pooling alone by
+        fixing temporal/anchor/score_parts quality to uniform 1.0 outside encode().
+      val25_evaluated: false
+    B2_QMEM_ONLY_WHOLEBOX:
+      family: width128_ablation
+      seeds: [13]
+      width: 128
+      history: 4
+      max_gap: 12
+      epochs: 6
+      max_age: 30
+      spatial_mask: false
+      quality_memory: true
+      description: >
+        Isolates quality-gated temporal/anchor memory and confidence*quality scoring alone
+        on whole-box uniform spatial pooling (no neighbor cross-attn, no L_sep), keeping
+        visibility head + L_vis solely to predict detection quality scalar.
+      val25_evaluated: false
+    B1_LONG:
+      family: width256_scaling
+      seeds: [13]
+      width: 256
+      history: 12
+      max_gap: 24
+      epochs: 12
+      batch: 4
+      lr: 0.0003
+      min_lr_ratio: 0.10
+      max_age: 60
+      spatial_mask: false
+      quality_memory: false
+      val25_evaluated: conditional_on_stage_c_long_gate
+    B2_LONG:
+      family: width256_scaling
+      seeds: [13]
+      width: 256
+      history: 12
+      max_gap: 24
+      epochs: 12
+      batch: 4
+      lr: 0.0003
+      min_lr_ratio: 0.10
+      max_age: 60
+      spatial_mask: true
+      quality_memory: true
+      val25_evaluated: conditional_on_stage_c_long_gate
+
+stages:
+  A_val25_extraction_reuse_verify_and_smoke:
+    actions:
+      - verify_disk_free_space_ge_50gb_and_gpu_safety_excluding_0_and_5
+      - verify_s21_detector_sha256_and_s22b_train32_dev8_tokens_and_seed13_ckpts
+      - extract_val25_detections_with_frozen_YOLOX_MOT17CH_TRAIN32_CLEAN_zero_gt
+      - extract_val25_7x7_imagenet1k_vit_b_16_tokens_via_6gpu_async_zero_gt
+      - implement_s23_scripts_verify_100step_smoke_param_match_and_dev8_val25_prefix_checks
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_exact_reuse_hashes_matched_params_prefix_identical
+  B_async_multi_seed_ablation_and_long_training_plus_calibration:
+    actions:
+      - wave_b1_6gpu_train_B1_B2_seeds_37_73_plus_MASK_POOL_UNIFORM_MEM_and_QMEM_ONLY_WHOLEBOX
+      - wave_b2_2gpu_train_B1_LONG_and_B2_LONG_plus_parallel_calibration_of_wave_b1_on_idle_gpus
+      - verify_exact_final_ckpt_cpu_reload_diff_0_and_train32_suffix_only_calibration_for_all_arms
+    gate: 100pct_steps_finite_zero_gpu_errors_all_8_new_checkpoints_calibrated_on_train32
+  C_dev8_confirmation_ablation_decomposition_and_long_gate:
+    actions:
+      - evaluate_all_new_arms_on_dev8_with_official_TrackEval_and_CLEAR_idsw_breakdown
+      - assemble_3seed_13_37_73_summary_for_B1_vs_B2_and_2x2_ablation_table_on_dev8
+      - evaluate_stage_c_long_gate_to_decide_whether_B1_LONG_and_B2_LONG_enter_stage_d
+    gate: 8_of_8_dev8_seqs_complete_exact_export_deterministic_long_gate_decision
+  D_one_shot_zero_tuning_holdout_val25_evaluation:
+    actions:
+      - run_strictly_online_gt_free_val25_closed_loop_for_B0_B1a_B1_13_37_73_B2_13_37_73
+      - conditionally_run_B1_LONG_and_B2_LONG_on_val25_only_if_stage_c_long_gate_passed
+      - verify_val25_first_sequence_200frame_prefix_equivalence_for_all_evaluated_arms
+      - compute_official_TrackEval_per_sequence_25_videos_CLEAR_idsw_and_3seed_mean_std
+    gate: 25_of_25_val_seqs_25508_frames_complete_zero_gt_zero_val25_tuning
+  E_audit_report_export_and_clean_stop:
+    actions:
+      - export_full_report_bundle_under_reports_feasibility_s23_b2_confirm_and_scale_20261208
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_before_any_test35_or_external_benchmark
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW]
+  dev8_3seed_confirmation_gate:
+    required_positive_seeds_b2_over_b1: 3
+    mean_hota_gain_b2_over_b1_min: 1.5
+    mean_assa_gain_b2_over_b1_min: 2.0
+    mean_deta_max_drop_vs_b1: 0.5
+    mean_high_overlap_idsw_reduction_required: true
+    must_exceed_b0_and_b1a_mean_hota: true
+  stage_c_long_promotion_gate_to_val25:
+    b2_long_minus_b1_long_hota_min: 1.5
+    b2_long_minus_b1_long_assa_min: 2.0
+    b2_long_min_hota_dev8: 48.741
+    b2_long_deta_max_drop_vs_b1_long: 0.5
+  val25_holdout_claim_gate:
+    note: >
+      One-shot zero-tuning generalization check. B2_VDA_MASK_ONLY is thesis-confirmed on
+      DanceTrack val25 iff 3-seed mean beats both B0/B1a and 3-seed B1_WHOLEBOX_VIT on
+      HOTA (>= +1.5) and AssA (>= +2.0), wins >= 18/25 val sequences in paired HOTA,
+      and improves AssA/high-overlap IDSW without DetA regression > 0.5.
+
+budgets:
+  wall_hours_target_max: 8.5
+  gpu_hours_target_max: 50.0
+  hard_stop_wall_hours: 11.0
+  hard_stop_gpu_hours: 65.0
+  extra_storage_gib_max: 35.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: true
+  val25_authorized_zero_tuning_one_shot: true
+  test35_authorized: false

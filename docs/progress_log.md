@@ -1639,3 +1639,13 @@
 - 北京时间 22:18:59 完成 Stage E，墙钟 1.230 小时、2.931 GPUh。三组各完成 6 轮、33,366 步及末轮 CPU 零差重载，四组各完成 8 段、7,565 帧。核对了 495 个完整精度导出值、405 个 TrackEval 原始明细字段、64 条逐段差值、84 档标定记录、32 组因果前缀和 24 对白名单 GPU 作业检查。物理 GPU0/5 全程禁用。[检查](../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/checks.json)
 - **B2 通过冻结晋级门，X 未通过。** B2 相对最强 B1 的 HOTA / AssA / IDF1 提升 3.168 / 3.885 / 4.513 点，7/8 段 HOTA 胜出，高交叠 IDSW 少 76。相对 B0，HOTA 提升 4.572 点而总 IDSW 多 189 次。X 对 B1 提升 1.121 HOTA、1.485 AssA，逐段胜 5/8，高交叠 IDSW 多 23 次。比较限于单种子、复用 dev8 与固定 S21 检测。[权威报告](../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md)
 - **下一步。** 研究端单独冻结以 B2 为候选的 S23 确认协议，带匹配的 B1/B1a/B0 对照、历史强基线的兼容比较和身份切换代价门槛。S23 未启动。[结论范围](../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/CLAIMS_FROM_RESULTS.md)
+
+## 2026-12-07 · 立项 S23（B2 多种子确认、组件消融、时窗扩展与完整 val25 盲测）
+
+- **S22b 复核与 S23 方案确定：** 完整核验 `S22b` 指标与 `scripts/s22b_*.py` 源码后，确认 `X_OUR_FULL` 偏移头触发率过高（`58.7%`）予以永久放弃，正式晋级全部 6 项门槛达标的 `B2_VDA_MASK_ONLY`（`47.741 HOTA / 31.087 AssA`，相对 `B1` `+3.168 / +3.885`、`7/8` 胜出）。
+- **冻结 S23 协议（[任务书](a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md) / [协议](../manifests/protocols/s23_b2_confirm_and_scale_20261208.yaml) / [LATEST](a2a/LATEST.md)）：** 在 ~10 小时过夜多卡预算内（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 8.5h / 50.0 GPUh`、硬上限 `11.0h / 65.0 GPUh`）：
+  1. Stage A 抽取完整 `DanceTrack val`（25 段 / 25,508 帧）的冻结 `S21 YOLOX_MOT17CH_TRAIN32_CLEAN` 检测与 2012 `ImageNet-1K ViT-B/16` token 缓存，核验复用 `S22b` `seed 13` 资产及 `1..200` 前缀一致性；
+  2. Stage B 6 卡并发训练 `B1/B2` `seeds 37, 73`、组件消融 `B2_MASK_POOL_UNIFORM_MEM` 与 `B2_QMEM_ONLY_WHOLEBOX`（`seed 13`），及扩展尺度组 `B1_LONG / B2_LONG`（`12ep, WIDTH=256, HIST=12, MAX_GAP=24, MAX_AGE=60`），严格仅在 `train32` 后缀标定；
+  3. Stage C 汇总 `dev8` 三种子、`2×2` 组件分解及 `LONG` 门槛裁决；
+  4. Stage D 零调参盲测完整 `DanceTrack val25`（`B0, B1a, B1[13,37,73], B2[13,37,73]` + 条件晋级的 `LONG`），停在 Stage E（严禁触碰 `test35` 或自动 commit/push）。
+- **未执行 / 下一步：** 当前仅完成 S23 设计文档冻结，未运行 GPU；等待用户确认后 `commit` 并 `push` 交由服务器过夜执行。
