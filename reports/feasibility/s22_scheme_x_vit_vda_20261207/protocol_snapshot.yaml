@@ -1,0 +1,199 @@
+protocol_id: s22_scheme_x_vit_vda_20261207
+version: 1
+created_on: '2026-12-07'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S22_SCHEME_X_VIT_VDA_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s22_scheme_x_vit_vda_20261207
+claim_level: THESIS_INNOVATION_CANDIDATE_DEV8_ROUND_1_REQUIRES_MULTI_SEED_AND_VAL_FOR_CLAIM
+scheme: scheme_x_vit_visibility_decouple_and_temporal_association
+
+purpose: >
+  Round 1 thesis-level test of Scheme X (ViT-VDA: Neighbor-Conditioned ViT
+  Patch-Token Visibility Decoupling & Occlusion Center Correction + Visibility-Aware
+  Temporal Association) built directly on the frozen S21 clean YOLOX-X foundation
+  (YOLOX_MOT17CH_TRAIN32_CLEAN, dev8 DetA@0.30=76.493, train32+dev8 cached).
+  Tests whether decoupling occluded spatial ViT tokens and visible-box center drift
+  at the feature-to-association interface breaks the S21 OC-SORT+Byte ceiling
+  (43.168 HOTA / 25.915 AssA, where 71.4% of 1,127 IDSW involve IoU>=0.30 overlap
+  and 78.3% follow gaps) AND significantly outperforms a capacity-matched Whole-Box
+  ViT Temporal Transformer baseline (B1_WHOLEBOX_VIT) on the exact same detections.
+
+predecessors:
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+  s21_decision: FOUNDATION_GATE_MET
+  s21_selected_detector: YOLOX_MOT17CH_TRAIN32_CLEAN
+  s21_selected_detector_params: 98995378
+  s21_dev8_deta_030: 76.49307862708443
+  s21_dev8_crowd_deta_030: 69.97379413560817
+  s21_ocsort_byte_hota: 43.168359994888306
+  s21_ocsort_byte_assa: 25.915399193763733
+  s21_ocsort_byte_idsw: 1127
+  s21_train32_cache_frames: 34231
+  s21_train32_cache_detections: 269354
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  train_split: motion_train
+  train_sequences: 32
+  train_frames: 34231
+  eval_split: motion_dev
+  eval_sequences: 8
+  eval_frames: 7565
+  zero_dev8_training_overlap: true
+  frozen_detection_source:
+    run_id_train32: s21_c_mot17ch_train32_v1
+    run_id_dev8: s21_c_mot17ch_dev8_v1
+    detector_condition: YOLOX_MOT17CH_TRAIN32_CLEAN
+    cache_conf_min: 0.10
+    cache_nms_iou: 0.70
+    strict_sha256_verify_required: true
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+    - camel_bbox_app_kps_dancetrack.ckpt
+    - s08_huggingface_train_states
+  dev8_prior_exposure_disclosure: previously_inspected_for_s21_diagnostics_used_here_for_round1_gate_only
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Hybrid 6-GPU scheduling: Stage A/B0 feature extraction shards 40 sequences across
+    all 6 allowed GPUs asynchronously (1 process per physical GPU UUID); Stage B training
+    launches 4 controlled arms asynchronously on dedicated allowed single GPUs (e.g.,
+    GPUs 1, 2, 3, 4, leaving 6/7 for Stage A threshold calibration or sequence-sharded eval).
+    Each worker verifies idle/PCI/UUID/kernel health strictly for its assigned GPU UUID
+    and never exposes GPU 0 or GPU 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+visual_token_extractor:
+  primary_backbone:
+    name: dinov2_vits14
+    source: facebookresearch/dinov2_or_timm_lvd142m_zero_tracking_overlap
+    roi_grid: [7, 7]
+    token_dim: 384
+    precision: fp16_or_bf16_record_in_runtime_lock
+    gt_read_during_extraction: false
+  fallback_if_hub_blocked_in_stage_a:
+    name: s21_yolox_mot17ch_frozen_fpn_roi_tokens
+    checkpoint_source: s21_clean_yolox_foundation_v2_20261207_final_pth
+    roi_grid: [7, 7]
+    reason: zero_external_download_dependency_guaranteed_leakage_free
+  extraction_coverage_required:
+    train32_frames: 34231
+    train32_boxes: 269354
+    dev8_frames: 7565
+
+model_and_training_policy:
+  seed: 13
+  calibration_rule: >
+    Detection score cutoffs (e.g., two-stage high/low thresholds and association cost
+    weights) must be fixed a priori or calibrated strictly on a held-out subset of
+    motion_train32; zero threshold sweeping on motion_dev8 for checkpoint/model selection.
+  causal_inference_requirement: >
+    Online frame-by-frame execution (1..T) reading cached S21 detections + causal visual
+    tokens only; zero future-frame lookahead and zero GT access. Verify prefix equivalence
+    (frames 1..200 identical with frames 201..T removed) before Stage C scoring.
+  capacity_matching_rule: >
+    B1_WHOLEBOX_VIT must match X_OUR_FULL parameter count within +-5% by replacing the
+    neighbor-conditioned cross-attention visibility module with an equal-capacity
+    self-token MLP/Transformer block operating strictly per single box without neighbor
+    occlusion decoupling or center-shift prediction.
+
+  conditions:
+    B0_OCSORT_USEBYTE:
+      type: frozen_s21_reference_baseline
+      rerun_required: false
+      reference_hota: 43.168359994888306
+      reference_assa: 25.915399193763733
+    B1a_VIT_STATIC_BYTE:
+      type: zero_temporal_head_vit_cosine_plus_byte_motion
+      description: Static average-pooled DINOv2 ROI embedding cosine + Kalman/Byte motion
+      purpose: Quantify static ViT appearance + Byte baseline without learned temporal/VDA heads
+    B1_WHOLEBOX_VIT:
+      type: learned_capacity_matched_wholebox_baseline
+      description: Equal-capacity single-box ViT adapter + Temporal Association Transformer (no neighbor VDA, m=1, dx=dy=0)
+      losses: [L_id_contrastive, L_assoc_bipartite]
+    B2_VDA_MASK_ONLY:
+      type: ablation_visibility_mask_no_center_shift
+      description: Neighbor cross-attention patch visibility mask m_i + decoupled embedding + asymmetric anchor update, WITHOUT center shift (dx=dy=0)
+      losses: [L_id_contrastive, L_assoc_bipartite, L_vis_pseudo_and_cutout, L_sep_overlap_margin]
+    X_OUR_FULL:
+      type: full_scheme_x_vit_vda_center_and_temporal
+      description: Neighbor cross-attention VDA patch visibility m_i + occlusion center-shift (dx,dy) + decoupled embedding + asymmetric anchor & temporal cross-gap association
+      losses: [L_id_contrastive, L_assoc_bipartite, L_vis_pseudo_and_cutout, L_shift_synthetic_occlusion, L_sep_overlap_margin]
+
+stages:
+  A_env_vit_lock_and_smoke:
+    actions:
+      - verify_s21_train32_and_dev8_cache_sha256_and_zero_dev8_overlap
+      - lock_dinov2_vits14_or_fallback_yolox_fpn_and_extract_40seq_tokens_via_6gpu_async
+      - implement_and_verify_capacity_matched_B1_B2_X_models_plus_100step_smoke_and_prefix_causality_test
+      - freeze_runtime_lock_json
+    gate: zero_gpu_errors_exact_s21_hashes_matched_params_within_5pct_prefix_identical
+  B_6gpu_async_train32:
+    actions:
+      - launch_B1_B2_X_and_static_calibration_fit_async_across_allowed_single_gpus
+      - record_per_epoch_train_curves_lr_losses_grad_norms_and_vram_per_gpu
+      - verify_exact_final_epoch_checkpoint_cpu_reload_diff_0
+    gate: 100pct_steps_finite_zero_gpu_errors_all_arms_converged_within_budget
+  C_dev8_closed_loop_and_clear_diagnosis:
+    actions:
+      - run_strictly_online_gt_free_dev8_closed_loop_for_B1a_B1_B2_X_on_same_s21_cache
+      - score_all_arms_with_official_TrackEval_and_CLEAR_idsw_taxonomy
+      - measure_visible_ratio_calibration_and_high_overlap_idsw_reduction
+    gate: 8_of_8_seqs_7565_frames_exact_export_zero_gt_in_inference_prefix_pass
+  D_and_E_ablation_audit_and_stop:
+    actions:
+      - compute_full_ablation_and_per_sequence_deltas_against_B1_and_B0
+      - export_report_bundle_under_reports_feasibility_s22_scheme_x_vit_vda_20261207
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_gate_decision_before_s23_multiseed_val_test
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, IDSW]
+  round1_promotion_gate_to_s23_confirmation:
+    hota_gain_over_strongest_b1_min: 1.5
+    assa_gain_over_strongest_b1_min: 2.0
+    per_sequence_hota_wins_over_b1_min: 6
+    deta_max_drop_vs_b1: 0.5
+    high_overlap_idsw_reduction_required: true
+    must_exceed_b0_ocsort_byte: true
+  anti_rabbit_hole_rule: >
+    If X_OUR_FULL clears the promotion gate over capacity-matched B1_WHOLEBOX_VIT,
+    freeze architecture immediately and advance S23 to multi-seed (13, 37, 73),
+    DanceTrack val/test, SportsMOT, and PersonPath22 direct visible-box validation.
+    If X_OUR_FULL fails to beat B1 by >=1.5 HOTA / >=2.0 AssA, allow at most ONE
+    diagnostic-backed S22b revision (or pivot to Fallback Tier 1/2: CAMEL+2B/2A or Scheme Y DEIMv2).
+
+budgets:
+  wall_hours_target_max: 10.0
+  gpu_hours_target_max: 50.0
+  hard_stop_wall_hours: 14.0
+  hard_stop_gpu_hours: 75.0
+  extra_storage_gib_max: 35.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  val25_or_test35_authorized: false

@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "paired_seed": 13,
+  "eval_groups_expected": 4,
+  "eval_groups_completed": 4,
+  "eval_sequences_per_group": 8,
+  "frames_per_group": 7565,
+  "causal_prefix_exact_by_sequence": true,
+  "finite_training_steps": true,
+  "capacity_error": 0.011457179355344849,
+  "csv_roundtrip_exact": true,
+  "clear_matches_official": true,
+  "independent_reproduction": "NOT_RUN",
+  "handoff_verification": {
+    "exported_metric_fields_exact": 495,
+    "raw_trackeval_fields_checked_at_source_precision": 405,
+    "gt_boxes_per_condition": 81099,
+    "paired_sequence_rows": 32,
+    "finite_full_training_step_records": 100098,
+    "trajectory_prefixes_verified": 32,
+    "gpu_guard_pairs_verified": 21,
+    "artifact_hashes_verified_by_reviewer_before_handoff": 367,
+    "independent_reproduction": "NOT_RUN"
+  },
+  "semantic_integrity_review": {
+    "reviewer_model": "gpt-6.2-sol",
+    "reviewer_family": "openai",
+    "reviewer_reasoning": "ultra",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "verdict": "WARN"
+  }
+}

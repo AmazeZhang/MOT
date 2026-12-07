@@ -1,0 +1,88 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "single_seed_reused_dev_scope_and_provenance_fallback",
+  "summary": "Verified the frozen gate failure for the implemented PAFPN-based S22 configuration on reused motion_dev8. Scope and rollout evidence limit mechanism, backbone and generalization claims.",
+  "audited_input_hashes": {
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/aggregate_metrics.csv": "sha256:166b619ab7ca8999a37ca2239627dec8537873b0b0f81fd10db59440341dbf5e",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/per_sequence_metrics.csv": "sha256:ea6208d876b380a6f4906473a5cde7548557c5e32bffa91cd7141d7e2f51a76b",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/paired_sequence_deltas.csv": "sha256:4d1b57f46c71c4826298153445a1aa1d1001a83b55729e90d396512eb2487bc3",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/diagnostics.json": "sha256:a97f9ddbf74a0f6f49073c8c46fa28878062a9712bdc9bc83c3d427d643786db",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/protocol_snapshot.yaml": "sha256:a97e94c7dce340cc7d8e8c3cd5ca98484d2ca7d4314b815a7a2c73f03ab9f7c1",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/learning_curves.csv": "sha256:000b241f3904ca960d356377d0a4400e6d66efab4a8be34a62264e404f5cbe60",
+    "reports/feasibility/s22_scheme_x_vit_vda_20261207/cases.jsonl": "sha256:cd5bb641e52a177093434f4d964523a51ec1da1a1796a6b689a542eb76577407",
+    "/media/imc/data/mot-data/runs/s22_scheme_x_vit_vda_20261207/runtime_lock.json": "sha256:65ebfa980f33eac21e7870801a42e02c988d963173fb2ce951b3c7e1d61fbfcb",
+    "/media/imc/data/mot-data/runs/s22_scheme_x_vit_vda_20261207/pipeline_result.json": "sha256:7822712657c58ee54fc6a1bcc155e45ac851915615bb38d600c8ec6df6f4ad3d",
+    "/media/imc/data/mot-data/runs/s22_scheme_x_vit_vda_20261207/source_audit.json": "sha256:69723963acd03bc7729e28d7b000a7cb4b3cc96e30375dbef09c94729c769f41"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-07_run01/004-s22-integrity-review.response.md",
+  "agent_id": "/root/s22_integrity",
+  "verdict_id": "004-s22-integrity-review",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-07T12:35:32Z",
+  "date": "2026-12-07",
+  "auditor": "gpt-6.2-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Public DanceTrack GT; no GT input in feature extraction or rollout."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "TrackEval outputs use standard percentage scaling."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "Archived TrackEval, full-precision exports and run evidence reconcile."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Official scorer, paired deltas, taxonomy and proxy calibration were executed."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "Reused dev8, one learned seed, PAFPN fallback, bundled interventions and independent rollouts."
+    },
+    "eval_type": "real_gt",
+    "auxiliary_eval_types": [
+      "gt_derived_geometric_proxy",
+      "engineering_causal_prefix_and_finiteness"
+    ]
+  },
+  "deterministic_checks": {
+    "exported_metric_fields_exact": 495,
+    "raw_trackeval_fields_checked_at_source_precision": 405,
+    "gt_boxes_per_condition": 81099,
+    "paired_sequence_rows": 32,
+    "finite_full_training_step_records": 100098,
+    "trajectory_prefixes_verified": 32,
+    "gpu_guard_pairs_verified": 21,
+    "artifact_hashes_verified_by_reviewer_before_handoff": 367,
+    "independent_reproduction": "NOT_RUN"
+  },
+  "claims": [
+    {
+      "id": "promotion_gate_not_met",
+      "impact": "supported"
+    },
+    {
+      "id": "b2_over_b1_on_frozen_input",
+      "impact": "needs_qualifier"
+    },
+    {
+      "id": "attribution_to_visibility_or_geometry_submodule",
+      "impact": "unsupported"
+    },
+    {
+      "id": "dinov2_backbone_effect_or_generalization",
+      "impact": "unsupported"
+    }
+  ]
+}

@@ -82,3 +82,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - S20 完成 Stage E，裁决为 `FOUNDATION_GATE_NOT_MET`。洁净检测在 0.60 的总体 DetA 72.509、拥挤 DetA 64.448，均低于冻结门，两种阈值的完整结果已回传。OC-SORT 的 HOTA 36.063 → 39.009，IDSW 997 → 1,070。归档候选底座，等待研究端复核。[权威报告](baselines/s20_clean_yolox_foundation_20261207/README.md) · [结论边界](baselines/s20_clean_yolox_foundation_20261207/CLAIMS_FROM_RESULTS.md)
 
 - S21 完成 Stage E，`FOUNDATION_GATE_MET`。MOT17 初始化组在 0.30 下 DetA 为 76.493（拥挤三段 69.974），胜过 S17 7/8 段并被选定。两臂和六组跟踪均有精确指标，最佳检测组的 train32 缓存齐全。下一阶段等研究端另行冻结。[报告](baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [审计](baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md)
+
+- S22 完成 Stage E，裁决为 `PROMOTION_GATE_NOT_MET`。完整组低于最强 B1a，掩码组提升仅在与容量相近的学习对照 B1 比较中成立。结果使用 PAFPN 回退、seed 13 与复用 dev8。归档现有证据并等研究端复核。[报告](feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [结论范围](feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)

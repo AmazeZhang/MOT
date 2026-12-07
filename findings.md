@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-07 · S22 PAFPN fallback and Scheme X first-round gate
+
+- On reused dev8 at seed 13, full X scored 40.962 HOTA and 22.849 AssA. The strongest static control scored 44.453 and 27.288. Full X also missed the required gains against capacity-matched B1, so the same-family provisional claim review rejected S23 promotion.
+- The mask-and-memory package B2 gained 3.080 HOTA and 3.328 AssA over learned B1 and remained 1.172 HOTA below static B1a. X's geometric visibility proxy scores improved over B2 while its closed-loop results fell. Changes in training targets, motion geometry and initialization limit attribution. The review leaves S22 closed and routes candidate follow-up to a separately scoped design. [Report](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [Claim review](reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-07 · S21 clean YOLOX-X foundation and fixed OC-SORT comparisons
 
 - Both detector recipes cleared the frozen 0.30 gate on reused dev8 at seed 13 and won 7 of 8 sequences against S17. The MOT17-initialized 16-epoch recipe also passed at 0.60. Its 76.493 overall and 69.974 crowd-three DetA at 0.30 determined the detector choice. All 32 train32 detection caches are archived.

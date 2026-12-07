@@ -1,10 +1,10 @@
-# Latest Experiment Handoff (`a2a/LATEST`)
+# Latest Experiment Handoff
 
-## 当前任务 · S22（方案 X 第 1 轮）：`ViT-VDA` 遮挡可见性解耦与时空关联协同（`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`）
+## 当前任务 · S22 方案 X（COMPLETED）
 
-1. **前置决策依据：** 用户复核 [S21 权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)（`FOUNDATION_GATE_MET`，审计 `PASS`，`YOLOX_MOT17CH_TRAIN32_CLEAN` 达 `76.493 / 69.974`、`OCSORT_060_USEBYTE` 为 `43.168 HOTA / 25.915 AssA / 1,127 IDSW` 且 `71.4%` 切换伴随高交叠）后，正式选定 **方案 X** 启动论文级架构创新第 1 轮验证。
-2. **本轮任务与冻结协议：** 请按 **[S22 服务端任务书](S22_SCHEME_X_VIT_VDA_TASK.md)** 与冻结协议 **[s22_scheme_x_vit_vda_20261207.yaml](../../manifests/protocols/s22_scheme_x_vit_vda_20261207.yaml)**（状态 `DESIGN_READY_NOT_RUN`），直接复用 `S21 MOT17CH` 洁净 `train32`（34,231 帧 / 269,354 框）与 `dev8`（7,565 帧）检测缓存：在 Stage A 用 `6` 卡并发抽取 `dinov2_vits14`（7×7 patch token， hub 受阻则回退 S21 冻结 FPN）并完成 `1..200` 前缀因果验收与 `±5%` 等容量校验；Stage B 用允许卡异步并发训练并评测 **`B1a_VIT_STATIC_BYTE`、`B1_WHOLEBOX_VIT`（等参数强对照）、`B2_VDA_MASK_ONLY` 与 `X_OUR_FULL`**。
-3. **晋级门、硬件与停止线：** `X_OUR_FULL` 须相对最强 `B1` 净胜 `>= +1.5 HOTA` 与 `>= +2.0 AssA`（逐视频 `>= 6/8`）才进 `S23`（多种子/`val`/`test`/`SportsMOT`/`PersonPath22`）；严格禁用物理 **GPU0 与 GPU5**，仅用物理 GPU `1,2,3,4,6,7`（目标 `<= 10.0h / 50.0 GPUh`、硬上限 `14.0h / 75.0 GPUh`）；停在 Stage E 交回，禁止自动 `commit`/`push` 或接触 `val/test`。
+北京时间 2026-12-07 20:19:50 完成并停在 Stage E，裁决为 **`PROMOTION_GATE_NOT_MET`**。完整组 X 对最强静态对照 B1a 的 HOTA 和 AssA 分别低 3.491 和 4.439 点。对等容量学习对照 B1 分别高 0.762 和 0.744 点，未达门。掩码组 B2 对 B1 分别高 3.080 和 3.328 点，总体 HOTA 仍低于 B1a。结论限于 S21 冻结 PAFPN 特征、seed 13 与复用 dev8。[权威报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md)
+
+下一步由研究端核对现有失败证据，再按冻结止损规则决定一次有证据的修订或转向。S23 未启动。[结论范围](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/CLAIMS_FROM_RESULTS.md)
 
 ---
 

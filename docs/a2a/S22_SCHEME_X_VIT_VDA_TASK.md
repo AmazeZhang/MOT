@@ -1,6 +1,6 @@
 # S22（方案 X 第 1 轮）：`ViT-VDA` 邻居感知遮挡可见性解耦与时空关联协同
 
-> 当前执行状态为 **`NOT_RUN / DESIGN_READY_SERVER_IMPL_ASSIGNED`**（仅立项与冻结协议；S22 特征提取、模型结构、异步调度与评测脚本由服务器端实现并锁入 `runtime_lock.json`）。
+> 当前执行状态为 **`COMPLETED`**。[报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md)
 > 冻结协议：[s22_scheme_x_vit_vda_20261207.yaml](../../manifests/protocols/s22_scheme_x_vit_vda_20261207.yaml)。
 > 前置依据：[S21 权威报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md) · [S21 审计](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/EXPERIMENT_AUDIT.md) · [S21 错因诊断](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/diagnostics.json) · [S22 架构级调研](../research/s22_arch_e2e_vit_dit_survey_20261207.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。
