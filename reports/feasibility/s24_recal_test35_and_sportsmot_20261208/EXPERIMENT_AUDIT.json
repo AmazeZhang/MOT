@@ -1,0 +1,95 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "scope_exceeds_evidence",
+  "summary": "S24 supports the prespecified emission-policy selection and paired local SportsMOT comparisons under the shared transferred detector.",
+  "audited_input_hashes": {
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/phase_b_gate.json": "sha256:d5b729927a96402b563d66e6869a398a8a1f425b227d873db8e2c0d4097b00b0",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/phase_b_plan.json": "sha256:77dada541465179b270eb7f3ea1fd26dc476d94a8e2f5762d6620ff917c5a01d",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/phase2_runtime_lock.json": "sha256:d261565050542cf87c5b29ace1f52f310b15ede15fe508b7db050761072331cd",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/source_audit.json": "sha256:c648bf0d3d25096f043475685296749298a0170a949dead8b329579ea0c287f0",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/sports_detector_gate.json": "sha256:fe5190a688fb83c92103c91b9108e05acfffaab2282a17d702dead65a1745282",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/sports_storage_v2_lock.json": "sha256:bd1e41ad118c71021b04869394c3558140c57dda902bf938494fc06dd5bc3058",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/pipeline_result.json": "sha256:e26bc512da141aa0326fa5727df3b144634b22adbe08b09569d38ae733ddadcb",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/test35_package_manifest.json": "sha256:992d1411d42c632ba9007ad60f8bd3353b6c9803d8c7b321493ea9243a3d3739",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/official/phase_b_dev/bundle.json": "sha256:05b38ae5ff81af455275538490853f9598ed3abb2b949f45c66f4b3adacc6c0b",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/official/phase_b_val/bundle.json": "sha256:447fc45683c8d09ee65ca1184f7930e8dcd356a5c816e68dd8be5534a2be4486",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/official/sports_zero/bundle.json": "sha256:1b311b922d75a818656419e460a27f897f23359ec1fe2a9fe43fc6fb6bbca3b3",
+    "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/official/sports_in/bundle.json": "sha256:529d534de7028f19f91f9696958ad18cd7afaa01fd6a176ecfb93b0b90afc265",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/aggregate_metrics.csv": "sha256:66d7bf78a4aab3530f4af3622f015c10cc1a1b08d806247dd8daa29e40570fb6",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/per_sequence_metrics.csv": "sha256:9ff5bed5364e03a606448b8059b19f8f96adf3b65a303c7d2ef32c27d59187ab",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/seed_summary.csv": "sha256:3890d732e3cbe9b143c4e85ddabc60988230ee7fa78a29f9bfc6ac23f640e413",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/clear_breakdown.csv": "sha256:38229b14a5af3e3f835278e5c3dd9d571c2f80e8f128af2adf03222b0f41d4f6",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/protocol_snapshot.yaml": "sha256:59f36f161559a10da2f97bc181f5e4e8a88195c40a907b3406c718eeab8ab05c",
+    "reports/feasibility/s24_recal_test35_and_sportsmot_20261208/sportsmot_learning_curves.json": "sha256:8f47a3b6da689bca67d9115f7616cb8f251b196ec4ee0f11f8ad15c4c9b0e1ab"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-08_run01/002-s24-integrity-review.response.md",
+  "claim_trace_path": ".aris/traces/result-to-claim/2026-12-08_run01/002-s24-claim-review.response.md",
+  "agent_id": "/root/s24_integrity",
+  "verdict_id": "002-s24-integrity-review",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-08T17:01:04.772049+08:00",
+  "date": "2026-12-08",
+  "auditor": "gpt-6.2-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "155 GT hashes and official offline scoring verified by reviewer."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "Fixed percentage conversion, 360 calibration objectives reconciled."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "Formal scores, trajectories, final weights, logs and archive hashes reconciled."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Executed official scoring and CLEAR, linked disk budget recovery."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "val25 and val45 selection exposure, shared cross-tracking detector, composite association and subgroup regressions."
+    },
+    "eval_type": "real_gt",
+    "auxiliary_eval_types": [
+      "train_suffix_identity_proxy",
+      "offline_CLEAR_categories",
+      "causal_engineering_prefix_check",
+      "test35_packaging_no_gt"
+    ]
+  },
+  "deterministic_checks": {
+    "official_export_fields": 14490,
+    "trackeval_original_detailed_fields": 14085,
+    "paired_seed_rows": 140,
+    "new_rollout_prefixes": 58,
+    "test35_trajectory_members": 315,
+    "gpu_guards": 124,
+    "sports_final_checkpoints": 6,
+    "sports_finite_training_steps": 164520,
+    "claim_values_located": 274,
+    "reviewer_labeled_gt_hashes": 155,
+    "reviewer_assoc_trace_pairs": 264,
+    "reviewer_trackeval_summaries": 49,
+    "reviewer_fresh_labeled_trajectory_hashes": 1236,
+    "independent_reproduction": "NOT_RUN"
+  },
+  "claim_impacts": {
+    "frozen_val25_policy_selection": "supported",
+    "rec_strict_output_filter_effect": "supported",
+    "sportsmot_paired_local_tracking": "needs_qualifier",
+    "native_OCSORT_high_overlap_closure": "unsupported",
+    "isolated_mask_effect": "unsupported",
+    "test35_engineering_packages": "supported",
+    "test35_online_performance": "unavailable"
+  }
+}

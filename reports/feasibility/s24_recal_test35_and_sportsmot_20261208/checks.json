@@ -1,0 +1,101 @@
+{
+  "status": "COMPLETED",
+  "groups": {
+    "phase_b_dev_S23_BASE": 9,
+    "phase_b_dev_RECAL_PENALIZED": 8,
+    "phase_b_dev_STRICT_HIGH_EMIT": 8,
+    "phase_b_val_S23_BASE": 9,
+    "phase_b_val_RECAL_PENALIZED": 8,
+    "phase_b_val_STRICT_HIGH_EMIT": 8,
+    "sports_zero": 9,
+    "sports_in": 6
+  },
+  "aggregate_rows": 110,
+  "per_sequence_rows": 1500,
+  "coverage": {
+    "phase_b_dev_S23_BASE": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_dev_RECAL_PENALIZED": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_dev_STRICT_HIGH_EMIT": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_val_S23_BASE": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "phase_b_val_RECAL_PENALIZED": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "phase_b_val_STRICT_HIGH_EMIT": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "sports_zero": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 45,
+      "status": "PASS"
+    },
+    "sports_in": {
+      "expected_conditions": 6,
+      "completed_conditions": 6,
+      "expected_sequences_per_condition": 45,
+      "status": "PASS"
+    },
+    "test35": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 35,
+      "status": "PASS"
+    }
+  },
+  "frozen_checkpoint_count": 6,
+  "dancetrack_weight_updates": 0,
+  "calibration_grid_rows": 360,
+  "new_sports_finite_training_steps": 164520,
+  "validated_test35_zips": 9,
+  "completed_gpu_guards": 124,
+  "official_test35_score": "NOT_SUBMITTED",
+  "independent_reproduction": "NOT_RUN",
+  "archive_validation": {
+    "status": "PASS",
+    "executed_at": "2026-12-08T17:01:04.772049+08:00",
+    "check_command": "/media/imc/data/mot-data/envs/s01-motip/bin/python .aris/verify_s24_report.py",
+    "field_counts": {
+      "official_export_fields": 14490,
+      "trackeval_original_detailed_fields": 14085,
+      "paired_seed_rows": 140,
+      "new_rollout_prefixes": 58,
+      "test35_trajectory_members": 315,
+      "gpu_guards": 124,
+      "sports_final_checkpoints": 6,
+      "sports_finite_training_steps": 164520,
+      "claim_values_located": 274
+    },
+    "replayed_training_or_scoring": false
+  },
+  "same_family_review": {
+    "integrity": "WARN",
+    "claim_supported": "partial",
+    "acceptance_status": "provisional"
+  }
+}

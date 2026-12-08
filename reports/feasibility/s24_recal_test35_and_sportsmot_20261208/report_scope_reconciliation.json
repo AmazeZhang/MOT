@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-08T16:45:54.369653+08:00",
+  "scope_labels": {
+    "dev": "motion_dev8",
+    "val": "dancetrack_val25",
+    "sports_val": "sportsmot_val45"
+  },
+  "metric_values_changed": false,
+  "files": [
+    {
+      "file": "seed_summary.csv",
+      "column": "scope_id",
+      "rows_relabelled": 60,
+      "before_path": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/report_before_scope_label_reconciliation/seed_summary.csv",
+      "before_sha256": "19fe6dfae0de3d7d0cd2e78def85de71b65c52384a4537cc9e6f57fc554fac6e",
+      "after_sha256": "3890d732e3cbe9b143c4e85ddabc60988230ee7fa78a29f9bfc6ac23f640e413"
+    },
+    {
+      "file": "paired_sequence_summary.csv",
+      "column": "scope",
+      "rows_relabelled": 24,
+      "before_path": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/report_before_scope_label_reconciliation/paired_sequence_summary.csv",
+      "before_sha256": "e3a2c6e21f3c894dd8844cec3b960a13ef55c9824e9b9503ee7416224ac74d51",
+      "after_sha256": "f1186fcfd0586d236c3fed4e21e0a82970525ef0dada07f7eed1f021918aa893"
+    }
+  ]
+}

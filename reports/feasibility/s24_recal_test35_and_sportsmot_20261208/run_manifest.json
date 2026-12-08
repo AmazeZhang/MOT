@@ -1,0 +1,2973 @@
+{
+  "terminal": {
+    "status": "COMPLETED",
+    "stop_stage": "E",
+    "ended_at": "2026-12-08T16:43:50.546160+08:00",
+    "stages": {
+      "B": {
+        "status": "COMPLETED",
+        "ended_at": "2026-12-08T13:03:25.248717+08:00",
+        "selected": "STRICT_HIGH_EMIT"
+      },
+      "C": {
+        "status": "COMPLETED",
+        "packages": 9,
+        "policy": "STRICT_HIGH_EMIT"
+      },
+      "D": {
+        "status": "COMPLETED",
+        "reason": null,
+        "selection": {
+          "selected": "s21",
+          "threshold": 65.0,
+          "coco": {
+            "DetA": 12.607910797784202,
+            "DetRe": 87.49244762094396,
+            "DetPr": 12.76955520244021,
+            "LocA": 89.62125182151794,
+            "TP": 282072,
+            "FP": 1743089,
+            "FN": 13501,
+            "ms_per_frame": 96.92781842192198,
+            "trainable_params": null
+          },
+          "per_sequence": {
+            "v_00HRwkvvjtQ_c001": {
+              "DetA": 8.565014992889605,
+              "DetRe": 89.97264833826767,
+              "DetPr": 8.628876958238452,
+              "LocA": 91.11719978483099,
+              "TP": 10885,
+              "FP": 106689,
+              "FN": 391,
+              "ms_per_frame": 97.22541169279052,
+              "trainable_params": null
+            },
+            "v_00HRwkvvjtQ_c003": {
+              "DetA": 8.973908640052143,
+              "DetRe": 91.50872763834501,
+              "DetPr": 9.030790666216298,
+              "LocA": 91.60308963374088,
+              "TP": 10974,
+              "FP": 102343,
+              "FN": 209,
+              "ms_per_frame": 99.57480264337681,
+              "trainable_params": null
+            },
+            "v_00HRwkvvjtQ_c005": {
+              "DetA": 9.155243870459104,
+              "DetRe": 88.1728853050031,
+              "DetPr": 9.2445205504957,
+              "LocA": 90.42200508870577,
+              "TP": 5208,
+              "FP": 46697,
+              "FN": 234,
+              "ms_per_frame": 97.98490757578105,
+              "trainable_params": null
+            },
+            "v_00HRwkvvjtQ_c007": {
+              "DetA": 5.971240330683558,
+              "DetRe": 83.7427263197146,
+              "DetPr": 6.0169616125916185,
+              "LocA": 87.17929814991197,
+              "TP": 6054,
+              "FP": 83827,
+              "FN": 404,
+              "ms_per_frame": 100.38806107211359,
+              "trainable_params": null
+            },
+            "v_00HRwkvvjtQ_c008": {
+              "DetA": 8.556303460347026,
+              "DetRe": 89.49741203533975,
+              "DetPr": 8.624143153429031,
+              "LocA": 91.15660410178336,
+              "TP": 9158,
+              "FP": 89823,
+              "FN": 380,
+              "ms_per_frame": 99.14259126340662,
+              "trainable_params": null
+            },
+            "v_00HRwkvvjtQ_c011": {
+              "DetA": 6.970112893338267,
+              "DetRe": 84.73978230827733,
+              "DetPr": 7.029927806242515,
+              "LocA": 87.90353662089298,
+              "TP": 6578,
+              "FP": 77572,
+              "FN": 403,
+              "ms_per_frame": 98.5653858992039,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c004": {
+              "DetA": 6.446202197357227,
+              "DetRe": 84.34325997766695,
+              "DetPr": 6.503033981119331,
+              "LocA": 88.4990372155842,
+              "TP": 5817,
+              "FP": 75439,
+              "FN": 448,
+              "ms_per_frame": 95.42887513467792,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c005": {
+              "DetA": 6.179957680012051,
+              "DetRe": 83.2897107067861,
+              "DetPr": 6.239212627865767,
+              "LocA": 88.91592464948955,
+              "TP": 3547,
+              "FP": 48262,
+              "FN": 334,
+              "ms_per_frame": 95.25055470202588,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c006": {
+              "DetA": 6.263108286810548,
+              "DetRe": 84.44917970582058,
+              "DetPr": 6.321020826305214,
+              "LocA": 89.46219557210019,
+              "TP": 3372,
+              "FP": 46127,
+              "FN": 333,
+              "ms_per_frame": 95.1883518555931,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c007": {
+              "DetA": 7.290432357082241,
+              "DetRe": 83.71327535102242,
+              "DetPr": 7.370024105828059,
+              "LocA": 88.580994856985,
+              "TP": 2786,
+              "FP": 31358,
+              "FN": 220,
+              "ms_per_frame": 95.8652540738952,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c008": {
+              "DetA": 7.229577926428695,
+              "DetRe": 84.70869942715294,
+              "DetPr": 7.30657436345753,
+              "LocA": 89.60356963308233,
+              "TP": 2781,
+              "FP": 32127,
+              "FN": 230,
+              "ms_per_frame": 96.97816295495004,
+              "trainable_params": null
+            },
+            "v_0kUtTtmLaJA_c010": {
+              "DetA": 6.087602743584859,
+              "DetRe": 84.1244145443565,
+              "DetPr": 6.142111259855723,
+              "LocA": 89.15764532591167,
+              "TP": 2825,
+              "FP": 39031,
+              "FN": 231,
+              "ms_per_frame": 96.78305928159885,
+              "trainable_params": null
+            },
+            "v_2QhNRucNC7E_c017": {
+              "DetA": 22.79947164811586,
+              "DetRe": 92.47484489491112,
+              "DetPr": 23.052568067061273,
+              "LocA": 91.70868584984227,
+              "TP": 6537,
+              "FP": 20027,
+              "FN": 85,
+              "ms_per_frame": 96.88502639338063,
+              "trainable_params": null
+            },
+            "v_4-EmEtrturE_c009": {
+              "DetA": 14.39129355314531,
+              "DetRe": 90.02173260638588,
+              "DetPr": 14.573651552200317,
+              "LocA": 91.75692577111093,
+              "TP": 2669,
+              "FP": 14534,
+              "FN": 116,
+              "ms_per_frame": 95.1971743600443,
+              "trainable_params": null
+            },
+            "v_4r8QL_wglzQ_c001": {
+              "DetA": 7.2709994488640834,
+              "DetRe": 87.90817950901231,
+              "DetPr": 7.324786533258464,
+              "LocA": 89.71932969595257,
+              "TP": 7848,
+              "FP": 90360,
+              "FN": 335,
+              "ms_per_frame": 96.54419964675279,
+              "trainable_params": null
+            },
+            "v_5ekaksddqrc_c001": {
+              "DetA": 10.332644024961873,
+              "DetRe": 83.81849041110591,
+              "DetPr": 10.48730656896767,
+              "LocA": 88.15358908552872,
+              "TP": 4726,
+              "FP": 36155,
+              "FN": 389,
+              "ms_per_frame": 97.66902010178786,
+              "trainable_params": null
+            },
+            "v_5ekaksddqrc_c002": {
+              "DetA": 11.988932423685727,
+              "DetRe": 86.62789134602798,
+              "DetPr": 12.155661241788614,
+              "LocA": 89.2662923586996,
+              "TP": 5444,
+              "FP": 35441,
+              "FN": 293,
+              "ms_per_frame": 97.6433488227209,
+              "trainable_params": null
+            },
+            "v_5ekaksddqrc_c003": {
+              "DetA": 11.30675761715362,
+              "DetRe": 84.85280981189327,
+              "DetPr": 11.475664004683495,
+              "LocA": 88.44040130314073,
+              "TP": 11059,
+              "FP": 76192,
+              "FN": 741,
+              "ms_per_frame": 95.06261760082455,
+              "trainable_params": null
+            },
+            "v_5ekaksddqrc_c004": {
+              "DetA": 11.913075611779563,
+              "DetRe": 85.30144534612957,
+              "DetPr": 12.097647786140442,
+              "LocA": 88.78658382516159,
+              "TP": 7275,
+              "FP": 47392,
+              "FN": 478,
+              "ms_per_frame": 97.75449038716033,
+              "trainable_params": null
+            },
+            "v_5ekaksddqrc_c005": {
+              "DetA": 11.810892898785442,
+              "DetRe": 87.88963273951882,
+              "DetPr": 11.961250654176663,
+              "LocA": 90.24272529702438,
+              "TP": 8925,
+              "FP": 60020,
+              "FN": 458,
+              "ms_per_frame": 96.35400075901998,
+              "trainable_params": null
+            },
+            "v_9MHDmAMxO5I_c002": {
+              "DetA": 19.04259073106866,
+              "DetRe": 83.4834054896706,
+              "DetPr": 19.616076114930607,
+              "LocA": 88.87625744468288,
+              "TP": 2413,
+              "FP": 8831,
+              "FN": 229,
+              "ms_per_frame": 95.14353236828437,
+              "trainable_params": null
+            },
+            "v_9MHDmAMxO5I_c003": {
+              "DetA": 19.955800630544363,
+              "DetRe": 85.97425536105507,
+              "DetPr": 20.494449060214194,
+              "LocA": 90.13938966550326,
+              "TP": 2255,
+              "FP": 7985,
+              "FN": 186,
+              "ms_per_frame": 92.60642647344528,
+              "trainable_params": null
+            },
+            "v_9MHDmAMxO5I_c004": {
+              "DetA": 19.75919949380975,
+              "DetRe": 79.75494312612635,
+              "DetPr": 20.587256511575298,
+              "LocA": 88.54803599809345,
+              "TP": 4411,
+              "FP": 15358,
+              "FN": 692,
+              "ms_per_frame": 96.62068435605,
+              "trainable_params": null
+            },
+            "v_9MHDmAMxO5I_c006": {
+              "DetA": 17.962633406645374,
+              "DetRe": 81.84099213073128,
+              "DetPr": 18.51673796772957,
+              "LocA": 87.53564295015836,
+              "TP": 2301,
+              "FP": 9195,
+              "FN": 300,
+              "ms_per_frame": 96.21906565432177,
+              "trainable_params": null
+            },
+            "v_9MHDmAMxO5I_c009": {
+              "DetA": 19.373211735173275,
+              "DetRe": 83.77882712765744,
+              "DetPr": 19.932244325938978,
+              "LocA": 88.63021198071932,
+              "TP": 5168,
+              "FP": 18353,
+              "FN": 428,
+              "ms_per_frame": 96.2899063707649,
+              "trainable_params": null
+            },
+            "v_BgwzTUxJaeU_c008": {
+              "DetA": 8.969287358616528,
+              "DetRe": 87.5707143231442,
+              "DetPr": 9.057643617454328,
+              "LocA": 89.75370902764169,
+              "TP": 4250,
+              "FP": 39015,
+              "FN": 225,
+              "ms_per_frame": 98.73158346198034,
+              "trainable_params": null
+            },
+            "v_BgwzTUxJaeU_c012": {
+              "DetA": 6.298214157945231,
+              "DetRe": 86.262803956082,
+              "DetPr": 6.3456362211390545,
+              "LocA": 89.02076294547633,
+              "TP": 5434,
+              "FP": 73425,
+              "FN": 367,
+              "ms_per_frame": 100.70282037908797,
+              "trainable_params": null
+            },
+            "v_BgwzTUxJaeU_c014": {
+              "DetA": 6.477258805381625,
+              "DetRe": 87.82202977883188,
+              "DetPr": 6.521920506891451,
+              "LocA": 89.96618986129761,
+              "TP": 9215,
+              "FP": 121402,
+              "FN": 485,
+              "ms_per_frame": 98.87217391701415,
+              "trainable_params": null
+            },
+            "v_G-vNjfx1GGc_c004": {
+              "DetA": 25.09693734739956,
+              "DetRe": 91.22914766010484,
+              "DetPr": 25.45893349145588,
+              "LocA": 91.22451449695387,
+              "TP": 7964,
+              "FP": 21194,
+              "FN": 173,
+              "ms_per_frame": 94.62110917333996,
+              "trainable_params": null
+            },
+            "v_G-vNjfx1GGc_c008": {
+              "DetA": 56.766236691098456,
+              "DetRe": 94.83121727642259,
+              "DetPr": 57.683314853592925,
+              "LocA": 93.16124539626273,
+              "TP": 4557,
+              "FP": 2961,
+              "FN": 16,
+              "ms_per_frame": 94.223614602015,
+              "trainable_params": null
+            },
+            "v_G-vNjfx1GGc_c600": {
+              "DetA": 19.643694515291013,
+              "DetRe": 92.23438469987167,
+              "DetPr": 19.822317989248976,
+              "LocA": 91.33383663077103,
+              "TP": 5403,
+              "FP": 20012,
+              "FN": 59,
+              "ms_per_frame": 95.8265049100155,
+              "trainable_params": null
+            },
+            "v_G-vNjfx1GGc_c601": {
+              "DetA": 49.030599507846325,
+              "DetRe": 90.34550793861088,
+              "DetPr": 50.551979322182504,
+              "LocA": 90.91459418597975,
+              "TP": 5401,
+              "FP": 4525,
+              "FN": 153,
+              "ms_per_frame": 99.41827218915218,
+              "trainable_params": null
+            },
+            "v_ITo3sCnpw_k_c007": {
+              "DetA": 20.436038919969608,
+              "DetRe": 88.1401359250671,
+              "DetPr": 20.815979630539292,
+              "LocA": 89.6472830521433,
+              "TP": 9373,
+              "FP": 32038,
+              "FN": 407,
+              "ms_per_frame": 96.47819624394019,
+              "trainable_params": null
+            },
+            "v_ITo3sCnpw_k_c010": {
+              "DetA": 37.119611259549856,
+              "DetRe": 87.5911063073497,
+              "DetPr": 37.983423745945885,
+              "LocA": 88.1072078880511,
+              "TP": 7497,
+              "FP": 10271,
+              "FN": 208,
+              "ms_per_frame": 95.50527450722127,
+              "trainable_params": null
+            },
+            "v_ITo3sCnpw_k_c011": {
+              "DetA": 28.365812783962802,
+              "DetRe": 88.13302665948868,
+              "DetPr": 29.071118957117985,
+              "LocA": 89.37163980383622,
+              "TP": 9357,
+              "FP": 20159,
+              "FN": 379,
+              "ms_per_frame": 95.79879385566208,
+              "trainable_params": null
+            },
+            "v_ITo3sCnpw_k_c012": {
+              "DetA": 33.04327465593815,
+              "DetRe": 88.83376721488801,
+              "DetPr": 33.732291938442934,
+              "LocA": 89.0590677135869,
+              "TP": 10628,
+              "FP": 17898,
+              "FN": 204,
+              "ms_per_frame": 95.86980981177048,
+              "trainable_params": null
+            },
+            "v_cC2mHWqMcjk_c007": {
+              "DetA": 10.981474993260283,
+              "DetRe": 87.56673288972753,
+              "DetPr": 11.106224162013907,
+              "LocA": 89.7837331420497,
+              "TP": 7479,
+              "FP": 54627,
+              "FN": 398,
+              "ms_per_frame": 94.83295656971787,
+              "trainable_params": null
+            },
+            "v_cC2mHWqMcjk_c008": {
+              "DetA": 11.842021561766925,
+              "DetRe": 87.12631965938368,
+              "DetPr": 12.010142207145691,
+              "LocA": 90.56634024569863,
+              "TP": 2617,
+              "FP": 17601,
+              "FN": 170,
+              "ms_per_frame": 96.02771517771214,
+              "trainable_params": null
+            },
+            "v_cC2mHWqMcjk_c009": {
+              "DetA": 12.114764808824189,
+              "DetRe": 87.09841009817625,
+              "DetPr": 12.280752549045964,
+              "LocA": 89.84720205005846,
+              "TP": 4637,
+              "FP": 29952,
+              "FN": 240,
+              "ms_per_frame": 94.80258449419019,
+              "trainable_params": null
+            },
+            "v_dw7LOz17Omg_c053": {
+              "DetA": 28.748727491811703,
+              "DetRe": 89.03970741911938,
+              "DetPr": 29.369431420376422,
+              "LocA": 89.68741423205326,
+              "TP": 8566,
+              "FP": 18201,
+              "FN": 263,
+              "ms_per_frame": 95.83076668363488,
+              "trainable_params": null
+            },
+            "v_dw7LOz17Omg_c067": {
+              "DetA": 33.49525967710896,
+              "DetRe": 92.03984188406092,
+              "DetPr": 34.0422677758493,
+              "LocA": 91.25407651851052,
+              "TP": 6877,
+              "FP": 11938,
+              "FN": 82,
+              "ms_per_frame": 99.53150921113169,
+              "trainable_params": null
+            },
+            "v_i2_L4qquVg0_c006": {
+              "DetA": 52.73059576651767,
+              "DetRe": 81.16806705335253,
+              "DetPr": 56.10804514665353,
+              "LocA": 85.47213359882957,
+              "TP": 11191,
+              "FP": 6024,
+              "FN": 709,
+              "ms_per_frame": 97.94431269590466,
+              "trainable_params": null
+            },
+            "v_i2_L4qquVg0_c007": {
+              "DetA": 42.35860975214133,
+              "DetRe": 85.55901899051509,
+              "DetPr": 43.35876353036024,
+              "LocA": 85.85234660851327,
+              "TP": 4785,
+              "FP": 4742,
+              "FN": 43,
+              "ms_per_frame": 96.4808453459338,
+              "trainable_params": null
+            },
+            "v_i2_L4qquVg0_c009": {
+              "DetA": 34.64312976912448,
+              "DetRe": 90.1760137394855,
+              "DetPr": 35.43107431185873,
+              "LocA": 90.56177296136555,
+              "TP": 7731,
+              "FP": 12467,
+              "FN": 205,
+              "ms_per_frame": 96.91259911885966,
+              "trainable_params": null
+            },
+            "v_i2_L4qquVg0_c010": {
+              "DetA": 53.755496520745126,
+              "DetRe": 91.05352328011864,
+              "DetPr": 55.34350197566184,
+              "LocA": 91.21001017721075,
+              "TP": 8094,
+              "FP": 5499,
+              "FN": 168,
+              "ms_per_frame": 94.05489709494897,
+              "trainable_params": null
+            }
+          },
+          "frames": 26970,
+          "gt_role": "prespecified validation detector-family selection only",
+          "provenance": "CROSS_TRACKING_DETECTOR_TRANSFER"
+        },
+        "storage_retry": "s24_sports_storage_v2",
+        "zero_shot_conditions": 9,
+        "in_domain_conditions": 6,
+        "prior_terminal_path": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/failed_attempts/sports_storage_v1/pipeline_result.json",
+        "prior_terminal_sha256": "228a40eb1f4c5d5bfed85885327197a991c70611d028cfb4bab8ff80b028661c"
+      }
+    },
+    "wall_hours": 4.435004090004497,
+    "gpu_hours": 17.544268062843216,
+    "storage": {
+      "used_bytes": 22451055155,
+      "free_bytes": 1304862404608
+    }
+  },
+  "protocol_sha256": "59f36f161559a10da2f97bc181f5e4e8a88195c40a907b3406c718eeab8ab05c",
+  "inputs": {
+    "dancetrack": "AVAILABLE",
+    "sportsmot": "AVAILABLE"
+  },
+  "scope_sequences": {
+    "train": {
+      "dancetrack0001": {
+        "frames": 703,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001",
+        "gt_sha256": "0b8053212b4aa657cdc9834491c6f156af5ff7c8aad88ab152981b3950d840cc",
+        "sport": null
+      },
+      "dancetrack0002": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002",
+        "gt_sha256": "3f8d49f7bd61e9fcaffdcac9cf488375f7a50b489467ac66ec84414ab51d80f2",
+        "sport": null
+      },
+      "dancetrack0006": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006",
+        "gt_sha256": "61468c844f10f9d3966be88850b62a6df541d194836ba4ff399b6529433a97a5",
+        "sport": null
+      },
+      "dancetrack0008": {
+        "frames": 883,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008",
+        "gt_sha256": "7a2ec4354287fe0d4ba477ddbe1f29c8c19a5fc5cefc6bcf8eecb963e175f2df",
+        "sport": null
+      },
+      "dancetrack0015": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015",
+        "gt_sha256": "13f67eda2c11e6f9eba23b6ce4eae387f257886ec7da719cb52478e4ffd9ffd9",
+        "sport": null
+      },
+      "dancetrack0016": {
+        "frames": 2163,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016",
+        "gt_sha256": "7cd790923e3f0ee03c50e1223164268a3d5b24b23cd97fc0e2de4d4c043a6088",
+        "sport": null
+      },
+      "dancetrack0023": {
+        "frames": 1483,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023",
+        "gt_sha256": "b09986f5e18f3cdfa5357129dd84168321db9bf22c435ddedb0555e366fba4c5",
+        "sport": null
+      },
+      "dancetrack0027": {
+        "frames": 403,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027",
+        "gt_sha256": "e6673b03656c29691ece6b871bb7968b4393e9ce3f1c22b4c997a093bc7e1ed5",
+        "sport": null
+      },
+      "dancetrack0029": {
+        "frames": 1263,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029",
+        "gt_sha256": "edfbf784e478659a4496edfd8f6521245f5ce56c2575b9b4fb2110bcb2ee0719",
+        "sport": null
+      },
+      "dancetrack0032": {
+        "frames": 604,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032",
+        "gt_sha256": "557251cbbaeb8819adecbe8f2117ed4e15c86ab1f5e2e6b60bbeeecfdf374461",
+        "sport": null
+      },
+      "dancetrack0039": {
+        "frames": 1242,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039",
+        "gt_sha256": "689beaf2dc58480e69aa809978ddb4f26078ed03e79f908ef6095160799e3b08",
+        "sport": null
+      },
+      "dancetrack0045": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045",
+        "gt_sha256": "ee43fccdfc0b6ea213a55d6bc5bc9f7a046e5d0cd08e36b8beaf61bdc8276495",
+        "sport": null
+      },
+      "dancetrack0049": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049",
+        "gt_sha256": "af38e2c8617b865a19f932856ee6797c1ebe718272b583fa21a340d18b1baf70",
+        "sport": null
+      },
+      "dancetrack0051": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051",
+        "gt_sha256": "232a11fc95f5e66d62eb4627e9b975b7b0a12343853067c620a9272152daf1d0",
+        "sport": null
+      },
+      "dancetrack0052": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052",
+        "gt_sha256": "5a9ff69e1ace07862d6d94a189b82887d12391ecfa9e79a17dffe5bc0befa452",
+        "sport": null
+      },
+      "dancetrack0055": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055",
+        "gt_sha256": "bde33152b4bbc1e5290cbabc5b04f7200c9187a9e7a99214dab278ac9dbc9dd2",
+        "sport": null
+      },
+      "dancetrack0057": {
+        "frames": 622,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057",
+        "gt_sha256": "6f463a9bb5ba6ab6cd7a74e665689edd71e5ada16641d1c90993221b0b9232b9",
+        "sport": null
+      },
+      "dancetrack0061": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061",
+        "gt_sha256": "fe2f29fd02249c6af350b77705a8be7b908a3165319062906abc0f30c5419107",
+        "sport": null
+      },
+      "dancetrack0062": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062",
+        "gt_sha256": "b0e351e6bb2e7c0d1204c8a3bfadaf0e23bcc6949d98a75d73d047ef31c217d9",
+        "sport": null
+      },
+      "dancetrack0066": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066",
+        "gt_sha256": "29dc5182a8fed3fdf92b42da47636c58ab258430a05c5db338f21d23ec4f7900",
+        "sport": null
+      },
+      "dancetrack0068": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068",
+        "gt_sha256": "20d652746c32cf04f57751ecc30f41a727f14901985da3d8aab14238e6931010",
+        "sport": null
+      },
+      "dancetrack0069": {
+        "frames": 1403,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069",
+        "gt_sha256": "8a5b4563310113c20dad1038e1916950e12b30bc76195c1bf477ac9cf8d1a537",
+        "sport": null
+      },
+      "dancetrack0072": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072",
+        "gt_sha256": "eec2d1a848c062f994ec2b34b1b5c45bf00e56b0f2409b888ac13f698e175287",
+        "sport": null
+      },
+      "dancetrack0074": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074",
+        "gt_sha256": "0cee01618509b900354aadd67fd833a821f7a9166b0b788d6cda85544d46a1fe",
+        "sport": null
+      },
+      "dancetrack0075": {
+        "frames": 803,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075",
+        "gt_sha256": "01a731a6f8b3076908cc6c38c558da8144dad6717f8379053a08ad9222f3fce4",
+        "sport": null
+      },
+      "dancetrack0080": {
+        "frames": 1201,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080",
+        "gt_sha256": "88157a55197c4943f85ee1525309c0e0a986b444577c76f1654b2e5343afabcc",
+        "sport": null
+      },
+      "dancetrack0082": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082",
+        "gt_sha256": "143d5333a3f79b28cc774f551955c81566165cd93d73c4057dc9684e98125843",
+        "sport": null
+      },
+      "dancetrack0083": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083",
+        "gt_sha256": "9303fbbb9048536d32a313172fc87a9e08080c8da8c4983860703fdb8db2c13d",
+        "sport": null
+      },
+      "dancetrack0087": {
+        "frames": 1003,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087",
+        "gt_sha256": "1ed5d362e443873a3dd8276e36ededf645c297fdf05cad6c963448482996a677",
+        "sport": null
+      },
+      "dancetrack0096": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096",
+        "gt_sha256": "b5d000b95f2a7be6ee519cd394c01473d7f4144787406009b78552686cce347a",
+        "sport": null
+      },
+      "dancetrack0098": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098",
+        "gt_sha256": "fc4ab4b00fa765db1e989e797cc62414cfb9d93a7360e6ff80ecb2f172e8d89a",
+        "sport": null
+      },
+      "dancetrack0099": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099",
+        "gt_sha256": "ab6f2dc7dbcde9e8acfc82d5d35392da350c026c11d810da7234b451af804e33",
+        "sport": null
+      }
+    },
+    "dev": {
+      "dancetrack0012": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0012",
+        "gt_sha256": "b8f0e4e45424449161b04113b636e4b8f0dd81ce5c46df3843034e11e88405a6",
+        "sport": null
+      },
+      "dancetrack0020": {
+        "frames": 583,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0020",
+        "gt_sha256": "c0a33bc598c91f87c86d78464d68af92eba5799e6f54d0e434e7adfc72eee19f",
+        "sport": null
+      },
+      "dancetrack0024": {
+        "frames": 763,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0024",
+        "gt_sha256": "879c7fe5f9af4717edc6fed89d04bf65270740d2271bdf9a78a16d9fa6ef7e74",
+        "sport": null
+      },
+      "dancetrack0033": {
+        "frames": 803,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0033",
+        "gt_sha256": "1c640d70c5c64eac046276bdb2dc27a9ab15317fd616467133e92634a0923114",
+        "sport": null
+      },
+      "dancetrack0037": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0037",
+        "gt_sha256": "f3bb39a3ba9a8692c6f107f579b16b89b2b1621d7c5093e540f2b3355471d607",
+        "sport": null
+      },
+      "dancetrack0044": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0044",
+        "gt_sha256": "9f7eb4db67ed1c469e6afef589db12c74e1d083e144475cb0ba15c0ccee1589f",
+        "sport": null
+      },
+      "dancetrack0053": {
+        "frames": 1204,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0053",
+        "gt_sha256": "0f79ce4d07c40af19290d32631d152cdaf2d10c3ab7ddfb4c36ccf0547d45e08",
+        "sport": null
+      },
+      "dancetrack0086": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0086",
+        "gt_sha256": "9f52ec7225974e80916fd22856fbbb656b2810594aede1f9a69302b6b45da0b7",
+        "sport": null
+      }
+    },
+    "val": {
+      "dancetrack0004": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0004",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0005": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0005",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0007": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0007",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0010": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0010",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0014": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0014",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0018": {
+        "frames": 503,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0018",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0019": {
+        "frames": 2402,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0019",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0025": {
+        "frames": 803,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0025",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0026": {
+        "frames": 302,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0026",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0030": {
+        "frames": 1263,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0030",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0034": {
+        "frames": 923,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0034",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0035": {
+        "frames": 703,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0035",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0041": {
+        "frames": 1003,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0041",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0043": {
+        "frames": 183,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0043",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0047": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0047",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0058": {
+        "frames": 1601,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0058",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0063": {
+        "frames": 1000,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0063",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0065": {
+        "frames": 702,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0065",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0073": {
+        "frames": 703,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0073",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0077": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0077",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0079": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0079",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0081": {
+        "frames": 984,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0081",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0090": {
+        "frames": 1004,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0090",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0094": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0094",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0097": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0097",
+        "gt_sha256": null,
+        "sport": null
+      }
+    },
+    "test": {
+      "dancetrack0003": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0003",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0009": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0009",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0011": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0011",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0013": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0013",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0017": {
+        "frames": 1601,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0017",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0021": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0021",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0022": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0022",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0028": {
+        "frames": 1243,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0028",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0031": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0031",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0036": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0036",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0038": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0038",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0040": {
+        "frames": 1283,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0040",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0042": {
+        "frames": 803,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0042",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0046": {
+        "frames": 1003,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0046",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0048": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0048",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0050": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0050",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0054": {
+        "frames": 843,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0054",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0056": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0056",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0059": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0059",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0060": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0060",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0064": {
+        "frames": 1502,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0064",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0067": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0067",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0070": {
+        "frames": 1303,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0070",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0071": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0071",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0076": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0076",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0078": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0078",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0084": {
+        "frames": 1202,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0084",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0085": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0085",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0088": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0088",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0089": {
+        "frames": 603,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0089",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0091": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0091",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0092": {
+        "frames": 1203,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0092",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0093": {
+        "frames": 602,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0093",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0095": {
+        "frames": 403,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0095",
+        "gt_sha256": null,
+        "sport": null
+      },
+      "dancetrack0100": {
+        "frames": 903,
+        "source": "/media/imc/data/mot-data/datasets/dancetrack/test/dancetrack0100",
+        "gt_sha256": null,
+        "sport": null
+      }
+    },
+    "sports_train": {
+      "v_-6Os86HzwCs_c001": {
+        "frames": 825,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_-6Os86HzwCs_c001",
+        "gt_sha256": "8e4d9658416fbac188869eda029f49eb9bfe933344b3d76287f62f6ae6d5a50d",
+        "sport": "basketball"
+      },
+      "v_-6Os86HzwCs_c003": {
+        "frames": 403,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_-6Os86HzwCs_c003",
+        "gt_sha256": "4f6ba3ae76ccb67f493c7f89b88c8361ecf1e573c1f18f9da4dc7d673acf55b6",
+        "sport": "basketball"
+      },
+      "v_-6Os86HzwCs_c007": {
+        "frames": 550,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_-6Os86HzwCs_c007",
+        "gt_sha256": "122d57e40596a55b4dd86ec7323534d5d03708461493f8631ac3b89c02a29b59",
+        "sport": "basketball"
+      },
+      "v_-6Os86HzwCs_c009": {
+        "frames": 500,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_-6Os86HzwCs_c009",
+        "gt_sha256": "9c83c04cc43bc43d2a8fa5ca66d25eb026a01a0491e5ad90e02a85001796b845",
+        "sport": "basketball"
+      },
+      "v_1LwtoLPw2TU_c006": {
+        "frames": 286,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1LwtoLPw2TU_c006",
+        "gt_sha256": "06e6e0314f657a7fe371f31cb0b92cd126ae56f17dc0c8fe30c624db08281159",
+        "sport": "volleyball"
+      },
+      "v_1LwtoLPw2TU_c012": {
+        "frames": 250,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1LwtoLPw2TU_c012",
+        "gt_sha256": "914c7fa77b938b042be734e5d31121460fa2ef23dec475f377bbc791ae4e8d44",
+        "sport": "volleyball"
+      },
+      "v_1LwtoLPw2TU_c014": {
+        "frames": 544,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1LwtoLPw2TU_c014",
+        "gt_sha256": "2eabb5241d2a30e2facfc5a32c04d1a6b29b32935eef8b10aea9f6518808ef39",
+        "sport": "volleyball"
+      },
+      "v_1LwtoLPw2TU_c016": {
+        "frames": 295,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1LwtoLPw2TU_c016",
+        "gt_sha256": "f93938fcdb66c3731a074c5c9110f09917322be58c9d845ca334fb5a545760af",
+        "sport": "volleyball"
+      },
+      "v_1yHWGw8DH4A_c029": {
+        "frames": 725,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c029",
+        "gt_sha256": "31397f737ab10df18bb70863987e7ccccde8eae48e52ce54831614f9b5a4142e",
+        "sport": "football"
+      },
+      "v_1yHWGw8DH4A_c047": {
+        "frames": 537,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c047",
+        "gt_sha256": "3a652ce55a367fa9462e03b044ed2cc9ccf30f90355f4584897f257c9ca44770",
+        "sport": "football"
+      },
+      "v_1yHWGw8DH4A_c077": {
+        "frames": 1197,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c077",
+        "gt_sha256": "2ca69323f2dee2990d50c8fbcf7b675ac343442cd7dab889632375c584a6dedb",
+        "sport": "football"
+      },
+      "v_1yHWGw8DH4A_c601": {
+        "frames": 552,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c601",
+        "gt_sha256": "0b5b0ea87d8cc8897e3ee531b6718180db4c67e71b7e61b97899b5a40717a86a",
+        "sport": "football"
+      },
+      "v_1yHWGw8DH4A_c609": {
+        "frames": 500,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c609",
+        "gt_sha256": "281b0a0e49b0bd6d42fead5e1cf5ccc6b0bdc4a04d90e11d08d4e646baf9f1ad",
+        "sport": "football"
+      },
+      "v_1yHWGw8DH4A_c610": {
+        "frames": 535,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_1yHWGw8DH4A_c610",
+        "gt_sha256": "00ea8a58e85e7dcbc873e180cb8f9cd5d72e17c172744d1336a9b8ce92b727c0",
+        "sport": "football"
+      },
+      "v_2j7kLB-vEEk_c001": {
+        "frames": 826,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c001",
+        "gt_sha256": "ecc228cc1689c7ad6a3bb53a2ea53c9387b7d2ed5745010ae4454f7dc0ba977b",
+        "sport": "basketball"
+      },
+      "v_2j7kLB-vEEk_c002": {
+        "frames": 1176,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c002",
+        "gt_sha256": "5602a14d1ea0feb2527127352f0fc457da136303d6b39302891753a79db2e62c",
+        "sport": "basketball"
+      },
+      "v_2j7kLB-vEEk_c005": {
+        "frames": 1197,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c005",
+        "gt_sha256": "2cd13473b3ab259b299b5f9d36e6d917f622fdc4e230fec48bc7a55a43619044",
+        "sport": "basketball"
+      },
+      "v_2j7kLB-vEEk_c007": {
+        "frames": 726,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c007",
+        "gt_sha256": "8a43e148bb73b3959174a0ed8422f6c287cdcabd481b9737445fabfcdac7f3de",
+        "sport": "basketball"
+      },
+      "v_2j7kLB-vEEk_c009": {
+        "frames": 1825,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c009",
+        "gt_sha256": "461ecfeaceb929160c8e06f74e93505bccf1c925accb591b0a8c205f83b33c67",
+        "sport": "basketball"
+      },
+      "v_2j7kLB-vEEk_c010": {
+        "frames": 651,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_2j7kLB-vEEk_c010",
+        "gt_sha256": "eb10454dbcde0c1fef2fc0028c84793f179575376d47c5bb7a1778f34eaf9397",
+        "sport": "basketball"
+      },
+      "v_4LXTUim5anY_c002": {
+        "frames": 876,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_4LXTUim5anY_c002",
+        "gt_sha256": "85bfb5cd140b4e8dd5682c8c2c1fc8065a0f51a12f8ae79f7ed2438eb0ed6512",
+        "sport": "basketball"
+      },
+      "v_4LXTUim5anY_c003": {
+        "frames": 702,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_4LXTUim5anY_c003",
+        "gt_sha256": "eafbdb2d8b7b3346cc94ad70ca09f7a66beadf57f64df9bae7de7b9219341779",
+        "sport": "basketball"
+      },
+      "v_4LXTUim5anY_c010": {
+        "frames": 526,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_4LXTUim5anY_c010",
+        "gt_sha256": "733c3903c9b14f0064c198ee212d5bf33c1d0b19bf70e663d23c609131401ee6",
+        "sport": "basketball"
+      },
+      "v_4LXTUim5anY_c012": {
+        "frames": 875,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_4LXTUim5anY_c012",
+        "gt_sha256": "60585f603c2c4545a0e31d0682229ab8b51d0bada3f946edecff134eb8908ad5",
+        "sport": "basketball"
+      },
+      "v_4LXTUim5anY_c013": {
+        "frames": 726,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_4LXTUim5anY_c013",
+        "gt_sha256": "e7cefc059cc520d71b38e4e8ec73d36ea601ac8547da066bf9af571b9c0b93f4",
+        "sport": "basketball"
+      },
+      "v_ApPxnw_Jffg_c001": {
+        "frames": 235,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_ApPxnw_Jffg_c001",
+        "gt_sha256": "f2789d8cc4e39b98c720c2934a2876acabc442b37b6a4fc2b3e78ad4c6a7f93a",
+        "sport": "volleyball"
+      },
+      "v_ApPxnw_Jffg_c002": {
+        "frames": 250,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_ApPxnw_Jffg_c002",
+        "gt_sha256": "9ff629f981c48b0d6e769c3f55c937ab0fe24467330d2ae10fae20af2d763844",
+        "sport": "volleyball"
+      },
+      "v_ApPxnw_Jffg_c009": {
+        "frames": 575,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_ApPxnw_Jffg_c009",
+        "gt_sha256": "0f3670920cffdf582684d4f62c62094ca57c649f566920f809190958a1476122",
+        "sport": "volleyball"
+      },
+      "v_ApPxnw_Jffg_c015": {
+        "frames": 246,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_ApPxnw_Jffg_c015",
+        "gt_sha256": "814693bc1f2a1c1f58c3a9534760d11d7e5d4b151f95a6d836dd5f3a9cd2e0f3",
+        "sport": "volleyball"
+      },
+      "v_ApPxnw_Jffg_c016": {
+        "frames": 352,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_ApPxnw_Jffg_c016",
+        "gt_sha256": "0435238bde091c022f8063a8c48465b47d2f911463ccdcb3b6fcd0e7c0107b73",
+        "sport": "volleyball"
+      },
+      "v_CW0mQbgYIF4_c004": {
+        "frames": 383,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_CW0mQbgYIF4_c004",
+        "gt_sha256": "8a407e0bc42f2fb33f3cffe80a5de7f1d132d1c8cb89bd7eaf70c5ad312ef13b",
+        "sport": "volleyball"
+      },
+      "v_CW0mQbgYIF4_c005": {
+        "frames": 465,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_CW0mQbgYIF4_c005",
+        "gt_sha256": "d87a26bc1dc715233e60ec165fed004314ba3de28431888ad7cdde17a81bd650",
+        "sport": "volleyball"
+      },
+      "v_CW0mQbgYIF4_c006": {
+        "frames": 243,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_CW0mQbgYIF4_c006",
+        "gt_sha256": "3ef159a34510a6819eb903200f92105e48669cf919b0bc8966b43dc7cadd50af",
+        "sport": "volleyball"
+      },
+      "v_Dk3EpDDa3o0_c002": {
+        "frames": 239,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_Dk3EpDDa3o0_c002",
+        "gt_sha256": "73b617532e5640721cd652857b900aac376296be8186add9008b6fdc6e80663d",
+        "sport": "volleyball"
+      },
+      "v_Dk3EpDDa3o0_c007": {
+        "frames": 442,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_Dk3EpDDa3o0_c007",
+        "gt_sha256": "c80fe84888a08dde7a89bcad9d6dd1d66b3334d50eda5d5bf36b2795ac598908",
+        "sport": "volleyball"
+      },
+      "v_HdiyOtliFiw_c003": {
+        "frames": 775,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_HdiyOtliFiw_c003",
+        "gt_sha256": "412eece7b029c22c0291afd3956ac0a4c972998781e7496dd933a4f46a7d56c4",
+        "sport": "football"
+      },
+      "v_HdiyOtliFiw_c004": {
+        "frames": 1025,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_HdiyOtliFiw_c004",
+        "gt_sha256": "a7b7425761c10b6a999eabe324e46d34c8f8d9e2fee13e266cbd0ec8a3599f43",
+        "sport": "football"
+      },
+      "v_HdiyOtliFiw_c008": {
+        "frames": 549,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_HdiyOtliFiw_c008",
+        "gt_sha256": "322d645001ff9ad7b14ebb530fa5c1337fcc7c32988af1f613dbc646805d48a8",
+        "sport": "football"
+      },
+      "v_HdiyOtliFiw_c010": {
+        "frames": 892,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_HdiyOtliFiw_c010",
+        "gt_sha256": "458daa3068ca9c94eb615c8f10e1f0b1168962fe746c431553d4bb6699b0ee28",
+        "sport": "football"
+      },
+      "v_HdiyOtliFiw_c602": {
+        "frames": 475,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_HdiyOtliFiw_c602",
+        "gt_sha256": "59de96c871a0d86e6789c5ea13a6d289a088d8879f44b55d8a1e3936bf325cae",
+        "sport": "football"
+      },
+      "v_dChHNGIfm4Y_c003": {
+        "frames": 272,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_dChHNGIfm4Y_c003",
+        "gt_sha256": "b84741cf290048dbf80027efd1710cbbd108d6c332ac4b73fcbd534e3c26c3df",
+        "sport": "volleyball"
+      },
+      "v_gQNyhv8y0QY_c003": {
+        "frames": 700,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_gQNyhv8y0QY_c003",
+        "gt_sha256": "4250b3ba686f6a39a68e6328f7dfd14f43ac25e185389cd9ef58dcca3f28ad81",
+        "sport": "football"
+      },
+      "v_gQNyhv8y0QY_c012": {
+        "frames": 1325,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_gQNyhv8y0QY_c012",
+        "gt_sha256": "1b06d2bc6a5f1909b19c69341ce876335ca8aff0a5dabb3551574d15b5255330",
+        "sport": "football"
+      },
+      "v_gQNyhv8y0QY_c013": {
+        "frames": 875,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_gQNyhv8y0QY_c013",
+        "gt_sha256": "4d9b5193b963148640c094368806442d31a678e0c6fcb15e2cd49dae6d8ab371",
+        "sport": "football"
+      },
+      "v_iIxMOsCGH58_c013": {
+        "frames": 451,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/train/v_iIxMOsCGH58_c013",
+        "gt_sha256": "1e5b81b025e2cc26131529bee47cf73eb16d236c4df7d4589f00d4d9173bf269",
+        "sport": "football"
+      }
+    },
+    "sports_val": {
+      "v_00HRwkvvjtQ_c001": {
+        "frames": 1162,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c001",
+        "gt_sha256": "1683edcc567c9b4817c3a7a95197c2581d7ea5adf8f1160481cff621c639fb69",
+        "sport": "basketball"
+      },
+      "v_00HRwkvvjtQ_c003": {
+        "frames": 1161,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c003",
+        "gt_sha256": "95a0bad024066e7dcdfb50a3c8e8186dc6340db9a9bca6924094a3bdbb754a2b",
+        "sport": "basketball"
+      },
+      "v_00HRwkvvjtQ_c005": {
+        "frames": 594,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c005",
+        "gt_sha256": "82fa3a2bb90a60f5e2540f37fc0bf4939985e53c74092489a521d4d09afe1cd3",
+        "sport": "basketball"
+      },
+      "v_00HRwkvvjtQ_c007": {
+        "frames": 707,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c007",
+        "gt_sha256": "4ef9e2269f62051eefa6d53b8d6c26617a805d57eff22c7d8a5388049ba4b64b",
+        "sport": "basketball"
+      },
+      "v_00HRwkvvjtQ_c008": {
+        "frames": 972,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c008",
+        "gt_sha256": "f0f2c99f2cd2a79534b354d2d2c823b58a291c76d9d338519e0bca3b6e7c418a",
+        "sport": "basketball"
+      },
+      "v_00HRwkvvjtQ_c011": {
+        "frames": 734,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_00HRwkvvjtQ_c011",
+        "gt_sha256": "58ca40ae6977f7990afcb12860728a44d00c88c81260462a5bc1e43dc0a33725",
+        "sport": "basketball"
+      },
+      "v_0kUtTtmLaJA_c004": {
+        "frames": 542,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c004",
+        "gt_sha256": "9c122159adb090c30a876dfc2fe80ebf2f02049408dbc5aabbf545b826557b26",
+        "sport": "volleyball"
+      },
+      "v_0kUtTtmLaJA_c005": {
+        "frames": 349,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c005",
+        "gt_sha256": "a752cf36be08159212c4c19f83cbf39861ae4b39affaa69d9765629cec59a4e0",
+        "sport": "volleyball"
+      },
+      "v_0kUtTtmLaJA_c006": {
+        "frames": 346,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c006",
+        "gt_sha256": "f85618a8e09c7d9884a1b3bdc1e57e6f8b18f03dace8818c6adebcdf9e34f154",
+        "sport": "volleyball"
+      },
+      "v_0kUtTtmLaJA_c007": {
+        "frames": 271,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c007",
+        "gt_sha256": "25c5fbe8eb49c4bc023fd3fc21e4973c91a327331787ddc1c75218228d1b3aa9",
+        "sport": "volleyball"
+      },
+      "v_0kUtTtmLaJA_c008": {
+        "frames": 266,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c008",
+        "gt_sha256": "90d1dee765c0db1bab4cba011e2da5db7c9e4821d8b8930f6b4eb9e94cb8072d",
+        "sport": "volleyball"
+      },
+      "v_0kUtTtmLaJA_c010": {
+        "frames": 270,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_0kUtTtmLaJA_c010",
+        "gt_sha256": "de7112366daab33386cdbef3889993542bdeac1a4a13ff6af6057c2928c55f76",
+        "sport": "volleyball"
+      },
+      "v_2QhNRucNC7E_c017": {
+        "frames": 450,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_2QhNRucNC7E_c017",
+        "gt_sha256": "21e371ea579f087bd79617e7195c29fd2b9152b980ccaad8110f0fb1105d1a29",
+        "sport": "football"
+      },
+      "v_4-EmEtrturE_c009": {
+        "frames": 250,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_4-EmEtrturE_c009",
+        "gt_sha256": "ab6387c2a7627eeedeecf15d6f73c6c0043be3ca220750cc7cd34b80971916b7",
+        "sport": "volleyball"
+      },
+      "v_4r8QL_wglzQ_c001": {
+        "frames": 886,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_4r8QL_wglzQ_c001",
+        "gt_sha256": "c32b3324c7a99ff50ff6d48565889ca76041e51b862b89a84e349c8456eaf84a",
+        "sport": "basketball"
+      },
+      "v_5ekaksddqrc_c001": {
+        "frames": 550,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_5ekaksddqrc_c001",
+        "gt_sha256": "ca82df8ebe49d4bf54bf8a0db12d0aa4c4461501b7e48f9a0bb41f6491da4d93",
+        "sport": "basketball"
+      },
+      "v_5ekaksddqrc_c002": {
+        "frames": 632,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_5ekaksddqrc_c002",
+        "gt_sha256": "16da91d677f90cb85901be6b841ebf06a3264a6a66851e1bf4b92ff6cfe6e308",
+        "sport": "basketball"
+      },
+      "v_5ekaksddqrc_c003": {
+        "frames": 1215,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_5ekaksddqrc_c003",
+        "gt_sha256": "051e2145fd1694272fa09b82a79bd165b26e87142861ab309b6f3730ca57a430",
+        "sport": "basketball"
+      },
+      "v_5ekaksddqrc_c004": {
+        "frames": 824,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_5ekaksddqrc_c004",
+        "gt_sha256": "e284c01d2c63c1ee0c58300eebfa997927b785b9dc4e46549d6f0d8a9aa0f085",
+        "sport": "basketball"
+      },
+      "v_5ekaksddqrc_c005": {
+        "frames": 1000,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_5ekaksddqrc_c005",
+        "gt_sha256": "22b40606cc323e864dcb0174638dee2fee3b46bed40cc2a320dacc05efce62a6",
+        "sport": "basketball"
+      },
+      "v_9MHDmAMxO5I_c002": {
+        "frames": 239,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_9MHDmAMxO5I_c002",
+        "gt_sha256": "ba9fad37418d54b39332ff20daabd6f43672fa566d401a3021a9e0d3a84b93cd",
+        "sport": "volleyball"
+      },
+      "v_9MHDmAMxO5I_c003": {
+        "frames": 226,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_9MHDmAMxO5I_c003",
+        "gt_sha256": "d57e0bff20822dc54e1cb66b8a8d25fadf2995b1eb826c6f447ea69ba58ea253",
+        "sport": "volleyball"
+      },
+      "v_9MHDmAMxO5I_c004": {
+        "frames": 455,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_9MHDmAMxO5I_c004",
+        "gt_sha256": "7c60e209d7ec254f9500cb7704c594461f3f14e6ee59cb8d15f24ad755e16c75",
+        "sport": "volleyball"
+      },
+      "v_9MHDmAMxO5I_c006": {
+        "frames": 269,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_9MHDmAMxO5I_c006",
+        "gt_sha256": "d18fc65c0e45ef870e6c3e022e5065b76568e2e4c1562206ba750bb78abbecef",
+        "sport": "volleyball"
+      },
+      "v_9MHDmAMxO5I_c009": {
+        "frames": 507,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_9MHDmAMxO5I_c009",
+        "gt_sha256": "839b746dd3db89036425617ad163fc1f471d4cf82e0cb9615ee33758960afd20",
+        "sport": "volleyball"
+      },
+      "v_BgwzTUxJaeU_c008": {
+        "frames": 500,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_BgwzTUxJaeU_c008",
+        "gt_sha256": "31a8ca921f4d24f64096b9e00b8134cf3fc91899ff3f2f2856b1eb5fcae87d5c",
+        "sport": "basketball"
+      },
+      "v_BgwzTUxJaeU_c012": {
+        "frames": 620,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_BgwzTUxJaeU_c012",
+        "gt_sha256": "13bcd2f1c41089a0d67e0749fdc9a21c458e8f0496a2004f0c705a99607cf539",
+        "sport": "basketball"
+      },
+      "v_BgwzTUxJaeU_c014": {
+        "frames": 1000,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_BgwzTUxJaeU_c014",
+        "gt_sha256": "5a4c62d4112568614c65947130a063eca917501b16a2c9ec1102e9792c1ec560",
+        "sport": "basketball"
+      },
+      "v_G-vNjfx1GGc_c004": {
+        "frames": 675,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_G-vNjfx1GGc_c004",
+        "gt_sha256": "d7ddeeca09670a4dde2af31ae9005aae4d496664817faf0b35c0df8bca9c100d",
+        "sport": "football"
+      },
+      "v_G-vNjfx1GGc_c008": {
+        "frames": 480,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_G-vNjfx1GGc_c008",
+        "gt_sha256": "e8b66f00d806ed48c87f695e77fe396c8431e3cbbac8906475ca6694f1686524",
+        "sport": "football"
+      },
+      "v_G-vNjfx1GGc_c600": {
+        "frames": 500,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_G-vNjfx1GGc_c600",
+        "gt_sha256": "0994e28b029a2eab5fedb7fdbdf943b77a769fbd094e9ee01ce8ddd288fbeb72",
+        "sport": "football"
+      },
+      "v_G-vNjfx1GGc_c601": {
+        "frames": 481,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_G-vNjfx1GGc_c601",
+        "gt_sha256": "c19e906e3662c6caaf6044a888fd31582f5321a97284f29620cb278328b1fdaa",
+        "sport": "football"
+      },
+      "v_ITo3sCnpw_k_c007": {
+        "frames": 701,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_ITo3sCnpw_k_c007",
+        "gt_sha256": "62e2910c347a608c9b89285ed11c1390098240b77bd5fd734de966ff2a2a4b01",
+        "sport": "football"
+      },
+      "v_ITo3sCnpw_k_c010": {
+        "frames": 560,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_ITo3sCnpw_k_c010",
+        "gt_sha256": "9908ccabacf9a89885c9d980681b6ae14a69d95d36de55fd1d4ac81c8af20b9a",
+        "sport": "football"
+      },
+      "v_ITo3sCnpw_k_c011": {
+        "frames": 776,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_ITo3sCnpw_k_c011",
+        "gt_sha256": "2c172b361980c8ab126e94640d30175082dc038d2b8099df0983ff16a60be9f7",
+        "sport": "football"
+      },
+      "v_ITo3sCnpw_k_c012": {
+        "frames": 850,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_ITo3sCnpw_k_c012",
+        "gt_sha256": "67b8006653bf797572d369019ccc8a87ef8c5822e30b1c9ed0c76bbcb801b172",
+        "sport": "football"
+      },
+      "v_cC2mHWqMcjk_c007": {
+        "frames": 681,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_cC2mHWqMcjk_c007",
+        "gt_sha256": "cc825fffa07bf6e3c2d565d0250a80c65904fdb106cf594f5910793f1f5ebb62",
+        "sport": "volleyball"
+      },
+      "v_cC2mHWqMcjk_c008": {
+        "frames": 259,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_cC2mHWqMcjk_c008",
+        "gt_sha256": "fbea439d7978596cbbf9ae3915d9287f25abba7f0824f86d72b2980b1730c73d",
+        "sport": "volleyball"
+      },
+      "v_cC2mHWqMcjk_c009": {
+        "frames": 425,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_cC2mHWqMcjk_c009",
+        "gt_sha256": "739ac391b8d514dda489fb767d215a289bde2790ac1ccbfae817c1ce2532a258",
+        "sport": "volleyball"
+      },
+      "v_dw7LOz17Omg_c053": {
+        "frames": 550,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_dw7LOz17Omg_c053",
+        "gt_sha256": "b09d8475edfe42501ebc7dfb518617b6475f48848d3b9a1a3d359baa30797b07",
+        "sport": "football"
+      },
+      "v_dw7LOz17Omg_c067": {
+        "frames": 450,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_dw7LOz17Omg_c067",
+        "gt_sha256": "1b86b2a934c81653f7b7aa53f039ada074fe90c11859d043c1e28cc635e33539",
+        "sport": "football"
+      },
+      "v_i2_L4qquVg0_c006": {
+        "frames": 888,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_i2_L4qquVg0_c006",
+        "gt_sha256": "8fc7158018ebfa619ae724bb5d78ee5eec20a61ecc95257b388d047f8e7d6f17",
+        "sport": "football"
+      },
+      "v_i2_L4qquVg0_c007": {
+        "frames": 451,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_i2_L4qquVg0_c007",
+        "gt_sha256": "77e955dfd2e10588c6aa392bb37d1f9e126352b744beff99f795d94c4018707e",
+        "sport": "football"
+      },
+      "v_i2_L4qquVg0_c009": {
+        "frames": 488,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_i2_L4qquVg0_c009",
+        "gt_sha256": "add596a84006b799bb7dcb716574cde5a9ad2ab271edc835b93fd1bb943a4eb7",
+        "sport": "football"
+      },
+      "v_i2_L4qquVg0_c010": {
+        "frames": 758,
+        "source": "/media/imc/data/mot-data/datasets/sportsmot/val/v_i2_L4qquVg0_c010",
+        "gt_sha256": "e923dd222beb66e9e18c75fbf4bdf5787bec3349a3a2851ae3e03b3b44f7466e",
+        "sport": "football"
+      }
+    }
+  },
+  "planned_and_completed": {
+    "phase_b_dev_S23_BASE": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_dev_RECAL_PENALIZED": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_dev_STRICT_HIGH_EMIT": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 8,
+      "status": "PASS"
+    },
+    "phase_b_val_S23_BASE": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "phase_b_val_RECAL_PENALIZED": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "phase_b_val_STRICT_HIGH_EMIT": {
+      "expected_conditions": 8,
+      "completed_conditions": 8,
+      "expected_sequences_per_condition": 25,
+      "status": "PASS"
+    },
+    "sports_zero": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 45,
+      "status": "PASS"
+    },
+    "sports_in": {
+      "expected_conditions": 6,
+      "completed_conditions": 6,
+      "expected_sequences_per_condition": 45,
+      "status": "PASS"
+    },
+    "test35": {
+      "expected_conditions": 9,
+      "completed_conditions": 9,
+      "expected_sequences_per_condition": 35,
+      "status": "PASS"
+    }
+  },
+  "dependency_versions": {
+    "cuda_workers": {
+      "python": "3.10.22",
+      "packages": {
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "numpy": "1.26.4",
+        "scipy": "1.13.0",
+        "opencv-python": "4.11.0.86",
+        "PyYAML": "6.0.2",
+        "lap": "0.5.12",
+        "filterpy": "1.4.5",
+        "pandas": "2.2.2"
+      },
+      "torch_cuda_build": "12.4"
+    },
+    "official_cpu_scoring": {
+      "python": "3.12.2",
+      "packages": {
+        "torch": "2.2.2",
+        "torchvision": "0.17.2",
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
+        "PyYAML": "6.0.1",
+        "pandas": "2.2.3"
+      },
+      "torch_cuda_build": "12.1"
+    }
+  },
+  "phase_b_lock": {
+    "created_at": "2026-12-08T12:22:14.801077+08:00",
+    "project_commit": "8987bc497a5d410dc2dbfe39895fd359602f8a3e",
+    "source_sha256": {
+      "scripts/s24_phase_b.py": "2f99a8072e097cab8b3ddee64b848f80bf2001ab472b5b39004c9ce0db3d5f8a",
+      "scripts/s24_assets.py": "90121ac36a9ffe144526ad887f80b463760ddc91533a780f3b217d4f5b5cece0",
+      "scripts/s24_guard.py": "49fa27830f073b6ad28e87377be59a89d33bdef9a851a2a0fd73390dd8f2dcf7",
+      "scripts/s24_track.py": "a1571070f697191804c7a91ce9360e022423832810a4651a93db4806998e9543",
+      "scripts/export_s24.py": "7f94ce9a24d276f9d49f099927aa7ddacbe0740fcc763b29ec171e72f4db605a",
+      "scripts/s23_track.py": "c5f198a173d8251a558e94a185e3556e97e606553ec1e6ac073c53d974475adf",
+      "scripts/s23_model.py": "15fd0c699ae2dd672db3dd3d8a1602e20ee0ff98a02f6b9b650485508654b2df",
+      "scripts/s22_track.py": "c02db32c6d407e5085d9601fc48a9fe5aa3504bed4cf29fa46119001f035c16c",
+      "scripts/s22_model.py": "8679e7a473ef0b0fb11aa9f7be644df66dd643de8c93bd79f4de2b143d326f27",
+      "scripts/s22b_model.py": "25ae6948d09355eef6e361429ba144f81bd80a88cb8b91a3d5f12f5f6740a348",
+      "scripts/s22b_track.py": "6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80",
+      "scripts/s22b_assets.py": "f365a464b530e6666cda0b6aea0638dd4c6ed8c3e170c97f38e754355f14d0df",
+      "scripts/s23_assets.py": "b50b02c4c78c22da45a216527a7657b0b19f1c36aa4363c6f99a6d8b4f6d6694",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de",
+      "scripts/export_s20.py": "435f729faac734263556c2425e3fad549214bfc02cd5e6b48cacf801da2c1fe9",
+      "scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6",
+      "scripts/export_s23.py": "00cf412533b7246c7a3b0389f2da7930734bd2bca3e68fefdf1b51b76be5a06b"
+    },
+    "protocol_sha256": "59f36f161559a10da2f97bc181f5e4e8a88195c40a907b3406c718eeab8ab05c",
+    "inputs_sha256": "c648bf0d3d25096f043475685296749298a0170a949dead8b329579ea0c287f0",
+    "preflight": {
+      "1": {
+        "index": 1,
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "pci": "0000:35:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      },
+      "2": {
+        "index": 2,
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "pci": "0000:36:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      },
+      "3": {
+        "index": 3,
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "pci": "0000:37:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      },
+      "4": {
+        "index": 4,
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "pci": "0000:9b:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      },
+      "6": {
+        "index": 6,
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "pci": "0000:9d:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      },
+      "7": {
+        "index": 7,
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "pci": "0000:9e:00.0",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_percent": 0,
+        "compute_apps": []
+      }
+    },
+    "calibration": [
+      {
+        "run_id": "s24_b_cal00_v1",
+        "condition": "B0_KALMAN_MATCHED",
+        "seed": 0,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B0_KALMAN_MATCHED",
+          "0",
+          "1",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal01_v1",
+        "condition": "B1a_VIT_STATIC_BYTE",
+        "seed": 0,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B1a_VIT_STATIC_BYTE",
+          "0",
+          "2",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal02_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 13,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "13",
+          "3",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal03_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 13,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "13",
+          "4",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal04_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 37,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "37",
+          "6",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal05_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 37,
+        "physical_gpu": 7,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "37",
+          "7",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal06_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 73,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "73",
+          "1",
+          "dance",
+          "s21"
+        ]
+      },
+      {
+        "run_id": "s24_b_cal07_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 73,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s24_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "73",
+          "2",
+          "dance",
+          "s21"
+        ]
+      }
+    ],
+    "evaluation": {
+      "dev": [
+        {
+          "run_id": "s24_b_dev_s23_base_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "dev",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "S23_BASE",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "S23_BASE",
+            "--attempt",
+            "s24_b_dev_s23_base_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "dev",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B1a_VIT_STATIC_BYTE_s0_v1",
+          "scope": "dev",
+          "condition": "B1a_VIT_STATIC_BYTE",
+          "seed": 0,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1a_VIT_STATIC_BYTE",
+            "0",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B1a_VIT_STATIC_BYTE_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s13_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 13,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "13",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s13_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 13,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "13",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s37_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "7",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s37_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s73_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B1_WHOLEBOX_VIT_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s73_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_dev_recal_penalized_B2_VDA_MASK_ONLY_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "dev",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B1a_VIT_STATIC_BYTE_s0_v1",
+          "scope": "dev",
+          "condition": "B1a_VIT_STATIC_BYTE",
+          "seed": 0,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1a_VIT_STATIC_BYTE",
+            "0",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B1a_VIT_STATIC_BYTE_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s13_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 13,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "13",
+            "7",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s13_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 13,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "13",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s37_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s37_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s73_v1",
+          "scope": "dev",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B1_WHOLEBOX_VIT_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s73_v1",
+          "scope": "dev",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "dev",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_dev_strict_high_emit_B2_VDA_MASK_ONLY_s73_v1"
+          ]
+        }
+      ],
+      "val": [
+        {
+          "run_id": "s24_b_val_s23_base_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "val",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "S23_BASE",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "S23_BASE",
+            "--attempt",
+            "s24_b_val_s23_base_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "val",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B1a_VIT_STATIC_BYTE_s0_v1",
+          "scope": "val",
+          "condition": "B1a_VIT_STATIC_BYTE",
+          "seed": 0,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1a_VIT_STATIC_BYTE",
+            "0",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B1a_VIT_STATIC_BYTE_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s13_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 13,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "13",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s13_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 13,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "13",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s37_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "7",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s37_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s73_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B1_WHOLEBOX_VIT_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s73_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "preset": "RECAL_PENALIZED",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "RECAL_PENALIZED",
+            "--attempt",
+            "s24_b_val_recal_penalized_B2_VDA_MASK_ONLY_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B0_KALMAN_MATCHED_s0_v1",
+          "scope": "val",
+          "condition": "B0_KALMAN_MATCHED",
+          "seed": 0,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B0_KALMAN_MATCHED",
+            "0",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B0_KALMAN_MATCHED_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B1a_VIT_STATIC_BYTE_s0_v1",
+          "scope": "val",
+          "condition": "B1a_VIT_STATIC_BYTE",
+          "seed": 0,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1a_VIT_STATIC_BYTE",
+            "0",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B1a_VIT_STATIC_BYTE_s0_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s13_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 13,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "13",
+            "7",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s13_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 13,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "13",
+            "1",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s13_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s37_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "2",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s37_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "3",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s37_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s73_v1",
+          "scope": "val",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "4",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B1_WHOLEBOX_VIT_s73_v1"
+          ]
+        },
+        {
+          "run_id": "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s73_v1",
+          "scope": "val",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "preset": "STRICT_HIGH_EMIT",
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s24_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "6",
+            "dance",
+            "s21",
+            "--scope",
+            "val",
+            "--preset",
+            "STRICT_HIGH_EMIT",
+            "--attempt",
+            "s24_b_val_strict_high_emit_B2_VDA_MASK_ONLY_s73_v1"
+          ]
+        }
+      ]
+    },
+    "external_download_dependency": false,
+    "zero_gradient_steps": true,
+    "strict_emission_retains_low_state_updates": true,
+    "strict_calibration": "identical threshold tuples from RECAL_PENALIZED",
+    "preset_tie": "lower B2 high-overlap IDSW, then higher mean HOTA, then preset name",
+    "promotion_requires_reduced_high_overlap_against_paired_B1": true,
+    "test35_arms": [
+      "B0_OCSORT_USEBYTE",
+      "B0_KALMAN_MATCHED",
+      "B1a_VIT_STATIC_BYTE",
+      "B1_WHOLEBOX_VIT (seeds 13, 37, 73)",
+      "B2_VDA_MASK_ONLY (seeds 13, 37, 73)"
+    ]
+  },
+  "phase2_lock": {
+    "status": "PASS",
+    "checked_at": "2026-12-08T13:03:29.432354+08:00",
+    "source_sha256": {
+      "scripts/s24_acquire.py": "0fb3ef999a8d69d25974a4aa71624868a3de21381b18bc716b8c169ce0c7f2e5",
+      "scripts/s24_transfer.py": "d9dc97b54fc791bcc6216ee4ecd9e755c147bc8382045e1e6ed03d672250db2c",
+      "scripts/s24_train.py": "76c5d8071babbceae141929707769371446dcebdd1df717b2344486e5c29abb2",
+      "scripts/s24_detector_gate.py": "c82a1095fac231179e9c18ecf27851c71d7f4bdfb725f3f4d2a8eff659af4391",
+      "scripts/s24_report.py": "c946041f28467d25b0aae0a6a7d1841016dbc5c1aa67e85264bc07e7934d960b",
+      "scripts/export_s17.py": "72e6e69787bbe35e28765287eb135d63b64ae4dcff17267118258a9bcc88b1ca",
+      "scripts/s24_assets.py": "90121ac36a9ffe144526ad887f80b463760ddc91533a780f3b217d4f5b5cece0",
+      "scripts/s24_track.py": "a1571070f697191804c7a91ce9360e022423832810a4651a93db4806998e9543",
+      "scripts/s24_guard.py": "49fa27830f073b6ad28e87377be59a89d33bdef9a851a2a0fd73390dd8f2dcf7",
+      "scripts/export_s24.py": "7f94ce9a24d276f9d49f099927aa7ddacbe0740fcc763b29ec171e72f4db605a"
+    },
+    "protocol_sha256": "59f36f161559a10da2f97bc181f5e4e8a88195c40a907b3406c718eeab8ab05c",
+    "phase_b_gate_sha256": "d5b729927a96402b563d66e6869a398a8a1f425b227d873db8e2c0d4097b00b0",
+    "selected": "STRICT_HIGH_EMIT",
+    "test35_submit_to_server": false,
+    "sports_official_split_subset": [
+      "train",
+      "val"
+    ],
+    "source_artifact_compatibility_repairs": 1,
+    "cache_management": "Reclaim only verified S24 test or SportsMOT tokens as needed; retain source/detector SHA and receipts."
+  },
+  "weights": {
+    "B1_WHOLEBOX_VIT_s13": {
+      "path": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train1_v1/final.pt",
+      "sha256": "02fb1f22579e0db4500e3f37a9e15a439eccafa5bbf1bcd8905180a7b49257d8",
+      "calibration": [
+        0.25,
+        0.35,
+        0.3
+      ]
+    },
+    "B2_VDA_MASK_ONLY_s13": {
+      "path": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train2_v1/final.pt",
+      "sha256": "71481188d15e04a8fe09ac36000b6077751f617f2ebf310e8bccf2b66a6a1c91",
+      "calibration": [
+        0.25,
+        0.35,
+        0.3
+      ]
+    },
+    "B1_WHOLEBOX_VIT_s37": {
+      "path": "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/train/s23_b_train00_v1/final.pt",
+      "sha256": "fa2f5cd86ef3c0abd26769996fd2ba4d5ef40f97224cdb88086ff2cc4389a253",
+      "calibration": [
+        0.55,
+        0.35,
+        0.3
+      ]
+    },
+    "B2_VDA_MASK_ONLY_s37": {
+      "path": "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/train/s23_b_train01_v1/final.pt",
+      "sha256": "aa3212a722f7349a9d178eb58b74f38aa4b246136a752ae5e49ce0019dd21214",
+      "calibration": [
+        0.4,
+        0.35,
+        0.3
+      ]
+    },
+    "B1_WHOLEBOX_VIT_s73": {
+      "path": "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/train/s23_b_train02_v1/final.pt",
+      "sha256": "954c22b6181508f45768723867a99727e123426dc0de9dd065e43cb341e6e817",
+      "calibration": [
+        0.25,
+        0.35,
+        0.3
+      ]
+    },
+    "B2_VDA_MASK_ONLY_s73": {
+      "path": "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/train/s23_b_train03_v1/final.pt",
+      "sha256": "a88b541b57c1a05c052aa12634020b6380ceac4b17c6bcfe65634a47e2ebe412",
+      "calibration": [
+        0.4,
+        0.35,
+        0.3
+      ]
+    }
+  },
+  "source_software": {
+    "ocsort_commit": "bb2f6867a41082558d95ab47a854a3918de7831b",
+    "ocsort_status": "",
+    "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "trackeval_tree": "4655811a2121c481a6cefca39a0459d87be914e1"
+  },
+  "compatibility_history": [
+    {
+      "id": "sports_acquisition_v1",
+      "reason": "AppleDouble metadata with jpg extension",
+      "status": "recovered",
+      "archive": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/failed_attempts/sports_acquisition_v1"
+    },
+    {
+      "id": "s24_sports_storage_v2",
+      "reason": "Original NPY cache exceeded the frozen data-disk cap",
+      "status": "recovered",
+      "prior_terminal": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/failed_attempts/sports_storage_v1/pipeline_result.json",
+      "prior_terminal_sha256": "228a40eb1f4c5d5bfed85885327197a991c70611d028cfb4bab8ff80b028661c",
+      "lock": "/media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/sports_storage_v2_lock.json",
+      "lock_sha256": "bd1e41ad118c71021b04869394c3558140c57dda902bf938494fc06dd5bc3058",
+      "projected_transient_bytes": {
+        "sports_val": 77785268736,
+        "sports_train": 130266705408
+      },
+      "memory_available_bytes_at_start": 1065380704256,
+      "scientific_inputs_changed": false
+    }
+  ],
+  "omissions": [
+    {
+      "item": "test35 online metrics",
+      "reason": "Stage C packages only"
+    },
+    {
+      "item": "test35 native OC-SORT high/low match fractions",
+      "reason": "Native association event logs unavailable"
+    },
+    {
+      "item": "training validation metrics per epoch",
+      "reason": "Fixed final checkpoint protocol evaluated only epoch six"
+    },
+    {
+      "item": "same-state mask-only counterfactual",
+      "reason": "S24 evaluates full B2 policy comparison"
+    }
+  ]
+}

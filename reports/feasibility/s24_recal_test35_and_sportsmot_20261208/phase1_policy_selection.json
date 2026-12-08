@@ -1,0 +1,189 @@
+{
+  "picked": "STRICT_HIGH_EMIT",
+  "qualifying": [
+    "STRICT_HIGH_EMIT"
+  ],
+  "presets": {
+    "S23_BASE": {
+      "b2": {
+        "HOTA": 57.80982971191406,
+        "DetA": 78.51510842641194,
+        "AssA": 42.811487118403114,
+        "IDF1": 57.976307088807744,
+        "MOTA": 88.5148139594104,
+        "IDSW": 2518.6666666666665,
+        "FP": 11689,
+        "FN": 11651,
+        "Frag": 3515.6666666666665,
+        "high_overlap_idsw": 1641
+      },
+      "b1": {
+        "HOTA": 55.50874471664429,
+        "DetA": 78.1281312306722,
+        "AssA": 39.67549800872803,
+        "IDF1": 54.95750745548694,
+        "MOTA": 88.46151568449791,
+        "IDSW": 2662.6666666666665,
+        "FP": 11532.333333333334,
+        "FN": 11783.666666666666,
+        "Frag": 3570,
+        "high_overlap_idsw": 1739.6666666666667
+      },
+      "matched_motion": {
+        "HOTA": 53.14006805419922,
+        "DetA": 77.71463990211487,
+        "AssA": 36.52711808681488,
+        "IDF1": 52.52187133255094,
+        "MOTA": 88.33167516478049,
+        "IDSW": 2777,
+        "FP": 11551,
+        "FN": 11943,
+        "Frag": 3621,
+        "high_overlap_idsw": 1828
+      },
+      "paired_delta": {
+        "HOTA": 2.3010849952697754,
+        "DetA": 0.3869771957397461,
+        "AssA": 3.135989109675087,
+        "IDF1": 3.0187996333208034,
+        "MOTA": 0.053298274912492616,
+        "IDSW": -144.0,
+        "FP": 156.66666666666606,
+        "FN": -132.66666666666606,
+        "Frag": -54.333333333333485,
+        "high_overlap_idsw": -98.66666666666674
+      },
+      "checks": {
+        "hota_at_least_57p5": true,
+        "hota_gain": true,
+        "assa_gain": true,
+        "high_overlap_vs_matched_b1": true,
+        "high_overlap_below_s23_base": false
+      },
+      "delta_high_overlap_vs_s23": 0,
+      "delta_high_overlap_vs_native_b0": 187
+    },
+    "RECAL_PENALIZED": {
+      "b2": {
+        "HOTA": 58.037227392196655,
+        "DetA": 78.46299409866333,
+        "AssA": 43.17799210548401,
+        "IDF1": 58.439379126032016,
+        "MOTA": 88.40969791722185,
+        "IDSW": 2604.3333333333335,
+        "FP": 11867,
+        "FN": 11624,
+        "Frag": 3523.3333333333335,
+        "high_overlap_idsw": 1698.6666666666667
+      },
+      "b1": {
+        "HOTA": 55.254592498143516,
+        "DetA": 78.15114855766296,
+        "AssA": 39.30542469024658,
+        "IDF1": 54.377531931358135,
+        "MOTA": 88.39740970383926,
+        "IDSW": 2723.3333333333335,
+        "FP": 11581,
+        "FN": 11818.666666666666,
+        "Frag": 3579.6666666666665,
+        "high_overlap_idsw": 1762.6666666666667
+      },
+      "matched_motion": {
+        "HOTA": 53.14006805419922,
+        "DetA": 77.71463990211487,
+        "AssA": 36.52711808681488,
+        "IDF1": 52.52187133255094,
+        "MOTA": 88.33167516478049,
+        "IDSW": 2777,
+        "FP": 11551,
+        "FN": 11943,
+        "Frag": 3621,
+        "high_overlap_idsw": 1828
+      },
+      "paired_delta": {
+        "HOTA": 2.782634894053139,
+        "DetA": 0.3118455410003662,
+        "AssA": 3.8725674152374268,
+        "IDF1": 4.061847194673881,
+        "MOTA": 0.012288213382589674,
+        "IDSW": -119.0,
+        "FP": 286,
+        "FN": -194.66666666666606,
+        "Frag": -56.33333333333303,
+        "high_overlap_idsw": -64.0
+      },
+      "checks": {
+        "hota_at_least_57p5": true,
+        "hota_gain": true,
+        "assa_gain": true,
+        "high_overlap_vs_matched_b1": true,
+        "high_overlap_below_s23_base": false
+      },
+      "delta_high_overlap_vs_s23": 57.66666666666674,
+      "delta_high_overlap_vs_native_b0": 244.66666666666674
+    },
+    "STRICT_HIGH_EMIT": {
+      "b2": {
+        "HOTA": 58.3743155002594,
+        "DetA": 78.93539667129517,
+        "AssA": 43.38305095831553,
+        "IDF1": 58.94922140307588,
+        "MOTA": 88.55079029497634,
+        "IDSW": 2536.6666666666665,
+        "FP": 5327.333333333333,
+        "FN": 17913.666666666668,
+        "Frag": 4071.3333333333335,
+        "high_overlap_idsw": 1631.3333333333333
+      },
+      "b1": {
+        "HOTA": 55.52909970283508,
+        "DetA": 78.64403525988261,
+        "AssA": 39.41561679045359,
+        "IDF1": 54.746466226109945,
+        "MOTA": 88.46640135969821,
+        "IDSW": 2675.3333333333335,
+        "FP": 5376.666666666667,
+        "FN": 17915.666666666668,
+        "Frag": 4123.666666666667,
+        "high_overlap_idsw": 1712.6666666666667
+      },
+      "matched_motion": {
+        "HOTA": 53.34954261779785,
+        "DetA": 78.22024822235107,
+        "AssA": 36.55313551425934,
+        "IDF1": 52.86059445139081,
+        "MOTA": 88.41828486151331,
+        "IDSW": 2747,
+        "FP": 5256,
+        "FN": 18073,
+        "Frag": 4147,
+        "high_overlap_idsw": 1763
+      },
+      "paired_delta": {
+        "HOTA": 2.8452157974243164,
+        "DetA": 0.29136141141255223,
+        "AssA": 3.9674341678619385,
+        "IDF1": 4.202755176965937,
+        "MOTA": 0.08438893527812752,
+        "IDSW": -138.66666666666697,
+        "FP": -49.33333333333394,
+        "FN": -2.0,
+        "Frag": -52.333333333333485,
+        "high_overlap_idsw": -81.33333333333348
+      },
+      "checks": {
+        "hota_at_least_57p5": true,
+        "hota_gain": true,
+        "assa_gain": true,
+        "high_overlap_vs_matched_b1": true,
+        "high_overlap_below_s23_base": true
+      },
+      "delta_high_overlap_vs_s23": -9.666666666666742,
+      "delta_high_overlap_vs_native_b0": 177.33333333333326
+    }
+  },
+  "original_high_overlap": 1641,
+  "selection_split": "val25 for prespecified policy choice",
+  "calibration_split": "train32 four held-out 128-frame suffixes",
+  "optional_extra_test_pack": false
+}

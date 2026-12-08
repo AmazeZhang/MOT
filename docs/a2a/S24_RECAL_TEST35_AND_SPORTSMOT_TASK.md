@@ -1,6 +1,6 @@
 # S24（先零重训 `val25` 覆盖/标定收口，再 `DanceTrack test35` 提交与 `SportsMOT` 跨基准外推）：多卡闭环任务书
 
-> 当前状态：**`DESIGN_READY_NOT_RUN`**（待用户确认并推送后，交由服务器按 Stage A→E 顺序自主推进并在 Stage E 停机）。
+> 当前状态为 **`COMPLETED`**。[报告](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
 > 冻结协议：[s24_recal_test35_and_sportsmot_20261208.yaml](../../manifests/protocols/s24_recal_test35_and_sportsmot_20261208.yaml)。
 > 前置依据：[S23 权威报告](../../reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S23 研究端复核](../s23_research_review_20261208.md) · [S21 报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

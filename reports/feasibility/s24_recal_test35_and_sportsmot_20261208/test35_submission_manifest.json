@@ -1,0 +1,219 @@
+{
+  "status": "PACKAGES_VERIFIED",
+  "n_sequences": 35,
+  "sequence_map_sha256": "40b3a04e338025c2e2e579b4510a055bfbbff2d0497bcbe4499b65f9b4cc1abb",
+  "selected_policy": "STRICT_HIGH_EMIT",
+  "packages": {
+    "s24_test35_B0_OCSORT_USEBYTE_s0_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B0_OCSORT_USEBYTE_s0_STRICT_HIGH_EMIT.zip",
+      "sha256": "2eecd0386ec95811e9e65eaae1517c51f32412d1ea7c82ed48e7b044a94d0a6a",
+      "bytes": 7708235,
+      "frames": 38551,
+      "trajectories": 708,
+      "rows": 275567,
+      "mean_track_length": 389.2189265536723,
+      "assignments": null,
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "status": "UNAVAILABLE_NATIVE_OCSORT_ASSIGNMENTS_NOT_ARCHIVED"
+      }
+    },
+    "s24_test35_B0_KALMAN_MATCHED_s0_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B0_KALMAN_MATCHED_s0_STRICT_HIGH_EMIT.zip",
+      "sha256": "9899cc65bc94aa50dd3fef0796cec95d59dcf1a9b1fb136eedc03596598e3a40",
+      "bytes": 6507334,
+      "frames": 38551,
+      "trajectories": 811,
+      "rows": 272060,
+      "mean_track_length": 335.462392108508,
+      "assignments": {
+        "birth": 988,
+        "high": 272286,
+        "low": 11113
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283399,
+        "high": 0.9607867353095811,
+        "low": 0.03921326469041881,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B1a_VIT_STATIC_BYTE_s0_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B1a_VIT_STATIC_BYTE_s0_STRICT_HIGH_EMIT.zip",
+      "sha256": "48fe0f5456f1a595e34eec1274eb1a7cd0d1f0e6ab754fada2104f20af2df08c",
+      "bytes": 6508432,
+      "frames": 38551,
+      "trajectories": 765,
+      "rows": 272170,
+      "mean_track_length": 355.77777777777777,
+      "assignments": {
+        "birth": 929,
+        "high": 272345,
+        "low": 10988
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B1a_VIT_STATIC_BYTE",
+      "seed": 0,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283333,
+        "high": 0.9612187779044445,
+        "low": 0.03878122209555541,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B1_WHOLEBOX_VIT_s13_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B1_WHOLEBOX_VIT_s13_STRICT_HIGH_EMIT.zip",
+      "sha256": "25d7d0a069782a652d6b8c867de33453ed37dda1cc97cd07ccc5cfd7400c6ddb",
+      "bytes": 6510701,
+      "frames": 38551,
+      "trajectories": 745,
+      "rows": 272227,
+      "mean_track_length": 365.4053691275168,
+      "assignments": {
+        "birth": 899,
+        "high": 272375,
+        "low": 11088
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B1_WHOLEBOX_VIT",
+      "seed": 13,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283463,
+        "high": 0.9608837837742492,
+        "low": 0.0391162162257508,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B2_VDA_MASK_ONLY_s13_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B2_VDA_MASK_ONLY_s13_STRICT_HIGH_EMIT.zip",
+      "sha256": "8bd21bd5d40c9d1d6139a3e4fbb6606045d0c3158ff7150001b04e41932f98a5",
+      "bytes": 6508574,
+      "frames": 38551,
+      "trajectories": 788,
+      "rows": 272094,
+      "mean_track_length": 345.29695431472084,
+      "assignments": {
+        "birth": 996,
+        "high": 272278,
+        "low": 11417
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B2_VDA_MASK_ONLY",
+      "seed": 13,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283695,
+        "high": 0.9597560760676078,
+        "low": 0.040243923932392185,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B1_WHOLEBOX_VIT_s37_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B1_WHOLEBOX_VIT_s37_STRICT_HIGH_EMIT.zip",
+      "sha256": "8f58cba3e633af11340f5227fd589c38f782110bd616df3e3e735138cd42e731",
+      "bytes": 6514576,
+      "frames": 38551,
+      "trajectories": 623,
+      "rows": 272521,
+      "mean_track_length": 437.43338683788124,
+      "assignments": {
+        "birth": 730,
+        "high": 272544,
+        "low": 10848
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B1_WHOLEBOX_VIT",
+      "seed": 37,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283392,
+        "high": 0.9617208672086721,
+        "low": 0.03827913279132791,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B2_VDA_MASK_ONLY_s37_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B2_VDA_MASK_ONLY_s37_STRICT_HIGH_EMIT.zip",
+      "sha256": "8065733a25efb6a64586e430a14eaacc9d4ad5e41d1ab8c8ef20019d88e99a6c",
+      "bytes": 6510317,
+      "frames": 38551,
+      "trajectories": 702,
+      "rows": 272301,
+      "mean_track_length": 387.8931623931624,
+      "assignments": {
+        "birth": 869,
+        "high": 272405,
+        "low": 11207
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B2_VDA_MASK_ONLY",
+      "seed": 37,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283612,
+        "high": 0.9604847467667095,
+        "low": 0.039515253233290554,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B1_WHOLEBOX_VIT_s73_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B1_WHOLEBOX_VIT_s73_STRICT_HIGH_EMIT.zip",
+      "sha256": "bbac34776970a784edded7bf830014c86167b22231711fa3bc6267966eaac05d",
+      "bytes": 6506155,
+      "frames": 38551,
+      "trajectories": 865,
+      "rows": 271946,
+      "mean_track_length": 314.3884393063584,
+      "assignments": {
+        "birth": 1063,
+        "high": 272211,
+        "low": 11392
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B1_WHOLEBOX_VIT",
+      "seed": 73,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283603,
+        "high": 0.9598311724488104,
+        "low": 0.040168827551189515,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    },
+    "s24_test35_B2_VDA_MASK_ONLY_s73_v1": {
+      "path": "/media/imc/data/mot-data/submissions/s24/B2_VDA_MASK_ONLY_s73_STRICT_HIGH_EMIT.zip",
+      "sha256": "b4ec06fcea93044786e9c3028b504b188b5e6f61da447766059a8db07d818c7e",
+      "bytes": 6510306,
+      "frames": 38551,
+      "trajectories": 709,
+      "rows": 272266,
+      "mean_track_length": 384.0141043723554,
+      "assignments": {
+        "birth": 898,
+        "high": 272376,
+        "low": 11155
+      },
+      "preset": "STRICT_HIGH_EMIT",
+      "condition": "B2_VDA_MASK_ONLY",
+      "seed": 73,
+      "gt_read": false,
+      "match_stage_fractions": {
+        "denominator": 283531,
+        "high": 0.9606568593910366,
+        "low": 0.03934314060896339,
+        "meaning": "accepted high/low associations before any output filter, births excluded"
+      }
+    }
+  },
+  "official_online_result": "NOT_SUBMITTED",
+  "public_gt": false
+}

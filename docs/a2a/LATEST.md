@@ -1,14 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S24 先零重训 `val25` 覆盖/标定收口，再 `DanceTrack test35` 提交与 `SportsMOT` 外推（`DESIGN_READY_NOT_RUN`）
+## 当前任务 · S24（`COMPLETED`）
 
-研究端已冻结并下发 **`s24_recal_test35_and_sportsmot_20261208`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 9.0h / 50.0 GPUh`、硬上限 `12.0h / 70.0 GPUh`，由服务器参考 `scripts/s23_*.py` 独立实现 `scripts/s24_*.py`）：
-1. **Stage A（探针与获取）：** 校验已有 S21/S22b/S23 资产 SHA256，检查/合规获取 `DanceTrack test35` 与 `SportsMOT (train45/val45)`；任何外部下载受阻不阻断 Stage B，遇到 CAPTCHA/限流/磁盘不足直接记 `BLOCKED_UNAVAILABLE_DATASET` 并继续无阻断阶段；
-2. **Stage B（先 `2` · 零重训）：** 不改或重训任何权重，在 `dev8` 与 `val25` 跑通同覆盖纯运动基线 `B0_KALMAN_MATCHED`、带切换/误检惩罚的 `train32` 标定 `RECAL_PENALIZED` 及保续命禁低分框输出的 `STRICT_HIGH_EMIT`，按确定性门槛锁定 Stage C/D 主推理策略；
-3. **Stage C（然后 `1a` · `DanceTrack test35`）：** 6 卡抽取特征并打包 `B0 / B0_KALMAN_MATCHED / B1a / B1(13,37,73) / B2(13,37,73)` 的 CodaBench 官方 `.zip` 提交包（含首段 `1..200` 物理截断一致验证，零 GT）；
-4. **Stage D（然后 `1b` · `SportsMOT` 跨基准外推）：** 首选纯 COCO `yolox_x_coco.pth`（若 `val45 DetA < 65.0` 则洁净回退并标注 `CROSS_TRACKING_DETECTOR_TRANSFER`），同时评测 **DanceTrack → `val45` 零样本迁移** 与 **`SportsMOT train45 → val45` 3 种子同配方复训**，输出总分与篮球/排球/足球分运动拆解；
-5. **Stage E 导出停机：** 完整导出至 `reports/feasibility/s24_recal_test35_and_sportsmot_20261208/` 后停在 Stage E（**本轮未启动 GPU，不自动 commit/push**）。
-[S24 任务书](S24_RECAL_TEST35_AND_SPORTSMOT_TASK.md) · [S24 协议](../../manifests/protocols/s24_recal_test35_and_sportsmot_20261208.yaml)
+北京时间 2026-12-08 16:43:50 完成并停在 Stage E，消耗 4.435 小时、17.544 GPUh。val25 按冻结门选定 `STRICT_HIGH_EMIT`。B2 均值 58.374 HOTA，高交叠切换比 S23 原策略少 9.7 次，仍比原生 OC-SORT 多 177.3 次。九份 test35 ZIP 已核验，线上分数待官方评测。[权威报告](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
+
+SportsMOT B2 对配对 B1 的 HOTA/AssA 均值差分别为迁移 +0.877/+2.126、域内复训 +0.742/+1.108。两条路径的总体 HOTA 均为 3/3 正增量。域内复训排球 HOTA 为 3/3 下降，均值差 −1.145。首次磁盘版阻断已保留，内存版复用原检测完成。审计为 `WARN`、结论为 `partial`，均属同家族暂定审阅。[结论范围](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
+
+下一步由研究端审阅结果和公开使用范围，再决定是否向 CodaBench 提交已核验的 test35 包。
 
 ---
 

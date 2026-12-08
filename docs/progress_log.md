@@ -1699,3 +1699,53 @@
   4. **Stage D（然后 `1b` · `SportsMOT`）：** 优先使用零跟踪预训练 `yolox_x_coco.pth`（若 `val45 DetA < 65.0` 则洁净回退并标注 `CROSS_TRACKING_DETECTOR_TRANSFER`），评测 DanceTrack 权重零样本迁移 + `SportsMOT train45 → val45` 3 种子同配方复训，并输出篮球/排球/足球分项指标；
   5. **Stage E：** 完整导出至 `reports/feasibility/s24_recal_test35_and_sportsmot_20261208/` 并停机。
 - **未执行 / 下一步：** 当前仅完成 S24 设计文档冻结，未运行新 GPU；等待用户确认后提交并推送，交由服务器执行 S24。
+
+## 2026-12-08 · S24 Stage A 核验与 Stage B 启动
+
+- 拉取 `8987bc4`。补齐 test35 的 `B0_KALMAN_MATCHED`，按九组打包。S21/COCO/ViT 权重、S22b/S23 的三对 B1/B2 末轮权重和 65 段 train32/dev8/val25 特征已对 SHA-256。只启用允许 UUID 的物理 GPU 1、2、3、4、6、7。
+- 官方 DanceTrack 发布源的两个 test 压缩包完成长度、SHA-256 和 CRC 核对，35 段与官方 seqmap 一致，共 38,551 帧。SportsMOT 从作者发布源取得 train45/val45、官方比赛分类表和标注，共 28,574/26,970 帧。首次 SportsMOT 提取把 AppleDouble 元数据误计为图像，保留失败记录后验证原始压缩包并沿用真实数字帧。本次兼容修复占用一项，旧实验产物保持原样。
+- **下一步。** Stage B 八组 train32 尾段惩罚标定已齐。北京时间 12:35，dev8 的 17 组新轨迹已全部评分并核对逐段 CLEAR 计数，源归档为 S24 数据盘目录下 `official/phase_b_dev/bundle.json`。val25 作业已启动。策略按锁定门选择后，将自动完成 test35 九份提交包、SportsMOT 本地评测与 Stage E 导出。当前暂无 S24 跨数据集研究裁决。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 Stage B 完成，Stage C 启动
+
+- dev8 与 val25 各完成 17 组新的闭环评测，首段截断和逐段 CLEAR 对账通过。冻结门唯一通过者为 `STRICT_HIGH_EMIT`。val25 的 B2 三种子均值为 58.374 HOTA，与配对 B1 的 HOTA/AssA 差为 +2.845/+3.967 点。高交叠 IDSW 为 1631.3，原策略为 1641.0，同策略纯运动对照为 1763，原生 OC-SORT 为 1454。数据盘 S24 目录下 `phase_b_gate.json` 保存完整精度和逐项判断。
+- `STRICT_HIGH_EMIT` 的 B2 平均 FP 由 11689 降至 5327.3，FN 由 11651 增至 17913.7，总 IDSW 由 2518.7 增至 2536.7。val25 参与策略选择。跨基准与线上 test35 分数尚无结果。
+- Stage C 已核对六张物理白名单卡及 UUID，开始 test35 检测。下一步完成特征抽取、九组闭环与 ZIP 校验，随后按冻结规则进入 SportsMOT。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 Stage C 完成，Stage D 启动
+
+- test35 使用冻结 S21 检测器和 ViT 特征，覆盖 35 段、38,551 帧、290,268 个缓存检测框。九组轨迹全部完成，315 个非空文件的命名与官方 seqmap 一致，并通过逐包 ZIP CRC、SHA256 和首段 200 帧物理截断校验。
+- 提交包共 59,784,630 字节，位于 `/media/imc/data/mot-data/submissions/s24/`。数据盘 S24 目录下 `test35_package_manifest.json` 记录每组工件及哈希。线上分数未取得。
+- Stage D 已开始 SportsMOT val45 静态 COCO 检测，随后按 DetA ≥ 65.0 的冻结规则锁定检测器并继续迁移与域内复训。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 Stage D 检测器选择
+
+- SportsMOT val45 共 26,970 帧的 COCO 静态检测 DetA 为 12.607910797784202。IoU 0.50 下为 282,072 TP、1,743,089 FP、13,501 FN。冻结门槛为 65.0，按规则锁定 S21。源结果与逐段指标在数据盘 S24 目录下 `sports_detector_gate.json`。
+- 后续两条路径均记录 `CROSS_TRACKING_DETECTOR_TRANSFER`。val45 已参与预先规定的检测器门。下一步提取 S21 检测与特征，完成冻结权重迁移评测及 train45 同配方三种子复训。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 SportsMOT 特征存储兼容检查
+
+- SportsMOT val45 的冻结 S21 检测全部生成。按实际框数计算，完整 ViT `7×7×768` FP16 特征需约 72.44 GiB，超过冻结的 65 GiB 新增磁盘预算。原控制器继续完成 train45 检测并保留第一版资源门的记录。
+- 已在 CPU 使用标准 NPY 读写和独立子进程验证匿名内存文件的兼容性。兼容重试以原资源门记录、源哈希、完整检测覆盖和 RAM 预算检查为前提，沿用原提取器、特征布局、条件、阈值和 GPU 白名单。预留 64 GiB 系统可用内存，数据盘预算仍由原守护器检查。
+- `s24-storage-v2` 等待重试门。下一步复用两套冻结检测，按第二次兼容修复执行 Stage D 后续步骤，归档第一版报告与新证据。[兼容实现](../scripts/s24_storage_retry.py)
+
+## 2026-12-08 · S24 PARTIAL
+
+北京时间 13:56:20，首次磁盘版完成 B/C 后在 D 的磁盘预算门保留部分结果。第一版 Stage E 报告和终态归档到 S24 数据盘下 `failed_attempts/sports_storage_v1/`，原有 B/C、SportsMOT 检测与选择结果供兼容重试复用。
+
+## 2026-12-08 · S24 Stage D 内存存储兼容重试已启动
+
+- 磁盘版在 13:56:20 触发已记录的 Stage D 特征存储门。Stage B 和 C 产物复用，SportsMOT 检测器锁与两套检测收据逐段哈希一致。兼容重试从 13:56:34 开始，train45、val45 特征分别预计 121.320、72.443 GiB。系统可用约 992.213 GiB，已核对当波六卡 UUID。证据位于数据盘 S24 的 `sports_storage_v2_lock.json`。
+- 下一步在原训练与评测矩阵下完成 SportsMOT，保持磁盘限额，保留第一次阻断与兼容重试的父子关系。[当前交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 SportsMOT 迁移评测与域内训练完成
+
+- 九组迁移在 SportsMOT val45 完成 405 条按组逐段轨迹和官方评分。B2 三种子均值为 42.318 HOTA、53.238 AssA、38.771 IDF1，对 B1 分别为 +0.877、+2.126、+0.756 点。配对 HOTA 三个种子均为正。按运动分层，篮球、排球、足球的 HOTA 均值差为 +1.327、+0.709、+0.070 点。对应高交叠切换减少 16.3，总 IDSW 增加 2.0。源归档为 S24 数据盘目录下 `official/sports_zero/bundle.json`，检测器来源标记为 `CROSS_TRACKING_DETECTOR_TRANSFER`。
+- B1/B2 各 3 种子完成六轮 SportsMOT train45 训练。每组 27,420 个优化步、82,254 个样本暴露，六组合计 164,520 步。B1/B2 有梯度参数分别为 422,913 和 423,042。固定末轮权重已通过严格 CPU 加载对账，源目录为 `sports_training/`。
+- 下一步完成每组五段 train45 尾段标定和六组 val45 闭环。结果复核通过后导出并停在 Stage E。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S24 COMPLETED
+
+- 北京时间 16:43:50 完成并停在 Stage E。总消耗 4.435 小时、17.544 GPUh，数据盘新增占用 20.91 GiB。初始解包的 AppleDouble 修复和后续同精度匿名内存修复均有归档。124 个完成作业均通过固定 UUID 守护。[清单](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/run_manifest.json)
+- SportsMOT 域内复训 B2 达 64.289 HOTA，对 B1 三种子均值提升 0.742 HOTA、1.108 AssA、0.438 IDF1。三种子总体 HOTA 均为正，排球 HOTA 均为负，均值差 −1.145。迁移与域内结果限定为 S21 转移检测器下的本地结果。test35 九份包完成本地核验，线上分数待官方评测。[报告](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
+- 源评分字段、原始 TrackEval CSV、分运动覆盖、140 条配对统计、58 个前缀收据及工件哈希已核查。配对表划分标识作了导出校正，原表已留档。同家族语义审计为 `WARN`，主张审阅为 `partial`。未独立复现训练与评测。下一步由研究端审核范围并决定是否提交 test35。[完整性审计](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/EXPERIMENT_AUDIT.md) · [结论范围](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)

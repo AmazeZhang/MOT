@@ -1,6 +1,6 @@
 # MOT 毕业设计研究
 
-当前任务是 **S24（先零重训 `val25` 标定/覆盖收口，再 `DanceTrack test35` 提交与 `SportsMOT` 跨基准外推，`DESIGN_READY_NOT_RUN`）**：在 **S23**（`3.310h / 9.719 GPUh`）已在 `dev8` 三种子（`+2.532 HOTA / +3.056 AssA`）、`2×2` 消融（邻域空间掩码 `+2.770 HOTA`）及完整 `DanceTrack val25`（对配对 `B1 +2.301 HOTA / +3.136 AssA`、`18/25` 胜出，对 `B0 +4.268 HOTA`）验证 **`B2_VDA_MASK_ONLY`** 后，**S24** 按“先 Stage B 零重训对齐覆盖率与惩罚标定，再 Stage C `DanceTrack test35` 官方提交打包，及 Stage D `SportsMOT` 零样本与域内复训外推”顺序闭环。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S24 任务书](docs/a2a/S24_RECAL_TEST35_AND_SPORTSMOT_TASK.md)。
+**S24 已完成并停在 Stage E。** DanceTrack val25 按冻结门选择 `STRICT_HIGH_EMIT`，九份 test35 提交包已核验。SportsMOT val45 的 B2 相对配对 B1 在冻结权重迁移与域内复训中分别提升 0.877 和 0.742 HOTA，三种子总体方向一致。SportsMOT 使用跨跟踪数据的 S21 检测器，域内复训的排球子集三种子均下降。线上 test35 分数待官方评测。[当前交接](docs/a2a/LATEST.md) · [权威报告](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
 
 历史基建与可行性阶段：[S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S23 复核](docs/s23_research_review_20261208.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 

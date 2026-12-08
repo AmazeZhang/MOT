@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-08 · S24 emission policy and cross-benchmark comparisons
+
+- `STRICT_HIGH_EMIT` passed the frozen val25 selection rule. It reduced mean B2 high-overlap switches by 9.7 relative to S23 while adding 18 total switches. Native OC-SORT still had 177.3 fewer high-overlap switches. RECAL and STRICT had byte-identical association traces, supporting an emission-policy effect. [DanceTrack results](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/phase1_policy_selection.json)
+- With the shared transferred S21 detector, B2 gained 0.877 HOTA in DanceTrack weight transfer and 0.742 HOTA after SportsMOT retraining. All three overall pairs improved in both lanes. All three in-domain volleyball pairs regressed. The same-family claim verdict is provisional `partial`. Take the bounded findings and verified test35 ZIPs to research review before deciding on official submission. [Claim review](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-08 · S23 paired B2 confirmation and native-baseline trade-off
 
 - B2 beat paired B1 on all three seeds on both scopes. Mean HOTA/AssA gains were +2.532/+3.056 on reused dev8 and +2.301/+3.136 on fixed-policy val25, with 18/25 holdout sequence wins by mean HOTA. B2 added 187 high-overlap switches relative to native B0 on val25, which failed the full all-comparator gate. Prior G1 and S16 evaluations used the same val split. [Results](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md)
