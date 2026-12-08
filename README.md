@@ -1,8 +1,8 @@
 # MOT 毕业设计研究
 
-当前任务是 **S23（`B2_VDA_MASK_ONLY` 过夜多卡确认与外推，`COMPLETED`）**：在 `S22b` 仅 **`B2_VDA_MASK_ONLY`** 全部通过 `6` 项晋级门（相对等参数 `B1` 净胜 `+3.168 HOTA / +3.885 AssA`，`7/8` 胜出，放弃引起噪声退化的位置偏移支路 `X_OUR_FULL`）后，按冻结协议同步推进：**① `13/37/73` 多种子确认**、**② 空间掩码 vs 质量加权记忆的 `2×2` 组件消融**、**③ `WIDTH=256 / HIST=12 / MAX_AGE=60` 尺度扩展门槛测试**，以及 **④ 固定配方零调参评测完整 `DanceTrack val`（25 段 / 25,508 帧）**。全部工作沿用 `S21` 洁净 `YOLOX_MOT17CH_TRAIN32_CLEAN` 检测底座与 2012 `ImageNet-1K ViT-B/16` 外观 token。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S23 任务书](docs/a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md)。
+当前任务是 **S24（先零重训 `val25` 标定/覆盖收口，再 `DanceTrack test35` 提交与 `SportsMOT` 跨基准外推，`DESIGN_READY_NOT_RUN`）**：在 **S23**（`3.310h / 9.719 GPUh`）已在 `dev8` 三种子（`+2.532 HOTA / +3.056 AssA`）、`2×2` 消融（邻域空间掩码 `+2.770 HOTA`）及完整 `DanceTrack val25`（对配对 `B1 +2.301 HOTA / +3.136 AssA`、`18/25` 胜出，对 `B0 +4.268 HOTA`）验证 **`B2_VDA_MASK_ONLY`** 后，**S24** 按“先 Stage B 零重训对齐覆盖率与惩罚标定，再 Stage C `DanceTrack test35` 官方提交打包，及 Stage D `SportsMOT` 零样本与域内复训外推”顺序闭环。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S24 任务书](docs/a2a/S24_RECAL_TEST35_AND_SPORTSMOT_TASK.md)。
 
-历史基建与可行性阶段：[S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S22 报告](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
+历史基建与可行性阶段：[S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S23 复核](docs/s23_research_review_20261208.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 
 ## 科研目标与实验边界
 
@@ -17,7 +17,7 @@
 | 当前任务、执行状态和停止点 | [A2A 当前交接](docs/a2a/LATEST.md) |
 | 怎样下发任务、怎样交付证据 | [任务规范](docs/experiment_task_contract.md) · [任务模板](docs/templates/server_experiment_task.md) · [报告规范](docs/experiment_reporting.md) · [报告包模板](docs/templates/report_bundle/README.md) |
 | 已有结果、审计和逐阶段记录 | [报告索引](reports/README.md) · [进展日志](docs/progress_log.md) · [创新主张台账](docs/research_governance/innovation_registry.md) |
-| 待研究端裁决的备选 | **已激活 S23（`B2_VDA_MASK_ONLY` 多种子确认 + `2×2` 组件消融 + `LONG` 尺度门槛 + `val25` 盲测）** · 已归档放弃 `X_OUR_FULL` 偏移头 · 原正交储备：**候补 1（强洁净关联基座 + `2B/2A` 轻量机制）**、**候补 2（方案 Y：`DEIM / FDTA / LA-MOTR`）**、**候补 3（方案 Z：`Consistency-DiT`）** · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
+| 待研究端裁决的备选 | **已激活 S24（先 Stage B 零重训惩罚标定/同覆盖对照，再 Stage C `test35` 与 Stage D `SportsMOT` 跨基准）** · 已归档放弃 `X_OUR_FULL` 偏移头 · 原正交储备：**候补 1（强洁净关联基座 + `2B/2A` 轻量机制）**、**候补 2（方案 Y：`DEIM / FDTA / LA-MOTR`）**、**候补 3（方案 Z：`Consistency-DiT`）** · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
 | 服务器环境、数据和目录 | [服务器配置指南](服务器环境配置指南.md) · [项目目录约定](docs/project_structure.md) · [来源与划分清单](manifests/README.md) |
 
 数据、权重和大型原始输出放在数据盘。Git 保留代码、配置、来源哈希和可核验的小型报告。

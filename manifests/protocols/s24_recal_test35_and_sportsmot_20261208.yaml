@@ -1,0 +1,204 @@
+protocol_id: s24_recal_test35_and_sportsmot_20261208
+version: 1
+created_on: '2026-12-08'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S24_RECAL_TEST35_AND_SPORTSMOT_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s24_recal_test35_and_sportsmot_20261208
+claim_level: ZERO_RETRAIN_RECAL_AND_CROSS_BENCHMARK_GENERALIZATION_TEST35_SPORTSMOT
+scheme: b2_vda_mask_only_final_validation
+
+purpose: >
+  Execute a clean two-phase final validation ("Stage B first, then Stages C and D")
+  anchored on the frozen S23 B2_VDA_MASK_ONLY weights (seeds 13, 37, 73):
+  (Phase 1 / Stage B - Zero-Retrain val25 Closure): run coverage-aligned B0_KALMAN_MATCHED
+  and two zero-retrain train32-only calibration/emission remedies (RECAL_PENALIZED with
+  switch/FP penalty breaking the (0.35, 0.30) boundary lock, and STRICT_HIGH_EMIT that
+  retains low-confidence Kalman updates without emitting low-confidence output boxes) on
+  dev8 and val25 to resolve the S23 coverage-vs-high-overlap-IDSW gap against native B0;
+  (Phase 2a / Stage C - DanceTrack test35): produce official CodaBench-ready submission zips
+  across B0, B1a, B1 (13,37,73), and B2 (13,37,73) using clean S21 detections + ViT-B/16;
+  (Phase 2b / Stage D - SportsMOT val45): test both zero-shot DanceTrack->SportsMOT transfer
+  and same-recipe SportsMOT train45->val45 retraining (seeds 13, 37, 73) with per-sport
+  (basketball, volleyball, football) reporting.
+
+predecessors:
+  s23_report: reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md
+  s23_review: docs/s23_research_review_20261208.md
+  s23_decision: DEV8_3SEED_CONFIRMED_AND_VAL25_PAIRED_PASS_ONLY_B0_HO_IDSW_GATE_MISSED
+  s23_val25_b2_mean_hota: 57.80982971191406
+  s23_val25_b1_mean_hota: 55.50874471664429
+  s23_val25_b0_hota: 53.54148745536804
+  s23_val25_b2_mean_ho_idsw: 1641.0
+  s23_val25_b0_ho_idsw: 1454
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+
+data_and_reuse:
+  reused_immutable_assets:
+    s21_detector_run_id: s21_c_mot17ch_train32_v1
+    detector_condition: YOLOX_MOT17CH_TRAIN32_CLEAN
+    cache_conf_min: 0.10
+    cache_nms_iou: 0.70
+    coco_only_detector_ckpt: /media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth
+    coco_only_detector_sha256: 6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161
+    vit_weights_enum: ViT_B_16_Weights.IMAGENET1K_V1
+    vit_weights_sha256: c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9
+    s22b_run_root: runs/s22b_scheme_x_vit_vda_v2_20261207
+    s23_run_root: runs/s23_b2_confirm_and_scale_20261208
+    frozen_checkpoints_to_reuse:
+      - B1_WHOLEBOX_VIT (seeds 13 from S22b; 37 and 73 from S23)
+      - B2_VDA_MASK_ONLY (seeds 13 from S22b; 37 and 73 from S23)
+  new_external_targets:
+    dancetrack_test35:
+      split: test
+      expected_sequences: 35
+      hf_repo_id: noahcao/dancetrack
+      hf_files: [test1.zip, test2.zip]
+      public_gt_available: false
+      output_goal: codabench_ready_submission_zips_and_causal_checks
+    sportsmot:
+      splits: [train, val]
+      expected_train_sequences: 45
+      expected_val_sequences: 45
+      official_url: https://mcg-nju.github.io/SportsVideo/SportsMOT.html
+      provenance_disclosure_rule: >
+        Prefer SportsMOT-clean COCO-only yolox_x_coco.pth (zero external tracking pretraining)
+        if DetA on val45 >= 65.0; otherwise fall back cleanly to S21 YOLOX_MOT17CH_TRAIN32_CLEAN
+        and label all SportsMOT metrics explicitly as CROSS_TRACKING_DETECTOR_TRANSFER.
+  graceful_dataset_blocker_policy: >
+    Stage B runs strictly on already-verified S22b/S23 caches and never depends on external
+    downloads. If test35 or SportsMOT is blocked by missing mirror, network/Drive gate,
+    CAPTCHA, or insufficient disk (< 50 GiB remaining free), record exact blocker as
+    BLOCKED_UNAVAILABLE_DATASET, complete remaining unblocked stages cleanly, and stop at E.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+phase1_stage_b_zero_retrain_policy:
+  description: >
+    Evaluate three exact inference/calibration regimes on existing S22b/S23 caches (dev8 &
+    val25) with ZERO weight updates and ZERO val25 parameter tuning:
+    (1) S23_BASE baseline reference (already archived for B1a/B1/B2; add B0_KALMAN_MATCHED);
+    (2) RECAL_PENALIZED: calibrate over expanded grid GRID_WEIGHTS=(0.25,0.40,0.55) x
+        GRID_HIGH=(0.35,0.43,0.51,0.58) x GRID_LOW=(0.30,0.38,0.46) [low<=high] strictly
+        on the 4 held-out motion_train32 ::8 suffixes (last 128 frames) using penalized
+        score: matched_idf1_proxy - 0.15 * switches_proxy - 0.05 * 100 * max(0, pred - gt)/max(1, gt);
+    (3) STRICT_HIGH_EMIT: same train32 penalized calibration objective, while matching low
+        detections only to preserve Kalman continuity (low_emit=False: only high-stage
+        raw[:,4] > 0.60 matched boxes are emitted to tracker trajectory output).
+  controls_and_conditions:
+    - B0_KALMAN_MATCHED (w_app=0.0 inside exact s23_track.py pipeline, no learned weights)
+    - B1a_VIT_STATIC_BYTE
+    - B1_WHOLEBOX_VIT (seeds 13, 37, 73)
+    - B2_VDA_MASK_ONLY (seeds 13, 37, 73)
+  automatic_promotion_rule_into_phase2: >
+    Compare RECAL_PENALIZED and STRICT_HIGH_EMIT against S23_BASE on val25 3-seed B2 mean:
+    promote the candidate preset iff val25 B2 mean HOTA >= 57.5, B2 vs B1 passes (+1.5 HOTA,
+    +2.0 AssA, reduced HO_IDSW), AND B2 high_overlap_idsw improves over S23_BASE (1641.0).
+    If both pass, select the one with lower val25 B2 high_overlap_idsw (especially if <= B0 1454).
+    If neither improves without dropping HOTA below 57.5, retain S23_BASE as primary policy for
+    test35 & SportsMOT and optionally include the runner-up preset for B2_seed37 on test35.
+
+phase2_stage_c_test35_policy:
+  arms_to_package:
+    - B0_OCSORT_USEBYTE
+    - B1a_VIT_STATIC_BYTE
+    - B1_WHOLEBOX_VIT (seeds 13, 37, 73)
+    - B2_VDA_MASK_ONLY (seeds 13, 37, 73)
+  prefix_verification_required: true
+  submission_requirements:
+    - exact_35_nonempty_txt_files_matching_official_test_seqmap
+    - codabench_zip_sha256_recorded_under_data_disk_and_manifest_in_git
+    - zero_gt_verified_plus_descriptive_trajectory_counts_without_label_claims
+
+phase2_stage_d_sportsmot_policy:
+  detector_selection_rule:
+    primary: yolox_x_coco_person_only_conf010_nms070
+    fallback: YOLOX_MOT17CH_TRAIN32_CLEAN_conf010_nms070
+    val45_deta_threshold_min: 65.0
+  zero_shot_transfer_arms:
+    - B0_OCSORT_USEBYTE
+    - B0_KALMAN_MATCHED
+    - B1a_VIT_STATIC_BYTE
+    - B1_WHOLEBOX_VIT (DanceTrack seeds 13, 37, 73)
+    - B2_VDA_MASK_ONLY (DanceTrack seeds 13, 37, 73)
+  indomain_retrained_arms:
+    train_split: sportsmot_train45
+    eval_split: sportsmot_val45
+    seeds: [13, 37, 73]
+    epochs: 6
+    width: 128
+    history: 4
+    max_gap: 12
+    max_age: 30
+    calibration_split: sportsmot_train45_every_9th_last_128_frames_only
+    conditions: [B1_WHOLEBOX_VIT, B2_VDA_MASK_ONLY]
+  required_breakdowns:
+    - combined_45_videos_HOTA_DetA_AssA_IDF1_MOTA_IDSW_HO_IDSW
+    - per_sport_subscores_basketball_volleyball_football
+    - 3seed_paired_deltas_and_3_of_3_consistency
+
+stages:
+  A_preflight_disk_sha256_and_acquisition_probe:
+    actions:
+      - check_gpu_safety_1_2_3_4_6_7_excluding_0_and_5
+      - verify_s21_s22b_s23_immutable_asset_sha256s
+      - probe_disk_and_acquire_dancetrack_test35_and_sportsmot_train_val_cleanly
+    gate: zero_gpu_errors_min_50gb_free_space_after_acquisition
+  B_zero_retrain_recalibration_and_coverage_matched_val25:
+    actions:
+      - implement_s24_scripts_with_zero_mutation_to_s22b_or_s23_archives
+      - calibrate_B0_KALMAN_MATCHED_RECAL_PENALIZED_and_STRICT_HIGH_EMIT_strictly_on_train32_suffixes
+      - run_dev8_and_val25_closed_loop_1_to_200_prefix_and_trackeval_clear_export
+      - execute_deterministic_phase1_policy_selection_gate
+    gate: 25_of_25_val_seqs_complete_zero_val25_tuning_frozen_policy_selected
+  C_dancetrack_test35_inference_and_submission_zip:
+    condition: runs_iff_test35_available_in_stage_a
+    actions:
+      - extract_test35_s21_detections_and_vit_b_16_crop_tokens_via_6gpu_async
+      - run_frozen_policy_rollouts_with_prefix_check_on_first_test35_seq
+      - build_and_verify_codabench_submission_zips_and_descriptive_stats
+    gate: 35_of_35_test_seqs_valid_nonempty_zero_gt
+  D_sportsmot_zeroshot_and_indomain_3seed_eval:
+    condition: runs_iff_sportsmot_train_val_available_in_stage_a
+    actions:
+      - select_coco_or_fallback_detector_on_val45_once_and_extract_90seq_vit_b_16_tokens
+      - evaluate_B0_B0M_B1a_and_zeroshot_DanceTrack_B1_B2_3seeds_on_val45
+      - train_6gpu_wave_indomain_B1_B2_seeds_13_37_73_on_sportsmot_train45_calibrate_on_train45_suffixes
+      - evaluate_indomain_3seeds_on_val45_plus_per_sport_and_clear_breakdowns
+    gate: 45_of_45_sportsmot_val_complete_zero_val45_tuning
+  E_unified_report_bundle_and_clean_stop:
+    actions:
+      - export_all_completed_stages_to_reports_feasibility_s24_recal_test35_and_sportsmot_20261208
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+budgets:
+  wall_hours_target_max: 9.0
+  gpu_hours_target_max: 50.0
+  hard_stop_wall_hours: 12.0
+  hard_stop_gpu_hours: 70.0
+  extra_storage_gib_max: 65.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  training_allowed_on_dancetrack: false
+  training_allowed_on_sportsmot_train45: true
+  test35_authorized_zero_gt_submission: true

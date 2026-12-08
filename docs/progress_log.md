@@ -1681,3 +1681,21 @@
 - dev8 三种子确认通过。与配对 B1 相比，B2 平均增加 2.532 HOTA、3.056 AssA，三种子 HOTA 都增加。仅空间掩码组相对 B1 增加 2.770 HOTA、3.339 AssA，消融限于 seed 13。B2_LONG 为 46.341，低于 48.741 条款，两个 LONG 臂都未进 val25。[报告](../reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md)
 - val25 对配对 B1 平均增加 2.301 HOTA、3.136 AssA、3.019 IDF1，18/25 段胜。对 B0 平均多 187 次高交叠切换，三对照完整主张门未过。val25 有历史基线暴露，S23 无 val25 调参。[错因](../reports/feasibility/s23_b2_confirm_and_scale_20261208/clear_breakdown.csv)
 - **下一步。** 研究端复核旧档案中的 B0 身份切换代价，优先对账 `0063`、`0041`、`0026`，再做保留或止损决定。test35 和外部评测尚未启动。[结论范围](../reports/feasibility/s23_b2_confirm_and_scale_20261208/CLAIMS_FROM_RESULTS.md)
+
+## 2026-12-08 · S23 离线归档复核与 CLEAR 高交叠切换成因定位（0 GPU）
+
+- **完成工作：** 基于 `ca58e2e` 回传的 `S23` 完整报告产物与跟踪源码（`export_s23.py`、`run_s16_b1.py`、`s23_track.py`、`s22b_track.py`），逐项核对 `dev8` 与全量 `val25` 25 段指标、`calibration.csv` 及 `cases.jsonl`，归档研究端复核笔记 [S23 复核记录](s23_research_review_20261208.md) 并更新 [LATEST](a2a/LATEST.md)。
+- **关键核验结论：**
+  1. `B2` 对原生 `B0` 的 `val25` 高交叠 IDSW 差异（`1,641 vs 1,454`，`+187`）核心来自两者覆盖率差异：零训练参数的静态外观基线 `B1a` 已相对 `B0` 少 `4,235` 次 `FN` 并多出 `337` 次高交叠切换、`950` 次连续切换（`cont: 593 -> 1,543`）；`B2` 在降 `FN` `-4,608`、降缺口后切换 `-430` 的同时，在所有同覆盖基线（`B1a / B1`）内部取得最低总 IDSW 与最低高交叠 IDSW（较 `B1` `-144.0 / -98.7`，较 `B1a` `-198.3 / -150.0`）。
+  2. `0041`（`B2=38.43` vs `B0=32.82`, `dFN=-644`）属覆盖提升带来的计数基准差；`0063`（`FP 2,694 -> 4,002`, `cont 99 -> 294`）反映 8/8 新标定组在 `train32` 512 帧尾部全数贴底选 `(high_min=0.35, low_min=0.30)` 导致的低分误检持续输出问题。
+- **限制与下一步：** 本轮为纯本地归档分析，未运行 GPU，未修改 S23 报告包。等待用户决定直接冻结推进 **S24（`DanceTrack test35` + `SportsMOT` 等第二基准泛化 + 覆盖对齐/无边界贴底标定对照）**，或先在零重训前提下对已冻结 `S23` 权重做一轮推理标定核查。
+
+## 2026-12-08 · 立项 S24（先零重训 val25 标定/覆盖收口，再 DanceTrack test35 提交与 SportsMOT 外推）
+
+- **冻结 S24 协议与任务书（[任务书](a2a/S24_RECAL_TEST35_AND_SPORTSMOT_TASK.md) / [协议](../manifests/protocols/s24_recal_test35_and_sportsmot_20261208.yaml) / [LATEST](a2a/LATEST.md)）：** 按用户确认的“先 2 然后 1”顺序设计（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，预算 `<= 9.0h / 50.0 GPUh`、硬上限 `12.0h / 70.0 GPUh`）：
+  1. **Stage A：** 校验 S21/S22b/S23 不可变权重与缓存 SHA256，检查/合规获取 `DanceTrack test35` 与 `SportsMOT (train45/val45)`；任何下载受阻或剩盘不足 `< 50 GiB` 不影响 Stage B，并按规范记录 `BLOCKED_UNAVAILABLE_DATASET`；
+  2. **Stage B（先 `2` · 零重训）：** 复用冻结 S22b/S23 `13/37/73` 权重，跑 `B0_KALMAN_MATCHED`、`RECAL_PENALIZED`（`train32` 加切换/误检惩罚打破 `0.35/0.30` 边界锁死）与 `STRICT_HIGH_EMIT`（低分匹配仅续命 Kalman、不输出低分检测框），自动选定推理策略；
+  3. **Stage C（然后 `1a` · `DanceTrack test35`）：** 6 卡抽取特征并打包完整 `35` 段 CodaBench 提交 `.zip` 归档及首段 `1..200` 因果截断校验；
+  4. **Stage D（然后 `1b` · `SportsMOT`）：** 优先使用零跟踪预训练 `yolox_x_coco.pth`（若 `val45 DetA < 65.0` 则洁净回退并标注 `CROSS_TRACKING_DETECTOR_TRANSFER`），评测 DanceTrack 权重零样本迁移 + `SportsMOT train45 → val45` 3 种子同配方复训，并输出篮球/排球/足球分项指标；
+  5. **Stage E：** 完整导出至 `reports/feasibility/s24_recal_test35_and_sportsmot_20261208/` 并停机。
+- **未执行 / 下一步：** 当前仅完成 S24 设计文档冻结，未运行新 GPU；等待用户确认后提交并推送，交由服务器执行 S24。
