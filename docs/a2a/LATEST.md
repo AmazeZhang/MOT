@@ -1,10 +1,24 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S25（`DETECTOR_GATE_NOT_MET`）
+## 当前任务 · S26（路线 B + 端到端融合：`train40` 满血 `YOLOX-X 800×1440` + 实时共享特征 `B2` + `YOLOX-VDA-MOTIP`，`DESIGN_READY_NOT_RUN`）
 
-北京时间 2026-12-08 22:34:34 关闭 S25 主尝试。结果为 `DETECTOR_GATE_NOT_MET`。DEIM val25 静态检测 DetA 78.582，最高档阈值 0.60。
+研究端已冻结并下发 **`s26_yolox_train40_realtime_and_motip_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`、硬上限 `14.0h / 80.0 GPUh`）：
+1. **Stage A–B（满血 `train40` 检测底座）：** 沿用 S21 成熟配方（`MOT17+CrowdHuman` 初始化、`800×1440`、`bf16`、`16` 轮、6 卡 DDP）在完整官方 `DanceTrack train40`（40 段 / 41,796 帧，零 `val25/test35` 重叠）精调 `YOLOX-X`，过 `val25 DetA >= 80.5` 硬门（止损 `< 79.5`）并实测单卡检测 FPS；
+2. **Stage C（同冻结检测流跑清“精度—速度前沿”三分支，`seed 13`）：**
+   - **分支 1（轻量实时共享特征）：** `B1_PAFPN_RT` vs `B2_PAFPN_RT`（直读单次前向 `PAFPN 7×7×256` RoIAlign，零逐框 ViT 裁剪，`STRICT_HIGH_EMIT`）；
+   - **分支 2（端到端 `MOTIP` ID 解码）：** `YOLOX_MOTIP_BASE` vs `YOLOX_VDA_MOTIP_OUR`（复用 S25 已验 [s25_association.py](../../scripts/s25_association.py) 接入同 `PAFPN` 特征）；
+   - **分支 3（满血 `train40` `ViT-B/16` 上界）：** `B1_VIT_T40` vs `B2_VIT_T40`（定量测 `train32 → train40` 净涨点）；
+   - 全部在 `train40 ::8` 留出尾部标定并在 `val25` 零调参闭环评测 + 物理 GPU 1 实测端到端 `batch=1` FPS 与峰值显存；
+3. **Stage D/E 裁决停机：** 导出至 `reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/`，严禁触碰 `test35` 与 `SportsMOT`，停在 Stage E（未启动 GPU，不自动 commit/push）。
+[S26 任务书](S26_YOLOX_TRAIN40_REALTIME_AND_MOTIP_TASK.md) · [S26 协议](../../manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml)
 
-研究端复核检测止损与底座证据后，决定是否另外立项路线 B。 [权威报告](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md)
+---
+
+## 前序阶段 · S25 路线 A `DEIM 640` 探针与 S21–S24 二次备份（`DETECTOR_GATE_NOT_MET` · 备份 `PASS`）
+
+北京时间 2026-12-08 22:34:34 关闭 S25 主尝试（`4.465h / 20.456 GPUh`）。**Stage A0 二次备份 100% 通过**：已核验产出 `mot_core_thesis_bundle_20261208.tar.gz`（`719 MB`）与 `mot_optional_aux_weights_and_dets_20261208.tar.gz`（`2.40 GB`）及 `SHA256SUMS.txt`。[备份核验](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/backup_verification.json)
+
+Stage B `DEIM (D-FINE-L 640×640)` 12 轮在 `val25` 静态 `DetA` 最高仅 `78.582 < 79.5`（`DEIM_OCSORT_BYTE = 52.294 HOTA, FN 30,678`，弱于 `train32 YOLOX-X FN 16,259`），触发预设硬门精准止损，未浪费 Stage C 算力，转由 **S26** 接管。[权威报告](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md) · [结论范围](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/CLAIMS_FROM_RESULTS.md)
 
 ---
 

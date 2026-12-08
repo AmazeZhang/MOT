@@ -1,5 +1,9 @@
 # 创新主张台账
 
+**2026-12-08 · S25 归档止损（`DETECTOR_GATE_NOT_MET`，备份 `PASS`）与 S26 立项（路线 B + `YOLOX-VDA-MOTIP` 融合，`DESIGN_READY_NOT_RUN`）：**
+1. **S25 `DEIM D-FINE-L 640×640` 底座配置登记为 `STOPPED_AT_DETECTOR_GATE`：** `12` 轮 `train40`（`4.465h / 20.456 GPUh`）在 `val25` 静态 `DetA` 仅 `78.582 < 79.5`（`DEIM_OCSORT_BYTE = 52.294 HOTA, FN 30,678`，拥挤段因 `640×640` 压扁和缺 CrowdHuman 预训练漏检翻倍），按预设硬门及时停机未耗 Stage C 算力；Stage A0 二次备份两包（`719 MB` / `2.40 GB`）全部核验通过。[S25 报告](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md)
+2. **立项 S26（`s26_yolox_train40_realtime_and_motip_20261209`，状态 `DESIGN_READY_NOT_RUN`）：** 见 **[S26 任务书](../a2a/S26_YOLOX_TRAIN40_REALTIME_AND_MOTIP_TASK.md)** 与 **[S26 协议](../../manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml)**。将已验证的 `S21 YOLOX-X (800×1440, MOT17+CrowdHuman 初始化)` 升级至完整 `DanceTrack train40`（零 `val25/test35` 重叠），同冻结检测底座下一次跑清 **分支 1（共享 `PAFPN` 实时 `B2`）**、**分支 2（复用 `s25_association.py` 的 `YOLOX-VDA-MOTIP` 端到端）** 与 **分支 3（满血 `train40 ViT-B/16` 上界）**，并实测物理 GPU 1 端到端 FPS 与峰值显存。
+
 **2026-12-08 · 立项 S25（路线 A 第 1 轮：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + Stage A0 二次备份，`DESIGN_READY_NOT_RUN`）：**
 - 在 S21–S24 完成轻量 TbD 插件线全闭环后，结合 [S22 架构调研](../research/s22_arch_e2e_vit_dit_survey_20261207.md) 与开源仓库核查（`FDTA` 基于慢速 R50-DETR 且已有 SA、`MOTIP2` 未开源而 `DEIM` 已开源），立项 **[S25 任务书](../a2a/S25_DEIM_VDA_MOTIP_E2E_TASK.md)** 与 **[S25 协议](../../manifests/protocols/s25_deim_vda_motip_e2e_20261208.yaml)**：① Stage A0 纯 CPU 按 [备份清单](../backup_archive_plan_20261208.md) 打包 S21–S24 核心权重与 `test35` ZIP；② Stage B 在完整官方 `DanceTrack train40` 用 6 卡 DDP 精调 COCO 预训练 `DEIM (D-FINE-L)`（硬门 `val25 DetA >= 80.5`，止损 `< 79.5`）；③ Stage C 冻结 `DEIM` 检测器，等参配对训练 `E2E_BASE (DEIM-MOTIP)` vs `E2E_OUR (DEIM-VDA-MOTIP)`（单次前向编码特征 `7×7 RoIAlign` 接入 `B2` 邻域空间可见性掩码，零逐框 ViT 裁剪），评测完整 `val25` 指标与单卡真实 FPS/显存。严格遵守 1–2 轮止损并预留路线 B 作为组合后手。
 
