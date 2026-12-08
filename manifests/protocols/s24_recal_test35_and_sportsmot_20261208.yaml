@@ -120,6 +120,7 @@ phase1_stage_b_zero_retrain_policy:
 phase2_stage_c_test35_policy:
   arms_to_package:
     - B0_OCSORT_USEBYTE
+    - B0_KALMAN_MATCHED
     - B1a_VIT_STATIC_BYTE
     - B1_WHOLEBOX_VIT (seeds 13, 37, 73)
     - B2_VDA_MASK_ONLY (seeds 13, 37, 73)
