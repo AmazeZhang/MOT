@@ -1,5 +1,8 @@
 # 创新主张台账
 
+**2026-12-08 · 立项 S25（路线 A 第 1 轮：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + Stage A0 二次备份，`DESIGN_READY_NOT_RUN`）：**
+- 在 S21–S24 完成轻量 TbD 插件线全闭环后，结合 [S22 架构调研](../research/s22_arch_e2e_vit_dit_survey_20261207.md) 与开源仓库核查（`FDTA` 基于慢速 R50-DETR 且已有 SA、`MOTIP2` 未开源而 `DEIM` 已开源），立项 **[S25 任务书](../a2a/S25_DEIM_VDA_MOTIP_E2E_TASK.md)** 与 **[S25 协议](../../manifests/protocols/s25_deim_vda_motip_e2e_20261208.yaml)**：① Stage A0 纯 CPU 按 [备份清单](../backup_archive_plan_20261208.md) 打包 S21–S24 核心权重与 `test35` ZIP；② Stage B 在完整官方 `DanceTrack train40` 用 6 卡 DDP 精调 COCO 预训练 `DEIM (D-FINE-L)`（硬门 `val25 DetA >= 80.5`，止损 `< 79.5`）；③ Stage C 冻结 `DEIM` 检测器，等参配对训练 `E2E_BASE (DEIM-MOTIP)` vs `E2E_OUR (DEIM-VDA-MOTIP)`（单次前向编码特征 `7×7 RoIAlign` 接入 `B2` 邻域空间可见性掩码，零逐框 ViT 裁剪），评测完整 `val25` 指标与单卡真实 FPS/显存。严格遵守 1–2 轮止损并预留路线 B 作为组合后手。
+
 **2026-12-08 · S24 已完成。** `STRICT_HIGH_EMIT` 通过预先规定的 val25 策略门，B2 对配对 B1 增加 2.845 HOTA、3.967 AssA，高交叠切换仍高于原生 OC-SORT。SportsMOT 迁移和域内复训对配对 B1 的总体 HOTA 均为三种子正增量，均值差为 +0.877 和 +0.742。域内排球 HOTA 为三种子负增量。证据支持共享 S21 检测器下的有限配对收益，公开 test35 分数仍待评测。[确认结果](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [结论范围](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
 
 **2026-12-08 · S23 确认归档（`dev8` 三种子与 `2×2` 消融成立，`val25` 配对通过）与 S24 立项：**

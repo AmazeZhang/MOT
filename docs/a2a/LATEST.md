@@ -1,12 +1,21 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S24（`COMPLETED`）
+## 当前任务 · S25（路线 A 第 1 轮：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + Stage A0 二次备份，`DESIGN_READY_NOT_RUN`）
+
+研究端已冻结并下发 **`s25_deim_vda_motip_e2e_20261208`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`、硬上限 `14.0h / 80.0 GPUh`）：
+1. **Stage A0（纯 CPU 只读先执行）：** 按 [二次备份方案](../backup_archive_plan_20261208.md) 校验 SHA-256 并打包 S21–S24 核心权重、代码快照与 9 份 `test35` ZIP 至 `/media/imc/data/mot-data/backups/mot_thesis_archive_20261208/`；
+2. **Stage A–B（`DEIM D-FINE-L` 强检测底座建立）：** 克隆开源 `Intellindust-AI-Lab/DEIM` 与官方 COCO 权重（0 DanceTrack 暴露），在完整官方 `DanceTrack train40`（40 段 / 41,796 帧，对 `val25/test35` 零重叠）上 6 卡 DDP `bf16` 精调，过 `val25 DetA >= 80.5`（硬止损 `< 79.5`）并实测单卡 FPS；
+3. **Stage C（同检测等参端到端对比 `E2E_BASE` vs `E2E_OUR`）：** 冻结 Stage B `DEIM` 检测器，单次前向编码器特征 `7×7 RoIAlign` + `MOTIP` In-Context ID 解码器（无逐框 ViT 裁剪），配对对比 `E2E_BASE (DEIM-MOTIP)` vs `E2E_OUR (DEIM-VDA-MOTIP)`（注入 `B2` 邻域空间可见性掩码 + 质量加权时序），在 `train40` 留出尾部标定并在完整 `val25` 零调参评测与实测单卡端到端 FPS/显存；
+4. **Stage D/E 裁决停机：** 过门（`E2E_BASE >= 65.0`、`E2E_OUR - BASE >= +1.5 HOTA / +2.0 AssA`、`>= 17/25` 胜出、`>= 15 FPS`）进 **S26** 联合微调+多种子+`test35/SportsMOT`，否则 1–2 轮内止损切 **路线 B**。本轮严禁触碰 `test35` 与 `SportsMOT`，停在 Stage E（不自动 commit/push）。
+[S25 任务书](S25_DEIM_VDA_MOTIP_E2E_TASK.md) · [S25 协议](../../manifests/protocols/s25_deim_vda_motip_e2e_20261208.yaml) · [备份清单](../backup_archive_plan_20261208.md)
+
+---
+
+## 前序阶段 · S24 标定收口、`test35` 打包与 `SportsMOT` 外推（`COMPLETED`）
 
 北京时间 2026-12-08 16:43:50 完成并停在 Stage E，消耗 4.435 小时、17.544 GPUh。val25 按冻结门选定 `STRICT_HIGH_EMIT`。B2 均值 58.374 HOTA，高交叠切换比 S23 原策略少 9.7 次，仍比原生 OC-SORT 多 177.3 次。九份 test35 ZIP 已核验，线上分数待官方评测。[权威报告](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
 
 SportsMOT B2 对配对 B1 的 HOTA/AssA 均值差分别为迁移 +0.877/+2.126、域内复训 +0.742/+1.108。两条路径的总体 HOTA 均为 3/3 正增量。域内复训排球 HOTA 为 3/3 下降，均值差 −1.145。首次磁盘版阻断已保留，内存版复用原检测完成。审计为 `WARN`、结论为 `partial`，均属同家族暂定审阅。[结论范围](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
-
-下一步由研究端审阅结果和公开使用范围，再决定是否向 CodaBench 提交已核验的 test35 包。
 
 ---
 

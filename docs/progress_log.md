@@ -1749,3 +1749,13 @@
 - 北京时间 16:43:50 完成并停在 Stage E。总消耗 4.435 小时、17.544 GPUh，数据盘新增占用 20.91 GiB。初始解包的 AppleDouble 修复和后续同精度匿名内存修复均有归档。124 个完成作业均通过固定 UUID 守护。[清单](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/run_manifest.json)
 - SportsMOT 域内复训 B2 达 64.289 HOTA，对 B1 三种子均值提升 0.742 HOTA、1.108 AssA、0.438 IDF1。三种子总体 HOTA 均为正，排球 HOTA 均为负，均值差 −1.145。迁移与域内结果限定为 S21 转移检测器下的本地结果。test35 九份包完成本地核验，线上分数待官方评测。[报告](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
 - 源评分字段、原始 TrackEval CSV、分运动覆盖、140 条配对统计、58 个前缀收据及工件哈希已核查。配对表划分标识作了导出校正，原表已留档。同家族语义审计为 `WARN`，主张审阅为 `partial`。未独立复现训练与评测。下一步由研究端审核范围并决定是否提交 test35。[完整性审计](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/EXPERIMENT_AUDIT.md) · [结论范围](../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
+
+## 2026-12-08 · 立项 S25（路线 A：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + Stage A0 二次备份）
+
+- **开源核查与路线定型：** 核查 `FDTA`（基于 4×H200 11 轮慢速 R50-DETR 且自带 SA）、`MOTIP2`（尚未开源）及 `DEIM`（CVPR 2025，`Intellindust-AI-Lab/DEIM` 开源且含 COCO 预训练 `D-FINE-L`）后，确定按组合推进策略率先启动 **路线 A（S25：`DEIM-VDA-MOTIP`）**，并在 Stage A0 先行完成 S21–S24 核心资产只读备份。
+- **冻结文档（[S25 任务书](a2a/S25_DEIM_VDA_MOTIP_E2E_TASK.md) / [S25 协议](../manifests/protocols/s25_deim_vda_motip_e2e_20261208.yaml) / [二次备份清单](backup_archive_plan_20261208.md) / [LATEST](a2a/LATEST.md)）：**
+  1. **Stage A0（纯 CPU）：** 只读校验 SHA-256 并打包 S21 检测器权重、16 份关联/消融权重、9 份 `test35` ZIP 及代码快照至 `/media/imc/data/mot-data/backups/mot_thesis_archive_20261208/`；
+  2. **Stage A–B（6 卡 DDP `bf16`）：** 克隆 `DEIM` + 官方 COCO 权重，在完整官方 `DanceTrack train40`（零 `val25/test35` 重叠）精调单类检测器，核验 `val25 DetA >= 80.5`（硬止损 `< 79.5`）与单卡 FPS；
+  3. **Stage C（冻结检测器同输入端到端对照）：** 在单次前向 `DEIM` 编码特征图 `7×7 RoIAlign` 上配对训练等参数 `E2E_BASE (DEIM-MOTIP)` vs `E2E_OUR (DEIM-VDA-MOTIP)`（融入 `B2` 邻域空间可见性掩码与质量加权时序，零逐框 ViT 裁剪），评测完整 `val25` 及单卡实时 FPS/显存；
+  4. **Stage D/E：** 按冻结门控裁决晋级 `S26` 还是止损转路线 B，停在 Stage E（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`，硬上限 `14.0h / 80.0 GPUh`）。
+- **未执行 / 下一步：** 校验 YAML 与格式后提交推送至远端，交由服务器启动 S25。

@@ -1,8 +1,8 @@
 # MOT 毕业设计研究
 
-**S24 已完成并停在 Stage E。** DanceTrack val25 按冻结门选择 `STRICT_HIGH_EMIT`，九份 test35 提交包已核验。SportsMOT val45 的 B2 相对配对 B1 在冻结权重迁移与域内复训中分别提升 0.877 和 0.742 HOTA，三种子总体方向一致。SportsMOT 使用跨跟踪数据的 S21 检测器，域内复训的排球子集三种子均下降。线上 test35 分数待官方评测。[当前交接](docs/a2a/LATEST.md) · [权威报告](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)
+当前任务是 **S25（路线 A 第 1 轮：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + Stage A0 二次备份，`DESIGN_READY_NOT_RUN`）**：在 **S24**（`4.435h / 17.544 GPUh`）完成 TbD 体系全面收官（`DanceTrack val25 STRICT_HIGH_EMIT` `B2=58.374 HOTA`、相对配对 `B1 +2.845 HOTA / +3.967 AssA`，9 份 `test35` ZIP 验毕，`SportsMOT` 迁移与域内复训 3/3 种子全正）后，先在 Stage A0 纯 CPU 只读打包 S21–S24 核心资产做二次备份，再启动 **路线 A**：以 COCO 预训练开源 `DEIM (D-FINE-L)` 在完整官方 `DanceTrack train40` 建立强实时检测骨干，将 `B2` 邻域空间可见性掩码直接注入单次前向 `DEIM` 编码特征 `RoIAlign` 与 `MOTIP` ID 解码器（免逐框 ViT 裁剪），在完整 `val25` 冲击 `70+` 实时端到端梯队。[当前交接](docs/a2a/LATEST.md) · [S25 任务书](docs/a2a/S25_DEIM_VDA_MOTIP_E2E_TASK.md) · [备份方案](docs/backup_archive_plan_20261208.md)
 
-历史基建与可行性阶段：[S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S23 复核](docs/s23_research_review_20261208.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
+历史基建与 TbD 主线成果：[S24 报告](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S23 复核](docs/s23_research_review_20261208.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 
 ## 科研目标与实验边界
 
@@ -17,7 +17,7 @@
 | 当前任务、执行状态和停止点 | [A2A 当前交接](docs/a2a/LATEST.md) |
 | 怎样下发任务、怎样交付证据 | [任务规范](docs/experiment_task_contract.md) · [任务模板](docs/templates/server_experiment_task.md) · [报告规范](docs/experiment_reporting.md) · [报告包模板](docs/templates/report_bundle/README.md) |
 | 已有结果、审计和逐阶段记录 | [报告索引](reports/README.md) · [进展日志](docs/progress_log.md) · [创新主张台账](docs/research_governance/innovation_registry.md) |
-| 待研究端裁决的备选 | **已激活 S24（先 Stage B 零重训惩罚标定/同覆盖对照，再 Stage C `test35` 与 Stage D `SportsMOT` 跨基准）** · 已归档放弃 `X_OUR_FULL` 偏移头 · 原正交储备：**候补 1（强洁净关联基座 + `2B/2A` 轻量机制）**、**候补 2（方案 Y：`DEIM / FDTA / LA-MOTR`）**、**候补 3（方案 Z：`Consistency-DiT`）** · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
+| 待研究端裁决的备选 | **已激活 S25（路线 A：`DEIM-VDA-MOTIP` 端到端实时 SOTA 冲击 + S21–S24 二次备份）** · 组合后手：**路线 B（`train40 YOLOX` + 共享特征提速）** · 机理增强：**`PersonPath22` 真实可见框验证** · 已收官归档 TbD 主线（S21–S24）与放弃 `X_OUR_FULL` 偏移头 · 原 [Route A](docs/research/route_a_history_conflict_handoff_20261201.md) 随 S19 止步 · [Route B](docs/research/route_b_identity_recovery_handoff_20261201.md) 保留为条件备选 |
 | 服务器环境、数据和目录 | [服务器配置指南](服务器环境配置指南.md) · [项目目录约定](docs/project_structure.md) · [来源与划分清单](manifests/README.md) |
 
 数据、权重和大型原始输出放在数据盘。Git 保留代码、配置、来源哈希和可核验的小型报告。
