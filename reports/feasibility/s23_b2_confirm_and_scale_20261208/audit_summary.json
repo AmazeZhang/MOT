@@ -1,0 +1,67 @@
+{
+  "status": "DETERMINISTIC_CHECKS_PASS",
+  "software": {
+    "ocsort_commit": "bb2f6867a41082558d95ab47a854a3918de7831b",
+    "ocsort_status": "",
+    "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "trackeval_tree": "4655811a2121c481a6cefca39a0459d87be914e1"
+  },
+  "sha256": {
+    "protocol": "0adc7a735139a2f5375427af1f2077bb11bf1caaf2aa5922ca3d705c6d66aa65",
+    "val_input": "523d4e04f7948f85f9a9f25bde4c0d6dc5b77aee622b021162f54962f903f611"
+  },
+  "official_gt_hashes": {
+    "dev": {
+      "dancetrack0012": "b8f0e4e45424449161b04113b636e4b8f0dd81ce5c46df3843034e11e88405a6",
+      "dancetrack0020": "c0a33bc598c91f87c86d78464d68af92eba5799e6f54d0e434e7adfc72eee19f",
+      "dancetrack0024": "879c7fe5f9af4717edc6fed89d04bf65270740d2271bdf9a78a16d9fa6ef7e74",
+      "dancetrack0033": "1c640d70c5c64eac046276bdb2dc27a9ab15317fd616467133e92634a0923114",
+      "dancetrack0037": "f3bb39a3ba9a8692c6f107f579b16b89b2b1621d7c5093e540f2b3355471d607",
+      "dancetrack0044": "9f7eb4db67ed1c469e6afef589db12c74e1d083e144475cb0ba15c0ccee1589f",
+      "dancetrack0053": "0f79ce4d07c40af19290d32631d152cdaf2d10c3ab7ddfb4c36ccf0547d45e08",
+      "dancetrack0086": "9f52ec7225974e80916fd22856fbbb656b2810594aede1f9a69302b6b45da0b7"
+    },
+    "val": {
+      "dancetrack0004": "a6ce73e1eedb04f299943f92231aa4b6b7ce177af500f3862cd12a690b86fc86",
+      "dancetrack0005": "994864664feeb88f9ae51ea5248f0f9631a4f209fcfdc04492912748943734aa",
+      "dancetrack0007": "83771c676ef958e726ad073d219170bb48d2269698b8a92cd982ec2d369160cc",
+      "dancetrack0010": "71fa468ecc9feaa1afe45bce7c173c300ead8879eaf231f860168353154ac09a",
+      "dancetrack0014": "05ea3b15c4172fc9f5b4559d5a084e0140e90ef05ee8e3c5271624db9ad54dc8",
+      "dancetrack0018": "40afe0df566f65fcd1e1630eb0a8322e0af7049397e3635c8ad090256a774637",
+      "dancetrack0019": "eef3d602c3a515d37eeb88c6f401de01646fd5b569dae584535de57431dbcd72",
+      "dancetrack0025": "600911ec4dd1974656913d9839d7a3a509289970746acef51eccfa1974e43659",
+      "dancetrack0026": "cd8aaa7953ad174c7bf874b05488210408e4905637d4282f7a08d0933da6e836",
+      "dancetrack0030": "dd091b6ad1c4cdb54737582ed0d0850ceacae5a5b64efafc046be8330177cf41",
+      "dancetrack0034": "0e487ba2f4c6996af629a896aab7d615f87b56a741a71c076dcb4c549c608923",
+      "dancetrack0035": "89c5e9773e3b619e9deb90783fb51121f02aa6315ebb6ffb8c130aa01eb1e279",
+      "dancetrack0041": "91c75f56f96a83d9d0b817ee9450706d2f8fcb8eb9a4cdb5fd86414e24b2990c",
+      "dancetrack0043": "bbbc5a7da20df53b630041e9f3d6fb7273630251639518e1f8a87eaeaa36e9fc",
+      "dancetrack0047": "7bc317e6cfd4069bc96a94619ed2e109ad956f0669c9188d87fc40805f469a45",
+      "dancetrack0058": "b4f0e6ffd926afcf8f00ebd41b925c407cf699dbb91f0304898619092b9aa179",
+      "dancetrack0063": "cdbe63f53b65fc9f817623488119ce7e5887ab2b98bdfee4ef405ec0ada9d51c",
+      "dancetrack0065": "8ef8182cd5a68b7fcf639e48e8c34031fd3de7fdd44a0dca8b9ee610370bd918",
+      "dancetrack0073": "e4666c17a91307fbb7d0a319997fdab81bb3fe4bb216a078a08450d6443810ea",
+      "dancetrack0077": "f27f5e43e743d49903ca06d46aceebb987d807015fd3200380d37f1e86da5071",
+      "dancetrack0079": "fa3c330b143d05a267025a0b0438600b2fc2661d45336e67cafb7fe692ae0e8b",
+      "dancetrack0081": "210a8e080f9a51df802452650a3897e4a69546629cb819b0aec94147ac68251a",
+      "dancetrack0090": "0568cc5b0c52cdc42e96acb00b8e334902982c23cdc7c79d9933320ed3c24688",
+      "dancetrack0094": "6ce8a8e56860d094dd8c1fa9735019a38c2b7218355ae2003a1423c9fa6587d2",
+      "dancetrack0097": "5a5b518c51612761abaaae90e2452c89437fad28e7bb7f71129047b80645de2d"
+    }
+  },
+  "score_sources": {
+    "dev": "official_dev/summary.json plus inherited verified summaries",
+    "val": "official_val/summary.json"
+  },
+  "semantic_review": {
+    "status": "WARN",
+    "reviewer_model": "gpt-6.2-sol",
+    "reviewer_family": "openai",
+    "reviewer_reasoning": "ultra",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "artifact_id": "EXPERIMENT_AUDIT.json"
+  },
+  "no_independent_reproduction": true,
+  "review_scope": "Archive reconciliation; no independent rerun."
+}

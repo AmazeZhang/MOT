@@ -1,0 +1,429 @@
+{
+  "stage_c": {
+    "status": "DEV8_CONFIRMATION_MET",
+    "checks": {
+      "positive_hota_seeds": true,
+      "mean_hota": true,
+      "mean_assa": true,
+      "mean_deta": true,
+      "mean_high_overlap_idsw": true,
+      "exceeds_fixed_reference_hota": true
+    },
+    "paired_seed_deltas": {
+      "13": {
+        "HOTA": 3.167995810508728,
+        "DetA": 0.16373395919799805,
+        "AssA": 3.8850635290145874,
+        "IDF1": 4.512740299698429,
+        "MOTA": 0.14180199509242186,
+        "IDSW": -58,
+        "FP": -41,
+        "FN": -16,
+        "Frag": -16,
+        "high_overlap_idsw": -76
+      },
+      "37": {
+        "HOTA": 1.5448421239852905,
+        "DetA": 0.6864428520202637,
+        "AssA": 1.6167700290679932,
+        "IDF1": 1.1339157475429573,
+        "MOTA": -0.22565013132097533,
+        "IDSW": -61,
+        "FP": 213,
+        "FN": 31,
+        "Frag": -26,
+        "high_overlap_idsw": -82
+      },
+      "73": {
+        "HOTA": 2.8828322887420654,
+        "DetA": -0.27530789375305176,
+        "AssA": 3.6658525466918945,
+        "IDF1": 2.950429138570456,
+        "MOTA": 0.19235748899492933,
+        "IDSW": -47,
+        "FP": -36,
+        "FN": -73,
+        "Frag": 4,
+        "high_overlap_idsw": -51
+      }
+    },
+    "mean_deltas": {
+      "HOTA": 2.531890074412028,
+      "DetA": 0.19162297248840332,
+      "AssA": 3.055895368258158,
+      "IDF1": 2.8656950619372807,
+      "MOTA": 0.036169784255458616,
+      "IDSW": -55.333333333333336,
+      "FP": 45.333333333333336,
+      "FN": -19.333333333333332,
+      "Frag": -12.666666666666666,
+      "high_overlap_idsw": -69.66666666666667
+    },
+    "positive_hota_seeds": 3,
+    "positive_both_hota_and_assa_seeds": 3,
+    "long_status": "LONG_NOT_PROMOTED",
+    "long_checks": {
+      "hota": true,
+      "assa": true,
+      "absolute_hota": false,
+      "deta": true
+    },
+    "long_delta": {
+      "HOTA": 3.037598729133606,
+      "DetA": 0.36334991455078125,
+      "AssA": 3.616902232170105,
+      "IDF1": 3.400149756213523,
+      "MOTA": -0.12330608268905507,
+      "IDSW": -46,
+      "FP": 159,
+      "FN": -13,
+      "Frag": -47,
+      "high_overlap_idsw": -44
+    },
+    "long_candidate": {
+      "HOTA": 46.34085297584534,
+      "DetA": 73.66708517074585,
+      "AssA": 29.440870881080627,
+      "IDF1": 45.19890987782899,
+      "MOTA": 84.32286464691303,
+      "IDSW": 1349,
+      "FP": 4758,
+      "FN": 6607,
+      "Frag": 1854,
+      "high_overlap_idsw": 962
+    },
+    "notes": "Stage D evaluates the core matrix regardless of the dev8 confirmation result."
+  },
+  "stage_d": {
+    "status": "VAL25_CLAIM_GATE_NOT_MET",
+    "checks": {
+      "hota_all_comparators": true,
+      "assa_all_comparators": true,
+      "paired_sequence_wins": true,
+      "deta_all_comparators": true,
+      "high_overlap_idsw_all_comparators": false
+    },
+    "mean_b2": {
+      "HOTA": 57.80982971191406,
+      "DetA": 78.51510842641194,
+      "AssA": 42.811487118403114,
+      "IDF1": 57.976307088807744,
+      "MOTA": 88.5148139594104,
+      "IDSW": 2518.6666666666665,
+      "FP": 11689,
+      "FN": 11651,
+      "Frag": 3515.6666666666665,
+      "high_overlap_idsw": 1641
+    },
+    "b2_mean_vs_controls": {
+      "paired_B1_mean": {
+        "HOTA": 2.3010849952697754,
+        "DetA": 0.3869771957397461,
+        "AssA": 3.1359891096750894,
+        "IDF1": 3.018799633320801,
+        "MOTA": 0.053298274912497355,
+        "IDSW": -144,
+        "FP": 156.66666666666666,
+        "FN": -132.66666666666666,
+        "Frag": -54.333333333333336,
+        "high_overlap_idsw": -98.66666666666667
+      },
+      "B0_OCSORT_USEBYTE": {
+        "HOTA": 4.2683422565460205,
+        "DetA": 0.819810231526688,
+        "AssA": 5.747283498446144,
+        "IDF1": 4.383749631661459,
+        "MOTA": 0.09652909789708985,
+        "IDSW": 341.6666666666665,
+        "FP": 4049,
+        "FN": -4608,
+        "Frag": -113.33333333333348,
+        "high_overlap_idsw": 187
+      },
+      "B1a_VIT_STATIC_BYTE": {
+        "HOTA": 5.110758543014526,
+        "DetA": 1.3483484586079868,
+        "AssA": 6.626505653063454,
+        "IDF1": 5.278348059587735,
+        "MOTA": -0.06336572684041641,
+        "IDSW": -198.33333333333348,
+        "FP": 714,
+        "FN": -373,
+        "Frag": -74.33333333333348,
+        "high_overlap_idsw": -150
+      }
+    },
+    "paired_sequence_hota_wins": 18,
+    "paired_checks_descriptive": {
+      "hota": true,
+      "assa": true,
+      "deta": true,
+      "high_overlap_idsw": true,
+      "sequence_wins": true
+    },
+    "mean_per_sequence_deltas": {
+      "dancetrack0004": {
+        "HOTA": -0.7828334967295328,
+        "AssA": -1.0663539171218872,
+        "IDF1": -4.824336919694119,
+        "DetA": -0.8062124252319336,
+        "MOTA": -0.22532344817560576,
+        "IDSW": -9
+      },
+      "dancetrack0005": {
+        "HOTA": 7.806469996770223,
+        "AssA": 13.811595241228739,
+        "IDF1": 16.916894791149183,
+        "DetA": -1.6267398993174236,
+        "MOTA": 0.05627066188365859,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0007": {
+        "HOTA": 3.6268035570780435,
+        "AssA": 5.441380540529887,
+        "IDF1": 5.2780038428570535,
+        "DetA": -1.8163323402404785,
+        "MOTA": 0.05631225143420219,
+        "IDSW": -4
+      },
+      "dancetrack0010": {
+        "HOTA": -2.1979411443074546,
+        "AssA": -3.532850742340088,
+        "IDF1": -1.5351636039516119,
+        "DetA": -0.1677989959716797,
+        "MOTA": -0.2655664627495658,
+        "IDSW": 6.666666666666667
+      },
+      "dancetrack0014": {
+        "HOTA": 0.9525597095489502,
+        "AssA": 0.809002419312795,
+        "IDF1": 1.844937677857061,
+        "DetA": 0.7573445638020834,
+        "MOTA": 0.34505465560384607,
+        "IDSW": -20
+      },
+      "dancetrack0018": {
+        "HOTA": -2.96860138575236,
+        "AssA": -5.7777782281239825,
+        "IDF1": -2.8909068672414784,
+        "DetA": -0.3011743227640788,
+        "MOTA": 0.09085746734809182,
+        "IDSW": -1.6666666666666667
+      },
+      "dancetrack0019": {
+        "HOTA": 6.201569239298503,
+        "AssA": 5.873013536135356,
+        "IDF1": 7.1492836899505505,
+        "DetA": 1.2545665105183919,
+        "MOTA": 0.024236548715464323,
+        "IDSW": -11.666666666666666
+      },
+      "dancetrack0025": {
+        "HOTA": 0.9483257929484049,
+        "AssA": 0.8733302354812622,
+        "IDF1": 1.687443098997754,
+        "DetA": 0.6992081801096598,
+        "MOTA": -0.1271366012148576,
+        "IDSW": -2
+      },
+      "dancetrack0026": {
+        "HOTA": 0.7695515950520834,
+        "AssA": 1.2917896111806233,
+        "IDF1": 2.8895813709550944,
+        "DetA": -0.3788312276204427,
+        "MOTA": 0.2086985558059856,
+        "IDSW": -7
+      },
+      "dancetrack0030": {
+        "HOTA": 1.4117022355397542,
+        "AssA": 2.6493450005849204,
+        "IDF1": 1.542478836645908,
+        "DetA": 0.12042721112569173,
+        "MOTA": -4.736951571734001e-15,
+        "IDSW": 0.3333333333333333
+      },
+      "dancetrack0034": {
+        "HOTA": 3.4284512201944985,
+        "AssA": 3.3249109983444214,
+        "IDF1": 0.7996161039247317,
+        "DetA": 2.8886238733927407,
+        "MOTA": 0.152575839167118,
+        "IDSW": -18
+      },
+      "dancetrack0035": {
+        "HOTA": 4.668952027956645,
+        "AssA": 5.438641707102458,
+        "IDF1": 5.734485162592361,
+        "DetA": 0.8694549401601156,
+        "MOTA": 0.1456710367977744,
+        "IDSW": -1.3333333333333333
+      },
+      "dancetrack0041": {
+        "HOTA": 3.93369992574056,
+        "AssA": 4.411301513512929,
+        "IDF1": 4.944839470624451,
+        "DetA": 0.4600544770558675,
+        "MOTA": -0.14139483012705512,
+        "IDSW": -27.333333333333332
+      },
+      "dancetrack0043": {
+        "HOTA": 4.079923033714294,
+        "AssA": 6.7111243804295855,
+        "IDF1": 4.954341107188043,
+        "DetA": -0.23929675420125326,
+        "MOTA": 0.8756218905472698,
+        "IDSW": -11.333333333333334
+      },
+      "dancetrack0047": {
+        "HOTA": 1.2082298596700032,
+        "AssA": 1.3661245505015056,
+        "IDF1": 1.3192417267125502,
+        "DetA": 0.49637357393900555,
+        "MOTA": -0.22670917463691373,
+        "IDSW": 5.333333333333333
+      },
+      "dancetrack0058": {
+        "HOTA": 2.323003609975179,
+        "AssA": 3.8675318161646524,
+        "IDF1": 3.165196882066487,
+        "DetA": 0.13758341471354166,
+        "MOTA": 0.060331825037711916,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0063": {
+        "HOTA": -1.045122742652893,
+        "AssA": -1.1717806259791057,
+        "IDF1": -2.0847058633424154,
+        "DetA": 0.22348761558532715,
+        "MOTA": -0.643551352771213,
+        "IDSW": 39.666666666666664
+      },
+      "dancetrack0065": {
+        "HOTA": 16.144271691640217,
+        "AssA": 24.843565622965496,
+        "IDF1": 20.61546085328158,
+        "DetA": 0.6250460942586263,
+        "MOTA": 0.29481692819780864,
+        "IDSW": -10
+      },
+      "dancetrack0073": {
+        "HOTA": -0.9135176738103231,
+        "AssA": -0.9385406970977783,
+        "IDF1": -0.6348856547587213,
+        "DetA": -0.8002221584320068,
+        "MOTA": -0.03148366784730191,
+        "IDSW": 2.6666666666666665
+      },
+      "dancetrack0077": {
+        "HOTA": -1.253954569498698,
+        "AssA": -1.9791881243387859,
+        "IDF1": -0.7398760432658852,
+        "DetA": 0.04632671674092611,
+        "MOTA": 0.018472337674329726,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0079": {
+        "HOTA": 5.616583426793416,
+        "AssA": 10.295212268829346,
+        "IDF1": 8.22629519525051,
+        "DetA": -1.121618350346883,
+        "MOTA": 0.19279763134338168,
+        "IDSW": -13.666666666666666
+      },
+      "dancetrack0081": {
+        "HOTA": 0.7013340791066488,
+        "AssA": 0.11183619499206543,
+        "IDF1": -1.6100442913531456,
+        "DetA": 1.9064406553904216,
+        "MOTA": -0.06379924504226153,
+        "IDSW": -8.666666666666666
+      },
+      "dancetrack0090": {
+        "HOTA": 3.882645567258199,
+        "AssA": 4.600754876931508,
+        "IDF1": 4.4570495726912,
+        "DetA": 1.0436395804087322,
+        "MOTA": 0.5250342413635659,
+        "IDSW": -22.666666666666668
+      },
+      "dancetrack0094": {
+        "HOTA": 3.4058729807535806,
+        "AssA": 4.896880189577739,
+        "IDF1": 5.3048936186915965,
+        "DetA": 0.3087778886159261,
+        "MOTA": 0.3830113201123453,
+        "IDSW": -21
+      },
+      "dancetrack0097": {
+        "HOTA": -3.6234001318613687,
+        "AssA": -4.741660753885905,
+        "IDF1": -1.9405273888180403,
+        "DetA": -1.7674624919891357,
+        "MOTA": -0.007140816909455339,
+        "IDSW": 0.6666666666666666
+      }
+    },
+    "paired_seed_deltas": {
+      "13": {
+        "HOTA": 1.5673816204071045,
+        "DetA": 0.26517510414123535,
+        "AssA": 2.087673544883728,
+        "IDF1": 1.7954763100883255,
+        "MOTA": 0.11725620480750365,
+        "IDSW": -177,
+        "FP": -52,
+        "FN": -35,
+        "Frag": -77,
+        "high_overlap_idsw": -101
+      },
+      "37": {
+        "HOTA": 3.2677054405212402,
+        "DetA": 0.5835771560668945,
+        "AssA": 4.473733901977539,
+        "IDF1": 3.8927666521943536,
+        "MOTA": 0.028869898910940606,
+        "IDSW": -115,
+        "FP": 277,
+        "FN": -227,
+        "Frag": -29,
+        "high_overlap_idsw": -64
+      },
+      "73": {
+        "HOTA": 2.0681679248809814,
+        "DetA": 0.3121793270111084,
+        "AssA": 2.8465598821640015,
+        "IDF1": 3.368155937679724,
+        "MOTA": 0.013768721019047803,
+        "IDSW": -140,
+        "FP": 245,
+        "FN": -136,
+        "Frag": -57,
+        "high_overlap_idsw": -131
+      }
+    },
+    "interpretation": "Compare B2 mean against all three stated comparators. A sequence win is positive mean paired B2−B1 HOTA across three seeds. Also retain paired-only checks.",
+    "val_project_history": "G1 and S16 evaluated previous policies on full val25; S23 used no val25 tuning."
+  },
+  "val_data_prior_use": {
+    "val_project_previously_evaluated": true,
+    "val_prior_uses": [
+      "G1 full val25 OC-SORT",
+      "S16 Stage B1 full val25 MOTIP"
+    ],
+    "evidence_paths": [
+      "reports/baselines/g1_ocsort_val_20261111/README.md",
+      "docs/s16_research_review_20261201.md",
+      "docs/progress_log.md"
+    ],
+    "allowed_scope": "one-shot S23 fixed-policy held-out evaluation; no S23 fitting, tuning, or selection on val25",
+    "train_stage_a_prefix": "dancetrack0001 is motion_train32; also verify first actual motion_dev8 sequence",
+    "official_seed13_hota": {
+      "B1a_VIT_STATIC_BYTE": 42.425963282585144,
+      "B1_WHOLEBOX_VIT": 44.572713971138,
+      "B2_VDA_MASK_ONLY": 47.74070978164673
+    },
+    "frozen_reference_metadata_note": "Use exact archived metrics where narrative predecessor floats differ; retain 48.741 LONG cutoff.",
+    "results_inspected": false
+  },
+  "paired_case_definition": "Same sequence/frame/GT in independent online rollouts; descriptive only."
+}

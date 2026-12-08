@@ -1,5 +1,10 @@
 # Research findings
 
+## 2026-12-08 · S23 paired B2 confirmation and native-baseline trade-off
+
+- B2 beat paired B1 on all three seeds on both scopes. Mean HOTA/AssA gains were +2.532/+3.056 on reused dev8 and +2.301/+3.136 on fixed-policy val25, with 18/25 holdout sequence wins by mean HOTA. B2 added 187 high-overlap switches relative to native B0 on val25, which failed the full all-comparator gate. Prior G1 and S16 evaluations used the same val split. [Results](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md)
+- Single-seed dev8 disentanglement supports the spatial bundle. The mask-only arm gained 2.770 HOTA over B1 and had 91 fewer high-overlap switches. The quality-only arm lost 0.670 HOTA. Adding quality to the spatial bundle gained 0.398 HOTA and added 15 high-overlap switches. The LONG variant scored 46.341 HOTA below 48.741 and remained out of val25. The same-family provisional claim verdict is partial. Resolve the archived B0 continuity trade-off before a follow-up protocol. [Claim review](reports/feasibility/s23_b2_confirm_and_scale_20261208/CLAIMS_FROM_RESULTS.md)
+
 ## 2026-12-07 · S22b B2 passes the frozen development gate
 
 - With the same S21 detections and ImageNet-1K ViT-B/16 tokens, B2 reached 47.741 HOTA, 31.087 AssA and 46.427 IDF1 on reused `motion_dev8` at seed 13. Relative to B1 it gained 3.168 HOTA, 3.885 AssA and 4.513 IDF1, won 7/8 sequences and produced 76 fewer high-overlap switches. Relative to S21 B0 it gained 4.572 HOTA and added 189 total switches and 119 high-overlap switches. [Official metrics](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/aggregate_metrics.csv) · [Diagnostics](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/diagnostics.json)

@@ -1,13 +1,8 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S23 `B2_VDA_MASK_ONLY` 多种子确认、组件消融、时窗扩展与 `val25` 盲测（`DESIGN_READY_NOT_RUN`）
+## 当前任务 · S23（`COMPLETED`）
 
-研究端已冻结并下发过夜多卡异步协议 **`s23_b2_confirm_and_scale_20261208`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 8.5h / 50.0 GPUh`、硬上限 `11.0h / 65.0 GPUh`，由服务器参考 `scripts/s22b_*.py` 独立实现 `scripts/s23_*.py`）：
-1. **多种子确认（`seeds 13/37/73`）：** 核验并复用 `S22b` 的 `seed 13`，补训 `seeds 37, 73` 的 `B1_WHOLEBOX_VIT` 与 `B2_VDA_MASK_ONLY`；
-2. **`2×2` 组件拆解（`dev8`, `seed 13`）：** 增加 `B2_MASK_POOL_UNIFORM_MEM`（仅空间可见性掩码）与 `B2_QMEM_ONLY_WHOLEBOX`（仅质量加权时序/锚点），解耦 `B2` 两个同时改动；
-3. **尺度与时窗扩展（`dev8` 条件门）：** 训练 `B1_LONG` vs `B2_LONG`（`12ep, WIDTH=256, HISTORY=12, MAX_GAP=24, MAX_AGE=60`），仅当在 `dev8` 上胜过 `B1_LONG`（`>=+1.5 HOTA / >=+2.0 AssA`）且达 `>= 48.741 HOTA` 时才自动晋级 `val25`；
-4. **完整 `DanceTrack val`（25 段 / 25,508 帧）零调参盲测：** 用冻结 `S21 YOLOX_MOT17CH_TRAIN32_CLEAN` 检测与 `ImageNet-1K ViT-B/16` 抽特征，跑通 `B0`、`B1a`、`B1(13,37,73)`、`B2(13,37,73)`（及条件过门后的 `LONG`）并停在 **Stage E**。**本轮未启动 GPU，严禁触碰 `test35` 及外部数据集，等待用户确认后提交推送执行。**
-[S23 任务书](S23_B2_CONFIRM_AND_SCALE_TASK.md) · [S23 协议](../../manifests/protocols/s23_b2_confirm_and_scale_20261208.yaml)
+北京时间 2026-12-08 03:21:49 完成并停在 Stage E。dev8 的 B2 对 B1 三种子均值提升 **2.532 HOTA / 3.056 AssA**，确认门通过。B2_LONG 的 46.341 HOTA 低于 48.741 门槛。val25 的配对增量为 **2.301 HOTA / 3.136 AssA**，18/25 段胜出。按三对照口径，B2 对原生 B0 的高交叠 IDSW 多 187 次，完整主张门未过。val25 有历史基线暴露，本轮实行零调参一次评测。下一步由研究端使用已归档 CLEAR 记录复核身份切换代价。[权威报告](../../reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [结论范围](../../reports/feasibility/s23_b2_confirm_and_scale_20261208/CLAIMS_FROM_RESULTS.md)
 
 ---
 

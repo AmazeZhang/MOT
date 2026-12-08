@@ -1,0 +1,91 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "prior_val_exposure_and_limitations_of_policy_comparisons",
+  "summary": "Archived source results support the frozen paired dev8 confirmation, a paired B1 improvement on val25, and the failed all-comparator val25 claim and LONG gates.",
+  "audited_input_hashes": {
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/aggregate_metrics.csv": "sha256:aba92ebc53d3386a30d45ab92813e0e899c41c25749c5ea53c3e10f137acfebf",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/per_sequence_metrics.csv": "sha256:09e387be008a83428586b72aa8893e20c91822933a801b4bab8e0218d3328720",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/seed_summary.csv": "sha256:aa2a2044138a00c2f446bcbd69c37a8fc2e50b109bd87c8a3cbccbd2a74b5df9",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/ablation_decomposition.csv": "sha256:b7acfb4d898e00a81535ddf5b4a62e69e0f6900b1ce7f4178986ea789fdac0e2",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/calibration.csv": "sha256:39be1634c6a3adc069d72522624744d7a40aea01c5c94cc483f93056cf1a31d0",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/clear_breakdown.csv": "sha256:dbdfa52e66d38d66c7ecab8fd796631dcaf940e9d84b853e4732498a4c27a5aa",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/learning_curves.json": "sha256:a6fd08400b285bbe99c06296626619549be341a1ad83096b4782be3fa20de329",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/cases.jsonl": "sha256:c2a8b2929d438651b23a85a26c833f2c374bec03b615ba017af816da8c959f47",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/diagnostics.json": "sha256:444e658bbe6ef5f3aeaeedd7bad93fa6ad4620ee32b7280862a45593db4ce593",
+    "reports/feasibility/s23_b2_confirm_and_scale_20261208/protocol_snapshot.yaml": "sha256:0adc7a735139a2f5375427af1f2077bb11bf1caaf2aa5922ca3d705c6d66aa65",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/source_audit.json": "sha256:edd61b3f0c136bc9dbfa5e5988fe90cf27fce68bdaa4baefed2ecadf1c4d931b",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/runtime_lock.json": "sha256:845e3f48722fa2d25cc2e6adbeb782eb13e24c595e7d5962f954a0a075cec012",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/pipeline_result.json": "sha256:b5d28596e96fdbb860118b6bf94a8e647c1e3b700d4a636140233a5dbddad91d",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/stage_c_gate.json": "sha256:02af569d14b06f76aca8aa2eaefcfc9e368a7a1141bd512e243888a41ee8bef6",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/stage_d_gate.json": "sha256:4fb9ca3d9df2e10b83cfa40ca3dd14da256dfc0ad08d2310cd9a9a454c98e341",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/official_dev/summary.json": "sha256:ff102da3cf62d9b560d41dd32b8569ba046c4a2f045db7bff57581da073f4b5a",
+    "/media/imc/data/mot-data/runs/s23_b2_confirm_and_scale_20261208/official_val/summary.json": "sha256:80f404cd0f0529394ffd75aa8298de6acb6630db16e273817273accac500c7d3"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-08_run01/001-s23-integrity-review.response.md",
+  "agent_id": "/root/s23_integrity",
+  "verdict_id": "001-s23-integrity-review",
+  "executor_family": "openai",
+  "reviewer_model": "gpt-6.2-sol",
+  "reviewer_family": "openai",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-08T02:56:59Z",
+  "date": "2026-12-08",
+  "auditor": "gpt-6.2-sol-ultra",
+  "overall_verdict": "warn",
+  "integrity_status": "warn",
+  "checks": {
+    "gt_provenance": {
+      "status": "pass",
+      "details": "Official GT for offline evaluation; train32 GT only for fitting and calibration."
+    },
+    "score_normalization": {
+      "status": "pass",
+      "details": "TrackEval official scoring and ordinary percentage scaling."
+    },
+    "result_existence": {
+      "status": "pass",
+      "details": "Source/hash reconciliation including inherited output, CLEAR counts and full coverage."
+    },
+    "dead_code": {
+      "status": "pass",
+      "details": "Official scoring, CLEAR, ablation, calibration, and stage gates executed."
+    },
+    "scope": {
+      "status": "warn",
+      "details": "Prior full val evaluations; seed13 reused as discovery evidence; bundled ablations and unequal armwise selected appearance weights."
+    },
+    "eval_type": "real_gt",
+    "auxiliary_eval_types": [
+      "heldout_train32_matched_idf1_proxy",
+      "offline_CLEAR_categories",
+      "causal_engineering_prefix_check"
+    ]
+  },
+  "deterministic_checks": {
+    "official_export_fields": 2844,
+    "trackeval_detailed_fields": 2844,
+    "actual_new_official_runs": 16,
+    "official_sequence_gt_digests": 33,
+    "physical_200_frame_prefixes": 16,
+    "stage_a_prefix_checks": 36,
+    "finite_training_steps": 299148,
+    "finite_smoke_steps": 800,
+    "ablation_fields_recomputed": 90,
+    "calibration_candidates": 168,
+    "verified_claim_citations": 132,
+    "successful_gpu_guards": 62,
+    "archived_initial_gpu_worker_failures": 6,
+    "original_artifact_hashes": 1157,
+    "independent_reproduction": "NOT_RUN"
+  },
+  "claim_impacts": {
+    "dev8_paired_operational_confirmation": "supported",
+    "val25_paired_operational_improvement": "supported",
+    "isolated_component_or_true_visibility_claim": "needs_qualifier",
+    "long_scaling_promotion": "unsupported",
+    "val25_full_thesis_gate": "unsupported"
+  }
+}

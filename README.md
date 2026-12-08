@@ -1,6 +1,6 @@
 # MOT 毕业设计研究
 
-当前任务是 **S23（`B2_VDA_MASK_ONLY` 过夜多卡确认与外推，`DESIGN_READY_NOT_RUN`）**：在 `S22b` 仅 **`B2_VDA_MASK_ONLY`** 全部通过 `6` 项晋级门（相对等参数 `B1` 净胜 `+3.168 HOTA / +3.885 AssA`，`7/8` 胜出，放弃引起噪声退化的位置偏移支路 `X_OUR_FULL`）后，按冻结协议同步推进：**① `13/37/73` 多种子确认**、**② 空间掩码 vs 质量加权记忆的 `2×2` 组件消融**、**③ `WIDTH=256 / HIST=12 / MAX_AGE=60` 尺度扩展门槛测试**，以及 **④ 首次零调参盲测完整 `DanceTrack val`（25 段 / 25,508 帧）**。全部工作沿用 `S21` 洁净 `YOLOX_MOT17CH_TRAIN32_CLEAN` 检测底座与 2012 `ImageNet-1K ViT-B/16` 外观 token。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S23 任务书](docs/a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md)。
+当前任务是 **S23（`B2_VDA_MASK_ONLY` 过夜多卡确认与外推，`COMPLETED`）**：在 `S22b` 仅 **`B2_VDA_MASK_ONLY`** 全部通过 `6` 项晋级门（相对等参数 `B1` 净胜 `+3.168 HOTA / +3.885 AssA`，`7/8` 胜出，放弃引起噪声退化的位置偏移支路 `X_OUR_FULL`）后，按冻结协议同步推进：**① `13/37/73` 多种子确认**、**② 空间掩码 vs 质量加权记忆的 `2×2` 组件消融**、**③ `WIDTH=256 / HIST=12 / MAX_AGE=60` 尺度扩展门槛测试**，以及 **④ 固定配方零调参评测完整 `DanceTrack val`（25 段 / 25,508 帧）**。全部工作沿用 `S21` 洁净 `YOLOX_MOT17CH_TRAIN32_CLEAN` 检测底座与 2012 `ImageNet-1K ViT-B/16` 外观 token。服务器执行状态与停止点见 [当前交接](docs/a2a/LATEST.md)，设计见 [S23 任务书](docs/a2a/S23_B2_CONFIRM_AND_SCALE_TASK.md)。
 
 历史基建与可行性阶段：[S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S22 报告](reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 

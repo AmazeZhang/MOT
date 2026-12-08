@@ -88,3 +88,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - S22b 第一次验收控制器在 Stage A 退出，原因是将 TrackEval 生成的字节码误判为源码变更。失败尝试已归档至数据盘，修复后 Stage A 通过。 [交接](../docs/a2a/LATEST.md)
 
 - S22b 完成并停在 Stage E，**仅 B2 通过晋级门**。B2 对最强 B1 增加 3.168 HOTA 和 3.885 AssA，7/8 段胜出，高交叠 IDSW 少 76。B2 的 HOTA 高于冻结 B0 4.572 点，总 IDSW 多 189 次。X 未过门。结果限于 seed 13 和复用 dev8，S23 未启动。[报告](feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [审计](feasibility/s22b_scheme_x_vit_vda_v2_20261207/EXPERIMENT_AUDIT.md)
+
+- S23 完成 Stage E。dev8 三种子 B2 对 B1 的均值提升 2.532 HOTA、3.056 AssA，确认门通过。LONG 未晋级。val25 相对配对 B1 提升 2.301 HOTA、3.136 AssA，18/25 段胜出，B2 对原生 B0 多 187 次高交叠 IDSW，完整主张门未通过。后续先复核现有身份切换证据。[报告](feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [结论范围](feasibility/s23_b2_confirm_and_scale_20261208/CLAIMS_FROM_RESULTS.md)

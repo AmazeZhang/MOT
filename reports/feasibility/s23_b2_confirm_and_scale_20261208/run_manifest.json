@@ -1,0 +1,2693 @@
+{
+  "status": "COMPLETED",
+  "terminal": {
+    "status": "COMPLETED",
+    "stop_stage": "E",
+    "ended_at": "2026-12-08T03:21:49.892293+08:00",
+    "reason": null,
+    "wall_hours": 3.309684115515815,
+    "gpu_hours": 9.719371624655194,
+    "storage": {
+      "used_bytes": 17892206105,
+      "free_bytes": 1327630487552
+    }
+  },
+  "lock": {
+    "status": "PASS",
+    "created_at": "2026-12-08T00:15:30.843128+08:00",
+    "project_commit": "1620117edab957e583eaa5d9e14a78c630a170bf",
+    "protocol_sha256": "0adc7a735139a2f5375427af1f2077bb11bf1caaf2aa5922ca3d705c6d66aa65",
+    "source_sha256": {
+      "scripts/s23_assets.py": "b50b02c4c78c22da45a216527a7657b0b19f1c36aa4363c6f99a6d8b4f6d6694",
+      "scripts/s23_model.py": "15fd0c699ae2dd672db3dd3d8a1602e20ee0ff98a02f6b9b650485508654b2df",
+      "scripts/s23_track.py": "c5f198a173d8251a558e94a185e3556e97e606553ec1e6ac073c53d974475adf",
+      "scripts/s23_train.py": "f8f71bdb88d65ee3f42b89cc70b05f76074fecdead5ac3b1defbaeb509c21a1e",
+      "scripts/s23_guard.py": "eac67a93f33302a64b578bd629099236775732893910e8aa1f48bd9ed76dd60e",
+      "scripts/s23_pipeline.py": "971e7962fe8196ebea3565f1e6723fcb049fe8dcbdaec1dc5015ff3e5b5d5d49",
+      "scripts/export_s23.py": "00cf412533b7246c7a3b0389f2da7930734bd2bca3e68fefdf1b51b76be5a06b",
+      "scripts/s22_assets.py": "73b1151a467452b944cf2389a1c261632d4afe208129d5f64097051ed6f2f5c9",
+      "scripts/s22_model.py": "8679e7a473ef0b0fb11aa9f7be644df66dd643de8c93bd79f4de2b143d326f27",
+      "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+      "scripts/s22_track.py": "c02db32c6d407e5085d9601fc48a9fe5aa3504bed4cf29fa46119001f035c16c",
+      "scripts/s22_guard.py": "1094bb34301589fe436b8702be8fd96fb7a042084b5f5823288db848a64c0399",
+      "scripts/s22b_assets.py": "f365a464b530e6666cda0b6aea0638dd4c6ed8c3e170c97f38e754355f14d0df",
+      "scripts/s22b_model.py": "25ae6948d09355eef6e361429ba144f81bd80a88cb8b91a3d5f12f5f6740a348",
+      "scripts/s22b_train.py": "466ccc7e9a9c4fe5c2237479705ddfb10eb93703028bfc82b4c2087a3e427964",
+      "scripts/s22b_track.py": "6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80",
+      "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+      "scripts/run_s16_stage_a.py": "39671144360e647392b056f69bfb8a757436fa2b949217fd85556f6d1c8cc752",
+      "scripts/run_s16_guarded.py": "fd493353dd490d4772e2c0b9de65b91bf777c3c24292871691bd50ba08b1cb04",
+      "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+      "scripts/run_s20.py": "b240cd6582367be1dabd01f7ed3242f06b65007d7f98d48641700340adce6ff6",
+      "scripts/export_s20.py": "435f729faac734263556c2425e3fad549214bfc02cd5e6b48cacf801da2c1fe9",
+      "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de",
+      "scripts/s15_motip_core.py": "27bc5e31e2e63669c789d1435303d9c0bacfa7905bdf3fa4e3b46482baae4e7d"
+    },
+    "source_audit_sha256": "edd61b3f0c136bc9dbfa5e5988fe90cf27fce68bdaa4baefed2ecadf1c4d931b",
+    "val_feature_sha256": "523d4e04f7948f85f9a9f25bde4c0d6dc5b77aee622b021162f54962f903f611",
+    "training": {
+      "B1_WHOLEBOX_VIT_s37": {
+        "run_id": "s23_b_train00_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 37,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_WHOLEBOX_VIT",
+          "37",
+          "s23_b_train00_v1",
+          "1"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B2_VDA_MASK_ONLY_s37": {
+        "run_id": "s23_b_train01_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 37,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_VDA_MASK_ONLY",
+          "37",
+          "s23_b_train01_v1",
+          "2"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B1_WHOLEBOX_VIT_s73": {
+        "run_id": "s23_b_train02_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 73,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_WHOLEBOX_VIT",
+          "73",
+          "s23_b_train02_v1",
+          "3"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B2_VDA_MASK_ONLY_s73": {
+        "run_id": "s23_b_train03_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 73,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_VDA_MASK_ONLY",
+          "73",
+          "s23_b_train03_v1",
+          "4"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B2_MASK_POOL_UNIFORM_MEM_s13": {
+        "run_id": "s23_b_train04_v1",
+        "condition": "B2_MASK_POOL_UNIFORM_MEM",
+        "seed": 13,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_MASK_POOL_UNIFORM_MEM",
+          "13",
+          "s23_b_train04_v1",
+          "6"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B2_QMEM_ONLY_WHOLEBOX_s13": {
+        "run_id": "s23_b_train05_v1",
+        "condition": "B2_QMEM_ONLY_WHOLEBOX",
+        "seed": 13,
+        "physical_gpu": 7,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_QMEM_ONLY_WHOLEBOX",
+          "13",
+          "s23_b_train05_v1",
+          "7"
+        ],
+        "epochs": 6,
+        "batch": 3,
+        "optimizer_steps": 33366,
+        "fit_items_per_epoch": 16681,
+        "training_sample_exposure": 100086,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B1_LONG_s13": {
+        "run_id": "s23_b_train06_v1",
+        "condition": "B1_LONG",
+        "seed": 13,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_LONG",
+          "13",
+          "s23_b_train06_v1",
+          "1"
+        ],
+        "epochs": 12,
+        "batch": 4,
+        "optimizer_steps": 49476,
+        "fit_items_per_epoch": 16489,
+        "training_sample_exposure": 197868,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      },
+      "B2_LONG_s13": {
+        "run_id": "s23_b_train07_v1",
+        "condition": "B2_LONG",
+        "seed": 13,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_LONG",
+          "13",
+          "s23_b_train07_v1",
+          "2"
+        ],
+        "epochs": 12,
+        "batch": 4,
+        "optimizer_steps": 49476,
+        "fit_items_per_epoch": 16489,
+        "training_sample_exposure": 197868,
+        "calibration_suffixes": {
+          "dancetrack0001": [
+            576,
+            703
+          ],
+          "dancetrack0029": [
+            1136,
+            1263
+          ],
+          "dancetrack0057": [
+            495,
+            622
+          ],
+          "dancetrack0075": [
+            676,
+            803
+          ]
+        }
+      }
+    },
+    "smoke": {
+      "B1_WHOLEBOX_VIT_s37": {
+        "run_id": "s23_a_smoke00_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 37,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_WHOLEBOX_VIT",
+          "37",
+          "s23_a_smoke00_v1",
+          "1",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s37": {
+        "run_id": "s23_a_smoke01_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 37,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_VDA_MASK_ONLY",
+          "37",
+          "s23_a_smoke01_v1",
+          "2",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B1_WHOLEBOX_VIT_s73": {
+        "run_id": "s23_a_smoke02_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 73,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_WHOLEBOX_VIT",
+          "73",
+          "s23_a_smoke02_v1",
+          "3",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s73": {
+        "run_id": "s23_a_smoke03_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 73,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_VDA_MASK_ONLY",
+          "73",
+          "s23_a_smoke03_v1",
+          "4",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_MASK_POOL_UNIFORM_MEM_s13": {
+        "run_id": "s23_a_smoke04_v1",
+        "condition": "B2_MASK_POOL_UNIFORM_MEM",
+        "seed": 13,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_MASK_POOL_UNIFORM_MEM",
+          "13",
+          "s23_a_smoke04_v1",
+          "6",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_QMEM_ONLY_WHOLEBOX_s13": {
+        "run_id": "s23_a_smoke05_v1",
+        "condition": "B2_QMEM_ONLY_WHOLEBOX",
+        "seed": 13,
+        "physical_gpu": 7,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_QMEM_ONLY_WHOLEBOX",
+          "13",
+          "s23_a_smoke05_v1",
+          "7",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B1_LONG_s13": {
+        "run_id": "s23_a_smoke06_v1",
+        "condition": "B1_LONG",
+        "seed": 13,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B1_LONG",
+          "13",
+          "s23_a_smoke06_v1",
+          "1",
+          "--smoke",
+          "100"
+        ]
+      },
+      "B2_LONG_s13": {
+        "run_id": "s23_a_smoke07_v1",
+        "condition": "B2_LONG",
+        "seed": 13,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_train.py",
+          "B2_LONG",
+          "13",
+          "s23_a_smoke07_v1",
+          "2",
+          "--smoke",
+          "100"
+        ]
+      }
+    },
+    "prefix_smoke": {
+      "B0_OCSORT_USEBYTE_s0": {
+        "run_id": "s23_a_prefix00_v1",
+        "condition": "B0_OCSORT_USEBYTE",
+        "seed": 0,
+        "physical_gpu": -1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B0_OCSORT_USEBYTE",
+          "0",
+          "smoke",
+          "s23_a_prefix00_v1",
+          "-1"
+        ]
+      },
+      "B1a_VIT_STATIC_BYTE_s0": {
+        "run_id": "s23_a_prefix01_v1",
+        "condition": "B1a_VIT_STATIC_BYTE",
+        "seed": 0,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B1a_VIT_STATIC_BYTE",
+          "0",
+          "smoke",
+          "s23_a_prefix01_v1",
+          "1"
+        ]
+      },
+      "B1_WHOLEBOX_VIT_s13": {
+        "run_id": "s23_a_prefix02_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 13,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B1_WHOLEBOX_VIT",
+          "13",
+          "smoke",
+          "s23_a_prefix02_v1",
+          "2"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s13": {
+        "run_id": "s23_a_prefix03_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 13,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_VDA_MASK_ONLY",
+          "13",
+          "smoke",
+          "s23_a_prefix03_v1",
+          "3"
+        ]
+      },
+      "B1_WHOLEBOX_VIT_s37": {
+        "run_id": "s23_a_prefix04_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 37,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B1_WHOLEBOX_VIT",
+          "37",
+          "smoke",
+          "s23_a_prefix04_v1",
+          "4"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s37": {
+        "run_id": "s23_a_prefix05_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 37,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_VDA_MASK_ONLY",
+          "37",
+          "smoke",
+          "s23_a_prefix05_v1",
+          "6"
+        ]
+      },
+      "B1_WHOLEBOX_VIT_s73": {
+        "run_id": "s23_a_prefix06_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 73,
+        "physical_gpu": 7,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B1_WHOLEBOX_VIT",
+          "73",
+          "smoke",
+          "s23_a_prefix06_v1",
+          "7"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s73": {
+        "run_id": "s23_a_prefix07_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 73,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_VDA_MASK_ONLY",
+          "73",
+          "smoke",
+          "s23_a_prefix07_v1",
+          "1"
+        ]
+      },
+      "B2_MASK_POOL_UNIFORM_MEM_s13": {
+        "run_id": "s23_a_prefix08_v1",
+        "condition": "B2_MASK_POOL_UNIFORM_MEM",
+        "seed": 13,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_MASK_POOL_UNIFORM_MEM",
+          "13",
+          "smoke",
+          "s23_a_prefix08_v1",
+          "2"
+        ]
+      },
+      "B2_QMEM_ONLY_WHOLEBOX_s13": {
+        "run_id": "s23_a_prefix09_v1",
+        "condition": "B2_QMEM_ONLY_WHOLEBOX",
+        "seed": 13,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_QMEM_ONLY_WHOLEBOX",
+          "13",
+          "smoke",
+          "s23_a_prefix09_v1",
+          "3"
+        ]
+      },
+      "B1_LONG_s13": {
+        "run_id": "s23_a_prefix10_v1",
+        "condition": "B1_LONG",
+        "seed": 13,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B1_LONG",
+          "13",
+          "smoke",
+          "s23_a_prefix10_v1",
+          "4"
+        ]
+      },
+      "B2_LONG_s13": {
+        "run_id": "s23_a_prefix11_v1",
+        "condition": "B2_LONG",
+        "seed": 13,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "run",
+          "B2_LONG",
+          "13",
+          "smoke",
+          "s23_a_prefix11_v1",
+          "6"
+        ]
+      }
+    },
+    "calibration": {
+      "B1_WHOLEBOX_VIT_s37": {
+        "run_id": "s23_b_cal00_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 37,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "37",
+          "train",
+          "s23_b_cal00_v1",
+          "3"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s37": {
+        "run_id": "s23_b_cal01_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 37,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "37",
+          "train",
+          "s23_b_cal01_v1",
+          "4"
+        ]
+      },
+      "B1_WHOLEBOX_VIT_s73": {
+        "run_id": "s23_b_cal02_v1",
+        "condition": "B1_WHOLEBOX_VIT",
+        "seed": 73,
+        "physical_gpu": 6,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B1_WHOLEBOX_VIT",
+          "73",
+          "train",
+          "s23_b_cal02_v1",
+          "6"
+        ]
+      },
+      "B2_VDA_MASK_ONLY_s73": {
+        "run_id": "s23_b_cal03_v1",
+        "condition": "B2_VDA_MASK_ONLY",
+        "seed": 73,
+        "physical_gpu": 7,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B2_VDA_MASK_ONLY",
+          "73",
+          "train",
+          "s23_b_cal03_v1",
+          "7"
+        ]
+      },
+      "B2_MASK_POOL_UNIFORM_MEM_s13": {
+        "run_id": "s23_b_cal04_v1",
+        "condition": "B2_MASK_POOL_UNIFORM_MEM",
+        "seed": 13,
+        "physical_gpu": 3,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B2_MASK_POOL_UNIFORM_MEM",
+          "13",
+          "train",
+          "s23_b_cal04_v1",
+          "3"
+        ]
+      },
+      "B2_QMEM_ONLY_WHOLEBOX_s13": {
+        "run_id": "s23_b_cal05_v1",
+        "condition": "B2_QMEM_ONLY_WHOLEBOX",
+        "seed": 13,
+        "physical_gpu": 4,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B2_QMEM_ONLY_WHOLEBOX",
+          "13",
+          "train",
+          "s23_b_cal05_v1",
+          "4"
+        ]
+      },
+      "B1_LONG_s13": {
+        "run_id": "s23_b_cal06_v1",
+        "condition": "B1_LONG",
+        "seed": 13,
+        "physical_gpu": 1,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B1_LONG",
+          "13",
+          "train",
+          "s23_b_cal06_v1",
+          "1"
+        ]
+      },
+      "B2_LONG_s13": {
+        "run_id": "s23_b_cal07_v1",
+        "condition": "B2_LONG",
+        "seed": 13,
+        "physical_gpu": 2,
+        "command": [
+          "/home/imc/anaconda3/envs/mot-det/bin/python",
+          "/home/imc/yzy/MOT/scripts/s23_track.py",
+          "calibrate",
+          "B2_LONG",
+          "13",
+          "train",
+          "s23_b_cal07_v1",
+          "2"
+        ]
+      }
+    },
+    "evaluation": {
+      "dev": {
+        "B1_WHOLEBOX_VIT_s37": {
+          "run_id": "s23_dev00_v1",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "dev",
+            "s23_dev00_v1",
+            "1"
+          ],
+          "conditional": false
+        },
+        "B2_VDA_MASK_ONLY_s37": {
+          "run_id": "s23_dev01_v1",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "dev",
+            "s23_dev01_v1",
+            "2"
+          ],
+          "conditional": false
+        },
+        "B1_WHOLEBOX_VIT_s73": {
+          "run_id": "s23_dev02_v1",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "dev",
+            "s23_dev02_v1",
+            "3"
+          ],
+          "conditional": false
+        },
+        "B2_VDA_MASK_ONLY_s73": {
+          "run_id": "s23_dev03_v1",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "dev",
+            "s23_dev03_v1",
+            "4"
+          ],
+          "conditional": false
+        },
+        "B2_MASK_POOL_UNIFORM_MEM_s13": {
+          "run_id": "s23_dev04_v1",
+          "condition": "B2_MASK_POOL_UNIFORM_MEM",
+          "seed": 13,
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_MASK_POOL_UNIFORM_MEM",
+            "13",
+            "dev",
+            "s23_dev04_v1",
+            "6"
+          ],
+          "conditional": false
+        },
+        "B2_QMEM_ONLY_WHOLEBOX_s13": {
+          "run_id": "s23_dev05_v1",
+          "condition": "B2_QMEM_ONLY_WHOLEBOX",
+          "seed": 13,
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_QMEM_ONLY_WHOLEBOX",
+            "13",
+            "dev",
+            "s23_dev05_v1",
+            "7"
+          ],
+          "conditional": false
+        },
+        "B1_LONG_s13": {
+          "run_id": "s23_dev06_v1",
+          "condition": "B1_LONG",
+          "seed": 13,
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_LONG",
+            "13",
+            "dev",
+            "s23_dev06_v1",
+            "1"
+          ],
+          "conditional": false
+        },
+        "B2_LONG_s13": {
+          "run_id": "s23_dev07_v1",
+          "condition": "B2_LONG",
+          "seed": 13,
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_LONG",
+            "13",
+            "dev",
+            "s23_dev07_v1",
+            "2"
+          ],
+          "conditional": false
+        }
+      },
+      "val": {
+        "B0_OCSORT_USEBYTE_s0": {
+          "run_id": "s23_val00_v1",
+          "condition": "B0_OCSORT_USEBYTE",
+          "seed": 0,
+          "physical_gpu": -1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B0_OCSORT_USEBYTE",
+            "0",
+            "val",
+            "s23_val00_v1",
+            "-1"
+          ],
+          "conditional": false
+        },
+        "B1a_VIT_STATIC_BYTE_s0": {
+          "run_id": "s23_val01_v1",
+          "condition": "B1a_VIT_STATIC_BYTE",
+          "seed": 0,
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1a_VIT_STATIC_BYTE",
+            "0",
+            "val",
+            "s23_val01_v1",
+            "1"
+          ],
+          "conditional": false
+        },
+        "B1_WHOLEBOX_VIT_s13": {
+          "run_id": "s23_val02_v1",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 13,
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "13",
+            "val",
+            "s23_val02_v1",
+            "2"
+          ],
+          "conditional": false
+        },
+        "B2_VDA_MASK_ONLY_s13": {
+          "run_id": "s23_val03_v1",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 13,
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "13",
+            "val",
+            "s23_val03_v1",
+            "3"
+          ],
+          "conditional": false
+        },
+        "B1_WHOLEBOX_VIT_s37": {
+          "run_id": "s23_val04_v1",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 37,
+          "physical_gpu": 4,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "37",
+            "val",
+            "s23_val04_v1",
+            "4"
+          ],
+          "conditional": false
+        },
+        "B2_VDA_MASK_ONLY_s37": {
+          "run_id": "s23_val05_v1",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 37,
+          "physical_gpu": 6,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "37",
+            "val",
+            "s23_val05_v1",
+            "6"
+          ],
+          "conditional": false
+        },
+        "B1_WHOLEBOX_VIT_s73": {
+          "run_id": "s23_val06_v1",
+          "condition": "B1_WHOLEBOX_VIT",
+          "seed": 73,
+          "physical_gpu": 7,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_WHOLEBOX_VIT",
+            "73",
+            "val",
+            "s23_val06_v1",
+            "7"
+          ],
+          "conditional": false
+        },
+        "B2_VDA_MASK_ONLY_s73": {
+          "run_id": "s23_val07_v1",
+          "condition": "B2_VDA_MASK_ONLY",
+          "seed": 73,
+          "physical_gpu": 1,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_VDA_MASK_ONLY",
+            "73",
+            "val",
+            "s23_val07_v1",
+            "1"
+          ],
+          "conditional": false
+        },
+        "B1_LONG_s13": {
+          "run_id": "s23_val08_v1",
+          "condition": "B1_LONG",
+          "seed": 13,
+          "physical_gpu": 2,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B1_LONG",
+            "13",
+            "val",
+            "s23_val08_v1",
+            "2"
+          ],
+          "conditional": true
+        },
+        "B2_LONG_s13": {
+          "run_id": "s23_val09_v1",
+          "condition": "B2_LONG",
+          "seed": 13,
+          "physical_gpu": 3,
+          "command": [
+            "/home/imc/anaconda3/envs/mot-det/bin/python",
+            "/home/imc/yzy/MOT/scripts/s23_track.py",
+            "run",
+            "B2_LONG",
+            "13",
+            "val",
+            "s23_val09_v1",
+            "3"
+          ],
+          "conditional": true
+        }
+      }
+    },
+    "inference": {
+      "high_detector_threshold": 0.6,
+      "low_detector_threshold": 0.1,
+      "low_det_can_birth": false,
+      "high_iou_threshold": 0.05,
+      "high_center_limit": 1.25,
+      "low_iou_threshold": 0.3,
+      "min_hits": 3,
+      "alpha_res": 0.15,
+      "no_shift_all_arms": true,
+      "calibration_grid": [
+        [
+          0.25,
+          0.35,
+          0.3
+        ],
+        [
+          0.25,
+          0.43,
+          0.3
+        ],
+        [
+          0.25,
+          0.43,
+          0.36
+        ],
+        [
+          0.25,
+          0.43,
+          0.42
+        ],
+        [
+          0.25,
+          0.51,
+          0.3
+        ],
+        [
+          0.25,
+          0.51,
+          0.36
+        ],
+        [
+          0.25,
+          0.51,
+          0.42
+        ],
+        [
+          0.4,
+          0.35,
+          0.3
+        ],
+        [
+          0.4,
+          0.43,
+          0.3
+        ],
+        [
+          0.4,
+          0.43,
+          0.36
+        ],
+        [
+          0.4,
+          0.43,
+          0.42
+        ],
+        [
+          0.4,
+          0.51,
+          0.3
+        ],
+        [
+          0.4,
+          0.51,
+          0.36
+        ],
+        [
+          0.4,
+          0.51,
+          0.42
+        ],
+        [
+          0.55,
+          0.35,
+          0.3
+        ],
+        [
+          0.55,
+          0.43,
+          0.3
+        ],
+        [
+          0.55,
+          0.43,
+          0.36
+        ],
+        [
+          0.55,
+          0.43,
+          0.42
+        ],
+        [
+          0.55,
+          0.51,
+          0.3
+        ],
+        [
+          0.55,
+          0.51,
+          0.36
+        ],
+        [
+          0.55,
+          0.51,
+          0.42
+        ]
+      ],
+      "default_calibration": [
+        0.4,
+        0.43,
+        0.36
+      ],
+      "checkpoint": "fixed final epoch",
+      "cutoff_selection": "train32 suffix matched-IDF1, then fewer proxy switches and tuple order",
+      "native_b0": {
+        "det_thresh": 0.6,
+        "iou_threshold": 0.3,
+        "delta_t": 3,
+        "inertia": 0.2,
+        "use_byte": true
+      }
+    },
+    "parameters": {
+      "B1_WHOLEBOX_VIT": 422913,
+      "B2_VDA_MASK_ONLY": 423042,
+      "B2_MASK_POOL_UNIFORM_MEM": 423042,
+      "B2_QMEM_ONLY_WHOLEBOX": 423042,
+      "B1_LONG": 1466881,
+      "B2_LONG": 1467138
+    },
+    "capacity": {
+      "('B1_WHOLEBOX_VIT', 'B2_VDA_MASK_ONLY', 'B2_MASK_POOL_UNIFORM_MEM', 'B2_QMEM_ONLY_WHOLEBOX')": {
+        "max_relative_spread": 0.00030502727511327876,
+        "equal_shared_tensors": 41
+      },
+      "('B1_LONG', 'B2_LONG')": {
+        "max_relative_spread": 0.00017520166939233306,
+        "equal_shared_tensors": 41
+      }
+    },
+    "train_loss_weights": {
+      "association": 1.0,
+      "contrastive": 0.5,
+      "visibility": 0.35,
+      "separation": 0.1
+    },
+    "previous_results": {
+      "dev8": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/official_dev8/summary.json",
+      "b0": "/media/imc/data/mot-data/runs/s21_clean_yolox_foundation_v2_20261207/official_dev8/summary.json"
+    },
+    "source_software": {
+      "ocsort_commit": "bb2f6867a41082558d95ab47a854a3918de7831b",
+      "ocsort_status": "",
+      "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "trackeval_tree": "4655811a2121c481a6cefca39a0459d87be914e1"
+    },
+    "historical_exposure": {
+      "val_project_previously_evaluated": true,
+      "val_prior_uses": [
+        "G1 full val25 OC-SORT",
+        "S16 Stage B1 full val25 MOTIP"
+      ],
+      "evidence_paths": [
+        "reports/baselines/g1_ocsort_val_20261111/README.md",
+        "docs/s16_research_review_20261201.md",
+        "docs/progress_log.md"
+      ],
+      "allowed_scope": "one-shot S23 fixed-policy held-out evaluation; no S23 fitting, tuning, or selection on val25",
+      "train_stage_a_prefix": "dancetrack0001 is motion_train32; also verify first actual motion_dev8 sequence",
+      "official_seed13_hota": {
+        "B1a_VIT_STATIC_BYTE": 42.425963282585144,
+        "B1_WHOLEBOX_VIT": 44.572713971138,
+        "B2_VDA_MASK_ONLY": 47.74070978164673
+      },
+      "frozen_reference_metadata_note": "Use exact archived metrics where narrative predecessor floats differ; retain 48.741 LONG cutoff.",
+      "results_inspected": false
+    },
+    "allowed_compatibility_repairs": 2,
+    "used_compatibility_repairs": 1,
+    "inherited_seed13": {
+      "B1_WHOLEBOX_VIT": {
+        "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train1_v1/final.pt",
+        "sha256": "02fb1f22579e0db4500e3f37a9e15a439eccafa5bbf1bcd8905180a7b49257d8",
+        "train_run_id": "s22b_b_train1_v1",
+        "calibration": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "inherited_eval": "s22b_c_rollout1_v1"
+      },
+      "B2_VDA_MASK_ONLY": {
+        "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train2_v1/final.pt",
+        "sha256": "71481188d15e04a8fe09ac36000b6077751f617f2ebf310e8bccf2b66a6a1c91",
+        "train_run_id": "s22b_b_train2_v1",
+        "calibration": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "inherited_eval": "s22b_c_rollout2_v1"
+      }
+    },
+    "condition_policies": {
+      "B0_OCSORT_USEBYTE": {
+        "family": "reference_motion",
+        "dev8_reference_hota": 43.168359994888306,
+        "val25_evaluated": true
+      },
+      "B1a_VIT_STATIC_BYTE": {
+        "family": "static_appearance",
+        "calibrated_tuple": [
+          0.25,
+          0.35,
+          0.3
+        ],
+        "dev8_reference_hota": 42.425819396972656,
+        "val25_evaluated": true
+      },
+      "B1_WHOLEBOX_VIT": {
+        "family": "width128_base",
+        "seeds": [
+          13,
+          37,
+          73
+        ],
+        "width": 128,
+        "history": 4,
+        "max_gap": 12,
+        "epochs": 6,
+        "max_age": 30,
+        "spatial_mask": false,
+        "quality_memory": false,
+        "val25_evaluated": true
+      },
+      "B2_VDA_MASK_ONLY": {
+        "family": "width128_base",
+        "seeds": [
+          13,
+          37,
+          73
+        ],
+        "width": 128,
+        "history": 4,
+        "max_gap": 12,
+        "epochs": 6,
+        "max_age": 30,
+        "spatial_mask": true,
+        "quality_memory": true,
+        "val25_evaluated": true
+      },
+      "B2_MASK_POOL_UNIFORM_MEM": {
+        "family": "width128_ablation",
+        "seeds": [
+          13
+        ],
+        "width": 128,
+        "history": 4,
+        "max_gap": 12,
+        "epochs": 6,
+        "max_age": 30,
+        "spatial_mask": true,
+        "quality_memory": false,
+        "description": "Isolates neighbor-conditioned VDA spatial masking + L_vis/L_sep pooling alone by fixing temporal/anchor/score_parts quality to uniform 1.0 outside encode().\n",
+        "val25_evaluated": false
+      },
+      "B2_QMEM_ONLY_WHOLEBOX": {
+        "family": "width128_ablation",
+        "seeds": [
+          13
+        ],
+        "width": 128,
+        "history": 4,
+        "max_gap": 12,
+        "epochs": 6,
+        "max_age": 30,
+        "spatial_mask": false,
+        "quality_memory": true,
+        "description": "Isolates quality-gated temporal/anchor memory and confidence*quality scoring alone on whole-box uniform spatial pooling (no neighbor cross-attn, no L_sep), keeping visibility head + L_vis solely to predict detection quality scalar.\n",
+        "val25_evaluated": false
+      },
+      "B1_LONG": {
+        "family": "width256_scaling",
+        "seeds": [
+          13
+        ],
+        "width": 256,
+        "history": 12,
+        "max_gap": 24,
+        "epochs": 12,
+        "batch": 4,
+        "lr": 0.0003,
+        "min_lr_ratio": 0.1,
+        "max_age": 60,
+        "spatial_mask": false,
+        "quality_memory": false,
+        "val25_evaluated": "conditional_on_stage_c_long_gate"
+      },
+      "B2_LONG": {
+        "family": "width256_scaling",
+        "seeds": [
+          13
+        ],
+        "width": 256,
+        "history": 12,
+        "max_gap": 24,
+        "epochs": 12,
+        "batch": 4,
+        "lr": 0.0003,
+        "min_lr_ratio": 0.1,
+        "max_age": 60,
+        "spatial_mask": true,
+        "quality_memory": true,
+        "val25_evaluated": "conditional_on_stage_c_long_gate"
+      }
+    },
+    "locked_at": "2026-12-08T00:17:51.458473+08:00",
+    "projection": {
+      "wall_hours": 5.0840963637272765,
+      "gpu_hours": 13.593334254002722,
+      "train_seconds": {
+        "B1_WHOLEBOX_VIT_s37": 3008.7109900185596,
+        "B2_VDA_MASK_ONLY_s37": 4123.37421175815,
+        "B1_WHOLEBOX_VIT_s73": 2729.5120400213273,
+        "B2_VDA_MASK_ONLY_s73": 4213.7659998125355,
+        "B2_MASK_POOL_UNIFORM_MEM_s13": 4281.496941580098,
+        "B2_QMEM_ONLY_WHOLEBOX_s13": 3795.7938931817857,
+        "B1_LONG_s13": 6715.4812775597065,
+        "B2_LONG_s13": 8569.916384656937
+      },
+      "prefix_seconds_per_frame": {
+        "B0_OCSORT_USEBYTE_s0": 0.0016207519266641394,
+        "B1a_VIT_STATIC_BYTE_s0": 0.00340910334563853,
+        "B1_WHOLEBOX_VIT_s13": 0.007377142515233734,
+        "B2_VDA_MASK_ONLY_s13": 0.008317358945013644,
+        "B1_WHOLEBOX_VIT_s37": 0.007299878579396408,
+        "B2_VDA_MASK_ONLY_s37": 0.008515402070376203,
+        "B1_WHOLEBOX_VIT_s73": 0.007580016776216918,
+        "B2_VDA_MASK_ONLY_s73": 0.008394018952012484,
+        "B2_MASK_POOL_UNIFORM_MEM_s13": 0.008186698326503018,
+        "B2_QMEM_ONLY_WHOLEBOX_s13": 0.0073779150690293565,
+        "B1_LONG_s13": 0.010412485881370333,
+        "B2_LONG_s13": 0.011760578328380364
+      },
+      "reserve_wall_seconds": 1500,
+      "reserve_gpu_seconds": 4800
+    }
+  },
+  "seed13_reused": {
+    "B1_WHOLEBOX_VIT": {
+      "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train1_v1/final.pt",
+      "sha256": "02fb1f22579e0db4500e3f37a9e15a439eccafa5bbf1bcd8905180a7b49257d8",
+      "train_run_id": "s22b_b_train1_v1",
+      "calibration": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "inherited_eval": "s22b_c_rollout1_v1"
+    },
+    "B2_VDA_MASK_ONLY": {
+      "checkpoint": "/media/imc/data/mot-data/runs/s22b_scheme_x_vit_vda_v2_20261207/train/s22b_b_train2_v1/final.pt",
+      "sha256": "71481188d15e04a8fe09ac36000b6077751f617f2ebf310e8bccf2b66a6a1c91",
+      "train_run_id": "s22b_b_train2_v1",
+      "calibration": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "inherited_eval": "s22b_c_rollout2_v1"
+    }
+  },
+  "guards": [
+    {
+      "run_id": "s23_val03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T03:10:08.561328+08:00",
+      "started_at": "2026-12-08T03:06:00.525352+08:00",
+      "gpu_seconds": 248.03607296943665,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g6_v1",
+      "status": "FAILED",
+      "reason": "parallel phase cancelled after another job failed",
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:03:19.843003+08:00",
+      "started_at": "2026-12-08T00:03:16.845082+08:00",
+      "gpu_seconds": 2.9980099201202393,
+      "exit_code": -15
+    },
+    {
+      "run_id": "s23_a_detect_g1_v1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s23_assets.py', 'detect', '1', 'dancetrack0019', 'dancetrack0079', 'dancetrack0094']' returned non-zero exit status 1.",
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:03:19.777901+08:00",
+      "started_at": "2026-12-08T00:03:16.759588+08:00",
+      "gpu_seconds": 3.0183651447296143,
+      "exit_code": 1
+    },
+    {
+      "run_id": "s23_b_train07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T02:56:56.837035+08:00",
+      "started_at": "2026-12-08T01:10:48.422442+08:00",
+      "gpu_seconds": 6368.414685726166,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g2_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:13:18.502832+08:00",
+      "started_at": "2026-12-08T00:06:08.704597+08:00",
+      "gpu_seconds": 429.79836106300354,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:17:01.338090+08:00",
+      "started_at": "2026-12-08T00:16:24.635392+08:00",
+      "gpu_seconds": 36.7027645111084,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g3_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:13:12.211655+08:00",
+      "started_at": "2026-12-08T00:06:08.684110+08:00",
+      "gpu_seconds": 423.52770948410034,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T02:59:57.678880+08:00",
+      "started_at": "2026-12-08T02:58:30.844259+08:00",
+      "gpu_seconds": 86.8347008228302,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g1_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:13:06.132335+08:00",
+      "started_at": "2026-12-08T00:06:08.646211+08:00",
+      "gpu_seconds": 417.48623919487,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:16:58.364498+08:00",
+      "started_at": "2026-12-08T00:16:24.659294+08:00",
+      "gpu_seconds": 33.70527529716492,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T01:08:06.059994+08:00",
+      "started_at": "2026-12-08T00:17:52.037431+08:00",
+      "gpu_seconds": 3014.0226459503174,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T01:11:55.974098+08:00",
+      "started_at": "2026-12-08T01:10:48.473532+08:00",
+      "gpu_seconds": 67.50067639350891,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T03:02:09.058562+08:00",
+      "started_at": "2026-12-08T02:59:58.532570+08:00",
+      "gpu_seconds": 130.52607822418213,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T01:11:52.782025+08:00",
+      "started_at": "2026-12-08T01:10:48.363487+08:00",
+      "gpu_seconds": 64.41864466667175,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g4_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:14:49.440580+08:00",
+      "started_at": "2026-12-08T00:13:30.465940+08:00",
+      "gpu_seconds": 78.97475838661194,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g2_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:15:01.985775+08:00",
+      "started_at": "2026-12-08T00:13:30.403536+08:00",
+      "gpu_seconds": 91.58232688903809,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:16:08.963987+08:00",
+      "started_at": "2026-12-08T00:15:50.258147+08:00",
+      "gpu_seconds": 18.705912113189697,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_val02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T03:09:36.020591+08:00",
+      "started_at": "2026-12-08T03:06:00.548133+08:00",
+      "gpu_seconds": 215.472510099411,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T02:59:58.261949+08:00",
+      "started_at": "2026-12-08T02:58:30.805971+08:00",
+      "gpu_seconds": 87.45605564117432,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T02:34:01.080170+08:00",
+      "started_at": "2026-12-08T01:10:48.487887+08:00",
+      "gpu_seconds": 4992.592355489731,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T01:13:01.320174+08:00",
+      "started_at": "2026-12-08T01:11:56.237341+08:00",
+      "gpu_seconds": 65.08292174339294,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:15:50.024168+08:00",
+      "started_at": "2026-12-08T00:15:31.394006+08:00",
+      "gpu_seconds": 18.63024663925171,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g4_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:13:30.116711+08:00",
+      "started_at": "2026-12-08T00:06:08.624974+08:00",
+      "gpu_seconds": 441.49188327789307,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T01:10:47.829868+08:00",
+      "started_at": "2026-12-08T00:17:52.009210+08:00",
+      "gpu_seconds": 3175.820749759674,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g7_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T00:14:55.902987+08:00",
+      "started_at": "2026-12-08T00:13:30.467466+08:00",
+      "gpu_seconds": 85.43563413619995,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:16:43.185755+08:00",
+      "started_at": "2026-12-08T00:16:24.659353+08:00",
+      "gpu_seconds": 18.52647566795349,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g6_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:14:49.849358+08:00",
+      "started_at": "2026-12-08T00:13:30.435631+08:00",
+      "gpu_seconds": 79.41385650634766,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:16:58.244610+08:00",
+      "started_at": "2026-12-08T00:16:24.591663+08:00",
+      "gpu_seconds": 33.653026819229126,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T03:02:02.953343+08:00",
+      "started_at": "2026-12-08T02:59:58.541821+08:00",
+      "gpu_seconds": 124.41161847114563,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g2_v1",
+      "status": "FAILED",
+      "reason": "parallel phase cancelled after another job failed",
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:03:19.893230+08:00",
+      "started_at": "2026-12-08T00:03:16.869862+08:00",
+      "gpu_seconds": 3.023455858230591,
+      "exit_code": -15
+    },
+    {
+      "run_id": "s23_a_detect_g6_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:13:27.217007+08:00",
+      "started_at": "2026-12-08T00:06:08.647101+08:00",
+      "gpu_seconds": 438.5700566768646,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:17:39.334688+08:00",
+      "started_at": "2026-12-08T00:17:02.210506+08:00",
+      "gpu_seconds": 37.12425422668457,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g3_v1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s23_assets.py', 'detect', '3', 'dancetrack0030', 'dancetrack0077', 'dancetrack0081', 'dancetrack0065']' returned non-zero exit status 1.",
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:03:19.778766+08:00",
+      "started_at": "2026-12-08T00:03:16.845406+08:00",
+      "gpu_seconds": 2.9334542751312256,
+      "exit_code": 1
+    },
+    {
+      "run_id": "s23_b_train02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:59:20.948968+08:00",
+      "started_at": "2026-12-08T00:17:51.979344+08:00",
+      "gpu_seconds": 2488.969701528549,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_val07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T03:14:19.727799+08:00",
+      "started_at": "2026-12-08T03:10:08.793695+08:00",
+      "gpu_seconds": 250.93415212631226,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:17:01.856190+08:00",
+      "started_at": "2026-12-08T00:16:24.696661+08:00",
+      "gpu_seconds": 37.15960073471069,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T02:59:51.529234+08:00",
+      "started_at": "2026-12-08T02:58:30.858772+08:00",
+      "gpu_seconds": 80.67054176330566,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T00:15:46.959864+08:00",
+      "started_at": "2026-12-08T00:15:31.367988+08:00",
+      "gpu_seconds": 15.591951847076416,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g4_v1",
+      "status": "FAILED",
+      "reason": "parallel phase cancelled after another job failed",
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:03:19.892379+08:00",
+      "started_at": "2026-12-08T00:03:16.806458+08:00",
+      "gpu_seconds": 3.0860090255737305,
+      "exit_code": -15
+    },
+    {
+      "run_id": "s23_val04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T03:09:35.797855+08:00",
+      "started_at": "2026-12-08T03:06:00.459775+08:00",
+      "gpu_seconds": 215.3381314277649,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal00_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T01:11:52.667284+08:00",
+      "started_at": "2026-12-08T01:10:48.384676+08:00",
+      "gpu_seconds": 64.28268265724182,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke00_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:15:46.682036+08:00",
+      "started_at": "2026-12-08T00:15:31.310016+08:00",
+      "gpu_seconds": 15.372058153152466,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_val06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T03:09:47.558061+08:00",
+      "started_at": "2026-12-08T03:06:00.537675+08:00",
+      "gpu_seconds": 227.0204427242279,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train00_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:58:18.654555+08:00",
+      "started_at": "2026-12-08T00:17:51.978992+08:00",
+      "gpu_seconds": 2426.675597190857,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T01:10:07.945997+08:00",
+      "started_at": "2026-12-08T00:17:51.961807+08:00",
+      "gpu_seconds": 3135.9842834472656,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_val01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T03:07:41.338009+08:00",
+      "started_at": "2026-12-08T03:06:00.545168+08:00",
+      "gpu_seconds": 100.79289507865906,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke01_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:15:49.971663+08:00",
+      "started_at": "2026-12-08T00:15:31.423062+08:00",
+      "gpu_seconds": 18.548672199249268,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix11_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T00:17:51.446413+08:00",
+      "started_at": "2026-12-08T00:17:02.229017+08:00",
+      "gpu_seconds": 49.217469215393066,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T00:16:58.833096+08:00",
+      "started_at": "2026-12-08T00:16:24.690587+08:00",
+      "gpu_seconds": 34.14258694648743,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke02_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:15:46.799032+08:00",
+      "started_at": "2026-12-08T00:15:31.374146+08:00",
+      "gpu_seconds": 15.42491626739502,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_train05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T01:06:51.185412+08:00",
+      "started_at": "2026-12-08T00:17:52.042644+08:00",
+      "gpu_seconds": 2939.142847061157,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal06_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T02:58:27.050424+08:00",
+      "started_at": "2026-12-08T02:56:57.112877+08:00",
+      "gpu_seconds": 89.93757486343384,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_val05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "ended_at": "2026-12-08T03:10:02.836252+08:00",
+      "started_at": "2026-12-08T03:06:00.551972+08:00",
+      "gpu_seconds": 242.28436136245728,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g7_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T00:13:06.405201+08:00",
+      "started_at": "2026-12-08T00:06:08.668093+08:00",
+      "gpu_seconds": 417.7371952533722,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix08_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:17:38.637935+08:00",
+      "started_at": "2026-12-08T00:17:02.202535+08:00",
+      "gpu_seconds": 36.43547224998474,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_smoke07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T00:16:11.956414+08:00",
+      "started_at": "2026-12-08T00:15:50.266010+08:00",
+      "gpu_seconds": 21.69047784805298,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T02:59:58.238958+08:00",
+      "started_at": "2026-12-08T02:58:30.851582+08:00",
+      "gpu_seconds": 87.38745927810669,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev00_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T02:59:48.005615+08:00",
+      "started_at": "2026-12-08T02:58:30.756365+08:00",
+      "gpu_seconds": 77.24932360649109,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_dev05_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T02:59:50.965837+08:00",
+      "started_at": "2026-12-08T02:58:30.788210+08:00",
+      "gpu_seconds": 80.17769265174866,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T01:11:50.351030+08:00",
+      "started_at": "2026-12-08T01:10:48.414580+08:00",
+      "gpu_seconds": 61.93653988838196,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g3_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:14:58.444005+08:00",
+      "started_at": "2026-12-08T00:13:30.425254+08:00",
+      "gpu_seconds": 88.01883935928345,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_detect_g7_v1",
+      "status": "FAILED",
+      "reason": "parallel phase cancelled after another job failed",
+      "physical_gpu": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "ended_at": "2026-12-08T00:03:19.891974+08:00",
+      "started_at": "2026-12-08T00:03:16.844311+08:00",
+      "gpu_seconds": 3.047746419906616,
+      "exit_code": -15
+    },
+    {
+      "run_id": "s23_a_smoke03_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:15:49.921407+08:00",
+      "started_at": "2026-12-08T00:15:31.401917+08:00",
+      "gpu_seconds": 18.5195415019989,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal04_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T01:12:57.240324+08:00",
+      "started_at": "2026-12-08T01:11:52.938317+08:00",
+      "gpu_seconds": 64.30209708213806,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_tokens_g1_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "ended_at": "2026-12-08T00:14:49.834085+08:00",
+      "started_at": "2026-12-08T00:13:30.441572+08:00",
+      "gpu_seconds": 79.39260077476501,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_b_cal07_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "ended_at": "2026-12-08T02:58:30.124801+08:00",
+      "started_at": "2026-12-08T02:56:57.109953+08:00",
+      "gpu_seconds": 93.01492238044739,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix10_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "ended_at": "2026-12-08T00:17:45.308979+08:00",
+      "started_at": "2026-12-08T00:17:02.187065+08:00",
+      "gpu_seconds": 43.12198758125305,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s23_a_prefix09_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical_gpu": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "ended_at": "2026-12-08T00:17:33.440028+08:00",
+      "started_at": "2026-12-08T00:17:02.202403+08:00",
+      "gpu_seconds": 31.23769521713257,
+      "exit_code": 0
+    }
+  ],
+  "scope_counts": {
+    "train": {
+      "sequences": 32,
+      "frames": 34231,
+      "boxes": 269354
+    },
+    "dev": {
+      "sequences": 8,
+      "frames": 7565,
+      "boxes": 82239
+    },
+    "val": {
+      "sequences": 25,
+      "frames": 25508
+    }
+  },
+  "stage_c": {
+    "status": "DEV8_CONFIRMATION_MET",
+    "checks": {
+      "positive_hota_seeds": true,
+      "mean_hota": true,
+      "mean_assa": true,
+      "mean_deta": true,
+      "mean_high_overlap_idsw": true,
+      "exceeds_fixed_reference_hota": true
+    },
+    "paired_seed_deltas": {
+      "13": {
+        "HOTA": 3.167995810508728,
+        "DetA": 0.16373395919799805,
+        "AssA": 3.8850635290145874,
+        "IDF1": 4.512740299698429,
+        "MOTA": 0.14180199509242186,
+        "IDSW": -58,
+        "FP": -41,
+        "FN": -16,
+        "Frag": -16,
+        "high_overlap_idsw": -76
+      },
+      "37": {
+        "HOTA": 1.5448421239852905,
+        "DetA": 0.6864428520202637,
+        "AssA": 1.6167700290679932,
+        "IDF1": 1.1339157475429573,
+        "MOTA": -0.22565013132097533,
+        "IDSW": -61,
+        "FP": 213,
+        "FN": 31,
+        "Frag": -26,
+        "high_overlap_idsw": -82
+      },
+      "73": {
+        "HOTA": 2.8828322887420654,
+        "DetA": -0.27530789375305176,
+        "AssA": 3.6658525466918945,
+        "IDF1": 2.950429138570456,
+        "MOTA": 0.19235748899492933,
+        "IDSW": -47,
+        "FP": -36,
+        "FN": -73,
+        "Frag": 4,
+        "high_overlap_idsw": -51
+      }
+    },
+    "mean_deltas": {
+      "HOTA": 2.531890074412028,
+      "DetA": 0.19162297248840332,
+      "AssA": 3.055895368258158,
+      "IDF1": 2.8656950619372807,
+      "MOTA": 0.036169784255458616,
+      "IDSW": -55.333333333333336,
+      "FP": 45.333333333333336,
+      "FN": -19.333333333333332,
+      "Frag": -12.666666666666666,
+      "high_overlap_idsw": -69.66666666666667
+    },
+    "positive_hota_seeds": 3,
+    "positive_both_hota_and_assa_seeds": 3,
+    "long_status": "LONG_NOT_PROMOTED",
+    "long_checks": {
+      "hota": true,
+      "assa": true,
+      "absolute_hota": false,
+      "deta": true
+    },
+    "long_delta": {
+      "HOTA": 3.037598729133606,
+      "DetA": 0.36334991455078125,
+      "AssA": 3.616902232170105,
+      "IDF1": 3.400149756213523,
+      "MOTA": -0.12330608268905507,
+      "IDSW": -46,
+      "FP": 159,
+      "FN": -13,
+      "Frag": -47,
+      "high_overlap_idsw": -44
+    },
+    "long_candidate": {
+      "HOTA": 46.34085297584534,
+      "DetA": 73.66708517074585,
+      "AssA": 29.440870881080627,
+      "IDF1": 45.19890987782899,
+      "MOTA": 84.32286464691303,
+      "IDSW": 1349,
+      "FP": 4758,
+      "FN": 6607,
+      "Frag": 1854,
+      "high_overlap_idsw": 962
+    },
+    "notes": "Stage D evaluates the core matrix regardless of the dev8 confirmation result."
+  },
+  "stage_d": {
+    "status": "VAL25_CLAIM_GATE_NOT_MET",
+    "checks": {
+      "hota_all_comparators": true,
+      "assa_all_comparators": true,
+      "paired_sequence_wins": true,
+      "deta_all_comparators": true,
+      "high_overlap_idsw_all_comparators": false
+    },
+    "mean_b2": {
+      "HOTA": 57.80982971191406,
+      "DetA": 78.51510842641194,
+      "AssA": 42.811487118403114,
+      "IDF1": 57.976307088807744,
+      "MOTA": 88.5148139594104,
+      "IDSW": 2518.6666666666665,
+      "FP": 11689,
+      "FN": 11651,
+      "Frag": 3515.6666666666665,
+      "high_overlap_idsw": 1641
+    },
+    "b2_mean_vs_controls": {
+      "paired_B1_mean": {
+        "HOTA": 2.3010849952697754,
+        "DetA": 0.3869771957397461,
+        "AssA": 3.1359891096750894,
+        "IDF1": 3.018799633320801,
+        "MOTA": 0.053298274912497355,
+        "IDSW": -144,
+        "FP": 156.66666666666666,
+        "FN": -132.66666666666666,
+        "Frag": -54.333333333333336,
+        "high_overlap_idsw": -98.66666666666667
+      },
+      "B0_OCSORT_USEBYTE": {
+        "HOTA": 4.2683422565460205,
+        "DetA": 0.819810231526688,
+        "AssA": 5.747283498446144,
+        "IDF1": 4.383749631661459,
+        "MOTA": 0.09652909789708985,
+        "IDSW": 341.6666666666665,
+        "FP": 4049,
+        "FN": -4608,
+        "Frag": -113.33333333333348,
+        "high_overlap_idsw": 187
+      },
+      "B1a_VIT_STATIC_BYTE": {
+        "HOTA": 5.110758543014526,
+        "DetA": 1.3483484586079868,
+        "AssA": 6.626505653063454,
+        "IDF1": 5.278348059587735,
+        "MOTA": -0.06336572684041641,
+        "IDSW": -198.33333333333348,
+        "FP": 714,
+        "FN": -373,
+        "Frag": -74.33333333333348,
+        "high_overlap_idsw": -150
+      }
+    },
+    "paired_sequence_hota_wins": 18,
+    "paired_checks_descriptive": {
+      "hota": true,
+      "assa": true,
+      "deta": true,
+      "high_overlap_idsw": true,
+      "sequence_wins": true
+    },
+    "mean_per_sequence_deltas": {
+      "dancetrack0004": {
+        "HOTA": -0.7828334967295328,
+        "AssA": -1.0663539171218872,
+        "IDF1": -4.824336919694119,
+        "DetA": -0.8062124252319336,
+        "MOTA": -0.22532344817560576,
+        "IDSW": -9
+      },
+      "dancetrack0005": {
+        "HOTA": 7.806469996770223,
+        "AssA": 13.811595241228739,
+        "IDF1": 16.916894791149183,
+        "DetA": -1.6267398993174236,
+        "MOTA": 0.05627066188365859,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0007": {
+        "HOTA": 3.6268035570780435,
+        "AssA": 5.441380540529887,
+        "IDF1": 5.2780038428570535,
+        "DetA": -1.8163323402404785,
+        "MOTA": 0.05631225143420219,
+        "IDSW": -4
+      },
+      "dancetrack0010": {
+        "HOTA": -2.1979411443074546,
+        "AssA": -3.532850742340088,
+        "IDF1": -1.5351636039516119,
+        "DetA": -0.1677989959716797,
+        "MOTA": -0.2655664627495658,
+        "IDSW": 6.666666666666667
+      },
+      "dancetrack0014": {
+        "HOTA": 0.9525597095489502,
+        "AssA": 0.809002419312795,
+        "IDF1": 1.844937677857061,
+        "DetA": 0.7573445638020834,
+        "MOTA": 0.34505465560384607,
+        "IDSW": -20
+      },
+      "dancetrack0018": {
+        "HOTA": -2.96860138575236,
+        "AssA": -5.7777782281239825,
+        "IDF1": -2.8909068672414784,
+        "DetA": -0.3011743227640788,
+        "MOTA": 0.09085746734809182,
+        "IDSW": -1.6666666666666667
+      },
+      "dancetrack0019": {
+        "HOTA": 6.201569239298503,
+        "AssA": 5.873013536135356,
+        "IDF1": 7.1492836899505505,
+        "DetA": 1.2545665105183919,
+        "MOTA": 0.024236548715464323,
+        "IDSW": -11.666666666666666
+      },
+      "dancetrack0025": {
+        "HOTA": 0.9483257929484049,
+        "AssA": 0.8733302354812622,
+        "IDF1": 1.687443098997754,
+        "DetA": 0.6992081801096598,
+        "MOTA": -0.1271366012148576,
+        "IDSW": -2
+      },
+      "dancetrack0026": {
+        "HOTA": 0.7695515950520834,
+        "AssA": 1.2917896111806233,
+        "IDF1": 2.8895813709550944,
+        "DetA": -0.3788312276204427,
+        "MOTA": 0.2086985558059856,
+        "IDSW": -7
+      },
+      "dancetrack0030": {
+        "HOTA": 1.4117022355397542,
+        "AssA": 2.6493450005849204,
+        "IDF1": 1.542478836645908,
+        "DetA": 0.12042721112569173,
+        "MOTA": -4.736951571734001e-15,
+        "IDSW": 0.3333333333333333
+      },
+      "dancetrack0034": {
+        "HOTA": 3.4284512201944985,
+        "AssA": 3.3249109983444214,
+        "IDF1": 0.7996161039247317,
+        "DetA": 2.8886238733927407,
+        "MOTA": 0.152575839167118,
+        "IDSW": -18
+      },
+      "dancetrack0035": {
+        "HOTA": 4.668952027956645,
+        "AssA": 5.438641707102458,
+        "IDF1": 5.734485162592361,
+        "DetA": 0.8694549401601156,
+        "MOTA": 0.1456710367977744,
+        "IDSW": -1.3333333333333333
+      },
+      "dancetrack0041": {
+        "HOTA": 3.93369992574056,
+        "AssA": 4.411301513512929,
+        "IDF1": 4.944839470624451,
+        "DetA": 0.4600544770558675,
+        "MOTA": -0.14139483012705512,
+        "IDSW": -27.333333333333332
+      },
+      "dancetrack0043": {
+        "HOTA": 4.079923033714294,
+        "AssA": 6.7111243804295855,
+        "IDF1": 4.954341107188043,
+        "DetA": -0.23929675420125326,
+        "MOTA": 0.8756218905472698,
+        "IDSW": -11.333333333333334
+      },
+      "dancetrack0047": {
+        "HOTA": 1.2082298596700032,
+        "AssA": 1.3661245505015056,
+        "IDF1": 1.3192417267125502,
+        "DetA": 0.49637357393900555,
+        "MOTA": -0.22670917463691373,
+        "IDSW": 5.333333333333333
+      },
+      "dancetrack0058": {
+        "HOTA": 2.323003609975179,
+        "AssA": 3.8675318161646524,
+        "IDF1": 3.165196882066487,
+        "DetA": 0.13758341471354166,
+        "MOTA": 0.060331825037711916,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0063": {
+        "HOTA": -1.045122742652893,
+        "AssA": -1.1717806259791057,
+        "IDF1": -2.0847058633424154,
+        "DetA": 0.22348761558532715,
+        "MOTA": -0.643551352771213,
+        "IDSW": 39.666666666666664
+      },
+      "dancetrack0065": {
+        "HOTA": 16.144271691640217,
+        "AssA": 24.843565622965496,
+        "IDF1": 20.61546085328158,
+        "DetA": 0.6250460942586263,
+        "MOTA": 0.29481692819780864,
+        "IDSW": -10
+      },
+      "dancetrack0073": {
+        "HOTA": -0.9135176738103231,
+        "AssA": -0.9385406970977783,
+        "IDF1": -0.6348856547587213,
+        "DetA": -0.8002221584320068,
+        "MOTA": -0.03148366784730191,
+        "IDSW": 2.6666666666666665
+      },
+      "dancetrack0077": {
+        "HOTA": -1.253954569498698,
+        "AssA": -1.9791881243387859,
+        "IDF1": -0.7398760432658852,
+        "DetA": 0.04632671674092611,
+        "MOTA": 0.018472337674329726,
+        "IDSW": -3.3333333333333335
+      },
+      "dancetrack0079": {
+        "HOTA": 5.616583426793416,
+        "AssA": 10.295212268829346,
+        "IDF1": 8.22629519525051,
+        "DetA": -1.121618350346883,
+        "MOTA": 0.19279763134338168,
+        "IDSW": -13.666666666666666
+      },
+      "dancetrack0081": {
+        "HOTA": 0.7013340791066488,
+        "AssA": 0.11183619499206543,
+        "IDF1": -1.6100442913531456,
+        "DetA": 1.9064406553904216,
+        "MOTA": -0.06379924504226153,
+        "IDSW": -8.666666666666666
+      },
+      "dancetrack0090": {
+        "HOTA": 3.882645567258199,
+        "AssA": 4.600754876931508,
+        "IDF1": 4.4570495726912,
+        "DetA": 1.0436395804087322,
+        "MOTA": 0.5250342413635659,
+        "IDSW": -22.666666666666668
+      },
+      "dancetrack0094": {
+        "HOTA": 3.4058729807535806,
+        "AssA": 4.896880189577739,
+        "IDF1": 5.3048936186915965,
+        "DetA": 0.3087778886159261,
+        "MOTA": 0.3830113201123453,
+        "IDSW": -21
+      },
+      "dancetrack0097": {
+        "HOTA": -3.6234001318613687,
+        "AssA": -4.741660753885905,
+        "IDF1": -1.9405273888180403,
+        "DetA": -1.7674624919891357,
+        "MOTA": -0.007140816909455339,
+        "IDSW": 0.6666666666666666
+      }
+    },
+    "paired_seed_deltas": {
+      "13": {
+        "HOTA": 1.5673816204071045,
+        "DetA": 0.26517510414123535,
+        "AssA": 2.087673544883728,
+        "IDF1": 1.7954763100883255,
+        "MOTA": 0.11725620480750365,
+        "IDSW": -177,
+        "FP": -52,
+        "FN": -35,
+        "Frag": -77,
+        "high_overlap_idsw": -101
+      },
+      "37": {
+        "HOTA": 3.2677054405212402,
+        "DetA": 0.5835771560668945,
+        "AssA": 4.473733901977539,
+        "IDF1": 3.8927666521943536,
+        "MOTA": 0.028869898910940606,
+        "IDSW": -115,
+        "FP": 277,
+        "FN": -227,
+        "Frag": -29,
+        "high_overlap_idsw": -64
+      },
+      "73": {
+        "HOTA": 2.0681679248809814,
+        "DetA": 0.3121793270111084,
+        "AssA": 2.8465598821640015,
+        "IDF1": 3.368155937679724,
+        "MOTA": 0.013768721019047803,
+        "IDSW": -140,
+        "FP": 245,
+        "FN": -136,
+        "Frag": -57,
+        "high_overlap_idsw": -131
+      }
+    },
+    "interpretation": "Compare B2 mean against all three stated comparators. A sequence win is positive mean paired B2−B1 HOTA across three seeds. Also retain paired-only checks.",
+    "val_project_history": "G1 and S16 evaluated previous policies on full val25; S23 used no val25 tuning."
+  },
+  "handoff_review": {
+    "integrity_report": "EXPERIMENT_AUDIT.json",
+    "claim_report": "CLAIMS_FROM_RESULTS.md",
+    "integrity_status": "warn",
+    "claim_supported": "partial",
+    "reviewer_model": "gpt-6.2-sol",
+    "reviewer_family": "openai",
+    "reviewer_reasoning": "ultra",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "frozen_gate_outcome": {
+      "dev8": "DEV8_CONFIRMATION_MET",
+      "long": "LONG_NOT_PROMOTED",
+      "val25": "VAL25_CLAIM_GATE_NOT_MET",
+      "val25_sole_failed_clause": "high_overlap_idsw_all_comparators",
+      "val25_paired_b1_checks_met": true
+    },
+    "implementation_disclosures": [
+      "Prior G1 and S16 full-val baselines known before S23; fixed S23 official evaluation after GT-free engineering smoke.",
+      "dancetrack0001 is train32. Preserve named check and additionally verify actual first dev8 sequence.",
+      "Use archived seed13 full-precision predecessor values and the unchanged frozen LONG absolute threshold 48.741.",
+      "Locked val25 interpretation applies collateral high-overlap counts to all three controls; paired-B1-only checks remain descriptive.",
+      "Calibration suffixes held out from association fitting and present in earlier detector train32 supervision.",
+      "Immutable interpreter/package inventory not linked by runtime lock."
+    ],
+    "independent_reproduction": "NOT_RUN",
+    "test35_or_external_benchmarks_executed": false
+  }
+}

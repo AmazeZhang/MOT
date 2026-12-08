@@ -1,6 +1,6 @@
 # S23（`B2` 确认、机制消融、尺度/时窗扩展与完整 `DanceTrack val25` 零调参外推）：过夜多卡异步任务书
 
-> 当前状态：**`DESIGN_READY_NOT_RUN`**（待用户确认并推送后，交由服务器按本任务书自主顺序执行 A→E 并停在 Stage E）。
+> 当前状态为 **`COMPLETED`**。[权威报告](../../reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md)
 > 冻结协议：[s23_b2_confirm_and_scale_20261208.yaml](../../manifests/protocols/s23_b2_confirm_and_scale_20261208.yaml)。
 > 前置依据：[S22b 权威报告](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S22b 结论范围](../../reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/CLAIMS_FROM_RESULTS.md) · [S22 报告](../../reports/feasibility/s22_scheme_x_vit_vda_20261207/README.md) · [S21 报告](../../reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。
