@@ -1,0 +1,33 @@
+{
+  "status": "DETECTOR_GATE_NOT_MET",
+  "backup_compatibility": "PASS",
+  "association_A": {
+    "status": "PASS",
+    "cases": {
+      "E2E_BASE": {
+        "prefix_frames": 200,
+        "full_engineering_frames": 220,
+        "prefix_rows": 704,
+        "gt_read": false,
+        "association_parameters": 17970240
+      },
+      "E2E_OUR": {
+        "prefix_frames": 200,
+        "full_engineering_frames": 220,
+        "prefix_rows": 704,
+        "gt_read": false,
+        "association_parameters": 18251137
+      }
+    },
+    "sequence": "dancetrack0004",
+    "parameter_gap": 0.01563123252666631,
+    "detector": "official COCO person projection",
+    "research_metric": false
+  },
+  "aggregate_rows": 1,
+  "per_sequence_rows": 25,
+  "finite_full_training_rank_steps": 125424,
+  "completed_gpu_jobs": 10,
+  "hands_off_independent_reproduction": "NOT_RUN",
+  "scope_coverage": "25 expected sequences per completed tracker"
+}

@@ -92,3 +92,5 @@ S16 已完成 Stage A、B1/B2 和 Stage C v3–E。Stage C 在 seed 13、dev8 �
 - S23 完成 Stage E。dev8 三种子 B2 对 B1 的均值提升 2.532 HOTA、3.056 AssA，确认门通过。LONG 未晋级。val25 相对配对 B1 提升 2.301 HOTA、3.136 AssA，18/25 段胜出，B2 对原生 B0 多 187 次高交叠 IDSW，完整主张门未通过。后续先复核现有身份切换证据。[报告](feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [结论范围](feasibility/s23_b2_confirm_and_scale_20261208/CLAIMS_FROM_RESULTS.md)
 
 - S24 已完成并停在 Stage E。`STRICT_HIGH_EMIT` 通过 val25 策略门，九份 test35 ZIP 已核验。SportsMOT 迁移与域内复训总体 HOTA 分别提升 0.877、0.742，域内排球子集下降 1.145。首次磁盘预算阻断保存在运行清单，内存兼容版完成。研究端复核后决定是否提交 test35 包。[报告](feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [运行清单](feasibility/s24_recal_test35_and_sportsmot_20261208/run_manifest.json) · [结论范围](feasibility/s24_recal_test35_and_sportsmot_20261208/CLAIMS_FROM_RESULTS.md)
+
+- S25。北京时间 2026-12-08 22:34:34 关闭 S25 主尝试。结果为 `DETECTOR_GATE_NOT_MET`。DEIM val25 静态检测 DetA 78.582，最高档阈值 0.60。研究端复核检测止损与底座证据后，决定是否另外立项路线 B。 [报告](feasibility/s25_deim_vda_motip_e2e_20261208/README.md)

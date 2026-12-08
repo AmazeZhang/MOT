@@ -1,6 +1,6 @@
 # S25（路线 A 第 1 轮 · 端到端实时 SOTA 冲击：`DEIM-VDA-MOTIP` + 先做 S21–S24 二次备份）：多卡任务书
 
-> 当前状态：**`DESIGN_READY_NOT_RUN`**（待推送后由服务器按 Stage A0 → A → B → C → D/E 自主推进并停在 Stage E）。
+> 当前状态为 **`DETECTOR_GATE_NOT_MET`**。 [权威报告](../../reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md)
 > 冻结协议：[s25_deim_vda_motip_e2e_20261208.yaml](../../manifests/protocols/s25_deim_vda_motip_e2e_20261208.yaml)。
 > 二次备份规范：[backup_archive_plan_20261208.md](../backup_archive_plan_20261208.md)（Stage A0 纯 CPU 只读先执行）。
 > 前置依据：[S24 权威报告](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [S23 报告](../../reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S22 架构调研](../research/s22_arch_e2e_vit_dit_survey_20261207.md)。

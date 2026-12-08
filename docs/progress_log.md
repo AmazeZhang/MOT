@@ -1759,3 +1759,19 @@
   3. **Stage C（冻结检测器同输入端到端对照）：** 在单次前向 `DEIM` 编码特征图 `7×7 RoIAlign` 上配对训练等参数 `E2E_BASE (DEIM-MOTIP)` vs `E2E_OUR (DEIM-VDA-MOTIP)`（融入 `B2` 邻域空间可见性掩码与质量加权时序，零逐框 ViT 裁剪），评测完整 `val25` 及单卡实时 FPS/显存；
   4. **Stage D/E：** 按冻结门控裁决晋级 `S26` 还是止损转路线 B，停在 Stage E（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`，硬上限 `14.0h / 80.0 GPUh`）。
 - **未执行 / 下一步：** 校验 YAML 与格式后提交推送至远端，交由服务器启动 S25。
+
+## 2026-12-08 · S25 Stage A0 完成与 Stage A 资产核验
+
+- 已拉取 `921fb1e`。纯 CPU 归档在 `/media/imc/data/mot-data/backups/mot_thesis_archive_20261208/`。核心包 719,021,890 字节，SHA-256 `072e127d5244244e69c09c4dc76ce68baec34485433c173513d380273afb5832`。扩展包 2,395,488,703 字节，SHA-256 `ebdbb63d035365c8228be1844922a7b255595c39fe3092bb00e50f6071919eaf`。逐成员验证 935/395 项且 `SHA256SUMS.txt` 对账通过。
+- Stage A 使用 DEIM `09d35d53d39ee3145a1e61e3a989b28b9468d1dd` 官方 D-FINE-L COCO 权重 `a9ac1f9bf51a41a7ec02c373c85e0109f84908dde11d80759b43248dcb638baa`。train40/val25 的 41,796/25,508 帧与 65 份 GT 已与固定 ZIP 对账，训练与验证名单无交集。test35 仅使用旧序列名单核对交集。训练 COCO 索引含 348,930 条标注，源夹位于数据盘 S25 的 `input_inventory.json` 与 `upstream_receipt.json`。
+- `upstream_v1.log` 保留回退别名与上游文件名不一致的首次执行，第二次按官方 Model Zoo 配置名解析并取得首选 L 权重。尚无 S25 GPU 结果。下一步是环境锁、六卡 finite smoke 及等参和前缀门。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S25 Stage A 验收与 Stage B 启动
+
+- `s25_stage_a_detector100_v2` 在物理 GPU 1、2、3、4、6、7 完成每 rank 100 个有限步，约 60 秒实际训练。`s25_stage_a_association_v1` 在 GPU1 比较 `dancetrack0004` 的 220 帧工程片段与 200 帧物理截断。两臂都得到一致的前缀。BASE/OUR 可训练参数为 17,970,240/18,251,137，差 1.563%。这些是工程门证据。
+- 数据盘 S25 下 `runtime_lock.json` 保存实际源码、权重、依赖、数据与卡映射。记录本机可选 PyAV 导入和 TorchVision 变换方法名兼容处理。首次监督器摘要在 Python 3.10 哈希 API 处退出，编号保留，随后以流式哈希通过；该次未启动 CUDA。预算保守投影 4.909 小时、29.457 GPUh。已在协议允许区间选定 12 轮和固定末轮 EMA 权重，验证集仅按协议执行三档门，不用于选择训练轮数。
+- Stage B 六卡 DDP 正在运行，每轮 1,742 步。下一步以完整 val25 三档 DetA 及运动对照作冻结裁决。低于 79.5 时直接导出收口。[交接](a2a/LATEST.md)
+
+## 2026-12-08 · S25 Stage E
+
+北京时间 2026-12-08 22:34:34 关闭 S25 主尝试。结果为 `DETECTOR_GATE_NOT_MET`。DEIM val25 静态检测 DetA 78.582，最高档阈值 0.60。研究端复核检测止损与底座证据后，决定是否另外立项路线 B。 [报告](../reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md)

@@ -1,0 +1,196 @@
+protocol_id: s25_deim_vda_motip_e2e_20261208
+version: 1
+created_on: '2026-12-08'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S25_DEIM_VDA_MOTIP_E2E_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s25_deim_vda_motip_e2e_20261208
+claim_level: ROUTE_A_E2E_ROUND_1_STRONG_BACKBONE_AND_B2_ROI_ADAPTER_PROBE
+scheme: route_a_deim_vda_motip_e2e_round1
+
+purpose: >
+  Launch Route A (End-to-End SOTA Push + Real-Time Single-Pass Efficiency) while first
+  packaging read-only secondary backups of S21-S24 core assets on CPU. Replaces the slow
+  per-box ViT-B/16 crop and train32-only YOLOX pipeline with an open-source COCO-pretrained
+  DEIM (D-FINE-L, 640x640) detector fine-tuned cleanly on official DanceTrack train40
+  (zero val25/test35 overlap), paired with MOTIP's In-Context ID Decoder. Injects our
+  proven B2 Neighbor-Conditioned Spatial Visibility Masking directly on single-pass DEIM
+  encoder RoIAlign (7x7) features (E2E_OUR) against an equal-capacity whole-box RoI
+  counterpart (E2E_BASE) under strictly identical frozen Stage B DEIM detections, reporting
+  both DanceTrack val25 accuracy and real single-GPU end-to-end FPS / VRAM.
+
+predecessors:
+  s24_report: reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md
+  s24_val25_b2_mean_hota: 58.3743155002594
+  s24_val25_b1_mean_hota: 55.52909970283508
+  s24_val25_b0_hota: 53.54148745536804
+  s23_report: reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md
+  s19_report: reports/feasibility/s19_converged_warm_motip_20261205/README.md
+  backup_plan_doc: docs/backup_archive_plan_20261208.md
+  survey_doc: docs/research/s22_arch_e2e_vit_dit_survey_20261207.md
+
+upstream:
+  deim_repo: https://github.com/Intellindust-AI-Lab/DEIM
+  deim_local_checkout: /media/imc/data/mot-data/third_party/DEIM
+  deim_primary_variant: deim_dfine_l_coco_640
+  deim_fallback_variants: [deim_dfine_m_coco_640, deim_rtdetrv2_r50vd_coco_640]
+  deim_pretraining_rule: >
+    Must use official COCO-only (or Objects365->COCO) detection pretraining from DEIM Model Zoo
+    with ZERO DanceTrack or MOT tracking pretraining. Record exact URL, commit SHA, and SHA256.
+  motip_local_checkout: /media/imc/data/mot-data/third_party/MOTIP
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - any_dancetrack_val_or_test_trained_weights
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_split: official_train
+  train_sequences: 40
+  train_frames: 41796
+  id_decoder_calibration_holdout: >
+    Every 8th sorted train40 sequence (5 sequences, last 128 frames each = 640 frames) excluded
+    from Stage C ID decoder fitting and used strictly for inference threshold calibration.
+  eval_split: official_val
+  eval_sequences: 25
+  eval_frames: 25508
+  zero_val25_training_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_forbidden_in_s25: true
+  sportsmot_forbidden_in_s25: true
+  val25_prior_exposure_disclosure: >
+    DanceTrack val25 was evaluated in G1, S16, S23, and S24; in S25 it is used strictly for
+    zero-tuning evaluation of the new DEIM-VDA-MOTIP architecture (zero val25 fitting or sweeping).
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Stage A0 runs CPU-only read-only S21-S24 secondary backup archiving. Stage B runs 6-GPU
+    synchronized DDP (bf16) DEIM single-class person fine-tuning on DanceTrack train40.
+    Stage C freezes Stage B DEIM weights and trains equal-capacity E2E_BASE vs E2E_OUR
+    (two 3-GPU DDP jobs in parallel OR sequential 6-GPU DDP) plus single-GPU FPS/VRAM profiling
+    on physical GPU 1. Never touch GPU 0 or GPU 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+model_and_training_policy:
+  seed: 13
+  stage_b_detector_finetune:
+    architecture: DEIM_DFINE_L_SINGLE_CLASS_PERSON
+    input_size: [640, 640]
+    precision: bf16
+    epochs_range: [12, 16]
+    optimizer: AdamW
+    train_data: DanceTrack_train40_only
+    eval_thresholds: [0.30, 0.45, 0.60]
+  stage_c_e2e_association:
+    detector_frozen_in_round1: true
+    single_pass_encoder_roi_grid: [7, 7]
+    capacity_matching_rule: >
+      E2E_BASE and E2E_OUR trainable adapter + ID decoder parameter counts must match within +-5%
+      and share identical optimizer steps, trajectory clip sampler, and seed 13 initialization
+      for all shared modules.
+    causal_inference_requirement: >
+      Strictly online frame-by-frame 1..T rollout, zero GT access, zero future lookahead,
+      with 1..200 physical truncation byte-prefix equivalence verified on sorted(val25)[0]
+      (dancetrack0004) for all Stage C arms.
+    efficiency_profiling_requirement: >
+      Measure end-to-end online batch=1 latency (ms/frame), FPS, and peak CUDA memory (GiB) on
+      physical GPU 1 across dancetrack0004 (excluding warmup frames 1..20), breaking down DEIM
+      backbone/detector time vs RoI+VDA+ID-Decoder time.
+    conditions:
+      DEIM_OCSORT_BYTE:
+        type: motion_reference_on_stage_b_deim_detections
+        description: Native OC-SORT + ByteTrack on exact Stage B DEIM val25 detections
+      E2E_BASE:
+        type: deim_motip_wholebox_roi_baseline
+        description: >
+          Frozen Stage B DEIM single-pass encoder RoIAlign (7x7) uniform average pooling fused
+          residually with DEIM decoder query embedding -> MOTIP In-Context ID Decoder (no
+          neighbor cross-attention, no visibility mask, uniform temporal quality).
+      E2E_OUR:
+        type: deim_vda_motip_visibility_decoupled
+        description: >
+          Frozen Stage B DEIM single-pass encoder RoIAlign (7x7) -> B2 Neighbor-Conditioned
+          Cross-Attention (top-3 overlapping queries + relative geometry) + 7x7 spatial
+          visibility mask (L_vis + L_sep + cut-paste occlusion) -> masked pooling fused
+          residually with DEIM query embedding + quality-weighted temporal context -> identical
+          MOTIP In-Context ID Decoder.
+
+stages:
+  A0_cpu_secondary_backup_s21_to_s24:
+    actions:
+      - execute_read_only_cpu_backup_per_docs_backup_archive_plan_20261208
+      - verify_sha256_prefixes_and_write_SHA256SUMS_txt_under_mot_data_backups
+    gate: core_tar_gz_verified_non_destructive_min_50gb_free_disk_remaining
+  A_deim_clone_coco_weights_and_smoke:
+    actions:
+      - clone_DEIM_verify_coco_checkpoint_zero_dancetrack_exposure_and_train40_val25_disjoint
+      - implement_s25_scripts_verify_100step_detector_and_e2e_smoke_param_match_and_prefix_check
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_matched_params_within_5pct_prefix_identical
+  B_deim_train40_6gpu_ddp_and_detector_gate:
+    actions:
+      - train_DEIM_single_class_person_on_train40_via_6gpu_ddp_bf16
+      - evaluate_val25_DetA_at_030_045_060_plus_DEIM_OCSORT_BYTE_and_single_gpu_detector_fps
+    gate: val25_DetA_ge_79p5_hard_stop_pass_at_80p5_zero_gpu_errors
+  C_frozen_deim_e2e_base_vs_our_and_fps_eval:
+    actions:
+      - train_E2E_BASE_and_E2E_OUR_on_train40_clips_with_identical_frozen_DEIM_features_seed13
+      - calibrate_inference_cutoffs_strictly_on_held_out_train40_suffixes
+      - run_strictly_online_val25_eval_TrackEval_CLEAR_prefix_checks_and_end_to_end_FPS_VRAM
+    gate: 25_of_25_val_seqs_complete_exact_export_zero_gt_zero_val25_tuning
+  D_and_E_gate_decision_audit_and_stop:
+    actions:
+      - evaluate_s25_round1_promotion_gate_to_s26_joint_e2e_and_multiseed
+      - export_report_bundle_under_reports_feasibility_s25_deim_vda_motip_e2e_20261208
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW, high_overlap_idsw, FPS, peak_vram_gib]
+  stage_b_detector_gate_val25:
+    target_deta_min: 80.5
+    hard_stop_deta_below: 79.5
+  stage_c_promotion_gate_to_s26_joint_e2e:
+    e2e_base_min_hota_val25: 65.0
+    e2e_our_minus_base_hota_min: 1.5
+    e2e_our_minus_base_assa_min: 2.0
+    per_sequence_wins_over_base_min: 17
+    deta_max_drop_vs_base: 0.5
+    high_overlap_idsw_reduction_vs_base_required: true
+    min_end_to_end_fps_gpu1: 15.0
+  strict_route_a_stop_or_pivot_rule: >
+    Route A has a strict 1-2 round boundary (S25 and at most one diagnosis-backed S25b).
+    If DEIM fails the Stage B DetA gate (<79.5) or E2E_OUR fails to show genuine AssA/HOTA
+    improvement over E2E_BASE after at most 1 follow-up revision, terminate Route A cleanly
+    and pivot to Route B (train40 YOLOX + shared-feature real-time B2).
+
+budgets:
+  wall_hours_target_max: 10.0
+  gpu_hours_target_max: 55.0
+  hard_stop_wall_hours: 14.0
+  hard_stop_gpu_hours: 80.0
+  extra_storage_gib_max: 40.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  test35_authorized: false
+  sportsmot_authorized: false
