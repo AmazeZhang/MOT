@@ -1831,3 +1831,17 @@ S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=
 
 [权威报告](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md)
 
+
+
+## 2026-12-09 · S28 本地复核归档与官方 `test35` 阶段性成果合并汇总
+
+- **S28 独立复核（`7840d26`）：** 本地脚本核对 `aggregate_metrics.csv` 与 `per_sequence_metrics.csv` 2 组 × 25 段全部 IDSW/FP/FN 零误差；物理 GPU `0/5` 零触碰（`4.019h / 15.229 GPUh / 0.325 GiB`）。Stage A 1-epoch 门全部通过（`CE 0.2147 / 0.1847`, `top-1 93.68% / 95.42%`, 留出尾帧 `matched_idf1_proxy 81.98 / 79.78`），但 24 轮后 `YOLOX_MOTIP_BASE_V2 = 58.969 HOTA`（`3,264 IDSW @ 16.95 FPS`）、`YOLOX_VDA_MOTIP_OUR_V2 = 56.106 HOTA`（`-2.862`, `4,104 IDSW @ 16.53 FPS`），确认 18.6M 解码器在冻结 `PAFPN` 特征上于 10 轮后达 `99.5%–100%` 训练过拟合，按协议正式关闭冻结 `PAFPN + MOTIP` 路线（`CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）。
+- **官方 `test35` 阶段成果正式汇总（[dancetrack_test35_codabench_20261209.md](milestones/dancetrack_test35_codabench_20261209.md)）：** 归档同冻结 `train40 YOLOX-X` 底座三方官方 CodaBench 盲测（`seed 73`）HOTA：**`B0_OCSORT_USEBYTE = 56.60` → `B1_PAFPN_RT = 60.00`（`+3.40`）→ `B2_PAFPN_RT = 61.80`（`+5.20` vs `B0`，`+1.80` vs 等参 `B1`）**，并与 S26–S28 四范式横评（`B0` / `B1` / `B2_VIT` / `MOTIP_V2` / `B2_PAFPN_RT`）统一入库；`DetA/AssA/MOTA/IDF1` 分项及 `s13/s37` 在线回执保持 `PENDING_USER_DETAILS` 标注。
+- **未执行 / 下一步：** 清理旧暂存 `stash@{0}` 并校验 `git diff --check`，不自动 commit/push；同步向用户提供面向 `70+` 高天花板路线（全联合端到端 `MOTIP`/`FDTA` vs `SAM2MOT` 掩码交互 vs `DINOv2/v3`+多线索 vs `DiT`/生成式）的调研与脑暴选型。
+
+
+## 2026-12-09 · 立项 S29（方向 A 过夜主战：全联合端到端 `MOTIP + VDA-Adapter` 冲击 `70+` 赛道）
+
+- **路线选型与立项（[S29 任务书](a2a/S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md) / [S29 协议](../manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 结合 2025–2026 `70+` SOTA 文献核查与 S28 冻结特征实证，用户决定趁夜间算力窗口率先推进方向 A（全联合端到端 `MOTIP`）。复用本机已验证的 `MOTIP@ffc0e905`、`s01-motip` 环境及官方 `train40`-only 权重 `r50_deformable_detr_motip_dancetrack.pth`（S16 实测 `val25 = 64.520 HOTA`，`63.7%` IDSW 为同帧高交叠竞争；零 `val25/test35` 重叠），将 `B2` 邻域条件空间可见性掩码封装为单次前向 DETR 多尺度编码器 `7×7×256` 零初始化残差适配器（`VDA-Adapter`，`<=3%` 新增参数，最后层 `out_proj` 零初始化，严禁对 2D 框坐标或 `trajectory_features` 乘标量 `quality`）。
+- **执行与预算边界：** 物理 GPU `1,2,3,4,6,7`（永久禁用 GPU0/5），6 卡 `bf16` 50-step 测速后按 `[4, 3, 2]` 阶梯锁定双臂总墙钟 `<= 11.0h / 66.0 GPUh`（硬上限 `14.0h / 84.0 GPUh`，新增磁盘 `<= 15.0 GiB`），顺序对等全联合微调 `E2E_MOTIP_BASE_FT` 与 `E2E_MOTIP_VDA_FT`（`seed 13`），在 `val25` 零调参双协议（主 `hungarian@0.30`、副 `object-max@0.20`）评测并与冻结 `E2E_MOTIP_OFFICIAL_ZERO_FT` 三方比对，严禁触碰 `test35` 与 `SportsMOT`。
+- **未执行 / 下一步：** 校验 S29 YAML 与全部本地归档文档后等待用户确认一并 `commit` 并 `push`，交由服务器过夜启动 S29。

@@ -1,14 +1,27 @@
 # Latest Experiment Handoff
 
+## 当前任务 · S29（方向 A 过夜主战：全联合端到端 `MOTIP + 零初始化解耦遮挡可见性适配器 VDA-Adapter`，`DESIGN_READY_NOT_RUN`）
+
+研究端已立项并冻结 **`s29_e2e_motip_vda_adapter_train40_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 11.0h / 66.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`，新增磁盘 `<= 15.0 GiB`），正式切入 **`70+` 端到端联合训练赛道**：
+1. **Stage A（复用锁、Step-0 逐位等价单测、6 卡 `bf16` 50-step 测速锁与零微调基线复核）：** 核验本机既有 `MOTIP@ffc0e905`、`s01-motip` 环境及官方 `train40`-only 权重 `r50_deformable_detr_motip_dancetrack.pth`（零 `val25/test35` 重叠）；实现从 Deformable-DETR 多尺度编码器特征图做单次前向 `7×7×256 MultiScaleRoIAlign` 的 **`VDA-Adapter`**（`<= 3%` 新增参数，最后层 `out_proj` 严格零初始化，仅向 `output_embeds` 注入可见外观残差、**零坐标/box 缩放**），通过 Step-0 逐位一致与全模块非零梯度门；6 卡 `bf16` 50-step 测速按 `[4, 3, 2]` 阶梯锁定双臂总时长 `<= 11.0h / 66.0 GPUh` 的最大轮数，并复核冻结 `E2E_MOTIP_OFFICIAL_ZERO_FT`（S16 `64.520 val25`）与 GPU 1 FPS；
+2. **Stage B（6 卡 `bf16` DDP 顺序双臂全联合端到端微调，`seed 13`）：** 同起点、同 `train40` 片段日程与步数顺序训练 `E2E_MOTIP_BASE_FT`（原生无改动对照）与 `E2E_MOTIP_VDA_FT`（叠加 `0.35 L_vis + 0.10 L_sep`），校验零非有限步与 CPU 逐位重载；
+3. **Stage C（`val25` 零调参双协议评测 + CLEAR 剖析 + GPU 1 真机测速）：** 固定末轮权重与上游阈值（主 `hungarian@0.30`、副 `object-max@0.20`）完成完整 `val25` 闭环、高交叠 IDSW 剖析、200 帧前缀一致与物理 GPU 1 `batch=1` 耗时分解；
+4. **Stage D/E 裁决停机：** 主门要求 `VDA_FT >= 65.5 HOTA`、相对 `BASE_FT >= +1.0 HOTA / +1.5 AssA`（`DetA` 降幅 `<= 0.3`）、相对 `OFFICIAL_ZERO_FT >= +0.8 HOTA`；本轮严禁触碰 `test35` 与 `SportsMOT`，导出至 `reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/` 后停在 Stage E（不自动 commit/push）。
+[S29 任务书](S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md) · [S29 协议](../../manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml)
+
+---
+
 <!-- S28_RUNTIME_HANDOFF -->
-## S28 运行交接（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
+## 前序阶段 · S28 冻结 `PAFPN + MOTIP v2` 复核（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
 
-S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=4`, `24` 轮，`seed 13`）全流程：**`YOLOX_VDA_MOTIP_OUR_V2` 取得 `56.106 HOTA / 39.546 AssA / 55.627 IDF1 / 89.168 MOTA / 4104 IDSW @ 16.53 FPS (0.825 GiB VRAM)`**，相对 `YOLOX_MOTIP_BASE_V2`（`58.969 HOTA / 43.318 AssA`）净胜 `-2.862 HOTA / -3.772 AssA`，晋级门 `NOT_MET -> CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`。 GPU `0/5` 零触碰，资源 `4.019h / 15.229 GPUh`。停止于 Stage E（未自动 commit/push），待研究端复核与独立审阅。
+S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=4`, `24` 轮，`seed 13`）全流程：Stage A 1-epoch 门全通过（`CE 0.2147 / 0.1847`, `top-1 93.68% / 95.42%`, 留出尾帧代理 `81.98 / 79.78`），24 轮后 **`YOLOX_MOTIP_BASE_V2` 取得 `58.969 HOTA / 43.318 AssA / 3,264 IDSW @ 16.95 FPS (0.824 GiB)`**，**`YOLOX_VDA_MOTIP_OUR_V2` 取得 `56.106 HOTA / 39.546 AssA / 4,104 IDSW @ 16.53 FPS (0.825 GiB)`**（`-2.862 HOTA / -3.772 AssA`，`7/0/18`）。研究端独立对账零误差并定位两臂 10 轮后即达 `99.5%–100%` 训练记忆过拟合，且 `OUR_V2` 质量缩放叠加于含 2D 坐标的特征并选出更松 `nb_th=0.55`，按协议正式关闭冻结 `PAFPN + MOTIP` 支线（`CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）。同时，S26–S28 在同冻结 `train40 YOLOX-X` 底座上确立了 `B2_PAFPN_RT`（`356K` 参数、`59.607 ± 0.583` `val25` / **`61.80` 官方 `test35`** / `19.40 FPS` / `0.755 GiB`）全面领先纯运动 `B0`、无掩码 `B1`、86M 外挂 `ViT-B/16` 与 18.6M 冻结 `MOTIP` 的四范式优势。GPU `0/5` 零触碰，资源 `4.019h / 15.229 GPUh / 0.325 GiB`。当前等待研究端选定下一阶段 `70+` 高天花板路线（S29 未启动）。
 
-[权威报告](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md)
+[S28 权威报告](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md) · [官方 test35 阶段成果](../milestones/dancetrack_test35_codabench_20261209.md)
 
 <!-- S27_RUNTIME_HANDOFF -->
-## 前序阶段 · S27 `PAFPN_RT` 3 种子确认与 `test35` 打包（`COMPLETED` · Part 1 `PASS` · 审计 `WARN` 暂定）
+## 前序阶段 · S27 `PAFPN_RT` 3 种子确认与官方 `test35` CodaBench 盲测（`COMPLETED` · Part 1 `PASS` · 审计 `WARN` 暂定）
+
+**2026-12-09 官方 `test35` 阶段成果（用户回报 CodaBench 线上 `seed 73` 盲测 HOTA）：** 同冻结 `train40 YOLOX-X` 底座下，**`B0_OCSORT_USEBYTE = 56.60` → `B1_PAFPN_RT_s73 = 60.00`（`+3.40`）→ `B2_PAFPN_RT_s73 = 61.80 HOTA`（`+5.20` vs `B0`、`+1.80` vs 等参 `B1`）**，详见 [官方 test35 阶段成果汇总](../milestones/dancetrack_test35_codabench_20261209.md)（分项 `DetA/AssA/MOTA/IDF1` 与 `s13/s37` 待补录）。
 
 Part 1 完成 8 组 `val25` 与 7 份官方 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_NOT_SUBMITTED`，无线上分数）：**`B2_PAFPN_RT` 三种子均值 `59.607 ± 0.583 HOTA / 44.345 ± 0.901 AssA`**，相对配对 `B1_PAFPN_RT`（`57.064 ± 0.115`）净胜 **`+2.544 HOTA / +3.587 AssA`**（`3/3` 正增量；剔除复用 `seed 13` 非严格代理标定差异后，`seed 37/73` 净胜 `+1.941 / +3.156 HOTA`），且超越零外观控制 `B0_KALMAN_MATCHED`（`54.270`）与 `B0_OCSORT_USEBYTE`（`54.547`），Part 1 确认门通过。逐视频三种子均值胜/平/负 `17/0/8`（最差 `dancetrack0014 -4.097`），高交叠 `IDSW` 较 `B1` 全降而总 `IDSW` 略高于原生 `B0`。Part 2（`MOTIP v2`）停于 100 步 CE 短测门（末 20 步 `3.975 / 3.973 >= 1.20`），未启动长训或评测（不构成对长训上限的否定）。工作区确定性审计为 **`WARN`**（`30/30` GPU 作业仅用 `1,2,3,4,6,7`，GPU `0/5` 零触碰，`1.487h / 5.296 GPUh`；`independent_reproduction: NOT_RUN`）。下一步由研究端复核报告并决定后续路线或上传 `test35` 包，未自动提交/推送。
 

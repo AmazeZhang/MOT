@@ -1,0 +1,233 @@
+protocol_id: s29_e2e_motip_vda_adapter_train40_20261209
+version: 1
+created_on: '2026-12-09'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209
+claim_level: JOINT_E2E_MOTIP_DECOUPLED_OCCLUSION_VDA_ADAPTER_ROUND1
+scheme: direction_a_joint_e2e_motip_vda_adapter_train40
+
+purpose: >
+  Launch Direction A (Joint End-to-End SOTA 70+ HOTA track) cleanly after S28 proved that
+  freezing a single-class detector backbone (YOLOX PAFPN) caps MOTIP IDDecoder at 58.969 HOTA
+  via 99.9% train40 memorization, while S27 Part 1 already confirmed our lightweight real-time
+  B2_PAFPN_RT track (val25 59.607 +- 0.583, official DanceTrack test35 61.80 HOTA @ 19.40 FPS).
+  In S29, we integrate our proven B2 Neighbor-Conditioned Spatial Visibility Mask directly into
+  the official end-to-end Deformable-DETR + MOTIP architecture (MCG-NJU/MOTIP@ffc0e905) via a
+  zero-initialized decoupled appearance residual adapter (VDA-Adapter) reading multi-scale DETR
+  encoder feature maps (7x7x256 RoIAlign, single-pass, zero ViT) WITHOUT touching or scaling
+  DETR's 2D box coordinates / spatial queries (explicitly eliminating S28's coordinate-scaling
+  failure mode). Both E2E_MOTIP_BASE_FT (unmodified MOTIP matched fine-tuning control) and
+  E2E_MOTIP_VDA_FT (MOTIP + VDA-Adapter + L_vis/L_sep) start from the exact same verified
+  official train40-only MOTIP checkpoint (val25 = 64.520 HOTA / 55.373 AssA / 69.754 IDF1 /
+  1,752 high-overlap IDSW; zero val25/test35 overlap), train jointly end-to-end on official
+  DanceTrack train40 with identical clips, bf16 precision, and optimizer steps, and are evaluated
+  zero-tuning on official DanceTrack val25 + physical GPU 1 batch=1 FPS/VRAM.
+
+predecessors:
+  s28_report: reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md
+  s28_decision: CLOSE_FROZEN_PAFPN_MOTIP_ROUTE
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_test35_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s16_b1_report: reports/feasibility/s16_motip_trainable_memory_and_dit_probe_20261201/README.md
+  s16_b1_official_val25_hungarian030_hota: 64.520341157913
+  s16_b1_official_val25_hungarian030_assa: 55.372500419617
+  s16_b1_official_val25_hungarian030_idf1: 69.753933841686
+  s16_b1_official_val25_hungarian030_idsw: 2752
+  s16_b1_official_val25_hungarian030_ho_idsw: 1752
+  s16_b1_official_val25_objmax020_hota: 64.485025405884
+
+upstream:
+  motip_repository: https://github.com/MCG-NJU/MOTIP
+  motip_commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  motip_local_checkout: /media/imc/data/mot-data/third_party/MOTIP
+  motip_env: /media/imc/data/mot-data/envs/s01-motip
+  upstream_config: /media/imc/data/mot-data/third_party/MOTIP/configs/r50_deformable_detr_motip_dancetrack.yaml
+  shared_init_checkpoint: /media/imc/data/mot-data/weights/motip/r50_deformable_detr_motip_dancetrack.pth
+  shared_init_provenance_disclosure: >
+    Official MCG-NJU/MOTIP v0.1 DanceTrack checkpoint trained upstream on official DanceTrack
+    train40 (+ CrowdHuman) with zero val25 or test35 frames per upstream release documentation
+    (lacks cryptographic upstream dataset attestation, disclosed transparently as in S16).
+    Both E2E_MOTIP_BASE_FT and E2E_MOTIP_VDA_FT start identically from this checkpoint and are
+    compared against both frozen zero-FT official MOTIP (64.520 val25) and each other.
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_split: official_train
+  train_sequences: 40
+  train_frames: 41796
+  eval_split: official_val
+  eval_sequences: 25
+  eval_frames: 25508
+  zero_val25_training_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_forbidden_in_s29: true
+  sportsmot_forbidden_in_s29: true
+  val25_prior_exposure_disclosure: >
+    DanceTrack val25 was evaluated in G1, S16 B1, S23-S28; in S29 it is used strictly for
+    zero-tuning read-only evaluation of fixed final checkpoints under frozen upstream inference
+    thresholds (object-max@0.20 and hungarian@0.30).
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  world_size: 6
+  eval_physical_gpu: 1
+  execution_topology: >
+    Sequential 6-GPU synchronized DDP (bf16 autocast) for E2E_MOTIP_BASE_FT then E2E_MOTIP_VDA_FT
+    using physical GPUs 1,2,3,4,6,7 (never GPU 0 or 5), followed by physical GPU 1 val25 TrackEval,
+    CLEAR high-overlap/after-gap breakdown, 200-frame physical truncation prefix verification, and
+    true online batch=1 FPS & peak VRAM profiling.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+model_and_training_policy:
+  seed: 13
+  precision: bf16_autocast
+  conditions:
+    E2E_MOTIP_OFFICIAL_ZERO_FT:
+      role: frozen_official_baseline_reference
+      steps: 0
+      description: >
+        Unmodified official r50_deformable_detr_motip_dancetrack.pth evaluated on val25 under both
+        object-max@0.20 and hungarian@0.30 (verifies exact consistency with S16 B1 64.485 / 64.520
+        plus fresh GPU 1 batch=1 FPS/VRAM profiling).
+    E2E_MOTIP_BASE_FT:
+      role: matched_joint_e2e_finetuning_control
+      description: >
+        Unmodified upstream MOTIP@ffc0e905 initialized from r50_deformable_detr_motip_dancetrack.pth
+        and fine-tuned jointly end-to-end on official DanceTrack train40 with exact same bf16, clip
+        sampling, optimizer steps, and LR schedule as E2E_MOTIP_VDA_FT.
+    E2E_MOTIP_VDA_FT:
+      role: proposed_joint_e2e_decoupled_occlusion_vda_adapter
+      description: >
+        Identical upstream MOTIP@ffc0e905 initialization and joint end-to-end training schedule plus
+        our zero-initialized single-pass VDA-Adapter on Deformable-DETR multi-scale encoder feature
+        maps (7x7x256 MultiScaleRoIAlign -> neighbor-conditioned cross-attention with K=3 overlapping
+        neighbors -> 7x7 spatial visibility mask -> masked pooling -> LayerNorm + MLP + zero-init
+        out_proj -> additive residual to DETR object output_embeds ONLY, zero modification or
+        scaling of 2D box coordinates / reference points). Supervised end-to-end by native MOTIP
+        losses + 0.35 * L_vis (front-occludes-back visibility BCE + cut-paste strip occlusion) +
+        0.10 * L_sep (cosine separation on IoU >= 0.30 distinct GT pairs).
+  vda_adapter_design_invariants:
+    - zero_init_identity_at_step0: >
+        Final projection linear layer (out_proj.weight and out_proj.bias) initialized strictly to 0
+        so at Step 0, E2E_MOTIP_VDA_FT produces bit-for-bit identical output_embeds, ID logits, and
+        val25 predictions to E2E_MOTIP_BASE_FT (verified by Stage A unit test).
+    - zero_coordinate_distortion: >
+        NEVER multiply trajectory_features, unknown_features, or trajectory_boxes by scalar quality.
+        VDA-Adapter injects ONLY an additive visible-appearance residual into object embeddings while
+        leaving DETR's predicted boxes and reference points 100% untouched.
+    - single_pass_no_external_vit: >
+        RoIAlign reads directly from Deformable-DETR's multi-scale encoder feature maps already
+        computed in the forward pass; zero per-box crop, zero external ViT/ReID backbone.
+    - parameter_capacity_cap: >
+        Added trainable parameters of VDA-Adapter must stay <= 3.0% of total MOTIP parameters
+        (target ~0.4-0.7M out of ~41.8M = ~1.0-1.7%).
+    - end_to_end_gradient_flow: >
+        Verify nonzero finite gradients simultaneously in VDA-Adapter (context, visibility, out_proj),
+        Deformable-DETR backbone/encoder/decoder, TrajectoryModeling, and IDDecoder.
+  joint_schedule_and_overnight_ladder:
+    train_clip_length: upstream_default_30_or_20_verified_in_stage_a
+    detr_num_train_frames: upstream_default_4
+    clip_anchor_stride: 4
+    optimizer: AdamW
+    weight_decay: 0.0005
+    grad_clip_norm: 0.1
+    lr_groups:
+      pretrained_backbone_lr: 1.0e-5
+      pretrained_detr_and_id_decoder_lr: 3.0e-5
+      new_vda_adapter_lr: 2.0e-4
+    lr_schedule: 5pct_linear_warmup_then_cosine_decay_to_0p1x
+    candidate_epoch_ladder_descending: [4, 3, 2]
+    selection_rule: >
+      In Stage A, run a 50-step 6-GPU bf16 timing & finiteness smoke for BOTH arms on train40
+      (clip_anchor_stride=4). Pick the largest epoch count from [4, 3, 2] whose projected total
+      2-arm training + val25 eval wall time <= 11.0 hours AND GPU hours <= 66.0 GPUh. Lock the
+      resolved epochs, exact steps/arm, global clip exposures, and LR schedule in runtime_lock.json
+      before starting Stage B.
+    checkpoint_rule: exact_final_epoch_checkpoint_only_no_val25_checkpoint_selection
+  inference_policy:
+    zero_val25_tuning: true
+    fixed_protocols:
+      primary: {assignment_protocol: hungarian, id_thresh: 0.30, det_thresh: 0.50, newborn_thresh: 0.50}
+      secondary_upstream_default: {assignment_protocol: object-max, id_thresh: 0.20, det_thresh: 0.50, newborn_thresh: 0.50}
+    causal_prefix_check: >
+      Verify 1..200 physical truncation byte-prefix equivalence on dancetrack0004 (sorted(val25)[0])
+      with zero GT access for E2E_MOTIP_OFFICIAL_ZERO_FT, E2E_MOTIP_BASE_FT, and E2E_MOTIP_VDA_FT.
+    efficiency_profiling: >
+      Measure true online batch=1 latency (ms/frame), FPS, and peak CUDA VRAM (GiB) on physical
+      GPU 1 over dancetrack0004 (excluding warmup frames 1..20) for all 3 conditions, breaking down
+      DETR forward vs VDA RoIAlign/Adapter vs TrajectoryModeling+IDDecoder time.
+
+stages:
+  A_preflight_zero_init_and_6gpu_timing_lock:
+    actions:
+      - verify_gpu_safety_1_2_3_4_6_7_excluding_0_and_5_and_free_disk_ge_50gb
+      - verify_motip_commit_env_official_ckpt_sha256_and_train40_val25_disjoint
+      - implement_s29_vda_adapter_and_verify_step0_bit_identity_param_cap_le_3pct_and_all_module_grads
+      - run_6gpu_50step_bf16_smoke_for_both_arms_and_lock_epoch_ladder_within_11h_66GPUh
+      - evaluate_E2E_MOTIP_OFFICIAL_ZERO_FT_val25_and_gpu1_fps_confirming_s16_baseline_alignment
+    gate: zero_gpu_errors_step0_exact_match_finite_grads_within_budget
+  B_joint_e2e_6gpu_ddp_training_both_arms:
+    actions:
+      - train_E2E_MOTIP_BASE_FT_on_6gpus_train40_bf16_locked_epochs_seed13
+      - train_E2E_MOTIP_VDA_FT_on_6gpus_train40_bf16_locked_epochs_seed13
+      - verify_exact_cpu_checkpoint_reload_and_zero_nonfinite_steps_for_both_arms
+    gate: both_arms_complete_exact_steps_exact_reload_zero_nonfinite
+  C_val25_eval_clear_and_gpu1_profiling:
+    actions:
+      - evaluate_E2E_MOTIP_BASE_FT_and_E2E_MOTIP_VDA_FT_on_val25_both_hungarian030_and_objmax020
+      - run_CLEAR_high_overlap_and_after_gap_IDSW_breakdown_and_200f_prefix_check
+      - profile_end_to_end_batch1_FPS_ms_and_peak_VRAM_on_physical_gpu_1
+    gate: 25_of_25_val_seqs_complete_exact_export_zero_val25_tuning
+  D_and_E_decision_audit_and_stop:
+    actions:
+      - evaluate_s29_promotion_gate_for_s30_multiseed_and_test35_70plus_submission
+      - export_report_bundle_under_reports_feasibility_s29_e2e_motip_vda_adapter_train40_20261209
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW, high_overlap_idsw, after_gap_idsw, FPS, ms_per_frame, peak_vram_gib]
+  primary_inference_protocol: hungarian_030
+  promotion_gate_to_s30_multiseed_and_test35:
+    vda_ft_min_val25_hota: 65.5
+    vda_minus_base_ft_hota_min: 1.0
+    vda_minus_base_ft_assa_min: 1.5
+    vda_minus_official_zero_ft_hota_min: 0.8
+    deta_regression_max_vs_base_ft: -0.3
+  strict_stop_rule: >
+    S29 runs ONE clean joint end-to-end round (seed 13, val25 only). If E2E_MOTIP_VDA_FT passes
+    the promotion gate over BOTH frozen official MOTIP and matched E2E_MOTIP_BASE_FT, advance to
+    S30 (3 seeds + official DanceTrack test35 CodaBench submission targeting 70+ HOTA + SportsMOT).
+    Otherwise stop cleanly at Stage E and preserve all curves and CLEAR breakdowns without micro-tuning.
+
+budgets:
+  wall_hours_target_max: 11.0
+  gpu_hours_target_max: 66.0
+  hard_stop_wall_hours: 14.0
+  hard_stop_gpu_hours: 84.0
+  extra_storage_gib_max: 15.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  test35_authorized: false
+  sportsmot_authorized: false
