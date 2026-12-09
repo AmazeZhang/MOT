@@ -1,6 +1,6 @@
 # S27（零检测重训：实时共享特征 `PAFPN_RT` 多种子封板 + `test35` 提交包 + `YOLOX-VDA-MOTIP v2` 修复探针）：多卡任务书
 
-> 当前状态：**`DESIGN_READY_NOT_RUN`**（待用户确认并推送后，由服务器按 Stage A→E 自主推进并停在 Stage E）。
+> 当前状态为 **`COMPLETED`**。Part 1 完成并导出（`B2_PAFPN_RT` 三种子均值 `59.607 HOTA`，对 `B1` `+2.544 HOTA / +3.587 AssA`）；Part 2 未过 Stage A CE 门，按协议未长训。工作区审计（`WARN`）与结论边界已补齐。[当前交接](LATEST.md) · [实验审计](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/CLAIMS_FROM_RESULTS.md)
 > 冻结协议：[s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml](../../manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml)。
 > 前置依据：[S26 权威报告](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [S24 报告](../../reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。
@@ -10,7 +10,7 @@
 
 ## 1. 科研命题与 S26 → S27 的双线收口逻辑
 
-- **Task ID / 版本 / 日期：** `S27`（`s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209`） / v1 / 2026-12-09。
+- **Task ID / 版本 / 日期：** `S27`（`s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209`） / v2 / 2026-12-09。
 - **零检测重训底座复用：** 完整复用 S26 已通过硬门验证的 `train40 YOLOX-X 800×1440` 检测权重（`val25 DetA = 82.595 @ 0.45`，GPU 1 `22.51 FPS`）及已落盘的 `train40 / val25` 单次前向 `PAFPN 7×7×256` 特征缓存（严禁重训检测器，严禁改写任何 S26 原始文件）。
 - **为什么在 S27 同步推进两部分工作：**
   1. **Part 1 — 实时共享特征 `B2_PAFPN_RT` 3 种子确认与官方 `test35` 打包（论文主表封板）：**
@@ -48,7 +48,7 @@
    - `B2_PAFPN_RT`（`13[复用], 37, 73` 3 种子均值 ± 标准差）
 
 ### 2.3 Stage C（Part 1）：官方 `DanceTrack test35` 提交包生成与核验
-1. 用冻结的 S26 `train40 YOLOX-X 800×1440` 在 `test35`（35 段 / 38,448 帧，严格 `gt_read=False`）运行单次前向检测与 `PAFPN 7×7×256` RoIAlign（允许逐序列在线流式推理，或临时写缓存并在 7 份 ZIP 全验通过后即刻回收临时 `roi.bin`，确保新增数据盘 `<= 25 GiB`）。
+1. 用冻结的 S26 `train40 YOLOX-X 800×1440` 在 `test35`（35 段 / 38,551 帧，严格 `gt_read=False`）运行单次前向检测与 `PAFPN 7×7×256` RoIAlign（允许逐序列在线流式推理，或临时写缓存并在 7 份 ZIP 全验通过后即刻回收临时 `roi.bin`，确保新增数据盘 `<= 25 GiB`）。
 2. 在 `/media/imc/data/mot-data/submissions/s27/` 生成并全量核验 **7 份官方 CodaBench `.zip` 提交包** + `SHA256SUMS.txt`：
    - `B0_OCSORT_USEBYTE.zip`
    - `B1_PAFPN_RT_s13.zip` / `B1_PAFPN_RT_s37.zip` / `B1_PAFPN_RT_s73.zip`
@@ -66,3 +66,19 @@
 - 导出完整报告包至 `reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/`（含 `test35_submissions.json`、`efficiency_frontier.csv` 等全套文件），更新 `reports/README.md`、`docs/progress_log.md`、`docs/a2a/LATEST.md`，**停在 Stage E，不自动 commit/push**。
 
 - **资源上限：** 物理 GPU `1,2,3,4,6,7`（永久禁用 0 与 5）；目标 `<= 7.0h` 墙钟 / `<= 35.0 GPUh`（硬上限 `10.0h / 55.0 GPUh`）；新增数据盘 `<= 25.0 GiB` 且任何时刻保留 `>= 50.0 GiB` 空闲；兼容修复上限 `2` 次。
+
+## 服务器执行前准备（2026-12-09）
+
+- CPU 复用核验记录在忽略目录 `local/s27/preparation_v2.json`，命令为 `CUDA_VISIBLE_DEVICES='' PYTHONPATH=scripts /home/imc/anaconda3/envs/mot-det/bin/python scripts/s27_prepare.py --output local/s27/preparation_v2.json`。每次复核须使用新的输出文件名。[核验实现](../../scripts/s27_prepare.py)
+- S26 协议指定的检测门、运行锁、Stage C 评分包哈希一致。检测器末轮权重和投影哈希一致。65 段 PAFPN 缓存全部核对文件哈希、字节大小、帧偏移、GT 与 seqinfo，覆盖 train40 的 41,796 帧、352,307 个框和 val25 的 25,508 帧、233,444 个框。640 帧标定留出与 S26 一致。
+- seed13 的 B1/B2 权重与训练、标定收据交叉一致，复用三组逐段轨迹与哈希锚定评分包一致，原始效率记录与 Git 前沿表一致。S26 旧工件索引没有收齐缓存、关联权重和效率原始文件，已记录其当前哈希及交叉来源。该核验为归档一致性检查。
+- 六张允许卡的 UUID、PCI 和当前占用采样通过，正式启动每个 GPU 尝试前仍须重新检查。机器详情留在 `local/`。本次准备只读 S26 资产。
+- 用户于 2026-12-09 明确授权按官方帧数执行并注明。协议 v2 将 test35 从 38,448 修订为 38,551 帧，序列仍为同一 35 段。原始协议保存在 S27 数据盘目录的 protocol_v1_original.yaml，修订发生于任何 S27 CUDA 结果产生前。
+- 后续实现顺序为冻结可复用输入与各 seed 独立运行路径、完成 MOTIP v2 的坐标编码与多帧接口、运行身份 CE/梯度/等参/前缀工程门，再补训四组 PAFPN_RT 并评测。按协议 `strict_stop_rule`，MOTIP v2 冒烟失败仅关闭 Part 2，Part 1 保持完整确认范围。准备阶段没有生成研究指标，实际命令与预算投影须在 GPU 启动前补齐到运行锁。
+
+## 服务器运行记录（2026-12-09）
+
+- 协议v2事前修订test35帧数为38,551，完整35段不变。原文存于S27运行目录。
+- Stage A两臂参数18,628,672/18,909,569（差1.508%），130个共享状态张量逐位一致。各100步损失与梯度有限、关键模块非零，val0004的220帧与物理截断200帧逐字节前缀一致。末20步CE为3.974651038646698/3.973357915878296，未低于1.20，不启动Stage D长训。
+- Stage B精确继承S26训练架构与6轮/40,710步/122,130样本暴露。按S27的明确STRICT_HIGH_EMIT要求，新seed标定代理亦严格发射；S26 seed13历史标定代理非严格发射，原结果不变，终态汇总须标注可比性限制。该实施解释在新标定或val25结果产生前保存于part1_calibration_resolution_lock.json。
+- CPU已检查物理截断特征切片、MOT十列格式和官方test35帧清单。训练、标定、评测与导出状态读取数据盘status.json和guards/；不得重复启动正在运行的条件。科学结果尚未产生。

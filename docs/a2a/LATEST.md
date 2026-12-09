@@ -1,16 +1,11 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S27（零检测重训：实时共享特征 `PAFPN_RT` 3 种子封板 + `test35` 提交包 + `YOLOX-VDA-MOTIP v2` 修复探针，`DESIGN_READY_NOT_RUN`）
+<!-- S27_RUNTIME_HANDOFF -->
+## S27 运行交接（2026-12-09 · `COMPLETED` · 语义审阅 `WARN` 暂定）
 
-研究端已复核 S26（`e659edd`）并冻结下发 **`s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 7.0h / 35.0 GPUh`、硬上限 `10.0h / 55.0 GPUh`，新增磁盘 `<= 25.0 GiB`），**完全复用 S26 冻结 `train40 YOLOX-X 800×1440` 底座（`DetA = 82.595 @ 0.45`，零检测重训）与 `PAFPN 7×7×256` 缓存**：
-1. **Stage A（复用锁与 `MOTIP v2` 收敛冒烟门）：** 校验 S26 权重/缓存/s13 校验和；对等修复 `YOLOX_MOTIP_BASE_V2` 与 `YOLOX_VDA_MOTIP_OUR_V2` 的三大接口缺陷（归一化 2D 框坐标编码 `[cx/W, cy/H, w/W, h/H]`、上游 `TrajectoryModeling + IDDecoder` 完整 `(B, G, T, N, C)` 多帧接口、连续多帧片段监督），强制过 `<= ±5%` 等参、200 帧前缀一致与 `100-step` 身份交叉熵 `< 1.20` 硬门；
-2. **Stage B（Part 1：`PAFPN_RT` 3 种子确认，`val25`）：** 核验复用 S26 `seed 13`（`B2_PAFPN_RT 59.473` / `B1_PAFPN_RT 56.937` / `B0 54.547`），并行补训并标定 `seed 37` 与 `seed 73`（严格在 `train40[::8]` 640 留出尾帧、`STRICT_HIGH_EMIT`），补同管道纯运动对照 `B0_KALMAN_MATCHED`（含 GPU 1 测速）；
-3. **Stage C（Part 1：官方 `DanceTrack test35` 提交包）：** 在 `test35`（35 段 / 38,448 帧，零 GT）生成并全量核验 **7 份 CodaBench ZIP**（`B0_OCSORT_USEBYTE` + `B1/B2_PAFPN_RT` 各 3 种子，`READY_NOT_SUBMITTED`），按需回收临时 `test35` `roi.bin`；
-4. **Stage D（Part 2：`YOLOX-VDA-MOTIP v2` 受控修复探针，`seed 13`）：** 2×3 卡 DDP 训练并标定修复版 `BASE_V2` vs `OUR_V2`，评测完整 `val25` 与物理 GPU 1 `batch=1` 端到端 FPS/显存（仅跑 1 轮，严禁私自微调）；
-5. **Stage E 裁决停机：** 导出至 `reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/`，更新索引与日志，严禁触碰 `SportsMOT`，停在 Stage E（不自动 commit/push）。
-[S27 任务书](S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md) · [S27 协议](../../manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml)
+Part 1 完成 8 组 `val25` 与 7 份官方 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_NOT_SUBMITTED`，无线上分数）：**`B2_PAFPN_RT` 三种子均值 `59.607 ± 0.583 HOTA / 44.345 ± 0.901 AssA`**，相对配对 `B1_PAFPN_RT`（`57.064 ± 0.115`）净胜 **`+2.544 HOTA / +3.587 AssA`**（`3/3` 正增量；剔除复用 `seed 13` 非严格代理标定差异后，`seed 37/73` 净胜 `+1.941 / +3.156 HOTA`），且超越零外观控制 `B0_KALMAN_MATCHED`（`54.270`）与 `B0_OCSORT_USEBYTE`（`54.547`），Part 1 确认门通过。逐视频三种子均值胜/平/负 `17/0/8`（最差 `dancetrack0014 -4.097`），高交叠 `IDSW` 较 `B1` 全降而总 `IDSW` 略高于原生 `B0`。Part 2（`MOTIP v2`）停于 100 步 CE 短测门（末 20 步 `3.975 / 3.973 >= 1.20`），未启动长训或评测（不构成对长训上限的否定）。工作区确定性审计为 **`WARN`**（`30/30` GPU 作业仅用 `1,2,3,4,6,7`，GPU `0/5` 零触碰，`1.487h / 5.296 GPUh`；`independent_reproduction: NOT_RUN`）。下一步由研究端复核报告并决定后续路线或上传 `test35` 包，未自动提交/推送。
 
----
+[权威报告](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md) · [实验审计](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/CLAIMS_FROM_RESULTS.md)
 
 <!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
 ## 前序阶段 · S26 满血 `train40 YOLOX-X` + 实时共享 `B2` + `YOLOX-VDA-MOTIP`（`COMPLETED_PROMOTION_GATE_NOT_MET`）

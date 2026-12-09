@@ -1,0 +1,89 @@
+{
+  "status": "PART2_SANITY_GATE_NOT_MET",
+  "stage_d_authorized": false,
+  "part1_continues": true,
+  "arms": {
+    "YOLOX_MOTIP_BASE_V2": {
+      "status": "COMPLETED",
+      "steps": 100,
+      "clips_per_epoch": 1262,
+      "epochs": 1,
+      "sampled_clip_frames": 18,
+      "identity_targets": 16011,
+      "identity_last20_mean": 3.974651038646698,
+      "identity_first20_mean": 4.918643069267273,
+      "gradients": {
+        "box_encoder": 4983.418071654625,
+        "roi_projection": 9460.73788702488,
+        "trajectory_modeling": 33684.35469947755,
+        "id_decoder": 577295.1604193498
+      },
+      "checkpoint": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/v2_smoke/YOLOX_MOTIP_BASE_V2/final.pt",
+      "checkpoint_sha256": "d8c7c62e95bba44a5f9486751965812b2a85d0559fbd11dea6058440dcc087cb",
+      "seconds": 9.960738175082952,
+      "smoke": true,
+      "gate_passed": false
+    },
+    "YOLOX_VDA_MOTIP_OUR_V2": {
+      "status": "COMPLETED",
+      "steps": 100,
+      "clips_per_epoch": 1262,
+      "epochs": 1,
+      "sampled_clip_frames": 18,
+      "identity_targets": 16011,
+      "identity_last20_mean": 3.973357915878296,
+      "identity_first20_mean": 4.981716322898865,
+      "gradients": {
+        "box_encoder": 4771.932395398617,
+        "roi_projection": 15473.635210737586,
+        "trajectory_modeling": 32532.938750904053,
+        "id_decoder": 604361.1733897696,
+        "context": 13694.940037563443,
+        "visible": 487.5883488220279
+      },
+      "checkpoint": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/v2_smoke/YOLOX_VDA_MOTIP_OUR_V2/final.pt",
+      "checkpoint_sha256": "8ac61b7a63ba097890015b31d302fdf3a96c3b1c21536353069ba28bc8b4ecf4",
+      "seconds": 18.323958781082183,
+      "smoke": true,
+      "gate_passed": false
+    }
+  },
+  "choices": {
+    "identity_smoke_gate": "100 steps; last20 arithmetic-mean CE < 1.20 and < first20 mean in BOTH arms",
+    "clips": {
+      "length": 18,
+      "strides": [
+        1,
+        2
+      ],
+      "anchor_stride": 32,
+      "history_dropout": 0.1,
+      "slot_permutation": true
+    },
+    "part2_epochs": 16,
+    "part2_lr": 0.0003,
+    "part2_loss": {
+      "identity": 1.0,
+      "visibility": 0.35,
+      "separation": 0.1
+    },
+    "part2_steps_per_rank": 6736,
+    "part2_trainable_params": {
+      "YOLOX_MOTIP_BASE_V2": 18628672,
+      "YOLOX_VDA_MOTIP_OUR_V2": 18909569
+    },
+    "common_tensors": 130,
+    "shared_initialization_identical": true,
+    "parameter_difference_fraction": 0.015078745280393577,
+    "part1_recipe": "exact S26 6 epochs, batch3, 40710 steps, 122130 examples/arm, fixed final checkpoint",
+    "part1_strict_high_emit": true,
+    "matched_motion_policy": [
+      0.0,
+      0.35,
+      0.3
+    ],
+    "part1_budget_projection_gpu_hours": 3.6666666666666665,
+    "scientific_results_seen": "S26 only; no S27 CUDA results"
+  },
+  "at": "2026-12-09T11:39:59.801237+08:00"
+}

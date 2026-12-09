@@ -1,0 +1,280 @@
+protocol_id: s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209
+version: 2
+created_on: '2026-12-09'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209
+claim_level: REALTIME_SHARED_PAFPN_3SEED_CONFIRMATION_TEST35_AND_MOTIP_V2_REPAIR_PROBE
+scheme: s26_frozen_train40_yolox_pafpn_rt_3seed_test35_plus_motip_v2
+
+purpose: >
+  Reuse the verified frozen S26 Stage B train40 YOLOX-X 800x1440 foundation (val25 static DetA
+  82.595 @ 0.45, 22.51 FPS on GPU 1) and its pre-extracted train40/val25 single-pass PAFPN
+  7x7x256 RoI caches with ZERO detector retraining to execute two tightly scoped thesis deliverables
+  in one clean round:
+  (1) Part 1 — Real-Time Single-Pass Shared-Feature Confirmation & Official test35 Packaging:
+      In S26 (seed 13), B2_PAFPN_RT (59.473 HOTA, 44.037 AssA, 59.268 IDF1, 89.773 MOTA, 2,072 IDSW,
+      1,384 high-overlap IDSW, 19.40 FPS, 0.755 GiB VRAM, 356K trainable params) Pareto-dominated
+      heavy ViT-B/16 B2_VIT_T40 (59.371 HOTA, 16.62 FPS, 1.064 GiB) while beating B1_PAFPN_RT by
+      +2.535 HOTA / +3.556 AssA / -186 HO_IDSW and B0_OCSORT_USEBYTE by +4.926 HOTA / +6.371 AssA
+      with nearly zero IDSW penalty (+4 total, +5 high-overlap). S27 locks and reuses S26 seed 13,
+      trains seeds 37 and 73 for B1_PAFPN_RT and B2_PAFPN_RT plus matched motion control
+      B0_KALMAN_MATCHED on val25, and exports 7 verified official DanceTrack test35 CodaBench ZIP
+      bundles (B0_OCSORT_USEBYTE + 3 seeds each of B1_PAFPN_RT and B2_PAFPN_RT).
+  (2) Part 2 — End-to-End YOLOX-VDA-MOTIP v2 Controlled Repair Probe (seed 13):
+      S26 Track 2 collapsed to 13.977/15.253 HOTA (201,137 IDSW, CE stuck at ~2.02) due to three
+      identified interface bugs in s25_association.py / s26_trackers.py: (a) zero normalized 2D box
+      position encoding [cx/W, cy/H, w/W, h/H] fed to IDDecoder, (b) flattened T=1 memory layout
+      without upstream TrajectoryModeling, and (c) sparse 4-frame single-step supervision instead of
+      contiguous multi-frame clip supervision. S27 fixes all three identically for both
+      YOLOX_MOTIP_BASE_V2 and YOLOX_VDA_MOTIP_OUR_V2 on the exact same frozen S26 PAFPN features,
+      testing in one controlled seed 13 round whether end-to-end MOTIP + VDA reaches >= 64.0 HOTA
+      at >= 15.0 FPS on physical GPU 1.
+
+predecessors:
+  s26_report: reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  s26_detector_deta_val25: 82.59491967527491
+  s26_detector_gate_sha256: 0e4bcd45f618991c3c732a779329b6784c380aabf751219b8958b25f0c5d0565
+  s26_runtime_lock_sha256: 74632962e0fe9af36d7b9330e533fe48d8ec61810160bca33b7cab5eeb3cb4fe
+  s26_stage_c_bundle_sha256: a68dd7e38898b9230f43670a746fba803c9cb9e8198a212c52bc06b80140bdef
+  s26_val25_b0_hota: 54.546791315078735
+  s26_val25_b1_pafpn_s13_hota: 56.937432289123535
+  s26_val25_b2_pafpn_s13_hota: 59.47253108024597
+  s26_val25_b2_vit_s13_hota: 59.37082767486572
+  s24_report: reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md
+  s24_val25_b2_3seed_mean_hota: 58.3743155002594
+
+upstream:
+  detector_code_repo: https://github.com/noahcao/OC_SORT
+  detector_local_checkout: /media/imc/data/mot-data/third_party/OC_SORT
+  motip_local_checkout: /media/imc/data/mot-data/third_party/MOTIP
+  detector_retraining_forbidden: true
+  frozen_detector_source: >
+    Exact Stage B final checkpoint and train40/val25 PAFPN 7x7x256 feature caches produced by S26
+    under /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209 (trained from
+    MOT17+CrowdHuman bytetrack_x_mot17.pth.tar strictly on DanceTrack train40; 0 val25/test35 frames).
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_split: official_train
+  train_sequences: 40
+  train_frames: 41796
+  calibration_holdout: >
+    Exact S26 holdout: every 8th sorted train40 sequence (5 sequences, last 128 frames each = 640
+    frames) excluded from all Stage B/D association and MOTIP v2 fitting and used strictly for
+    inference threshold calibration.
+  eval_split: official_val
+  eval_sequences: 25
+  eval_frames: 25508
+  test_split: official_test
+  test_sequences: 35
+  test_frames: 38551
+  zero_val25_training_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_gt_read_forbidden: true
+  test35_authorized_for_part1_packaging_only: true
+  sportsmot_forbidden_in_s27: true
+  val25_prior_exposure_disclosure: >
+    DanceTrack val25 was evaluated in G1, S16, S23, S24, S25 Stage B, and S26; in S27 it is used
+    strictly for zero-tuning evaluation of Part 1 (3-seed PAFPN_RT confirmation + B0_KALMAN_MATCHED)
+    and Part 2 (seed 13 MOTIP v2 repair probe).
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    No detector training. Stage B trains 4 new models (B1_PAFPN_RT and B2_PAFPN_RT for seeds 37
+    and 73) concurrently on 4 allowed GPUs, calibrates on train40 suffixes, and evaluates val25 +
+    B0_KALMAN_MATCHED across 6 GPUs. Stage C extracts/streams frozen S26 YOLOX-X test35 single-pass
+    PAFPN detections across 6 GPUs and builds 7 verified CodaBench ZIP bundles. Stage D trains
+    YOLOX_MOTIP_BASE_V2 and YOLOX_VDA_MOTIP_OUR_V2 (seed 13) concurrently via 2x3-GPU DDP
+    (GPUs 1,2,3 vs 4,6,7), calibrates on train40 suffixes, evaluates val25, and profiles true
+    batch=1 online FPS/VRAM on physical GPU 1. Never touch GPU 0 or 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+model_and_training_policy:
+  detector_frozen: true
+  part1_pafpn_rt_multiseed:
+    seeds: [13, 37, 73]
+    seed13_policy: >
+      Reuse verified S26 seed 13 checkpoints, calibration summaries, val25 score bundles, and GPU 1
+      efficiency records for B0_OCSORT_USEBYTE, B1_PAFPN_RT, and B2_PAFPN_RT after SHA256 lock
+      verification; mark reused=True explicitly in aggregate_metrics.csv and run_manifest.json.
+    new_seeds: [37, 73]
+    architecture: exact_S26_TemporalAssociation_dim256_PAFPN_RT
+    epochs: 6
+    emission_policy: STRICT_HIGH_EMIT
+    controls:
+      - B0_OCSORT_USEBYTE (reused S26 native OC-SORT + ByteTrack on train40 YOLOX-X)
+      - B0_KALMAN_MATCHED (same PolicyTracker + STRICT_HIGH_EMIT pipeline with zero appearance weight)
+      - B1_PAFPN_RT (3 seeds: 13 [reused], 37, 73; whole-box PAFPN temporal association)
+      - B2_PAFPN_RT (3 seeds: 13 [reused], 37, 73; neighbor-conditioned spatial visibility mask + quality memory)
+    test35_submissions_dir: /media/imc/data/mot-data/submissions/s27
+    test35_bundles_expected: 7
+    test35_bundle_list:
+      - B0_OCSORT_USEBYTE
+      - B1_PAFPN_RT_s13
+      - B1_PAFPN_RT_s37
+      - B1_PAFPN_RT_s73
+      - B2_PAFPN_RT_s13
+      - B2_PAFPN_RT_s37
+      - B2_PAFPN_RT_s73
+    test35_storage_guard: >
+      To keep extra data-disk usage <= 25 GiB, Stage C may stream test35 PAFPN features online per
+      sequence or write bounded temporary test35 feature caches and retire temporary roi.bin files
+      immediately after all 7 test35 ZIP bundles pass full verification (preserving final ZIPs,
+      checksums, and manifests).
+  part2_yolox_vda_motip_v2:
+    seed: 13
+    arms:
+      YOLOX_MOTIP_BASE_V2: >
+        Single-pass frozen S26 PAFPN 7x7x256 RoI (uniform spatial pooling) + normalized 2D box
+        position encoding ([cx/W, cy/H, w/W, h/H] sinusoidal + MLP to 256-d) -> upstream MOTIP
+        TrajectoryModeling + 6-layer IDDecoder with exact (B, G, T, N, C) multi-frame layout.
+      YOLOX_VDA_MOTIP_OUR_V2: >
+        Identical normalized 2D box position encoding, upstream TrajectoryModeling, and 6-layer
+        IDDecoder, replacing uniform RoI pooling with B2 neighbor-conditioned spatial visibility
+        mask (+ L_vis / L_sep + cut-paste occlusion supervision) and quality-weighted trajectory
+        memory scaling.
+    required_fixes_over_s26_track2:
+      - fix1_normalized_2d_box_pe: >
+          Pass sequence (W, H) into encode(); normalize detection boxes to [cx/W, cy/H, w/W, h/H]
+          clamped to [0, 1]; encode via 2D sinusoidal positional embedding + 2-layer MLP (256-d)
+          and fuse with projected PAFPN appearance token identically in BASE_V2 and OUR_V2; pass
+          normalized trajectory_boxes and unknown_boxes into TrajectoryModeling / IDDecoder.
+      - fix2_exact_upstream_motip_layout: >
+          Load both upstream models/motip/trajectory_modeling.py and models/motip/id_decoder.py
+          without importing MOTIP CUDA DETR; construct exact (B, G, T, N, C) trajectory tensors
+          with per-frame slot padding masks (trajectory_masks: [B, G, T, N]), contiguous frame
+          indices (trajectory_times: 0..T-1, unknown_times: T), and upstream multi-step causal
+          or next-frame decoding.
+      - fix3_contiguous_multiframe_clip_training: >
+          Replace S26's sparse 4-frame (-8,-4,-2,-1) single-step objective with contiguous multi-frame
+          clips (L = 16..20 consecutive frames, sampling stride 1 or 2, with random history dropout /
+          ID slot permutation across SLOTS=50 and trajectory window up to 30 frames) supervising
+          multiple target frames per clip so IDDecoder learns smooth spatio-temporal identity propagation.
+      - fix4_online_rollout_and_calibration: >
+          Online inference maintains a sliding (T <= 30, N_active) trajectory buffer matching the
+          exact training tensor layout, runs upstream Hungarian assignment with id_thresh (and
+          optional newborn_thresh) calibrated strictly on the 640 train40[::8] held-out suffix frames
+          (zero val25 access).
+    capacity_matching_rule: >
+      YOLOX_MOTIP_BASE_V2 and YOLOX_VDA_MOTIP_OUR_V2 trainable parameter counts must match within
+      +-5% and share identical seed 13 initialization for all shared tensors, identical clip sampling,
+      and identical optimizer steps (recommended 16-24 epochs via 2x3-GPU DDP).
+    stage_a_motip_v2_sanity_gate: >
+      Before launching full Stage D training, run a 100-step sanity smoke on YOLOX_MOTIP_BASE_V2
+      and YOLOX_VDA_MOTIP_OUR_V2 confirming finite loss/grad, nonzero gradients across box_encoder,
+      roi_projection, trajectory_modeling, id_decoder (and VDA visibility/context in OUR_V2),
+      200-frame physical truncation prefix equivalence on dancetrack0004, AND identity CE loss
+      dropping cleanly below 1.20 (vs S26 stuck at 2.02).
+  causal_inference_requirement: >
+    Strictly online frame-by-frame 1..T rollout, zero GT access, zero future lookahead, with
+    1..200 physical truncation byte-prefix equivalence verified on dancetrack0004 (val25) for all
+    new arms/seeds and on sorted(test35)[0] for Stage C test35 bundles.
+  efficiency_profiling_requirement: >
+    Measure true end-to-end online batch=1 latency (ms/frame), FPS, and peak CUDA VRAM (GiB) on
+    physical GPU 1 over dancetrack0004 (excluding warmup frames 1..20) for B0_KALMAN_MATCHED,
+    YOLOX_MOTIP_BASE_V2, and YOLOX_VDA_MOTIP_OUR_V2, alongside S26 verified GPU 1 records for
+    B0_OCSORT_USEBYTE, B1_PAFPN_RT, and B2_PAFPN_RT.
+
+stages:
+  A_preflight_reuse_lock_and_motip_v2_smoke:
+    actions:
+      - verify_gpu_safety_1_2_3_4_6_7_excluding_0_and_5_and_free_disk_ge_50gb
+      - verify_s26_frozen_detector_and_pafpn_cache_and_s13_checkpoint_sha256s
+      - implement_s27_scripts_with_motip_v2_box_pe_and_upstream_trajectory_modeling_layout
+      - verify_motip_v2_param_match_within_5pct_grad_flow_prefix_equiv_and_100step_ce_below_1p20
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_s26_hashes_exact_motip_v2_smoke_ce_lt_1p20_prefix_identical
+  B_part1_pafpn_rt_3seed_confirmation_val25:
+    actions:
+      - train_B1_PAFPN_RT_and_B2_PAFPN_RT_seeds_37_and_73_on_train40_pafpn_cache_4gpu_parallel
+      - calibrate_seeds_37_and_73_strictly_on_640_train40_suffix_frames_STRICT_HIGH_EMIT
+      - evaluate_val25_TrackEval_CLEAR_and_prefix_for_B0_KALMAN_MATCHED_and_seeds_37_73_reconciling_s13
+      - profile_B0_KALMAN_MATCHED_on_physical_gpu_1
+    gate: 25_of_25_val_seqs_and_3_of_3_seeds_complete_zero_val25_tuning
+  C_part1_official_test35_packaging:
+    actions:
+      - run_frozen_s26_train40_yolox_on_test35_35seqs_38551frames_zero_gt
+      - generate_and_verify_7_codabench_zips_under_submissions_s27_plus_SHA256SUMS_and_prefix_check
+      - retire_temporary_test35_roi_caches_if_written_to_keep_disk_within_budget
+    gate: 7_of_7_zips_35_of_35_files_valid_monotonic_finite_prefix_identical_zero_gt
+  D_part2_motip_v2_controlled_probe_val25:
+    actions:
+      - train_YOLOX_MOTIP_BASE_V2_and_YOLOX_VDA_MOTIP_OUR_V2_seed13_2x3gpu_ddp_on_train40_pafpn_cache
+      - calibrate_both_strictly_on_640_train40_suffix_frames_checking_proxy_idf1_ge_50
+      - evaluate_val25_TrackEval_CLEAR_and_prefix_for_both_motip_v2_arms
+      - profile_both_motip_v2_arms_end_to_end_batch1_on_physical_gpu_1
+    gate: 25_of_25_val_seqs_complete_zero_val25_tuning_gpu1_fps_profiled
+  E_unified_decision_audit_and_stop:
+    actions:
+      - evaluate_part1_3seed_confirmation_and_part2_motip_v2_promotion_gates
+      - export_report_bundle_under_reports_feasibility_s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW, high_overlap_idsw, FPS, ms_per_frame, peak_vram_gib]
+  part1_pafpn_rt_3seed_confirmation_gate_val25:
+    b2_minus_b1_mean_hota_min: 1.5
+    b2_minus_b1_mean_assa_min: 2.0
+    positive_seeds_required: 3
+    b2_mean_hota_target: 59.5
+    min_end_to_end_fps_gpu1: 15.0
+    test35_zips_verified: 7
+  part2_motip_v2_promotion_gate_to_s28_multiseed:
+    sanity_suffix_proxy_idf1_min: 50.0
+    our_v2_min_hota: 64.0
+    our_minus_base_hota_min: 1.5
+    our_minus_base_assa_min: 2.0
+    min_end_to_end_fps_gpu1: 15.0
+  strict_stop_rule: >
+    Part 1 finishes the thesis-ready 3-seed real-time PAFPN_RT confirmation and official test35
+    packaging regardless of Part 2 outcome. Part 2 (MOTIP v2) gets exactly ONE clean repaired
+    round on seed 13; if it fails its sanity or promotion gate, stop cleanly without further
+    micro-tuning and report exact curves and failure attribution.
+
+budgets:
+  wall_hours_target_max: 7.0
+  gpu_hours_target_max: 35.0
+  hard_stop_wall_hours: 10.0
+  hard_stop_gpu_hours: 55.0
+  extra_storage_gib_max: 25.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: true
+  test35_authorized: true
+  sportsmot_authorized: false
+
+amendments:
+  - version: 2
+    date: 2026-12-09
+    authorized_by: user
+    reason: Follow the complete official 35 test sequences verified by seqinfo and JPEG inventories.
+    previous_test_frames: 38448
+    executed_test_frames: 38551
+    scientific_results_seen_before_amendment: S26 results and S27 CPU reuse verification only, no S27 CUDA results.

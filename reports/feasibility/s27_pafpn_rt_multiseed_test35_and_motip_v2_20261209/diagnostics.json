@@ -1,0 +1,156 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "comparison_type": "independent_rollouts",
+  "unit_of_analysis": "sequence, paired training seed; descriptive GT-frame switch events",
+  "calibration": {
+    "B1_PAFPN_RT_s13": {
+      "selected": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/calibration/B1_PAFPN_RT/summary.json",
+      "reused": true,
+      "proxy_emission": "NON_STRICT_S26_REUSED",
+      "scope": "train40_suffixes_640"
+    },
+    "B2_PAFPN_RT_s13": {
+      "selected": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/calibration/B2_PAFPN_RT/summary.json",
+      "reused": true,
+      "proxy_emission": "NON_STRICT_S26_REUSED",
+      "scope": "train40_suffixes_640"
+    },
+    "B1_PAFPN_RT_s37": {
+      "selected": [
+        0.55,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/conditions/seed37/calibration/B1_PAFPN_RT/summary.json",
+      "reused": false,
+      "proxy_emission": "STRICT_HIGH_EMIT",
+      "scope": "train40_suffixes_640"
+    },
+    "B2_PAFPN_RT_s37": {
+      "selected": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/conditions/seed37/calibration/B2_PAFPN_RT/summary.json",
+      "reused": false,
+      "proxy_emission": "STRICT_HIGH_EMIT",
+      "scope": "train40_suffixes_640"
+    },
+    "B1_PAFPN_RT_s73": {
+      "selected": [
+        0.4,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/conditions/seed73/calibration/B1_PAFPN_RT/summary.json",
+      "reused": false,
+      "proxy_emission": "STRICT_HIGH_EMIT",
+      "scope": "train40_suffixes_640"
+    },
+    "B2_PAFPN_RT_s73": {
+      "selected": [
+        0.55,
+        0.35,
+        0.3
+      ],
+      "source": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/conditions/seed73/calibration/B2_PAFPN_RT/summary.json",
+      "reused": false,
+      "proxy_emission": "STRICT_HIGH_EMIT",
+      "scope": "train40_suffixes_640"
+    }
+  },
+  "statistics": [
+    {
+      "seed": 37,
+      "unit": "GT-frame CLEAR switch-event union",
+      "denominator": 3118,
+      "counts": {
+        "switch_only_in_base": 985,
+        "switch_only_in_ours": 832,
+        "switch_in_both": 1301
+      },
+      "interpretation": "event presence under independent rollouts, not a same-state causal attribution"
+    },
+    {
+      "seed": 73,
+      "unit": "GT-frame CLEAR switch-event union",
+      "denominator": 3130,
+      "counts": {
+        "switch_only_in_base": 1021,
+        "switch_only_in_ours": 821,
+        "switch_in_both": 1288
+      },
+      "interpretation": "event presence under independent rollouts, not a same-state causal attribution"
+    }
+  ],
+  "clear_combined": {
+    "B0_KALMAN_MATCHED": {
+      "idsw": 2558,
+      "high_overlap": 1679,
+      "after_gap": 1230
+    },
+    "B1_PAFPN_RT_s37": {
+      "idsw": 2286,
+      "high_overlap": 1503,
+      "after_gap": 1125
+    },
+    "B1_PAFPN_RT_s73": {
+      "idsw": 2309,
+      "high_overlap": 1499,
+      "after_gap": 1139
+    },
+    "B2_PAFPN_RT_s37": {
+      "idsw": 2133,
+      "high_overlap": 1413,
+      "after_gap": 1163
+    },
+    "B2_PAFPN_RT_s73": {
+      "idsw": 2109,
+      "high_overlap": 1383,
+      "after_gap": 1082
+    },
+    "B0_OCSORT_USEBYTE": {
+      "idsw": 2068,
+      "high_overlap": 1379,
+      "after_gap": 1498
+    },
+    "B1_PAFPN_RT_s13": {
+      "idsw": 2362,
+      "high_overlap": 1570,
+      "after_gap": 1141
+    },
+    "B2_PAFPN_RT_s13": {
+      "idsw": 2072,
+      "high_overlap": 1384,
+      "after_gap": 1113
+    }
+  },
+  "definitions": {
+    "high_overlap": "official CLEAR IDSW where GT maximum neighbor box IoU>=0.30, offline only",
+    "after_gap": "official CLEAR IDSW with intervening unmatched GT frames",
+    "cases": "hash seed13 ordering, up to3 per event-presence stratum per new training seed"
+  },
+  "case_sampling": {
+    "actual_count": 18,
+    "strata": "switch-only-in-base / only-in-ours / both"
+  },
+  "limitations": [
+    "No same-state score/mask intervention trace; event differences do not establish VDA mechanism causality.",
+    "val25 has prior S16/S23/S24/S25/S26 exposure; seed replicates are not independent datasets.",
+    "Inherited seed13 calibration used non-strict proxy; new seeds follow S27 strict calibration; all val25/test35 learned rollouts use STRICT_HIGH_EMIT.",
+    "No test GT or online official scores; submission readiness is an engineering result.",
+    "MOTIP v2 CE failure after100steps cannot identify which change caused nonconvergence or predict a longer run."
+  ]
+}

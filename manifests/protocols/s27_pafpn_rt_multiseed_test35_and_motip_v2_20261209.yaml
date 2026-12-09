@@ -1,5 +1,5 @@
 protocol_id: s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209
-version: 1
+version: 2
 created_on: '2026-12-09'
 status: DESIGN_READY_NOT_RUN
 task_document: docs/a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md
@@ -76,7 +76,7 @@ data:
   eval_frames: 25508
   test_split: official_test
   test_sequences: 35
-  test_frames: 38448
+  test_frames: 38551
   zero_val25_training_overlap: true
   zero_val25_tuning_allowed: true
   test35_gt_read_forbidden: true
@@ -219,7 +219,7 @@ stages:
     gate: 25_of_25_val_seqs_and_3_of_3_seeds_complete_zero_val25_tuning
   C_part1_official_test35_packaging:
     actions:
-      - run_frozen_s26_train40_yolox_on_test35_35seqs_38448frames_zero_gt
+      - run_frozen_s26_train40_yolox_on_test35_35seqs_38551frames_zero_gt
       - generate_and_verify_7_codabench_zips_under_submissions_s27_plus_SHA256SUMS_and_prefix_check
       - retire_temporary_test35_roi_caches_if_written_to_keep_disk_within_budget
     gate: 7_of_7_zips_35_of_35_files_valid_monotonic_finite_prefix_identical_zero_gt
@@ -269,3 +269,12 @@ budgets:
   multi_seed_authorized: true
   test35_authorized: true
   sportsmot_authorized: false
+
+amendments:
+  - version: 2
+    date: 2026-12-09
+    authorized_by: user
+    reason: Follow the complete official 35 test sequences verified by seqinfo and JPEG inventories.
+    previous_test_frames: 38448
+    executed_test_frames: 38551
+    scientific_results_seen_before_amendment: S26 results and S27 CPU reuse verification only, no S27 CUDA results.

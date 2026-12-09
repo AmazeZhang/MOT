@@ -1794,3 +1794,25 @@
 - **S26 复核与本地对账（`e659edd`）：** 独立核对 `per_sequence_metrics.csv`（7 组 × 25 段）与 `aggregate_metrics.csv` 全部 IDSW/FP/FN 零误差；物理 GPU `0/5` 零触碰（`5.580h / 26.346 GPUh`，占盘 `14.80 GiB`）。核心发现：① Stage B 满血 `train40 YOLOX-X 800×1440` 静态 `DetA = 82.595`（`@0.45`, GPU 1 `22.51 FPS`）；② 单次前向共享特征 **`B2_PAFPN_RT`（`59.473 HOTA / 44.037 AssA / 59.268 IDF1 / 89.773 MOTA / 2,072 IDSW / 1,384 高交叠 IDSW / 19.40 FPS / 0.755 GiB`）全方位反超外挂 `ViT-B/16` 版 `B2_VIT_T40`（`59.371 / 16.62 FPS / 1.064 GiB / 2,339 IDSW`）**，相对 `B1_PAFPN_RT` 净增 `+2.535 HOTA / +3.556 AssA / -186 高交叠 IDSW`，相对原生 `B0` 净增 `+4.926 HOTA` 且高交叠 IDSW 仅 `+5`；③ 复核 `scripts/s25_association.py` 与 `scripts/s26_trackers.py` 定位 Track 2（`MOTIP 13.977/15.253`）失灵的三大代码根因（缺归一化 2D 框坐标编码 `[cx/W, cy/H, w/W, h/H]`、未接上游 `TrajectoryModeling` 且扁平 `T=1`、稀疏 4 帧单步监督）。
 - **立项 S27（[S27 任务书](a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md) / [S27 协议](../manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 零检测重训复用 S26 冻结 `train40 YOLOX-X` 与 `PAFPN` 缓存（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 7.0h / 35.0 GPUh`、硬上限 `10.0h / 55.0 GPUh`，额外磁盘 `<= 25.0 GiB`）：① Part 1 复用 S26 `seed 13` 并补训 `seed 37/73` 完成 `B2_PAFPN_RT` vs `B1_PAFPN_RT`（+ `B0_KALMAN_MATCHED`）`val25` 3 种子确认，同时打包核验 7 份官方 `DanceTrack test35` CodaBench ZIP；② Part 2 对等修复上述三项接口缺陷的 `YOLOX_MOTIP_BASE_V2` vs `YOLOX_VDA_MOTIP_OUR_V2` 单轮 `seed 13` 探针（带 Stage A `100-step CE < 1.20` 硬门与 GPU 1 真机测速）。
 - **未执行 / 下一步：** 校验 S27 YAML 与工作树 diff 后等待用户确认 `commit` 并 `push` 交由服务器启动 S27。
+
+## 2026-12-09 · S27 执行前准备与帧数差异
+
+- 已快进同步 `e659edd → 4b5ce88`，读取 S25/S26 终态与 S27 双线冻结任务。本次完成 CPU 资产核验，S27 CUDA 短测与训练尚未开始。
+- 三份协议指定的 S26 检测门、运行锁和 Stage C 评分包 SHA-256 精确一致。检测权重、PAFPN 投影、seed13 两份关联权重和标定，以及三组既有轨迹与效率来源交叉核对通过。全量读取 65 段缓存进行哈希和结构核验，覆盖 train40 41,796 帧与 val25 25,508 帧，标定留出保持 5×128 帧。
+- 允许物理 GPU 1、2、3、4、6、7 的 UUID/PCI 映射一致，采样时均无计算进程且利用率为零。GPU0/5 仅在 `/proc` 枚举中识别，未向其发健康查询。数据盘剩余约 2872.8 GiB。详细准备收据保存在忽略目录 `local/s27/preparation_v2.json`。首次索引适配失败日志保存在 `local/s27_preparation_v1.log`，未启动实验作业。
+- 发现 Stage C 协议帧数为 38,448，但本地官方 test35 的 seqinfo 和连续 JPEG 名单均为 38,551 帧，已请求研究端确认修订。S26 旧工件索引未包含部分原始缓存、关联权重和效率文件，当前哈希已记录，协议指定的三份历史锚定文件完整一致。
+- 下一步实现并冻结 S27 运行命令与配置，从 Stage A 的接口、等参、梯度、身份 CE < 1.20 和前缀门开始。Part 2 若未过冒烟门，按协议仍须完成 Part 1；Stage C 在帧数确认后锁定。[当前准备](a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md)
+
+## 2026-12-09 · S27 Stage A完成，Part1训练启动
+
+- 用户授权官方test35的35段/38,551帧；协议v2在CUDA结果前修订，原38,448帧版本单独留存。重新CPU校验65段S26缓存、输入SHA、白名单映射与完整test名单通过。
+- 两臂各100步工程短测及220/200物理前缀通过有限性、非零梯度、等参与初始化检查，末20步平均身份CE为3.974651038646698/3.973357915878296，未过1.20。按协议关闭Part2长训和评测，保留失败门证据，不做微调重试。
+- 四组Part1新seed于北京时间11:39后启动，固定6轮/40,710步。AB与CE控制器持续运行，自动完成Part1后导出并停止。新seed严格发射标定与复用seed13旧非严格代理的区别已在标定前锁定并披露。仅GPU1/2/3/4/6/7 UUID可见，GPU0/5无CUDA作业。
+- 运行目录：/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209；短测结果、源码快照、依赖与命令锁已保存。源码静态检查、CPU反向、特征截断与MOT格式检查通过，尚无新val25科研指标。下一步保持当前作业运行，待Stage E导出后复核报告，勿重复启动或提交推送。
+
+<!-- S27_RUNTIME_HANDOFF -->
+## S27 运行交接（2026-12-09 · `COMPLETED` · 审计 `WARN`）
+
+Part 1 八组 `val25` 与七份 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_NOT_SUBMITTED`）完成：Part 1 数值确认门 `True`（`B2_PAFPN_RT` 三种子 `59.607 ± 0.583 HOTA`，对 `B1` `+2.544 HOTA / +3.587 AssA`，`seed 37/73` 同口径严格标定亦为 `+1.941 / +3.156`；逐段胜/平/负 `17/0/8`，最差 `dancetrack0014 -4.097`）；Part 2 停于 100 步 CE 短测门（`3.975 / 3.973 >= 1.20`），未长训。已补齐工作区完整性审计（`WARN`，`independent_reproduction: NOT_RUN`）与结论边界，并刷新 `artifacts.json` 与 `verify_s27_report.py`。资源 `1.487h / 5.296 GPUh`（GPU `0/5` 零触碰）。
+
+[权威报告](../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md) · [实验审计](../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/CLAIMS_FROM_RESULTS.md)

@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-09T11:48:39.420011+08:00",
+  "git_head": "4b5ce88745a9c57789f096f2e5b93d4d6e746bfb",
+  "tracked_patch": "diff --git a/manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml b/manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml\nindex c766db1..8fec013 100644\n--- a/manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml\n+++ b/manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml\n@@ -1,5 +1,5 @@\n protocol_id: s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209\n-version: 1\n+version: 2\n created_on: '2026-12-09'\n status: DESIGN_READY_NOT_RUN\n task_document: docs/a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md\n@@ -76,7 +76,7 @@ data:\n   eval_frames: 25508\n   test_split: official_test\n   test_sequences: 35\n-  test_frames: 38448\n+  test_frames: 38551\n   zero_val25_training_overlap: true\n   zero_val25_tuning_allowed: true\n   test35_gt_read_forbidden: true\n@@ -219,7 +219,7 @@ stages:\n     gate: 25_of_25_val_seqs_and_3_of_3_seeds_complete_zero_val25_tuning\n   C_part1_official_test35_packaging:\n     actions:\n-      - run_frozen_s26_train40_yolox_on_test35_35seqs_38448frames_zero_gt\n+      - run_frozen_s26_train40_yolox_on_test35_35seqs_38551frames_zero_gt\n       - generate_and_verify_7_codabench_zips_under_submissions_s27_plus_SHA256SUMS_and_prefix_check\n       - retire_temporary_test35_roi_caches_if_written_to_keep_disk_within_budget\n     gate: 7_of_7_zips_35_of_35_files_valid_monotonic_finite_prefix_identical_zero_gt\n@@ -269,3 +269,12 @@ budgets:\n   multi_seed_authorized: true\n   test35_authorized: true\n   sportsmot_authorized: false\n+\n+amendments:\n+  - version: 2\n+    date: 2026-12-09\n+    authorized_by: user\n+    reason: Follow the complete official 35 test sequences verified by seqinfo and JPEG inventories.\n+    previous_test_frames: 38448\n+    executed_test_frames: 38551\n+    scientific_results_seen_before_amendment: S26 results and S27 CPU reuse verification only, no S27 CUDA results.\n",
+  "untracked_sources": {
+    "scripts/s27_test.py": "c3bc5a5eb5e4092c0adafbd4a814a5778ba88b2e730d80f79afcd745b3520697",
+    "scripts/s27_v2_train.py": "12b32aed1716309e634e5632727181eea333148890d55339c15f23662d1725d7",
+    "scripts/s27_report.py": "b3c6642d742acc6eb1ba9c99e8c42343e7698ec9ee77fc5635e10fcbbaac431f",
+    "scripts/s27_motip.py": "2b7cb4876bc293b503d6a1eeef476a94ba58d3082ac92587eab99d8631ffe1ed",
+    "scripts/s27_run_ce.py": "8fbe4b22db3a2ec53c6ea1b313b85295af60c460f84770465fa4bff044e7351f",
+    "scripts/s27_pair.py": "3551dc490053b57d5c76934ee38bcc0f3449d3f33a78775359300484d69c8026",
+    "scripts/s27_run_ab.py": "5d1a0d33ceadb5fd6d53d10ce46521153318404c41a447f2173509058a889b87",
+    "scripts/s27_common.py": "59de1f57dacabe60833adcfc4797ce49c851537f8b9e017327a2a70418017499",
+    "scripts/s27_prepare.py": "68a1379704d4973e45e309089f1b451d17b355c599f12ea9b001625a818a5bb8",
+    "scripts/s27_scoring.py": "813dbc316c1066a25548048c4632fb4fa967795575774158d5e414178bed96a5",
+    "scripts/verify_s27_report.py": "620927d8a3b20646787318738cc40ba0cb72b66c35850116890574ae21d2d4c0"
+  },
+  "source_snapshots": "sources/runtime, sources/part1_calibration_resolution, sources/continuation_prelaunch; later per-stage locks",
+  "mutations": "S26 files remain unchanged; S27 physical-prefix strengthening and strict calibration implemented before dependent stages"
+}

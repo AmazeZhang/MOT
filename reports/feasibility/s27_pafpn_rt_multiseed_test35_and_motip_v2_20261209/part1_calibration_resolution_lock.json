@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-09T11:43:28.352576+08:00",
+  "sources": {
+    "scripts/s27_pair.py": "a8d7fb37ce5119d289063b913aa725b401785385c6dc9ed8712d8489b59c1f34"
+  },
+  "extra": {
+    "frozen_at": "2026-12-09T11:43:28.352100+08:00",
+    "stage": "B_TRAIN before any new calibration or val25 results",
+    "reason": "Implement S27 explicit STRICT_HIGH_EMIT calibration. Preserve S26 seed13 non-strict proxy selection unchanged and disclose compatibility limit.",
+    "calibration_grid": "exact S26",
+    "fitting_unchanged": true
+  },
+  "protocol_sha256": "1623b8381db42bf4b4cff2ed7a80dac6c39c4193cfdeb2de86981d20aba5d8df"
+}

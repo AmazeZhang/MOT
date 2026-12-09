@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-09T11:39:20.420054+08:00",
+  "sources": {
+    "scripts/s27_common.py": "20ff0638ab8e28e8bc6890f1ae74d1f4a9bf73ebe5a580b2bb8c9098a4bc6b65",
+    "scripts/s27_run_ab.py": "5d1a0d33ceadb5fd6d53d10ce46521153318404c41a447f2173509058a889b87",
+    "scripts/s27_prepare.py": "68a1379704d4973e45e309089f1b451d17b355c599f12ea9b001625a818a5bb8",
+    "scripts/s27_motip.py": "2b7cb4876bc293b503d6a1eeef476a94ba58d3082ac92587eab99d8631ffe1ed",
+    "scripts/s27_v2_train.py": "12b32aed1716309e634e5632727181eea333148890d55339c15f23662d1725d7",
+    "scripts/s27_pair.py": "0be5dbfd8f32fdd1d6e51d72960b9b76ff1f540eaff53ba6b5ade64065625d87",
+    "scripts/s26_guard.py": "63a0e27243c8d4315880e4a3c4a751961eb0b2f3fe81a3c821295a734f35ac16",
+    "scripts/s26_trackers.py": "9e211f80b45f27126dc9f13f8e4eecd51788a5f6f2446f98f8f852f9cfd4f710",
+    "scripts/s26_detector.py": "56324506d7a4c21e356e453d50bc3ef0edc4d6edcc7021ffbe868ec0da1800aa",
+    "scripts/s26_assets.py": "e296ef45a43276e0aaa01f817fac0f97d45e8291e3f27acfd901bbc082a40b02",
+    "scripts/s25_association.py": "d9f8fa17583985bbd8f5668393e40c68353f386baf3def5f3f9fa37ac0922d08",
+    "scripts/s24_track.py": "a1571070f697191804c7a91ce9360e022423832810a4651a93db4806998e9543",
+    "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+    "scripts/s22b_train.py": "466ccc7e9a9c4fe5c2237479705ddfb10eb93703028bfc82b4c2087a3e427964"
+  },
+  "extra": {
+    "identity_smoke_gate": "100 steps; last20 arithmetic-mean CE < 1.20 and < first20 mean in BOTH arms",
+    "clips": {
+      "length": 18,
+      "strides": [
+        1,
+        2
+      ],
+      "anchor_stride": 32,
+      "history_dropout": 0.1,
+      "slot_permutation": true
+    },
+    "part2_epochs": 16,
+    "part2_lr": 0.0003,
+    "part2_loss": {
+      "identity": 1.0,
+      "visibility": 0.35,
+      "separation": 0.1
+    },
+    "part2_steps_per_rank": 6736,
+    "part2_trainable_params": {
+      "YOLOX_MOTIP_BASE_V2": 18628672,
+      "YOLOX_VDA_MOTIP_OUR_V2": 18909569
+    },
+    "common_tensors": 130,
+    "shared_initialization_identical": true,
+    "parameter_difference_fraction": 0.015078745280393577,
+    "part1_recipe": "exact S26 6 epochs, batch3, 40710 steps, 122130 examples/arm, fixed final checkpoint",
+    "part1_strict_high_emit": true,
+    "matched_motion_policy": [
+      0.0,
+      0.35,
+      0.3
+    ],
+    "part1_budget_projection_gpu_hours": 3.6666666666666665,
+    "scientific_results_seen": "S26 only; no S27 CUDA results"
+  },
+  "protocol_sha256": "1623b8381db42bf4b4cff2ed7a80dac6c39c4193cfdeb2de86981d20aba5d8df"
+}

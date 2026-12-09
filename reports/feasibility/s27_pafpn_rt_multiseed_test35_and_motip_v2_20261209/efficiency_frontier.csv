@@ -1,0 +1,5 @@
+condition,physical_gpu,profile_seed,reused,fps,ms_per_frame,peak_vram_gib,detector_ms,feature_ms,association_ms,timing_boundary
+B0_OCSORT_USEBYTE,1,NA,True,22.11312110114604,45.22201978752668,0.7162423133850098,44.01024203512909,0.0,1.211777752397593,batch1 synchronized compute; disk decode excluded; FPS inherited for PAFPN seed13 only
+B0_KALMAN_MATCHED,1,NA,False,21.66982540734956,46.14711845628618,0.7232832908630371,44.06679595105385,0.0,2.080322505232334,batch1 synchronized compute; disk decode excluded; FPS inherited for PAFPN seed13 only
+B1_PAFPN_RT,1,13,True,19.641134741997536,50.91355530807271,0.7552504539489746,44.23141950477286,1.0623361929914177,5.619799610308434,batch1 synchronized compute; disk decode excluded; FPS inherited for PAFPN seed13 only
+B2_PAFPN_RT,1,13,True,19.397014746845667,51.55432488200895,0.755251407623291,44.0122065749783,1.0627283163042778,6.479389990726368,batch1 synchronized compute; disk decode excluded; FPS inherited for PAFPN seed13 only

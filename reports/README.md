@@ -1,3 +1,12 @@
+<!-- S27_RUNTIME_HANDOFF -->
+## S27 运行交接（2026-12-09 · `COMPLETED` · 审计 `WARN`）
+
+Part 1 完成 8 组 `val25`（`B2_PAFPN_RT` 三种子 `59.607 ± 0.583 HOTA`，对 `B1` `+2.544 HOTA / +3.587 AssA`，`3/3` 正增量；逐段 `17/0/8` 含 `0014 -4.097`）与 7 份 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_NOT_SUBMITTED`）；Part 2 停于 100 步 CE 短测门（`3.975 / 3.973 >= 1.20`），未长训。工作区审计与结论范围已补全（`WARN`，`independent_reproduction: NOT_RUN`，含 `seed 13` 非严格标定代理差异披露）。资源 `1.487h / 5.296 GPUh`。
+
+[权威报告](feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md) · [实验审计](feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/EXPERIMENT_AUDIT.md) · [结论范围](feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/CLAIMS_FROM_RESULTS.md)
+
+
+
 # Experiment evidence snapshots
 
 <!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->

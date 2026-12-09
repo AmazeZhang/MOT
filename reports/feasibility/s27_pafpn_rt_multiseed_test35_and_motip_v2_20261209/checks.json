@@ -1,0 +1,50 @@
+{
+  "schema_version": "mot-report-v1",
+  "checks": [
+    {
+      "name": "frozen_S26_reuse_hashes_and_65_feature_caches",
+      "status": "PASS",
+      "evidence": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/preflight_v3.json"
+    },
+    {
+      "name": "MOTIP_v2_capacity_common_init_finite_grad_physical_prefix",
+      "status": "PASS",
+      "evidence": "stage_a_gate.json"
+    },
+    {
+      "name": "MOTIP_v2_identity_CE_below_1p20",
+      "status": "FAIL",
+      "evidence": "stage_a_gate.json"
+    },
+    {
+      "name": "new_seeds_train_and_640_frame_calibration",
+      "status": "PASS",
+      "evidence": "run_manifest.json; diagnostics.json"
+    },
+    {
+      "name": "official_val25_export",
+      "status": "PASS",
+      "evidence": "8x25 completed rows; verify_s27_report.py invoked after export"
+    },
+    {
+      "name": "seven_test35_zips_full_validation_and_200_frame_prefix",
+      "status": "PASS",
+      "evidence": "test35_submissions.json"
+    },
+    {
+      "name": "GPU0_GPU5_excluded_all_attempts_and_kernel_monitor",
+      "status": "PASS",
+      "evidence": "run_manifest.json attempts"
+    },
+    {
+      "name": "fresh_agent_integrity_and_claim_review",
+      "status": "NOT_RUN",
+      "evidence": "pending"
+    },
+    {
+      "name": "independent_reproduction",
+      "status": "NOT_RUN",
+      "evidence": "not a rerun; current checks reconcile existing artifacts"
+    }
+  ]
+}
