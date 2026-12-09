@@ -1,7 +1,18 @@
 # Latest Experiment Handoff
 
+## 当前任务 · S28（零检测重训：轨迹列对齐 + 辅助监督收官探针 `YOLOX-VDA-MOTIP v2`，`DESIGN_READY_NOT_RUN`）
+
+研究端已复核 S27（Part 1 `PAFPN_RT` 3 种子确认与 7 份 `test35` ZIP 全部 `PASS` 封板；Part 2 仅在 10 秒 100 步 CE 短门停止，代码审计定位出 `s27_v2_train.py` 历史轨迹未按轨迹槽位列对齐且未开 6 层辅助监督与 warmup），正式立项冻结 **`s28_yolox_vda_motip_v2_aligned_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 3.5h / 20.0 GPUh`、硬上限 `5.5h / 32.0 GPUh`，新增磁盘 `<= 5.0 GiB`），**完全复用 S26 冻结 `train40 YOLOX-X 800×1440`（`DetA = 82.595`）与 `PAFPN 7×7×256` 缓存（零检测重训）**：
+1. **Stage A（复用锁、轨迹列对齐单测与 `1-epoch` 收敛/在线一致硬门，`~10 min`）：** 对等修复 `YOLOX_MOTIP_BASE_V2` 与 `YOLOX_VDA_MOTIP_OUR_V2` 四项缺陷：① `trajectory_features[:, j]` 严格按真值轨迹 `j` 跨时间列对齐且 `unknown_features` 帧内检测顺序随机打乱（杜绝列索引作弊）；② `IDDecoder` 开启 `use_aux_loss=True` 监督全 6 层；③ `G=4` 并行词槽重排 + 累积 12 clips/步 + `lr=1.5e-4` 线性 warmup；④ 跑 1 整轮验证末层 `CE < 1.00`、`top-1 >= 75%`、Epoch-1 `OnlineV2` 在 640 留出尾帧 `matched_idf1_proxy >= 40.0` 及 200 帧前缀一致（未过即停）；
+2. **Stage B（`2×3` 卡 DDP `24` 轮配对训练，`seed 13`）：** GPU `1,2,3` 训 `BASE_V2`，GPU `4,6,7` 训 `OUR_V2`，固定末轮权重并校验 CPU 逐位重载；
+3. **Stage C（`train40[::8]` 640 尾帧 `(id_thresh, newborn_thresh)` 标定、`val25` 闭环与 GPU 1 实测 FPS/显存）：** 零 `val25` 调参完成官方 TrackEval/CLEAR/200 帧前缀及单卡 `batch=1` 延迟分解；
+4. **Stage D/E 裁决停机：** 按 `HOTA >= 64.0`、`OUR_V2 - BASE_V2 >= +1.5 HOTA / +2.0 AssA`、`FPS >= 15.0` 裁决；本轮为冻结 `PAFPN` `MOTIP v2` 最后一轮，严禁触碰 `test35` 与 `SportsMOT`，导出至 `reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/` 后停在 Stage E（不自动 commit/push）。
+[S28 任务书](S28_YOLOX_VDA_MOTIP_V2_ALIGNED_TASK.md) · [S28 协议](../../manifests/protocols/s28_yolox_vda_motip_v2_aligned_20261209.yaml)
+
+---
+
 <!-- S27_RUNTIME_HANDOFF -->
-## S27 运行交接（2026-12-09 · `COMPLETED` · 语义审阅 `WARN` 暂定）
+## 前序阶段 · S27 `PAFPN_RT` 3 种子确认与 `test35` 打包（`COMPLETED` · Part 1 `PASS` · 审计 `WARN` 暂定）
 
 Part 1 完成 8 组 `val25` 与 7 份官方 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_NOT_SUBMITTED`，无线上分数）：**`B2_PAFPN_RT` 三种子均值 `59.607 ± 0.583 HOTA / 44.345 ± 0.901 AssA`**，相对配对 `B1_PAFPN_RT`（`57.064 ± 0.115`）净胜 **`+2.544 HOTA / +3.587 AssA`**（`3/3` 正增量；剔除复用 `seed 13` 非严格代理标定差异后，`seed 37/73` 净胜 `+1.941 / +3.156 HOTA`），且超越零外观控制 `B0_KALMAN_MATCHED`（`54.270`）与 `B0_OCSORT_USEBYTE`（`54.547`），Part 1 确认门通过。逐视频三种子均值胜/平/负 `17/0/8`（最差 `dancetrack0014 -4.097`），高交叠 `IDSW` 较 `B1` 全降而总 `IDSW` 略高于原生 `B0`。Part 2（`MOTIP v2`）停于 100 步 CE 短测门（末 20 步 `3.975 / 3.973 >= 1.20`），未启动长训或评测（不构成对长训上限的否定）。工作区确定性审计为 **`WARN`**（`30/30` GPU 作业仅用 `1,2,3,4,6,7`，GPU `0/5` 零触碰，`1.487h / 5.296 GPUh`；`independent_reproduction: NOT_RUN`）。下一步由研究端复核报告并决定后续路线或上传 `test35` 包，未自动提交/推送。
 

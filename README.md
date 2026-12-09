@@ -1,8 +1,8 @@
 # MOT 毕业设计研究
 
-当前任务是 **S27（零检测重训：实时共享特征 `PAFPN_RT` 3 种子封板 + `test35` 提交包 + `YOLOX-VDA-MOTIP v2` 修复探针，`DESIGN_READY_NOT_RUN`）**：此前 **S26** 满血 `train40 YOLOX-X 800×1440` 静态 `DetA` 达 **`82.595`**（`22.51 FPS`），且彻底砍掉 86M 外挂 ViT 的单次前向 **`B2_PAFPN_RT`（`59.473 HOTA / 44.037 AssA / 19.40 FPS / 0.755 GiB / 356K 参数`）全方位反超 `B2_VIT_T40`（`59.371 / 16.62 FPS / 1.064 GiB`）** 并将相对 `B0` 的高交叠 IDSW 差压至 `+5`；同时实锤 S26 `MOTIP` 分支因缺 2D 框坐标编码与 `TrajectoryModeling` 导致失灵。**S27** 零检测重训复用 S26 冻结底座，一口气完成 `PAFPN_RT` 3 种子确认与 7 份官方 `test35` CodaBench ZIP 打包，并单轮验证修复后的 `YOLOX-VDA-MOTIP v2`。[当前交接](docs/a2a/LATEST.md) · [S27 任务书](docs/a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md) · [备份方案](docs/backup_archive_plan_20261208.md)
+当前任务是 **S28（零检测重训：轨迹列对齐 + 辅助监督收官探针 `YOLOX-VDA-MOTIP v2`，`DESIGN_READY_NOT_RUN`）**：此前 **S27 Part 1** 已正式完成轻量实时共享特征主线 3 种子封板（**`B2_PAFPN_RT` `val25` 3 种子均值 `59.607 ± 0.583 HOTA / 44.345 AssA @ 19.40 FPS / 0.755 GiB / 356K 参数`**，`seed 73` 达 **`60.246 HOTA`**，相对等参 `B1_PAFPN_RT` 净增 `+2.544 HOTA / +3.587 AssA`，相对 `B0_KALMAN_MATCHED` `+5.337`，相对 `B0_OCSORT` `+5.061` 且高交叠 IDSW 差缩至 `+14.3`，并产出 **7 份核验通过的官方 `test35` CodaBench ZIP**）。**S28** 针对 S27 Part 2 100 步短门停机查出的轨迹列对齐 Bug 与未开 6 层辅助监督/warmup 做唯一一轮收官修复，零检测重训复用 S26 冻结 `train40 YOLOX-X`（`DetA 82.595`）检验单次前向端到端能否跨入 `64–69+ HOTA @ >=15 FPS` 档。[当前交接](docs/a2a/LATEST.md) · [S28 任务书](docs/a2a/S28_YOLOX_VDA_MOTIP_V2_ALIGNED_TASK.md) · [备份方案](docs/backup_archive_plan_20261208.md)
 
-历史基建与阶段成果：[S26 报告](reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [S25 报告](reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md) · [S24 报告](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
+历史基建与阶段成果：[S27 报告](reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md) · [S26 报告](reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [S25 报告](reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md) · [S24 报告](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md) · [S23 报告](reports/feasibility/s23_b2_confirm_and_scale_20261208/README.md) · [S22b 报告](reports/feasibility/s22b_scheme_x_vit_vda_v2_20261207/README.md) · [S21 报告](reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md)
 
 ## 科研目标与实验边界
 
@@ -17,7 +17,7 @@
 | 当前任务、执行状态和停止点 | [A2A 当前交接](docs/a2a/LATEST.md) |
 | 怎样下发任务、怎样交付证据 | [任务规范](docs/experiment_task_contract.md) · [任务模板](docs/templates/server_experiment_task.md) · [报告规范](docs/experiment_reporting.md) · [报告包模板](docs/templates/report_bundle/README.md) |
 | 已有结果、审计和逐阶段记录 | [报告索引](reports/README.md) · [进展日志](docs/progress_log.md) · [创新主张台账](docs/research_governance/innovation_registry.md) |
-| 待研究端裁决的备选 | **已激活 S27（零检测重训：`PAFPN_RT` 3 种子确认 + `test35` 打包 + `YOLOX-VDA-MOTIP v2` 修复探针）** · S26 实证 `B2_PAFPN_RT` 全面反超外挂 `ViT-B/16` · S25 `DEIM 640` 在检测门止损关闭 · 机理增强储备：**`PersonPath22` 真实可见框验证** · 已收官归档 TbD 主线（S21–S24，二次备份已验毕）与放弃 `X_OUR_FULL` 偏移头 |
+| 待研究端裁决的备选 | **已激活 S28（零检测重训：轨迹列对齐 + 辅助监督收官探针 `YOLOX-VDA-MOTIP v2`，冲击 `64–69+` 实时端到端）** · S27 Part 1 已封板确认 `B2_PAFPN_RT` 3 种子 `59.607 ± 0.583 HOTA @ 19.40 FPS` 与 7 份 `test35` ZIP · 备选升级：若冻结 PAFPN 受限则评估全联合 `MOTIP (CrowdHuman+train40) + VDA` · 机理增强储备：**`PersonPath22` 真实可见框验证** |
 | 服务器环境、数据和目录 | [服务器配置指南](服务器环境配置指南.md) · [项目目录约定](docs/project_structure.md) · [来源与划分清单](manifests/README.md) |
 
 数据、权重和大型原始输出放在数据盘。Git 保留代码、配置、来源哈希和可核验的小型报告。
