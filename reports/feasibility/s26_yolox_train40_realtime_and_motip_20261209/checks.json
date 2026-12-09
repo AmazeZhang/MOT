@@ -1,0 +1,143 @@
+{
+  "protocol_id": "s26_yolox_train40_realtime_and_motip_20261209",
+  "outcome": "COMPLETED_PROMOTION_GATE_NOT_MET",
+  "gpu_safety": {
+    "allowed": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden": [
+      0,
+      5
+    ],
+    "forbidden_gpu_touched": false,
+    "zero_kernel_gpu_errors": true
+  },
+  "split_isolation": {
+    "train_sequences": 40,
+    "val_sequences": 25,
+    "train_val_test_disjoint": true,
+    "test_inputs_read": false,
+    "sportsmot_read": false
+  },
+  "stage_a_param_and_prefix": {
+    "status": "PASS",
+    "pairs": {
+      "B1_PAFPN_RT_vs_B2_PAFPN_RT": {
+        "left": "B1_PAFPN_RT",
+        "right": "B2_PAFPN_RT",
+        "left_params": 356353,
+        "right_params": 356482,
+        "gap_ratio": 0.000362000600528128,
+        "shared_tensors_equal": 41
+      },
+      "YOLOX_MOTIP_BASE_vs_YOLOX_VDA_MOTIP_OUR": {
+        "left": "YOLOX_MOTIP_BASE",
+        "right": "YOLOX_VDA_MOTIP_OUR",
+        "left_params": 17970240,
+        "right_params": 18251137,
+        "gap_ratio": 0.01563123252666631,
+        "shared_tensors_equal": 114
+      },
+      "B1_VIT_T40_vs_B2_VIT_T40": {
+        "left": "B1_VIT_T40",
+        "right": "B2_VIT_T40",
+        "left_params": 422913,
+        "right_params": 423042,
+        "gap_ratio": 0.00030502727511332115,
+        "shared_tensors_equal": 41
+      }
+    },
+    "prefix": {
+      "B0_OCSORT_USEBYTE": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 684,
+        "full_rows": 764,
+        "gt_read": false
+      },
+      "B1_PAFPN_RT": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 585,
+        "full_rows": 661,
+        "gt_read": false
+      },
+      "B2_PAFPN_RT": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 586,
+        "full_rows": 661,
+        "gt_read": false
+      },
+      "YOLOX_MOTIP_BASE": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 868,
+        "full_rows": 958,
+        "gt_read": false
+      },
+      "YOLOX_VDA_MOTIP_OUR": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 868,
+        "full_rows": 958,
+        "gt_read": false
+      },
+      "B1_VIT_T40": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 587,
+        "full_rows": 662,
+        "gt_read": false
+      },
+      "B2_VIT_T40": {
+        "prefix_frames": 200,
+        "engineering_frames": 220,
+        "prefix_rows": 585,
+        "full_rows": 661,
+        "gt_read": false
+      }
+    },
+    "grad_flow": {
+      "B1_PAFPN_RT": {
+        "nonzero_grad_tensors": 21,
+        "total_tensors": 41
+      },
+      "B2_PAFPN_RT": {
+        "nonzero_grad_tensors": 23,
+        "total_tensors": 43
+      },
+      "YOLOX_MOTIP_BASE": {
+        "nonzero_grad_tensors": 109,
+        "total_tensors": 109
+      },
+      "YOLOX_VDA_MOTIP_OUR": {
+        "nonzero_grad_tensors": 121,
+        "total_tensors": 121
+      },
+      "B1_VIT_T40": {
+        "nonzero_grad_tensors": 21,
+        "total_tensors": 41
+      },
+      "B2_VIT_T40": {
+        "nonzero_grad_tensors": 23,
+        "total_tensors": 43
+      }
+    },
+    "gt_read": false
+  },
+  "compute": {
+    "wall_hours": 5.579854270683395,
+    "gpu_hours": 26.345896153582466
+  },
+  "storage": {
+    "used_bytes": 15889901357,
+    "free_bytes": 3084677218304
+  },
+  "hands_off_independent_reproduction": "NOT_RUN"
+}

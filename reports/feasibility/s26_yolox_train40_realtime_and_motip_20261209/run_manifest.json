@@ -1,0 +1,207 @@
+{
+  "protocol_id": "s26_yolox_train40_realtime_and_motip_20261209",
+  "project_commit": "3dbe5f9af7650cb3d9220800df9aee47aebfa25f",
+  "terminal": {
+    "outcome": "COMPLETED_PROMOTION_GATE_NOT_MET",
+    "ended_at": "2026-12-09T05:44:40.867792+08:00",
+    "resources": {
+      "wall_hours": 5.579854270683395,
+      "gpu_hours": 26.345896153582466
+    },
+    "storage": {
+      "used_bytes": 15889901058,
+      "free_bytes": 3084677222400
+    },
+    "failure": null
+  },
+  "detector_gate": {
+    "status": "PASS",
+    "threshold": 0.45,
+    "deta": 82.59491967527491
+  },
+  "stage_d_gates": {
+    "status": "PROMOTION_GATE_NOT_MET",
+    "qualifying_tracks": [],
+    "tracks": {
+      "track1_pafpn_rt": {
+        "track": "track1_pafpn_rt",
+        "left": "B1_PAFPN_RT",
+        "right": "B2_PAFPN_RT",
+        "passed": false,
+        "checks": {
+          "min_hota": false,
+          "hota_gain": true,
+          "assa_gain": true,
+          "fps": true
+        },
+        "right_hota": 59.47253108024597,
+        "hota_gain": 2.5350987911224365,
+        "assa_gain": 3.5556167364120483,
+        "sequence_wins": 16,
+        "high_overlap_diff": -186,
+        "right_fps": 19.397014746845667,
+        "right_vram_gib": 0.755251407623291
+      },
+      "track2_yolox_vda_motip": {
+        "track": "track2_yolox_vda_motip",
+        "left": "YOLOX_MOTIP_BASE",
+        "right": "YOLOX_VDA_MOTIP_OUR",
+        "passed": false,
+        "checks": {
+          "min_hota": false,
+          "hota_gain": false,
+          "assa_gain": false,
+          "fps": true
+        },
+        "right_hota": 15.253457427024841,
+        "hota_gain": 1.2763053178787231,
+        "assa_gain": 0.46549849212169647,
+        "sequence_wins": 19,
+        "high_overlap_diff": -1079,
+        "right_fps": 18.132774637141267,
+        "right_vram_gib": 0.8227543830871582
+      },
+      "track3_vit_train40": {
+        "track": "track3_vit_train40",
+        "left": "B1_VIT_T40",
+        "right": "B2_VIT_T40",
+        "passed": false,
+        "checks": {
+          "min_hota": false,
+          "hota_gain": true,
+          "assa_gain": false,
+          "fps": true
+        },
+        "right_hota": 59.37082767486572,
+        "hota_gain": 1.7144978046417236,
+        "assa_gain": 1.9216418266296387,
+        "sequence_wins": 16,
+        "high_overlap_diff": -28,
+        "right_fps": 16.61625627656201,
+        "right_vram_gib": 1.0640592575073242
+      }
+    },
+    "efficiency": {
+      "B0_OCSORT_USEBYTE": {
+        "arm": "B0_OCSORT_USEBYTE",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 44.01024203512909,
+        "feature_ms": 0.0,
+        "association_ms": 1.211777752397593,
+        "ms_per_frame": 45.22201978752668,
+        "fps": 22.11312110114604,
+        "peak_vram_gib": 0.7162423133850098,
+        "peak_bytes": 769059328,
+        "online_rows": 4478,
+        "gt_read": false
+      },
+      "B1_PAFPN_RT": {
+        "arm": "B1_PAFPN_RT",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 44.23141950477286,
+        "feature_ms": 1.0623361929914177,
+        "association_ms": 5.619799610308434,
+        "ms_per_frame": 50.91355530807271,
+        "fps": 19.641134741997536,
+        "peak_vram_gib": 0.7552504539489746,
+        "peak_bytes": 810944000,
+        "online_rows": 4422,
+        "gt_read": false
+      },
+      "B2_PAFPN_RT": {
+        "arm": "B2_PAFPN_RT",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 44.0122065749783,
+        "feature_ms": 1.0627283163042778,
+        "association_ms": 6.479389990726368,
+        "ms_per_frame": 51.55432488200895,
+        "fps": 19.397014746845667,
+        "peak_vram_gib": 0.755251407623291,
+        "peak_bytes": 810945024,
+        "online_rows": 4420,
+        "gt_read": false
+      },
+      "YOLOX_MOTIP_BASE": {
+        "arm": "YOLOX_MOTIP_BASE",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 43.97582243909525,
+        "feature_ms": 1.0341410839061047,
+        "association_ms": 8.837695935164795,
+        "ms_per_frame": 53.847659458166156,
+        "fps": 18.570909303437645,
+        "peak_vram_gib": 0.8217072486877441,
+        "peak_bytes": 882301440,
+        "online_rows": 4498,
+        "gt_read": false
+      },
+      "YOLOX_VDA_MOTIP_OUR": {
+        "arm": "YOLOX_VDA_MOTIP_OUR",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 43.987545576352005,
+        "feature_ms": 1.033863226807537,
+        "association_ms": 10.127349178517743,
+        "ms_per_frame": 55.14875798167729,
+        "fps": 18.132774637141267,
+        "peak_vram_gib": 0.8227543830871582,
+        "peak_bytes": 883425792,
+        "online_rows": 4498,
+        "gt_read": false
+      },
+      "B1_VIT_T40": {
+        "arm": "B1_VIT_T40",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 44.20423477764902,
+        "feature_ms": 9.658862356236638,
+        "association_ms": 5.571382891367853,
+        "ms_per_frame": 59.434480025253514,
+        "fps": 16.825250251623356,
+        "peak_vram_gib": 1.0640511512756348,
+        "peak_bytes": 1142516224,
+        "online_rows": 4428,
+        "gt_read": false
+      },
+      "B2_VIT_T40": {
+        "arm": "B2_VIT_T40",
+        "sequence": "dancetrack0004",
+        "physical_gpu": 1,
+        "total_frames": 1203,
+        "measured_frames": 1183,
+        "warmup_frames": 20,
+        "detector_ms": 44.105058400328836,
+        "feature_ms": 9.64352530970483,
+        "association_ms": 6.4334442604030855,
+        "ms_per_frame": 60.18202797043675,
+        "fps": 16.61625627656201,
+        "peak_vram_gib": 1.0640592575073242,
+        "peak_bytes": 1142524928,
+        "online_rows": 4420,
+        "gt_read": false
+      }
+    }
+  },
+  "runtime_lock_sha256": "74632962e0fe9af36d7b9330e533fe48d8ec61810160bca33b7cab5eeb3cb4fe"
+}

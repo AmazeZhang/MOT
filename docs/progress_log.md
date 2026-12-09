@@ -1781,3 +1781,9 @@
 - **S25 复核归档（`49c6eb6`）：** Stage A0 纯 CPU 二次备份 100% 验收通过（`mot_core_thesis_bundle_20261208.tar.gz` `719 MB` 与 `mot_optional_aux_weights_and_dets_20261208.tar.gz` `2.40 GB` + `SHA256SUMS.txt`）。Stage B `DEIM D-FINE-L 640×640` 12 轮虽有限收敛（`22.67 FPS`），但因 `640×640` 正方形缩放与缺 CrowdHuman 预训练，在 `val25` 静态 `DetA` 仅 `78.582 < 79.5`（`FN = 21,800`；`DEIM_OCSORT_BYTE` 达 `52.294 HOTA, FN 30,678`），按预设门控及时止损，未耗 Stage C 算力。
 - **立项 S26（[S26 任务书](a2a/S26_YOLOX_TRAIN40_REALTIME_AND_MOTIP_TASK.md) / [S26 协议](../manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 切回经 S21 验证的 `YOLOX-X (800×1440, MOT17+CrowdHuman 初始化)` 升级至完整 `DanceTrack train40`（零 `val25/test35` 重叠，物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`，硬上限 `14.0h / 80.0 GPUh`），在同一冻结 `train40` 检测底座上一次跑清：① 实时共享 `PAFPN 7×7×256` 特征 `B1/B2_PAFPN_RT`（零逐框 ViT 裁剪）；② 复用 `s25_association.py` 的端到端 `YOLOX_MOTIP_BASE` vs `YOLOX_VDA_MOTIP_OUR`；③ 满血 `train40 ViT-B/16` 上界 `B1/B2_VIT_T40`，并实测物理 GPU 1 端到端 `batch=1` FPS 与峰值显存。
 - **未执行 / 下一步：** 本轮仅冻结 S26 文档并完成 YAML/格式核验，未运行新 GPU；等待用户确认后 `commit` 并 `push` 交由服务器执行 S26。
+
+<!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
+## 2026-12-09 S26 · `train40 YOLOX-X` + 实时 `PAFPN` `B2` + `YOLOX-VDA-MOTIP`
+
+- S26 (`s26_yolox_train40_realtime_and_motip_20261209`): outcome=`COMPLETED_PROMOTION_GATE_NOT_MET`, Stage B DetA=`82.595` (@0.45), qualifying=[], resources=`5.580h / 26.346 GPUh`.
+- 报告目录: `reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209`

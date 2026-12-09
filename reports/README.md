@@ -1,5 +1,8 @@
 # Experiment evidence snapshots
 
+<!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
+- **S26 (`COMPLETED_PROMOTION_GATE_NOT_MET`)**: S26 (`s26_yolox_train40_realtime_and_motip_20261209`): outcome=`COMPLETED_PROMOTION_GATE_NOT_MET`, Stage B DetA=`82.595` (@0.45), qualifying=[], resources=`5.580h / 26.346 GPUh`. [权威报告](feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md)
+
 ## 近期权威报告
 
 | 阶段 | 回传结论 | 证据 |

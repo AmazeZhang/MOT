@@ -1,0 +1,230 @@
+protocol_id: s26_yolox_train40_realtime_and_motip_20261209
+version: 1
+created_on: '2026-12-08'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S26_YOLOX_TRAIN40_REALTIME_AND_MOTIP_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209
+claim_level: ROUTE_B_TRAIN40_REALTIME_SHARED_B2_AND_YOLOX_VDA_MOTIP_E2E_ROUND1
+scheme: route_b_plus_yolox_vda_motip_train40
+
+purpose: >
+  Pivot cleanly after S25 DEIM 640x640 stopped at the Stage B detector gate (DetA 78.582 < 79.5,
+  FN 30,678 vs S21 train32 YOLOX-X FN 16,259) to our proven 800x1440 YOLOX-X foundation
+  upgraded cleanly to full official DanceTrack train40 (40 sequences, 41,796 frames; zero val25
+  or test35 overlap). On top of the exact same frozen Stage B train40 YOLOX-X detections, run
+  three controlled single-seed (seed 13) tracks on DanceTrack val25 with real single-GPU
+  end-to-end FPS and peak VRAM profiling:
+  (1) Real-time single-pass shared-feature PAFPN RoIAlign (7x7x256, zero per-box ViT crop):
+      B1_PAFPN_RT vs B2_PAFPN_RT (directly addressing lightweight real-time efficiency);
+  (2) End-to-end MOTIP In-Context ID Decoder reusing verified s25_association.py on single-pass
+      YOLOX PAFPN RoI features: YOLOX_MOTIP_BASE vs YOLOX_VDA_MOTIP_OUR (pushing real-time E2E
+      HOTA ceiling without weak 640x640 DEIM recall);
+  (3) Full train40 ViT-B/16 ceiling reference: B1_VIT_T40 vs B2_VIT_T40 (measuring the pure
+      train32->train40 lift over S24's 58.374 HOTA and accuracy-vs-FPS tradeoff).
+
+predecessors:
+  s25_report: reports/feasibility/s25_deim_vda_motip_e2e_20261208/README.md
+  s25_decision: DETECTOR_GATE_NOT_MET_AT_STAGE_B_78p582_AND_BACKUP_COMPLETED
+  s24_report: reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md
+  s24_val25_b2_mean_hota: 58.3743155002594
+  s24_val25_b1_mean_hota: 55.52909970283508
+  s24_val25_b0_hota: 53.54148745536804
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+
+upstream:
+  detector_code_repo: https://github.com/noahcao/OC_SORT
+  detector_local_checkout: /media/imc/data/mot-data/third_party/OC_SORT
+  motip_local_checkout: /media/imc/data/mot-data/third_party/MOTIP
+  mot17_crowd_init_ckpt: /media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar
+  mot17_crowd_init_sha256: e3945f3523fd
+  mot17_crowd_init_dancetrack_frames: 0
+  vit_weights_enum: ViT_B_16_Weights.IMAGENET1K_V1
+  vit_weights_sha256: c867db91d3e12c6cbadabb610d73c24a546bf82d8c03a9fea34f43a712ddb0e9
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_split: official_train
+  train_sequences: 40
+  train_frames: 41796
+  calibration_holdout: >
+    Every 8th sorted train40 sequence (5 sequences, last 128 frames each = 640 frames) excluded
+    from Stage C association/ID-decoder fitting and used strictly for inference calibration.
+  eval_split: official_val
+  eval_sequences: 25
+  eval_frames: 25508
+  zero_val25_training_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_forbidden_in_s26: true
+  sportsmot_forbidden_in_s26: true
+  val25_prior_exposure_disclosure: >
+    DanceTrack val25 was evaluated in G1, S16, S23, S24, and S25 Stage B; in S26 it is used
+    strictly for zero-tuning evaluation of the train40 YOLOX-X foundation and three Stage C
+    association tracks.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Stage B runs 6-GPU synchronized DDP (bf16) YOLOX-X 800x1440 training on official train40
+    using the verified S21 recipe. Stage C extracts single-pass PAFPN 7x7x256 RoI features
+    (plus transient memory-backed or bounded ViT-B/16 tokens) on 6 GPUs async, then trains
+    Track 1 (B1/B2_PAFPN_RT) and Track 3 (B1/B2_VIT_T40) in parallel on 4 GPUs and Track 2
+    (YOLOX_MOTIP_BASE vs YOLOX_VDA_MOTIP_OUR) on 2x3-GPU DDP or 2 GPUs, followed by val25
+    evaluation and single-GPU (GPU 1) online batch=1 FPS/VRAM profiling. Never touch GPU 0 or 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+model_and_training_policy:
+  seed: 13
+  stage_b_detector_finetune:
+    architecture: YOLOX_X_SINGLE_CLASS_PERSON_MOT17CH_INIT
+    input_size: [800, 1440]
+    precision: bf16
+    epochs: 16
+    no_aug_epochs: 4
+    total_batch_size: 24
+    min_lr_ratio: 0.10
+    train_data: DanceTrack_train40_only
+    cache_conf_min: 0.10
+    cache_nms_iou: 0.70
+    eval_thresholds: [0.30, 0.45, 0.60]
+  stage_c_shared_detector_tracks:
+    detector_frozen: true
+    inference_emission_policy: STRICT_HIGH_EMIT
+    capacity_matching_rule: >
+      Within each paired track (PAFPN_RT, YOLOX_MOTIP, VIT_T40), control and B2/OUR trainable
+      parameter counts must match within +-5% and share identical optimizer steps, trajectory
+      sampling, and seed 13 initialization for shared layers.
+    causal_inference_requirement: >
+      Strictly online frame-by-frame 1..T rollout, zero GT access, zero future lookahead, with
+      1..200 physical truncation byte-prefix equivalence verified on dancetrack0004 (sorted(val25)[0])
+      for all 7 evaluated arms.
+    efficiency_profiling_requirement: >
+      Measure true end-to-end online batch=1 latency (ms/frame), FPS, and peak CUDA VRAM (GiB)
+      on physical GPU 1 over dancetrack0004 (excluding warmup frames 1..20), breaking down
+      YOLOX-X forward time vs RoI/ViT feature extraction time vs association/ID-decoder time.
+    storage_safety_note: >
+      To keep extra data-disk storage <= 40 GiB, transient ViT-B/16 tokens for Track 3 may use
+      verified anonymous volatile memory (memfd_create, retaining >= 64 GiB RAM reserve as in S24)
+      or be retired after verified Track 3 completion while keeping detections and checkpoints on disk.
+    conditions:
+      B0_OCSORT_USEBYTE:
+        track: reference_motion
+        description: Native OC-SORT + ByteTrack on exact Stage B train40 YOLOX-X val25 detections
+      B1_PAFPN_RT:
+        track: track1_realtime_shared_pafpn
+        description: >
+          Single-pass YOLOX-X PAFPN multi-scale RoIAlign (7x7x256, zero per-box ViT crop) +
+          S23/S24 cured whole-box temporal association + STRICT_HIGH_EMIT calibrated on train40 suffixes
+      B2_PAFPN_RT:
+        track: track1_realtime_shared_pafpn
+        description: >
+          Single-pass YOLOX-X PAFPN multi-scale RoIAlign (7x7x256, zero per-box ViT crop) +
+          B2 neighbor-conditioned spatial visibility mask + quality memory + STRICT_HIGH_EMIT
+      YOLOX_MOTIP_BASE:
+        track: track2_e2e_motip_decoder
+        description: >
+          Single-pass YOLOX-X PAFPN RoIAlign (7x7x256) + pooled 256-d query -> s25_association.py
+          E2E_BASE (MOTIP 6-layer In-Context ID Decoder, uniform whole-box RoI pooling, 12 epochs)
+      YOLOX_VDA_MOTIP_OUR:
+        track: track2_e2e_motip_decoder
+        description: >
+          Single-pass YOLOX-X PAFPN RoIAlign (7x7x256) + pooled 256-d query -> s25_association.py
+          E2E_OUR (B2 neighbor-conditioned spatial visibility mask + L_vis/L_sep + quality-weighted
+          temporal memory -> identical MOTIP 6-layer In-Context ID Decoder, 12 epochs)
+      B1_VIT_T40:
+        track: track3_vit_train40_ceiling
+        description: >
+          Exact S23/S24 B1_WHOLEBOX_VIT (2012 ImageNet-1K ViT-B/16 7x7 crop tokens, 6 epochs,
+          STRICT_HIGH_EMIT) retrained on full train40 detections to isolate train32->train40 lift
+      B2_VIT_T40:
+        track: track3_vit_train40_ceiling
+        description: >
+          Exact S23/S24 B2_VDA_MASK_ONLY (2012 ImageNet-1K ViT-B/16 7x7 crop tokens, 6 epochs,
+          STRICT_HIGH_EMIT) retrained on full train40 detections to isolate train32->train40 lift
+
+stages:
+  A_preflight_smoke_and_lock:
+    actions:
+      - verify_gpu_safety_1_2_3_4_6_7_excluding_0_and_5_and_free_disk_ge_50gb
+      - verify_mot17ch_init_sha256_vit_sha256_and_train40_val25_disjoint
+      - implement_s26_scripts_verify_100step_smokes_param_match_within_5pct_and_prefix_check
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_matched_params_prefix_identical
+  B_yolox_train40_6gpu_ddp_and_detector_gate:
+    actions:
+      - train_YOLOX_X_MOT17CH_on_train40_16ep_bf16_6gpu_ddp_seed13
+      - extract_train40_and_val25_clean_detections_and_single_pass_PAFPN_7x7_rois_zero_gt
+      - evaluate_val25_DetA_at_030_045_060_plus_B0_OCSORT_USEBYTE_and_single_gpu_detector_fps
+    gate: val25_DetA_ge_79p5_hard_stop_pass_at_80p5_zero_gpu_errors
+  C_three_track_association_eval_and_fps_frontier:
+    actions:
+      - train_and_calibrate_Track1_PAFPN_RT_and_Track3_VIT_T40_on_train40_suffixes_strictly
+      - train_and_calibrate_Track2_YOLOX_MOTIP_BASE_vs_OUR_on_train40_clips_and_suffixes
+      - run_strictly_online_val25_TrackEval_CLEAR_prefix_checks_for_all_7_arms
+      - profile_end_to_end_online_batch1_FPS_ms_and_peak_VRAM_on_physical_gpu_1_for_all_tracks
+    gate: 25_of_25_val_seqs_complete_exact_export_zero_gt_zero_val25_tuning
+  D_and_E_frontier_decision_audit_and_stop:
+    actions:
+      - evaluate_s26_promotion_gates_across_Track1_Track2_and_Track3
+      - export_report_bundle_under_reports_feasibility_s26_yolox_train40_realtime_and_motip_20261209
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW, high_overlap_idsw, FPS, ms_per_frame, peak_vram_gib]
+  stage_b_detector_gate_val25:
+    target_deta_min: 80.5
+    hard_stop_deta_below: 79.5
+  stage_c_promotion_gates_to_s27_multiseed_and_test35:
+    track1_pafpn_rt:
+      min_hota: 60.0
+      b2_minus_b1_hota_min: 1.5
+      b2_minus_b1_assa_min: 2.0
+      min_end_to_end_fps_gpu1: 15.0
+    track2_yolox_vda_motip:
+      min_hota: 64.0
+      our_minus_base_hota_min: 1.5
+      our_minus_base_assa_min: 2.0
+      min_end_to_end_fps_gpu1: 15.0
+    track3_vit_train40:
+      min_hota: 60.5
+      b2_minus_b1_hota_min: 1.5
+      b2_minus_b1_assa_min: 2.0
+  strict_stop_rule: >
+    S26 evaluates the full train40 YOLOX-X accuracy-vs-efficiency frontier in one clean round.
+    Only tracks passing their paired promotion gate advance to S27 (3 seeds + official test35
+    submission + SportsMOT). Any track failing its paired gain stops cleanly without micro-tuning.
+
+budgets:
+  wall_hours_target_max: 10.0
+  gpu_hours_target_max: 55.0
+  hard_stop_wall_hours: 14.0
+  hard_stop_gpu_hours: 80.0
+  extra_storage_gib_max: 40.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  test35_authorized: false
+  sportsmot_authorized: false

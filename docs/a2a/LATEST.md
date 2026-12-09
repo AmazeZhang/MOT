@@ -1,5 +1,13 @@
 # Latest Experiment Handoff
 
+<!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
+## 当前状态 · S26 已完成并停在 Stage E（`COMPLETED_PROMOTION_GATE_NOT_MET`）
+
+- S26 (`s26_yolox_train40_realtime_and_motip_20261209`): outcome=`COMPLETED_PROMOTION_GATE_NOT_MET`, Stage B DetA=`82.595` (@0.45), qualifying=[], resources=`5.580h / 26.346 GPUh`.
+- [S26 权威报告](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [结论范围](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/CLAIMS_FROM_RESULTS.md) · [实验审计](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/EXPERIMENT_AUDIT.md)
+
+---
+
 ## 当前任务 · S26（路线 B + 端到端融合：`train40` 满血 `YOLOX-X 800×1440` + 实时共享特征 `B2` + `YOLOX-VDA-MOTIP`，`DESIGN_READY_NOT_RUN`）
 
 研究端已冻结并下发 **`s26_yolox_train40_realtime_and_motip_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`、硬上限 `14.0h / 80.0 GPUh`）：
