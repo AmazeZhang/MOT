@@ -1787,3 +1787,10 @@
 
 - S26 (`s26_yolox_train40_realtime_and_motip_20261209`): outcome=`COMPLETED_PROMOTION_GATE_NOT_MET`, Stage B DetA=`82.595` (@0.45), qualifying=[], resources=`5.580h / 26.346 GPUh`.
 - 报告目录: `reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209`
+
+
+## 2026-12-09 · S26 研究端复核与立项 S27（零检测重训：`PAFPN_RT` 3 种子 + `test35` + `MOTIP v2` 修复探针）
+
+- **S26 复核与本地对账（`e659edd`）：** 独立核对 `per_sequence_metrics.csv`（7 组 × 25 段）与 `aggregate_metrics.csv` 全部 IDSW/FP/FN 零误差；物理 GPU `0/5` 零触碰（`5.580h / 26.346 GPUh`，占盘 `14.80 GiB`）。核心发现：① Stage B 满血 `train40 YOLOX-X 800×1440` 静态 `DetA = 82.595`（`@0.45`, GPU 1 `22.51 FPS`）；② 单次前向共享特征 **`B2_PAFPN_RT`（`59.473 HOTA / 44.037 AssA / 59.268 IDF1 / 89.773 MOTA / 2,072 IDSW / 1,384 高交叠 IDSW / 19.40 FPS / 0.755 GiB`）全方位反超外挂 `ViT-B/16` 版 `B2_VIT_T40`（`59.371 / 16.62 FPS / 1.064 GiB / 2,339 IDSW`）**，相对 `B1_PAFPN_RT` 净增 `+2.535 HOTA / +3.556 AssA / -186 高交叠 IDSW`，相对原生 `B0` 净增 `+4.926 HOTA` 且高交叠 IDSW 仅 `+5`；③ 复核 `scripts/s25_association.py` 与 `scripts/s26_trackers.py` 定位 Track 2（`MOTIP 13.977/15.253`）失灵的三大代码根因（缺归一化 2D 框坐标编码 `[cx/W, cy/H, w/W, h/H]`、未接上游 `TrajectoryModeling` 且扁平 `T=1`、稀疏 4 帧单步监督）。
+- **立项 S27（[S27 任务书](a2a/S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md) / [S27 协议](../manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 零检测重训复用 S26 冻结 `train40 YOLOX-X` 与 `PAFPN` 缓存（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 7.0h / 35.0 GPUh`、硬上限 `10.0h / 55.0 GPUh`，额外磁盘 `<= 25.0 GiB`）：① Part 1 复用 S26 `seed 13` 并补训 `seed 37/73` 完成 `B2_PAFPN_RT` vs `B1_PAFPN_RT`（+ `B0_KALMAN_MATCHED`）`val25` 3 种子确认，同时打包核验 7 份官方 `DanceTrack test35` CodaBench ZIP；② Part 2 对等修复上述三项接口缺陷的 `YOLOX_MOTIP_BASE_V2` vs `YOLOX_VDA_MOTIP_OUR_V2` 单轮 `seed 13` 探针（带 Stage A `100-step CE < 1.20` 硬门与 GPU 1 真机测速）。
+- **未执行 / 下一步：** 校验 S27 YAML 与工作树 diff 后等待用户确认 `commit` 并 `push` 交由服务器启动 S27。

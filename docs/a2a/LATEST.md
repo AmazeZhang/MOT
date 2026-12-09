@@ -1,24 +1,22 @@
 # Latest Experiment Handoff
 
-<!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
-## 当前状态 · S26 已完成并停在 Stage E（`COMPLETED_PROMOTION_GATE_NOT_MET`）
+## 当前任务 · S27（零检测重训：实时共享特征 `PAFPN_RT` 3 种子封板 + `test35` 提交包 + `YOLOX-VDA-MOTIP v2` 修复探针，`DESIGN_READY_NOT_RUN`）
 
-- S26 (`s26_yolox_train40_realtime_and_motip_20261209`): outcome=`COMPLETED_PROMOTION_GATE_NOT_MET`, Stage B DetA=`82.595` (@0.45), qualifying=[], resources=`5.580h / 26.346 GPUh`.
-- [S26 权威报告](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [结论范围](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/CLAIMS_FROM_RESULTS.md) · [实验审计](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/EXPERIMENT_AUDIT.md)
+研究端已复核 S26（`e659edd`）并冻结下发 **`s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 7.0h / 35.0 GPUh`、硬上限 `10.0h / 55.0 GPUh`，新增磁盘 `<= 25.0 GiB`），**完全复用 S26 冻结 `train40 YOLOX-X 800×1440` 底座（`DetA = 82.595 @ 0.45`，零检测重训）与 `PAFPN 7×7×256` 缓存**：
+1. **Stage A（复用锁与 `MOTIP v2` 收敛冒烟门）：** 校验 S26 权重/缓存/s13 校验和；对等修复 `YOLOX_MOTIP_BASE_V2` 与 `YOLOX_VDA_MOTIP_OUR_V2` 的三大接口缺陷（归一化 2D 框坐标编码 `[cx/W, cy/H, w/W, h/H]`、上游 `TrajectoryModeling + IDDecoder` 完整 `(B, G, T, N, C)` 多帧接口、连续多帧片段监督），强制过 `<= ±5%` 等参、200 帧前缀一致与 `100-step` 身份交叉熵 `< 1.20` 硬门；
+2. **Stage B（Part 1：`PAFPN_RT` 3 种子确认，`val25`）：** 核验复用 S26 `seed 13`（`B2_PAFPN_RT 59.473` / `B1_PAFPN_RT 56.937` / `B0 54.547`），并行补训并标定 `seed 37` 与 `seed 73`（严格在 `train40[::8]` 640 留出尾帧、`STRICT_HIGH_EMIT`），补同管道纯运动对照 `B0_KALMAN_MATCHED`（含 GPU 1 测速）；
+3. **Stage C（Part 1：官方 `DanceTrack test35` 提交包）：** 在 `test35`（35 段 / 38,448 帧，零 GT）生成并全量核验 **7 份 CodaBench ZIP**（`B0_OCSORT_USEBYTE` + `B1/B2_PAFPN_RT` 各 3 种子，`READY_NOT_SUBMITTED`），按需回收临时 `test35` `roi.bin`；
+4. **Stage D（Part 2：`YOLOX-VDA-MOTIP v2` 受控修复探针，`seed 13`）：** 2×3 卡 DDP 训练并标定修复版 `BASE_V2` vs `OUR_V2`，评测完整 `val25` 与物理 GPU 1 `batch=1` 端到端 FPS/显存（仅跑 1 轮，严禁私自微调）；
+5. **Stage E 裁决停机：** 导出至 `reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/`，更新索引与日志，严禁触碰 `SportsMOT`，停在 Stage E（不自动 commit/push）。
+[S27 任务书](S27_PAFPN_RT_MULTISEED_TEST35_AND_MOTIP_V2_TASK.md) · [S27 协议](../../manifests/protocols/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209.yaml)
 
 ---
 
-## 当前任务 · S26（路线 B + 端到端融合：`train40` 满血 `YOLOX-X 800×1440` + 实时共享特征 `B2` + `YOLOX-VDA-MOTIP`，`DESIGN_READY_NOT_RUN`）
+<!-- S26:s26_yolox_train40_realtime_and_motip_20261209 -->
+## 前序阶段 · S26 满血 `train40 YOLOX-X` + 实时共享 `B2` + `YOLOX-VDA-MOTIP`（`COMPLETED_PROMOTION_GATE_NOT_MET`）
 
-研究端已冻结并下发 **`s26_yolox_train40_realtime_and_motip_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 10.0h / 55.0 GPUh`、硬上限 `14.0h / 80.0 GPUh`）：
-1. **Stage A–B（满血 `train40` 检测底座）：** 沿用 S21 成熟配方（`MOT17+CrowdHuman` 初始化、`800×1440`、`bf16`、`16` 轮、6 卡 DDP）在完整官方 `DanceTrack train40`（40 段 / 41,796 帧，零 `val25/test35` 重叠）精调 `YOLOX-X`，过 `val25 DetA >= 80.5` 硬门（止损 `< 79.5`）并实测单卡检测 FPS；
-2. **Stage C（同冻结检测流跑清“精度—速度前沿”三分支，`seed 13`）：**
-   - **分支 1（轻量实时共享特征）：** `B1_PAFPN_RT` vs `B2_PAFPN_RT`（直读单次前向 `PAFPN 7×7×256` RoIAlign，零逐框 ViT 裁剪，`STRICT_HIGH_EMIT`）；
-   - **分支 2（端到端 `MOTIP` ID 解码）：** `YOLOX_MOTIP_BASE` vs `YOLOX_VDA_MOTIP_OUR`（复用 S25 已验 [s25_association.py](../../scripts/s25_association.py) 接入同 `PAFPN` 特征）；
-   - **分支 3（满血 `train40` `ViT-B/16` 上界）：** `B1_VIT_T40` vs `B2_VIT_T40`（定量测 `train32 → train40` 净涨点）；
-   - 全部在 `train40 ::8` 留出尾部标定并在 `val25` 零调参闭环评测 + 物理 GPU 1 实测端到端 `batch=1` FPS 与峰值显存；
-3. **Stage D/E 裁决停机：** 导出至 `reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/`，严禁触碰 `test35` 与 `SportsMOT`，停在 Stage E（未启动 GPU，不自动 commit/push）。
-[S26 任务书](S26_YOLOX_TRAIN40_REALTIME_AND_MOTIP_TASK.md) · [S26 协议](../../manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml)
+北京时间 2026-12-09 05:44:40 完成 S26（`5.580h / 26.346 GPUh`，额外占盘 `14.80 GiB`，物理 GPU `0/5` 零触碰）。Stage B 满血 `train40 YOLOX-X 800×1440` 静态 **`DetA = 82.595`**（`@0.45`，GPU 1 `22.51 FPS`）大幅过门。**重大突破**：轻量单次前向共享特征 **`B2_PAFPN_RT`（`59.473 HOTA / 44.037 AssA / 59.268 IDF1 / 89.773 MOTA / 2,072 IDSW / 1,384 高交叠 IDSW / 19.40 FPS / 0.755 GiB / 356K 参数`）全方位 Pareto 反超外挂 `ViT-B/16` 版 `B2_VIT_T40`（`59.371 / 16.62 FPS / 1.064 GiB`）**，相对 `B1_PAFPN_RT` 净增 `+2.535 HOTA / +3.556 AssA / -186 高交叠 IDSW`，相对原生 `B0 (54.547)` 净增 `+4.926 HOTA / +6.371 AssA` 且高交叠 IDSW 仅 `+5`（仅因单 `seed 13` 距 `60.0` 硬线差 `0.527` 形式记作未过门）。Track 2（`MOTIP 13.977/15.253`）代码复盘实锤因缺归一化 2D 框坐标编码与 `TrajectoryModeling` 多帧接口导致盲猜（`CE ~ 2.02`），均由 **S27** 承接封板与单轮修复。
+- [S26 权威报告](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md) · [结论范围](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/CLAIMS_FROM_RESULTS.md) · [实验审计](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/EXPERIMENT_AUDIT.md)
 
 ---
 
