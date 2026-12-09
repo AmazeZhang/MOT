@@ -1823,3 +1823,11 @@ Part 1 八组 `val25` 与七份 `test35` ZIP（`35` 段 / `38,551` 帧，`READY_
 - **S27 本地对账与代码审计：** 独立核对 `aggregate_metrics.csv` 与 `per_sequence_metrics.csv` 8 组 × 25 段全部 IDSW/FP/FN 零误差，核验 7 份 `test35`（`35` 段 / `38,551` 帧）CodaBench ZIP 全部就绪（`READY_NOT_SUBMITTED`；随后用户已上传 `seed 73` 配对包并回报 CodaBench 线上 `test35` HOTA：`B1_PAFPN_RT_s73.zip = 60.0`、`B2_PAFPN_RT_s73.zip = 61.80`，盲测净增 **`+1.80` HOTA**，其余指标与 `B0 / s13 / s37` 待补齐）。Part 1 正式确认 **`B2_PAFPN_RT` 3 种子均值 `59.607 ± 0.583 HOTA / 44.345 AssA / 59.716 IDF1 @ 19.40 FPS / 0.755 GiB`**（相对 `B1 +2.544 HOTA / +3.587 AssA`，相对 `B0_KALMAN_MATCHED +5.337`，相对 `B0_OCSORT +5.061`）。审计 `scripts/s27_v2_train.py` 定位 Part 2 100 步停在 `CE 3.97` 的四项根因：① 历史张量未按轨迹槽位列对齐导致 `TrajectoryModeling` 跨帧混杂不同目标；② `IDDecoder` 关闭了 `use_aux_loss`；③ 缺 `G=4` 词槽重排、梯度累积与 warmup；④ 10 秒 100 步短门对从零训练 18.6M 6 层 Transformer 过短。
 - **立项 S28（[S28 任务书](a2a/S28_YOLOX_VDA_MOTIP_V2_ALIGNED_TASK.md) / [S28 协议](../manifests/protocols/s28_yolox_vda_motip_v2_aligned_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 零检测重训复用 S26 冻结 `train40 YOLOX-X` 与 `PAFPN` 缓存（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 3.5h / 20.0 GPUh`、硬上限 `5.5h / 32.0 GPUh`，额外磁盘 `<= 5.0 GiB`），对等修复上述四项缺陷后，先过 1-epoch 收敛与 `OnlineV2` 640 尾帧在线一致硬门（`CE < 1.00`, `top-1 >= 75%`, `proxy >= 40.0`），再跑 24 轮 `2×3` 卡 DDP 与 `val25` 闭环及 GPU 1 真机测速；本轮作为冻结 `PAFPN + MOTIP v2` 的最终裁决轮。
 - **未执行 / 下一步：** 校验 S28 YAML 与工作树 diff 后等待用户确认 `commit` 并 `push` 交由服务器启动 S28。
+
+<!-- S28_RUNTIME_HANDOFF -->
+## S28 运行交接（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
+
+S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=4`, `24` 轮，`seed 13`）全流程：**`YOLOX_VDA_MOTIP_OUR_V2` 取得 `56.106 HOTA / 39.546 AssA / 55.627 IDF1 / 89.168 MOTA / 4104 IDSW @ 16.53 FPS (0.825 GiB VRAM)`**，相对 `YOLOX_MOTIP_BASE_V2`（`58.969 HOTA / 43.318 AssA`）净胜 `-2.862 HOTA / -3.772 AssA`，晋级门 `NOT_MET -> CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`。 GPU `0/5` 零触碰，资源 `4.019h / 15.229 GPUh`。停止于 Stage E（未自动 commit/push），待研究端复核与独立审阅。
+
+[权威报告](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md)
+

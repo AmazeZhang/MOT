@@ -1,3 +1,10 @@
+<!-- S28_RUNTIME_HANDOFF -->
+## S28 运行交接（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
+
+S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=4`, `24` 轮，`seed 13`）全流程：**`YOLOX_VDA_MOTIP_OUR_V2` 取得 `56.106 HOTA / 39.546 AssA / 55.627 IDF1 / 89.168 MOTA / 4104 IDSW @ 16.53 FPS (0.825 GiB VRAM)`**，相对 `YOLOX_MOTIP_BASE_V2`（`58.969 HOTA / 43.318 AssA`）净胜 `-2.862 HOTA / -3.772 AssA`，晋级门 `NOT_MET -> CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`。 GPU `0/5` 零触碰，资源 `4.019h / 15.229 GPUh`。停止于 Stage E（未自动 commit/push），待研究端复核与独立审阅。
+
+[权威报告](feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md)
+
 <!-- S27_RUNTIME_HANDOFF -->
 ## S27 运行交接（2026-12-09 · `COMPLETED` · 审计 `WARN`）
 

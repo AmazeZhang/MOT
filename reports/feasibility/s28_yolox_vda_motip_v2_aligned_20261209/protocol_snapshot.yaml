@@ -1,0 +1,222 @@
+protocol_id: s28_yolox_vda_motip_v2_aligned_20261209
+version: 1
+created_on: '2026-12-09'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S28_YOLOX_VDA_MOTIP_V2_ALIGNED_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209
+claim_level: FROZEN_PAFPN_YOLOX_VDA_MOTIP_V2_ALIGNED_FINAL_PROBE
+scheme: s26_frozen_train40_yolox_pafpn_motip_v2_track_aligned
+
+purpose: >
+  Run ONE clean, bug-fixed, zero-detector-retraining controlled seed 13 probe of
+  YOLOX_MOTIP_BASE_V2 vs YOLOX_VDA_MOTIP_OUR_V2 on top of the verified frozen S26 Stage B
+  train40 YOLOX-X foundation (val25 static DetA = 82.595 @ 0.45, 22.51 FPS on GPU 1) and
+  its pre-extracted train40/val25 single-pass PAFPN 7x7x256 RoI caches.
+  In S27, Part 1 (B2_PAFPN_RT 3-seed confirmation: 59.607 +- 0.583 HOTA @ 19.40 FPS / 0.755 GiB,
+  +2.544 vs B1_PAFPN_RT, +5.337 vs B0_KALMAN_MATCHED, +5.061 vs B0_OCSORT_USEBYTE, and 7 verified
+  official DanceTrack test35 ZIPs) PASSED cleanly, whereas Part 2 (MOTIP v2) stopped at the
+  10-second Stage A 100-step CE gate (4.92 -> 3.97 > 1.20). Code audit of s27_v2_train.py exposed
+  four exact root causes fixed identically for both arms in S28:
+  (1) Track-column alignment: trajectory_features[:, j] MUST follow the same GT track j across
+      time 0..T-1 (matching upstream TrajectoryModeling and OnlineV2), whereas s27_v2_train.py
+      stacked raw per-frame detection indices and scrambled different identities within each column;
+  (2) Upstream IDDecoder auxiliary loss: enable use_aux_loss=True across all 6 decoder layers
+      (upstream MOTIP default) instead of use_aux_loss=False;
+  (3) Stable Transformer optimization: G=4 parallel random ID-slot permutations per clip,
+      effective mini-batch accumulation (12 clips/step across 3 DDP ranks), linear LR warmup,
+      and appropriate AdamW lr=1.5e-4 (preventing S27's unclipped 5,773/step early gradient spike);
+  (4) Realistic 1-epoch Stage A convergence + online-consistency gate (instead of a 10-second
+      100-step gate on an 18.6M from-scratch 6-layer Transformer).
+  Goal: determine definitively within <= 3.5h wall clock whether single-pass frozen PAFPN +
+  properly aligned MOTIP IDDecoder + VDA breaks into the 64-69+ HOTA real-time (>= 15 FPS)
+  SOTA tier, closing the frozen-PAFPN MOTIP route cleanly if it does not.
+
+predecessors:
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_part1_b2_3seed_mean_hota: 59.60732698440552
+  s27_part1_b1_3seed_mean_hota: 57.06353783607483
+  s27_part1_b0_kalman_hota: 54.26989197731018
+  s27_part1_b0_ocsort_hota: 54.546791315078735
+  s26_report: reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  s26_detector_deta_val25: 82.59491967527491
+  s26_detector_gate_sha256: 0e4bcd45f618991c3c732a779329b6784c380aabf751219b8958b25f0c5d0565
+  s26_runtime_lock_sha256: 74632962e0fe9af36d7b9330e533fe48d8ec61810160bca33b7cab5eeb3cb4fe
+
+upstream:
+  detector_code_repo: https://github.com/noahcao/OC_SORT
+  detector_local_checkout: /media/imc/data/mot-data/third_party/OC_SORT
+  motip_local_checkout: /media/imc/data/mot-data/third_party/MOTIP
+  detector_retraining_forbidden: true
+  frozen_detector_source: >
+    Exact Stage B final checkpoint and train40/val25 PAFPN 7x7x256 feature caches produced by S26
+    under /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209 (trained from
+    MOT17+CrowdHuman bytetrack_x_mot17.pth.tar strictly on DanceTrack train40; 0 val25/test35 frames).
+  forbidden_inputs:
+    - bytetrack_dance_model.pth.tar
+    - ocsort_dance_model.pth.tar
+    - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+
+data:
+  dataset: DanceTrack
+  manifest: manifests/datasets/dancetrack.yaml
+  train_split: official_train
+  train_sequences: 40
+  train_frames: 41796
+  calibration_holdout: >
+    Exact S26/S27 holdout: every 8th sorted train40 sequence (5 sequences, last 128 frames each =
+    640 frames) excluded from all MOTIP v2 fitting and used strictly for online inference
+    threshold calibration.
+  eval_split: official_val
+  eval_sequences: 25
+  eval_frames: 25508
+  zero_val25_training_overlap: true
+  zero_val25_tuning_allowed: true
+  test35_forbidden_in_s28: true
+  sportsmot_forbidden_in_s28: true
+  val25_prior_exposure_disclosure: >
+    DanceTrack val25 was evaluated in G1, S16, S23, S24, S25 Stage B, S26, and S27 Part 1; in S28
+    it is used strictly for zero-tuning evaluation of the repaired seed 13 MOTIP v2 probe.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Zero detector training. Stage A runs 1-epoch convergence & online-consistency sanity smoke
+    for YOLOX_MOTIP_BASE_V2 and YOLOX_VDA_MOTIP_OUR_V2 in parallel on 2 allowed GPUs (GPUs 1 & 2).
+    Upon passing Stage A, Stage B trains both arms concurrently via 2x3-GPU DDP (GPUs 1,2,3 vs
+    4,6,7) for 24 epochs, Stage C calibrates strictly on train40[::8] suffixes and evaluates full
+    val25 across allowed GPUs plus true batch=1 online profiling on physical GPU 1. Never touch
+    GPU 0 or 5.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+model_and_training_policy:
+  detector_frozen: true
+  seed: 13
+  arms:
+    YOLOX_MOTIP_BASE_V2: >
+      Single-pass frozen S26 PAFPN 7x7x256 RoI (uniform spatial pooling) + normalized 2D box
+      sinusoidal+MLP position encoding ([cx/W, cy/H, w/W, h/H] -> 256-d) -> upstream MOTIP
+      TrajectoryModeling + 6-layer IDDecoder (use_aux_loss=True, num_id_vocabulary=50,
+      rel_pe_length=30) trained on strictly track-aligned (B, G, T, M_tracks, C) clips.
+    YOLOX_VDA_MOTIP_OUR_V2: >
+      Identical normalized 2D box encoding, upstream TrajectoryModeling, and 6-layer IDDecoder
+      (use_aux_loss=True), replacing uniform RoI pooling with B2 neighbor-conditioned spatial
+      visibility mask (+ L_vis / L_sep + cut-paste occlusion supervision) and quality-weighted
+      trajectory memory scaling.
+  mandatory_s28_fixes_over_s27:
+    - fix1_strict_track_aligned_trajectory_columns: >
+        For each contiguous clip (length L = 20 frames, sampling stride in {1, 2}, anchor_stride = 16),
+        collect up to M <= 50 distinct matched GT tracks in the clip and place track j strictly in
+        column j across all history frames t = 0..L-2: trajectory_features[t, j], trajectory_boxes[t, j],
+        trajectory_id_labels[t, j] = slot_map[track_j], trajectory_masks[t, j] = (track j absent or
+        randomly dropped at frame t). Randomly permute per-frame detection order in unknown_features
+        and unknown_boxes (t = 1..L-1) so column-index shortcuts are mathematically impossible and
+        training matches OnlineV2 inference 100%.
+    - fix2_upstream_aux_loss_on_all_6_layers: >
+        Instantiate upstream IDDecoder with use_aux_loss=True and use_shared_aux_head=True; sum
+        (or mean) cross-entropy identity loss across the final output and all 5 intermediate decoder
+        layers exactly as in upstream MOTIP (logging final-layer CE and top-1 ID accuracy explicitly).
+    - fix3_parallel_id_groups_and_warmup_optimization: >
+        Use G = 4 independent random ID-slot permutations per clip (native MOTIP G dimension in
+        (B=1, G=4, T, N, C)) with gradient accumulation of 4 clips per rank (effective 12 clips x 4
+        groups = 48 group-clips per optimizer step across 3 DDP ranks), AdamW (lr = 1.5e-4,
+        weight_decay = 1e-4, grad_clip = 1.0), and linear warmup over the first 5% of total steps
+        followed by cosine decay to 0.1x lr. Epochs = 24 (fixed final checkpoint, zero val25 selection).
+    - fix4_runtime_tracker_newborn_and_id_calibration: >
+        Calibrate (id_thresh, newborn_thresh) over a compact 15-point grid
+        (id_thresh in {0.10, 0.20, 0.30, 0.40, 0.50} x newborn_thresh in {0.45, 0.55, 0.65})
+        strictly on the 640 train40[::8] held-out suffix frames (zero val25 access) using exact
+        OnlineV2 rollout with det_cutoff = 0.45 and window = 30 frames.
+  capacity_matching_rule: >
+    YOLOX_MOTIP_BASE_V2 and YOLOX_VDA_MOTIP_OUR_V2 trainable parameter counts must match within
+    +-5%, share identical seed 13 initialization for all common tensors, and execute identical
+    clip order, ID-slot permutations, and optimizer steps.
+  stage_a_1epoch_convergence_and_online_gate: >
+    Run 1 full epoch on train40 (excluding calibration suffixes) for both arms (~3-5 min on 2 GPUs)
+    using warmed-up lr=1.5e-4 (no premature decay to 0.1x). Gate PASS requires ALL of:
+    (1) Parameter gap <= +-5%, identical shared init, finite nonzero gradients across all modules;
+    (2) Unit test verifying track-column alignment (same track ID along every history column) and
+        shuffled unknown detection order (no column-index shortcut);
+    (3) Final-layer identity CE (last 20% of epoch 1 steps) < 1.00 AND train top-1 ID accuracy
+        >= 75% in BOTH arms;
+    (4) Epoch-1 OnlineV2 sanity rollout on the 640 train40[::8] held-out suffix frames achieves
+        matched_idf1_proxy >= 40.0 in BOTH arms (confirming train-inference alignment before
+        launching full 24-epoch DDP training);
+    (5) 1..200 physical truncation byte-prefix equivalence on dancetrack0004 (val25, zero GT).
+  causal_inference_requirement: >
+    Strictly online frame-by-frame 1..T rollout, zero GT access, zero future lookahead, with
+    1..200 physical truncation byte-prefix equivalence verified on dancetrack0004 for both final
+    trained arms.
+  efficiency_profiling_requirement: >
+    Measure true end-to-end online batch=1 latency (ms/frame), FPS, and peak CUDA VRAM (GiB) on
+    physical GPU 1 over dancetrack0004 (excluding warmup frames 1..20) for both final MOTIP v2
+    arms, breaking down YOLOX-X detector ms, PAFPN RoI ms, and MOTIP v2 association ms.
+
+stages:
+  A_preflight_reuse_lock_and_1epoch_motip_v2_gate:
+    actions:
+      - verify_gpu_safety_1_2_3_4_6_7_excluding_0_and_5_and_free_disk_ge_50gb
+      - verify_s26_frozen_detector_and_pafpn_cache_sha256s
+      - implement_s28_track_aligned_motip_v2_with_aux_loss_G4_and_warmup
+      - run_unit_checks_param_match_1epoch_convergence_suffix_proxy_ge_40_and_200f_prefix
+      - lock_runtime_lock_json
+    gate: zero_gpu_errors_ce_lt_1p00_top1_ge_75pct_suffix_proxy_ge_40_prefix_identical
+  B_motip_v2_24epoch_2x3gpu_ddp_training:
+    actions:
+      - train_YOLOX_MOTIP_BASE_V2_on_gpus_1_2_3_and_YOLOX_VDA_MOTIP_OUR_V2_on_gpus_4_6_7_24ep_seed13
+      - verify_exact_cpu_checkpoint_reload_and_zero_nonfinite_steps
+    gate: both_arms_complete_24ep_exact_reload_finite_curves
+  C_calibration_val25_eval_and_gpu1_profiling:
+    actions:
+      - calibrate_id_thresh_and_newborn_thresh_strictly_on_640_train40_suffix_frames
+      - evaluate_full_val25_TrackEval_CLEAR_and_200f_prefix_for_both_arms
+      - profile_end_to_end_batch1_FPS_ms_and_peak_VRAM_on_physical_gpu_1
+    gate: 25_of_25_val_seqs_complete_zero_val25_tuning_gpu1_profiled
+  D_and_E_decision_audit_and_stop:
+    actions:
+      - evaluate_s28_promotion_gate_against_64p0_HOTA_and_S27_PAFPN_RT_reference
+      - export_report_bundle_under_reports_feasibility_s28_yolox_vda_motip_v2_aligned_20261209
+      - update_reports_README_docs_progress_log_docs_a2a_LATEST
+    stop_after: stage_e_wait_for_research_review_no_commit_no_push
+
+evaluation_and_gates:
+  primary_metrics: [HOTA, AssA, IDF1, DetA, MOTA, IDSW, high_overlap_idsw, after_gap_idsw, FPS, ms_per_frame, peak_vram_gib]
+  promotion_gate_to_s29_multiseed_and_test35:
+    our_v2_min_hota: 64.0
+    our_minus_base_hota_min: 1.5
+    our_minus_base_assa_min: 2.0
+    min_end_to_end_fps_gpu1: 15.0
+  strict_stop_rule: >
+    S28 is the final controlled probe of frozen-PAFPN YOLOX + MOTIP v2. Do NOT run any additional
+    tuning or retries if Stage A or Stage D/E gate fails; preserve all curves, calibration tables,
+    and val25 metrics and stop cleanly at Stage E for research decision.
+
+budgets:
+  wall_hours_target_max: 3.5
+  gpu_hours_target_max: 20.0
+  hard_stop_wall_hours: 5.5
+  hard_stop_gpu_hours: 32.0
+  extra_storage_gib_max: 5.0
+  minimum_remaining_free_gib: 50.0
+  compatibility_repair_budget: 2
+  multi_seed_authorized: false
+  test35_authorized: false
+  sportsmot_authorized: false

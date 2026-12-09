@@ -1,0 +1,41 @@
+{
+  "head_commit": "4354a43e758542a75bd8b47cf536634f88ef9927",
+  "dirty": true,
+  "git_status_lines": [
+    "?? scripts/s28_common.py",
+    "?? scripts/s28_eval.py",
+    "?? scripts/s28_model.py",
+    "?? scripts/s28_pipeline.py",
+    "?? scripts/s28_report.py",
+    "?? scripts/s28_scoring.py",
+    "?? scripts/s28_train.py",
+    "?? scripts/verify_s28_report.py"
+  ],
+  "module_sha256": {
+    "scripts/s28_common.py": "db862fdf23364eda924c41d4e1c4b9c302023f832e809d2a00b020be533a4938",
+    "scripts/s28_model.py": "2bc7f0600c938b423acce4e14ce7203ae1d8d2f94f5f1e6d8da5859f5b4217a2",
+    "scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f",
+    "scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514",
+    "scripts/s28_scoring.py": "bff08e1e71253dbeb006232ca796234fb8d6557235a1a92f379609ea5700d837",
+    "scripts/s28_report.py": "2b06266bbc3abd6a2f5367b63631361910e106ded3219d95e724f09404273c39",
+    "scripts/verify_s28_report.py": "3e2a0514afecdd1bc6353b7fb9ac4221120ddfbc966bd58662eeb4610102ddc0",
+    "scripts/s28_pipeline.py": "dc3b58d444a6f31f098891bbbd200a6caaa5205b23ffb101760c8b15babe307a"
+  },
+  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "choices": {
+    "seed": 13,
+    "arms": [
+      "YOLOX_MOTIP_BASE_V2",
+      "YOLOX_VDA_MOTIP_OUR_V2"
+    ],
+    "fixes": {
+      "fix1": "strict track-aligned trajectory columns (t, j) + per-frame shuffled unknown queries",
+      "fix2": "IDDecoder use_aux_loss=True, use_shared_aux_head=True across all 6 layers",
+      "fix3": "G=4 parallel ID permutations, accum=4 clips/rank (48 group-clips/step on 3 DDP ranks), lr=1.5e-4, 5% warmup + cosine decay 24ep",
+      "fix4": "15-point (id_thresh x newborn_thresh) OnlineV2 calibration strictly on 640 train40[::8] suffixes"
+    },
+    "stage_a_gate": "1 full epoch warmed-up lr=1.5e-4; last20 final CE < 1.00, top-1 >= 75%, OnlineV2 suffix matched_idf1_proxy >= 40.0, 200f prefix"
+  },
+  "frozen_at": "2026-12-09T16:16:18.416594+08:00",
+  "protocol_sha256": "82b3491622d79cb95b7b62c9aa4b460c062a69121c345fc90216169f4176ab43"
+}

@@ -1,15 +1,11 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S28（零检测重训：轨迹列对齐 + 辅助监督收官探针 `YOLOX-VDA-MOTIP v2`，`DESIGN_READY_NOT_RUN`）
+<!-- S28_RUNTIME_HANDOFF -->
+## S28 运行交接（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
 
-研究端已复核 S27（Part 1 `PAFPN_RT` 3 种子确认与 7 份 `test35` ZIP 全部 `PASS` 封板；Part 2 仅在 10 秒 100 步 CE 短门停止，代码审计定位出 `s27_v2_train.py` 历史轨迹未按轨迹槽位列对齐且未开 6 层辅助监督与 warmup），正式立项冻结 **`s28_yolox_vda_motip_v2_aligned_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 3.5h / 20.0 GPUh`、硬上限 `5.5h / 32.0 GPUh`，新增磁盘 `<= 5.0 GiB`），**完全复用 S26 冻结 `train40 YOLOX-X 800×1440`（`DetA = 82.595`）与 `PAFPN 7×7×256` 缓存（零检测重训）**：
-1. **Stage A（复用锁、轨迹列对齐单测与 `1-epoch` 收敛/在线一致硬门，`~10 min`）：** 对等修复 `YOLOX_MOTIP_BASE_V2` 与 `YOLOX_VDA_MOTIP_OUR_V2` 四项缺陷：① `trajectory_features[:, j]` 严格按真值轨迹 `j` 跨时间列对齐且 `unknown_features` 帧内检测顺序随机打乱（杜绝列索引作弊）；② `IDDecoder` 开启 `use_aux_loss=True` 监督全 6 层；③ `G=4` 并行词槽重排 + 累积 12 clips/步 + `lr=1.5e-4` 线性 warmup；④ 跑 1 整轮验证末层 `CE < 1.00`、`top-1 >= 75%`、Epoch-1 `OnlineV2` 在 640 留出尾帧 `matched_idf1_proxy >= 40.0` 及 200 帧前缀一致（未过即停）；
-2. **Stage B（`2×3` 卡 DDP `24` 轮配对训练，`seed 13`）：** GPU `1,2,3` 训 `BASE_V2`，GPU `4,6,7` 训 `OUR_V2`，固定末轮权重并校验 CPU 逐位重载；
-3. **Stage C（`train40[::8]` 640 尾帧 `(id_thresh, newborn_thresh)` 标定、`val25` 闭环与 GPU 1 实测 FPS/显存）：** 零 `val25` 调参完成官方 TrackEval/CLEAR/200 帧前缀及单卡 `batch=1` 延迟分解；
-4. **Stage D/E 裁决停机：** 按 `HOTA >= 64.0`、`OUR_V2 - BASE_V2 >= +1.5 HOTA / +2.0 AssA`、`FPS >= 15.0` 裁决；本轮为冻结 `PAFPN` `MOTIP v2` 最后一轮，严禁触碰 `test35` 与 `SportsMOT`，导出至 `reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/` 后停在 Stage E（不自动 commit/push）。
-[S28 任务书](S28_YOLOX_VDA_MOTIP_V2_ALIGNED_TASK.md) · [S28 协议](../../manifests/protocols/s28_yolox_vda_motip_v2_aligned_20261209.yaml)
+S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=4`, `24` 轮，`seed 13`）全流程：**`YOLOX_VDA_MOTIP_OUR_V2` 取得 `56.106 HOTA / 39.546 AssA / 55.627 IDF1 / 89.168 MOTA / 4104 IDSW @ 16.53 FPS (0.825 GiB VRAM)`**，相对 `YOLOX_MOTIP_BASE_V2`（`58.969 HOTA / 43.318 AssA`）净胜 `-2.862 HOTA / -3.772 AssA`，晋级门 `NOT_MET -> CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`。 GPU `0/5` 零触碰，资源 `4.019h / 15.229 GPUh`。停止于 Stage E（未自动 commit/push），待研究端复核与独立审阅。
 
----
+[权威报告](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md) · [实验审计](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/EXPERIMENT_AUDIT.md) · [结论范围](../../reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/CLAIMS_FROM_RESULTS.md)
 
 <!-- S27_RUNTIME_HANDOFF -->
 ## 前序阶段 · S27 `PAFPN_RT` 3 种子确认与 `test35` 打包（`COMPLETED` · Part 1 `PASS` · 审计 `WARN` 暂定）

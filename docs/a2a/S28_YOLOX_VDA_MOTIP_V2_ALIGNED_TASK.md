@@ -1,6 +1,6 @@
 # S28（零检测重训：轨迹列对齐 + 辅助监督收官探针 `YOLOX-VDA-MOTIP v2`）：多卡任务书
 
-> 当前状态：**`DESIGN_READY_NOT_RUN`**（待用户确认并推送后，由服务器按 Stage A→E 自主推进并停在 Stage E）。
+> 当前状态：**`COMPLETED`**（决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`，停于 Stage E）。
 > 冻结协议：[s28_yolox_vda_motip_v2_aligned_20261209.yaml](../../manifests/protocols/s28_yolox_vda_motip_v2_aligned_20261209.yaml)。
 > 前置依据：[S27 权威报告](../../reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md) · [S26 权威报告](../../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md)。
 > 硬件安全基准：[GPU5 PCIe 掉线事故说明](../incidents/GPU5_PCIE_LINK_LOSS_20261201.md)（物理 GPU0 与 GPU5 永久禁用）。

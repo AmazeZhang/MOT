@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "stage_b_authorized": true,
+  "unit_status": "PASS",
+  "arms": {
+    "YOLOX_MOTIP_BASE_V2": {
+      "tail20_final_identity_ce": 0.2146917446249669,
+      "tail20_final_top1_acc": 0.9367627199916613,
+      "matched_idf1_proxy": 81.98112207020893,
+      "prefix_200f": "PASS",
+      "reload": "EXACT",
+      "checks": {
+        "ce_lt_1": true,
+        "top1_ge_75": true,
+        "proxy_ge_40": true,
+        "prefix": true,
+        "reload": true
+      },
+      "gate_passed": true
+    },
+    "YOLOX_VDA_MOTIP_OUR_V2": {
+      "tail20_final_identity_ce": 0.18468676068813591,
+      "tail20_final_top1_acc": 0.9541990583732961,
+      "matched_idf1_proxy": 79.78350843680357,
+      "prefix_200f": "PASS",
+      "reload": "EXACT",
+      "checks": {
+        "ce_lt_1": true,
+        "top1_ge_75": true,
+        "proxy_ge_40": true,
+        "prefix": true,
+        "reload": true
+      },
+      "gate_passed": true
+    }
+  },
+  "evaluated_at": "2026-12-09T16:36:46.792457+08:00",
+  "usage": {
+    "wall_hours": 0.4507001729806264,
+    "gpu_hours": 0.5003560150994195
+  }
+}

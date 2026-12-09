@@ -1,0 +1,104 @@
+{
+  "protocol_id": "s28_yolox_vda_motip_v2_aligned_20261209",
+  "stage_a_gate": "PASS",
+  "stage_a_passed": true,
+  "promotion_gate": false,
+  "decision": "CLOSE_FROZEN_PAFPN_MOTIP_ROUTE",
+  "independent_reproduction": "NOT_RUN",
+  "checks": {
+    "our_v2_min_hota": false,
+    "our_minus_base_hota": false,
+    "our_minus_base_assa": false,
+    "min_end_to_end_fps_gpu1": true
+  },
+  "metrics": {
+    "YOLOX_MOTIP_BASE_V2": {
+      "HOTA": 58.96885395050049,
+      "DetA": 80.5413007736206,
+      "AssA": 43.3180570602417,
+      "IDF1": 58.61464171224261,
+      "MOTA": 89.69389024108587,
+      "IDSW": 3264,
+      "FP": 6613,
+      "FN": 13327,
+      "Frag": 3566
+    },
+    "YOLOX_VDA_MOTIP_OUR_V2": {
+      "HOTA": 56.106412410736084,
+      "DetA": 79.8918604850769,
+      "AssA": 39.54574763774872,
+      "IDF1": 55.62677437293295,
+      "MOTA": 89.16756977632491,
+      "IDSW": 4104,
+      "FP": 7080,
+      "FN": 13205,
+      "Frag": 3618
+    }
+  },
+  "deltas": {
+    "HOTA": -2.8624415397644043,
+    "DetA": -0.6494402885437012,
+    "AssA": -3.772309422492981,
+    "IDF1": -2.987867339309659,
+    "MOTA": -0.526320464760957,
+    "IDSW": 840.0,
+    "FP": 467.0,
+    "FN": -122.0,
+    "Frag": 52.0
+  },
+  "vs_s27_b2_3seed_hota": -3.5009145736694336,
+  "efficiency": {
+    "YOLOX_MOTIP_BASE_V2": {
+      "arm": "YOLOX_MOTIP_BASE_V2",
+      "seed": 13,
+      "sequence": "dancetrack0004",
+      "physical_gpu": 1,
+      "total_frames": 1203,
+      "measured_frames": 1183,
+      "warmup_frames": 20,
+      "detector_ms": 43.84800592771576,
+      "feature_ms": 1.0383470621218216,
+      "association_ms": 14.118644472649313,
+      "ms_per_frame": 59.0049974624869,
+      "fps": 16.947717024066673,
+      "peak_vram_gib": 0.823887825012207,
+      "peak_bytes": 884642816,
+      "online_rows": 4489,
+      "gt_read": false,
+      "timing_boundary": "batch=1 GPU-synchronized compute on physical GPU 1; JPEG disk read excluded",
+      "profiled_at": "2026-12-09T20:06:56.197627+08:00"
+    },
+    "YOLOX_VDA_MOTIP_OUR_V2": {
+      "arm": "YOLOX_VDA_MOTIP_OUR_V2",
+      "seed": 13,
+      "sequence": "dancetrack0004",
+      "physical_gpu": 1,
+      "total_frames": 1203,
+      "measured_frames": 1183,
+      "warmup_frames": 20,
+      "detector_ms": 43.9924586641847,
+      "feature_ms": 1.0302623563437445,
+      "association_ms": 15.488836998143569,
+      "ms_per_frame": 60.51155801867202,
+      "fps": 16.52576851006597,
+      "peak_vram_gib": 0.8249349594116211,
+      "peak_bytes": 885767168,
+      "online_rows": 4494,
+      "gt_read": false,
+      "timing_boundary": "batch=1 GPU-synchronized compute on physical GPU 1; JPEG disk read excluded",
+      "profiled_at": "2026-12-09T20:08:25.954450+08:00"
+    }
+  },
+  "per_sequence_wins": 7,
+  "per_sequence_ties": 0,
+  "per_sequence_losses": 18,
+  "median_per_sequence_hota_diff": -2.9339969158172607,
+  "worst_sequence": {
+    "sequence": "dancetrack0065",
+    "hota_diff": -23.85786771774292
+  },
+  "best_sequence": {
+    "sequence": "dancetrack0005",
+    "hota_diff": 10.200542211532593
+  }
+}

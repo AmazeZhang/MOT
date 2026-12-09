@@ -1,0 +1,813 @@
+{
+  "experiment_id": "s28_yolox_vda_motip_v2_aligned_20261209",
+  "status": "COMPLETED",
+  "created_at": "2026-12-09T20:11:18.750918+08:00",
+  "decision": "CLOSE_FROZEN_PAFPN_MOTIP_ROUTE",
+  "code_commit": "4354a43e758542a75bd8b47cf536634f88ef9927",
+  "dirty_runtime_lock": {
+    "head_commit": "4354a43e758542a75bd8b47cf536634f88ef9927",
+    "dirty": true,
+    "git_status_lines": [
+      "?? scripts/s28_common.py",
+      "?? scripts/s28_eval.py",
+      "?? scripts/s28_model.py",
+      "?? scripts/s28_pipeline.py",
+      "?? scripts/s28_report.py",
+      "?? scripts/s28_scoring.py",
+      "?? scripts/s28_train.py",
+      "?? scripts/verify_s28_report.py"
+    ],
+    "module_sha256": {
+      "scripts/s28_common.py": "db862fdf23364eda924c41d4e1c4b9c302023f832e809d2a00b020be533a4938",
+      "scripts/s28_model.py": "2bc7f0600c938b423acce4e14ce7203ae1d8d2f94f5f1e6d8da5859f5b4217a2",
+      "scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f",
+      "scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514",
+      "scripts/s28_scoring.py": "bff08e1e71253dbeb006232ca796234fb8d6557235a1a92f379609ea5700d837",
+      "scripts/s28_report.py": "2b06266bbc3abd6a2f5367b63631361910e106ded3219d95e724f09404273c39",
+      "scripts/verify_s28_report.py": "3e2a0514afecdd1bc6353b7fb9ac4221120ddfbc966bd58662eeb4610102ddc0",
+      "scripts/s28_pipeline.py": "dc3b58d444a6f31f098891bbbd200a6caaa5205b23ffb101760c8b15babe307a"
+    },
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "choices": {
+      "seed": 13,
+      "arms": [
+        "YOLOX_MOTIP_BASE_V2",
+        "YOLOX_VDA_MOTIP_OUR_V2"
+      ],
+      "fixes": {
+        "fix1": "strict track-aligned trajectory columns (t, j) + per-frame shuffled unknown queries",
+        "fix2": "IDDecoder use_aux_loss=True, use_shared_aux_head=True across all 6 layers",
+        "fix3": "G=4 parallel ID permutations, accum=4 clips/rank (48 group-clips/step on 3 DDP ranks), lr=1.5e-4, 5% warmup + cosine decay 24ep",
+        "fix4": "15-point (id_thresh x newborn_thresh) OnlineV2 calibration strictly on 640 train40[::8] suffixes"
+      },
+      "stage_a_gate": "1 full epoch warmed-up lr=1.5e-4; last20 final CE < 1.00, top-1 >= 75%, OnlineV2 suffix matched_idf1_proxy >= 40.0, 200f prefix"
+    },
+    "frozen_at": "2026-12-09T16:16:18.416594+08:00",
+    "protocol_sha256": "82b3491622d79cb95b7b62c9aa4b460c062a69121c345fc90216169f4176ab43"
+  },
+  "detector": "frozen S26 train40 YOLOX-X 800x1440 (val25 DetA=82.595 @ 0.45)",
+  "attempts": [
+    {
+      "run_id": "s28_a_online_base_v1",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "stage_a",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796805364.355246,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T16:36:04.355267+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_a_online_base_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T16:36:43.854965+08:00",
+        "started_at": "2026-12-09T16:36:04.355246+08:00",
+        "gpu_seconds": 39.49969816207886,
+        "elapsed_seconds": 39.49969816207886,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_a_online_our_v1",
+      "physical": [
+        2
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "stage_a",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 2,
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "pci": "0000:36:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796805364.3624647,
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "checked_at": "2026-12-09T16:36:04.362485+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_a_online_our_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          2
+        ],
+        "ended_at": "2026-12-09T16:36:46.791175+08:00",
+        "started_at": "2026-12-09T16:36:04.362465+08:00",
+        "gpu_seconds": 42.42865347862244,
+        "elapsed_seconds": 42.42865347862244,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_a_train_base_v1",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_train.py",
+        "train",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2",
+        "--stage",
+        "A"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796804178.6631243,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T16:16:18.663170+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f"
+      },
+      "result": {
+        "run_id": "s28_a_train_base_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T16:25:12.563743+08:00",
+        "started_at": "2026-12-09T16:16:18.663124+08:00",
+        "gpu_seconds": 533.900598526001,
+        "elapsed_seconds": 533.900598526001,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_a_train_our_v1",
+      "physical": [
+        2
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_train.py",
+        "train",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2",
+        "--stage",
+        "A"
+      ],
+      "gpu_states": [
+        {
+          "index": 2,
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "pci": "0000:36:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796804178.666775,
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "checked_at": "2026-12-09T16:16:18.666795+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f"
+      },
+      "result": {
+        "run_id": "s28_a_train_our_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          2
+        ],
+        "ended_at": "2026-12-09T16:36:04.119500+08:00",
+        "started_at": "2026-12-09T16:16:18.666775+08:00",
+        "gpu_seconds": 1185.4527041912079,
+        "elapsed_seconds": 1185.4527041912079,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_b_train_base_v1",
+      "physical": [
+        1,
+        2,
+        3
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--master_port",
+        "29621",
+        "--nproc-per-node",
+        "3",
+        "/home/imc/yzy/MOT/scripts/s28_train.py",
+        "train",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2",
+        "--stage",
+        "B"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        },
+        {
+          "index": 2,
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "pci": "0000:36:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        },
+        {
+          "index": 3,
+          "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+          "pci": "0000:37:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796805407.472096,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "checked_at": "2026-12-09T16:36:47.472116+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f"
+      },
+      "result": {
+        "run_id": "s28_b_train_base_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1,
+          2,
+          3
+        ],
+        "ended_at": "2026-12-09T18:11:29.881527+08:00",
+        "started_at": "2026-12-09T16:36:47.472096+08:00",
+        "gpu_seconds": 17047.22822713852,
+        "elapsed_seconds": 5682.409409046173,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_b_train_our_v1",
+      "physical": [
+        4,
+        6,
+        7
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--master_port",
+        "29622",
+        "--nproc-per-node",
+        "3",
+        "/home/imc/yzy/MOT/scripts/s28_train.py",
+        "train",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2",
+        "--stage",
+        "B"
+      ],
+      "gpu_states": [
+        {
+          "index": 4,
+          "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+          "pci": "0000:9b:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        },
+        {
+          "index": 6,
+          "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+          "pci": "0000:9d:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        },
+        {
+          "index": 7,
+          "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "pci": "0000:9e:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796805407.45545,
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "checked_at": "2026-12-09T16:36:47.455474+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_train.py": "c983a99b32dfcc44a6a6adddddde07b539f62c343fd86ba27015cd23279bc02f"
+      },
+      "result": {
+        "run_id": "s28_b_train_our_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-09T19:47:17.561081+08:00",
+        "started_at": "2026-12-09T16:36:47.455450+08:00",
+        "gpu_seconds": 34290.31683468819,
+        "elapsed_seconds": 11430.105611562729,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_cal_base_v1",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "calibrate",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796816837.771359,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T19:47:17.771379+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_c_cal_base_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T19:50:12.949050+08:00",
+        "started_at": "2026-12-09T19:47:17.771359+08:00",
+        "gpu_seconds": 175.17766761779785,
+        "elapsed_seconds": 175.17766761779785,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_cal_our_v1",
+      "physical": [
+        2
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "calibrate",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 2,
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "pci": "0000:36:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796816837.7899444,
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "checked_at": "2026-12-09T19:47:17.789957+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_c_cal_our_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          2
+        ],
+        "ended_at": "2026-12-09T19:50:24.998263+08:00",
+        "started_at": "2026-12-09T19:47:17.789944+08:00",
+        "gpu_seconds": 187.20829916000366,
+        "elapsed_seconds": 187.20829916000366,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_prof_base_v1",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "profile",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2",
+        "--physical",
+        "1"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796817611.283683,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T20:00:11.283705+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_c_prof_base_v1",
+        "status": "FAILED",
+        "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s28_eval.py', 'profile', '--arm', 'YOLOX_MOTIP_BASE_V2', '--physical', '1']' returned non-zero exit status 1.",
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T20:00:20.342334+08:00",
+        "started_at": "2026-12-09T20:00:11.283683+08:00",
+        "gpu_seconds": 9.058610677719116,
+        "elapsed_seconds": 9.058610677719116,
+        "exit_code": 1
+      }
+    },
+    {
+      "run_id": "s28_c_prof_base_v2",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "profile",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2",
+        "--physical",
+        "1"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796817930.4526029,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T20:05:30.452614+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "66612c5505804fd4d52ce7b1febd2d8ec54d5f0cb5c3bec508905c592e950157"
+      },
+      "result": {
+        "run_id": "s28_c_prof_base_v2",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T20:06:58.197340+08:00",
+        "started_at": "2026-12-09T20:05:30.452603+08:00",
+        "gpu_seconds": 87.74471759796143,
+        "elapsed_seconds": 87.74471759796143,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_prof_our_v2",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "profile",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2",
+        "--physical",
+        "1"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796818018.407311,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T20:06:58.407334+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "66612c5505804fd4d52ce7b1febd2d8ec54d5f0cb5c3bec508905c592e950157"
+      },
+      "result": {
+        "run_id": "s28_c_prof_our_v2",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T20:08:29.204798+08:00",
+        "started_at": "2026-12-09T20:06:58.407311+08:00",
+        "gpu_seconds": 90.79746675491333,
+        "elapsed_seconds": 90.79746675491333,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_val25_base_v1",
+      "physical": [
+        1
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "val25",
+        "--arm",
+        "YOLOX_MOTIP_BASE_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 1,
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "pci": "0000:35:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796817025.195786,
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "checked_at": "2026-12-09T19:50:25.195796+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_c_val25_base_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T19:59:34.855610+08:00",
+        "started_at": "2026-12-09T19:50:25.195786+08:00",
+        "gpu_seconds": 549.6598038673401,
+        "elapsed_seconds": 549.6598038673401,
+        "exit_code": 0
+      }
+    },
+    {
+      "run_id": "s28_c_val25_our_v1",
+      "physical": [
+        2
+      ],
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s28_eval.py",
+        "val25",
+        "--arm",
+        "YOLOX_VDA_MOTIP_OUR_V2"
+      ],
+      "gpu_states": [
+        {
+          "index": 2,
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "pci": "0000:36:00.0",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_percent": 0,
+          "compute_apps": []
+        }
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+      "started_epoch": 1796817025.2039738,
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "checked_at": "2026-12-09T19:50:25.203991+08:00",
+      "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+      "source_sha256": {
+        "/home/imc/yzy/MOT/scripts/s28_eval.py": "444bc41bb59e7743fd6bca1f4da988ce1055ab9fee803a60cddfda0c209bb514"
+      },
+      "result": {
+        "run_id": "s28_c_val25_our_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          2
+        ],
+        "ended_at": "2026-12-09T20:00:11.065464+08:00",
+        "started_at": "2026-12-09T19:50:25.203974+08:00",
+        "gpu_seconds": 585.8614711761475,
+        "elapsed_seconds": 585.8614711761475,
+        "exit_code": 0
+      }
+    }
+  ],
+  "resources": {
+    "wall_hours": 4.018571808603075,
+    "gpu_hours": 15.228981875843472,
+    "extra_storage_bytes": 348689674
+  },
+  "limitations": [
+    "Single seed (seed 13) controlled probe per S28 protocol; multi-seed variance is not evaluated in S28.",
+    "val25 has prior exposure across S16-S27; test35 and SportsMOT were strictly excluded.",
+    "independent_reproduction was NOT_RUN; metrics reconcile Stage C TrackEval outputs and saved checkpoints.",
+    "Event-case examples reflect independent-rollout CLEAR switches, not same-state counterfactual attributions."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "mot-report-v1",
+  "checks": [
+    {
+      "name": "gpu0_gpu5_excluded_all_attempts",
+      "status": "PASS",
+      "evidence": "13 guarded CUDA attempts"
+    },
+    {
+      "name": "frozen_s26_hashes_and_65_caches",
+      "status": "PASS",
+      "evidence": "preflight_v1.json"
+    },
+    {
+      "name": "unit_checks_track_alignment_shuffle_capacity_grads",
+      "status": "PASS",
+      "evidence": "unit_check.json"
+    },
+    {
+      "name": "stage_a_1epoch_gate",
+      "status": "PASS",
+      "evidence": "stage_a_gate.json"
+    },
+    {
+      "name": "stage_b_24ep_exact_cpu_reload",
+      "status": "PASS",
+      "evidence": "stage_b/*/summary.json"
+    },
+    {
+      "name": "stage_c_calibration_val25_prefix_gpu1_profile",
+      "status": "PASS",
+      "evidence": "bundle.json; efficiency/*.json"
+    },
+    {
+      "name": "verify_s28_report_reconciliation",
+      "status": "RUN_SEPARATELY_AFTER_EXPORT",
+      "evidence": "verify_s28_report.py"
+    },
+    {
+      "name": "independent_reproduction",
+      "status": "NOT_RUN",
+      "evidence": "not a rerun"
+    }
+  ]
+}

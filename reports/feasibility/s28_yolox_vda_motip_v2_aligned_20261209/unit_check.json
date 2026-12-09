@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-09T16:16:17.837058+08:00",
+  "total_clips_per_epoch": 5025,
+  "common_tensors": 130,
+  "shared_initialization_identical": true,
+  "trainable_params": {
+    "BASE_V2": 18628672,
+    "OUR_V2": 18909569
+  },
+  "param_diff_fraction": 0.015078745280393577,
+  "aligned_clips_checked": 8,
+  "shuffled_unknown_verified": true,
+  "grad_reports": {
+    "YOLOX_MOTIP_BASE_V2": {
+      "trainable_params": 18628672,
+      "loss": 4.55792236328125,
+      "final_ce": 4.73213529586792,
+      "all_params_nonzero_grad": true
+    },
+    "YOLOX_VDA_MOTIP_OUR_V2": {
+      "trainable_params": 18909569,
+      "loss": 5.014491558074951,
+      "final_ce": 4.423707962036133,
+      "all_params_nonzero_grad": true
+    }
+  }
+}
