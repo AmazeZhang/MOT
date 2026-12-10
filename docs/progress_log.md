@@ -1878,3 +1878,10 @@ Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOT
 - 自动确定性核验通过1,404个官方导出字段、150轨迹和81,456个rank训练更新。新鲜同家族完整性审阅WARN、结果到主张no，均为provisional，未独立训练/推理/评测；审阅直接核对原始TrackEval详细CSV，比例字段受CSV精度影响最多约2.96e-6点，计数一致。
 - 完整逐步曲线、两臂各4份模型权重、SHA/CPU重载、推理轨迹与诊断样本均保存于数据盘。初始报告在报告修订目录归档，后补仅为审阅和文档，不修改科学结果。CPU预处理测量差异大于Adapter约2.929ms成本，不能声称VDA计算更快。
 - 决定NO_PROMOTION/STOP_CURRENT_VARIANT。下一步仅研究端复核[权威报告](../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)与既有负结果，另立新假设须新协议；不自动S30/多seed/test35/SportsMOT，也不调阈值或微调补跑。
+
+## 2026-12-10 · S29 研究端复核关闭与 S30（`SAM 2.1` 跨范式像素级可见性蒸馏）立项
+
+- **2022–2026 前沿文献调研与创新性查重归档（[mot_2022_2026_survey_and_novelty_audit_20261209.md](research/mot_2022_2026_survey_and_novelty_audit_20261209.md)）：** 梳理五大 MOT 范式与遮挡/可见性专题先例，明确阶段一 `B2_PAFPN_RT`（官方 `test35 = 61.80 HOTA @ 19.40 FPS / 0.755 GiB / 356K` 参数）的真实独特贡献与表述红线，并确立 `SAM 2.1` 跨范式像素级可见性蒸馏为最高协同论文拓展路线。
+- **S29 研究端复核与机理定位（`911442d`）：** 独立核对 `aggregate_metrics.csv`、`per_sequence_metrics.csv`、`learning_curves.csv` 与 `scripts/s29_adapter.py`，确认工程合规、GPU `0/5` 零触碰（`9.174h / 45.822 GPUh`），并定位未过门根因：① `VDA-Adapter` 残差幅值比 `||delta|| / ||original||` 膨胀至第 4 轮均值 `0.716`（`out_proj_norm = 2.58`）且对无遮挡框无条件叠加，导致 `dancetrack0058` 暴跌 `-14.502`、副协议反转 `-0.809 HOTA`（`8/0/17`）；② 两臂 4 轮 `native_id_loss` 均值（`0.235/0.235/0.203/0.239` vs `0.242/0.236/0.201/0.240`）几乎重合。按防陷入规则正式终止当前 `R50-DETR MOTIP` 微调路线，不追加调参补跑。
+- **立项 S30（[S30 任务书](a2a/S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 冻结协议](../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml) · [LATEST](a2a/LATEST.md)）：** 经用户批准，零检测重训启动 `SAM 2.1` 跨范式像素级可见性蒸馏（Teacher–Distillation–Student）：在隔离环境 `/media/imc/data/mot-data/envs/sam2` 安装 `SAM 2.1 (sam2.1_hiera_small)`，离线提取 SportsMOT `train45` 与 DanceTrack `train40` 互斥多目标像素级可见性软标签，蒸馏至推理零开销的 `356K` `B2_PAFPN_RT`（`seeds 13/37/73`），同步完成 SportsMOT 三臂跨视角排球修复验证、DanceTrack `val25` 三种子确认与条件 `test35` 打包、11 段留出 `val` 离线像素可见性对齐诊断及同冻结 S26 `YOLOX-X` 检测上的零 GT 在线教师上界 `TEACHER_YOLOX_SAM2_REF`（预算 `<= 10.0h / 45.0 GPUh / 35.0 GiB`，严禁触碰 GPU `0/5` 与修改现有 MOT 主环境）。
+- **未执行 / 下一步：** 本地校验 S30 YAML 与文档链接后等待用户确认 `commit` 并 `push`，交由服务器按 Stage A0 → E 执行 S30。

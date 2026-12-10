@@ -1,6 +1,11 @@
+## 2026-12-10 · 立项 S30（跨范式 `SAM 2.1` 像素级可见性蒸馏与教师-学生闭环，`DESIGN_READY_NOT_RUN`）
+
+- 见 **[S30 任务书](../a2a/S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md)** 与 **[S30 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
+- 在隔离环境 `/media/imc/data/mot-data/envs/sam2` 安装 Meta `SAM 2.1 (sam2.1_hiera_small)`（严禁改动原 MOT 主环境），离线提取 SportsMOT `train45` 与 DanceTrack `train40` 的互斥多目标像素级可见性软掩码，替换 `y2` 下边界透视伪标签并蒸馏至零推理增耗的 `356K` `B2_PAFPN_RT`；严格三种子（`13/37/73`）验证：① SportsMOT 排球高俯拍修复（`B1_PAFPN_RT` vs `B2_PAFPN_RT_Y2` vs `B2_PAFPN_RT_SAM2_DISTILL`）；② DanceTrack `val25` 确认与条件打包 `test35`；③ 11 段留出 `val` 离线像素可见性对齐机理指标；④ 同冻结 S26 `YOLOX-X` 检测上的零 GT 在线教师上界 `TEACHER_YOLOX_SAM2_REF`（完整 Teacher→Student 前沿）。
+
 ## 2026-12-10 · S29单轮收口：NO_PROMOTION / STOP_CURRENT_VARIANT
 
-全联合MOTIP+零初始化VDA残差整包在seed13复用val25未过冻结门。主协议VDA-BASE +0.298 HOTA/+0.304 AssA；副协议-0.809 HOTA，主协议总/高交叠IDSW+65/+105。两臂4轮和完整双协议完成；同阈值官方基线与S16历史口径分开。完整性WARN、主张no，同家族暂定，无机制因果或广泛泛化结论。仅复核现有负证据，不自动微调补跑、S30、多seed或新benchmark。[报告](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+全联合MOTIP+零初始化VDA残差整包在seed13复用val25未过冻结门。主协议VDA-BASE +0.298 HOTA/+0.304 AssA；副协议-0.809 HOTA，主协议总/高交叠IDSW+65/+105。研究端核查曲线确认 `residual_ratio` 膨胀至 `0.716`（`out_proj_norm=2.58`）且对非遮挡帧无条件叠加、两臂 `native_id_loss` 几乎无差，正式关闭该变体并登记为 `REJECTED`（仅限当前 S29 全联合 Adapter 变体）。[报告](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
 
 # 创新主张台账
 

@@ -1,0 +1,303 @@
+protocol_id: s30_sam2_pixel_visibility_distillation_20261210
+version: 1
+created_on: '2026-12-10'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210
+claim_level: CROSS_PARADIGM_SAM2_PIXEL_VISIBILITY_DISTILLATION_AND_TEACHER_STUDENT_FRONTIER
+scheme: sam2_teacher_to_pafpn_rt_student_pixel_visibility_distillation
+
+purpose: >
+  Test a thesis-defining cross-paradigm Teacher-Distillation-Student hypothesis bridging
+  foundation pixel-level video segmentation (SAM 2.1, ~75+ HOTA offline paradigm) and
+  single-pass lightweight real-time tracking (our confirmed 356K-param B2_PAFPN_RT at
+  19.40 FPS / 0.755 GiB / official DanceTrack test35 61.80 HOTA):
+  (1) Root-cause fix for the proven cross-view failure mode: in S24, B2_VDA_MASK_ONLY improved
+      overall SportsMOT (+0.742 HOTA, basketball +2.048) but degraded SportsMOT Volleyball by
+      -1.145 HOTA across 3/3 seeds because training-time visibility supervision relied on the
+      perspective heuristic "larger box bottom y2 is in front" (invalid under high-angle /
+      net-occluded camera geometry).
+  (2) Training-time-only SAM 2.1 pixel visibility distillation: install Meta SAM 2.1 in an
+      isolated environment on the server, extract mutually exclusive multi-object pixel
+      visibility soft maps (7x7 float16 per matched GT object) offline on SportsMOT train45
+      and DanceTrack train40, and distill them into the exact 356,482-parameter B2_PAFPN_RT
+      student with ZERO inference architecture change and ZERO SAM 2.1 usage at test time.
+  (3) Controlled 3-way attribution, pixel-visibility mechanistic proof, and Teacher upper-bound:
+      evaluate (a) SportsMOT train45->val45 (3 seeds: B1_PAFPN_RT vs B2_PAFPN_RT_Y2 vs
+      B2_PAFPN_RT_SAM2_DISTILL + B0 controls, with per-sport basketball/football/volleyball
+      breakdowns), (b) DanceTrack train40->val25 (3 seeds: B2_PAFPN_RT_SAM2_DISTILL vs reused
+      S27 B0/B1/B2_Y2 + conditional test35 ZIP packaging), (c) offline pixel-visibility
+      alignment diagnostics on 11 held-out val sequences (L1/BCE/Pearson/AUROC), and
+      (d) a clean zero-GT online SAM 2.1 Teacher reference (TEACHER_YOLOX_SAM2_REF) on the exact
+      same frozen S26 train40 YOLOX-X detections to anchor the paper's Teacher->Student Pareto
+      frontier.
+
+predecessors:
+  s29_report: reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md
+  s29_decision: NO_PROMOTION_STOP_CURRENT_VARIANT
+  s28_report: reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md
+  s28_decision: CLOSE_FROZEN_PAFPN_MOTIP_ROUTE
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_val25_b0_ocsort_hota: 54.546791315078735
+  s27_val25_b0_kalman_hota: 54.269892
+  s27_val25_b1_pafpn_3seed_mean_hota: 57.06353766666667
+  s27_val25_b2_pafpn_3seed_mean_hota: 59.607327
+  s27_test35_codabench_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  s26_detector_deta_val25: 82.59491967527491
+  s24_report: reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md
+  s24_run_dir: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208
+  s24_sportsmot_indomain_volleyball_delta_hota: -1.145
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+
+upstream_and_sam2_environment:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2_repo_url: https://github.com/facebookresearch/sam2
+  sam2_local_checkout: /media/imc/data/mot-data/third_party/sam2
+  sam2_weights_dir: /media/imc/data/mot-data/weights/sam2
+  sam2_primary_model:
+    name: sam2.1_hiera_small
+    config: configs/sam2.1/sam2.1_hiera_s.yaml
+    checkpoint_filename: sam2.1_hiera_small.pt
+    official_url: https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_small.pt
+    hf_fallback_repo: facebook/sam2.1-hiera-small
+  sam2_fallback_model:
+    name: sam2.1_hiera_base_plus
+    config: configs/sam2.1/sam2.1_hiera_b+.yaml
+    checkpoint_filename: sam2.1_hiera_base_plus.pt
+    official_url: https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_base_plus.pt
+    hf_fallback_repo: facebook/sam2.1-hiera-base-plus
+  sam2_environment_setup_policy: >
+    The server currently has no SAM 2 environment and runs torch 2.2.2 in the base MOT environment.
+    Stage A0 MUST create a dedicated isolated Python environment under
+    /media/imc/data/mot-data/envs/sam2 (e.g. conda/venv with Python 3.10 or 3.11 + PyTorch >= 2.5.1
+    CUDA 12.1 + official sam2) so the existing MOT training/eval/TrackEval environment is never
+    modified. Optional SAM 2 C++ post-processing extension compilation may be skipped
+    (SAM2_BUILD_CUDA=0) if nvcc version differs, provided Stage A0 GPU 1 smoke test passes with
+    finite masks. All B1/B2_PAFPN_RT training, calibration, rollout, and TrackEval scoring remain
+    in the exact untouched base MOT environment.
+  graceful_acquisition_blocker_policy: >
+    If network/firewall/CAPTCHA blocks cloning facebookresearch/sam2 or downloading official
+    SAM 2.1 weights (both dl.fbaipublicfiles.com and HuggingFace fallback), record exact error
+    and provenance as BLOCKED_UNAVAILABLE_SAM2_ASSET and stop cleanly without burning GPU compute.
+
+frozen_detectors_and_caches:
+  dancetrack:
+    detector_source: exact frozen S26 Stage B train40 YOLOX-X 800x1440 checkpoint and pre-extracted train40/val25 PAFPN 7x7x256 caches under /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    zero_val25_training_overlap: true
+    zero_val25_tuning_allowed: true
+    test35_gt_read_forbidden: true
+    forbidden_inputs:
+      - bytetrack_dance_model.pth.tar
+      - ocsort_dance_model.pth.tar
+      - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+  sportsmot:
+    detector_source: exact frozen S21 YOLOX_MOT17CH_TRAIN32_CLEAN checkpoint (same detector selected and audited in S24; conf>=0.10, nms=0.70)
+    pafpn_projection_lock: exact frozen S26 pafpn_proj.pt (320->256 deterministic projection lock)
+    provenance_disclosure_label: CROSS_TRACKING_DETECTOR_TRANSFER
+    provenance_note: >
+      S21 YOLOX-X carries external MOT17+CrowdHuman+DanceTrack-train32 tracking pretraining; all
+      SportsMOT results in S30 are paired local comparisons on identical frozen detections and
+      explicitly labeled CROSS_TRACKING_DETECTOR_TRANSFER (never claimed as official SportsMOT
+      clean-data leaderboard submissions).
+
+data:
+  sportsmot:
+    source_acquisition_record: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/acquisition/sportsmot/result.json
+    train_split: sportsmot_train45
+    train_sequences: 45
+    calibration_holdout: sportsmot_train45_every_9th_sorted_sequence_last_128_frames_only
+    eval_split: sportsmot_val45
+    eval_sequences: 45
+    sport_strata: [basketball, football, volleyball]
+    zero_val45_training_overlap: true
+    zero_val45_tuning_allowed: true
+  dancetrack:
+    manifest: manifests/datasets/dancetrack.yaml
+    train_split: official_train
+    train_sequences: 40
+    train_frames: 41796
+    calibration_holdout: every_8th_sorted_train40_sequence_last_128_frames_only_640_frames
+    eval_split: official_val
+    eval_sequences: 25
+    eval_frames: 25508
+    test_split: official_test
+    test_sequences: 35
+    test_frames: 38551
+    val25_prior_exposure_disclosure: >
+      DanceTrack val25 was evaluated in G1, S16, S23, S24, S25, S26, S27, S28, and S29;
+      in S30 it is used strictly for zero-tuning evaluation of the distilled student and Teacher
+      upper-bound reference.
+  visibility_alignment_diagnostic_subset:
+    description: >
+      Fixed deterministic 11-sequence offline evaluation subset (first 5 sorted DanceTrack val25
+      sequences + first 2 sorted sequences per sport in SportsMOT val45 = 6 SportsMOT sequences).
+      SAM 2.1 pixel visibility masks on this subset are used STRICTLY offline to quantify how
+      accurately B2_PAFPN_RT_Y2 vs B2_PAFPN_RT_SAM2_DISTILL predict pixel visibility; they are
+      NEVER read or used during tracker inference.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  execution_topology: >
+    Physical GPUs 0 and 5 are strictly excluded from all CUDA_VISIBLE_DEVICES bindings, health
+    probes, and workers. Stage A0/A1 smoke runs on physical GPU 1 only. Stage B shards sequences
+    evenly across all 6 allowed GPUs (1,2,3,4,6,7) for parallel offline SAM 2.1 visibility
+    extraction and SportsMOT PAFPN feature extraction. Stage C trains 3 seeds concurrently across
+    allowed GPUs. Stage D runs visibility alignment, Teacher upper-bound (6-GPU sharded), GPU 1
+    batch=1 speed/VRAM profiling, and conditional test35 packaging.
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+sam2_distillation_methodology:
+  teacher_mask_generation:
+    mode: multi_object_chunked_video_propagation_with_unoccluded_fallback
+    chunk_length_frames: 150
+    chunk_overlap_frames: 16
+    prompt_rule: >
+      Training-time GT boxes only (zero val/test GT ever used in tracking). Within each chunk of a
+      training sequence, initialize every active GT track on its earliest least-occluded frame
+      within the chunk (minimizing max same-frame IoU with other GT boxes, breaking ties by
+      earliest frame) using its GT bounding box prompt, then propagate forward and backward across
+      the chunk using SAM2VideoPredictor with bf16 autocast and offload_video_to_cpu=True.
+    exclusive_pixel_ownership: >
+      At each supervised frame (FRAME_STRIDE=2, matching exact PairTrainDataset query frames),
+      for each active GT object g with SAM2 video mask logit L_g(u,v) inside its image frame,
+      compute mutually exclusive ownership mask M_g(u,v) = 1 iff L_g(u,v) > 0 AND
+      L_g(u,v) == max_{k} L_k(u,v) (exclusive pixel winner-take-all across all active instances;
+      background pixels where max_k L_k <= 0 belong to no instance).
+    empty_mask_fallback: >
+      If an unoccluded GT object (max same-frame GT IoU < 0.05) produces an empty mask
+      (mean coverage inside GT box < 0.02), re-prompt that single frame/box via SAM2ImagePredictor
+      and record fallback_count in teacher_mask_audit.json. Never fall back to y2 heuristic.
+    target_pooling: >
+      For each matched training detection box d_i (matched 1-to-1 to GT object g_i at IoU >= 0.50),
+      or pre-extracted per GT box and re-projected onto d_i's 7x7 regular cell grid, compute the
+      exact continuous soft visibility target v_sam2[i, r, c] in [0.0, 1.0] as the fraction of
+      pixels inside cell (r, c) of box d_i where M_{g_i}(u,v) == 1.
+      Compact storage: store per-GT-box 14x14 (or 28x28) uint8 mask crop per supervised frame
+      so any matched detection box d_i can be mapped accurately onto its exact 7x7 grid without
+      storing full-resolution video masks (~100-300 MB total across all 85 training videos).
+  student_training_policy:
+    architecture: exact_S26_TemporalAssociation_dim256_PAFPN_RT
+    trainable_params_expected:
+      B1_PAFPN_RT: 356353
+      B2_PAFPN_RT_Y2: 356482
+      B2_PAFPN_RT_SAM2_DISTILL: 356482
+    seeds: [13, 37, 73]
+    epochs: 6
+    optimizer_and_schedule: exact_S26_S27_pair_recipe_LR_3e-4_batch_3_FRAME_STRIDE_2
+    loss_weights:
+      association: 1.0
+      contrastive: 0.5
+      visibility: 0.35
+      separation: 0.1
+    visibility_loss_form: >
+      Standard PyTorch F.binary_cross_entropy_with_logits(logits, target_vis) accepting both
+      binary y2 targets ({0,1}) and continuous SAM2 soft targets ([0,1]) with identical weight
+      0.35 and identical synthetic cut-paste column-zeroing augmentation. Zero extra parameters,
+      zero hyperparameter tuning on val.
+    calibration_and_emission: STRICT_HIGH_EMIT_exact_S27_penalized_holdout_tail_grid
+    inference_sam2_dependency: NONE_ZERO_OVERHEAD
+
+teacher_upper_bound_reference:
+  arm_name: TEACHER_YOLOX_SAM2_REF
+  evaluation_scope_primary: DanceTrack_val25_all_25_sequences
+  evaluation_scope_fallback_if_budget_exceeded: DanceTrack_val25_first_10_sorted_sequences_clearly_labeled
+  detector_input: exact frozen S26 train40 YOLOX-X 800x1440 detections (conf >= 0.45, zero GT)
+  design: >
+    Clean zero-GT online SAM2MOT-style reference tracker driven strictly by frozen S26 YOLOX-X
+    detections: maintain active SAM 2.1 video memory tracks; at each frame propagate existing
+    object masks via SAM2VideoPredictor (or streaming chunked propagation), match propagated masks
+    against current frame detections via Hungarian assignment on mask-to-box coverage / IoU
+    (matching threshold 0.30), initialize new SAM 2.1 object IDs for unmatched high-confidence
+    detections (conf >= 0.60, low overlap with existing masks), and retire unmatched tracks after
+    max_age=30 frames. Report official TrackEval HOTA/DetA/AssA/IDF1/MOTA/IDSW plus GPU 1 batch=1
+    end-to-end FPS and peak VRAM for the Teacher-vs-Student Pareto table.
+
+stages:
+  A0_env_and_preflight:
+    description: Verify GPU safety/UUIDs, S21/S24/S26/S27 immutable assets, install isolated SAM 2.1 env, download official weights, run 10-frame GPU 1 smoke.
+    auto_continue_on_pass: true
+  A1_teacher_mask_audit:
+    description: Extract SAM 2.1 masks on 5 diagnostic train sequences (2 DanceTrack + 3 SportsMOT sports) and verify mask quality & y2-vs-SAM2 disagreement gate.
+    gate:
+      unoccluded_coverage_min: 0.25
+      unoccluded_coverage_max: 0.90
+      occluded_minus_unoccluded_max: -0.05
+      zero_nonfinite_required: true
+      projected_stage_b_wall_hours_max: 3.0
+    auto_continue_on_pass: true
+  B_offline_extraction:
+    description: 6-GPU sharded offline SAM 2.1 visibility extraction (SportsMOT train45, DanceTrack train40, 11-seq offline diagnostic subset) + frozen S21 YOLOX-X PAFPN extraction on SportsMOT train45/val45.
+    auto_continue_on_pass: true
+  C_controlled_distillation:
+    description: >
+      (C1) SportsMOT train45->val45 3-seed matched comparison: B0_OCSORT_USEBYTE, B0_KALMAN_MATCHED,
+      B1_PAFPN_RT, B2_PAFPN_RT_Y2, B2_PAFPN_RT_SAM2_DISTILL (overall + basketball/football/volleyball).
+      (C2) DanceTrack train40->val25 3-seed confirmation: B2_PAFPN_RT_SAM2_DISTILL vs verified
+      reused S27 B0/B1/B2_Y2 + GPU 1 batch=1 speed/VRAM profile.
+    auto_continue_on_pass: true
+  D_mechanism_teacher_and_test35:
+    description: >
+      (D1) Offline 11-seq pixel-visibility alignment diagnostics (B2_Y2 vs B2_SAM2_DISTILL against
+      SAM2 reference masks + 6 compact case samples).
+      (D2) TEACHER_YOLOX_SAM2_REF online zero-GT Teacher upper-bound on DanceTrack val25 + GPU 1 profile.
+      (D3) Conditional DanceTrack test35 CodaBench packaging (3 seeds of B2_PAFPN_RT_SAM2_DISTILL,
+      35 seqs / 38,551 frames, zero GT, prefix check) if Stage C passes either promotion gate.
+    auto_continue_on_pass: true
+  E_report_and_audit:
+    description: Export complete S30 report bundle, run deterministic verification + fresh semantic audit (EXPERIMENT_AUDIT.md + CLAIMS_FROM_RESULTS.md), update governance docs, and stop.
+
+promotion_gates:
+  claim_1_sportsmot_cross_view_repair:
+    volleyball_hota_sam2_minus_y2_min: 0.80
+    volleyball_3_of_3_seeds_beat_y2: true
+    volleyball_hota_sam2_minus_b1_min: -0.15
+    overall_hota_sam2_minus_b1_3_of_3_positive: true
+    overall_hota_sam2_minus_y2_min: 0.30
+  claim_2_dancetrack_val25_confirmation:
+    pass_improved_hota_min: 60.10
+    pass_parity_with_volleyball_repair_hota_min: 59.50
+    hota_vs_b1_min: 2.50
+    hota_vs_b1_3_of_3_positive: true
+    gpu1_fps_min: 18.0
+  claim_3_visibility_mechanism:
+    sam2_distill_lower_l1_than_y2_on_volleyball: true
+    sam2_distill_higher_auroc_than_y2_overall: true
+  conditional_test35_packaging_trigger: >
+    Package 3 CodaBench ZIPs for B2_PAFPN_RT_SAM2_DISTILL (s13/s37/s73) under
+    /media/imc/data/mot-data/submissions/s30 if DanceTrack val25 3-seed mean HOTA >= 59.50 AND
+    (DanceTrack val25 mean HOTA >= 59.607 OR claim_1_sportsmot_cross_view_repair passes).
+    Never upload automatically.
+
+resource_limits:
+  max_wall_clock_hours: 10.0
+  max_total_gpu_hours: 45.0
+  max_extra_data_disk_gib: 35.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - mutate_base_mot_python_environment
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25_or_val45
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_git_commit_or_push

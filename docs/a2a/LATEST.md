@@ -1,8 +1,16 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S29（COMPLETED_STAGE_E）
+## 当前待执行任务 · S30（`DESIGN_READY_NOT_RUN` · 未运行，状态 `NOT_SUPPORTED_BY_PROVENANCE`）
 
-Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOTA=+0.297773、ΔAssA=+0.303870。完整性审阅`WARN`、主张判断`no`，同家族暂定。副协议ΔHOTA=-0.808674；主协议IDSW+65、高交叠+105，决定`NO_PROMOTION / STOP_CURRENT_VARIANT`。下一步仅研究端复核现有证据，不追加实验。
+- **任务目标**：立项跨范式 **`SAM 2.1` 像素级可见性蒸馏与教师-学生闭环（Teacher–Distillation–Student）**。在服务器新建独立隔离 `sam2` 环境（`/media/imc/data/mot-data/envs/sam2`，**严禁改动现有 MOT 主环境**），离线用冻结 `SAM 2.1 (sam2.1_hiera_small)` 生成 SportsMOT `train45` 与 DanceTrack `train40` 的互斥多目标像素级可见性软标签，替换原有 `y2` 透视下边界启发式伪标签，蒸馏至**推理零改动、零外挂 `SAM 2.1`、仅 `356K` 参数的 `B2_PAFPN_RT`**（`19.40 FPS / 0.755 GiB`）；同期完成：① SportsMOT `train45 → val45` 三种子受控三臂横评（`B1_PAFPN_RT` vs `B2_PAFPN_RT_Y2` vs `B2_PAFPN_RT_SAM2_DISTILL` + `B0`，重点检验排球高俯拍修复）；② DanceTrack `train40 → val25` 三种子确认（复用 S26 冻结 `PAFPN` 缓存与 S27 基线）与条件打包 `test35` ZIP；③ 11 段留出 `val` 离线像素可见性对齐机理评测；④ 同冻结 S26 `YOLOX-X` 检测上的零 GT 在线 `SAM 2.1` 教师上界参照 `TEACHER_YOLOX_SAM2_REF` 与 GPU 1 效率前沿。
+- **硬件与执行边界**：**永久禁用物理 GPU 0 与 GPU 5**，严格使用物理 GPU `1,2,3,4,6,7` 固定 UUID 白名单；零检测器重训；总墙钟 `<= 10.0h`、总卡时 `<= 45.0 GPUh`、新增数据盘 `<= 35.0 GiB`；Stage A0/A1 过门后自动推进至 Stage E 导出审计报告包并停止（严禁自动 `git commit / push` 或上传 CodaBench）；若外网阻断 `SAM 2.1` 仓库或权重下载，记录 `BLOCKED_UNAVAILABLE_SAM2_ASSET` 后干净停止。
+- **冻结入口**：[S30 任务书](S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml) · [2022–2026 文献调研与创新查重](../research/mot_2022_2026_survey_and_novelty_audit_20261209.md)
+
+---
+
+## 前序阶段 · S29（`COMPLETED_STAGE_E` · `NO_PROMOTION / STOP_CURRENT_VARIANT`）
+
+Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOTA=+0.297773、ΔAssA=+0.303870。完整性审阅`WARN`、主张判断`no`，同家族暂定。副协议ΔHOTA=-0.808674；主协议IDSW+65、高交叠+105，决定`NO_PROMOTION / STOP_CURRENT_VARIANT`。研究端复核定位到 `VDA-Adapter` 残差比值 `||delta||/||original||` 膨胀至 `0.716`（`out_proj_norm=2.58`）且对无遮挡帧无条件叠加、两臂 `native_id_loss` 几乎重合，按防陷入规则正式关闭当前端到端 `R50-DETR MOTIP` 微调支线，切换至 S30。
 
 用户授权协议v2，三组统一det/newborn=0.50/0.50；主hungarian@0.30、副object-max@0.20。历史S16的64.520使用0.30/0.60，仅作背景；相对官方+0.8门使用本轮同阈值ZERO_FT实测值。GPU0/5全程排除；不自动开启S30、多seed、test35、SportsMOT或commit/push。
 
