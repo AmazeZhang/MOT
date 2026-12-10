@@ -1,0 +1,263 @@
+protocol_id: s30_sam2_pixel_visibility_distillation_v2_20261210
+version: 2
+created_on: '2026-12-10'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210
+claim_level: CROSS_PARADIGM_SAM2_PIXEL_VISIBILITY_DISTILLATION_AND_TEACHER_STUDENT_FRONTIER
+scheme: sam2_teacher_to_pafpn_rt_student_pixel_visibility_distillation
+
+revision_note_from_v1: >
+  S30 v1 (s30_sam2_pixel_visibility_distillation_20261210, commit 9cff216, EXPERIMENT_AUDIT=PASS)
+  cleanly installed the isolated SAM 2.1 environment (/media/imc/data/mot-data/envs/sam2,
+  Python 3.11.15, torch 2.5.1+cu121, SAM-2 commit 2b90b9f5, sam2.1_hiera_small.pt) with zero
+  mutation to the base MOT environment and zero GPU 0/5 contact, and passed all 4 Stage A1 mask
+  quality/VRAM gates across 5 diagnostic training videos (unoccluded coverage 0.472, high-occlusion
+  coverage 0.310, contrast -0.162 <= -0.05, peak VRAM 1.10-1.16 GiB <= 18 GiB, y2 L1 disagreement
+  0.516 with volleyball highest at 0.537). S30 v1 stopped fail-closed solely because the 6-card
+  1.15x-margined Stage B mask projection was 3.0189h vs the 3.000h cap (+68 seconds; unmargined
+  2.625h). Zero scientific inputs, splits, losses, controls, seeds, or promotion gates are changed
+  in v2. Only three strictly engineering/budget revisions are authorized before any Stage B/C/D
+  results exist:
+  (1) Immutable v2 run ID and report directory (preserving S30 v1 artifacts untouched);
+  (2) Reuse the already-verified isolated /media/imc/data/mot-data/envs/sam2 environment, checkout,
+      and sam2.1_hiera_small.pt checkpoint after SHA-256/preflight lock verification;
+  (3) Authorize two mathematically identical, zero-semantic-change speedups in offline mask
+      extraction: (a) integer-cropped local ROI integral in area_grid (bit-equivalent to full-frame
+      integral, verified by target_pooling_acceptance.json) and (b) offload_state_to_cpu=False
+      (keeping offload_video_to_cpu=True; VRAM remains << 18 GiB); and revise the Stage A1/B
+      combined extraction projection cap (masks + SportsMOT PAFPN features with safety margin) from
+      3.0h to 4.5h while keeping total wall-clock <= 10.0h and total GPU-hours <= 45.0 GPUh.
+
+predecessors:
+  s30_v1_report: reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md
+  s30_v1_audit: reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md
+  s30_v1_status: STOPPED_PARTIAL_A1_RUNTIME_PROJECTION_3.0189H_GT_3.0H
+  s30_v1_run_dir: /media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_20261210
+  s29_report: reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md
+  s29_decision: NO_PROMOTION_STOP_CURRENT_VARIANT
+  s28_report: reports/feasibility/s28_yolox_vda_motip_v2_aligned_20261209/README.md
+  s28_decision: CLOSE_FROZEN_PAFPN_MOTIP_ROUTE
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_val25_b0_ocsort_hota: 54.546791315078735
+  s27_val25_b0_kalman_hota: 54.269892
+  s27_val25_b1_pafpn_3seed_mean_hota: 57.06353766666667
+  s27_val25_b2_pafpn_3seed_mean_hota: 59.607327
+  s27_test35_codabench_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  s26_detector_deta_val25: 82.59491967527491
+  s24_report: reports/feasibility/s24_recal_test35_and_sportsmot_20261208/README.md
+  s24_run_dir: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208
+  s24_sportsmot_indomain_volleyball_delta_hota: -1.145
+  s21_report: reports/baselines/s21_clean_yolox_foundation_v2_20261207/README.md
+
+upstream_and_sam2_environment:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  reuse_verified_s30_v1_sam2_env: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2_local_checkout: /media/imc/data/mot-data/third_party/sam2
+  sam2_expected_commit: 2b90b9f5
+  sam2_weights_dir: /media/imc/data/mot-data/weights/sam2
+  sam2_primary_model:
+    name: sam2.1_hiera_small
+    config: configs/sam2.1/sam2.1_hiera_s.yaml
+    checkpoint_filename: sam2.1_hiera_small.pt
+  sam2_build_cuda: 0
+  base_mot_env_note: >
+    Keep the verified untouched base MOT environment (/home/imc/anaconda3/envs/mot-det, torch
+    2.6.0+cu124, 310 packages) and TrackEval scorer env (/media/imc/data/mot-data/envs/s01-motip)
+    strictly unmodified.
+
+frozen_detectors_and_caches:
+  dancetrack:
+    detector_source: exact frozen S26 Stage B train40 YOLOX-X 800x1440 checkpoint and pre-extracted train40/val25 PAFPN 7x7x256 caches under /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    zero_val25_training_overlap: true
+    zero_val25_tuning_allowed: true
+    test35_gt_read_forbidden: true
+    forbidden_inputs:
+      - bytetrack_dance_model.pth.tar
+      - ocsort_dance_model.pth.tar
+      - sha256:b8d1afba08f801f3fe2cb122faf3fc9af6c7856405a0da94cf91cdd5eb9b3321
+  sportsmot:
+    detector_source: exact frozen S21 YOLOX_MOT17CH_TRAIN32_CLEAN checkpoint (same detector selected and audited in S24; conf>=0.10, nms=0.70)
+    pafpn_projection_lock: exact frozen S26 pafpn_proj.pt (320->256 deterministic projection lock)
+    transient_roi_ram_storage_authorized: true
+    provenance_disclosure_label: CROSS_TRACKING_DETECTOR_TRANSFER
+
+data:
+  sportsmot:
+    source_acquisition_record: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/acquisition/sportsmot/result.json
+    train_split: sportsmot_train45
+    train_sequences: 45
+    calibration_holdout: sportsmot_train45_every_9th_sorted_sequence_last_128_frames_only
+    eval_split: sportsmot_val45
+    eval_sequences: 45
+    sport_strata: [basketball, football, volleyball]
+    zero_val45_training_overlap: true
+    zero_val45_tuning_allowed: true
+  dancetrack:
+    manifest: manifests/datasets/dancetrack.yaml
+    train_split: official_train
+    train_sequences: 40
+    train_frames: 41796
+    calibration_holdout: every_8th_sorted_train40_sequence_last_128_frames_only_640_frames
+    eval_split: official_val
+    eval_sequences: 25
+    eval_frames: 25508
+    test_split: official_test
+    test_sequences: 35
+    test_frames: 38551
+    val25_prior_exposure_disclosure: >
+      DanceTrack val25 was evaluated in G1, S16, S23, S24, S25, S26, S27, S28, and S29;
+      in S30 v2 it is used strictly for zero-tuning evaluation of the distilled student and
+      Teacher upper-bound reference.
+  visibility_alignment_diagnostic_subset:
+    description: >
+      Fixed deterministic 11-sequence offline evaluation subset (first 5 sorted DanceTrack val25
+      sequences + first 2 sorted sequences per sport in SportsMOT val45 = 6 SportsMOT sequences).
+      SAM 2.1 pixel visibility masks on this subset are used STRICTLY offline to quantify how
+      accurately B2_PAFPN_RT_Y2 vs B2_PAFPN_RT_SAM2_DISTILL predict pixel visibility; they are
+      NEVER read or used during tracker inference.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+sam2_distillation_methodology:
+  teacher_mask_generation:
+    mode: multi_object_chunked_video_propagation_with_unoccluded_fallback
+    chunk_length_frames: 150
+    chunk_overlap_frames: 16
+    authorized_v2_zero_semantic_optimizations:
+      - cropped_integer_roi_integral_in_area_grid_verified_bit_equivalent_to_full_frame
+      - offload_state_to_cpu_false_with_offload_video_to_cpu_true_under_18gib_vram_cap
+    exclusive_pixel_ownership: >
+      At each odd supervised frame (FRAME_STRIDE=2, matching exact PairTrainDataset query frames),
+      for each active GT object g with SAM2 video mask logit L_g(u,v), mutually exclusive ownership
+      M_g(u,v) = 1 iff L_g(u,v) > 0 AND L_g(u,v) == max_k L_k(u,v) (tie-break: lowest sorted GT id).
+    empty_mask_fallback: >
+      If an unoccluded GT object (max same-frame GT IoU < 0.05) produces coverage < 0.02,
+      re-prompt that single frame/box via SAM2ImagePredictor and record fallback_count.
+      Never fall back to y2 heuristic.
+    target_pooling: exact_full_resolution_pixel_area_fraction_on_7x7_grid_plus_28x28_gt_diagnostic_crop
+  student_training_policy:
+    architecture: exact_S26_TemporalAssociation_dim256_PAFPN_RT
+    trainable_params_expected:
+      B1_PAFPN_RT: 356353
+      B2_PAFPN_RT_Y2: 356482
+      B2_PAFPN_RT_SAM2_DISTILL: 356482
+    seeds: [13, 37, 73]
+    epochs: 6
+    optimizer_and_schedule: exact_S26_S27_pair_recipe_LR_3e-4_batch_3_FRAME_STRIDE_2
+    loss_weights:
+      association: 1.0
+      contrastive: 0.5
+      visibility: 0.35
+      separation: 0.1
+    visibility_loss_form: F.binary_cross_entropy_with_logits_identical_for_binary_y2_and_soft_sam2
+    calibration_and_emission: STRICT_HIGH_EMIT_exact_S27_penalized_holdout_tail_grid
+    inference_sam2_dependency: NONE_ZERO_OVERHEAD
+
+teacher_upper_bound_reference:
+  arm_name: TEACHER_YOLOX_SAM2_REF
+  evaluation_scope_primary: DanceTrack_val25_all_25_sequences
+  evaluation_scope_fallback_if_budget_exceeded: DanceTrack_val25_first_10_sorted_sequences_clearly_labeled
+  detector_input: exact frozen S26 train40 YOLOX-X 800x1440 detections (conf >= 0.45, zero GT)
+  design: >
+    Clean zero-GT online SAM2MOT-style reference tracker driven strictly by frozen S26 YOLOX-X
+    detections (causal 150-frame chunks with previous-frame mask carry, Hungarian mask-to-box
+    IoU >= 0.30, spawn new track on unmatched conf >= 0.60, max_age = 30, emit matched/new frozen
+    detection boxes only). Report official TrackEval metrics plus GPU 1 batch=1 FPS and peak VRAM.
+
+stages:
+  A0_verify_env_and_smoke:
+    description: Verify GPU 0/5 exclusion, frozen assets, reused isolated SAM 2.1 env/weights, cropped-ROI area_grid equivalence unit test, and 10-frame GPU 1 smoke with offload_state_to_cpu=False.
+    auto_continue_on_pass: true
+  A1_teacher_mask_audit:
+    description: Run optimized s30_masks.py on the 5 diagnostic training sequences and verify all quality/VRAM gates plus combined Stage B extraction projection (masks + SportsMOT PAFPN features) <= 4.5h.
+    gate:
+      unoccluded_coverage_min: 0.25
+      unoccluded_coverage_max: 0.90
+      occluded_minus_unoccluded_max: -0.05
+      zero_nonfinite_required: true
+      max_vram_gib: 18.0
+      projected_stage_b_combined_wall_hours_max: 4.5
+    auto_continue_on_pass: true
+  B_offline_extraction:
+    description: 6-GPU sharded frozen S21 YOLOX-X PAFPN extraction on SportsMOT train45/val45 (anonymous RAM ROI lock) + offline SAM 2.1 visibility extraction (SportsMOT train45, DanceTrack train40, 11-seq diagnostic val subset).
+    auto_continue_on_pass: true
+  C_controlled_distillation:
+    description: >
+      (C1) SportsMOT train45->val45 3-seed matched comparison: B0_OCSORT_USEBYTE, B0_KALMAN_MATCHED,
+      B1_PAFPN_RT, B2_PAFPN_RT_Y2, B2_PAFPN_RT_SAM2_DISTILL (overall + basketball/football/volleyball).
+      (C2) DanceTrack train40->val25 3-seed confirmation: B2_PAFPN_RT_SAM2_DISTILL vs verified
+      reused S27 B0/B1/B2_Y2 + GPU 1 batch=1 speed/VRAM profile across all 3 seeds.
+    auto_continue_on_pass: true
+  D_mechanism_teacher_and_test35:
+    description: >
+      (D1) Offline 11-seq pixel-visibility alignment diagnostics (B2_Y2 vs B2_SAM2_DISTILL against
+      SAM2 reference masks + 6 compact case samples).
+      (D2) TEACHER_YOLOX_SAM2_REF online zero-GT Teacher upper-bound on DanceTrack val25 + GPU 1 profile.
+      (D3) Conditional DanceTrack test35 CodaBench packaging (3 seeds of B2_PAFPN_RT_SAM2_DISTILL,
+      35 seqs / 38,551 frames, zero GT, prefix check) under /media/imc/data/mot-data/submissions/s30_v2.
+    auto_continue_on_pass: true
+  E_report_and_audit:
+    description: Export complete S30 v2 report bundle, run deterministic verification + fresh semantic audit (EXPERIMENT_AUDIT.md + CLAIMS_FROM_RESULTS.md), update governance docs, and stop.
+
+promotion_gates:
+  claim_1_sportsmot_cross_view_repair:
+    volleyball_hota_sam2_minus_y2_min: 0.80
+    volleyball_3_of_3_seeds_beat_y2: true
+    volleyball_hota_sam2_minus_b1_min: -0.15
+    overall_hota_sam2_minus_b1_3_of_3_positive: true
+    overall_hota_sam2_minus_y2_min: 0.30
+  claim_2_dancetrack_val25_confirmation:
+    pass_improved_hota_min: 60.10
+    pass_parity_with_volleyball_repair_hota_min: 59.50
+    hota_vs_b1_min: 2.50
+    hota_vs_b1_3_of_3_positive: true
+    gpu1_fps_min: 18.0
+  claim_3_visibility_mechanism:
+    sam2_distill_lower_l1_than_y2_on_volleyball: true
+    sam2_distill_higher_auroc_than_y2_overall: true
+  conditional_test35_packaging_trigger: >
+    Package 3 CodaBench ZIPs for B2_PAFPN_RT_SAM2_DISTILL (s13/s37/s73) under
+    /media/imc/data/mot-data/submissions/s30_v2 if DanceTrack val25 3-seed mean HOTA >= 59.50 AND
+    (DanceTrack val25 mean HOTA >= 59.607 OR claim_1_sportsmot_cross_view_repair passes).
+    Never upload automatically.
+
+resource_limits:
+  max_wall_clock_hours: 10.0
+  max_total_gpu_hours: 45.0
+  max_extra_data_disk_gib: 35.0
+  reused_s30_v1_env_and_weights_disk_note: >
+    The 11.30 GB isolated SAM 2.1 environment, checkout, and sam2.1_hiera_small.pt installed in
+    S30 v1 are reused in-place (not duplicated); incremental v2 run artifacts stay well below cap.
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - overwrite_s30_v1_run_or_report_directory
+    - mutate_base_mot_python_environment
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25_or_val45
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_git_commit_or_push

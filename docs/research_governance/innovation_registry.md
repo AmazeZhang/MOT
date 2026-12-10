@@ -1,7 +1,11 @@
-## 2026-12-10 · 立项 S30（跨范式 `SAM 2.1` 像素级可见性蒸馏与教师-学生闭环，`DESIGN_READY_NOT_RUN`）
+## 2026-12-10 · 立项 S30 v2（零科学变更，工程提速 + `4.5h` 联合提取门放行，`DESIGN_READY_NOT_RUN`）
 
-- 见 **[S30 任务书](../a2a/S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md)** 与 **[S30 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
-- 在隔离环境 `/media/imc/data/mot-data/envs/sam2` 安装 Meta `SAM 2.1 (sam2.1_hiera_small)`（严禁改动原 MOT 主环境），离线提取 SportsMOT `train45` 与 DanceTrack `train40` 的互斥多目标像素级可见性软掩码，替换 `y2` 下边界透视伪标签并蒸馏至零推理增耗的 `356K` `B2_PAFPN_RT`；严格三种子（`13/37/73`）验证：① SportsMOT 排球高俯拍修复（`B1_PAFPN_RT` vs `B2_PAFPN_RT_Y2` vs `B2_PAFPN_RT_SAM2_DISTILL`）；② DanceTrack `val25` 确认与条件打包 `test35`；③ 11 段留出 `val` 离线像素可见性对齐机理指标；④ 同冻结 S26 `YOLOX-X` 检测上的零 GT 在线教师上界 `TEACHER_YOLOX_SAM2_REF`（完整 Teacher→Student 前沿）。
+- 见 **[S30 v2 任务书](../a2a/S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md)** 与 **[S30 v2 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
+- 不可变保留 S30 v1（`9cff216`，`STOPPED_PARTIAL`，`EXPERIMENT_AUDIT=PASS`，`claim_supported=no`：4/4 掩码质量与显存门全过，仅因 Stage B 投影 `3.0189h > 3.000h` 差 68 秒按门止损），复用已验证的 `/media/imc/data/mot-data/envs/sam2` 环境与 `sam2.1_hiera_small.pt`，授权 `area_grid` 局部裁剪积分与 `offload_state_to_cpu=False` 两项数学等价提速，并将 Stage A1/B 联合提取墙钟门由 `3.0h` 修订为 `4.5h`，完整执行 Stage B–E。
+
+## 2026-12-10 · S30 v1（`STOPPED_PARTIAL` · 审计 `PASS` · 工程门停机）
+
+- 见 **[S30 v1 报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md)** · **[S30 v1 审计](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md)**（状态仍 `NOT_SUPPORTED_BY_PROVENANCE`，下游 Stage B–D 全部 `NOT_RUN`）。已实证隔离 `SAM 2.1` 环境可用且 5 段诊断视频质量 4/4 通过（无遮挡 `0.472`、高遮挡 `0.310`、对比 `-0.162`、显存 `1.16 GiB`、`y2` L1 分歧 `0.516` 且排球最高 `0.537`）。
 
 ## 2026-12-10 · S29单轮收口：NO_PROMOTION / STOP_CURRENT_VARIANT
 

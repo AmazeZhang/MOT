@@ -1,8 +1,18 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S30（STOPPED_PARTIAL · 审计 `PASS` · 主张 `no`）
+## 当前待执行任务 · S30 v2（`DESIGN_READY_NOT_RUN` · 零科学变更，工程提速 + `4.5h` 联合提取门放行 Stage B–E）
 
-SAM2 隔离环境与 GPU 1 十帧冒烟通过（原 MOT `torch 2.6.0+cu124` 环境无变更）；A1 完成 5 段诊断训练视频掩码提取与审计，4/5 质量指标全部通过（无遮挡覆盖 `0.4722`、高遮挡 `0.3102`、遮挡对比 `-0.1620 <= -0.05`、与 `y2` L1 分歧 `0.5164`、峰值显存 `<= 1.1558 GiB`），仅因 6 卡按实测帧率加 `1.15×` 余量推算 Stage B 掩码耗时 `3.0189h > 3.000h` 门限触发 `RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')` 按门停机（`0.8489h / 0.7367 GPUh`，GPU `0/5` 零触碰）。下游 Stage B–D 全部明确标 `NOT_RUN`。已完成独立只读完整性审计（`PASS` 暂定）与结果到主张审阅（`claim_supported: no` 暂定），`independent_reproduction: NOT_RUN`，未自动 commit/push 或上传；待研究端决定终止该路线或另立修订协议（v2）。
+- **立项背景**：S30 v1（`9cff216`，完整审计 `PASS`）已零事故建成隔离 `SAM 2.1` 环境并通过 4/4 掩码质量/显存门（无遮挡 `0.472`、高遮挡 `0.310`、对比度 `-0.162`、峰值显存仅 `1.16 GiB`、`y2` L1 分歧 `0.516` 且排球最高 `0.537`），仅因 Stage B 预测 `3.0189h > 3.000h`（超 68 秒）自动停机。经用户批准，在不产生任何 Stage B/C/D 科研结果前发布不可变 **S30 v2**（`s30_sam2_pixel_visibility_distillation_v2_20261210`）：
+  1. 保留 S30 v1 运行与报告目录 100% 不可变，复用已核验的 `/media/imc/data/mot-data/envs/sam2`、`third_party/sam2@2b90b9f5` 与 `sam2.1_hiera_small.pt`；
+  2. 授权两项数学 100% 等价提速：`area_grid` 先裁剪至整数 ROI 再做 `float64` 2D 积分（单测误差 `<= 1e-6`）+ 关闭 `offload_state_to_cpu`（保持 `offload_video_to_cpu=True`，显存 `<= 18 GiB`）；
+  3. 将 Stage A1/B 联合提取墙钟门（掩码 + SportsMOT 特征）由 `3.0h` 修订为 **`4.5h`**（总预算不变：`<= 10.0h / 45.0 GPUh / 35.0 GiB`，GPU `0/5` 永久排除，仅用物理 GPU `1,2,3,4,6,7` UUID 白名单），过 A0/A1 门后自动跑完 Stage B–E 审计导出并停止（严禁自动 commit/push 或上传 CodaBench）。
+- **冻结入口**：[S30 v2 任务书](S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 v2 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)
+
+---
+
+## 前序阶段 · S30 v1（`STOPPED_PARTIAL` · 审计 `PASS` · 主张 `no` · 不可变保留）
+
+SAM2 隔离环境与 GPU 1 十帧冒烟通过（原 MOT `torch 2.6.0+cu124` 环境无变更）；A1 完成 5 段诊断训练视频掩码提取与审计，4/5 质量指标全部通过（无遮挡覆盖 `0.4722`、高遮挡 `0.3102`、遮挡对比 `-0.1620 <= -0.05`、与 `y2` L1 分歧 `0.5164`、峰值显存 `<= 1.1558 GiB`），仅因 6 卡按实测帧率加 `1.15×` 余量推算 Stage B 掩码耗时 `3.0189h > 3.000h` 门限触发 `RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')` 按门停机（`0.8489h / 0.7367 GPUh`，GPU `0/5` 零触碰）。下游 Stage B–D 全部明确标 `NOT_RUN`。已完成独立只读完整性审计（`PASS` 暂定）与结果到主张审阅（`claim_supported: no` 暂定），`independent_reproduction: NOT_RUN`，现由 **S30 v2** 接续执行。
 
 [部分报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md) · [实验审计](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/CLAIMS_FROM_RESULTS.md) · [任务书](S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml)
 
