@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "name": "official weights, upstream commit, train40/val25 GT/frame hashes, disjoint scope",
+      "status": "PASS",
+      "evidence": "preflight.json"
+    },
+    {
+      "name": "step0 bit identity, physical prefix, capacity and six-rank50 finite/nonzero gradients",
+      "status": "PASS",
+      "evidence": "engineering_gate.json; step0_gate.json"
+    },
+    {
+      "name": "user-authorized .50/.50 policy and same-policy official reference",
+      "status": "PASS",
+      "evidence": "evaluation_resolution.json; stage_a_gate.json"
+    },
+    {
+      "name": "baseline dual protocols 2x25 coverage",
+      "status": "PASS",
+      "evidence": "official/baseline/bundle.json"
+    },
+    {
+      "name": "full fit, exact updates/sample schedule, CPU reload, final dual eval/prefix",
+      "status": "PASS",
+      "evidence": "attempts/; full_fit/; eval_receipts/"
+    },
+    {
+      "name": "metric export/source equality, coverage and artifact hashes",
+      "status": "PASS",
+      "evidence": "report_verification.json"
+    },
+    {
+      "name": "fresh semantic reviews executed (same-family provisional)",
+      "status": "PASS",
+      "evidence": "EXPERIMENT_AUDIT.md; CLAIMS_FROM_RESULTS.md",
+      "integrity_verdict": "WARN",
+      "claim_supported": "no"
+    },
+    {
+      "name": "frozen primary numerical promotion gate",
+      "status": "FAIL",
+      "evidence": "decision.json: 3 of 5 conjunctive thresholds failed"
+    },
+    {
+      "name": "independent experiment reproduction",
+      "status": "NOT_RUN",
+      "evidence": "no new training, inference or evaluator rerun in review"
+    },
+    {
+      "name": "postreview report artifact hashes reconciled",
+      "status": "PASS",
+      "evidence": "report_verification_postreview_v2.json",
+      "independent_experiment_reproduction": false
+    }
+  ]
+}

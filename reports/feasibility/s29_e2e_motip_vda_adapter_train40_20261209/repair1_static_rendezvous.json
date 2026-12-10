@@ -1,0 +1,13 @@
+{
+  "repair": 1,
+  "at": "2026-12-09T20:51:41.531577+08:00",
+  "parent_attempt": "s29_a_50_E2E_MOTIP_BASE_FT_v1",
+  "reason": "elastic c10d rendezvous segfault before any worker or optimizer update on torch2.2/python3.12",
+  "change": "static single-node rendezvous127.0.0.1:29539, as existing six-card launchers",
+  "scientific_inputs_changed": false,
+  "optimizer_steps_in_failed_parent": 0,
+  "new_attempts": {
+    "E2E_MOTIP_BASE_FT": "s29_a_50_E2E_MOTIP_BASE_FT_v2",
+    "E2E_MOTIP_VDA_FT": "s29_a_50_E2E_MOTIP_VDA_FT_v1"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "status": "RESOLVED_BY_USER",
+  "question": "S29 explicit inference thresholds conflict with the historical S16 baseline operating point",
+  "s29": {
+    "det_thresh": 0.5,
+    "newborn_thresh": 0.5,
+    "id_thresh_primary": 0.3,
+    "id_thresh_secondary": 0.2,
+    "source": "model_and_training_policy.inference_policy.fixed_protocols"
+  },
+  "s16": {
+    "det_thresh": 0.3,
+    "newborn_thresh": 0.6,
+    "hungarian030_hota": 64.52034115791321,
+    "objectmax020_hota": 64.48502540588379,
+    "source": "run_s15_motip.py:make_tracker, configs/r50_deformable_detr_motip_dancetrack.yaml, S16 B1 source_lock"
+  },
+  "choices": [
+    "Use S29 .50/.50 and measure same-policy zero-FT reference before the +0.8 gate",
+    "Use historical S16 .30/.60 in all S29 arms to retain64.520 as like-for-like reference"
+  ],
+  "recommendation": "Use explicit S29 .50/.50 and same-policy freshly measured official reference",
+  "user_answer_received": true,
+  "s29_val25_metrics_seen": false,
+  "execution_boundary": "Engineering gates may proceed; baseline eval, final runtime lock and full fit wait for scientific resolution",
+  "user_instruction": "那就按s29,你注明",
+  "selected_det_thresh": 0.5,
+  "selected_newborn_thresh": 0.5,
+  "reference": "new same-policy measured ZERO_FT primary HOTA",
+  "resolution_evidence": "policy_resolution.json"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "COMPLETED",
+  "comparison_type": "independent_rollouts",
+  "definitions": {
+    "high_overlap": "official CLEAR IDSW whose GT box has same-frame neighbor IoU>=0.30",
+    "after_gap": "official CLEAR IDSW after one or more unmatched frames",
+    "trace": "all primary-policy frames with predicted box overlap>=0.30; no inference GT"
+  },
+  "clear_combined": {
+    "E2E_MOTIP_BASE_FT_hungarian_030": {
+      "idsw": 2928,
+      "high_overlap": 1854,
+      "after_gap": 1248
+    },
+    "E2E_MOTIP_BASE_FT_objectmax_020": {
+      "idsw": 2998,
+      "high_overlap": 1927,
+      "after_gap": 1291
+    },
+    "E2E_MOTIP_VDA_FT_hungarian_030": {
+      "idsw": 2993,
+      "high_overlap": 1959,
+      "after_gap": 1285
+    },
+    "E2E_MOTIP_VDA_FT_objectmax_020": {
+      "idsw": 2976,
+      "high_overlap": 1945,
+      "after_gap": 1269
+    },
+    "E2E_MOTIP_OFFICIAL_ZERO_FT_hungarian_030": {
+      "idsw": 2842,
+      "high_overlap": 1805,
+      "after_gap": 1284
+    },
+    "E2E_MOTIP_OFFICIAL_ZERO_FT_objectmax_020": {
+      "idsw": 2776,
+      "high_overlap": 1783,
+      "after_gap": 1258
+    }
+  },
+  "case_sampling": {
+    "rule": "seed13 SHA256 order; at most3 per descriptive event-presence stratum",
+    "strata_total_counts": {
+      "base_switch_only": 1992,
+      "vda_switch_only": 2057,
+      "both_switch": 936
+    },
+    "exported_cases": 9,
+    "unit": "unique sequence/frame/GT-identity switch-event union; not independent replicated trials"
+  },
+  "gt_alignment": "identical preprocessed GT IDs and boxes across conditions, verified by per-frame signatures",
+  "unit_of_analysis": "video and fixed training seed; event windows are correlated descriptive evidence",
+  "limitations": [
+    "Only seed13 and repeatedly exposed DanceTrack val25; no hidden-test or second-benchmark evidence inS29.",
+    "Full model is jointly fine-tuned: comparison measures an adapter+auxiliary-loss bundle, not an isolated visibility mechanism.",
+    "Visibility targets are GT-geometry proxies and cut-paste labels, not official human visibility annotations.",
+    "Cases and branch scores are independent-rollout diagnostics; missing switch is not proof of correct identity recovery.",
+    "S16 historical .30/.60 baseline is not comparable as the numerical reference for S29 .50/.50.",
+    "FPS includes CPU preprocessing+H2D+deployment compute, excludes image-file decode and diagnostic trace serialization.",
+    "Fresh same-family integrity WARN and claim no reviews are attached; these are provisional semantic reviews, not independent reproduction."
+  ]
+}

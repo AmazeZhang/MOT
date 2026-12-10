@@ -1,0 +1,23 @@
+{
+  "user_authorized": true,
+  "authorized_at": "2026-12-09T21:04:13.429297+08:00",
+  "user_instruction": "那就按s29,你注明",
+  "det_thresh": 0.5,
+  "newborn_thresh": 0.5,
+  "primary": {
+    "assignment_protocol": "hungarian",
+    "id_thresh": 0.3
+  },
+  "secondary": {
+    "assignment_protocol": "object-max",
+    "id_thresh": 0.2
+  },
+  "official_reference": "fresh S29 zero-FT hungarian030 score at identical .50/.50 thresholds",
+  "historical_s16": {
+    "det_thresh": 0.3,
+    "newborn_thresh": 0.6,
+    "hungarian_hota": 64.52034115791321,
+    "usage": "historical context only"
+  },
+  "s29_benchmark_results_seen_before_resolution": false
+}

@@ -1,15 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S29（方向 A 过夜主战：全联合端到端 `MOTIP + 零初始化解耦遮挡可见性适配器 VDA-Adapter`，`DESIGN_READY_NOT_RUN`）
+## 当前任务 · S29（COMPLETED_STAGE_E）
 
-研究端已立项并冻结 **`s29_e2e_motip_vda_adapter_train40_20261209`**（物理 GPU `1,2,3,4,6,7`，永久禁用 GPU0/5，目标 `<= 11.0h / 66.0 GPUh`、硬上限 `14.0h / 84.0 GPUh`，新增磁盘 `<= 15.0 GiB`），正式切入 **`70+` 端到端联合训练赛道**：
-1. **Stage A（复用锁、Step-0 逐位等价单测、6 卡 `bf16` 50-step 测速锁与零微调基线复核）：** 核验本机既有 `MOTIP@ffc0e905`、`s01-motip` 环境及官方 `train40`-only 权重 `r50_deformable_detr_motip_dancetrack.pth`（零 `val25/test35` 重叠）；实现从 Deformable-DETR 多尺度编码器特征图做单次前向 `7×7×256 MultiScaleRoIAlign` 的 **`VDA-Adapter`**（`<= 3%` 新增参数，最后层 `out_proj` 严格零初始化，仅向 `output_embeds` 注入可见外观残差、**零坐标/box 缩放**），通过 Step-0 逐位一致与全模块非零梯度门；6 卡 `bf16` 50-step 测速按 `[4, 3, 2]` 阶梯锁定双臂总时长 `<= 11.0h / 66.0 GPUh` 的最大轮数，并复核冻结 `E2E_MOTIP_OFFICIAL_ZERO_FT`（S16 `64.520 val25`）与 GPU 1 FPS；
-2. **Stage B（6 卡 `bf16` DDP 顺序双臂全联合端到端微调，`seed 13`）：** 同起点、同 `train40` 片段日程与步数顺序训练 `E2E_MOTIP_BASE_FT`（原生无改动对照）与 `E2E_MOTIP_VDA_FT`（叠加 `0.35 L_vis + 0.10 L_sep`），校验零非有限步与 CPU 逐位重载；
-3. **Stage C（`val25` 零调参双协议评测 + CLEAR 剖析 + GPU 1 真机测速）：** 固定末轮权重与上游阈值（主 `hungarian@0.30`、副 `object-max@0.20`）完成完整 `val25` 闭环、高交叠 IDSW 剖析、200 帧前缀一致与物理 GPU 1 `batch=1` 耗时分解；
-4. **Stage D/E 裁决停机：** 主门要求 `VDA_FT >= 65.5 HOTA`、相对 `BASE_FT >= +1.0 HOTA / +1.5 AssA`（`DetA` 降幅 `<= 0.3`）、相对 `OFFICIAL_ZERO_FT >= +0.8 HOTA`；本轮严禁触碰 `test35` 与 `SportsMOT`，导出至 `reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/` 后停在 Stage E（不自动 commit/push）。
-[S29 任务书](S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md) · [S29 协议](../../manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml)
+Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOTA=+0.297773、ΔAssA=+0.303870。完整性审阅`WARN`、主张判断`no`，同家族暂定。副协议ΔHOTA=-0.808674；主协议IDSW+65、高交叠+105，决定`NO_PROMOTION / STOP_CURRENT_VARIANT`。下一步仅研究端复核现有证据，不追加实验。
 
----
+用户授权协议v2，三组统一det/newborn=0.50/0.50；主hungarian@0.30、副object-max@0.20。历史S16的64.520使用0.30/0.60，仅作背景；相对官方+0.8门使用本轮同阈值ZERO_FT实测值。GPU0/5全程排除；不自动开启S30、多seed、test35、SportsMOT或commit/push。
+
+[权威报告](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md) · [完整性审阅](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/CLAIMS_FROM_RESULTS.md) · [冻结协议](../../manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml)
 
 <!-- S28_RUNTIME_HANDOFF -->
 ## 前序阶段 · S28 冻结 `PAFPN + MOTIP v2` 复核（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）

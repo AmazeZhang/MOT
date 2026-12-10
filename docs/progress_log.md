@@ -1845,3 +1845,36 @@ S28 完成冻结 `PAFPN` + 轨迹列对齐 `MOTIP v2`（`use_aux_loss=True`, `G=
 - **路线选型与立项（[S29 任务书](a2a/S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md) / [S29 协议](../manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml) / [LATEST](a2a/LATEST.md)）：** 结合 2025–2026 `70+` SOTA 文献核查与 S28 冻结特征实证，用户决定趁夜间算力窗口率先推进方向 A（全联合端到端 `MOTIP`）。复用本机已验证的 `MOTIP@ffc0e905`、`s01-motip` 环境及官方 `train40`-only 权重 `r50_deformable_detr_motip_dancetrack.pth`（S16 实测 `val25 = 64.520 HOTA`，`63.7%` IDSW 为同帧高交叠竞争；零 `val25/test35` 重叠），将 `B2` 邻域条件空间可见性掩码封装为单次前向 DETR 多尺度编码器 `7×7×256` 零初始化残差适配器（`VDA-Adapter`，`<=3%` 新增参数，最后层 `out_proj` 零初始化，严禁对 2D 框坐标或 `trajectory_features` 乘标量 `quality`）。
 - **执行与预算边界：** 物理 GPU `1,2,3,4,6,7`（永久禁用 GPU0/5），6 卡 `bf16` 50-step 测速后按 `[4, 3, 2]` 阶梯锁定双臂总墙钟 `<= 11.0h / 66.0 GPUh`（硬上限 `14.0h / 84.0 GPUh`，新增磁盘 `<= 15.0 GiB`），顺序对等全联合微调 `E2E_MOTIP_BASE_FT` 与 `E2E_MOTIP_VDA_FT`（`seed 13`），在 `val25` 零调参双协议（主 `hungarian@0.30`、副 `object-max@0.20`）评测并与冻结 `E2E_MOTIP_OFFICIAL_ZERO_FT` 三方比对，严禁触碰 `test35` 与 `SportsMOT`。
 - **未执行 / 下一步：** 校验 S29 YAML 与全部本地归档文档后等待用户确认一并 `commit` 并 `push`，交由服务器过夜启动 S29。
+
+## 2026-12-09 · S29 Stage A工程验收，科学口径待决
+
+- 已快进同步origin/main至`f66c5a0`，读取S29冻结任务与协议，保留S01–S28原始目录，上游MOTIP未改写。官方权重SHA、commit及train40/val25的41,796/25,508帧与哈希、零交集通过。
+- 新增单次编码器RoI读取的零初始化Adapter共478,785参数（实际原模型59,141,664的0.8096%）；CPU719个共享状态张量一致。GPU1的220帧真实图像Step-0嵌入/框/ID logits/轨迹一致，物理截断200帧前缀一致。
+- 首次elastic分布式rendezvous在worker前SIGSEGV，优化器步数0，失败保留；静态单机rendezvous兼容修复1/2后，BASE v2和VDA v1均通过6rank×50步BF16有限门。VDA首次反向所有指定模块梯度非零。只用GPU1/2/3/4/6/7固定UUID，0/5排除，未触碰test35/SportsMOT。
+- 30帧原生片段、4帧DETR训练、anchor_stride4得到10,179片段/轮与1,697步/rank/轮。两臂采样哈希一致；4轮预算暂选投影9.308h/45.631GPUh。尚未运行正式零微调基线、长训或val25科研评测。
+- 待决项是S29 det/newborn0.50/0.50与所引用S16 64.520 HOTA实际0.30/0.60不同。已请求用户明确，建议用S29显式阈值重测同口径基线；未擅自修改科学门。下一步在选择后修订协议、验收官方基线并冻结正式日程，再自动推进B–E。
+- [Stage A报告](../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)。原始目录`/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/`，源快照、失败尝试、逐rank日志、CPU/GPU工程门完整保留。源码静态/编译检查通过，未自动commit/push。
+
+## 2026-12-09 · S29用户确认S29阈值，启动同口径官方基线
+
+- 用户明确“那就按s29,你注明”。协议v2固定所有条件det/newborn=0.50/0.50，主hungarian@0.30、副object-max@0.20保持；S16历史0.30/0.60的64.520仅作背景。同阈值ZERO_FT实测主协议HOTA作为+0.8门参照，其余晋级阈值不变。
+- 修订与用户授权在完整S29基线或长训结果出现前保存，原协议和待决报告独立留存。GPU1正在运行官方零微调双协议val25及物理200帧前缀；共享每帧DETR输出的双闭环还在0004前220帧与未改动RuntimeTracker.update逐帧核对。
+- 双臂完整4轮样本日程已在CPU冻结，每轮10,179片段/1,697步/rank，4轮每臂6,788步、40,728含DDP补齐的全局片段暴露。后续将以实测基线耗时校核预算锁，然后自动推进双臂顺序训练、双协议评测/画像、官方指标与Stage E报告；GPU0/5排除，test35/SportsMOT/多seed不启用，未commit/push。
+
+<!-- S29_RUNNING_HANDOFF -->
+## 2026-12-09 · S29 running
+
+Stage A已通过，锁定4轮/6788步每臂，正在依次执行六卡BASE与VDA联合微调，之后自动双协议val25/画像/导出后停止。 同阈值官方基线与原S16分开记载。证据路径/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209，下一步保持当前作业运行，不重复启动。 [报告](../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
+<!-- S29_FINAL_HANDOFF -->
+## 2026-12-10 · S29 final
+
+Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOTA=+0.297773、ΔAssA=+0.303870。语义完整性与结论审阅待补。 同阈值官方基线与原S16分开记载。证据路径/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209，下一步仅研究端复核报告及待补语义审阅，不扩大实验。 [报告](../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
+## 2026-12-10 · S29完成后核查与交接
+
+- S29于05:59:49完成并按协议停止，未人工中断训练。两臂各4轮、6,788步/rank，40,728片段暴露/臂；三条件双协议6×25段、各25,508帧全部完成。总墙钟9.174h/45.822GPUh，GPU0/5排除，未扩大scope或commit/push。
+- 同阈值det/newborn0.50/0.50主协议：ZERO59.632421、BASE62.253267、VDA62.551039 HOTA；VDA-BASE仅+0.297773 HOTA/+0.303870 AssA，未过65.5/+1.0/+1.5门。副协议VDA-BASE为-0.808674 HOTA/-1.512015 AssA；主协议总IDSW+65、高交叠+105、缺口后+37，13/0/12视频、0058最差-14.501590。不得只报告总体小增益。
+- 自动确定性核验通过1,404个官方导出字段、150轨迹和81,456个rank训练更新。新鲜同家族完整性审阅WARN、结果到主张no，均为provisional，未独立训练/推理/评测；审阅直接核对原始TrackEval详细CSV，比例字段受CSV精度影响最多约2.96e-6点，计数一致。
+- 完整逐步曲线、两臂各4份模型权重、SHA/CPU重载、推理轨迹与诊断样本均保存于数据盘。初始报告在报告修订目录归档，后补仅为审阅和文档，不修改科学结果。CPU预处理测量差异大于Adapter约2.929ms成本，不能声称VDA计算更快。
+- 决定NO_PROMOTION/STOP_CURRENT_VARIANT。下一步仅研究端复核[权威报告](../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)与既有负结果，另立新假设须新协议；不自动S30/多seed/test35/SportsMOT，也不调阈值或微调补跑。

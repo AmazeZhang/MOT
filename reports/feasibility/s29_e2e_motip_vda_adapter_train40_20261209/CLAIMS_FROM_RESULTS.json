@@ -1,0 +1,45 @@
+{
+  "claim_supported": "no",
+  "what_results_support": [
+    "A functional zero-initialized encoder-RoI residual bundle was trained and evaluated end-to-end with step-0 identity and finite gradients.",
+    "At seed 13 on previously exposed DanceTrack val25 under hungarian@0.30 and det/newborn 0.50/0.50, VDA achieved 62.55103945732117 HOTA versus BASE 62.25326657295227, a descriptive +0.2977728843688965 HOTA and +0.30387043952941895 AssA.",
+    "VDA exceeded same-policy ZERO_FT by +2.91861891746521 HOTA and satisfied the DetA non-regression gate."
+  ],
+  "what_results_dont_support": [
+    "The predeclared thesis-level promotion claim: VDA missed the 65.5 absolute HOTA, +1.0 HOTA over BASE, and +1.5 AssA over BASE gates.",
+    "Policy-robust improvement: object-max reversed to -0.8086740970611572 HOTA and -1.5120148658752441 AssA versus BASE.",
+    "Reduced identity switching or the proposed occlusion mechanism: primary IDSW, high-overlap IDSW, and after-gap IDSW all increased.",
+    "Generalization beyond one seed and repeatedly consulted val25, or causal attribution to the residual, visibility loss, or separation loss.",
+    "A speed advantage over BASE because CPU preprocessing variance exceeds the measured adapter overhead."
+  ],
+  "missing_evidence": [
+    "Pending independent integrity-audit verdict.",
+    "No multi-seed, hidden-test, or second-benchmark evidence.",
+    "No component ablation or same-detector/same-state counterfactual separating adapter, visibility, separation, and detector-training effects.",
+    "No human-visibility validation of the geometric and synthetic proxy targets.",
+    "No repeated profiling or uncertainty estimate; exact transformed-tensor equality between arms is not hashed, although clip schedules, seeds, updates, and exposures match."
+  ],
+  "suggested_claim_revision": "On seed 13 DanceTrack val25 at the frozen Hungarian operating point, the joint VDA bundle yielded a small descriptive +0.298 HOTA/+0.304 AssA over matched full fine-tuning and +2.919 HOTA over same-policy ZERO_FT, but failed the predeclared absolute and BASE-relative gates, reversed under object-max, and did not reduce identity-switch collateral. Treat S29 as a stopped negative/plateau route, not as evidence of a robust VDA improvement or mechanism.",
+  "next_experiments_needed": "None are authorized under the S29 stop rule. Multi-seed/hidden-benchmark confirmation and causal ablations would be required for any future revival, but this verdict does not authorize them.",
+  "confidence": "high",
+  "exact_next_action": "Review and reconcile the pending integrity audit against the existing S29 artifacts, then record NO_PROMOTION/STOP; do not trigger S30, multi-seed, test35, SportsMOT, commit, or upload.",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "integrity_status": "warn",
+  "date": "2026-12-10",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "agent_id": "/root/s29_claims",
+  "trace_path": "/home/imc/yzy/MOT/.aris/traces/result-to-claim/2026-12-10_s29_run01",
+  "integrity_attachment": {
+    "path": "EXPERIMENT_AUDIT.json",
+    "attached_after_claim_review": true
+  },
+  "audited_input_hashes": {
+    "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/official/final/bundle.json": "1055982f5d04dc3182d6a72fdfe69313c75f4dafd9839fcad9666d57a1ed3e27",
+    "/home/imc/yzy/MOT/reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/aggregate_metrics.csv": "16037a00d1e098fd8aa7c45d94d2e110fdf2eaf0b0abc6da66ff4cb42e029d60",
+    "/home/imc/yzy/MOT/reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/per_sequence_metrics.csv": "a65ac6864a40903b3e141897bdb91bec1aa099b442684d9ea67e82891ce5688b",
+    "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/runtime_lock.json": "dd063d740d5f55b6f9cd4988456818722e918348c2a3f338fd5fad654b7750ff",
+    "/home/imc/yzy/MOT/manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml": "82fb2b60c8d4b4233dc95bdf86123fbaa94e824b3aef14cd6d5f6324ef3e6eef"
+  }
+}

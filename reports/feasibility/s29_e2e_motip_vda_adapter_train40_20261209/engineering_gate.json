@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "at": "2026-12-09T20:55:57.510403+08:00",
+  "step0": "PASS",
+  "six_rank_smoke": {
+    "E2E_MOTIP_BASE_FT": [
+      {
+        "rank": 0,
+        "median_seconds_per_update": 1.468383095052559,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      },
+      {
+        "rank": 1,
+        "median_seconds_per_update": 1.4684346850262955,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      },
+      {
+        "rank": 2,
+        "median_seconds_per_update": 1.4684442349825986,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      },
+      {
+        "rank": 3,
+        "median_seconds_per_update": 1.4684421774582006,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      },
+      {
+        "rank": 4,
+        "median_seconds_per_update": 1.468453073001001,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      },
+      {
+        "rank": 5,
+        "median_seconds_per_update": 1.468475076078903,
+        "gradients": {
+          "detr.backbone": 155.5381317138672,
+          "detr.transformer.encoder": 21.479583740234375,
+          "detr.transformer.decoder": 11.335643768310547,
+          "trajectory_modeling": 15.386247634887695,
+          "id_decoder": 191.4568634033203
+        },
+        "steps": 50
+      }
+    ],
+    "E2E_MOTIP_VDA_FT": [
+      {
+        "rank": 0,
+        "median_seconds_per_update": 1.851352620520629,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      },
+      {
+        "rank": 1,
+        "median_seconds_per_update": 1.851366623013746,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      },
+      {
+        "rank": 2,
+        "median_seconds_per_update": 1.8513023629784584,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      },
+      {
+        "rank": 3,
+        "median_seconds_per_update": 1.8513964564772323,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      },
+      {
+        "rank": 4,
+        "median_seconds_per_update": 1.8513795894687064,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      },
+      {
+        "rank": 5,
+        "median_seconds_per_update": 1.8513704054639675,
+        "gradients": {
+          "detr.backbone": 72.83717346191406,
+          "detr.transformer.encoder": 16.293045043945312,
+          "detr.transformer.decoder": 8.419814109802246,
+          "trajectory_modeling": 11.472066879272461,
+          "id_decoder": 161.3430633544922,
+          "vda_adapter.context": 9.2109375,
+          "vda_adapter.visibility": 0.7257649898529053,
+          "vda_adapter.out_proj": 2.0933337211608887
+        },
+        "steps": 50
+      }
+    ]
+  },
+  "measured_max_rank_seconds_per_update": {
+    "E2E_MOTIP_BASE_FT": 1.468475076078903,
+    "E2E_MOTIP_VDA_FT": 1.8513964564772323
+  },
+  "budget_candidates": [
+    {
+      "epochs": 4,
+      "projected_wall_hours": 9.308146010900469,
+      "projected_gpu_hours": 45.6308420541448,
+      "fits_target": true
+    },
+    {
+      "epochs": 3,
+      "projected_wall_hours": 7.508452874967156,
+      "projected_gpu_hours": 34.83268323854492,
+      "fits_target": true
+    },
+    {
+      "epochs": 2,
+      "projected_wall_hours": 5.708759739033844,
+      "projected_gpu_hours": 24.034524422945044,
+      "fits_target": true
+    }
+  ],
+  "tentative_epochs": 4,
+  "runtime_epoch_lock_pending_baseline_and_policy": true,
+  "scientific_policy_pending": true,
+  "baseline_metrics_not_run": true
+}

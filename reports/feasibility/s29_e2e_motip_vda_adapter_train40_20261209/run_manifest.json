@@ -1,0 +1,1324 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s29_e2e_motip_vda_adapter_train40_20261209",
+  "status": "COMPLETED",
+  "stage": "E",
+  "created_at": "2026-12-10T05:59:33.575159+08:00",
+  "decision": "STOP_CURRENT_METHOD",
+  "decision_reason": "Frozen promotion gate failed: absolute HOTA, BASE-relative HOTA and AssA; secondary reverses and primary switch collateral rises.",
+  "protocol": {
+    "path": "protocol_snapshot.yaml",
+    "sha256": "82fb2b60c8d4b4233dc95bdf86123fbaa94e824b3aef14cd6d5f6324ef3e6eef",
+    "frozen_at": "2026-12-09T21:35:57.084314+08:00",
+    "known_results_at_freeze": [
+      "bounded engineering smoke",
+      "fixed official ZERO_FT baseline, not used for model/threshold selection"
+    ],
+    "amendments": [
+      {
+        "version": 2,
+        "date": "2026-12-09",
+        "authorized_by": "user",
+        "user_instruction": "那就按s29,你注明",
+        "resolution": "Keep S29 det_thresh=0.50 and newborn_thresh=0.50 for all three conditions and both fixed assignment protocols. Re-evaluate the official zero-finetuning checkpoint at these same thresholds. Use its newly measured hungarian@0.30 HOTA as the reference for the +0.8 HOTA gate; do not substitute S16's historical 64.520341157913 score, whose det/newborn thresholds were 0.30/0.60. No other thresholds, conditions, loss weights, data scopes, or resource limits change.\n",
+        "historical_s16_operating_point": {
+          "det_thresh": 0.3,
+          "newborn_thresh": 0.6
+        },
+        "executed_s29_operating_point": {
+          "det_thresh": 0.5,
+          "newborn_thresh": 0.5
+        },
+        "official_reference_rule": "freshly_measured_same_policy_S29_ZERO_FT_hungarian030",
+        "results_seen_before_amendment": "S29 CPU and bounded Step0/6-rank50-step engineering checks only; no S29 val25 benchmark metric or full-finetuning result.\n"
+      }
+    ]
+  },
+  "code": {
+    "commit": "f66c5a01f6903e5521c41b7b3043efb454498b8e",
+    "dirty": true,
+    "source_index_artifact_id": "S29_RUNTIME_LOCK",
+    "dirty_patch_artifact_id": "S29_DIRTY_SOURCE_RECORD",
+    "evaluator": "MOTIP pinned TrackEval HOTA/CLEAR/Identity",
+    "exporter": "9260e189b66dab258d0195cde3acaf188fb0eee196a7397ae44e53321daf1e2c"
+  },
+  "inputs": {
+    "dataset": "DanceTrack train40 / val25",
+    "split_manifest": "input_inventory.json",
+    "split_sha256": "38a2b1eb61f00c0f3171400baeb6c8a4715f2d4d90c7c3132ccef3889a1624c1",
+    "initial_checkpoint_sha256": "c642793c1f3d526aa8537d59bc6a3d201b44b16099076519ffad5ec379050800",
+    "gt_usage": "train supervision; val offline metrics/diagnostics only; no inference GT"
+  },
+  "scopes": [
+    {
+      "scope_id": "dancetrack_val25_s29_det050_new050",
+      "sequences": [
+        "dancetrack0004",
+        "dancetrack0005",
+        "dancetrack0007",
+        "dancetrack0010",
+        "dancetrack0014",
+        "dancetrack0018",
+        "dancetrack0019",
+        "dancetrack0025",
+        "dancetrack0026",
+        "dancetrack0030",
+        "dancetrack0034",
+        "dancetrack0035",
+        "dancetrack0041",
+        "dancetrack0043",
+        "dancetrack0047",
+        "dancetrack0058",
+        "dancetrack0063",
+        "dancetrack0065",
+        "dancetrack0073",
+        "dancetrack0077",
+        "dancetrack0079",
+        "dancetrack0081",
+        "dancetrack0090",
+        "dancetrack0094",
+        "dancetrack0097"
+      ],
+      "frames": 25508,
+      "frame_range": "1..seqLength",
+      "prior_val_exposure": true
+    }
+  ],
+  "conditions": [
+    {
+      "arm": "E2E_MOTIP_OFFICIAL_ZERO_FT",
+      "policy": "hungarian_030",
+      "seed": "NA",
+      "det": 0.5,
+      "newborn": 0.5
+    },
+    {
+      "arm": "E2E_MOTIP_OFFICIAL_ZERO_FT",
+      "policy": "objectmax_020",
+      "seed": "NA",
+      "det": 0.5,
+      "newborn": 0.5
+    },
+    {
+      "arm": "E2E_MOTIP_BASE_FT",
+      "policy": "hungarian_030",
+      "seed": 13,
+      "det": 0.5,
+      "newborn": 0.5
+    },
+    {
+      "arm": "E2E_MOTIP_BASE_FT",
+      "policy": "objectmax_020",
+      "seed": 13,
+      "det": 0.5,
+      "newborn": 0.5
+    },
+    {
+      "arm": "E2E_MOTIP_VDA_FT",
+      "policy": "hungarian_030",
+      "seed": 13,
+      "det": 0.5,
+      "newborn": 0.5
+    },
+    {
+      "arm": "E2E_MOTIP_VDA_FT",
+      "policy": "objectmax_020",
+      "seed": 13,
+      "det": 0.5,
+      "newborn": 0.5
+    }
+  ],
+  "planned_runs": {
+    "training_arms": 2,
+    "seed": 13,
+    "val25_conditions": 6,
+    "sequences_per_condition": 25
+  },
+  "attempts": [
+    {
+      "result": {
+        "run_id": "s29_a_50_E2E_MOTIP_BASE_FT_v1",
+        "status": "FAILED",
+        "reason": "Command '['/media/imc/data/mot-data/envs/s01-motip/bin/python', '-m', 'torch.distributed.run', '--standalone', '--nproc-per-node', '6', '/home/imc/yzy/MOT/scripts/s29_train.py', 'E2E_MOTIP_BASE_FT', 's29_a_50_E2E_MOTIP_BASE_FT_v1', '--smoke']' died with <Signals.SIGSEGV: 11>.",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-09T20:50:49.403404+08:00",
+        "started_at": "2026-12-09T20:50:46.387809+08:00",
+        "gpu_seconds": 18.09340810775757,
+        "elapsed_seconds": 3.0155680179595947,
+        "exit_code": -11
+      },
+      "launch": {
+        "run_id": "s29_a_50_E2E_MOTIP_BASE_FT_v1",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--standalone",
+          "--nproc-per-node",
+          "6",
+          "/home/imc/yzy/MOT/scripts/s29_train.py",
+          "E2E_MOTIP_BASE_FT",
+          "s29_a_50_E2E_MOTIP_BASE_FT_v1",
+          "--smoke"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 2,
+            "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+            "pci": "0000:36:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 3,
+            "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+            "pci": "0000:37:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 4,
+            "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+            "pci": "0000:9b:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 6,
+            "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+            "pci": "0000:9d:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 7,
+            "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+            "pci": "0000:9e:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796820646.3878086,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "checked_at": "2026-12-09T20:50:46.387824+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_train.py": "6d1221ce0748f05f9fe2ce5e48fbe1f93c66049dd8cf38bf16b8a022a8820307"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_a_50_E2E_MOTIP_BASE_FT_v2",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-09T20:53:42.743387+08:00",
+        "started_at": "2026-12-09T20:51:44.097719+08:00",
+        "gpu_seconds": 711.8738951683044,
+        "elapsed_seconds": 118.64564919471741,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_a_50_E2E_MOTIP_BASE_FT_v2",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--nnodes",
+          "1",
+          "--node_rank",
+          "0",
+          "--master_addr",
+          "127.0.0.1",
+          "--master_port",
+          "29539",
+          "--nproc_per_node",
+          "6",
+          "/home/imc/yzy/MOT/scripts/s29_train.py",
+          "E2E_MOTIP_BASE_FT",
+          "s29_a_50_E2E_MOTIP_BASE_FT_v2",
+          "--smoke"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 2,
+            "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+            "pci": "0000:36:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 3,
+            "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+            "pci": "0000:37:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 4,
+            "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+            "pci": "0000:9b:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 6,
+            "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+            "pci": "0000:9d:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 7,
+            "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+            "pci": "0000:9e:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796820704.0977192,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "checked_at": "2026-12-09T20:51:44.097739+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_train.py": "6d1221ce0748f05f9fe2ce5e48fbe1f93c66049dd8cf38bf16b8a022a8820307"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_a_50_E2E_MOTIP_VDA_FT_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-09T20:55:57.480101+08:00",
+        "started_at": "2026-12-09T20:53:43.778946+08:00",
+        "gpu_seconds": 802.2068238258362,
+        "elapsed_seconds": 133.70113730430603,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_a_50_E2E_MOTIP_VDA_FT_v1",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--nnodes",
+          "1",
+          "--node_rank",
+          "0",
+          "--master_addr",
+          "127.0.0.1",
+          "--master_port",
+          "29539",
+          "--nproc_per_node",
+          "6",
+          "/home/imc/yzy/MOT/scripts/s29_train.py",
+          "E2E_MOTIP_VDA_FT",
+          "s29_a_50_E2E_MOTIP_VDA_FT_v1",
+          "--smoke"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 2,
+            "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+            "pci": "0000:36:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 3,
+            "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+            "pci": "0000:37:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 4,
+            "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+            "pci": "0000:9b:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 6,
+            "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+            "pci": "0000:9d:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 7,
+            "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+            "pci": "0000:9e:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796820823.7789457,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "checked_at": "2026-12-09T20:53:43.778967+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_train.py": "6d1221ce0748f05f9fe2ce5e48fbe1f93c66049dd8cf38bf16b8a022a8820307"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_a_step0_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T20:50:09.355416+08:00",
+        "started_at": "2026-12-09T20:49:23.985075+08:00",
+        "gpu_seconds": 45.370323181152344,
+        "elapsed_seconds": 45.370323181152344,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_a_step0_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_acceptance.py"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796820563.9850748,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-09T20:49:23.985086+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_acceptance.py": "181ac6ef5d3606bb25052aac40faca81a9070b5a3abc691ac9b462ee69ade599"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_a_zero_ft_profile_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T21:34:04.988169+08:00",
+        "started_at": "2026-12-09T21:31:55.111374+08:00",
+        "gpu_seconds": 129.87677764892578,
+        "elapsed_seconds": 129.87677764892578,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_a_zero_ft_profile_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "profile",
+          "E2E_MOTIP_OFFICIAL_ZERO_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796823115.111374,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-09T21:31:55.111393+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_a_zero_ft_val25_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-09T21:31:53.004733+08:00",
+        "started_at": "2026-12-09T21:04:59.945916+08:00",
+        "gpu_seconds": 1613.0587992668152,
+        "elapsed_seconds": 1613.0587992668152,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_a_zero_ft_val25_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "eval",
+          "E2E_MOTIP_OFFICIAL_ZERO_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796821499.9459162,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-09T21:04:59.945923+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "c85e5f5a24e176950f7674ceb28bb763354d4ef541d66e9fb314e9962a77006e"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_b_E2E_MOTIP_BASE_FT_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-10T00:55:05.576481+08:00",
+        "started_at": "2026-12-09T21:35:59.924961+08:00",
+        "gpu_seconds": 71673.90902137756,
+        "elapsed_seconds": 11945.651503562927,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_b_E2E_MOTIP_BASE_FT_v1",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--nnodes",
+          "1",
+          "--node_rank",
+          "0",
+          "--master_addr",
+          "127.0.0.1",
+          "--master_port",
+          "29539",
+          "--nproc_per_node",
+          "6",
+          "/home/imc/yzy/MOT/scripts/s29_train.py",
+          "E2E_MOTIP_BASE_FT",
+          "s29_b_E2E_MOTIP_BASE_FT_v1"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 2,
+            "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+            "pci": "0000:36:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 3,
+            "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+            "pci": "0000:37:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 4,
+            "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+            "pci": "0000:9b:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 6,
+            "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+            "pci": "0000:9d:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 7,
+            "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+            "pci": "0000:9e:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796823359.9249606,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "checked_at": "2026-12-09T21:35:59.924969+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_train.py": "8aaa4d26ac13fac57531151ef86c84509ef6baef96160f63dba2a196c0003430"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_b_E2E_MOTIP_VDA_FT_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "ended_at": "2026-12-10T04:54:52.418172+08:00",
+        "started_at": "2026-12-10T00:55:07.021403+08:00",
+        "gpu_seconds": 86312.38052845001,
+        "elapsed_seconds": 14385.396754741669,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_b_E2E_MOTIP_VDA_FT_v1",
+        "physical": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "-m",
+          "torch.distributed.run",
+          "--nnodes",
+          "1",
+          "--node_rank",
+          "0",
+          "--master_addr",
+          "127.0.0.1",
+          "--master_port",
+          "29539",
+          "--nproc_per_node",
+          "6",
+          "/home/imc/yzy/MOT/scripts/s29_train.py",
+          "E2E_MOTIP_VDA_FT",
+          "s29_b_E2E_MOTIP_VDA_FT_v1"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 2,
+            "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+            "pci": "0000:36:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 3,
+            "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+            "pci": "0000:37:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 4,
+            "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+            "pci": "0000:9b:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 6,
+            "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+            "pci": "0000:9d:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          },
+          {
+            "index": 7,
+            "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+            "pci": "0000:9e:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e,GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d,GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b,GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05,GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d,GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796835307.0214026,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "checked_at": "2026-12-10T00:55:07.021419+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_train.py": "8aaa4d26ac13fac57531151ef86c84509ef6baef96160f63dba2a196c0003430"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_c_E2E_MOTIP_BASE_FT_profile_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-10T05:24:21.129147+08:00",
+        "started_at": "2026-12-10T05:22:02.163445+08:00",
+        "gpu_seconds": 138.96568655967712,
+        "elapsed_seconds": 138.96568655967712,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_c_E2E_MOTIP_BASE_FT_profile_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "profile",
+          "E2E_MOTIP_BASE_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796851322.1634455,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-10T05:22:02.163461+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_c_E2E_MOTIP_BASE_FT_val25_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-10T05:22:01.951113+08:00",
+        "started_at": "2026-12-10T04:54:52.960348+08:00",
+        "gpu_seconds": 1628.9907503128052,
+        "elapsed_seconds": 1628.9907503128052,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_c_E2E_MOTIP_BASE_FT_val25_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "eval",
+          "E2E_MOTIP_BASE_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796849692.9603484,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-10T04:54:52.960356+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_c_E2E_MOTIP_VDA_FT_profile_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-10T05:55:44.631602+08:00",
+        "started_at": "2026-12-10T05:53:28.648471+08:00",
+        "gpu_seconds": 135.98311638832092,
+        "elapsed_seconds": 135.98311638832092,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_c_E2E_MOTIP_VDA_FT_profile_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "profile",
+          "E2E_MOTIP_VDA_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796853208.6484714,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-10T05:53:28.648487+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e"
+        }
+      }
+    },
+    {
+      "result": {
+        "run_id": "s29_c_E2E_MOTIP_VDA_FT_val25_v1",
+        "status": "COMPLETED",
+        "reason": null,
+        "physical": [
+          1
+        ],
+        "ended_at": "2026-12-10T05:53:28.440664+08:00",
+        "started_at": "2026-12-10T05:24:21.399696+08:00",
+        "gpu_seconds": 1747.0409536361694,
+        "elapsed_seconds": 1747.0409536361694,
+        "exit_code": 0
+      },
+      "launch": {
+        "run_id": "s29_c_E2E_MOTIP_VDA_FT_val25_v1",
+        "physical": [
+          1
+        ],
+        "command": [
+          "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+          "/home/imc/yzy/MOT/scripts/s29_eval.py",
+          "eval",
+          "E2E_MOTIP_VDA_FT"
+        ],
+        "gpu_states": [
+          {
+            "index": 1,
+            "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+            "pci": "0000:35:00.0",
+            "memory_total_mib": 24564,
+            "memory_used_mib": 18,
+            "utilization_percent": 0,
+            "compute_apps": []
+          }
+        ],
+        "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "started_epoch": 1796851461.3996956,
+        "logical_to_physical": [
+          [
+            0,
+            1
+          ]
+        ],
+        "checked_at": "2026-12-10T05:24:21.399711+08:00",
+        "boot": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+        "source_sha256": {
+          "/home/imc/yzy/MOT/scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e"
+        }
+      }
+    }
+  ],
+  "authoritative_evaluations": {
+    "baseline": "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/official/baseline/bundle.json",
+    "final": "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/official/final/bundle.json"
+  },
+  "metric_contract": {
+    "ratio_scale": "0..100 points; MOTA may be negative",
+    "counts": "integer",
+    "aggregation": "official COMBINED_SEQ",
+    "tie_tolerance": 0.0
+  },
+  "training": {
+    "epochs": 4,
+    "steps_per_arm": 6788,
+    "projected_wall_hours": 9.288234494300283,
+    "projected_gpu_hours": 45.4285329996509,
+    "reserved_eval_export_hours": 1.3135421741406121,
+    "fits": true,
+    "epoch_schedule": [
+      {
+        "epoch": 1,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "86b079e21113d9d513e91e14e8b56a44f637b83653ae9f1d8ea52d0ccde05e50"
+      },
+      {
+        "epoch": 2,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "a4f0a1526981e55a31deff1edbd0fc4e9d85089c01cd16b2d5fe55933be3827e"
+      },
+      {
+        "epoch": 3,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "a58dfd04504e7eaabe77150932c15fdd50241ae570595026e8490a7732581dca"
+      },
+      {
+        "epoch": 4,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "57383903bcf70fb096bddeb4109a5acb9fc98d75fe8cfbdd2f873025500aac3e"
+      }
+    ],
+    "seed": 13,
+    "precision": "bf16_autocast_with_FP32_MSDA_bridge",
+    "clip_length": 30,
+    "detr_train_frames": 4,
+    "anchor_stride": 4,
+    "native_sampler_seed": 1025,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0005,
+    "grad_clip": 0.1,
+    "learning_rates": {
+      "backbone": 1e-05,
+      "pretrained": 3e-05,
+      "adapter": 0.0002
+    },
+    "lr_schedule": "ceil(5% total updates) linear warmup, then cosine to0.1x",
+    "global_clip_exposures_per_arm": 40728,
+    "primary_reference_hota": 59.63242053985596,
+    "full_epoch_candidates": [
+      {
+        "epochs": 4,
+        "steps_per_arm": 6788,
+        "projected_wall_hours": 9.288234494300283,
+        "projected_gpu_hours": 45.4285329996509,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      },
+      {
+        "epochs": 3,
+        "steps_per_arm": 5091,
+        "projected_wall_hours": 7.48854135836697,
+        "projected_gpu_hours": 34.630374184051014,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      },
+      {
+        "epochs": 2,
+        "steps_per_arm": 3394,
+        "projected_wall_hours": 5.688848222433658,
+        "projected_gpu_hours": 23.83221536845114,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      }
+    ],
+    "checkpoint_selection": "fixed final epoch only",
+    "no_val_tuning": true,
+    "autocontinue": "B both arms -> C dualval/profile -> D/E export -> STOP",
+    "gradient_clipping_detail": "native separate DETR/other norms, max0.1 each"
+  },
+  "environment_artifact_id": "S29_PREFLIGHT",
+  "resources": {
+    "wall_hours": 9.173792589505513,
+    "gpu_hours": 45.821597245534264,
+    "wall_scope": "stage_a0 start through automatic Stage E stop at05:59:49; subsequent report review is separate",
+    "cpu_core_hours": null,
+    "cpu_core_hours_missing_reason": "not collected",
+    "max_train_peak_vram_gib": {
+      "BASE": 19.598508834838867,
+      "VDA": 21.330059051513672
+    },
+    "extra_storage_snapshot_bytes": 2657609439,
+    "storage_scope": "current post-run bytes, not a measured peak time series"
+  },
+  "omissions": [],
+  "limitations": [
+    "Only seed13 and repeatedly exposed DanceTrack val25; no hidden-test or second-benchmark evidence inS29.",
+    "Full model is jointly fine-tuned: comparison measures an adapter+auxiliary-loss bundle, not an isolated visibility mechanism.",
+    "Visibility targets are GT-geometry proxies and cut-paste labels, not official human visibility annotations.",
+    "Cases and branch scores are independent-rollout diagnostics; missing switch is not proof of correct identity recovery.",
+    "S16 historical .30/.60 baseline is not comparable as the numerical reference for S29 .50/.50.",
+    "FPS includes CPU preprocessing+H2D+deployment compute, excludes image-file decode and diagnostic trace serialization.",
+    "Fresh semantic reviews completed: integrity WARN and claim_supported=no, same-family provisional; export reconciliation is not independent experiment reproduction."
+  ],
+  "next_action": "Research-side review of existing negative evidence only; do not run S30/multiseed/test35/SportsMOT or retune/retrain under S29",
+  "semantic_review": {
+    "integrity": "WARN",
+    "claim_supported": "no",
+    "review_independence": "same-family",
+    "acceptance_status": "provisional",
+    "independent_reproduction": false
+  },
+  "postrun_report_revision": {
+    "at": "2026-12-10T10:23:04.908385+08:00",
+    "archive": "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/handoff_revisions/final_export_pre_review",
+    "scientific_results_changed": false
+  }
+}

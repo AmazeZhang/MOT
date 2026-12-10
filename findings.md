@@ -201,3 +201,12 @@ The exact defensible wording and missing evidence are maintained in `CLAIMS_FROM
 - Material deviation: the runner ended an episode on any missing participant detection, while the task required physical-track termination and reset of interrupted separated observations. Of 80 such dev8 exits, 79 frozen track IDs later reappeared. This shrinks coverage and means the task-specified mechanism was not faithfully tested.
 - Result-to-claim: `inconclusive` for the intended claim, high confidence; `no / STOP_CURRENT_METHOD` for the measured strict-missing implementation. Zero action is not evidence that four-frame appearance is intrinsically uninformative.
 - Constraint: do not repair and rerun on already-inspected dev8, do not tune thresholds, and do not advance to seeds/full val. Any corrected S14 test needs a separately authorized protocol that discloses prior results. Prefer Route C new-hypothesis design under the existing stopping discipline.
+
+## 2026-12-10: S29 joint VDA bundle fails its predeclared promotion gate
+
+- Fresh same-family result-to-claim judgment is `no`, confidence high; integrity is provisional `WARN` for single-seed/reused-val scope, with no independent experiment reproduction.
+- At the user-frozen det/newborn0.50/0.50 primary Hungarian policy, BASE62.253267 versus VDA62.551039 gives only +0.297773 HOTA/+0.303870 AssA. VDA improves same-policy ZERO59.632421 by +2.918619, but the absolute65.5 and BASE-relative+1.0/+1.5 gates fail.
+- Object-max reverses to -0.808674 HOTA/-1.512015 AssA. Primary total/high-overlap/after-gap switches rise by65/105/37, with13/0/12 video directions and a -14.501590 worst-video loss. The bundle is not a demonstrated robust occlusion/identity gain.
+- Shared initialization, sampling, update counts and shared-parameter LR match; VDA adds478,785 trainable parameters, a new-parameter LR and auxiliary losses. Detector outputs also change under joint training. Independent-rollout cases cannot isolate a component's causal effect.
+- Decode-excluded profiles include CPU preprocessing; its5.845ms run-to-run difference exceeds the2.929ms adapter cost, so slightly higher observed VDA FPS is not evidence of faster computation.
+- Stop S29 and do not auto-promote to S30, new seeds, test35 or SportsMOT. Next action is research-side review of the existing report and negative evidence, without rescue tuning or new diagnostic rounds.

@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "physical_gpu": 1,
+  "sequence": "dancetrack0004",
+  "full_frames": 220,
+  "physical_prefix_frames": 200,
+  "embeddings_equal": true,
+  "pred_boxes_equal": true,
+  "id_logits_equal": true,
+  "online_mot_equal": true,
+  "prefix_sha256": "aef02bbaf484173207659377954cfbb589d5f9651f82ca87d4f035d4f1b13f55",
+  "gt_read": false,
+  "research_metrics": false,
+  "policy": {
+    "assignment": "hungarian",
+    "id": 0.3,
+    "det": 0.5,
+    "newborn": 0.5
+  }
+}

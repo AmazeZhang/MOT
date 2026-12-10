@@ -1,3 +1,15 @@
+<!-- S29_REVIEWED_HANDOFF -->
+S29已完成并停止（2026-12-10）：数值门NOT_MET，主协议VDA仅+0.298 HOTA/+0.304 AssA，副协议反向；完整性WARN、主张no（同家族暂定）。9.174h/45.822GPUh。[权威报告](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md) · [审阅](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/CLAIMS_FROM_RESULTS.md)
+
+<!-- S29_FINAL_HANDOFF -->
+S29 final：Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOTA=+0.297773、ΔAssA=+0.303870。语义完整性与结论审阅待补。 [报告](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
+<!-- S29_RUNNING_HANDOFF -->
+S29 running：Stage A已通过，锁定4轮/6788步每臂，正在依次执行六卡BASE与VDA联合微调，之后自动双协议val25/画像/导出后停止。 [报告](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
+<!-- S29_STAGE_A_HANDOFF -->
+S29 Stage A工程子门通过，用户已确认按S29的0.50/0.50执行（2026-12-09）。官方同阈值基线评测进行中，随后自动衔接预算锁、双臂长训与Stage E导出。[工程报告](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
 <!-- S28_RUNTIME_HANDOFF -->
 ## S28 运行交接（2026-12-09 · `COMPLETED` · 决定 `CLOSE_FROZEN_PAFPN_MOTIP_ROUTE`）
 

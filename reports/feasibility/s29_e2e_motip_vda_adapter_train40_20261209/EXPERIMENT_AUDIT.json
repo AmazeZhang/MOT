@@ -1,0 +1,55 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "reason_code": "bounded_single_seed_reused_val_scope",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "scope": "completion handoff audit; no independent reproduction",
+  "checks": {
+    "A_gt_provenance": "PASS",
+    "B_score_normalization_and_units": "PASS",
+    "C_result_existence_and_agreement": "PASS",
+    "D_metric_execution_and_dead_code": "PASS",
+    "E_scope_freezing_selection_and_claims": "WARN",
+    "F_evaluation_type": "PASS"
+  },
+  "evaluation_types": {
+    "official_trackeval_and_clear": "real_gt",
+    "case_diagnostics": "real_gt_offline_descriptive",
+    "inference_prefix_and_profiles": "engineering_no_gt",
+    "visibility_auxiliary_labels": "training_only_gt_geometry_and_synthetic_proxy"
+  },
+  "direct_checks": {
+    "metric_cells_bundle_vs_report_exact": 1404,
+    "raw_trackeval_cells_checked": 1404,
+    "max_raw_csv_rounding_difference_points": 2.952041626258506e-06,
+    "tracker_files_present": 150,
+    "artifact_records_present_with_matching_size": 466,
+    "source_hashes_match_runtime_lock": true,
+    "decision_deltas_recomputed_exactly": true
+  },
+  "limitations": [
+    "Large checkpoint hashes were not independently recomputed; recorded hashes agree across fit records and artifact metadata.",
+    "No training, inference, or evaluation was rerun.",
+    "Initial upstream checkpoint dataset provenance lacks cryptographic attestation.",
+    "Newly added CLAIMS_FROM_RESULTS files were outside this evidence audit and were handled by the separate claim reviewer."
+  ],
+  "date": "2026-12-10",
+  "auditor": "gpt-5.6-sol ultra",
+  "agent_id": "/root/s29_integrity",
+  "trace_path": "/home/imc/yzy/MOT/.aris/traces/experiment-audit/2026-12-10_s29_run01",
+  "integrity_status": "warn",
+  "audited_input_hashes": {
+    "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/official/final/bundle.json": "1055982f5d04dc3182d6a72fdfe69313c75f4dafd9839fcad9666d57a1ed3e27",
+    "/home/imc/yzy/MOT/reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/aggregate_metrics.csv": "16037a00d1e098fd8aa7c45d94d2e110fdf2eaf0b0abc6da66ff4cb42e029d60",
+    "/home/imc/yzy/MOT/reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/per_sequence_metrics.csv": "a65ac6864a40903b3e141897bdb91bec1aa099b442684d9ea67e82891ce5688b",
+    "/media/imc/data/mot-data/runs/s29_e2e_motip_vda_adapter_train40_20261209/runtime_lock.json": "dd063d740d5f55b6f9cd4988456818722e918348c2a3f338fd5fad654b7750ff",
+    "/home/imc/yzy/MOT/manifests/protocols/s29_e2e_motip_vda_adapter_train40_20261209.yaml": "82fb2b60c8d4b4233dc95bdf86123fbaa94e824b3aef14cd6d5f6324ef3e6eef"
+  },
+  "generated_at": "2026-12-10T10:23:04.908385+08:00",
+  "executor_family": "openai",
+  "reviewer_family": "openai",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "independent_experiment_reproduction": false
+}

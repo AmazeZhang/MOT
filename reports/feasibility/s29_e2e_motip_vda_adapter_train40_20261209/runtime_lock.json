@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-09T21:35:57.084314+08:00",
+  "code_commit": "f66c5a01f6903e5521c41b7b3043efb454498b8e",
+  "protocol_sha256": "82fb2b60c8d4b4233dc95bdf86123fbaa94e824b3aef14cd6d5f6324ef3e6eef",
+  "sources": {
+    "scripts/s29_common.py": "56a1699cbd1a9c876ebe01f735671b9758cda50d3c395a238f2ef880c63d6c0c",
+    "scripts/s29_adapter.py": "8c203ca861de844750b3893baed63a5502857a4853d6134c90153e4ddecdffcd",
+    "scripts/s29_train.py": "8aaa4d26ac13fac57531151ef86c84509ef6baef96160f63dba2a196c0003430",
+    "scripts/s29_eval.py": "ec6a4ddbe5b7a3a42ed3bf382f485fb44cb78fa0812c5a657072bacad6c9a06e",
+    "scripts/s29_scoring.py": "890ff1c36f7cfc186114ec8831f59d0eeb719252e135d314292590590224cc0a",
+    "scripts/s29_pipeline.py": "eb90b6b486201d8d75347c848f0b26b54b6252944c55fdeb0072d5eb2f426495",
+    "scripts/s29_report.py": "9260e189b66dab258d0195cde3acaf188fb0eee196a7397ae44e53321daf1e2c",
+    "scripts/verify_s29_report.py": "caddc8481e2697d395d23ba27c985dfffce436942ad581cd736b04d1258bdb79"
+  },
+  "choices": {
+    "epochs": 4,
+    "steps_per_arm": 6788,
+    "projected_wall_hours": 9.288234494300283,
+    "projected_gpu_hours": 45.4285329996509,
+    "reserved_eval_export_hours": 1.3135421741406121,
+    "fits": true,
+    "epoch_schedule": [
+      {
+        "epoch": 1,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "86b079e21113d9d513e91e14e8b56a44f637b83653ae9f1d8ea52d0ccde05e50"
+      },
+      {
+        "epoch": 2,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "a4f0a1526981e55a31deff1edbd0fc4e9d85089c01cd16b2d5fe55933be3827e"
+      },
+      {
+        "epoch": 3,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "a58dfd04504e7eaabe77150932c15fdd50241ae570595026e8490a7732581dca"
+      },
+      {
+        "epoch": 4,
+        "clips": 10179,
+        "steps_per_rank": 1697,
+        "global_exposures": 10182,
+        "sampler_sha256": "57383903bcf70fb096bddeb4109a5acb9fc98d75fe8cfbdd2f873025500aac3e"
+      }
+    ],
+    "seed": 13,
+    "precision": "bf16_autocast_with_FP32_MSDA_bridge",
+    "clip_length": 30,
+    "detr_train_frames": 4,
+    "anchor_stride": 4,
+    "native_sampler_seed": 1025,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0005,
+    "grad_clip": 0.1,
+    "learning_rates": {
+      "backbone": 1e-05,
+      "pretrained": 3e-05,
+      "adapter": 0.0002
+    },
+    "lr_schedule": "ceil(5% total updates) linear warmup, then cosine to0.1x",
+    "global_clip_exposures_per_arm": 40728,
+    "primary_reference_hota": 59.63242053985596,
+    "full_epoch_candidates": [
+      {
+        "epochs": 4,
+        "steps_per_arm": 6788,
+        "projected_wall_hours": 9.288234494300283,
+        "projected_gpu_hours": 45.4285329996509,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      },
+      {
+        "epochs": 3,
+        "steps_per_arm": 5091,
+        "projected_wall_hours": 7.48854135836697,
+        "projected_gpu_hours": 34.630374184051014,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      },
+      {
+        "epochs": 2,
+        "steps_per_arm": 3394,
+        "projected_wall_hours": 5.688848222433658,
+        "projected_gpu_hours": 23.83221536845114,
+        "reserved_eval_export_hours": 1.3135421741406121,
+        "fits": true
+      }
+    ],
+    "checkpoint_selection": "fixed final epoch only",
+    "no_val_tuning": true,
+    "autocontinue": "B both arms -> C dualval/profile -> D/E export -> STOP"
+  }
+}

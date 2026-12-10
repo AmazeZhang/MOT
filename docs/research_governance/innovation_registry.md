@@ -1,3 +1,7 @@
+## 2026-12-10 · S29单轮收口：NO_PROMOTION / STOP_CURRENT_VARIANT
+
+全联合MOTIP+零初始化VDA残差整包在seed13复用val25未过冻结门。主协议VDA-BASE +0.298 HOTA/+0.304 AssA；副协议-0.809 HOTA，主协议总/高交叠IDSW+65/+105。两臂4轮和完整双协议完成；同阈值官方基线与S16历史口径分开。完整性WARN、主张no，同家族暂定，无机制因果或广泛泛化结论。仅复核现有负证据，不自动微调补跑、S30、多seed或新benchmark。[报告](../../reports/feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md)
+
 # 创新主张台账
 
 **2026-12-09 · 立项 S29（方向 A 过夜主战：全联合端到端 `MOTIP + 零初始化解耦遮挡可见性适配器 VDA-Adapter`，`DESIGN_READY_NOT_RUN`）：**

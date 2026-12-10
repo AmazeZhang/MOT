@@ -1,7 +1,7 @@
 protocol_id: s29_e2e_motip_vda_adapter_train40_20261209
-version: 1
+version: 2
 created_on: '2026-12-09'
-status: DESIGN_READY_NOT_RUN
+status: STAGE_A_RUNTIME_POLICY_RESOLVED
 task_document: docs/a2a/S29_E2E_MOTIP_VDA_ADAPTER_TRAIN40_TASK.md
 task_contract: docs/experiment_task_contract.md
 report_contract: docs/experiment_reporting.md
@@ -107,8 +107,8 @@ model_and_training_policy:
       steps: 0
       description: >
         Unmodified official r50_deformable_detr_motip_dancetrack.pth evaluated on val25 under both
-        object-max@0.20 and hungarian@0.30 (verifies exact consistency with S16 B1 64.485 / 64.520
-        plus fresh GPU 1 batch=1 FPS/VRAM profiling).
+        object-max@0.20 and hungarian@0.30 under the explicit S29 det/newborn=0.50/0.50 policy, plus fresh GPU 1 batch=1
+        FPS/VRAM profiling. S16 B1 64.485 / 64.520 used 0.30/0.60 and remains historical context only).
     E2E_MOTIP_BASE_FT:
       role: matched_joint_e2e_finetuning_control
       description: >
@@ -184,7 +184,7 @@ stages:
       - verify_motip_commit_env_official_ckpt_sha256_and_train40_val25_disjoint
       - implement_s29_vda_adapter_and_verify_step0_bit_identity_param_cap_le_3pct_and_all_module_grads
       - run_6gpu_50step_bf16_smoke_for_both_arms_and_lock_epoch_ladder_within_11h_66GPUh
-      - evaluate_E2E_MOTIP_OFFICIAL_ZERO_FT_val25_and_gpu1_fps_confirming_s16_baseline_alignment
+      - evaluate_E2E_MOTIP_OFFICIAL_ZERO_FT_val25_and_gpu1_fps_at_S29_thresholds_lock_same_policy_reference
     gate: zero_gpu_errors_step0_exact_match_finite_grads_within_budget
   B_joint_e2e_6gpu_ddp_training_both_arms:
     actions:
@@ -231,3 +231,22 @@ budgets:
   multi_seed_authorized: false
   test35_authorized: false
   sportsmot_authorized: false
+
+amendments:
+  - version: 2
+    date: '2026-12-09'
+    authorized_by: user
+    user_instruction: '那就按s29,你注明'
+    resolution: >
+      Keep S29 det_thresh=0.50 and newborn_thresh=0.50 for all three conditions and both
+      fixed assignment protocols. Re-evaluate the official zero-finetuning checkpoint at
+      these same thresholds. Use its newly measured hungarian@0.30 HOTA as the reference
+      for the +0.8 HOTA gate; do not substitute S16's historical 64.520341157913 score,
+      whose det/newborn thresholds were 0.30/0.60. No other thresholds, conditions,
+      loss weights, data scopes, or resource limits change.
+    historical_s16_operating_point: {det_thresh: 0.30, newborn_thresh: 0.60}
+    executed_s29_operating_point: {det_thresh: 0.50, newborn_thresh: 0.50}
+    official_reference_rule: freshly_measured_same_policy_S29_ZERO_FT_hungarian030
+    results_seen_before_amendment: >
+      S29 CPU and bounded Step0/6-rank50-step engineering checks only;
+      no S29 val25 benchmark metric or full-finetuning result.
