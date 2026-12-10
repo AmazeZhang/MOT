@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "at": "2026-12-10T14:50:48.509839+08:00",
+  "summary": {
+    "status": "COMPLETED",
+    "scope": "dance_train",
+    "sequence": "dancetrack0001",
+    "frames": 10,
+    "supervised_frames": 10,
+    "objects": 70,
+    "groups": {
+      "unoccluded": {
+        "count": 27,
+        "mean_coverage": 0.488925161185088
+      },
+      "high_occlusion": {
+        "count": 20,
+        "mean_coverage": 0.3307808876037598
+      }
+    },
+    "mean_y2_l1_disagreement": 0.49403634113924844,
+    "fallback_count": 0,
+    "elapsed_seconds": 4.5365202149841934,
+    "peak_vram_gib": 0.754112720489502,
+    "physical_gpu": 1,
+    "gt_usage": "offline training/diagnostic teacher only; forbidden in online tracker",
+    "chunk_length": 150,
+    "overlap": 16,
+    "offload_video_to_cpu": true,
+    "offload_state_to_cpu": false,
+    "supervision_parity": "odd; native PairTrainDataset queries 13,15,...",
+    "direction": "per object forward at/after own prompt, reverse before own prompt",
+    "tie_rule": "lowest sorted GT id on exact equal logits",
+    "chunk_records": [
+      {
+        "prompts": {
+          "0": {
+            "frame": 2,
+            "max_iou": 0.0,
+            "box": [
+              229.0,
+              378.0,
+              346.0,
+              570.0
+            ]
+          },
+          "1": {
+            "frame": 9,
+            "max_iou": 0.06920541822910309,
+            "box": [
+              427.0,
+              351.0,
+              505.0,
+              543.0
+            ]
+          },
+          "2": {
+            "frame": 9,
+            "max_iou": 0.06920541822910309,
+            "box": [
+              491.0,
+              381.0,
+              587.0,
+              590.0
+            ]
+          },
+          "3": {
+            "frame": 5,
+            "max_iou": 0.0,
+            "box": [
+              616.0,
+              418.0,
+              726.0,
+              621.0
+            ]
+          },
+          "4": {
+            "frame": 5,
+            "max_iou": 0.39767593145370483,
+            "box": [
+              768.0,
+              404.0,
+              903.0,
+              590.0
+            ]
+          },
+          "5": {
+            "frame": 5,
+            "max_iou": 0.39767593145370483,
+            "box": [
+              795.0,
+              368.0,
+              872.0,
+              548.0
+            ]
+          },
+          "6": {
+            "frame": 1,
+            "max_iou": 0.0,
+            "box": [
+              934.0,
+              390.0,
+              1063.0,
+              572.0
+            ]
+          }
+        },
+        "propagated": 20,
+        "first": 1,
+        "last": 10
+      }
+    ],
+    "mask_sha256": "07e2922c1993928ac25655823903e57487fb6db4e6f499e896682bd4493894f2",
+    "det_target_pooling": "exact local-cropped full-resolution pixel-area fraction; GT28x28 crop is compact diagnostic only"
+  }
+}

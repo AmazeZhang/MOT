@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-10T20:40:48.390819+08:00",
+  "claim1_pass": false,
+  "claim1_gates": {
+    "volleyball_mean_delta_vs_y2_ge_080": false,
+    "volleyball_3of3_positive_vs_y2": false,
+    "volleyball_mean_vs_b1_ge_minus015": false,
+    "overall_3of3_positive_vs_b1": true,
+    "overall_mean_vs_y2_ge_030": false
+  },
+  "volleyball_delta_y2": [
+    -0.15496015548706055,
+    -0.7091403007507324,
+    -1.0975062847137451
+  ],
+  "volleyball_delta_b1": [
+    -0.4394829273223877,
+    -1.9980788230895996,
+    -2.0332157611846924
+  ],
+  "sports_overall_delta_b1": [
+    0.7208526134490967,
+    0.4752814769744873,
+    1.1209189891815186
+  ],
+  "sports_overall_delta_y2": [
+    -0.6750106811523438,
+    -0.2638816833496094,
+    -0.9559214115142822
+  ],
+  "dance_hota": [
+    59.18984413146973,
+    58.95805358886719,
+    59.2137336730957
+  ],
+  "dance_delta_b1": [
+    2.2524118423461914,
+    1.7954051494598389,
+    2.1232008934020996
+  ],
+  "dance_mean_hota": 59.120543797810875,
+  "dance_mean_delta_b1": 2.0570059617360434,
+  "gpu1_fps": [
+    19.26868284647673,
+    19.266606332660636,
+    19.24752593391206
+  ],
+  "speed_pass": true,
+  "claim2": "NOT_MET",
+  "claim3_gates": {
+    "volleyball_lower_l1": true,
+    "overall_higher_auroc": true
+  },
+  "test35_packaging_trigger": false,
+  "independent_reproduction": false,
+  "next": "STOP_STAGE_E; research-side review only; no rescue tuning"
+}

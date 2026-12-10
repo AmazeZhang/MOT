@@ -1,0 +1,1842 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s30_sam2_pixel_visibility_distillation_v2_20261210",
+  "status": "COMPLETED_STAGE_E",
+  "stage": "E",
+  "created_at": "2026-12-10T22:01:43.815462+08:00",
+  "decision": "COMPLETED_STAGE_E",
+  "decision_reason": "SportsMOT \u4e3b\u5f201=False\uff08\u6392\u7403 \u0394 vs Y2=[-0.15496015548706055, -0.7091403007507324, -1.0975062847137451]\uff09\uff0cDanceTrack \u4e3b\u5f202=NOT_MET\uff083\u79cd\u5b50\u5747\u503c HOTA=59.121, GPU1 FPS=[19.27, 19.27, 19.25]\uff09\uff0c\u673a\u7406\u5bf9\u9f50={'volleyball_lower_l1': True, 'overall_higher_auroc': True}\uff0ctest35 \u89e6\u53d1=False\u3002",
+  "protocol": {
+    "path": "manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml",
+    "sha256": "72cc5494b4f441f1a40a5b2f76dde8569ca9a7a98d90551dbd3ab75dbe0711ca",
+    "frozen_at": "2026-12-10T14:50:12.272524+08:00"
+  },
+  "code": {
+    "commit": "2c928c3437c1944e80f8731b8b84c982b3b2878a",
+    "dirty": true,
+    "source_index_artifact_id": "runtime_lock.json"
+  },
+  "inputs": {
+    "dataset": null,
+    "dataset_revision": null,
+    "split_manifest": null,
+    "split_sha256": null,
+    "detection_index_artifact_id": null,
+    "feature_index_artifact_id": null,
+    "weights": [],
+    "preprocessing_artifact_id": null,
+    "gt_usage": null
+  },
+  "scopes": [],
+  "conditions": [],
+  "planned_runs": [],
+  "attempts": [
+    {
+      "run_id": "s30_v2_a0_smoke_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T14:50:51.362398+08:00",
+      "started_at": "2026-12-10T14:50:42.124877+08:00",
+      "gpu_seconds": 9.237498760223389,
+      "elapsed_seconds": 9.237498760223389,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_a1_dance_train_dancetrack0001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T14:54:25.911049+08:00",
+      "started_at": "2026-12-10T14:50:51.564240+08:00",
+      "gpu_seconds": 214.3467881679535,
+      "elapsed_seconds": 214.3467881679535,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_a1_dance_train_dancetrack0002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:02:47.001444+08:00",
+      "started_at": "2026-12-10T14:54:26.092283+08:00",
+      "gpu_seconds": 500.9091386795044,
+      "elapsed_seconds": 500.9091386795044,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_a1_sports_train_v_-6Os86HzwCs_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:08:22.237126+08:00",
+      "started_at": "2026-12-10T15:02:47.205046+08:00",
+      "gpu_seconds": 335.0320580005646,
+      "elapsed_seconds": 335.0320580005646,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_a1_sports_train_v_1LwtoLPw2TU_c006_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:18:02.380174+08:00",
+      "started_at": "2026-12-10T15:15:40.340129+08:00",
+      "gpu_seconds": 142.0400207042694,
+      "elapsed_seconds": 142.0400207042694,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_a1_sports_train_v_1yHWGw8DH4A_c029_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:15:40.131502+08:00",
+      "started_at": "2026-12-10T15:08:22.470004+08:00",
+      "gpu_seconds": 437.66146421432495,
+      "elapsed_seconds": 437.66146421432495,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:23:02.429972+08:00",
+      "started_at": "2026-12-10T15:18:03.180042+08:00",
+      "gpu_seconds": 299.2499084472656,
+      "elapsed_seconds": 299.2499084472656,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T15:22:41.630732+08:00",
+      "started_at": "2026-12-10T15:18:03.219819+08:00",
+      "gpu_seconds": 278.410893201828,
+      "elapsed_seconds": 278.410893201828,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:22:41.553933+08:00",
+      "started_at": "2026-12-10T15:18:03.204004+08:00",
+      "gpu_seconds": 278.3499071598053,
+      "elapsed_seconds": 278.3499071598053,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T15:22:35.502310+08:00",
+      "started_at": "2026-12-10T15:18:03.244667+08:00",
+      "gpu_seconds": 272.2576220035553,
+      "elapsed_seconds": 272.2576220035553,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T15:23:05.817898+08:00",
+      "started_at": "2026-12-10T15:18:03.233322+08:00",
+      "gpu_seconds": 302.5845556259155,
+      "elapsed_seconds": 302.5845556259155,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_train_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T15:22:44.283060+08:00",
+      "started_at": "2026-12-10T15:18:03.215985+08:00",
+      "gpu_seconds": 281.06705141067505,
+      "elapsed_seconds": 281.06705141067505,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:27:20.459026+08:00",
+      "started_at": "2026-12-10T15:23:06.150896+08:00",
+      "gpu_seconds": 254.30810737609863,
+      "elapsed_seconds": 254.30810737609863,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T15:27:26.523096+08:00",
+      "started_at": "2026-12-10T15:23:06.127979+08:00",
+      "gpu_seconds": 260.3950960636139,
+      "elapsed_seconds": 260.3950960636139,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:27:20.383230+08:00",
+      "started_at": "2026-12-10T15:23:06.116575+08:00",
+      "gpu_seconds": 254.26663327217102,
+      "elapsed_seconds": 254.26663327217102,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T15:27:08.158595+08:00",
+      "started_at": "2026-12-10T15:23:06.160799+08:00",
+      "gpu_seconds": 241.99777483940125,
+      "elapsed_seconds": 241.99777483940125,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T15:27:26.530339+08:00",
+      "started_at": "2026-12-10T15:23:06.136124+08:00",
+      "gpu_seconds": 260.3941946029663,
+      "elapsed_seconds": 260.3941946029663,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_feat_sports_val_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T15:27:41.629197+08:00",
+      "started_at": "2026-12-10T15:23:06.158571+08:00",
+      "gpu_seconds": 275.4706025123596,
+      "elapsed_seconds": 275.4706025123596,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0006_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:09:43.483330+08:00",
+      "started_at": "2026-12-10T16:00:25.390079+08:00",
+      "gpu_seconds": 558.0932371616364,
+      "elapsed_seconds": 558.0932371616364,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0008_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:24:56.911480+08:00",
+      "started_at": "2026-12-10T16:18:24.903980+08:00",
+      "gpu_seconds": 392.00748014450073,
+      "elapsed_seconds": 392.00748014450073,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0012_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T15:46:40.715202+08:00",
+      "started_at": "2026-12-10T15:35:18.561638+08:00",
+      "gpu_seconds": 682.1535403728485,
+      "elapsed_seconds": 682.1535403728485,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0015_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:47:34.245882+08:00",
+      "started_at": "2026-12-10T15:40:18.411015+08:00",
+      "gpu_seconds": 435.8348608016968,
+      "elapsed_seconds": 435.8348608016968,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0016_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:41:52.701905+08:00",
+      "started_at": "2026-12-10T15:29:02.807744+08:00",
+      "gpu_seconds": 769.8941402435303,
+      "elapsed_seconds": 769.8941402435303,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0020_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:03:41.523595+08:00",
+      "started_at": "2026-12-10T16:47:13.760931+08:00",
+      "gpu_seconds": 987.7626447677612,
+      "elapsed_seconds": 987.7626447677612,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0023_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:40:18.234283+08:00",
+      "started_at": "2026-12-10T15:29:02.746366+08:00",
+      "gpu_seconds": 675.4879071712494,
+      "elapsed_seconds": 675.4879071712494,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0024_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:34:14.056206+08:00",
+      "started_at": "2026-12-10T16:30:50.397116+08:00",
+      "gpu_seconds": 203.65906858444214,
+      "elapsed_seconds": 203.65906858444214,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0027_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T17:02:49.134907+08:00",
+      "started_at": "2026-12-10T16:59:55.370701+08:00",
+      "gpu_seconds": 173.76418256759644,
+      "elapsed_seconds": 173.76418256759644,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0029_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T15:36:37.607410+08:00",
+      "started_at": "2026-12-10T15:29:02.821811+08:00",
+      "gpu_seconds": 454.7855746746063,
+      "elapsed_seconds": 454.7855746746063,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0032_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:37:41.029166+08:00",
+      "started_at": "2026-12-10T16:34:14.271544+08:00",
+      "gpu_seconds": 206.75758838653564,
+      "elapsed_seconds": 206.75758838653564,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0033_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:30:50.193751+08:00",
+      "started_at": "2026-12-10T16:24:57.124344+08:00",
+      "gpu_seconds": 353.06938314437866,
+      "elapsed_seconds": 353.06938314437866,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0037_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T15:49:12.391660+08:00",
+      "started_at": "2026-12-10T15:41:25.027654+08:00",
+      "gpu_seconds": 467.36398434638977,
+      "elapsed_seconds": 467.36398434638977,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0039_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T15:43:26.604410+08:00",
+      "started_at": "2026-12-10T15:36:37.809584+08:00",
+      "gpu_seconds": 408.79480147361755,
+      "elapsed_seconds": 408.79480147361755,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0044_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T15:54:29.751962+08:00",
+      "started_at": "2026-12-10T15:41:52.899705+08:00",
+      "gpu_seconds": 756.8522322177887,
+      "elapsed_seconds": 756.8522322177887,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0045_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T15:54:36.213719+08:00",
+      "started_at": "2026-12-10T15:43:26.822379+08:00",
+      "gpu_seconds": 669.3913192749023,
+      "elapsed_seconds": 669.3913192749023,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0049_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T15:54:40.922533+08:00",
+      "started_at": "2026-12-10T15:46:09.229419+08:00",
+      "gpu_seconds": 511.69309282302856,
+      "elapsed_seconds": 511.69309282302856,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0051_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T15:56:09.973145+08:00",
+      "started_at": "2026-12-10T15:46:40.920180+08:00",
+      "gpu_seconds": 569.0529441833496,
+      "elapsed_seconds": 569.0529441833496,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0052_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:52:40.293528+08:00",
+      "started_at": "2026-12-10T15:47:34.438880+08:00",
+      "gpu_seconds": 305.85462379455566,
+      "elapsed_seconds": 305.85462379455566,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0053_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T15:46:09.029481+08:00",
+      "started_at": "2026-12-10T15:41:31.082782+08:00",
+      "gpu_seconds": 277.9466743469238,
+      "elapsed_seconds": 277.9466743469238,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0055_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T15:53:51.206979+08:00",
+      "started_at": "2026-12-10T15:49:12.594445+08:00",
+      "gpu_seconds": 278.6125113964081,
+      "elapsed_seconds": 278.6125113964081,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0057_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:46:53.658479+08:00",
+      "started_at": "2026-12-10T16:43:26.336153+08:00",
+      "gpu_seconds": 207.32230520248413,
+      "elapsed_seconds": 207.32230520248413,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0061_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:00:33.419990+08:00",
+      "started_at": "2026-12-10T15:54:29.959231+08:00",
+      "gpu_seconds": 363.4607503414154,
+      "elapsed_seconds": 363.4607503414154,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0062_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:00:49.023009+08:00",
+      "started_at": "2026-12-10T15:54:36.417627+08:00",
+      "gpu_seconds": 372.60536098480225,
+      "elapsed_seconds": 372.60536098480225,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0066_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:11:41.751136+08:00",
+      "started_at": "2026-12-10T16:05:33.962281+08:00",
+      "gpu_seconds": 367.7888300418854,
+      "elapsed_seconds": 367.7888300418854,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0068_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:00:53.942884+08:00",
+      "started_at": "2026-12-10T15:54:41.130264+08:00",
+      "gpu_seconds": 372.8125967979431,
+      "elapsed_seconds": 372.8125967979431,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0069_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T15:35:18.360870+08:00",
+      "started_at": "2026-12-10T15:29:02.846836+08:00",
+      "gpu_seconds": 375.51401114463806,
+      "elapsed_seconds": 375.51401114463806,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0072_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:00:51.916525+08:00",
+      "started_at": "2026-12-10T15:56:10.195972+08:00",
+      "gpu_seconds": 281.7205283641815,
+      "elapsed_seconds": 281.7205283641815,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0074_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T15:58:59.077144+08:00",
+      "started_at": "2026-12-10T15:52:40.498440+08:00",
+      "gpu_seconds": 378.57867980003357,
+      "elapsed_seconds": 378.57867980003357,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0075_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:27:19.549530+08:00",
+      "started_at": "2026-12-10T16:23:25.243502+08:00",
+      "gpu_seconds": 234.30600428581238,
+      "elapsed_seconds": 234.30600428581238,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0080_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:16:48.507896+08:00",
+      "started_at": "2026-12-10T16:05:46.524893+08:00",
+      "gpu_seconds": 661.9829823970795,
+      "elapsed_seconds": 661.9829823970795,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0082_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:42:16.559468+08:00",
+      "started_at": "2026-12-10T16:32:14.360666+08:00",
+      "gpu_seconds": 602.1987705230713,
+      "elapsed_seconds": 602.1987705230713,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0083_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:50:50.295503+08:00",
+      "started_at": "2026-12-10T16:40:04.922805+08:00",
+      "gpu_seconds": 645.3726725578308,
+      "elapsed_seconds": 645.3726725578308,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0086_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:45:17.289517+08:00",
+      "started_at": "2026-12-10T16:37:41.251502+08:00",
+      "gpu_seconds": 456.037987947464,
+      "elapsed_seconds": 456.037987947464,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0087_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:29:34.315069+08:00",
+      "started_at": "2026-12-10T16:22:22.652637+08:00",
+      "gpu_seconds": 431.6624057292938,
+      "elapsed_seconds": 431.6624057292938,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0096_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:59:11.578616+08:00",
+      "started_at": "2026-12-10T16:46:53.879187+08:00",
+      "gpu_seconds": 737.6994071006775,
+      "elapsed_seconds": 737.6994071006775,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0098_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:00:25.175784+08:00",
+      "started_at": "2026-12-10T15:53:51.451883+08:00",
+      "gpu_seconds": 393.72388076782227,
+      "elapsed_seconds": 393.72388076782227,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_train_dancetrack0099_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:49:02.415693+08:00",
+      "started_at": "2026-12-10T16:43:05.023435+08:00",
+      "gpu_seconds": 357.39224219322205,
+      "elapsed_seconds": 357.39224219322205,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_val_dancetrack0004_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:05:33.754462+08:00",
+      "started_at": "2026-12-10T16:00:33.624215+08:00",
+      "gpu_seconds": 300.1302227973938,
+      "elapsed_seconds": 300.1302227973938,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_val_dancetrack0005_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:05:46.316265+08:00",
+      "started_at": "2026-12-10T16:00:49.229773+08:00",
+      "gpu_seconds": 297.08646988868713,
+      "elapsed_seconds": 297.08646988868713,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_val_dancetrack0007_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:09:46.627671+08:00",
+      "started_at": "2026-12-10T16:00:54.163288+08:00",
+      "gpu_seconds": 532.4643619060516,
+      "elapsed_seconds": 532.4643619060516,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_val_dancetrack0010_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:08:02.751685+08:00",
+      "started_at": "2026-12-10T16:00:52.123094+08:00",
+      "gpu_seconds": 430.62856578826904,
+      "elapsed_seconds": 430.62856578826904,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_dance_val_dancetrack0014_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:10:28.072908+08:00",
+      "started_at": "2026-12-10T15:58:59.279526+08:00",
+      "gpu_seconds": 688.7933704853058,
+      "elapsed_seconds": 688.7933704853058,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_-6Os86HzwCs_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:33:18.804508+08:00",
+      "started_at": "2026-12-10T16:27:37.254705+08:00",
+      "gpu_seconds": 341.5497782230377,
+      "elapsed_seconds": 341.5497782230377,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_-6Os86HzwCs_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:55:41.974746+08:00",
+      "started_at": "2026-12-10T16:52:52.639283+08:00",
+      "gpu_seconds": 169.33543729782104,
+      "elapsed_seconds": 169.33543729782104,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_-6Os86HzwCs_c007_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:49:06.048506+08:00",
+      "started_at": "2026-12-10T16:45:17.503434+08:00",
+      "gpu_seconds": 228.54504871368408,
+      "elapsed_seconds": 228.54504871368408,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_-6Os86HzwCs_c009_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T17:09:08.517949+08:00",
+      "started_at": "2026-12-10T17:05:31.121357+08:00",
+      "gpu_seconds": 217.39657044410706,
+      "elapsed_seconds": 217.39657044410706,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1LwtoLPw2TU_c006_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T17:15:17.858666+08:00",
+      "started_at": "2026-12-10T17:12:51.483170+08:00",
+      "gpu_seconds": 146.375474691391,
+      "elapsed_seconds": 146.375474691391,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1LwtoLPw2TU_c012_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T17:01:40.710426+08:00",
+      "started_at": "2026-12-10T16:59:34.464190+08:00",
+      "gpu_seconds": 126.24621510505676,
+      "elapsed_seconds": 126.24621510505676,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1LwtoLPw2TU_c014_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:53:27.415186+08:00",
+      "started_at": "2026-12-10T16:49:02.619474+08:00",
+      "gpu_seconds": 264.7956495285034,
+      "elapsed_seconds": 264.7956495285034,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1LwtoLPw2TU_c016_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:20:07.590415+08:00",
+      "started_at": "2026-12-10T17:17:38.092833+08:00",
+      "gpu_seconds": 149.49755930900574,
+      "elapsed_seconds": 149.49755930900574,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c029_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:43:26.114535+08:00",
+      "started_at": "2026-12-10T16:35:41.162237+08:00",
+      "gpu_seconds": 464.95227885246277,
+      "elapsed_seconds": 464.95227885246277,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c047_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:52:36.462266+08:00",
+      "started_at": "2026-12-10T16:46:52.339703+08:00",
+      "gpu_seconds": 344.1225378513336,
+      "elapsed_seconds": 344.1225378513336,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c077_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:22:22.442229+08:00",
+      "started_at": "2026-12-10T16:09:46.858402+08:00",
+      "gpu_seconds": 755.5838067531586,
+      "elapsed_seconds": 755.5838067531586,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c601_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:56:19.808316+08:00",
+      "started_at": "2026-12-10T16:50:50.523013+08:00",
+      "gpu_seconds": 329.28528571128845,
+      "elapsed_seconds": 329.28528571128845,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c609_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:59:55.087389+08:00",
+      "started_at": "2026-12-10T16:53:27.643754+08:00",
+      "gpu_seconds": 387.44361305236816,
+      "elapsed_seconds": 387.44361305236816,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_1yHWGw8DH4A_c610_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T17:01:37.682251+08:00",
+      "started_at": "2026-12-10T16:56:20.031088+08:00",
+      "gpu_seconds": 317.6511301994324,
+      "elapsed_seconds": 317.6511301994324,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:35:17.920249+08:00",
+      "started_at": "2026-12-10T16:29:34.530994+08:00",
+      "gpu_seconds": 343.389230966568,
+      "elapsed_seconds": 343.389230966568,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:18:24.709145+08:00",
+      "started_at": "2026-12-10T16:10:28.269580+08:00",
+      "gpu_seconds": 476.4395444393158,
+      "elapsed_seconds": 476.4395444393158,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c005_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:15:53.650848+08:00",
+      "started_at": "2026-12-10T16:08:02.965443+08:00",
+      "gpu_seconds": 470.68538069725037,
+      "elapsed_seconds": 470.68538069725037,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c007_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:40:22.260296+08:00",
+      "started_at": "2026-12-10T16:35:18.186378+08:00",
+      "gpu_seconds": 304.0738971233368,
+      "elapsed_seconds": 304.0738971233368,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c009_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T15:41:24.824722+08:00",
+      "started_at": "2026-12-10T15:29:02.800231+08:00",
+      "gpu_seconds": 742.0244674682617,
+      "elapsed_seconds": 742.0244674682617,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_2j7kLB-vEEk_c010_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:43:04.802708+08:00",
+      "started_at": "2026-12-10T16:38:22.848788+08:00",
+      "gpu_seconds": 281.953898191452,
+      "elapsed_seconds": 281.953898191452,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_4LXTUim5anY_c002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:23:25.038298+08:00",
+      "started_at": "2026-12-10T16:17:35.459038+08:00",
+      "gpu_seconds": 349.5792393684387,
+      "elapsed_seconds": 349.5792393684387,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_4LXTUim5anY_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:32:14.146354+08:00",
+      "started_at": "2026-12-10T16:27:19.757917+08:00",
+      "gpu_seconds": 294.3884153366089,
+      "elapsed_seconds": 294.3884153366089,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_4LXTUim5anY_c010_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:52:52.415733+08:00",
+      "started_at": "2026-12-10T16:49:06.358012+08:00",
+      "gpu_seconds": 226.05770111083984,
+      "elapsed_seconds": 226.05770111083984,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_4LXTUim5anY_c012_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:25:44.636856+08:00",
+      "started_at": "2026-12-10T16:19:42.882742+08:00",
+      "gpu_seconds": 361.75409412384033,
+      "elapsed_seconds": 361.75409412384033,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_4LXTUim5anY_c013_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:38:22.549383+08:00",
+      "started_at": "2026-12-10T16:33:19.033024+08:00",
+      "gpu_seconds": 303.51633381843567,
+      "elapsed_seconds": 303.51633381843567,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_ApPxnw_Jffg_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T17:00:32.114637+08:00",
+      "started_at": "2026-12-10T16:58:36.131252+08:00",
+      "gpu_seconds": 115.98336148262024,
+      "elapsed_seconds": 115.98336148262024,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_ApPxnw_Jffg_c002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T17:11:14.843741+08:00",
+      "started_at": "2026-12-10T17:09:09.894613+08:00",
+      "gpu_seconds": 124.94910454750061,
+      "elapsed_seconds": 124.94910454750061,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_ApPxnw_Jffg_c009_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:46:52.079230+08:00",
+      "started_at": "2026-12-10T16:42:16.778756+08:00",
+      "gpu_seconds": 275.30044889450073,
+      "elapsed_seconds": 275.30044889450073,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_ApPxnw_Jffg_c015_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T17:17:23.156527+08:00",
+      "started_at": "2026-12-10T17:15:18.089043+08:00",
+      "gpu_seconds": 125.06746244430542,
+      "elapsed_seconds": 125.06746244430542,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_ApPxnw_Jffg_c016_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T17:05:43.784496+08:00",
+      "started_at": "2026-12-10T17:02:49.363635+08:00",
+      "gpu_seconds": 174.42084002494812,
+      "elapsed_seconds": 174.42084002494812,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_CW0mQbgYIF4_c004_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:59:34.234424+08:00",
+      "started_at": "2026-12-10T16:56:28.429900+08:00",
+      "gpu_seconds": 185.8045015335083,
+      "elapsed_seconds": 185.8045015335083,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_CW0mQbgYIF4_c005_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:56:28.203294+08:00",
+      "started_at": "2026-12-10T16:52:36.682660+08:00",
+      "gpu_seconds": 231.52060866355896,
+      "elapsed_seconds": 231.52060866355896,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_CW0mQbgYIF4_c006_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:22:06.807279+08:00",
+      "started_at": "2026-12-10T17:20:07.824893+08:00",
+      "gpu_seconds": 118.98236918449402,
+      "elapsed_seconds": 118.98236918449402,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_Dk3EpDDa3o0_c002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T17:07:43.882279+08:00",
+      "started_at": "2026-12-10T17:05:44.000209+08:00",
+      "gpu_seconds": 119.88205575942993,
+      "elapsed_seconds": 119.88205575942993,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_Dk3EpDDa3o0_c007_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T17:12:51.250900+08:00",
+      "started_at": "2026-12-10T17:09:08.748885+08:00",
+      "gpu_seconds": 222.50199675559998,
+      "elapsed_seconds": 222.50199675559998,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_HdiyOtliFiw_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:33:50.774405+08:00",
+      "started_at": "2026-12-10T16:25:44.851125+08:00",
+      "gpu_seconds": 485.92325377464294,
+      "elapsed_seconds": 485.92325377464294,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_HdiyOtliFiw_c004_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T16:27:37.036616+08:00",
+      "started_at": "2026-12-10T16:16:48.718745+08:00",
+      "gpu_seconds": 648.3178498744965,
+      "elapsed_seconds": 648.3178498744965,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_HdiyOtliFiw_c008_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T17:05:30.899082+08:00",
+      "started_at": "2026-12-10T16:59:11.863290+08:00",
+      "gpu_seconds": 379.03577399253845,
+      "elapsed_seconds": 379.03577399253845,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_HdiyOtliFiw_c010_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:26:48.501586+08:00",
+      "started_at": "2026-12-10T16:15:53.861121+08:00",
+      "gpu_seconds": 654.6404435634613,
+      "elapsed_seconds": 654.6404435634613,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_HdiyOtliFiw_c602_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:12:20.528505+08:00",
+      "started_at": "2026-12-10T17:07:55.287169+08:00",
+      "gpu_seconds": 265.2413139343262,
+      "elapsed_seconds": 265.2413139343262,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_dChHNGIfm4Y_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T17:09:09.655899+08:00",
+      "started_at": "2026-12-10T17:06:58.516292+08:00",
+      "gpu_seconds": 131.13959884643555,
+      "elapsed_seconds": 131.13959884643555,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_gQNyhv8y0QY_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:40:04.720742+08:00",
+      "started_at": "2026-12-10T16:33:50.990891+08:00",
+      "gpu_seconds": 373.72983956336975,
+      "elapsed_seconds": 373.72983956336975,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_gQNyhv8y0QY_c012_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T15:41:30.880783+08:00",
+      "started_at": "2026-12-10T15:29:02.820721+08:00",
+      "gpu_seconds": 748.060040473938,
+      "elapsed_seconds": 748.060040473938,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_gQNyhv8y0QY_c013_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T16:35:40.958788+08:00",
+      "started_at": "2026-12-10T16:26:48.721654+08:00",
+      "gpu_seconds": 532.2371184825897,
+      "elapsed_seconds": 532.2371184825897,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_train_v_iIxMOsCGH58_c013_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:17:37.860963+08:00",
+      "started_at": "2026-12-10T17:12:20.774209+08:00",
+      "gpu_seconds": 317.0867352485657,
+      "elapsed_seconds": 317.0867352485657,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_00HRwkvvjtQ_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T16:17:35.255776+08:00",
+      "started_at": "2026-12-10T16:09:43.699013+08:00",
+      "gpu_seconds": 471.55674171447754,
+      "elapsed_seconds": 471.55674171447754,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_00HRwkvvjtQ_c003_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T16:19:42.671232+08:00",
+      "started_at": "2026-12-10T16:11:41.957485+08:00",
+      "gpu_seconds": 480.7137236595154,
+      "elapsed_seconds": 480.7137236595154,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_0kUtTtmLaJA_c004_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T17:07:55.063338+08:00",
+      "started_at": "2026-12-10T17:03:41.731653+08:00",
+      "gpu_seconds": 253.33167099952698,
+      "elapsed_seconds": 253.33167099952698,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_0kUtTtmLaJA_c005_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T16:58:35.899937+08:00",
+      "started_at": "2026-12-10T16:55:42.197614+08:00",
+      "gpu_seconds": 173.70229768753052,
+      "elapsed_seconds": 173.70229768753052,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_2QhNRucNC7E_c017_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T17:06:58.284353+08:00",
+      "started_at": "2026-12-10T17:01:37.923046+08:00",
+      "gpu_seconds": 320.3612823486328,
+      "elapsed_seconds": 320.3612823486328,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_b_mask_sports_val_v_G-vNjfx1GGc_c004_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T16:47:13.532122+08:00",
+      "started_at": "2026-12-10T16:40:22.555558+08:00",
+      "gpu_seconds": 410.97654151916504,
+      "elapsed_seconds": 410.97654151916504,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_SAM2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T20:04:00.743076+08:00",
+      "started_at": "2026-12-10T18:53:21.749781+08:00",
+      "gpu_seconds": 4238.993277549744,
+      "elapsed_seconds": 4238.993277549744,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_SAM2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T20:01:50.325781+08:00",
+      "started_at": "2026-12-10T18:53:21.735015+08:00",
+      "gpu_seconds": 4108.590742111206,
+      "elapsed_seconds": 4108.590742111206,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_SAM2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T20:03:48.701499+08:00",
+      "started_at": "2026-12-10T18:53:21.722183+08:00",
+      "gpu_seconds": 4226.979290485382,
+      "elapsed_seconds": 4226.979290485382,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_profile_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:30:28.068959+08:00",
+      "started_at": "2026-12-10T20:29:08.573049+08:00",
+      "gpu_seconds": 79.49589586257935,
+      "elapsed_seconds": 79.49589586257935,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_profile_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:31:47.828962+08:00",
+      "started_at": "2026-12-10T20:30:28.320934+08:00",
+      "gpu_seconds": 79.50800800323486,
+      "elapsed_seconds": 79.50800800323486,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_dance_profile_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:33:07.560664+08:00",
+      "started_at": "2026-12-10T20:31:48.068037+08:00",
+      "gpu_seconds": 79.49260687828064,
+      "elapsed_seconds": 79.49260687828064,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_B1_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T18:36:07.406334+08:00",
+      "started_at": "2026-12-10T17:22:07.543780+08:00",
+      "gpu_seconds": 4439.862534999847,
+      "elapsed_seconds": 4439.862534999847,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_B1_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T18:35:51.817597+08:00",
+      "started_at": "2026-12-10T17:22:07.583786+08:00",
+      "gpu_seconds": 4424.233775854111,
+      "elapsed_seconds": 4424.233775854111,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_B1_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T18:36:26.801669+08:00",
+      "started_at": "2026-12-10T17:22:07.506774+08:00",
+      "gpu_seconds": 4459.294873476028,
+      "elapsed_seconds": 4459.294873476028,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_SAM2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:20:32.747462+08:00",
+      "started_at": "2026-12-10T18:53:21.685186+08:00",
+      "gpu_seconds": 5231.062251091003,
+      "elapsed_seconds": 5231.062251091003,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_SAM2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T20:22:01.123685+08:00",
+      "started_at": "2026-12-10T18:53:21.717955+08:00",
+      "gpu_seconds": 5319.405705451965,
+      "elapsed_seconds": 5319.405705451965,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_SAM2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T20:21:44.865570+08:00",
+      "started_at": "2026-12-10T18:53:21.750881+08:00",
+      "gpu_seconds": 5303.114668607712,
+      "elapsed_seconds": 5303.114668607712,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_Y2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T18:51:08.550261+08:00",
+      "started_at": "2026-12-10T17:22:07.558706+08:00",
+      "gpu_seconds": 5340.991530179977,
+      "elapsed_seconds": 5340.991530179977,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_Y2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T18:51:57.198423+08:00",
+      "started_at": "2026-12-10T17:22:07.612528+08:00",
+      "gpu_seconds": 5389.585872411728,
+      "elapsed_seconds": 5389.585872411728,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_Y2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T18:53:21.296424+08:00",
+      "started_at": "2026-12-10T17:22:07.586644+08:00",
+      "gpu_seconds": 5473.709759712219,
+      "elapsed_seconds": 5473.709759712219,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_c_sports_controls_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:29:08.331432+08:00",
+      "started_at": "2026-12-10T20:22:01.365816+08:00",
+      "gpu_seconds": 426.9655976295471,
+      "elapsed_seconds": 426.9655976295471,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_alignment_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:40:48.334118+08:00",
+      "started_at": "2026-12-10T20:39:29.725353+08:00",
+      "gpu_seconds": 78.60874271392822,
+      "elapsed_seconds": 78.60874271392822,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T22:01:09.090485+08:00",
+      "started_at": "2026-12-10T20:54:47.825380+08:00",
+      "gpu_seconds": 3981.2650787830353,
+      "elapsed_seconds": 3981.2650787830353,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T21:54:36.211104+08:00",
+      "started_at": "2026-12-10T20:54:47.875136+08:00",
+      "gpu_seconds": 3588.335947036743,
+      "elapsed_seconds": 3588.335947036743,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T21:54:35.535750+08:00",
+      "started_at": "2026-12-10T20:54:47.884875+08:00",
+      "gpu_seconds": 3587.6508474349976,
+      "elapsed_seconds": 3587.6508474349976,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T21:43:25.337069+08:00",
+      "started_at": "2026-12-10T20:54:47.756635+08:00",
+      "gpu_seconds": 2917.5804104804993,
+      "elapsed_seconds": 2917.5804104804993,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T21:51:53.086719+08:00",
+      "started_at": "2026-12-10T20:54:47.849275+08:00",
+      "gpu_seconds": 3425.237420797348,
+      "elapsed_seconds": 3425.237420797348,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T21:49:38.070719+08:00",
+      "started_at": "2026-12-10T20:54:47.824011+08:00",
+      "gpu_seconds": 3290.246698141098,
+      "elapsed_seconds": 3290.246698141098,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_v2_d_teacher_profile_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T20:54:47.217479+08:00",
+      "started_at": "2026-12-10T20:40:48.648957+08:00",
+      "gpu_seconds": 838.5685033798218,
+      "elapsed_seconds": 838.5685033798218,
+      "exit_code": 0
+    }
+  ],
+  "authoritative_evaluations": [
+    "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/official/dance/bundle.json",
+    "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/official/sports/bundle.json",
+    "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/official/teacher/bundle.json"
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null
+  },
+  "training": null,
+  "environment_artifact_id": null,
+  "resources": {
+    "status": "COMPLETED",
+    "at": "2026-12-10T22:01:38.103390+08:00",
+    "failure": null,
+    "usage": {
+      "wall_hours": 7.19050859729449,
+      "gpu_hours": 33.77555086566342
+    },
+    "disk": {
+      "used_bytes": 688564487,
+      "free_bytes": 3067239342080
+    },
+    "next": "Stage E report export and fresh semantic audit then stop; no automatic commit/push"
+  },
+  "omissions": [],
+  "limitations": [
+    "SAM2\u8f93\u51fa\u662f\u6a21\u578b\u4f2a\u53c2\u7167\uff0c\u4e0d\u662f\u4eba\u5de5\u50cf\u7d20GT\uff0c\u4e0d\u80fd\u79f0\u4e3a\u5df2\u8bc1\u660e\u6559\u5e08\u4e0a\u754c\u3002",
+    "SportsMOT\u91c7\u7528CROSS_TRACKING_DETECTOR_TRANSFER\u3002Dance val25\u53caSports val45\u5747\u6709\u5386\u53f2\u66b4\u9732\uff0c\u96f6\u672c\u8f6eval\u8c03\u53c2\u3002",
+    "teacher GT prompts include full training-video chunks; student loss excludes calibration tails, but teacher prompt/image processing may cross those training-tail boundaries.",
+    "S27 reused Dance seed13 retains historical S26 non-strict calibration; new SAM2 and seeds37/73 use STRICT_HIGH_EMIT.",
+    "fresh semantic reviews and independent reproduction are tracked separately from deterministic report verification."
+  ],
+  "next_action": "Complete fresh semantic reviews (EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md), then stop for user/research review; no commit/push."
+}

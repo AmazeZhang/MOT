@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "s30_v1_immutable_and_mot_env_unchanged",
+      "status": "PASS",
+      "evidence": "v1_immutability_check.json; base_mot_environment_after.json"
+    },
+    {
+      "name": "gpu0_gpu5_excluded_all_attempts",
+      "status": "PASS",
+      "evidence": "run_manifest.json attempts"
+    },
+    {
+      "name": "target_pooling_cropped_roi_equivalence",
+      "status": "PASS",
+      "evidence": "target_pooling_acceptance.json"
+    },
+    {
+      "name": "a1_teacher_mask_and_4p5h_combined_gate",
+      "status": "PASS",
+      "evidence": "teacher_mask_audit.json"
+    },
+    {
+      "name": "report_metric_export_verification",
+      "status": "PASS",
+      "evidence": "report_verification.json"
+    },
+    {
+      "name": "fresh_semantic_reviews",
+      "status": "PASS",
+      "evidence": "EXPERIMENT_AUDIT.md (PASS provisional); CLAIMS_FROM_RESULTS.md (Claim1=FAIL, Claim2=NOT_MET, Claim3=PASS_DISSOCIATION)"
+    },
+    {
+      "name": "independent_experiment_reproduction",
+      "status": "NOT_RUN"
+    }
+  ]
+}

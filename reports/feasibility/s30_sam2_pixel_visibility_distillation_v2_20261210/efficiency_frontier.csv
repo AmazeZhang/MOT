@@ -1,0 +1,8 @@
+condition,seed,physical_gpu,fps,peak_vram_gib,ms_per_frame,measurement,reused
+B2_PAFPN_RT_SAM2_DISTILL,13,1,19.26868284647673,0.755251407623291,51.89768330131863,same native S26 online GPU1 profile; file decode excluded,False
+B2_PAFPN_RT_SAM2_DISTILL,37,1,19.266606332660636,0.755251407623291,51.903276723145886,same native S26 online GPU1 profile; file decode excluded,False
+B2_PAFPN_RT_SAM2_DISTILL,73,1,19.24752593391206,0.755251407623291,51.954729321242695,same native S26 online GPU1 profile; file decode excluded,False
+B0_OCSORT_USEBYTE,13,1,22.11312110114604,0.7162423133850098,45.22201978752668,"historical S26 GPU1; source reused, no new speed test",True
+B1_PAFPN_RT,13,1,19.641134741997536,0.7552504539489746,50.91355530807271,"historical S26 GPU1; source reused, no new speed test",True
+B2_PAFPN_RT,13,1,19.397014746845667,0.755251407623291,51.55432488200895,"historical S26 GPU1; source reused, no new speed test",True
+TEACHER_YOLOX_SAM2_REF,0,1,1.6418722394347753,5.113672256469727,561.2024040931099,live two-environment YOLOX+SAM2 sequential profile over IPC; wall FPS includes decode and chunk loading; VRAM sums per-process torch peaks,False

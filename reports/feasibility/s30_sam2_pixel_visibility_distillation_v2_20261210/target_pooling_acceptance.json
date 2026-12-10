@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "max_abs_diff_vs_full_ref": 0.0,
+  "random_boxes_tested": 50,
+  "fixed_cases": [
+    {
+      "case": "identity_grid_7x7",
+      "max_abs_diff_vs_ref": 0.0,
+      "mean": 1.0
+    },
+    {
+      "case": "area_fraction_0p08",
+      "max_abs_diff_vs_ref": 0.0,
+      "mean": 0.07999999821186066
+    },
+    {
+      "case": "clipped_out_of_image_0p50",
+      "max_abs_diff_vs_ref": 0.0,
+      "mean": 0.5
+    },
+    {
+      "case": "fractional_pixel_0p25",
+      "max_abs_diff_vs_ref": 0.0,
+      "mean": 1.0
+    }
+  ],
+  "at": "2026-12-10T14:50:37.476549+08:00"
+}

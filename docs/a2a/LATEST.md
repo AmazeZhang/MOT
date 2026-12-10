@@ -1,12 +1,17 @@
 # Latest Experiment Handoff
 
-## 当前待执行任务 · S30 v2（`DESIGN_READY_NOT_RUN` · 零科学变更，工程提速 + `4.5h` 联合提取门放行 Stage B–E）
+<!-- S30_V2_RUNTIME_HANDOFF -->
+## 当前任务 · S30 v2（`COMPLETED_STAGE_E` · 审计 `PASS` 暂定 · 决定 **`NO_PROMOTION / STOP_ROUTE`**）
 
-- **立项背景**：S30 v1（`9cff216`，完整审计 `PASS`）已零事故建成隔离 `SAM 2.1` 环境并通过 4/4 掩码质量/显存门（无遮挡 `0.472`、高遮挡 `0.310`、对比度 `-0.162`、峰值显存仅 `1.16 GiB`、`y2` L1 分歧 `0.516` 且排球最高 `0.537`），仅因 Stage B 预测 `3.0189h > 3.000h`（超 68 秒）自动停机。经用户批准，在不产生任何 Stage B/C/D 科研结果前发布不可变 **S30 v2**（`s30_sam2_pixel_visibility_distillation_v2_20261210`）：
-  1. 保留 S30 v1 运行与报告目录 100% 不可变，复用已核验的 `/media/imc/data/mot-data/envs/sam2`、`third_party/sam2@2b90b9f5` 与 `sam2.1_hiera_small.pt`；
-  2. 授权两项数学 100% 等价提速：`area_grid` 先裁剪至整数 ROI 再做 `float64` 2D 积分（单测误差 `<= 1e-6`）+ 关闭 `offload_state_to_cpu`（保持 `offload_video_to_cpu=True`，显存 `<= 18 GiB`）；
-  3. 将 Stage A1/B 联合提取墙钟门（掩码 + SportsMOT 特征）由 `3.0h` 修订为 **`4.5h`**（总预算不变：`<= 10.0h / 45.0 GPUh / 35.0 GiB`，GPU `0/5` 永久排除，仅用物理 GPU `1,2,3,4,6,7` UUID 白名单），过 A0/A1 门后自动跑完 Stage B–E 审计导出并停止（严禁自动 commit/push 或上传 CodaBench）。
-- **冻结入口**：[S30 v2 任务书](S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 v2 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)
+S30 v2 已完成 Stage A0 → E 全流程并停止（`7.191h <= 10.0h` 墙钟、`33.776 <= 45.0 GPUh`、新增磁盘 `688.6 MB / ~0.641 GiB <= 35.0 GiB`，物理 GPU `0/5` 全程未触碰，S30 v1 与 `310`-包原 MOT 主环境零修改，`report_verification.json = PASS` 覆盖 `7,659` 指标单元 / `56` 总体行 / `795` 逐视频行，无自动 `commit/push` 或 CodaBench 上传）：
+
+- **机理对齐 `PASS` vs 闭环跟踪解离**：在 11 段留出 `val` 离线审计（`6,147,099` 网格细胞）中，`B2_PAFPN_RT_SAM2_DISTILL` 高度贴近 SAM 2.1 伪掩码分布（总体 `L1 0.4626 -> 0.1142`，`AUROC 0.6676 -> 0.9605`，`Pearson r 0.2584 -> 0.8899`；排球 `L1 0.4931 -> 0.1083`、`AUROC 0.9620`），预测均值由 `Y2` 的 `0.804` 收紧至符合人体剪影占空比的 `0.396`（参照均值 `0.408`）。
+- **SportsMOT `val45`（`CROSS_TRACKING_DETECTOR_TRANSFER`）主张 1 `FAIL`**：`B2_SAM2_DISTILL` 总体 `58.944 ± 0.293 HOTA / 48.801 AssA / 2,080.3 IDSW` 低于 `B2_Y2`（`59.575 ± 0.500 HOTA / 51.708 AssA / 1,725.7 IDSW`）；排球 `15` 段仅 `66.735 ± 0.608` 低于 `B2_Y2`（`67.389`，`Δ = [-0.155, -0.709, -1.098]`）与 `B1`（`68.225`）。校准选择更高 `HIGH=0.58`（`B1/Y2=0.51`）删减 `13,480.3` 跨视野 FP 抬升了 `DetA/MOTA`，但三项运动关联 `AssA` 全部下降（`-3.200 / -1.736 / -4.278`）。
+- **DanceTrack `val25` 主张 2 `NOT_MET`（`test35_trigger = False`）**：同阈值 `HIGH=0.35 / LOW=0.30` 下，`B2_SAM2_DISTILL` 取得 **`59.121 ± 0.141 HOTA / 43.737 AssA / 2,211.0 IDSW @ 19.261 FPS / 0.755 GiB`**（`3/3` 胜 `B1 57.064`，`0/3` 胜 `B2_Y2 59.607 ± 0.583 / 44.345 AssA`，未达 `60.10` 或 `+2.50` vs `B1` 门限）。
+- **零 GT 在线教师基线 `TEACHER_YOLOX_SAM2_REF`（全 `25/25` 段）**：实测 `30.346 HOTA / 79.575 DetA / 11.665 AssA / 83,115 IDSW @ 1.642 FPS / 5.114 GiB`（含解码与双环境 IPC），轻量蒸馏学生快 `11.7×`、显存低 `6.8×`、HOTA 高 `+28.78`。
+- **审阅与下一步**：两路新鲜独立只读审阅已收束——[`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/EXPERIMENT_AUDIT.md) 为 **`PASS`**（暂定，`independent_reproduction: NOT_RUN`，已披露 Dance `seed 13` 历史非严格标定与 `Teacher/Student` 测速边界差异），[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/CLAIMS_FROM_RESULTS.md) 裁定关闭 S30 蒸馏增效支线（**`NO_PROMOTION / STOP_ROUTE`**，禁止在 S30 上追加救火微调），仅研究端复核并转向机理真正不同的下一主线。
+
+[权威报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md) · [实验审计](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/CLAIMS_FROM_RESULTS.md) · [任务书](S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)
 
 ---
 

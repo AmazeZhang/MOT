@@ -1,7 +1,8 @@
 # S30 v2 服务器实验任务书：`SAM 2.1` 像素级可见性蒸馏放行执行（零语义提速 + `4.5h` Stage B 门）
 
 - **任务 ID / 协议 ID**：`s30_sam2_pixel_visibility_distillation_v2_20261210`
-- **版本冻结协议**：[s30_sam2_pixel_visibility_distillation_v2_20261210.yaml](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)（`version: 2`，状态 `DESIGN_READY_NOT_RUN`）
+- **执行状态（2026-12-10）**：**`COMPLETED_STAGE_E` · 审计 `PASS`（暂定） · 闭环主张 `FAIL / NOT_MET`（机理对齐 `PASS`，决定 `NO_PROMOTION / STOP_ROUTE`）** — Stage A0–E 已全量跑通（`7.191h / 33.776 GPUh / 0.641 GiB`，GPU `0/5` 全程未触碰），详见证据 [权威报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md) · [实验审计](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/CLAIMS_FROM_RESULTS.md)。
+- **版本冻结协议**：[s30_sam2_pixel_visibility_distillation_v2_20261210.yaml](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)（`version: 2`，状态 `EXECUTED_STAGE_E_NO_PROMOTION`）
 - **遵循契约**：[experiment_task_contract.md](../experiment_task_contract.md) · [experiment_reporting.md](../experiment_reporting.md) · [AGENTS.md](../../AGENTS.md)
 - **前序承接（不可变保留 S30 v1）**：S30 v1（`9cff216`，[S30 v1 报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md) · [S30 v1 审计 `PASS`](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md)）已零事故建成隔离 `SAM 2.1` 环境（`/media/imc/data/mot-data/envs/sam2`，`Python 3.11.15 / torch 2.5.1+cu121 / SAM-2 2b90b9f5 / sam2.1_hiera_small.pt`），并通过 5 段诊断训练视频的 **4/4 全部质量与显存硬门**（无遮挡覆盖 `0.472`、高遮挡 `0.310`、对比度 `-0.162`、峰值显存仅 `1.10–1.16 GiB`、`y2` L1 分歧 `0.516` 且排球最高 `0.537`），仅因 `1.15×` 放大后的 Stage B 预测 `3.0189h > 3.000h`（超 68 秒）自动停机。**本 v2 协议在未产生任何 Stage B/C/D 科研结果前正式批准修订，所有科学输入、切分、对照、损失、种子（`13/37/73`）与晋级门与 v1 完全一致。**
 
