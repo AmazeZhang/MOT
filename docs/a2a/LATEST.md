@@ -1,7 +1,18 @@
 # Latest Experiment Handoff
 
+## 当前待执行任务 · S31（`DESIGN_READY_NOT_RUN` · 路线 2 `Hybrid-OC + B2_PAFPN_RT` 实时 SOTA 冲击 + 路线 1 `SAM2` 纯前后遮挡机理闭环与 `MOT17` 第三基准）
+
+- **立项背景**：S30 v2（`a4ef2b1`，审计 `PASS`）证实轻量单次前向 `356K` `B2_PAFPN_RT`（原 `Y2` 版）在 SportsMOT `val45` 亦稳胜 `B1` **`+1.404 HOTA / +2.510 AssA`**（篮球 `+3.275`），并定位出 `SAM 2.1` 人体剪影蒸馏将 `det_quality` 从 `0.804` 压低至 `0.396` 是其闭环掉点的核心原因。经用户批准，路线 1 与路线 2 合并推进为 **S31（零检测器重训、零 `SAM 2.1` 重复提取）**：
+  1. **Track 1（路线 2 · 零模型重训冲刺轻量实时 SOTA）**：将 `PolicyTracker` 升级为严格因果实时 **`Hybrid-OC` 前端（`HMIoU + OCM + ORU + TCM + OCR` 带表观恢复）**，复用 S27 DanceTrack 与 S30 v2 SportsMOT 3 种子权重，在 DanceTrack `val25` 与 SportsMOT `val45` 正面对比 `B0_HYBRID_MOTION` vs `B1_HYBRID_PAFPN_RT` vs **`B2_HYBRID_PAFPN_RT`** + GPU 1 真机测速（过门自动打包 5 份 `test35` ZIP 至 `/media/imc/data/mot-data/submissions/s31`，绝不自动上传）；
+  2. **Track 2（路线 1a · 机理闭环）**：直接复用 S30 v2 已归档 `masks.npz`（零 `SAM 2.1` 重提），构造保留背景、仅遮挡他者像素置 `0` 的 **`B2_PAFPN_RT_SAM2_OCC_ONLY`**（均值 `~0.85–0.92`，零 `y2` 启发式、不压垮 `det_quality`），在 SportsMOT 与 DanceTrack 各跑 3 种子因果验证剪影塌缩根因与排球修复；
+  3. **Track 3（路线 1b · 第三基准 `MOT17`）**：使用标准 `bytetrack_x_mot17.pth.tar` 在 `MOT17-train-half → MOT17-val-half`（7 段 FRCNN，零 `val-half` 重叠）跑零样本迁移 + 3 种子域内验证（若外网下载受阻则记录 `BLOCKED_UNAVAILABLE_MOT17` 干净降级，不影响 Track 1/2）。
+- **硬件与预算边界**：永久排除物理 GPU `0/5`（固定 UUID 白名单 `1,2,3,4,6,7`）；严禁改动原 MOT 主环境或覆写历史运行；总预算 `<= 8.0h / 35.0 GPUh / 25.0 GiB`；Stage A 过门后自动推进至 Stage E 审计导出并停止（严禁自动 commit/push 或上传 CodaBench）。
+- **冻结入口**：[S31 任务书](S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md) · [S31 冻结协议](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)
+
+---
+
 <!-- S30_V2_RUNTIME_HANDOFF -->
-## 当前任务 · S30 v2（`COMPLETED_STAGE_E` · 审计 `PASS` 暂定 · 决定 **`NO_PROMOTION / STOP_ROUTE`**）
+## 前序阶段 · S30 v2（`COMPLETED_STAGE_E` · 审计 `PASS` 暂定 · 决定 **`NO_PROMOTION / STOP_ROUTE`**）
 
 S30 v2 已完成 Stage A0 → E 全流程并停止（`7.191h <= 10.0h` 墙钟、`33.776 <= 45.0 GPUh`、新增磁盘 `688.6 MB / ~0.641 GiB <= 35.0 GiB`，物理 GPU `0/5` 全程未触碰，S30 v1 与 `310`-包原 MOT 主环境零修改，`report_verification.json = PASS` 覆盖 `7,659` 指标单元 / `56` 总体行 / `795` 逐视频行，无自动 `commit/push` 或 CodaBench 上传）：
 

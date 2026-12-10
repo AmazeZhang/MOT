@@ -1,7 +1,14 @@
-## 2026-12-10 · 立项 S30 v2（零科学变更，工程提速 + `4.5h` 联合提取门放行，`DESIGN_READY_NOT_RUN`）
+## 2026-12-10 · 立项 S31（路线 2 `Hybrid-OC + B2_PAFPN_RT` 实时 SOTA 冲击 + 路线 1 `SAM2` 纯前后遮挡机理闭环与 `MOT17` 第三基准，`DESIGN_READY_NOT_RUN`）
 
-- 见 **[S30 v2 任务书](../a2a/S30_V2_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md)** 与 **[S30 v2 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_v2_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
-- 不可变保留 S30 v1（`9cff216`，`STOPPED_PARTIAL`，`EXPERIMENT_AUDIT=PASS`，`claim_supported=no`：4/4 掩码质量与显存门全过，仅因 Stage B 投影 `3.0189h > 3.000h` 差 68 秒按门止损），复用已验证的 `/media/imc/data/mot-data/envs/sam2` 环境与 `sam2.1_hiera_small.pt`，授权 `area_grid` 局部裁剪积分与 `offload_state_to_cpu=False` 两项数学等价提速，并将 Stage A1/B 联合提取墙钟门由 `3.0h` 修订为 `4.5h`，完整执行 Stage B–E。
+- 见 **[S31 任务书](../a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md)** 与 **[S31 冻结协议](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
+- 零检测重训、零 `SAM 2.1` 重提，三轨并进：① 将零参数实时前端升级为 `Hybrid-OC`（`HMIoU + OCM + ORU + TCM + OCR`）验证 `B2_HYBRID_PAFPN_RT` 能否在 `>= 17 FPS` 冲刺 `val25 >= 60.40`（`test35 64–66+` 轻量实时 SOTA）并稳定胜出 `B0_HYBRID / B1_HYBRID`；② 复用 S30 v2 `masks.npz` 构造保留背景的纯像素前后遮挡监督 `B2_PAFPN_RT_SAM2_OCC_ONLY`（均值 `~0.85–0.92`）闭环验证 S30 剪影塌缩根因与排球修复；③ 在标准 `MOT17-train-half → MOT17-val-half` 验证第三基准泛化（带优雅降级保护）。
+
+## 2026-12-10 · S30 v2 复核收口（`COMPLETED_STAGE_E` · 审计 `PASS` · 剪影蒸馏 `NO_PROMOTION / STOP_ROUTE` · 同步确认 `B2_PAFPN_RT` SportsMOT 3 种子 `+1.404`）
+
+- 见 **[S30 v2 报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md)** · **[S30 v2 审计 `PASS`](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/EXPERIMENT_AUDIT.md)** · **[主张边界](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/CLAIMS_FROM_RESULTS.md)**（`7.19h / 33.78 GPUh / 0.64 GiB`，GPU `0/5` 零触碰）：
+  1. **机理与闭环解离确证**：11 段留出 `val` 离线像素可见性对齐 `PASS`（`L1 0.4626 -> 0.1142`、`AUROC 0.6676 -> 0.9605`），但因剪影去背景将预测均值从 `0.804` 压至 `0.396` 扭曲了粗粒度 `7×7` 池化与 `det_quality`，导致 `B2_SAM2_DISTILL` 在 DanceTrack `val25`（`59.121` vs `Y2 59.607`）与 SportsMOT `val45`（`58.944` vs `Y2 59.575`，排球 `66.735` vs `67.389`）均弱于原 `B2_Y2`，剪影蒸馏增效主张登记为 `REJECTED`；
+  2. **同步确认 `B2_PAFPN_RT`（原 `Y2` 单次前向 `356K` 版）SportsMOT 3 种子正增益**：`59.575 ± 0.500` 胜等参 `B1 (58.171 ± 0.445)` **`+1.404 HOTA / +2.510 AssA / +1.693 IDF1 / -174 IDSW`**（篮球 `+3.275`、足球 `+0.448`）；
+  3. **最小零 GT 在线 `SAM 2.1` 基线 `TEACHER_YOLOX_SAM2_REF`（25 段）**：实测 `30.346 HOTA / 83,115 IDSW @ 1.642 FPS / 5.114 GiB`。
 
 ## 2026-12-10 · S30 v1（`STOPPED_PARTIAL` · 审计 `PASS` · 工程门停机）
 

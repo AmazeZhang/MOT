@@ -1,0 +1,238 @@
+protocol_id: s31_hybrid_motion_occ_mechanism_and_mot17_20261210
+version: 1
+created_on: '2026-12-10'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210
+claim_level: LIGHTWEIGHT_REALTIME_SOTA_HYBRID_MOTION_PLUS_OCCLUSION_MECHANISM_AND_MOT17_GENERALIZATION
+scheme: hybrid_oc_front_end_plus_sam2_occ_only_mechanism_plus_mot17_benchmark
+
+purpose: >
+  Combine Route 2 (real-time lightweight SOTA push) and Route 1 (S30 mechanism closure + third
+  MOT benchmark generalization) into one cohesive, zero-detector-retraining capstone study
+  anchored on our verified 356K-param single-pass B2_PAFPN_RT tracker (DanceTrack val25
+  59.607 +- 0.583, official test35 61.80 HOTA, SportsMOT val45 59.575 +- 0.500, 19.40 FPS /
+  0.755 GiB):
+  (Track 1 — Route 2 Real-Time SOTA Push: Hybrid-OC Front-End + B2_PAFPN_RT):
+      Our S27 PolicyTracker used a plain linear Kalman filter (B0_KALMAN_MATCHED = 54.270) with
+      no HMIoU, no Observation-Centric Momentum (OCM), no Virtual Trajectory Re-Update (ORU), no
+      Tracklet Confidence Consistency (TCM), and no 3rd-stage Observation-Centric Recovery (OCR).
+      S31 upgrades the zero-parameter motion/recovery front-end to a strictly causal real-time
+      Hybrid-OC tracker (HMIoU + OCM + ORU + TCM + OCR) while reusing exact S27 3-seed
+      B1_PAFPN_RT / B2_PAFPN_RT checkpoints (zero detector/model retraining on DanceTrack),
+      testing (a) whether B2_HYBRID_PAFPN_RT pushes real-time single-pass tracking into the
+      61.5-64+ val25 / 64-66+ test35 SOTA tier at >= 17.0 FPS, and (b) whether B2_PAFPN_RT still
+      adds a consistent 3/3-seed gain over both B0_HYBRID_MOTION and B1_HYBRID_PAFPN_RT on
+      DanceTrack val25 and SportsMOT val45.
+  (Track 2 — Route 1a S30 Dissociation Mechanism Closure: SAM 2.1 Occlusion-Only Target):
+      S30 v2 proved that distilling full SAM 2.1 human silhouettes (mean ~0.40) into B2_PAFPN_RT
+      achieved 0.9605 AUROC offline yet degraded AssA (-0.608 DanceTrack, -2.907 SportsMOT) due
+      to sparsifying 60% of 7x7 FPN support and halving det_quality (0.80 -> 0.40). Using
+      already-extracted S30 v2 masks.npz (ZERO SAM 2.1 re-extraction!), S31 constructs a
+      background-preserving, occlusion-only pixel visibility target
+      (v_occ_only = 1 - max_{k!=g} neighbor_k_exclusive_mask_fraction, mean ~0.85-0.92,
+      camera-angle agnostic with zero y2 heuristic) and trains B2_PAFPN_RT_SAM2_OCC_ONLY
+      (3 seeds 13/37/73) on SportsMOT val45 and DanceTrack val25 to causally isolate silhouette
+      sparsity from pixel occlusion ordering.
+  (Track 3 — Route 1b Third Benchmark Generalization: MOT17-train-half -> MOT17-val-half):
+      Validate B0_OCSORT / B0_HYBRID / B1_PAFPN_RT / B2_PAFPN_RT (+ Hybrid-OC) on MOT17-val-half
+      (7 FRCNN sequences, second half of each train sequence) using standard official
+      bytetrack_x_mot17.pth.tar (MOT17-train-half + CrowdHuman, zero MOT17-val-half overlap) for
+      both zero-shot DanceTrack->MOT17 transfer and in-domain MOT17-train-half 3-seed retraining,
+      with graceful BLOCKED_UNAVAILABLE_MOT17 fallback if external MOT17 download is blocked.
+
+predecessors:
+  s30_v2_report: reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md
+  s30_v2_run_dir: /media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210
+  s30_v2_decision: NO_PROMOTION_STOP_ROUTE_SILHOUETTE_DISTILL
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_run_dir: /media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209
+  s27_val25_b0_ocsort_hota: 54.546791315078735
+  s27_val25_b1_pafpn_3seed_mean_hota: 57.06353783607483
+  s27_val25_b2_pafpn_3seed_mean_hota: 59.60732698440552
+  s27_test35_codabench_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  s24_run_dir: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208
+
+frozen_assets_and_detectors:
+  detector_retraining_forbidden: true
+  sam2_reextraction_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  dancetrack:
+    detector_and_pafpn_caches: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    reused_3seed_checkpoints: S27/S26 verified B1_PAFPN_RT and B2_PAFPN_RT (seeds 13, 37, 73)
+    reused_sam2_masks: /media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/dance_train
+  sportsmot:
+    detector_ckpt: frozen S21 YOLOX_MOT17CH_TRAIN32_CLEAN (exact S24/S30 v2 lock, CROSS_TRACKING_DETECTOR_TRANSFER)
+    pafpn_projection_lock: frozen S26 pafpn_proj.pt
+    reused_3seed_checkpoints: S30 v2 verified SportsMOT B1_PAFPN_RT and B2_PAFPN_RT_Y2 (seeds 13, 37, 73)
+    reused_sam2_masks: /media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/sports_train
+    transient_roi_ram_storage_authorized: true
+  mot17:
+    detector_ckpt: /media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar
+    pafpn_projection_lock: frozen S26 pafpn_proj.pt
+    split_protocol: standard_ByteTrack_OCSORT_MOT17_half_split_7_FRCNN_sequences
+    train_split: first_half_frames_1_to_floor_N_div_2
+    val_split: second_half_frames_floor_N_div_2_plus_1_to_N
+    calibration_holdout: last_15_percent_of_MOT17_train_half_strictly_zero_val_half_overlap
+    provenance_disclosure: >
+      bytetrack_x_mot17.pth.tar is the standard public MOT17-train-half + CrowdHuman YOLOX-X
+      detector used by ByteTrack, OC-SORT, and Hybrid-SORT on MOT17-val-half (zero val-half
+      overlap). Must verify exact checkpoint SHA-256 and zero val-half frame exposure.
+    graceful_blocker_policy: >
+      Check /media/imc/data/mot-data/datasets/MOT17 (and downloads) first. If absent, attempt
+      clean download from official MOTChallenge / HuggingFace mirror. If blocked by network,
+      missing mirror, or CAPTCHA, record BLOCKED_UNAVAILABLE_MOT17 without failing Tracks 1 or 2.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+track1_hybrid_oc_policy:
+  description: >
+    Upgrade the zero-parameter motion/recovery front-end of PolicyTracker to a strictly causal,
+    real-time Hybrid-OC tracker combining published OC-SORT and Hybrid-SORT weak cues with
+    B2_PAFPN_RT's visibility-purified appearance embeddings (ZERO extra neural parameters,
+    ZERO detector retraining, STRICT_HIGH_EMIT preserved):
+    (1) HMIoU (Height-Modulated IoU): IoU(box_a, box_b) * h_overlap_ratio(box_a, box_b), where
+        h_overlap_ratio = max(0, min(y2_a, y2_b) - max(y1_a, y1_b)) / max(1e-6, max(y2_a, y2_b) - min(y1_a, y1_b));
+    (2) OCM (Observation-Centric Momentum, delta_t=3, inertia=0.20): compute track motion
+        direction unit vector from its last real observation and observation delta_t steps earlier;
+        add inertia * cosine_direction_alignment * det_conf to Stage-1 high-conf association score
+        (exact OC-SORT formulation);
+    (3) ORU (Observation-Centric Virtual Re-Update): when a track re-matches after missing >= 1
+        frame, linearly interpolate virtual intermediate boxes between last_obs and new matched
+        box and apply Kalman updates across the gap before updating with the new box;
+    (4) TCM (Tracklet Confidence Consistency): subtract 0.10 * |det_conf - track_last_conf| in
+        Stage-1 high-conf matching;
+    (5) Stage-3 OCR (Observation-Centric Recovery): after Stage-1 (high-conf) and Stage-2
+        (ByteTrack low-conf), match remaining unmatched high-conf detections (conf > 0.60) against
+        remaining unmatched active tracks (age <= 30) using last_observed_box HMIoU blended with
+        learned appearance cosine (w_app = 0 for B0_HYBRID_MOTION; calibrated w_app for B1/B2),
+        with legality gate (last_obs_iou >= 0.05 or center_dist_to_last_obs <= 1.50) and cutoff
+        high_min (0.25 for B0_HYBRID_MOTION).
+  calibration_policy: >
+    Calibrate (w_app, high_min, low_min) strictly on held-out train suffixes (DanceTrack
+    train40[::8] 640 frames; SportsMOT train45[::9] 640 frames; MOT17 train-half last 15%) using
+    the exact S24/S27 penalized matched-IDF1 objective. Zero val25/val45/val-half tuning.
+  arms_dancetrack_val25:
+    - B0_HYBRID_MOTION (w_app=0, 0 params)
+    - B1_HYBRID_PAFPN_RT (reused S27 B1 seeds 13, 37, 73)
+    - B2_HYBRID_PAFPN_RT (reused S27 B2 seeds 13, 37, 73)
+    - (compare against verified reused S27 B0_OCSORT_USEBYTE, B0_KALMAN_MATCHED, B1_PAFPN_RT, B2_PAFPN_RT)
+  arms_sportsmot_val45:
+    - B0_HYBRID_MOTION (w_app=0)
+    - B1_HYBRID_PAFPN_RT (reused S30 v2 SportsMOT B1 seeds 13, 37, 73)
+    - B2_HYBRID_PAFPN_RT (reused S30 v2 SportsMOT B2_Y2 seeds 13, 37, 73)
+  efficiency_profile_required: >
+    Measure batch=1 online GPU 1 FPS and peak VRAM for B0_HYBRID_MOTION and B2_HYBRID_PAFPN_RT
+    (all 3 seeds) under exact S26/S27 timing harness (decode excluded) to prove zero real-time
+    regression.
+
+track2_sam2_occ_only_mechanism_policy:
+  description: >
+    Zero SAM 2.1 re-extraction. Read existing S30 v2 masks.npz (gt boxes + 28x28 uint8 exclusive
+    crops) on SportsMOT train45 and DanceTrack train40. For each supervised detection box d_i
+    matched to GT g_i on frame t, project every OTHER active GT object k != g_i's 28x28 exclusive
+    mask crop onto d_i's 7x7 cell grid, compute cell occlusion fraction occ_k(r, c) in [0, 1],
+    and define v_sam2_occ_only(r, c) = clip(1.0 - max_{k != g_i} occ_k(r, c), 0.0, 1.0).
+    Thus both target foreground and unoccluded box background stay 1.0 (preserving ~0.85-0.92
+    mean det_quality support), while ONLY cells covered by a true pixel-level front occluder
+    (camera-angle agnostic, zero y2 heuristic) drop toward 0.0.
+  sanity_check_before_training: >
+    Verify on 5 diagnostic training videos that mean v_sam2_occ_only on unoccluded boxes is in
+    [0.90, 1.00], mean on high-occlusion boxes (max_gt_IoU >= 0.30) is strictly lower (<= 0.85),
+    and zero NaN/Inf.
+  training_and_eval: >
+    Train exact 356,482-param B2_PAFPN_RT_SAM2_OCC_ONLY (seeds 13, 37, 73, 6 epochs, identical
+    S26/S27/S30 recipe and STRICT_HIGH_EMIT train-tail calibration) on SportsMOT train45->val45
+    and DanceTrack train40->val25, comparing directly against B1_PAFPN_RT, B2_PAFPN_RT_Y2, and
+    S30 v2 B2_PAFPN_RT_SAM2_DISTILL (silhouette). If B2_PAFPN_RT_SAM2_OCC_ONLY beats B2_Y2 on
+    DanceTrack val25 or SportsMOT val45, also evaluate B2_HYBRID_SAM2_OCC_ONLY (3 seeds, zero
+    retraining).
+
+track3_mot17_generalization_policy:
+  required_if_available: true
+  zero_shot_transfer_arms:
+    - B0_OCSORT_USEBYTE
+    - B0_HYBRID_MOTION
+    - B1_PAFPN_RT (DanceTrack S27 seeds 13, 37, 73)
+    - B2_PAFPN_RT (DanceTrack S27 seeds 13, 37, 73)
+    - B2_HYBRID_PAFPN_RT (DanceTrack S27 seeds 13, 37, 73)
+  indomain_retrained_arms:
+    train_split: MOT17_train_half
+    eval_split: MOT17_val_half
+    seeds: [13, 37, 73]
+    epochs: 6
+    conditions: [B1_PAFPN_RT, B2_PAFPN_RT, B1_HYBRID_PAFPN_RT, B2_HYBRID_PAFPN_RT]
+
+stages:
+  A_preflight_and_acceptance:
+    description: Verify GPU 0/5 exclusion, S26/S27/S30 v2 immutable assets, Hybrid-OC unit/causality/prefix acceptance, SAM2_OCC_ONLY target construction sanity audit, and MOT17 availability check.
+    auto_continue_on_pass: true
+  B_track2_and_sportsmot_features:
+    description: Extract SportsMOT train45/val45 frozen S21 PAFPN features into anonymous RAM (same verified S30 v2 lock), train and evaluate B2_PAFPN_RT_SAM2_OCC_ONLY (3 seeds) on SportsMOT val45 and DanceTrack val25.
+    auto_continue_on_pass: true
+  C_track1_hybrid_oc_and_test35:
+    description: Calibrate and evaluate B0_HYBRID_MOTION, B1_HYBRID_PAFPN_RT, B2_HYBRID_PAFPN_RT (3 seeds) on DanceTrack val25 and SportsMOT val45 (plus conditional B2_HYBRID_SAM2_OCC_ONLY); profile GPU 1 batch=1 FPS/VRAM; conditionally package 5 DanceTrack test35 CodaBench ZIPs under /media/imc/data/mot-data/submissions/s31.
+    auto_continue_on_pass: true
+  D_track3_mot17:
+    description: If MOT17 is available, extract frozen bytetrack_x_mot17.pth.tar PAFPN features on MOT17 train-half/val-half and run zero-shot transfer + 3-seed in-domain evaluation; otherwise record BLOCKED_UNAVAILABLE_MOT17 cleanly and continue to Stage E.
+    auto_continue_on_pass: true
+  E_report_and_audit:
+    description: Export complete S31 report bundle, run deterministic verification + fresh semantic audit (EXPERIMENT_AUDIT.md + CLAIMS_FROM_RESULTS.md), update governance docs, and stop.
+
+promotion_gates:
+  track1_hybrid_oc_realtime_sota:
+    b2_hybrid_val25_hota_min: 60.40
+    b2_hybrid_minus_s27_b2_min: 0.80
+    b2_hybrid_minus_b1_hybrid_min: 1.50
+    b2_hybrid_3of3_beat_b1_hybrid_and_b0_hybrid: true
+    gpu1_fps_min: 17.0
+  track2_sam2_occ_only_mechanism:
+    causal_dissociation_confirmed: >
+      B2_SAM2_OCC_ONLY beats S30 v2 B2_SAM2_SILHOUETTE on BOTH DanceTrack val25 and SportsMOT
+      val45 (3-seed mean HOTA and AssA), isolating silhouette det_quality collapse as causal root cause.
+    volleyball_breakthrough_bonus: >
+      Volleyball 3-seed mean HOTA(B2_SAM2_OCC_ONLY) >= Volleyball HOTA(B2_Y2) + 0.50 (3/3 seeds).
+  track3_mot17_generalization:
+    b2_beats_b1_on_mot17_val_half_3of3_or_mean_positive: true
+  conditional_test35_packaging_trigger: >
+    Package 5 verified DanceTrack test35 ZIPs (B0_HYBRID_MOTION, B1_HYBRID_PAFPN_RT_s73,
+    B2_HYBRID_PAFPN_RT_s13/s37/s73 — plus B2_HYBRID_SAM2_OCC_ONLY_s73 if Track 2 beats B2_Y2)
+    under /media/imc/data/mot-data/submissions/s31 iff B2_HYBRID_PAFPN_RT val25 3-seed mean
+    HOTA >= 60.40 AND beats both B0_HYBRID_MOTION and B1_HYBRID_PAFPN_RT (3/3 seeds) at >= 17.0 FPS.
+    Never upload automatically.
+
+resource_limits:
+  max_wall_clock_hours: 8.0
+  max_total_gpu_hours: 35.0
+  max_extra_data_disk_gib: 25.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - overwrite_s27_or_s30_run_or_report_directories
+    - mutate_base_mot_python_environment
+    - retrain_any_detector
+    - rerun_sam2_video_extraction
+    - tune_hyperparameters_on_val25_val45_or_mot17_val_half
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_git_commit_or_push
