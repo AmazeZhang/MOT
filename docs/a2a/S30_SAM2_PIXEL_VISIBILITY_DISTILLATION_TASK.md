@@ -1,5 +1,7 @@
 # S30 服务器实验任务书：跨范式 `SAM 2.1` 像素级可见性蒸馏与教师-学生闭环
 
+> 服务器执行状态（2026-12-10）：**`STOPPED_PARTIAL`**（A0 与 A1 5 段诊断通过 4/5 项，`projected_mask_stage_b_hours = 3.0189h > 3.000h` 触发 `A1_TEACHER_MASK_GATE_NOT_MET` 按门止损停机；Stage B–D 全部 `NOT_RUN`；已完成 Stage E 报告导出与只读审阅 `EXPERIMENT_AUDIT=PASS / claim_supported=no`，不自动提交推送）。详见[当前交接](LATEST.md)与[部分报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md)。冻结设计版本不改写为执行结果。
+
 - **任务 ID / 协议 ID**：`s30_sam2_pixel_visibility_distillation_20261210`
 - **版本冻结协议**：[s30_sam2_pixel_visibility_distillation_20261210.yaml](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml)（`version: 1`，状态 `DESIGN_READY_NOT_RUN`）
 - **遵循契约**：[experiment_task_contract.md](../experiment_task_contract.md) · [experiment_reporting.md](../experiment_reporting.md) · [AGENTS.md](../../AGENTS.md)

@@ -1,0 +1,18 @@
+{
+  "status": "STOPPED_GATE_OR_FAILURE",
+  "at": "2026-12-10T12:08:02.317923+08:00",
+  "failure": {
+    "at": "2026-12-10T12:08:02.315936+08:00",
+    "error": "RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s30_pipeline.py\", line 163, in main\n    if audit['status']!='PASS':raise RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')\nRuntimeError: A1_TEACHER_MASK_GATE_NOT_MET\n"
+  },
+  "usage": {
+    "wall_hours": 0.8488613794247309,
+    "gpu_hours": 0.7366668367385865
+  },
+  "disk": {
+    "used_bytes": 11301505542,
+    "free_bytes": 3067936591872
+  },
+  "next": "Stage E report/audit then stop; no automatic new experiments"
+}

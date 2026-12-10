@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "frozen S21/S24/S26/S27 lineage and caches",
+      "status": "PASS",
+      "evidence": "preflight.json"
+    },
+    {
+      "name": "isolated SAM2 Py3.11/torch2.5.1cu121 and GPU1 finite10-frame smoke",
+      "status": "PASS",
+      "evidence": "sam2_environment.json; stage_a0_smoke.json"
+    },
+    {
+      "name": "exact pixel-area target pooling CPU identities",
+      "status": "PASS",
+      "evidence": "target_pooling_acceptance.json"
+    },
+    {
+      "name": "original MOT package snapshot unchanged",
+      "status": "PASS",
+      "evidence": "base_mot_environment_before.json; base_mot_environment_after.json"
+    },
+    {
+      "name": "A1 teacher quality and mask projection",
+      "status": "FAIL",
+      "evidence": "teacher_mask_audit.json"
+    },
+    {
+      "name": "report metric export/coverage",
+      "status": "PASS",
+      "evidence": "report_verification.json"
+    },
+    {
+      "name": "fresh semantic reviews",
+      "status": "PASS",
+      "evidence": "EXPERIMENT_AUDIT.md (PASS, provisional); CLAIMS_FROM_RESULTS.md (claim_supported=no, provisional)"
+    },
+    {
+      "name": "independent experiment reproduction",
+      "status": "NOT_RUN"
+    }
+  ]
+}

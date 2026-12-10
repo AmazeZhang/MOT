@@ -1,10 +1,10 @@
 # Latest Experiment Handoff
 
-## 当前待执行任务 · S30（`DESIGN_READY_NOT_RUN` · 未运行，状态 `NOT_SUPPORTED_BY_PROVENANCE`）
+## 当前任务 · S30（STOPPED_PARTIAL · 审计 `PASS` · 主张 `no`）
 
-- **任务目标**：立项跨范式 **`SAM 2.1` 像素级可见性蒸馏与教师-学生闭环（Teacher–Distillation–Student）**。在服务器新建独立隔离 `sam2` 环境（`/media/imc/data/mot-data/envs/sam2`，**严禁改动现有 MOT 主环境**），离线用冻结 `SAM 2.1 (sam2.1_hiera_small)` 生成 SportsMOT `train45` 与 DanceTrack `train40` 的互斥多目标像素级可见性软标签，替换原有 `y2` 透视下边界启发式伪标签，蒸馏至**推理零改动、零外挂 `SAM 2.1`、仅 `356K` 参数的 `B2_PAFPN_RT`**（`19.40 FPS / 0.755 GiB`）；同期完成：① SportsMOT `train45 → val45` 三种子受控三臂横评（`B1_PAFPN_RT` vs `B2_PAFPN_RT_Y2` vs `B2_PAFPN_RT_SAM2_DISTILL` + `B0`，重点检验排球高俯拍修复）；② DanceTrack `train40 → val25` 三种子确认（复用 S26 冻结 `PAFPN` 缓存与 S27 基线）与条件打包 `test35` ZIP；③ 11 段留出 `val` 离线像素可见性对齐机理评测；④ 同冻结 S26 `YOLOX-X` 检测上的零 GT 在线 `SAM 2.1` 教师上界参照 `TEACHER_YOLOX_SAM2_REF` 与 GPU 1 效率前沿。
-- **硬件与执行边界**：**永久禁用物理 GPU 0 与 GPU 5**，严格使用物理 GPU `1,2,3,4,6,7` 固定 UUID 白名单；零检测器重训；总墙钟 `<= 10.0h`、总卡时 `<= 45.0 GPUh`、新增数据盘 `<= 35.0 GiB`；Stage A0/A1 过门后自动推进至 Stage E 导出审计报告包并停止（严禁自动 `git commit / push` 或上传 CodaBench）；若外网阻断 `SAM 2.1` 仓库或权重下载，记录 `BLOCKED_UNAVAILABLE_SAM2_ASSET` 后干净停止。
-- **冻结入口**：[S30 任务书](S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 冻结协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml) · [2022–2026 文献调研与创新查重](../research/mot_2022_2026_survey_and_novelty_audit_20261209.md)
+SAM2 隔离环境与 GPU 1 十帧冒烟通过（原 MOT `torch 2.6.0+cu124` 环境无变更）；A1 完成 5 段诊断训练视频掩码提取与审计，4/5 质量指标全部通过（无遮挡覆盖 `0.4722`、高遮挡 `0.3102`、遮挡对比 `-0.1620 <= -0.05`、与 `y2` L1 分歧 `0.5164`、峰值显存 `<= 1.1558 GiB`），仅因 6 卡按实测帧率加 `1.15×` 余量推算 Stage B 掩码耗时 `3.0189h > 3.000h` 门限触发 `RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')` 按门停机（`0.8489h / 0.7367 GPUh`，GPU `0/5` 零触碰）。下游 Stage B–D 全部明确标 `NOT_RUN`。已完成独立只读完整性审计（`PASS` 暂定）与结果到主张审阅（`claim_supported: no` 暂定），`independent_reproduction: NOT_RUN`，未自动 commit/push 或上传；待研究端决定终止该路线或另立修订协议（v2）。
+
+[部分报告](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md) · [实验审计](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/CLAIMS_FROM_RESULTS.md) · [任务书](S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [协议](../../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml)
 
 ---
 

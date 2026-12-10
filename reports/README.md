@@ -1,3 +1,6 @@
+<!-- S30_RUNTIME_HANDOFF -->
+S30 STOPPED_PARTIAL（2026-12-10）：A0 与 A1 5 段掩码质量门（`unocc=0.4722`, `high=0.3102`, `contrast=-0.1620`, `y2_L1=0.5164`, `VRAM<=1.156 GiB`）通过，因 Stage B 掩码 6 卡推算 `3.0189h > 3.000h` 止损于 `A1_TEACHER_MASK_GATE_NOT_MET`（Stage B–D 均 `NOT_RUN`）；独立只读审计 `PASS`（暂定）、主张 `no`（`0.8489h / 0.7367 GPUh`，GPU `0/5` 排除）。[部分报告](feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md) · [审阅](feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s30_sam2_pixel_visibility_distillation_20261210/CLAIMS_FROM_RESULTS.md)
+
 <!-- S29_REVIEWED_HANDOFF -->
 S29已完成并停止（2026-12-10）：数值门NOT_MET，主协议VDA仅+0.298 HOTA/+0.304 AssA，副协议反向；完整性WARN、主张no（同家族暂定）。9.174h/45.822GPUh。[权威报告](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/README.md) · [审阅](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s29_e2e_motip_vda_adapter_train40_20261209/CLAIMS_FROM_RESULTS.md)
 

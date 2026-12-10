@@ -1,0 +1,576 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s30_sam2_pixel_visibility_distillation_20261210",
+  "status": "STOPPED_PARTIAL",
+  "stage": "E",
+  "created_at": "2026-12-10T12:08:03.069160+08:00",
+  "decision": "STOP_AT_GATE",
+  "decision_reason": "\u6267\u884c\u505c\u5728\u95e8\u7981\uff1aRuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')\uff1b\u672a\u8fd0\u884c\u7684\u4e0b\u6e38\u7ec4\u660e\u786e\u5217\u4e3aNOT_RUN\u3002",
+  "protocol": {
+    "path": "manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml",
+    "sha256": "858d6f4b85d030516f69b1f37c8af508306d2f688a2585f9e143092a02e64ee9",
+    "frozen_at": "2026-12-10T11:17:06.417030+08:00",
+    "deviations": [
+      "Actual PAFPN environment torch2.6.0+cu124 differs from illustrative torch2.2; kept untouched.",
+      "SAM2 optional CUDA extension disabled as preauthorized; native dynamic mask stability retained.",
+      "Exact float16 Sports ROI cache uses anonymous RAM under35GiB disk limit if B is reached."
+    ]
+  },
+  "code": {
+    "commit": "58a68f1a1044f964365553231d14bd45488e29c4",
+    "dirty": true,
+    "source_index_artifact_id": "runtime_lock.json",
+    "third_party_locks": [
+      {
+        "repo": "/media/imc/data/mot-data/third_party/sam2",
+        "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+      }
+    ]
+  },
+  "inputs": {
+    "dataset": "DanceTrack train40/val25 and SportsMOT train45/val45",
+    "weights": [
+      {
+        "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_small.pt",
+        "sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38"
+      }
+    ],
+    "gt_usage": "GT only offline train teacher/student loss, train calibration, offline11 mechanism diagnostics, and official TrackEval after rollouts"
+  },
+  "scopes": [
+    {
+      "name": "dance_train",
+      "sequences": 40,
+      "frames": 41796
+    },
+    {
+      "name": "dance_val",
+      "sequences": 25,
+      "frames": 25508
+    },
+    {
+      "name": "sports_train",
+      "sequences": 45,
+      "frames": 28574
+    },
+    {
+      "name": "sports_val",
+      "sequences": 45,
+      "frames": 26970
+    }
+  ],
+  "conditions": [],
+  "planned_runs": [
+    {
+      "run_id": "s30_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": 13,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": 13,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": 13,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": 13,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": 37,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": 37,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": 37,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": 37,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": 73,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": 73,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": 73,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": 73,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 13,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 13,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 13,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 13,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 37,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 37,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 37,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 37,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 73,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 73,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 73,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 73,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 13,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 13,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 13,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 13,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 37,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 37,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 37,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 37,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 73,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 73,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 73,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 73,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "scope": "sports_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "scope": "sports_val_basketball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "scope": "sports_val_football",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "scope": "sports_val_volleyball",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": 13,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": 37,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": 73,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 13,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 37,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": 73,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 13,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 37,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": 73,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": 0,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_dance_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": 0,
+      "scope": "dance_val",
+      "status": "NOT_RUN"
+    },
+    {
+      "run_id": "s30_teacher_TEACHER_YOLOX_SAM2_REF",
+      "condition": "TEACHER_YOLOX_SAM2_REF",
+      "seed": 0,
+      "scope": "dance_val_teacher",
+      "status": "NOT_RUN"
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s30_a0_smoke_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T11:23:14.656533+08:00",
+      "started_at": "2026-12-10T11:23:02.033861+08:00",
+      "gpu_seconds": 12.622652530670166,
+      "elapsed_seconds": 12.622652530670166,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_a1_dance_train_dancetrack0001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T11:29:29.905654+08:00",
+      "started_at": "2026-12-10T11:23:58.932765+08:00",
+      "gpu_seconds": 330.9728672504425,
+      "elapsed_seconds": 330.9728672504425,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_a1_dance_train_dancetrack0002_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T11:45:44.665752+08:00",
+      "started_at": "2026-12-10T11:29:30.205233+08:00",
+      "gpu_seconds": 974.4604976177216,
+      "elapsed_seconds": 974.4604976177216,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_a1_sports_train_v_-6Os86HzwCs_c001_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T11:53:58.474388+08:00",
+      "started_at": "2026-12-10T11:45:44.963938+08:00",
+      "gpu_seconds": 493.5104269981384,
+      "elapsed_seconds": 493.5104269981384,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_a1_sports_train_v_1LwtoLPw2TU_c006_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T12:07:59.526078+08:00",
+      "started_at": "2026-12-10T12:04:36.345356+08:00",
+      "gpu_seconds": 203.18070197105408,
+      "elapsed_seconds": 203.18070197105408,
+      "exit_code": 0
+    },
+    {
+      "run_id": "s30_a1_sports_train_v_1yHWGw8DH4A_c029_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T12:04:36.044853+08:00",
+      "started_at": "2026-12-10T11:53:58.791367+08:00",
+      "gpu_seconds": 637.2534658908844,
+      "elapsed_seconds": 637.2534658908844,
+      "exit_code": 0
+    }
+  ],
+  "authoritative_evaluations": [],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null
+  },
+  "training": null,
+  "environment_artifact_id": null,
+  "resources": {
+    "status": "STOPPED_GATE_OR_FAILURE",
+    "at": "2026-12-10T12:08:02.317923+08:00",
+    "failure": {
+      "at": "2026-12-10T12:08:02.315936+08:00",
+      "error": "RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s30_pipeline.py\", line 163, in main\n    if audit['status']!='PASS':raise RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')\nRuntimeError: A1_TEACHER_MASK_GATE_NOT_MET\n"
+    },
+    "usage": {
+      "wall_hours": 0.8488613794247309,
+      "gpu_hours": 0.7366668367385865
+    },
+    "disk": {
+      "used_bytes": 11301505542,
+      "free_bytes": 3067936591872
+    },
+    "next": "Stage E report/audit then stop; no automatic new experiments"
+  },
+  "omissions": [],
+  "limitations": [
+    "SAM2\u8f93\u51fa\u662f\u6a21\u578b\u4f2a\u53c2\u7167\uff0c\u4e0d\u662f\u4eba\u5de5\u50cf\u7d20GT\uff0c\u4e0d\u80fd\u79f0\u4e3a\u5df2\u8bc1\u660e\u6559\u5e08\u4e0a\u754c\u3002",
+    "SportsMOT\u91c7\u7528CROSS_TRACKING_DETECTOR_TRANSFER\u3002Dance val25\u53caSports val45\u5747\u6709\u5386\u53f2\u66b4\u9732\uff0c\u96f6\u672c\u8f6eval\u8c03\u53c2\u3002",
+    "teacher GT prompts include full training-video chunks; student loss excludes calibration tails, but teacher prompt/image processing may cross those training-tail boundaries; calibration is not independent of teacher label generation.",
+    "S27 reused Dance seed13 retains historical S26 non-strict calibration; new SAM2 and seeds37/73 use STRICT_HIGH_EMIT.",
+    "fresh semantic review and independent reproduction are separate from deterministic report verification; semantic reviews pending, independent reproduction NOT_RUN."
+  ],
+  "next_action": "Review existing failure/results and semantic audits; no additional experimental route."
+}

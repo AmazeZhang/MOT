@@ -1885,3 +1885,21 @@ Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOT
 - **S29 研究端复核与机理定位（`911442d`）：** 独立核对 `aggregate_metrics.csv`、`per_sequence_metrics.csv`、`learning_curves.csv` 与 `scripts/s29_adapter.py`，确认工程合规、GPU `0/5` 零触碰（`9.174h / 45.822 GPUh`），并定位未过门根因：① `VDA-Adapter` 残差幅值比 `||delta|| / ||original||` 膨胀至第 4 轮均值 `0.716`（`out_proj_norm = 2.58`）且对无遮挡框无条件叠加，导致 `dancetrack0058` 暴跌 `-14.502`、副协议反转 `-0.809 HOTA`（`8/0/17`）；② 两臂 4 轮 `native_id_loss` 均值（`0.235/0.235/0.203/0.239` vs `0.242/0.236/0.201/0.240`）几乎重合。按防陷入规则正式终止当前 `R50-DETR MOTIP` 微调路线，不追加调参补跑。
 - **立项 S30（[S30 任务书](a2a/S30_SAM2_PIXEL_VISIBILITY_DISTILLATION_TASK.md) · [S30 冻结协议](../manifests/protocols/s30_sam2_pixel_visibility_distillation_20261210.yaml) · [LATEST](a2a/LATEST.md)）：** 经用户批准，零检测重训启动 `SAM 2.1` 跨范式像素级可见性蒸馏（Teacher–Distillation–Student）：在隔离环境 `/media/imc/data/mot-data/envs/sam2` 安装 `SAM 2.1 (sam2.1_hiera_small)`，离线提取 SportsMOT `train45` 与 DanceTrack `train40` 互斥多目标像素级可见性软标签，蒸馏至推理零开销的 `356K` `B2_PAFPN_RT`（`seeds 13/37/73`），同步完成 SportsMOT 三臂跨视角排球修复验证、DanceTrack `val25` 三种子确认与条件 `test35` 打包、11 段留出 `val` 离线像素可见性对齐诊断及同冻结 S26 `YOLOX-X` 检测上的零 GT 在线教师上界 `TEACHER_YOLOX_SAM2_REF`（预算 `<= 10.0h / 45.0 GPUh / 35.0 GiB`，严禁触碰 GPU `0/5` 与修改现有 MOT 主环境）。
 - **未执行 / 下一步：** 本地校验 S30 YAML 与文档链接后等待用户确认 `commit` 并 `push`，交由服务器按 Stage A0 → E 执行 S30。
+
+<!-- S30_RUNNING_STAGE_A1 -->
+## 2026-12-10 · S30 RUNNING_STAGE_A1
+
+正在进行预定5段训练视频的教师掩码质量与预算审计；仅A0工程门已通过。 已核验隔离环境/输入与GPU1十帧工程门；原始证据`/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_20261210`。限制与精确下一步见[报告](../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md)。未自动commit/push或上传。
+
+## 2026-12-10 · S30运行实现与自动续跑已部署
+
+- 已快进58a68f1；隔离SAM2环境为Python3.11.15/torch2.5.1+cu121，SAM2固定2b90b9f5ceec907a1c18123530e92e794ad901a4，small权重SHA256 6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38。原PAFPN实际环境torch2.6.0cu124保留不动，包版本快照核对一致。
+- A0 GPU1十帧有限门通过；A1仅GPU1依序完成5段冻结训练视频的全段掩码审计，目前正在第2段。所有GPU尝试保留UUID/PCI/占用/命令/源码哈希及内核错误守卫；物理0/5排除。
+- 新增scripts/s30_*.py实现B-E的预算门、6卡分片、同配方3种子训练、完整评测、离线对齐、零GT教师与条件test35打包。CPU验证精确356353/356482参数、原生采样器与SAM2检测索引目标匹配及有限反向；这只有工程意义，尚无S30闭环科研结果。
+- Sports完整FP16 ROI约64.6GiB超过35GiB磁盘预算；采用S24已验证的匿名RAM暂存，不改变特征精度/样本/损失，保留检测与索引/哈希并披露ROI生命周期。Stage B前另合并SAM2与特征提取投影，须<=3h才开跑。
+- 自动续跑控制器已等待A1门，PASS后自动B→C→D→E，失败保留部分报告；总预算10h/45GPUh/35GiB不扩大。Stage E已安排新鲜同家族审阅与报告核查；不自动commit/push或上传。证据位于/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_20261210。下一步保持现有进程，无需重复启动。
+
+<!-- S30_STOPPED_PARTIAL -->
+## 2026-12-10 · S30 STOPPED_PARTIAL（含独立只读审阅收尾）
+
+执行停在门禁：RuntimeError('A1_TEACHER_MASK_GATE_NOT_MET')；未运行的下游组明确列为NOT_RUN。 已核验隔离环境/输入与GPU1十帧工程门；A1 5 段掩码质量指标全过（无遮挡 `0.4722`、高遮挡 `0.3102`、对比 `-0.1620 <= -0.05`、与 `y2` L1 分歧 `0.5164`、峰值显存 `<= 1.1558 GiB`），唯一失败项为 6 卡 LPT 掩码推算 `3.0189h > 3.000h`（`0.8489h / 0.7367 GPUh`）。已补全两路独立只读审阅并更新产物索引：`EXPERIMENT_AUDIT = PASS`（`provisional`，确认零 val/test 泄露、`310` 个原 MOT 包零变化、下游表格全为 `NOT_RUN`、GPU `0/5` 零触碰）与 `CLAIMS_FROM_RESULTS = claim_supported: no`（`independent_reproduction: NOT_RUN`）；原始证据 `/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_20261210`。限制与精确下一步见 [部分报告](../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/README.md) · [实验审计](../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../reports/feasibility/s30_sam2_pixel_visibility_distillation_20261210/CLAIMS_FROM_RESULTS.md)。未启动新 GPU 作业，未自动 commit/push 或上传。

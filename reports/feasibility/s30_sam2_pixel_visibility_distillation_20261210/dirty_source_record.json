@@ -1,0 +1,58 @@
+{
+  "base_commit": "58a68f1a1044f964365553231d14bd45488e29c4",
+  "sources": {
+    "scripts/s30_alignment.py": {
+      "bytes": 7066,
+      "sha256": "1637d4fcff3456c901c18b5557ff4f0f830701b2e04f032440eb9411097e6ded"
+    },
+    "scripts/s30_common.py": {
+      "bytes": 4002,
+      "sha256": "a4c94577f947f6246cb5a8f07359a950eb6632cfa57117d4b7c0240f7408f6a8"
+    },
+    "scripts/s30_detector_service.py": {
+      "bytes": 1091,
+      "sha256": "36ce71b5064c522d9f9c62b0d19b1bd5c7544b4695e44e8403a55ab9b0d05461"
+    },
+    "scripts/s30_features.py": {
+      "bytes": 2457,
+      "sha256": "01c803c863f9002fa651954f21e2a30ac88b8beef1bc1d8664290ad852684d7f"
+    },
+    "scripts/s30_masks.py": {
+      "bytes": 12207,
+      "sha256": "ee6303cfa9110f5b3dbd1b25967ac145a7aae47352166566eb0cec249ed552cd"
+    },
+    "scripts/s30_pipeline.py": {
+      "bytes": 11929,
+      "sha256": "bc54aae8250466153d976478203ebc9f0a11738037b47b95fd5c2d4add8a86ac"
+    },
+    "scripts/s30_prepare.py": {
+      "bytes": 3742,
+      "sha256": "1dd73f81f39580e7967137e30c4cfb683801fc99164ab70eb6cf7e462e9aa552"
+    },
+    "scripts/s30_report.py": {
+      "bytes": 18921,
+      "sha256": "6258c3d68a52d0e9cb345d78b586b9a807ddefce4f4f2c681f1a8a5ad8c17967"
+    },
+    "scripts/s30_scoring.py": {
+      "bytes": 7323,
+      "sha256": "f4303bef8b5140002a61a1fdade308931998563f581f64a3c93893e609a77a29"
+    },
+    "scripts/s30_stage_a.py": {
+      "bytes": 3987,
+      "sha256": "7acbae21e661fb0c4f68fb78d8e66eb925632d40cf201a14429957209e7acd4b"
+    },
+    "scripts/s30_student.py": {
+      "bytes": 7118,
+      "sha256": "07042ad680198d855ab0c1f99c729f91bc35e31f95cc977e8a25778689b51da8"
+    },
+    "scripts/s30_teacher.py": {
+      "bytes": 9136,
+      "sha256": "01a6bfe28cec04ed310e33eb33a77fa2cd182cee813f71be32c17c9b346d8a19"
+    },
+    "scripts/s30_test.py": {
+      "bytes": 3996,
+      "sha256": "4ce471fcf13d898ccafa8046f6e2ff4d53b7ac75b56e7b6daac59cccd95603df"
+    }
+  },
+  "contents": "scripts/s30_*.py in working tree; exact per-stage copies under run/sources; upstream original files unchanged"
+}
