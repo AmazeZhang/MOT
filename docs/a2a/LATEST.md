@@ -1,7 +1,21 @@
 # Latest Experiment Handoff
 
+<!-- S33_DESIGN_HANDOFF -->
+## 当前任务 · S33（`DESIGN_READY_NOT_RUN` · 统一免训练快慢协同 `VG-FSCA` 双范式验证：Part A `B2_PAFPN_RT` 独立快慢 Pareto + Part B1 CVPR 2026 `FDTA` 70+ SOTA 锚点）
+
+- **状态声明**：研究端已于 2026-12-11 完成 S32 复核与路线 B 上游真实代码/权重实查（核验 `Spongebobbbbbbbb/FDTA` 具备完整 `.py` 源码与 HF `DanceTrack.pth` / `SportsMOT.pth`，且 `submit_and_evaluate.py` 推理零深度图依赖），并经用户确认采用 **A + B1 组合推进**，冻结 S33 协议与任务书（**尚未执行、尚未产生任何新指标**）。
+- **核心设计（零重训、零主环境修改、复用已落盘 `sam2.1_hiera_large.pt`）**：
+  - **Part A（100% 本地资产自洽 · 轻量 TBD 快慢 Pareto）**：以第 3 章 `B2_PAFPN_RT (S27 s73, 19.40 FPS)` 为快系统，在 `<= 15%` 冲突帧唤醒共享局部短窗口 `SAM 2.1 Large` 仲裁器，受控对比 `A0_B2_PAFPN_RT_FAST` / 黑盒 `A1_SMP_MARGIN_ONLY_CTRL` / 双门控 `A2_B2_VG_FSCA_SAM2L`（过门自动补齐 `5%/10%/15%` Pareto 曲线）。
+  - **Part B1（CVPR 2026 `71.7–74.4` SOTA 锚点 `FDTA` + 跨范式插件）**：先对 HF `DanceTrack.pth` 执行**强制零泄漏切分审计**（若检出 `val25 HOTA > 78.0` 即自动切换干净 `SportsMOT val45` 作为未见验证集，绝不泄漏主张）；再针对 `FDTA/models/runtime_tracker.py` 三大短板受控验证 `B0_FDTA_ORIG` / `B1_FDTA_HUNGARIAN_CTRL` / `B2_FDTA_VG_HYGIENE`（零 SAM2）/ `B3_FDTA_VG_FSCA_SAM2L`（共享局部 `SAM 2.1 Large`）。
+  - **硬件与预算**：永久排除物理 GPU `0/5`，仅用固定 UUID `{1,2,3,4,6,7}`；硬顶 `<= 10.0h / 45.0 GPUh / 30.0 GiB`；过门条件打包盲测 `test35` ZIP（绝不自动上传或 `commit/push`）。
+- **精确下一步**：待用户确认提交并推送 S33 任务书与协议后，交由服务器端按 `Stage A0 → E` 执行。
+
+[S33 任务书](S33_VG_FSCA_FAST_SLOW_AND_FDTA_SOTA_TASK.md) · [S33 冻结协议](../../manifests/protocols/s33_vg_fsca_fast_slow_and_fdta_sota_20261211.yaml)
+
+---
+
 <!-- S32_RUNTIME_HANDOFF -->
-## 当前任务 · S32（`PARTIAL_PART1_COMPLETED_PART2_BLOCKED` · 审计 `WARN`：Part 1 `PASS` 三基准收口 · Part 2 `BLOCKED_UNAVAILABLE_SAM2MOT_CODE`）
+## 前序阶段 · S32（`PARTIAL_PART1_COMPLETED_PART2_BLOCKED` · 审计 `WARN`：Part 1 `PASS` 三基准收口 · Part 2 `BLOCKED_UNAVAILABLE_SAM2MOT_CODE`）
 
 - **执行与资源**：总耗 **`0.266h / 1.028 GPUh / 1.731 GiB`**（`14` 次受保护 GPU 启动严格限于物理 GPU `1,2,3,4,6,7` UUID，物理 GPU `0/5` 与 `310`-包原 MOT 主环境零变更，S26–S31 零覆写，无自动 `commit/push` 或 CodaBench 上传）。
 - **Part 1（`MOT17-val-half` 7 段 FRCNN / `2,659` 帧 · 纯 `PolicyTracker STRICT_HIGH_EMIT` 全部 `14/14` 组完成官方 TrackEval）**：
