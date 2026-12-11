@@ -1,0 +1,82 @@
+{
+  "checkpoints": [
+    {
+      "target": "B1",
+      "seed": 13,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356353,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/B1/seed13/fit/pair_fit/B1_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "16feeabee37f11e38fe3064d14510419b62863db15e691aac7a44f9203df6d25",
+      "steps_sha256": "bde5107880b7a500641d0106afbbbc1f20de3601eb1dcb60fccc55fa4e9e954d",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    },
+    {
+      "target": "B1",
+      "seed": 37,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356353,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/B1/seed37/fit/pair_fit/B1_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "23cc1dfda1864584bd2ace0c08f71be5620e5843ac9c3d90d49d4b2358788735",
+      "steps_sha256": "e741c7179b62141abaf6fa49ad651a011dde399137f601c7c413362316653552",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    },
+    {
+      "target": "B1",
+      "seed": 73,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356353,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/B1/seed73/fit/pair_fit/B1_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "17d704a8555c06596b5d754ba1243369dcffa38109781e07a06a319820136087",
+      "steps_sha256": "ffda2feb8bed814bab7f94602352599ca866e1728b411a82d027df24cfe458b4",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    },
+    {
+      "target": "Y2",
+      "seed": 13,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356482,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/Y2/seed13/fit/pair_fit/B2_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "3857ea237b37109a40564a614b690bf86075188dd78e6a7302ff3fd067b76847",
+      "steps_sha256": "b253004a9b174ecccb4f78339d3e4169dc945d2e5ccc7504c07e31246171357e",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    },
+    {
+      "target": "Y2",
+      "seed": 37,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356482,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/Y2/seed37/fit/pair_fit/B2_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "54bcf01bfbd530ae46c0635fc86c09ed561924d83bce84fdea18a875627fb19b",
+      "steps_sha256": "068445ee1baf7f0953e182eb7ad87c3e3780e96b0ea01c564fc0751ceacf1f18",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    },
+    {
+      "target": "Y2",
+      "seed": 73,
+      "steps": 2178,
+      "samples": 6522,
+      "parameters": 356482,
+      "epochs": 6,
+      "checkpoint": "/media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/mot17_heads/indomain/Y2/seed73/fit/pair_fit/B2_PAFPN_RT/final.pt",
+      "checkpoint_sha256": "099933bab0b7d06993292f759e20996e6f7ce4599733da8f2d5be38ba15bc1a8",
+      "steps_sha256": "54edfd9cb89c08ff6ea21d4023478983fad8b50b5fb35a2a41846018761ffece",
+      "finite_all": true,
+      "selection_rule": "fixed epoch6 final; zero val-half choice"
+    }
+  ]
+}

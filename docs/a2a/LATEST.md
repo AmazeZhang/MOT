@@ -1,16 +1,18 @@
 # Latest Experiment Handoff
 
-## 当前待执行任务 · S32（`DESIGN_READY_NOT_RUN` · Part 1 `MOT17` 纯 `B1/B2` 三基准满贯收口 + Part 2 官方 `TripleJoy/SAM2MOT` 复现与 `B2_PAFPN_RT` 快慢协同冲刺 70+ SOTA）
+<!-- S32_RUNTIME_HANDOFF -->
+## 当前任务 · S32（`PARTIAL_PART1_COMPLETED_PART2_BLOCKED` · 审计 `WARN`：Part 1 `PASS` 三基准收口 · Part 2 `BLOCKED_UNAVAILABLE_SAM2MOT_CODE`）
 
-- **立项背景**：S31 已完成 `B2_PAFPN_RT` 的机理与运动前端封口（证实 `B2` 在 `Hybrid-OC` 底座下仍 `3/3` 胜 `B1 +1.573` 达 `60.271 @ 19.14 FPS`），并将 `MOT17` 零泄露半切分、`bytetrack_ablation.pth.tar`（`26cb8d28...`）与 14 份 `PAFPN` 特征全部落盘。经用户批准，立项 **S32（零检测器重训、原 MOT 主环境零改动）**：
-  1. **Part 1（独立优先 · ~20–30 分钟）**：直接复用 S31 已落盘 `MOT17` 资产，**严禁运行报错的 `Hybrid-OC`**，仅用稳健原版 `PolicyTracker (STRICT_HIGH_EMIT)` 完成 `B0_OCSORT / B0_KALMAN` + DanceTrack 标定迁移 + `MOT17-train-half` 3 种子域内（`B1_PAFPN_RT` vs `B2_PAFPN_RT`）全部 14 组官方 TrackEval 评分，补齐 **DanceTrack + SportsMOT + MOT17** 三基准满贯；
-  2. **Part 2（冲刺 `70+` SOTA 王牌章 · 免训练）**：在隔离 `/media/imc/data/mot-data/envs/sam2` 克隆官方 **AAAI 2026 `TripleJoy/SAM2MOT`**（首选 `sam2.1_hiera_large.pt`，回退 `sam2.1_hiera_small.pt`），先在 `dancetrack0004` 过冒烟门（`HOTA >= 62.0`, `VRAM <= 20 GiB`），再在冻结 S26 `train40 YOLOX-X` 检测上建立全 25 段 `val25` 权威锚点 **`SAM2MOT_OFFICIAL_YOLOX`**，并正面验证两项由第 3 章 `356K B2_PAFPN_RT` 驱动的免训练原创创新：
-     - **D1**：`SAM2MOT_PLUS_B2_REENTRY` vs `SAM2MOT_PLUS_B1_REENTRY` vs `SAM2MOT_OFFICIAL_YOLOX`（高可见性表观原型库修复长缺口 `2..60` 帧断片重连，冲刺超越官方 `SAM2MOT` 的 70+ SOTA）；
-     - **D2**：`FAST_SLOW_VIS_GATED_SAM2` vs 黑盒 `SMP_MARGIN_ONLY_CTRL`（显式可见性骤降 + 冲突边际双门控在 `<= 15%` 帧唤醒局部 `SAM 2.1` 仲裁，验证 HOTA–FPS Pareto 前沿）；
-     - 过门自动打包官方 DanceTrack `test35` CodaBench ZIP 至 `/media/imc/data/mot-data/submissions/s32`（绝不自动上传）。
-- **硬件与预算红线**：**永久排除物理 GPU 0 与 GPU 5**（仅用 `1,2,3,4,6,7` UUID 白名单）；总预算 `<= 10.0h / 45.0 GPUh / 30.0 GiB`；Stage A1 → E 自动推进并在 Stage E 导出审计报告包后停止（严禁自动 `commit/push` 或上传 CodaBench）。
-- **冻结入口**：[S32 任务书](S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md) · [S32 冻结协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)
+- **执行与资源**：总耗 **`0.266h / 1.028 GPUh / 1.731 GiB`**（`14` 次受保护 GPU 启动严格限于物理 GPU `1,2,3,4,6,7` UUID，物理 GPU `0/5` 与 `310`-包原 MOT 主环境零变更，S26–S31 零覆写，无自动 `commit/push` 或 CodaBench 上传）。
+- **Part 1（`MOT17-val-half` 7 段 FRCNN / `2,659` 帧 · 纯 `PolicyTracker STRICT_HIGH_EMIT` 全部 `14/14` 组完成官方 TrackEval）**：
+  - `B0_OCSORT_USEBYTE = 61.798 HOTA`（`AssA 64.815`, `IDSW 268`） | `B0_KALMAN_MATCHED = 61.688 HOTA`（`AssA 64.047`, `IDSW 301`）
+  - **域内 3 种子（干净 `bytetrack_ablation`）**：`B1_PAFPN_RT_INDOMAIN = 62.322 ± 0.065`（`AssA 65.194`, `IDF1 72.246`, `IDSW 243.7`）→ **`B2_PAFPN_RT_INDOMAIN = 62.713 ± 0.143 HOTA / 65.929 AssA / 72.740 IDF1 / 245.0 IDSW`**（**`3/3` 种子全胜 B1 `+0.391 HOTA` `[+0.438, +0.273, +0.464]`、`+0.735 AssA`、`+0.494 IDF1`**，`6/7` 序列胜出，动态拥挤段 `MOT17-11 +1.759 / MOT17-10 +1.482 / MOT17-05 +1.093`；`IDSW +1.3` 基本持平）。
+  - **校准迁移 3 种子（`402` 帧 `MOT17-train-half` 尾段标定）**：`B1_TRANSFER = 62.497 ± 0.331` → `B2_TRANSFER = 62.683 ± 0.559`（均值 **`+0.185 HOTA / +0.284 AssA`**，`2/3` 正 `[+0.671, -0.455, +0.340]`，含 S26 上游 MOT17 预训练披露）。
+  - **第 3 章三基准满贯收口**：`B2_PAFPN_RT_Y2` 在 **DanceTrack `val25`（`+2.544 HOTA / +3.587 AssA`）**、**SportsMOT `val45`（`+1.404 / +2.510`）**、**`MOT17-val-half`（`+0.391 / +0.735`）** 全面超越 `B1` 与 `B0`，且增益随遮挡/非线性运动复杂度呈清晰物理梯度。
+- **Part 2（`TripleJoy/SAM2MOT` 上游尚未发布源码 · `BLOCKED_UNAVAILABLE_SAM2MOT_CODE`）**：已克隆 `/media/imc/data/mot-data/third_party/SAM2MOT`（commit `7bdae12`）并下载官方 `898,083,611 B` `sam2.1_hiera_large.pt`（SHA-256 `2647878d...`），核查确认仓库仅含 `README/LICENSE/assets`（**`0` 个 Python 文件**，`README.md` 标注 `Incoming: We will release our code soon`）。遵循协议干净阻断，Stage A2 / C / D1 / D2 / D3 全部记为 `BLOCKED_NOT_RUN`，`test35` `NOT_TRIGGERED`。
+- **审阅与下一步**：[`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/EXPERIMENT_AUDIT.md) = **`WARN`**（Part 1 `PASS`/ACCEPTED、`1,008` 单元格零误差、`390` 工件哈希匹配；Part 2 `BLOCKED_NOT_RUN`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/CLAIMS_FROM_RESULTS.md) 确证第 3 章 `B2_PAFPN_RT_Y2` 可正式结题，Part 2 需研究端切换可行路径后立项 **S33**：① **选项 A（独立快慢协同 D2，免第三方跟踪器）**：直接基于已落盘 `sam2.1_hiera_large.pt + sam2` 环境对 `B2_PAFPN_RT` 做局部冲突窗 `FAST_SLOW_VIS_GATED_SAM2` vs `SMP_MARGIN_ONLY_CTRL`；② **选项 B**：采用真正已开源的 `70+` 跟踪器（如 `MOTIP` / `FDTA`）；或 ③ **选项 C**：在新协议下显式以 `CUSTOM_SAM2MOT_2504_04519` 自行复现并过 `dancetrack0004 >= 62.0` 门。
 
+[权威报告](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/README.md) · [实验审计](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/CLAIMS_FROM_RESULTS.md) · [三基准汇总](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/three_benchmark_summary.csv) · [任务书](S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md) · [冻结协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)
 ---
 
 ## 前序阶段 · S31（`STOPPED_PARTIAL / NO_PROMOTION` · **用户决定不补跑 MOT17 · 正式归档收口**）

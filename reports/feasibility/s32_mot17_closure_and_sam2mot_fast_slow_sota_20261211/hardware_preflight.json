@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-11T11:37:48.104527+08:00",
+  "boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe",
+  "allowed": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "forbidden": [
+    0,
+    5
+  ],
+  "states": {
+    "1": {
+      "index": 1,
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "pci": "0000:35:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    },
+    "2": {
+      "index": 2,
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "pci": "0000:36:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    },
+    "3": {
+      "index": 3,
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "pci": "0000:37:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    },
+    "4": {
+      "index": 4,
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "pci": "0000:9b:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    },
+    "6": {
+      "index": 6,
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "pci": "0000:9d:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    },
+    "7": {
+      "index": 7,
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "pci": "0000:9e:00.0",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_percent": 0,
+      "compute_apps": []
+    }
+  },
+  "observed_all": {
+    "0": {
+      "pci": "00000000:34:00.0",
+      "uuid": "GPU-9c5ae22b-c164-70a3-90e8-0c03cd5b1c40"
+    },
+    "1": {
+      "pci": "00000000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+    },
+    "2": {
+      "pci": "00000000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d"
+    },
+    "3": {
+      "pci": "00000000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b"
+    },
+    "4": {
+      "pci": "00000000:9B:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05"
+    },
+    "5": {
+      "pci": "00000000:9C:00.0",
+      "uuid": "GPU-b3f1c540-db26-201e-9276-d21c2f84301c"
+    },
+    "6": {
+      "pci": "00000000:9D:00.0",
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d"
+    },
+    "7": {
+      "pci": "00000000:9E:00.0",
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c"
+    }
+  },
+  "free_bytes": 3050686537728
+}

@@ -1,0 +1,186 @@
+{
+  "at": "2026-12-11T11:53:37.946811+08:00",
+  "status": "COMPLETED",
+  "scored_groups": 14,
+  "sequences": [
+    "MOT17-02-FRCNN",
+    "MOT17-04-FRCNN",
+    "MOT17-05-FRCNN",
+    "MOT17-09-FRCNN",
+    "MOT17-10-FRCNN",
+    "MOT17-11-FRCNN",
+    "MOT17-13-FRCNN"
+  ],
+  "frames": 2659,
+  "detector": {
+    "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+    "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+    "official_model": "ByteTrack_ablation",
+    "num_classes": 1,
+    "person_class": 0,
+    "authorized_resolution": {
+      "decision": "APPROVED_ABLATION",
+      "at": "2026-12-10T23:12:38.675654+08:00",
+      "protocol_version": 2,
+      "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+      "source": "explicit user async reply",
+      "primary": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+        "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+      },
+      "fallback": {
+        "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+        "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+        "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+      },
+      "forbidden": "bytetrack_x_mot17.pth.tar",
+      "track1_track2_unchanged": true,
+      "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+    }
+  },
+  "controls": {
+    "B0_OCSORT_USEBYTE": {
+      "HOTA": 61.7977499961853,
+      "DetA": 59.66229438781738,
+      "AssA": 64.81474041938782,
+      "IDF1": 71.73051010587102,
+      "MOTA": 63.05096036416121,
+      "IDSW": 268,
+      "FP": 7758,
+      "FN": 11942,
+      "Frag": 643
+    },
+    "B0_KALMAN_MATCHED": {
+      "HOTA": 61.68822646141052,
+      "DetA": 60.0532591342926,
+      "AssA": 64.0470802783966,
+      "IDF1": 71.93425407139912,
+      "MOTA": 65.57492320787536,
+      "IDSW": 301,
+      "FP": 4816,
+      "FN": 13487,
+      "Frag": 873
+    }
+  },
+  "comparisons": {
+    "transfer": {
+      "b1_hota": [
+        62.155961990356445,
+        62.519848346710205,
+        62.8160297870636
+      ],
+      "b2_hota": [
+        62.827396392822266,
+        62.06521391868591,
+        63.15557360649109
+      ],
+      "deltas": {
+        "HOTA": [
+          0.6714344024658203,
+          -0.454634428024292,
+          0.33954381942749023
+        ],
+        "AssA": [
+          1.2228429317474365,
+          -1.0673344135284424,
+          0.6964623928070068
+        ],
+        "DetA": [
+          0.16397833824157715,
+          0.04824399948120117,
+          0.011140108108520508
+        ],
+        "IDF1": [
+          1.2529629293857312,
+          -1.0373807718186185,
+          0.4595876604052478
+        ],
+        "MOTA": [
+          0.001850412642014021,
+          -0.009252063210098527,
+          -0.133229710225379
+        ],
+        "IDSW": [
+          -22,
+          18,
+          26
+        ]
+      },
+      "mean_deltas": {
+        "HOTA": 0.18544793128967285,
+        "AssA": 0.2839903036753337,
+        "DetA": 0.07445414861043294,
+        "IDF1": 0.2250566059907868,
+        "MOTA": -0.046877120264487836,
+        "IDSW": 7.333333333333333
+      },
+      "all3_hota_positive": false,
+      "mean_hota_positive": true,
+      "mean_assa_positive": true
+    },
+    "indomain": {
+      "b1_hota": [
+        62.39725947380066,
+        62.28289604187012,
+        62.28615045547485
+      ],
+      "b2_hota": [
+        62.835073471069336,
+        62.55542039871216,
+        62.7499520778656
+      ],
+      "deltas": {
+        "HOTA": [
+          0.43781399726867676,
+          0.272524356842041,
+          0.46380162239074707
+        ],
+        "AssA": [
+          0.8323609828948975,
+          0.490802526473999,
+          0.8827924728393555
+        ],
+        "DetA": [
+          0.06447434425354004,
+          0.040030479431152344,
+          0.061058998107910156
+        ],
+        "IDF1": [
+          0.6610054714995073,
+          0.35494436295341814,
+          0.4672471992951728
+        ],
+        "MOTA": [
+          -0.04070907812442215,
+          0.012952888494126569,
+          0.012952888494126569
+        ],
+        "IDSW": [
+          8,
+          6,
+          -10
+        ]
+      },
+      "mean_deltas": {
+        "HOTA": 0.39137999216715497,
+        "AssA": 0.735318660736084,
+        "DetA": 0.05518794059753418,
+        "IDF1": 0.4943990112493661,
+        "MOTA": -0.004934433712056337,
+        "IDSW": 1.3333333333333333
+      },
+      "all3_hota_positive": true,
+      "mean_hota_positive": true,
+      "mean_assa_positive": true
+    }
+  },
+  "gates": {
+    "b2_indomain_beats_b1_indomain_mean_positive": true,
+    "b2_transfer_beats_b1_transfer_mean_positive": true
+  },
+  "provenance_disclosures": {
+    "bytetrack_ablation": "MOT17-train-half + CrowdHuman (documentary model zoo provenance; zero MOT17-val-half frame overlap; bytetrack_x_mot17 forbidden)",
+    "transfer_calibration": "Calibrated on 402 MOT17 train-half last-15% frames (calibrated transfer, not zero-label)",
+    "dance_s27_source_weights": "Inherited S26 Dance YOLOX-X PAFPN lineage with historical upstream MOT17 pretraining; indomain lane uses clean ByteTrack ablation features only"
+  }
+}

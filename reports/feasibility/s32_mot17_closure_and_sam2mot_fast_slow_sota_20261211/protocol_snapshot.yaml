@@ -1,0 +1,228 @@
+protocol_id: s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211
+version: 1
+created_on: '2026-12-11'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211
+claim_level: THREE_BENCHMARK_MOT17_CLOSURE_PLUS_SAM2MOT_FAST_SLOW_SOTA_PUSH
+scheme: mot17_plain_pafpn_rt_closure_plus_sam2mot_b2_reentry_and_visibility_gated_fast_slow
+
+purpose: >
+  Execute a two-part Master's-thesis capstone study with ZERO detector retraining and ZERO
+  mutation of the base MOT environment:
+  (Part 1 — Clean MOT17-val-half Third-Benchmark Closure, ~20-30 min):
+      Directly reuse S31's already-acquired and SHA-verified MOT17 half-split (7 FRCNN sequences,
+      2,657 train-half / 2,659 val-half frames, zero overlap), official zero-leakage
+      bytetrack_ablation.pth.tar (SHA-256 26cb8d28...), and 14 pre-extracted PAFPN feature folders
+      to run ONLY the stable plain PolicyTracker (STRICT_HIGH_EMIT, NO Hybrid-OC) across
+      B0_OCSORT_USEBYTE, B0_KALMAN_MATCHED, DanceTrack->MOT17 calibrated transfer (S27 seeds
+      13/37/73), and MOT17-train-half->val-half 3-seed in-domain retraining (B1_PAFPN_RT vs
+      B2_PAFPN_RT), completing the DanceTrack + SportsMOT + MOT17 three-benchmark suite for
+      Chapter 3.
+  (Part 2 — 70+ SOTA Chapter: Official TripleJoy/SAM2MOT + B2_PAFPN_RT Fast-Slow Collaboration):
+      Leverage the isolated /media/imc/data/mot-data/envs/sam2 environment built in S30 to
+      reproduce official AAAI 2026 TripleJoy/SAM2MOT (sam2.1_hiera_large.pt, fallback
+      sam2.1_hiera_small.pt) on our EXACT frozen S26 train40 YOLOX-X 800x1440 detections
+      (zero GT, zero training) on DanceTrack val25, then evaluate two strictly controlled,
+      training-free innovations powered directly by our Chapter 3 356K B2_PAFPN_RT head:
+      (D1) SAM2MOT_PLUS_B2_REENTRY vs SAM2MOT_PLUS_B1_REENTRY vs SAM2MOT_OFFICIAL_YOLOX:
+           use B2_PAFPN_RT's occlusion-purified high-visibility appearance gallery to re-link
+           tracks returning after long occlusion gaps (2..60 frames) where SAM 2.1's short memory
+           bank spawns fragmented newborn IDs;
+      (D2) FAST_SLOW_VIS_GATED_SAM2 vs SMP_MARGIN_ONLY_CTRL vs B2_PAFPN_RT vs SAM2MOT_OFFICIAL:
+           use B2_PAFPN_RT explicit visibility-drop + assignment-margin dual gating to invoke
+           local SAM 2.1 mask arbitration on <= 15% of frames, testing whether explicit
+           occlusion-visibility gating dominates black-box margin-only Selective Mask Propagation
+           (SMP) on the HOTA-vs-FPS Pareto frontier.
+      Conditionally package verified DanceTrack test35 CodaBench ZIPs under
+      /media/imc/data/mot-data/submissions/s32 if Part 2 promotion gates pass (never auto-upload).
+
+predecessors:
+  s31_report: reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md
+  s31_run_dir: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210
+  s31_mot17_runtime_lock: reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_runtime_lock.json
+  s30_v2_report: reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_val25_b1_pafpn_3seed_mean_hota: 57.06353783607483
+  s27_val25_b2_pafpn_3seed_mean_hota: 59.60732698440552
+  s27_test35_codabench_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2mot_repo_url: https://github.com/TripleJoy/SAM2MOT
+  sam2mot_local_checkout: /media/imc/data/mot-data/third_party/SAM2MOT
+  sam2_weights_dir: /media/imc/data/mot-data/weights/sam2
+  sam2_primary_checkpoint:
+    name: sam2.1_hiera_large
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    filename: sam2.1_hiera_large.pt
+    official_url: https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt
+    hf_fallback_repo: facebook/sam2.1-hiera-large
+  sam2_fallback_checkpoint:
+    name: sam2.1_hiera_small
+    config: configs/sam2.1/sam2.1_hiera_s.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_small.pt
+  graceful_sam2mot_blocker_policy: >
+    Part 1 (MOT17 closure) is 100% independent of external downloads and MUST complete even if
+    Part 2 external network fails. For Part 2, if sam2.1_hiera_large.pt download is blocked, fall
+    back cleanly to already-verified sam2.1_hiera_small.pt and record exact model used. If
+    TripleJoy/SAM2MOT cannot be cloned, record BLOCKED_UNAVAILABLE_SAM2MOT_REPO cleanly after
+    completing Part 1.
+  mot17_reused_assets:
+    split_root: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split
+    detector_ckpt: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar
+    detector_sha256: 26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a
+    forbidden_mot17_detector: bytetrack_x_mot17.pth.tar
+    preextracted_features_root: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_features
+    train_frames: 2657
+    val_frames: 2659
+    calibration_tail_frames: 402
+  dancetrack_reused_assets:
+    s26_detector_and_pafpn_caches: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    s27_b1_b2_checkpoints: S27/S26 verified B1_PAFPN_RT and B2_PAFPN_RT (seeds 13, 37, 73; seed 73 primary for D1/D2, plus 3-seed check if fast)
+    test35_gt_read_forbidden: true
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_loss_or_gradient
+
+part1_mot17_closure_policy:
+  tracker_family: plain_PolicyTracker_STRICT_HIGH_EMIT_only_NO_HYBRID
+  seeds: [13, 37, 73]
+  epochs_indomain: 6
+  calibration_rule: strictly_last_15_percent_402_frames_of_MOT17_train_half_zero_val_half_tuning
+  arms:
+    shared_controls:
+      - B0_OCSORT_USEBYTE
+      - B0_KALMAN_MATCHED
+    calibrated_transfer_from_dancetrack:
+      - B1_PAFPN_RT_TRANSFER (S27 seeds 13, 37, 73)
+      - B2_PAFPN_RT_TRANSFER (S27 seeds 13, 37, 73)
+    indomain_mot17_train_half:
+      - B1_PAFPN_RT_INDOMAIN (seeds 13, 37, 73)
+      - B2_PAFPN_RT_INDOMAIN (seeds 13, 37, 73)
+  required_provenance_disclosures:
+    - bytetrack_ablation_is_MOT17_train_half_plus_CrowdHuman_zero_val_half_overlap
+    - transfer_arms_calibrated_on_402_MOT17_train_tail_frames_not_zero_label
+    - dance_s27_source_weights_inherited_S26_YOLOX_lineage_indomain_mot17_uses_clean_ablation_only
+
+part2_sam2mot_fast_slow_policy:
+  detector_input: exact frozen S26 train40 YOLOX-X 800x1440 detections (zero GT; conf threshold per official SAM2MOT DanceTrack recipe calibrated strictly on train40[::8] if needed)
+  stage_a2_single_video_gate:
+    sequence: dancetrack0004
+    physical_gpu: 1
+    min_hota: 62.0
+    max_vram_gib: 20.0
+    max_projected_6gpu_val25_hours: 2.5
+  anchor_arm:
+    name: SAM2MOT_OFFICIAL_YOLOX
+    description: Official TripleJoy/SAM2MOT Trajectory Manager + Cross-Object Interaction driven strictly by frozen S26 YOLOX-X detections on all 25 DanceTrack val25 sequences (zero GT, zero training) + GPU 1 batch=1 FPS & VRAM profile.
+  innovation_d1_reentry_gallery:
+    arms:
+      - SAM2MOT_PLUS_B1_REENTRY (unmasked S27 B1_PAFPN_RT s73 appearance gallery control)
+      - SAM2MOT_PLUS_B2_REENTRY (visibility-masked S27 B2_PAFPN_RT s73 occlusion-purified gallery)
+    mechanism: >
+      Maintain per-track EMA prototype from B2_PAFPN_RT (or B1_PAFPN_RT for control) using only
+      high-visibility reliable observations (B2 det_quality >= 0.70; B1 all reliable frames).
+      When SAM2MOT is about to spawn a newborn track ID for an unmatched high-confidence
+      detection while Lost tracks (gap in [2, 60] frames) exist in the gallery, compute cosine
+      similarity + loose spatial sanity bound (center_dist <= 0.35 * max(W, H)). If similarity
+      >= tau_reentry (selected strictly on the 5 DanceTrack train40[::8] calibration sequences
+      from grid {0.65, 0.72, 0.78, 0.84}, ZERO val25 tuning), re-associate to the lost track ID
+      instead of spawning a duplicate ID. Record exact re-entry triggers and re-link counts.
+  innovation_d2_visibility_gated_fast_slow:
+    arms:
+      - SMP_MARGIN_ONLY_CTRL (black-box Hungarian assignment margin trigger matching <= 15% SAM2 frame budget)
+      - FAST_SLOW_VIS_GATED_SAM2 (B2_PAFPN_RT explicit visibility-drop + assignment-margin dual trigger at matched <= 15% SAM2 frame budget)
+    mechanism: >
+      Run fast B2_PAFPN_RT (S27 s73, 19.40 FPS) as the default tracker on every frame. Monitor
+      per-frame conflict windows (contiguous window +-W frames around conflict trigger, W=8):
+      (a) SMP_MARGIN_ONLY_CTRL triggers when top-1 minus top-2 assignment margin < tau_m;
+      (b) FAST_SLOW_VIS_GATED_SAM2 triggers when overlapping targets exhibit explicit B2
+          visibility drop (min det_quality < tau_vis) AND assignment margin < tau_m_vis.
+      Thresholds (tau_m, tau_vis, tau_m_vis) are calibrated strictly on train40[::8] to keep
+      invoked SAM 2.1 frame fraction <= 15%. Inside each triggered window, initialize local
+      SAM 2.1 masks from pre-conflict unoccluded boxes of the conflicting tracks, propagate
+      across the window, and override B2's post-conflict ID permutation ONLY when SAM 2.1
+      mask-to-box overlap unambiguously contradicts B2 with confidence margin >= 0.20 (safe
+      fallback to B2 otherwise). Measure exact val25 HOTA/AssA/IDF1/IDSW, SAM2 invocation %,
+      and physical GPU 1 end-to-end FPS & peak VRAM.
+
+stages:
+  A1_part1_preflight_and_mot17:
+    description: Verify GPU 0/5 exclusion and S31 MOT17 SHA-256 locks; execute complete Part 1 MOT17-val-half (controls + 3-seed transfer + 3-seed in-domain, plain PolicyTracker only) and official TrackEval scoring.
+    auto_continue_on_pass: true
+  A2_sam2mot_setup_and_smoke:
+    description: Clone TripleJoy/SAM2MOT, download sam2.1_hiera_large.pt (fallback small), run 1-video dancetrack0004 GPU 1 smoke gate (HOTA >= 62.0, VRAM <= 20 GiB, 6-GPU val25 projection <= 2.5h).
+    auto_continue_on_pass: true
+  C_sam2mot_anchor_val25:
+    description: Run official SAM2MOT_OFFICIAL_YOLOX across all 25 DanceTrack val25 sequences (6 GPUs sharded), score official TrackEval, diagnose post-gap newborn fragmentations, and profile GPU 1 batch=1 FPS/VRAM.
+    auto_continue_on_pass: true
+  D_innovations_and_conditional_test35:
+    description: >
+      (D1) Calibrate tau_reentry strictly on train40[::8] and evaluate SAM2MOT_PLUS_B1_REENTRY vs
+      SAM2MOT_PLUS_B2_REENTRY on DanceTrack val25 (plus GPU 1 profile).
+      (D2) Calibrate triggers strictly on train40[::8] (<= 15% SAM2 frames) and evaluate
+      SMP_MARGIN_ONLY_CTRL vs FAST_SLOW_VIS_GATED_SAM2 on DanceTrack val25 (plus GPU 1 profile).
+      (D3) Conditionally package verified DanceTrack test35 CodaBench ZIPs under
+      /media/imc/data/mot-data/submissions/s32 if D1 or D2 passes promotion gates (never upload).
+    auto_continue_on_pass: true
+  E_report_and_audit:
+    description: Export complete S32 report bundle, run deterministic verification + fresh semantic audit (EXPERIMENT_AUDIT.md + CLAIMS_FROM_RESULTS.md), update governance docs, and stop.
+
+promotion_gates:
+  part1_mot17_third_benchmark:
+    b2_indomain_beats_b1_indomain_mean_positive: true
+    b2_transfer_beats_b1_transfer_mean_positive: true
+  part2_d1_sam2mot_b2_reentry:
+    val25_hota_min: 67.0
+    delta_hota_vs_official_sam2mot_min: 0.50
+    or_delta_assa_vs_official_sam2mot_min: 0.80
+    beats_b1_reentry_control: true
+  part2_d2_fast_slow_pareto:
+    delta_hota_vs_fast_b2_min: 2.00
+    beats_smp_margin_only_at_matched_or_lower_sam2_rate: true
+    sam2_invoked_frame_fraction_max: 0.15
+    gpu1_fps_min: 6.0
+  conditional_test35_packaging_trigger: >
+    Package verified DanceTrack test35 ZIPs (35 seqs / 38,551 frames, zero GT, 200-frame
+    dancetrack0003 prefix check) under /media/imc/data/mot-data/submissions/s32:
+    - If D1 passes: package SAM2MOT_OFFICIAL_YOLOX.zip and SAM2MOT_PLUS_B2_REENTRY.zip;
+    - If D2 passes: package FAST_SLOW_VIS_GATED_SAM2.zip.
+    Never upload automatically.
+
+resource_limits:
+  max_wall_clock_hours: 10.0
+  max_total_gpu_hours: 45.0
+  max_extra_data_disk_gib: 30.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - use_bytetrack_x_mot17_on_mot17_val_half
+    - run_hybrid_oc_on_mot17
+    - mutate_base_mot_python_environment
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25_or_mot17_val_half
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_git_commit_or_push

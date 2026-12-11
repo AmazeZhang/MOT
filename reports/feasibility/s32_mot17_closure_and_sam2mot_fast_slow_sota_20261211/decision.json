@@ -1,0 +1,376 @@
+{
+  "at": "2026-12-11T11:53:41.889979+08:00",
+  "status": "PARTIAL_PART1_COMPLETED_PART2_BLOCKED",
+  "part1_mot17": {
+    "at": "2026-12-11T11:53:37.946811+08:00",
+    "status": "COMPLETED",
+    "scored_groups": 14,
+    "sequences": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-05-FRCNN",
+      "MOT17-09-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-11-FRCNN",
+      "MOT17-13-FRCNN"
+    ],
+    "frames": 2659,
+    "detector": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+      "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+      "official_model": "ByteTrack_ablation",
+      "num_classes": 1,
+      "person_class": 0,
+      "authorized_resolution": {
+        "decision": "APPROVED_ABLATION",
+        "at": "2026-12-10T23:12:38.675654+08:00",
+        "protocol_version": 2,
+        "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+        "source": "explicit user async reply",
+        "primary": {
+          "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+          "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+        },
+        "fallback": {
+          "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+          "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+          "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+        },
+        "forbidden": "bytetrack_x_mot17.pth.tar",
+        "track1_track2_unchanged": true,
+        "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+      }
+    },
+    "controls": {
+      "B0_OCSORT_USEBYTE": {
+        "HOTA": 61.7977499961853,
+        "DetA": 59.66229438781738,
+        "AssA": 64.81474041938782,
+        "IDF1": 71.73051010587102,
+        "MOTA": 63.05096036416121,
+        "IDSW": 268,
+        "FP": 7758,
+        "FN": 11942,
+        "Frag": 643
+      },
+      "B0_KALMAN_MATCHED": {
+        "HOTA": 61.68822646141052,
+        "DetA": 60.0532591342926,
+        "AssA": 64.0470802783966,
+        "IDF1": 71.93425407139912,
+        "MOTA": 65.57492320787536,
+        "IDSW": 301,
+        "FP": 4816,
+        "FN": 13487,
+        "Frag": 873
+      }
+    },
+    "comparisons": {
+      "transfer": {
+        "b1_hota": [
+          62.155961990356445,
+          62.519848346710205,
+          62.8160297870636
+        ],
+        "b2_hota": [
+          62.827396392822266,
+          62.06521391868591,
+          63.15557360649109
+        ],
+        "deltas": {
+          "HOTA": [
+            0.6714344024658203,
+            -0.454634428024292,
+            0.33954381942749023
+          ],
+          "AssA": [
+            1.2228429317474365,
+            -1.0673344135284424,
+            0.6964623928070068
+          ],
+          "DetA": [
+            0.16397833824157715,
+            0.04824399948120117,
+            0.011140108108520508
+          ],
+          "IDF1": [
+            1.2529629293857312,
+            -1.0373807718186185,
+            0.4595876604052478
+          ],
+          "MOTA": [
+            0.001850412642014021,
+            -0.009252063210098527,
+            -0.133229710225379
+          ],
+          "IDSW": [
+            -22,
+            18,
+            26
+          ]
+        },
+        "mean_deltas": {
+          "HOTA": 0.18544793128967285,
+          "AssA": 0.2839903036753337,
+          "DetA": 0.07445414861043294,
+          "IDF1": 0.2250566059907868,
+          "MOTA": -0.046877120264487836,
+          "IDSW": 7.333333333333333
+        },
+        "all3_hota_positive": false,
+        "mean_hota_positive": true,
+        "mean_assa_positive": true
+      },
+      "indomain": {
+        "b1_hota": [
+          62.39725947380066,
+          62.28289604187012,
+          62.28615045547485
+        ],
+        "b2_hota": [
+          62.835073471069336,
+          62.55542039871216,
+          62.7499520778656
+        ],
+        "deltas": {
+          "HOTA": [
+            0.43781399726867676,
+            0.272524356842041,
+            0.46380162239074707
+          ],
+          "AssA": [
+            0.8323609828948975,
+            0.490802526473999,
+            0.8827924728393555
+          ],
+          "DetA": [
+            0.06447434425354004,
+            0.040030479431152344,
+            0.061058998107910156
+          ],
+          "IDF1": [
+            0.6610054714995073,
+            0.35494436295341814,
+            0.4672471992951728
+          ],
+          "MOTA": [
+            -0.04070907812442215,
+            0.012952888494126569,
+            0.012952888494126569
+          ],
+          "IDSW": [
+            8,
+            6,
+            -10
+          ]
+        },
+        "mean_deltas": {
+          "HOTA": 0.39137999216715497,
+          "AssA": 0.735318660736084,
+          "DetA": 0.05518794059753418,
+          "IDF1": 0.4943990112493661,
+          "MOTA": -0.004934433712056337,
+          "IDSW": 1.3333333333333333
+        },
+        "all3_hota_positive": true,
+        "mean_hota_positive": true,
+        "mean_assa_positive": true
+      }
+    },
+    "gates": {
+      "b2_indomain_beats_b1_indomain_mean_positive": true,
+      "b2_transfer_beats_b1_transfer_mean_positive": true
+    },
+    "provenance_disclosures": {
+      "bytetrack_ablation": "MOT17-train-half + CrowdHuman (documentary model zoo provenance; zero MOT17-val-half frame overlap; bytetrack_x_mot17 forbidden)",
+      "transfer_calibration": "Calibrated on 402 MOT17 train-half last-15% frames (calibrated transfer, not zero-label)",
+      "dance_s27_source_weights": "Inherited S26 Dance YOLOX-X PAFPN lineage with historical upstream MOT17 pretraining; indomain lane uses clean ByteTrack ablation features only"
+    }
+  },
+  "part2_blocker": {
+    "at": "2026-12-11T11:53:41.367907+08:00",
+    "status": "BLOCKED_UNAVAILABLE_SAM2MOT_CODE",
+    "blocker_reason": "Official TripleJoy/SAM2MOT repository cloned at commit HEAD contains zero tracking Python modules (README.md states code will be released soon); cannot run authentic SAM2MOT_OFFICIAL_YOLOX without fabricating an unauthorized custom implementation.",
+    "repo_url": "https://github.com/TripleJoy/SAM2MOT",
+    "local_checkout": "/media/imc/data/mot-data/third_party/SAM2MOT",
+    "repo_cloned": true,
+    "commit": "7bdae12c1ba27f5cb2d2ea069dda2d53a2d0247f",
+    "upstream_files": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "assets/demo-image.png",
+      "assets/framework.png"
+    ],
+    "python_files": [],
+    "readme_incoming_notices": [
+      {
+        "line": 23,
+        "text": "- [ ] **Incoming**: We will release our code soon. Stay tuned."
+      },
+      {
+        "line": 24,
+        "text": "- [ ] **Incoming**: We will publish an updated version of our paper on arxiv."
+      }
+    ],
+    "sam2_env": "2.5.1+cu121 /media/imc/data/mot-data/third_party/sam2/sam2/__init__.py",
+    "sam2_hiera_large": {
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+      "ready": true,
+      "bytes": 898083611,
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+    },
+    "sam2_hiera_small": {
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_small.pt",
+      "ready": true,
+      "sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38"
+    },
+    "stages_blocked": [
+      "A2_sam2mot_setup_and_smoke",
+      "C_sam2mot_anchor_val25",
+      "D_innovations_and_conditional_test35"
+    ],
+    "part1_status": "COMPLETED"
+  },
+  "test35_packaging_trigger": false,
+  "guards": [
+    {
+      "name": "s32_a1_indomain_B1_s13_v1",
+      "physical": [
+        1
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 379.53156089782715,
+      "gpu_seconds": 379.53156089782715
+    },
+    {
+      "name": "s32_a1_indomain_B1_s37_v1",
+      "physical": [
+        2
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 379.53107213974,
+      "gpu_seconds": 379.53107213974
+    },
+    {
+      "name": "s32_a1_indomain_B1_s73_v1",
+      "physical": [
+        3
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 379.4952201843262,
+      "gpu_seconds": 379.4952201843262
+    },
+    {
+      "name": "s32_a1_indomain_Y2_s13_v1",
+      "physical": [
+        4
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 425.00594091415405,
+      "gpu_seconds": 425.00594091415405
+    },
+    {
+      "name": "s32_a1_indomain_Y2_s37_v1",
+      "physical": [
+        6
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 434.08274102211,
+      "gpu_seconds": 434.08274102211
+    },
+    {
+      "name": "s32_a1_indomain_Y2_s73_v1",
+      "physical": [
+        7
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 418.9957814216614,
+      "gpu_seconds": 418.9957814216614
+    },
+    {
+      "name": "s32_a1_mot17_controls_v1",
+      "physical": [
+        1
+      ],
+      "status": "FAILED",
+      "elapsed_seconds": 15.134179592132568,
+      "gpu_seconds": 15.134179592132568
+    },
+    {
+      "name": "s32_a1_mot17_controls_v2",
+      "physical": [
+        1
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 36.55508613586426,
+      "gpu_seconds": 36.55508613586426
+    },
+    {
+      "name": "s32_a1_transfer_B1_s13_v1",
+      "physical": [
+        1
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 203.2874526977539,
+      "gpu_seconds": 203.2874526977539
+    },
+    {
+      "name": "s32_a1_transfer_B1_s37_v1",
+      "physical": [
+        2
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 203.28707313537598,
+      "gpu_seconds": 203.28707313537598
+    },
+    {
+      "name": "s32_a1_transfer_B1_s73_v1",
+      "physical": [
+        3
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 203.22348260879517,
+      "gpu_seconds": 203.22348260879517
+    },
+    {
+      "name": "s32_a1_transfer_Y2_s13_v1",
+      "physical": [
+        4
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 206.16745924949646,
+      "gpu_seconds": 206.16745924949646
+    },
+    {
+      "name": "s32_a1_transfer_Y2_s37_v1",
+      "physical": [
+        6
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 208.45901226997375,
+      "gpu_seconds": 208.45901226997375
+    },
+    {
+      "name": "s32_a1_transfer_Y2_s73_v1",
+      "physical": [
+        7
+      ],
+      "status": "COMPLETED",
+      "elapsed_seconds": 206.28565526008606,
+      "gpu_seconds": 206.28565526008606
+    }
+  ],
+  "gpu_safety": {
+    "gpu0_or_5_touched": false,
+    "allowed_physical": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ]
+  },
+  "next": "Research review & fresh read-only reviews; pivot Part 2 away from unreleased TripleJoy/SAM2MOT repo."
+}

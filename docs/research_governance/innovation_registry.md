@@ -1,7 +1,8 @@
-## 2026-12-11 · 立项 S32（Part 1 `MOT17` 纯 `B1/B2` 收口 + Part 2 官方 `TripleJoy/SAM2MOT` 复现与 `B2_PAFPN_RT` 快慢协同冲刺 70+ SOTA，`DESIGN_READY_NOT_RUN`）
+## 2026-12-11 · S32 执行收口（`PARTIAL_PART1_COMPLETED_PART2_BLOCKED` · Part 1 `MOT17` 三基准满贯达成 · Part 2 `TripleJoy/SAM2MOT` 上游无源码阻断）
 
-- 见 **[S32 任务书](../a2a/S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md)** 与 **[S32 冻结协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
-- 零检测器重训、原 MOT 主环境零改动：① Part 1 直接复用 S31 已落盘的 `MOT17` 半切分、`bytetrack_ablation.pth.tar` 与 14 份 `PAFPN` 特征，仅跑稳健原版 `PolicyTracker`（禁用 `Hybrid-OC`）补齐 `MOT17-val-half` 第三基准；② Part 2 克隆官方 AAAI 2026 `TripleJoy/SAM2MOT` 在同冻结 S26 `YOLOX-X` 检测上建立 `val25` 高分锚点，并受控检验 **D1（`SAM2MOT_PLUS_B2_REENTRY` vs `B1_REENTRY` 长缺口表观重连冲 70+ SOTA）** 与 **D2（`FAST_SLOW_VIS_GATED_SAM2` vs 黑盒 `SMP_MARGIN_ONLY_CTRL` `<=15%` 帧可见性门控快慢协同前沿）**，过门条件打包 `test35` ZIP（绝不自动上传）。
+- [权威报告](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/README.md) · [实验审计](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/CLAIMS_FROM_RESULTS.md) · [三基准汇总](../../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/three_benchmark_summary.csv) · [任务书](../a2a/S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md) · [协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)。
+- **Part 1 `MOT17-val-half`（`PASS / ACCEPTED`，`0.266h / 1.028 GPUh / 1.731 GiB`）**：纯 `PolicyTracker` 完成 `14/14` 组，干净 `bytetrack_ablation` 域内 3 种子 `B2_PAFPN_RT` 达 `62.713 ± 0.143`（胜 `B1 62.322` **`+0.391 HOTA / +0.735 AssA`，`3/3` 正**，胜 `B0_OCSORT 61.798`）；迁移组 `62.683` 胜 `B1 62.497`（`+0.185`）。与 DanceTrack（`+2.544`）、SportsMOT（`+1.404`）共同完成第 3 章三基准满贯，且明确仅适用于 `B2_PAFPN_RT_Y2`（与已拒的 S30/S31 变体严格隔离）。
+- **Part 2（`BLOCKED_UNAVAILABLE_SAM2MOT_CODE`）**：已拉取 `TripleJoy/SAM2MOT@7bdae12` 与 `sam2.1_hiera_large.pt`，核实上游含 `0` `.py` 文件（仅 `README/LICENSE/assets`），全部 5 组条件明确标 `BLOCKED_NOT_RUN`、`test35` `NOT_TRIGGERED`；待研究端择路另立 S33。
 
 ## 2026-12-11 · S31部分执行归档收口（`STOPPED_PARTIAL / NO_PROMOTION`，用户决定不补跑 MOT17）
 

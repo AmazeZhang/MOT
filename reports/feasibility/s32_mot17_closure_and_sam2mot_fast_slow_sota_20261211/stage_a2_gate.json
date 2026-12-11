@@ -1,0 +1,50 @@
+{
+  "status": "BLOCKED_UNAVAILABLE_SAM2MOT_CODE",
+  "at": "2026-12-11T11:53:41.368384+08:00",
+  "pass_gate": false,
+  "blocker": {
+    "at": "2026-12-11T11:53:41.367907+08:00",
+    "status": "BLOCKED_UNAVAILABLE_SAM2MOT_CODE",
+    "blocker_reason": "Official TripleJoy/SAM2MOT repository cloned at commit HEAD contains zero tracking Python modules (README.md states code will be released soon); cannot run authentic SAM2MOT_OFFICIAL_YOLOX without fabricating an unauthorized custom implementation.",
+    "repo_url": "https://github.com/TripleJoy/SAM2MOT",
+    "local_checkout": "/media/imc/data/mot-data/third_party/SAM2MOT",
+    "repo_cloned": true,
+    "commit": "7bdae12c1ba27f5cb2d2ea069dda2d53a2d0247f",
+    "upstream_files": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "assets/demo-image.png",
+      "assets/framework.png"
+    ],
+    "python_files": [],
+    "readme_incoming_notices": [
+      {
+        "line": 23,
+        "text": "- [ ] **Incoming**: We will release our code soon. Stay tuned."
+      },
+      {
+        "line": 24,
+        "text": "- [ ] **Incoming**: We will publish an updated version of our paper on arxiv."
+      }
+    ],
+    "sam2_env": "2.5.1+cu121 /media/imc/data/mot-data/third_party/sam2/sam2/__init__.py",
+    "sam2_hiera_large": {
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+      "ready": true,
+      "bytes": 898083611,
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+    },
+    "sam2_hiera_small": {
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_small.pt",
+      "ready": true,
+      "sha256": "6d1aa6f30de5c92224f8172114de081d104bbd23dd9dc5c58996f0cad5dc4d38"
+    },
+    "stages_blocked": [
+      "A2_sam2mot_setup_and_smoke",
+      "C_sam2mot_anchor_val25",
+      "D_innovations_and_conditional_test35"
+    ],
+    "part1_status": "COMPLETED"
+  }
+}

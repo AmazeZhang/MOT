@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-11T11:53:41.886372+08:00",
+  "git_head": "b06707c5e6207f23ad562f817b6009f3de4868ca",
+  "s32_sources": {
+    "scripts/s32_common.py": "6521a1c2f9a2d9d26e757a83767ba2a2859333faa7e8ff43472c971c1a158a14",
+    "scripts/s32_mot17.py": "bf5905780ce1307289e9400f90237a3c13cfc9cc5d687030c8645bc9c04cc913",
+    "scripts/s32_mot17_worker.py": "42293b44edfd436631e5021b36b704f1335b73082eacb7c512c8798e7a2311a3",
+    "scripts/s32_pipeline.py": "6540fe17bacc110eafc10c01169917c44856b247f70cb4af0cdf41d7392b77fe",
+    "scripts/s32_preflight.py": "7b6308ee45a11eea3aea3324840bcea31e0c887d7bc43eaec61af02153c45bd9",
+    "scripts/s32_report.py": "7098daf4e3322fc0fc462673210278efcc2480e914eb3fd28ad156cb36fdc65e",
+    "scripts/s32_sam2mot.py": "6e901f313bd96bda9448c2c61902332ace660b8cca58db9f355f4df1ab68aae0"
+  },
+  "locks": [
+    {
+      "at": "2026-12-11T11:37:54.686384+08:00",
+      "code_commit": "b06707c5e6207f23ad562f817b6009f3de4868ca",
+      "protocol_sha256": "69c76cb0b5452efca8ddd7f0804a78139dc9800d7bb3b5991ac353e35a2763ac",
+      "sources": {
+        "scripts/s32_common.py": "6521a1c2f9a2d9d26e757a83767ba2a2859333faa7e8ff43472c971c1a158a14",
+        "scripts/s32_mot17.py": "04c24a5f49ecec5f53ee1abd784517c06ed488f9aae615c27210a092e97b7b34",
+        "scripts/s32_mot17_worker.py": "c892e5799b8f9a6d72075a048d30dae3d4f640df69b71c8aba7dffab2f1c8fb6",
+        "scripts/s32_pipeline.py": "923c22427c6c9de8ad62c1cad97d2c6c526397f3794ff08868171a8186fc1419",
+        "scripts/s32_preflight.py": "7b6308ee45a11eea3aea3324840bcea31e0c887d7bc43eaec61af02153c45bd9",
+        "scripts/s32_report.py": "4daec7f514acc525abcbe59a36fc7dcd5cc353f8735cdc56ba4a825cbef01d03",
+        "scripts/s32_sam2mot.py": "6e901f313bd96bda9448c2c61902332ace660b8cca58db9f355f4df1ab68aae0"
+      },
+      "choices": {
+        "tracker": "PolicyTracker_STRICT_HIGH_EMIT",
+        "hybrid_oc": false,
+        "lanes": [
+          "transfer",
+          "indomain"
+        ],
+        "controls": [
+          "B0_OCSORT_USEBYTE",
+          "B0_KALMAN_MATCHED"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T11:38:38.191911+08:00",
+      "code_commit": "b06707c5e6207f23ad562f817b6009f3de4868ca",
+      "protocol_sha256": "69c76cb0b5452efca8ddd7f0804a78139dc9800d7bb3b5991ac353e35a2763ac",
+      "sources": {
+        "scripts/s32_common.py": "6521a1c2f9a2d9d26e757a83767ba2a2859333faa7e8ff43472c971c1a158a14",
+        "scripts/s32_mot17.py": "bf5905780ce1307289e9400f90237a3c13cfc9cc5d687030c8645bc9c04cc913",
+        "scripts/s32_mot17_worker.py": "42293b44edfd436631e5021b36b704f1335b73082eacb7c512c8798e7a2311a3",
+        "scripts/s32_pipeline.py": "6540fe17bacc110eafc10c01169917c44856b247f70cb4af0cdf41d7392b77fe",
+        "scripts/s32_preflight.py": "7b6308ee45a11eea3aea3324840bcea31e0c887d7bc43eaec61af02153c45bd9",
+        "scripts/s32_report.py": "7098daf4e3322fc0fc462673210278efcc2480e914eb3fd28ad156cb36fdc65e",
+        "scripts/s32_sam2mot.py": "6e901f313bd96bda9448c2c61902332ace660b8cca58db9f355f4df1ab68aae0"
+      },
+      "choices": {
+        "tracker": "PolicyTracker_STRICT_HIGH_EMIT",
+        "hybrid_oc": false,
+        "lanes": [
+          "transfer",
+          "indomain"
+        ],
+        "controls": [
+          "B0_OCSORT_USEBYTE",
+          "B0_KALMAN_MATCHED"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T11:37:52.971744+08:00",
+      "code_commit": "b06707c5e6207f23ad562f817b6009f3de4868ca",
+      "protocol_sha256": "69c76cb0b5452efca8ddd7f0804a78139dc9800d7bb3b5991ac353e35a2763ac",
+      "sources": {
+        "scripts/s32_common.py": "6521a1c2f9a2d9d26e757a83767ba2a2859333faa7e8ff43472c971c1a158a14",
+        "scripts/s32_mot17.py": "04c24a5f49ecec5f53ee1abd784517c06ed488f9aae615c27210a092e97b7b34",
+        "scripts/s32_mot17_worker.py": "c892e5799b8f9a6d72075a048d30dae3d4f640df69b71c8aba7dffab2f1c8fb6",
+        "scripts/s32_pipeline.py": "923c22427c6c9de8ad62c1cad97d2c6c526397f3794ff08868171a8186fc1419",
+        "scripts/s32_preflight.py": "7b6308ee45a11eea3aea3324840bcea31e0c887d7bc43eaec61af02153c45bd9",
+        "scripts/s32_report.py": "4daec7f514acc525abcbe59a36fc7dcd5cc353f8735cdc56ba4a825cbef01d03",
+        "scripts/s32_sam2mot.py": "6e901f313bd96bda9448c2c61902332ace660b8cca58db9f355f4df1ab68aae0"
+      },
+      "choices": {
+        "mot17_split_frames": [
+          2657,
+          2659
+        ],
+        "base_env_count": 310
+      }
+    },
+    {
+      "at": "2026-12-11T11:53:41.370291+08:00",
+      "code_commit": "b06707c5e6207f23ad562f817b6009f3de4868ca",
+      "protocol_sha256": "69c76cb0b5452efca8ddd7f0804a78139dc9800d7bb3b5991ac353e35a2763ac",
+      "sources": {
+        "scripts/s32_common.py": "6521a1c2f9a2d9d26e757a83767ba2a2859333faa7e8ff43472c971c1a158a14",
+        "scripts/s32_mot17.py": "bf5905780ce1307289e9400f90237a3c13cfc9cc5d687030c8645bc9c04cc913",
+        "scripts/s32_mot17_worker.py": "42293b44edfd436631e5021b36b704f1335b73082eacb7c512c8798e7a2311a3",
+        "scripts/s32_pipeline.py": "6540fe17bacc110eafc10c01169917c44856b247f70cb4af0cdf41d7392b77fe",
+        "scripts/s32_preflight.py": "7b6308ee45a11eea3aea3324840bcea31e0c887d7bc43eaec61af02153c45bd9",
+        "scripts/s32_report.py": "7098daf4e3322fc0fc462673210278efcc2480e914eb3fd28ad156cb36fdc65e",
+        "scripts/s32_sam2mot.py": "6e901f313bd96bda9448c2c61902332ace660b8cca58db9f355f4df1ab68aae0"
+      },
+      "choices": {
+        "status": "BLOCKED_UNAVAILABLE_SAM2MOT_CODE",
+        "commit": "7bdae12c1ba27f5cb2d2ea069dda2d53a2d0247f",
+        "py_files": 0
+      }
+    }
+  ]
+}

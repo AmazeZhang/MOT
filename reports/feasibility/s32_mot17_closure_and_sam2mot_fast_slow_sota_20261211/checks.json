@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "name": "gpu0_gpu5_excluded_all_attempts",
+      "status": "PASS",
+      "evidence": "14 guarded launches in RUN/guards"
+    },
+    {
+      "name": "base_mot_env_unchanged",
+      "status": "PASS",
+      "evidence": "310 packages identical before/after"
+    },
+    {
+      "name": "mot17_assets_and_forbidden_detector_gate",
+      "status": "PASS",
+      "evidence": "preflight.json; bytetrack_ablation verified; bytetrack_x_mot17 excluded; Hybrid-OC excluded"
+    },
+    {
+      "name": "part1_mot17_14_groups_scored",
+      "status": "PASS",
+      "evidence": "official/mot17/bundle.json; part1_decision.json"
+    },
+    {
+      "name": "part2_sam2mot_upstream_blocker",
+      "status": "BLOCKED_NOT_RUN",
+      "evidence": "part2_sam2mot_blocker.json; 0 python files in TripleJoy/SAM2MOT 7bdae12"
+    },
+    {
+      "name": "report_metric_export_verification",
+      "status": "PASS",
+      "evidence": "report_verification.json"
+    },
+    {
+      "name": "fresh_semantic_reviews",
+      "status": "PASS",
+      "evidence": "EXPERIMENT_AUDIT.md (WARN: Part 1 PASS/ACCEPTED, Part 2 BLOCKED_UNAVAILABLE_SAM2MOT_CODE); CLAIMS_FROM_RESULTS.md (Part 1 SUPPORTED_WITH_BOUNDED_SCOPE, Part 2 BLOCKED_NOT_RUN)"
+    },
+    {
+      "name": "independent_experiment_reproduction",
+      "status": "NOT_RUN",
+      "evidence": "Not authorized or performed"
+    }
+  ]
+}
