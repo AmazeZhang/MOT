@@ -1,0 +1,4984 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s31_hybrid_motion_occ_mechanism_and_mot17_20261210",
+  "status": "PARTIAL",
+  "stage": "E_REPORT_ONLY",
+  "created_at": "2026-12-11T02:38:03.511604+08:00",
+  "decision": "NO_PROMOTION_STOP_S31_PARTIAL",
+  "decision_reason": "Tracks1/2 completed but primary gates failed; MOT17 stopped on nonfinite Hybrid Kalman prediction before official scoring.",
+  "protocol": {
+    "path": "manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml",
+    "sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+    "original_snapshot": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/protocol_runtime.yaml",
+    "frozen_at": "2026-12-10T22:46:47.536539+08:00"
+  },
+  "code": {
+    "commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record.json",
+    "evaluator": "pinned official TrackEval via run_s15_motip.evaluate_trackers"
+  },
+  "inputs": {
+    "dataset": "DanceTrack train40/val25, SportsMOT train45/val45; optional MOT17 FRCNN7 halves",
+    "gt_usage": "train loss/pseudo-label projection and train-tail calibration; official evaluation after GT-free tracking only"
+  },
+  "scopes": [
+    {
+      "scope_id": "dance_val",
+      "dataset_split": "DanceTrack val25",
+      "sequences": [
+        "dancetrack0004",
+        "dancetrack0005",
+        "dancetrack0007",
+        "dancetrack0010",
+        "dancetrack0014",
+        "dancetrack0018",
+        "dancetrack0019",
+        "dancetrack0025",
+        "dancetrack0026",
+        "dancetrack0030",
+        "dancetrack0034",
+        "dancetrack0035",
+        "dancetrack0041",
+        "dancetrack0043",
+        "dancetrack0047",
+        "dancetrack0058",
+        "dancetrack0063",
+        "dancetrack0065",
+        "dancetrack0073",
+        "dancetrack0077",
+        "dancetrack0079",
+        "dancetrack0081",
+        "dancetrack0090",
+        "dancetrack0094",
+        "dancetrack0097"
+      ],
+      "frame_ranges": {
+        "dancetrack0004": [
+          1,
+          1203
+        ],
+        "dancetrack0005": [
+          1,
+          1203
+        ],
+        "dancetrack0007": [
+          1,
+          1203
+        ],
+        "dancetrack0010": [
+          1,
+          1203
+        ],
+        "dancetrack0014": [
+          1,
+          1203
+        ],
+        "dancetrack0018": [
+          1,
+          503
+        ],
+        "dancetrack0019": [
+          1,
+          2402
+        ],
+        "dancetrack0025": [
+          1,
+          803
+        ],
+        "dancetrack0026": [
+          1,
+          302
+        ],
+        "dancetrack0030": [
+          1,
+          1263
+        ],
+        "dancetrack0034": [
+          1,
+          923
+        ],
+        "dancetrack0035": [
+          1,
+          703
+        ],
+        "dancetrack0041": [
+          1,
+          1003
+        ],
+        "dancetrack0043": [
+          1,
+          183
+        ],
+        "dancetrack0047": [
+          1,
+          1203
+        ],
+        "dancetrack0058": [
+          1,
+          1601
+        ],
+        "dancetrack0063": [
+          1,
+          1000
+        ],
+        "dancetrack0065": [
+          1,
+          702
+        ],
+        "dancetrack0073": [
+          1,
+          703
+        ],
+        "dancetrack0077": [
+          1,
+          1203
+        ],
+        "dancetrack0079": [
+          1,
+          1202
+        ],
+        "dancetrack0081": [
+          1,
+          984
+        ],
+        "dancetrack0090": [
+          1,
+          1004
+        ],
+        "dancetrack0094": [
+          1,
+          603
+        ],
+        "dancetrack0097": [
+          1,
+          1203
+        ]
+      },
+      "num_frames": 25508,
+      "purpose": "official local tracking comparison",
+      "previous_use": "Previously exposed validation scope; no S31 validation tuning authorized. Historical baseline scores reused.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "mot17_val_half_indomain",
+      "dataset_split": "MOT17 val-half FRCNN7",
+      "sequences": [
+        "MOT17-02-FRCNN",
+        "MOT17-04-FRCNN",
+        "MOT17-05-FRCNN",
+        "MOT17-09-FRCNN",
+        "MOT17-10-FRCNN",
+        "MOT17-11-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "frame_ranges": {
+        "MOT17-02-FRCNN": [
+          1,
+          300
+        ],
+        "MOT17-04-FRCNN": [
+          1,
+          525
+        ],
+        "MOT17-05-FRCNN": [
+          1,
+          419
+        ],
+        "MOT17-09-FRCNN": [
+          1,
+          263
+        ],
+        "MOT17-10-FRCNN": [
+          1,
+          327
+        ],
+        "MOT17-11-FRCNN": [
+          1,
+          450
+        ],
+        "MOT17-13-FRCNN": [
+          1,
+          375
+        ]
+      },
+      "num_frames": 2659,
+      "purpose": "planned unscored comparison",
+      "previous_use": "No S31 official score inspected; source train sequences historically exposed through inherited upstream feature lineage.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "mot17_val_half_shared_control",
+      "dataset_split": "MOT17 val-half FRCNN7",
+      "sequences": [
+        "MOT17-02-FRCNN",
+        "MOT17-04-FRCNN",
+        "MOT17-05-FRCNN",
+        "MOT17-09-FRCNN",
+        "MOT17-10-FRCNN",
+        "MOT17-11-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "frame_ranges": {
+        "MOT17-02-FRCNN": [
+          1,
+          300
+        ],
+        "MOT17-04-FRCNN": [
+          1,
+          525
+        ],
+        "MOT17-05-FRCNN": [
+          1,
+          419
+        ],
+        "MOT17-09-FRCNN": [
+          1,
+          263
+        ],
+        "MOT17-10-FRCNN": [
+          1,
+          327
+        ],
+        "MOT17-11-FRCNN": [
+          1,
+          450
+        ],
+        "MOT17-13-FRCNN": [
+          1,
+          375
+        ]
+      },
+      "num_frames": 2659,
+      "purpose": "planned unscored comparison",
+      "previous_use": "No S31 official score inspected; source train sequences historically exposed through inherited upstream feature lineage.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "mot17_val_half_transfer",
+      "dataset_split": "MOT17 val-half FRCNN7",
+      "sequences": [
+        "MOT17-02-FRCNN",
+        "MOT17-04-FRCNN",
+        "MOT17-05-FRCNN",
+        "MOT17-09-FRCNN",
+        "MOT17-10-FRCNN",
+        "MOT17-11-FRCNN",
+        "MOT17-13-FRCNN"
+      ],
+      "frame_ranges": {
+        "MOT17-02-FRCNN": [
+          1,
+          300
+        ],
+        "MOT17-04-FRCNN": [
+          1,
+          525
+        ],
+        "MOT17-05-FRCNN": [
+          1,
+          419
+        ],
+        "MOT17-09-FRCNN": [
+          1,
+          263
+        ],
+        "MOT17-10-FRCNN": [
+          1,
+          327
+        ],
+        "MOT17-11-FRCNN": [
+          1,
+          450
+        ],
+        "MOT17-13-FRCNN": [
+          1,
+          375
+        ]
+      },
+      "num_frames": 2659,
+      "purpose": "planned unscored comparison",
+      "previous_use": "No S31 official score inspected; source train sequences historically exposed through inherited upstream feature lineage.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "sports_val",
+      "dataset_split": "SportsMOT val45",
+      "sequences": [
+        "v_00HRwkvvjtQ_c001",
+        "v_00HRwkvvjtQ_c003",
+        "v_00HRwkvvjtQ_c005",
+        "v_00HRwkvvjtQ_c007",
+        "v_00HRwkvvjtQ_c008",
+        "v_00HRwkvvjtQ_c011",
+        "v_0kUtTtmLaJA_c004",
+        "v_0kUtTtmLaJA_c005",
+        "v_0kUtTtmLaJA_c006",
+        "v_0kUtTtmLaJA_c007",
+        "v_0kUtTtmLaJA_c008",
+        "v_0kUtTtmLaJA_c010",
+        "v_2QhNRucNC7E_c017",
+        "v_4-EmEtrturE_c009",
+        "v_4r8QL_wglzQ_c001",
+        "v_5ekaksddqrc_c001",
+        "v_5ekaksddqrc_c002",
+        "v_5ekaksddqrc_c003",
+        "v_5ekaksddqrc_c004",
+        "v_5ekaksddqrc_c005",
+        "v_9MHDmAMxO5I_c002",
+        "v_9MHDmAMxO5I_c003",
+        "v_9MHDmAMxO5I_c004",
+        "v_9MHDmAMxO5I_c006",
+        "v_9MHDmAMxO5I_c009",
+        "v_BgwzTUxJaeU_c008",
+        "v_BgwzTUxJaeU_c012",
+        "v_BgwzTUxJaeU_c014",
+        "v_G-vNjfx1GGc_c004",
+        "v_G-vNjfx1GGc_c008",
+        "v_G-vNjfx1GGc_c600",
+        "v_G-vNjfx1GGc_c601",
+        "v_ITo3sCnpw_k_c007",
+        "v_ITo3sCnpw_k_c010",
+        "v_ITo3sCnpw_k_c011",
+        "v_ITo3sCnpw_k_c012",
+        "v_cC2mHWqMcjk_c007",
+        "v_cC2mHWqMcjk_c008",
+        "v_cC2mHWqMcjk_c009",
+        "v_dw7LOz17Omg_c053",
+        "v_dw7LOz17Omg_c067",
+        "v_i2_L4qquVg0_c006",
+        "v_i2_L4qquVg0_c007",
+        "v_i2_L4qquVg0_c009",
+        "v_i2_L4qquVg0_c010"
+      ],
+      "frame_ranges": {
+        "v_00HRwkvvjtQ_c001": [
+          1,
+          1162
+        ],
+        "v_00HRwkvvjtQ_c003": [
+          1,
+          1161
+        ],
+        "v_00HRwkvvjtQ_c005": [
+          1,
+          594
+        ],
+        "v_00HRwkvvjtQ_c007": [
+          1,
+          707
+        ],
+        "v_00HRwkvvjtQ_c008": [
+          1,
+          972
+        ],
+        "v_00HRwkvvjtQ_c011": [
+          1,
+          734
+        ],
+        "v_0kUtTtmLaJA_c004": [
+          1,
+          542
+        ],
+        "v_0kUtTtmLaJA_c005": [
+          1,
+          349
+        ],
+        "v_0kUtTtmLaJA_c006": [
+          1,
+          346
+        ],
+        "v_0kUtTtmLaJA_c007": [
+          1,
+          271
+        ],
+        "v_0kUtTtmLaJA_c008": [
+          1,
+          266
+        ],
+        "v_0kUtTtmLaJA_c010": [
+          1,
+          270
+        ],
+        "v_2QhNRucNC7E_c017": [
+          1,
+          450
+        ],
+        "v_4-EmEtrturE_c009": [
+          1,
+          250
+        ],
+        "v_4r8QL_wglzQ_c001": [
+          1,
+          886
+        ],
+        "v_5ekaksddqrc_c001": [
+          1,
+          550
+        ],
+        "v_5ekaksddqrc_c002": [
+          1,
+          632
+        ],
+        "v_5ekaksddqrc_c003": [
+          1,
+          1215
+        ],
+        "v_5ekaksddqrc_c004": [
+          1,
+          824
+        ],
+        "v_5ekaksddqrc_c005": [
+          1,
+          1000
+        ],
+        "v_9MHDmAMxO5I_c002": [
+          1,
+          239
+        ],
+        "v_9MHDmAMxO5I_c003": [
+          1,
+          226
+        ],
+        "v_9MHDmAMxO5I_c004": [
+          1,
+          455
+        ],
+        "v_9MHDmAMxO5I_c006": [
+          1,
+          269
+        ],
+        "v_9MHDmAMxO5I_c009": [
+          1,
+          507
+        ],
+        "v_BgwzTUxJaeU_c008": [
+          1,
+          500
+        ],
+        "v_BgwzTUxJaeU_c012": [
+          1,
+          620
+        ],
+        "v_BgwzTUxJaeU_c014": [
+          1,
+          1000
+        ],
+        "v_G-vNjfx1GGc_c004": [
+          1,
+          675
+        ],
+        "v_G-vNjfx1GGc_c008": [
+          1,
+          480
+        ],
+        "v_G-vNjfx1GGc_c600": [
+          1,
+          500
+        ],
+        "v_G-vNjfx1GGc_c601": [
+          1,
+          481
+        ],
+        "v_ITo3sCnpw_k_c007": [
+          1,
+          701
+        ],
+        "v_ITo3sCnpw_k_c010": [
+          1,
+          560
+        ],
+        "v_ITo3sCnpw_k_c011": [
+          1,
+          776
+        ],
+        "v_ITo3sCnpw_k_c012": [
+          1,
+          850
+        ],
+        "v_cC2mHWqMcjk_c007": [
+          1,
+          681
+        ],
+        "v_cC2mHWqMcjk_c008": [
+          1,
+          259
+        ],
+        "v_cC2mHWqMcjk_c009": [
+          1,
+          425
+        ],
+        "v_dw7LOz17Omg_c053": [
+          1,
+          550
+        ],
+        "v_dw7LOz17Omg_c067": [
+          1,
+          450
+        ],
+        "v_i2_L4qquVg0_c006": [
+          1,
+          888
+        ],
+        "v_i2_L4qquVg0_c007": [
+          1,
+          451
+        ],
+        "v_i2_L4qquVg0_c009": [
+          1,
+          488
+        ],
+        "v_i2_L4qquVg0_c010": [
+          1,
+          758
+        ]
+      },
+      "num_frames": 26970,
+      "purpose": "official local tracking comparison",
+      "previous_use": "Previously exposed validation scope; no S31 validation tuning authorized. Historical baseline scores reused.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "sports_val_basketball",
+      "dataset_split": "SportsMOT val45",
+      "sequences": [
+        "v_00HRwkvvjtQ_c001",
+        "v_00HRwkvvjtQ_c003",
+        "v_00HRwkvvjtQ_c005",
+        "v_00HRwkvvjtQ_c007",
+        "v_00HRwkvvjtQ_c008",
+        "v_00HRwkvvjtQ_c011",
+        "v_4r8QL_wglzQ_c001",
+        "v_5ekaksddqrc_c001",
+        "v_5ekaksddqrc_c002",
+        "v_5ekaksddqrc_c003",
+        "v_5ekaksddqrc_c004",
+        "v_5ekaksddqrc_c005",
+        "v_BgwzTUxJaeU_c008",
+        "v_BgwzTUxJaeU_c012",
+        "v_BgwzTUxJaeU_c014"
+      ],
+      "frame_ranges": {
+        "v_00HRwkvvjtQ_c001": [
+          1,
+          1162
+        ],
+        "v_00HRwkvvjtQ_c003": [
+          1,
+          1161
+        ],
+        "v_00HRwkvvjtQ_c005": [
+          1,
+          594
+        ],
+        "v_00HRwkvvjtQ_c007": [
+          1,
+          707
+        ],
+        "v_00HRwkvvjtQ_c008": [
+          1,
+          972
+        ],
+        "v_00HRwkvvjtQ_c011": [
+          1,
+          734
+        ],
+        "v_4r8QL_wglzQ_c001": [
+          1,
+          886
+        ],
+        "v_5ekaksddqrc_c001": [
+          1,
+          550
+        ],
+        "v_5ekaksddqrc_c002": [
+          1,
+          632
+        ],
+        "v_5ekaksddqrc_c003": [
+          1,
+          1215
+        ],
+        "v_5ekaksddqrc_c004": [
+          1,
+          824
+        ],
+        "v_5ekaksddqrc_c005": [
+          1,
+          1000
+        ],
+        "v_BgwzTUxJaeU_c008": [
+          1,
+          500
+        ],
+        "v_BgwzTUxJaeU_c012": [
+          1,
+          620
+        ],
+        "v_BgwzTUxJaeU_c014": [
+          1,
+          1000
+        ]
+      },
+      "num_frames": 12557,
+      "purpose": "official local tracking comparison",
+      "previous_use": "Previously exposed validation scope; no S31 validation tuning authorized. Historical baseline scores reused.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "sports_val_football",
+      "dataset_split": "SportsMOT val45",
+      "sequences": [
+        "v_2QhNRucNC7E_c017",
+        "v_G-vNjfx1GGc_c004",
+        "v_G-vNjfx1GGc_c008",
+        "v_G-vNjfx1GGc_c600",
+        "v_G-vNjfx1GGc_c601",
+        "v_ITo3sCnpw_k_c007",
+        "v_ITo3sCnpw_k_c010",
+        "v_ITo3sCnpw_k_c011",
+        "v_ITo3sCnpw_k_c012",
+        "v_dw7LOz17Omg_c053",
+        "v_dw7LOz17Omg_c067",
+        "v_i2_L4qquVg0_c006",
+        "v_i2_L4qquVg0_c007",
+        "v_i2_L4qquVg0_c009",
+        "v_i2_L4qquVg0_c010"
+      ],
+      "frame_ranges": {
+        "v_2QhNRucNC7E_c017": [
+          1,
+          450
+        ],
+        "v_G-vNjfx1GGc_c004": [
+          1,
+          675
+        ],
+        "v_G-vNjfx1GGc_c008": [
+          1,
+          480
+        ],
+        "v_G-vNjfx1GGc_c600": [
+          1,
+          500
+        ],
+        "v_G-vNjfx1GGc_c601": [
+          1,
+          481
+        ],
+        "v_ITo3sCnpw_k_c007": [
+          1,
+          701
+        ],
+        "v_ITo3sCnpw_k_c010": [
+          1,
+          560
+        ],
+        "v_ITo3sCnpw_k_c011": [
+          1,
+          776
+        ],
+        "v_ITo3sCnpw_k_c012": [
+          1,
+          850
+        ],
+        "v_dw7LOz17Omg_c053": [
+          1,
+          550
+        ],
+        "v_dw7LOz17Omg_c067": [
+          1,
+          450
+        ],
+        "v_i2_L4qquVg0_c006": [
+          1,
+          888
+        ],
+        "v_i2_L4qquVg0_c007": [
+          1,
+          451
+        ],
+        "v_i2_L4qquVg0_c009": [
+          1,
+          488
+        ],
+        "v_i2_L4qquVg0_c010": [
+          1,
+          758
+        ]
+      },
+      "num_frames": 9058,
+      "purpose": "official local tracking comparison",
+      "previous_use": "Previously exposed validation scope; no S31 validation tuning authorized. Historical baseline scores reused.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    },
+    {
+      "scope_id": "sports_val_volleyball",
+      "dataset_split": "SportsMOT val45",
+      "sequences": [
+        "v_0kUtTtmLaJA_c004",
+        "v_0kUtTtmLaJA_c005",
+        "v_0kUtTtmLaJA_c006",
+        "v_0kUtTtmLaJA_c007",
+        "v_0kUtTtmLaJA_c008",
+        "v_0kUtTtmLaJA_c010",
+        "v_4-EmEtrturE_c009",
+        "v_9MHDmAMxO5I_c002",
+        "v_9MHDmAMxO5I_c003",
+        "v_9MHDmAMxO5I_c004",
+        "v_9MHDmAMxO5I_c006",
+        "v_9MHDmAMxO5I_c009",
+        "v_cC2mHWqMcjk_c007",
+        "v_cC2mHWqMcjk_c008",
+        "v_cC2mHWqMcjk_c009"
+      ],
+      "frame_ranges": {
+        "v_0kUtTtmLaJA_c004": [
+          1,
+          542
+        ],
+        "v_0kUtTtmLaJA_c005": [
+          1,
+          349
+        ],
+        "v_0kUtTtmLaJA_c006": [
+          1,
+          346
+        ],
+        "v_0kUtTtmLaJA_c007": [
+          1,
+          271
+        ],
+        "v_0kUtTtmLaJA_c008": [
+          1,
+          266
+        ],
+        "v_0kUtTtmLaJA_c010": [
+          1,
+          270
+        ],
+        "v_4-EmEtrturE_c009": [
+          1,
+          250
+        ],
+        "v_9MHDmAMxO5I_c002": [
+          1,
+          239
+        ],
+        "v_9MHDmAMxO5I_c003": [
+          1,
+          226
+        ],
+        "v_9MHDmAMxO5I_c004": [
+          1,
+          455
+        ],
+        "v_9MHDmAMxO5I_c006": [
+          1,
+          269
+        ],
+        "v_9MHDmAMxO5I_c009": [
+          1,
+          507
+        ],
+        "v_cC2mHWqMcjk_c007": [
+          1,
+          681
+        ],
+        "v_cC2mHWqMcjk_c008": [
+          1,
+          259
+        ],
+        "v_cC2mHWqMcjk_c009": [
+          1,
+          425
+        ]
+      },
+      "num_frames": 5355,
+      "purpose": "official local tracking comparison",
+      "previous_use": "Previously exposed validation scope; no S31 validation tuning authorized. Historical baseline scores reused.",
+      "weight_overlap_status": "See original preflight/protocol and documentary provenance limitations",
+      "evaluator_config_artifact_id": "artifact_fc0269e361170fce383a"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "B0_HYBRID_MOTION",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "whole motion/recovery bundle and train-tail recalibration",
+      "fixed_factors": "Domain-frozen detector/features and corresponding reused appearance head; strict emission; native ORU shared",
+      "description": "Custom HMIoU/angular-OCM/TCM/OCR bundle on shared native ORU"
+    },
+    {
+      "condition": "B0_KALMAN_MATCHED",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "no learned appearance head",
+      "fixed_factors": "PolicyTracker strict emission; frozen detector/domain input; native ORU shared",
+      "description": "Historical zero-head PolicyTracker control with strict emission and shared native Kalman/ORU"
+    },
+    {
+      "condition": "B0_OCSORT_USEBYTE",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": null,
+      "changed_factors": "native tracker/output policy; not a matched strict-emission learned-head ablation",
+      "fixed_factors": "Frozen domain detector and evaluation split; native emission differs from strict PolicyTracker",
+      "description": "Historical native OC-SORT with ByteTrack low-score pass, no learned head"
+    },
+    {
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "whole motion/recovery bundle and train-tail recalibration",
+      "fixed_factors": "Domain-frozen detector/features and corresponding reused appearance head; strict emission; native ORU shared",
+      "description": "Custom HMIoU/angular-OCM/TCM/OCR bundle on shared native ORU"
+    },
+    {
+      "condition": "B1_PAFPN_RT",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "B1 uniform pooling versus B2 Y2 mask/quality-memory bundle with129 additional parameters",
+      "fixed_factors": "Frozen domain detector/features, native recipe and strict emission; per-arm train-tail calibration",
+      "description": "Historical/reused native PAFPN learned association head"
+    },
+    {
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "whole motion/recovery bundle and train-tail recalibration",
+      "fixed_factors": "Domain-frozen detector/features and corresponding reused appearance head; strict emission; native ORU shared",
+      "description": "Custom HMIoU/angular-OCM/TCM/OCR bundle on shared native ORU"
+    },
+    {
+      "condition": "B2_PAFPN_RT",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "B1 uniform pooling versus B2 Y2 mask/quality-memory bundle with129 additional parameters",
+      "fixed_factors": "Frozen domain detector/features, native recipe and strict emission; per-arm train-tail calibration",
+      "description": "Historical/reused native PAFPN learned association head"
+    },
+    {
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "historical silhouette pseudo-label supervision",
+      "fixed_factors": "B2 native architecture/recipe; strict emission; per-arm train-tail calibration",
+      "description": "Reused S30v2 SAM2 silhouette-distilled B2"
+    },
+    {
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_SAM2_DISTILL and B2_PAFPN_RT_Y2",
+      "changed_factors": "entire supervision target distribution, independent training and train-tail calibration",
+      "fixed_factors": "B2 architecture356482 parameters,6epochs/native recipe and frozen domain detector/features; strict emission",
+      "description": "Background-preserving other-object SAM2 pseudo-mask occupancy target"
+    },
+    {
+      "condition": "B2_PAFPN_RT_Y2",
+      "config_artifact_id": "artifact_a36df21185981c3ed82f",
+      "baseline_condition": "B2_PAFPN_RT_Y2",
+      "changed_factors": "B1 uniform pooling versus B2 Y2 mask/quality-memory bundle with129 additional parameters",
+      "fixed_factors": "Frozen domain detector/features, native recipe and strict emission; per-arm train-tail calibration",
+      "description": "Historical/reused native PAFPN learned association head"
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s31_baseline_dance_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": "0",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_dance_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_dance_OCC_s13",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_dance_OCC_s37",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_dance_OCC_s73",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_B0_s0",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_B1_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_B1_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_B1_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_Y2_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_Y2_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_dance_Y2_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "dance_val",
+      "status": "COMPLETED",
+      "expected_sequences": "25",
+      "completed_sequences": "25",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B1_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s13",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s37",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_Y2_s73",
+      "condition": "B2_PAFPN_RT_Y2",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s13",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s37",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_SAM2_s73",
+      "condition": "B2_PAFPN_RT_SAM2_DISTILL",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": "0",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": "0",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": "0",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_baseline_sports_B0_KALMAN_MATCHED",
+      "condition": "B0_KALMAN_MATCHED",
+      "seed": "0",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s13",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s13",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s13",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s13",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s37",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s37",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s37",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s37",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s73",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s73",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s73",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_occ_sports_OCC_s73",
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B0_s0",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B0_s0",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B0_s0",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B0_s0",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_B1_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val",
+      "status": "COMPLETED",
+      "expected_sequences": "45",
+      "completed_sequences": "45",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_basketball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_football",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_hybrid_sports_Y2_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "sports_val_volleyball",
+      "status": "COMPLETED",
+      "expected_sequences": "15",
+      "completed_sequences": "15",
+      "missing_reason": "",
+      "rollout_status": "COMPLETED",
+      "official_evaluation_status": "COMPLETED"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_plain_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_plain_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_plain_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_hybrid_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_hybrid_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_B1_hybrid_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_plain_s13",
+      "condition": "B2_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_plain_s37",
+      "condition": "B2_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_plain_s73",
+      "condition": "B2_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "PARTIAL",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "All seven GT-free plain trajectories exist, but official TrackEval was never called after sibling Hybrid failure.",
+      "rollout_status": "COMPLETED_UNSCORED",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_hybrid_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_hybrid_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_transfer_Y2_hybrid_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_transfer",
+      "status": "FAILED",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Hybrid calibration failed or was cancelled after B1 seed13 Nonfinite Hybrid-OC Kalman prediction; no official score.",
+      "rollout_status": "FAILED_OR_CANCELLED_DURING_CALIBRATION",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_plain_s13",
+      "condition": "B1_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_plain_s37",
+      "condition": "B1_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_plain_s73",
+      "condition": "B1_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_hybrid_s13",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_hybrid_s37",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_B1_hybrid_s73",
+      "condition": "B1_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_plain_s13",
+      "condition": "B2_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_plain_s37",
+      "condition": "B2_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_plain_s73",
+      "condition": "B2_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_hybrid_s13",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "13",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_hybrid_s37",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "37",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_indomain_Y2_hybrid_s73",
+      "condition": "B2_HYBRID_PAFPN_RT",
+      "seed": "73",
+      "scope_id": "mot17_val_half_indomain",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_B0_OCSORT_USEBYTE",
+      "condition": "B0_OCSORT_USEBYTE",
+      "seed": "0",
+      "scope_id": "mot17_val_half_shared_control",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    },
+    {
+      "run_id": "s31_mot17_B0_HYBRID_MOTION",
+      "condition": "B0_HYBRID_MOTION",
+      "seed": "0",
+      "scope_id": "mot17_val_half_shared_control",
+      "status": "NOT_RUN",
+      "expected_sequences": "7",
+      "completed_sequences": "0",
+      "missing_reason": "Preceding transfer wave failed; in-domain fitting and shared controls were not launched; no official score.",
+      "rollout_status": "NOT_RUN",
+      "official_evaluation_status": "NOT_RUN"
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s31_a_hybrid_prefix_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T22:52:47.490301+08:00",
+      "started_at": "2026-12-10T22:52:23.157480+08:00",
+      "gpu_seconds": 24.332802057266235,
+      "elapsed_seconds": 24.332802057266235,
+      "exit_code": 0,
+      "attempt_id": "s31_a_hybrid_prefix_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_acceptance.py",
+        "prefix",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_a_hybrid_prefix_v1/launch.json",
+      "preflight_sha256": "a6540987b1a3c6ddc1e41afb3b4347f971d37f132303e021d587df4d690fdaeb",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_dance_OCC_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T00:22:45.552071+08:00",
+      "started_at": "2026-12-10T23:11:17.462030+08:00",
+      "gpu_seconds": 4288.0900201797485,
+      "elapsed_seconds": 4288.0900201797485,
+      "exit_code": 0,
+      "attempt_id": "s31_b_dance_OCC_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "dance",
+        "--seed",
+        "13",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s13_v1/launch.json",
+      "preflight_sha256": "1f6386b4981aacb87f2c1516d87ee486c6da69b77704359b5b703b522c58190a",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_dance_OCC_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T00:23:07.501096+08:00",
+      "started_at": "2026-12-10T23:11:17.466992+08:00",
+      "gpu_seconds": 4310.034081697464,
+      "elapsed_seconds": 4310.034081697464,
+      "exit_code": 0,
+      "attempt_id": "s31_b_dance_OCC_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "dance",
+        "--seed",
+        "37",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s37_v1/launch.json",
+      "preflight_sha256": "24ae7becbcc40e09a5b499cd80e8d7fde5ce792228d48e61399f886ae64bb029",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_dance_OCC_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T00:22:55.384841+08:00",
+      "started_at": "2026-12-10T23:11:17.460063+08:00",
+      "gpu_seconds": 4297.924757480621,
+      "elapsed_seconds": 4297.924757480621,
+      "exit_code": 0,
+      "attempt_id": "s31_b_dance_OCC_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "dance",
+        "--seed",
+        "73",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s73_v1/launch.json",
+      "preflight_sha256": "0d3621d8d4b34bd71d831d20523d775922ca0b0845d7e89d4c948fb7c27b908d",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T23:06:38.343178+08:00",
+      "started_at": "2026-12-10T23:01:33.281379+08:00",
+      "gpu_seconds": 305.06177854537964,
+      "elapsed_seconds": 305.06177854537964,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu1_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_2j7kLB-vEEk_c009,v_-6Os86HzwCs_c001,v_gQNyhv8y0QY_c003,v_4LXTUim5anY_c010,v_CW0mQbgYIF4_c005,v_ApPxnw_Jffg_c002,v_Dk3EpDDa3o0_c002",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu1_v1/launch.json",
+      "preflight_sha256": "2c88b13580ed4185238e05f7faf54973942b29e9e864b01f92aa1ad24f02091e",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T23:06:08.359029+08:00",
+      "started_at": "2026-12-10T23:01:33.258215+08:00",
+      "gpu_seconds": 275.1007914543152,
+      "elapsed_seconds": 275.1007914543152,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu2_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_gQNyhv8y0QY_c012,v_2j7kLB-vEEk_c001,v_4LXTUim5anY_c003,v_HdiyOtliFiw_c008,v_1yHWGw8DH4A_c609,v_CW0mQbgYIF4_c004,v_ApPxnw_Jffg_c016",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu2_v1/launch.json",
+      "preflight_sha256": "86cacd7c43d12c128bb7f001a02d078c7e9e3909e0524a9b06700090fa684768",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T23:06:14.421201+08:00",
+      "started_at": "2026-12-10T23:01:33.334853+08:00",
+      "gpu_seconds": 281.08631467819214,
+      "elapsed_seconds": 281.08631467819214,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu3_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_1yHWGw8DH4A_c077,v_4LXTUim5anY_c012,v_4LXTUim5anY_c013,v_-6Os86HzwCs_c007,v_1yHWGw8DH4A_c047,v_Dk3EpDDa3o0_c007,v_1LwtoLPw2TU_c006",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu3_v1/launch.json",
+      "preflight_sha256": "80ecfe4c2517c605629c06e9bddb7c7a37c4bc04ace6e63b35f5ee453c577952",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T23:06:05.122914+08:00",
+      "started_at": "2026-12-10T23:01:33.241779+08:00",
+      "gpu_seconds": 271.8811264038086,
+      "elapsed_seconds": 271.8811264038086,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu4_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_2j7kLB-vEEk_c005,v_gQNyhv8y0QY_c013,v_1yHWGw8DH4A_c029,v_1yHWGw8DH4A_c601,v_1yHWGw8DH4A_c610,v_iIxMOsCGH58_c013,v_1LwtoLPw2TU_c012,v_ApPxnw_Jffg_c015",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu4_v1/launch.json",
+      "preflight_sha256": "f765a7518378e62baa01c4299ef929eee2560e144ac0a84509e8cf66b9aa0914",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T23:06:38.515248+08:00",
+      "started_at": "2026-12-10T23:01:33.352890+08:00",
+      "gpu_seconds": 305.16234731674194,
+      "elapsed_seconds": 305.16234731674194,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu6_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_2j7kLB-vEEk_c002,v_4LXTUim5anY_c002,v_2j7kLB-vEEk_c007,v_ApPxnw_Jffg_c009,v_-6Os86HzwCs_c009,v_HdiyOtliFiw_c602,v_dChHNGIfm4Y_c003,v_ApPxnw_Jffg_c001",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu6_v1/launch.json",
+      "preflight_sha256": "9b2fa4ae413a29d4d08d84a8aa1567944cab5bbe1954e6758ef5da4da37cb262",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_train_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T23:06:11.371096+08:00",
+      "started_at": "2026-12-10T23:01:33.341964+08:00",
+      "gpu_seconds": 278.0291075706482,
+      "elapsed_seconds": 278.0291075706482,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_train_gpu7_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_train",
+        "--sequences",
+        "v_HdiyOtliFiw_c004,v_HdiyOtliFiw_c010,v_HdiyOtliFiw_c003,v_2j7kLB-vEEk_c010,v_1LwtoLPw2TU_c014,v_-6Os86HzwCs_c003,v_1LwtoLPw2TU_c016,v_CW0mQbgYIF4_c006",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu7_v1/launch.json",
+      "preflight_sha256": "e476e09575022eb8d7050386a5c15cc963d639e85b46a6dd1afce43094340e7c",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-10T23:10:55.891368+08:00",
+      "started_at": "2026-12-10T23:06:38.867634+08:00",
+      "gpu_seconds": 257.0237123966217,
+      "elapsed_seconds": 257.0237123966217,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu1_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_5ekaksddqrc_c003,v_i2_L4qquVg0_c010,v_G-vNjfx1GGc_c004,v_0kUtTtmLaJA_c004,v_G-vNjfx1GGc_c008,v_0kUtTtmLaJA_c005,v_0kUtTtmLaJA_c006,v_4-EmEtrturE_c009",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu1_v1/launch.json",
+      "preflight_sha256": "ef0a644977ad65e2cafa65d28fd07d9ee4f8ea0ca7c8d91087712ccdbf400884",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-10T23:10:59.029390+08:00",
+      "started_at": "2026-12-10T23:06:38.840908+08:00",
+      "gpu_seconds": 260.18846106529236,
+      "elapsed_seconds": 260.18846106529236,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu2_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_00HRwkvvjtQ_c001,v_ITo3sCnpw_k_c011,v_cC2mHWqMcjk_c007,v_dw7LOz17Omg_c053,v_G-vNjfx1GGc_c600,v_cC2mHWqMcjk_c009,v_0kUtTtmLaJA_c007,v_9MHDmAMxO5I_c002",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu2_v1/launch.json",
+      "preflight_sha256": "468aa6e9664c68c9d0c32cc05bfe24cc1e64256bdf5a7085bb501f5d2951afc6",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-10T23:10:52.962942+08:00",
+      "started_at": "2026-12-10T23:06:38.851488+08:00",
+      "gpu_seconds": 254.11144495010376,
+      "elapsed_seconds": 254.11144495010376,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu3_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_00HRwkvvjtQ_c003,v_5ekaksddqrc_c004,v_5ekaksddqrc_c002,v_5ekaksddqrc_c001,v_BgwzTUxJaeU_c008,v_2QhNRucNC7E_c017,v_9MHDmAMxO5I_c006",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu3_v1/launch.json",
+      "preflight_sha256": "f2caaf97ad0f0c152899a9d66c034f49258735e9736ab645a0470f739de5831a",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-10T23:10:46.987983+08:00",
+      "started_at": "2026-12-10T23:06:38.875103+08:00",
+      "gpu_seconds": 248.11285853385925,
+      "elapsed_seconds": 248.11285853385925,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu4_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_5ekaksddqrc_c005,v_4r8QL_wglzQ_c001,v_ITo3sCnpw_k_c007,v_ITo3sCnpw_k_c010,v_9MHDmAMxO5I_c009,v_9MHDmAMxO5I_c004,v_0kUtTtmLaJA_c010",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu4_v1/launch.json",
+      "preflight_sha256": "797eded05ed41dcd020a3b4495a2eb07429a77f9d86639d52428f73ce1a745ee",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-10T23:10:58.875934+08:00",
+      "started_at": "2026-12-10T23:06:38.821102+08:00",
+      "gpu_seconds": 260.05481028556824,
+      "elapsed_seconds": 260.05481028556824,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu6_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_BgwzTUxJaeU_c014,v_ITo3sCnpw_k_c012,v_00HRwkvvjtQ_c011,v_00HRwkvvjtQ_c005,v_i2_L4qquVg0_c009,v_i2_L4qquVg0_c007,v_0kUtTtmLaJA_c008",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu6_v1/launch.json",
+      "preflight_sha256": "fc3c420e578cf511e6cc449381de0255ded7b2d99211a96553cfb6bb46a66447",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_features_sports_val_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-10T23:11:17.006796+08:00",
+      "started_at": "2026-12-10T23:06:38.845072+08:00",
+      "gpu_seconds": 278.1617007255554,
+      "elapsed_seconds": 278.1617007255554,
+      "exit_code": 0,
+      "attempt_id": "s31_b_features_sports_val_gpu7_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_features.py",
+        "--scope",
+        "sports_val",
+        "--sequences",
+        "v_00HRwkvvjtQ_c008,v_i2_L4qquVg0_c006,v_00HRwkvvjtQ_c007,v_BgwzTUxJaeU_c012,v_G-vNjfx1GGc_c601,v_dw7LOz17Omg_c067,v_cC2mHWqMcjk_c008,v_9MHDmAMxO5I_c003",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu7_v1/launch.json",
+      "preflight_sha256": "c769a9903bb864e86b610650131a8959b9336c36e15c7185ce7b42d80056d552",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_sports_OCC_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T00:39:44.136300+08:00",
+      "started_at": "2026-12-10T23:11:17.463432+08:00",
+      "gpu_seconds": 5306.672847986221,
+      "elapsed_seconds": 5306.672847986221,
+      "exit_code": 0,
+      "attempt_id": "s31_b_sports_OCC_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "sports",
+        "--seed",
+        "13",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s13_v1/launch.json",
+      "preflight_sha256": "65d5afa6a63c39f29c3c7f2e132208b7aec7584dcaddda238fbb0b3d20ac18fc",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_sports_OCC_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T00:40:14.435267+08:00",
+      "started_at": "2026-12-10T23:11:17.480755+08:00",
+      "gpu_seconds": 5336.95448923111,
+      "elapsed_seconds": 5336.95448923111,
+      "exit_code": 0,
+      "attempt_id": "s31_b_sports_OCC_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "sports",
+        "--seed",
+        "37",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s37_v1/launch.json",
+      "preflight_sha256": "38390735d6359ec884556fbb5a8e0a8f66b7a4cbb744438dcf9b096aea8fb155",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_b_sports_OCC_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T00:41:08.874572+08:00",
+      "started_at": "2026-12-10T23:11:17.438125+08:00",
+      "gpu_seconds": 5391.436425209045,
+      "elapsed_seconds": 5391.436425209045,
+      "exit_code": 0,
+      "attempt_id": "s31_b_sports_OCC_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_runtime.py",
+        "--domain",
+        "sports",
+        "--seed",
+        "73",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s73_v1/launch.json",
+      "preflight_sha256": "2f2fda1c0d2b86b78dd47885c7bf5653c635a14811a6ea6fbef3969461933f3f",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_B0_s0_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T00:49:06.032669+08:00",
+      "started_at": "2026-12-11T00:47:20.009901+08:00",
+      "gpu_seconds": 106.02274799346924,
+      "elapsed_seconds": 106.02274799346924,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_B0_s0_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "B0",
+        "--seed",
+        "0",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B0_s0_v1/launch.json",
+      "preflight_sha256": "d4c50175b5af05c6929af78390f7616ae0864f383b42bc8e188f7e4844306342",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_B1_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T00:53:14.727217+08:00",
+      "started_at": "2026-12-11T00:47:19.956073+08:00",
+      "gpu_seconds": 354.77112102508545,
+      "elapsed_seconds": 354.77112102508545,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_B1_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "B1",
+        "--seed",
+        "13",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s13_v1/launch.json",
+      "preflight_sha256": "a65508bb781f3b030a41e42d274453f7cacba57fb2b51cdaaa27c964d8a17305",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_B1_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T00:53:33.104716+08:00",
+      "started_at": "2026-12-11T00:47:19.963774+08:00",
+      "gpu_seconds": 373.1409201622009,
+      "elapsed_seconds": 373.1409201622009,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_B1_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "B1",
+        "--seed",
+        "37",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s37_v1/launch.json",
+      "preflight_sha256": "e22b158a097e9edd037bf60f6f1b86b9010e688fd528ceed7af991619ecc0190",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_B1_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T00:53:20.834971+08:00",
+      "started_at": "2026-12-11T00:47:19.947957+08:00",
+      "gpu_seconds": 360.88699316978455,
+      "elapsed_seconds": 360.88699316978455,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_B1_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "B1",
+        "--seed",
+        "73",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s73_v1/launch.json",
+      "preflight_sha256": "5fb04616b3738c117c5d77fa9c0d360906725a3578192b9fb23a12b66a1f1097",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_Y2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T00:53:48.236197+08:00",
+      "started_at": "2026-12-11T00:47:19.849574+08:00",
+      "gpu_seconds": 388.38660073280334,
+      "elapsed_seconds": 388.38660073280334,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_Y2_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "Y2",
+        "--seed",
+        "13",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s13_v1/launch.json",
+      "preflight_sha256": "a000241c84af364bd5cb52db1ae1c9514c9d3f0d8497ce2d0e30a16dd101b6b7",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_Y2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T00:53:51.240970+08:00",
+      "started_at": "2026-12-11T00:47:19.964924+08:00",
+      "gpu_seconds": 391.27602434158325,
+      "elapsed_seconds": 391.27602434158325,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_Y2_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "Y2",
+        "--seed",
+        "37",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s37_v1/launch.json",
+      "preflight_sha256": "6a9c81f28c27165a50fd231ba9968d77010304a0648d88cdb02fd0d4d7340ba7",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_dance_Y2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T01:00:08.287462+08:00",
+      "started_at": "2026-12-11T00:53:51.722296+08:00",
+      "gpu_seconds": 376.5651443004608,
+      "elapsed_seconds": 376.5651443004608,
+      "exit_code": 0,
+      "attempt_id": "s31_c_dance_Y2_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "dance",
+        "--target",
+        "Y2",
+        "--seed",
+        "73",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s73_v1/launch.json",
+      "preflight_sha256": "0364f89c17a99bfedace03fde31246496ed00ac394295d7bb7cc122429072a2e",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_profile_B0_s0_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:14:13.839665+08:00",
+      "started_at": "2026-12-11T02:13:00.866629+08:00",
+      "gpu_seconds": 72.97301506996155,
+      "elapsed_seconds": 72.97301506996155,
+      "exit_code": 0,
+      "attempt_id": "s31_c_profile_B0_s0_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "profile",
+        "--target",
+        "B0",
+        "--seed",
+        "0",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_B0_s0_v1/launch.json",
+      "preflight_sha256": "1b182785d50ec494ee9090487b4354e622016d0d17c236ec234536ed4cdef32d",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_profile_Y2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:15:36.106226+08:00",
+      "started_at": "2026-12-11T02:14:14.063110+08:00",
+      "gpu_seconds": 82.04309511184692,
+      "elapsed_seconds": 82.04309511184692,
+      "exit_code": 0,
+      "attempt_id": "s31_c_profile_Y2_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "profile",
+        "--target",
+        "Y2",
+        "--seed",
+        "13",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s13_v1/launch.json",
+      "preflight_sha256": "c9b5bbce3d93afce4a3c3a9aaa0116bd7db5968047b6e57614a7aea95cd93a86",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_profile_Y2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:16:55.365148+08:00",
+      "started_at": "2026-12-11T02:15:36.356117+08:00",
+      "gpu_seconds": 79.00900864601135,
+      "elapsed_seconds": 79.00900864601135,
+      "exit_code": 0,
+      "attempt_id": "s31_c_profile_Y2_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "profile",
+        "--target",
+        "Y2",
+        "--seed",
+        "37",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s37_v1/launch.json",
+      "preflight_sha256": "1a2257158cbd8f7d01b1ab9dcf2cccad80d0722fdf62175d62715542e28b8b53",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_profile_Y2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:18:16.848359+08:00",
+      "started_at": "2026-12-11T02:16:55.583455+08:00",
+      "gpu_seconds": 81.26488065719604,
+      "elapsed_seconds": 81.26488065719604,
+      "exit_code": 0,
+      "attempt_id": "s31_c_profile_Y2_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "profile",
+        "--target",
+        "Y2",
+        "--seed",
+        "73",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s73_v1/launch.json",
+      "preflight_sha256": "73e068521fbbfcf14f79600adb6521a4698dcd8dba6c00405829a723172b5079",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_B0_s0_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T00:59:38.029933+08:00",
+      "started_at": "2026-12-11T00:53:51.740993+08:00",
+      "gpu_seconds": 346.28891825675964,
+      "elapsed_seconds": 346.28891825675964,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_B0_s0_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "B0",
+        "--seed",
+        "0",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B0_s0_v1/launch.json",
+      "preflight_sha256": "7be8b3b0e238bc76e324a4ebf98acede923ee244da2b8d545ac0620eecb27c48",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_B1_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T01:32:20.466651+08:00",
+      "started_at": "2026-12-11T00:53:51.690076+08:00",
+      "gpu_seconds": 2308.776554107666,
+      "elapsed_seconds": 2308.776554107666,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_B1_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "B1",
+        "--seed",
+        "13",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s13_v1/launch.json",
+      "preflight_sha256": "3fb560ee05ccf95df13aaa5d4ca5a3142689c2303a3ebff41b1e4f4ac6b1cc6d",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_B1_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T01:32:39.584168+08:00",
+      "started_at": "2026-12-11T00:53:51.779164+08:00",
+      "gpu_seconds": 2327.804983854294,
+      "elapsed_seconds": 2327.804983854294,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_B1_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "B1",
+        "--seed",
+        "37",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s37_v1/launch.json",
+      "preflight_sha256": "0f0ceada204290a71f09824732f5cfd4df00ad6fed8f2782a91f98335ecbbe46",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_B1_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T01:32:00.020424+08:00",
+      "started_at": "2026-12-11T00:53:51.788720+08:00",
+      "gpu_seconds": 2288.231680870056,
+      "elapsed_seconds": 2288.231680870056,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_B1_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "B1",
+        "--seed",
+        "73",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s73_v1/launch.json",
+      "preflight_sha256": "8308a32b6ce451ed700903a4aea150c6fb12e88ceec87145ea755ab0f9fb4875",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_Y2_s13_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T01:33:15.941964+08:00",
+      "started_at": "2026-12-11T00:53:51.807646+08:00",
+      "gpu_seconds": 2364.1342968940735,
+      "elapsed_seconds": 2364.1342968940735,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_Y2_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "Y2",
+        "--seed",
+        "13",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s13_v1/launch.json",
+      "preflight_sha256": "b17e3efacf8d32bb3849472660423c281c89de76be4c7498eb517fb23d8bcdc6",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_Y2_s37_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:13:00.662493+08:00",
+      "started_at": "2026-12-11T01:33:16.192826+08:00",
+      "gpu_seconds": 2384.4696469306946,
+      "elapsed_seconds": 2384.4696469306946,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_Y2_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "Y2",
+        "--seed",
+        "37",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s37_v1/launch.json",
+      "preflight_sha256": "8d4c5d37eff12c2eba4cbdc43bd480e2373ca59492a7cb20d2af28ae81fa5e5a",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_c_sports_Y2_s73_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T02:12:00.070335+08:00",
+      "started_at": "2026-12-11T01:33:16.190733+08:00",
+      "gpu_seconds": 2323.8795821666718,
+      "elapsed_seconds": 2323.8795821666718,
+      "exit_code": 0,
+      "attempt_id": "s31_c_sports_Y2_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_track.py",
+        "run",
+        "--domain",
+        "sports",
+        "--target",
+        "Y2",
+        "--seed",
+        "73",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s73_v1/launch.json",
+      "preflight_sha256": "a515933f303f7ea2b33e812124b1917b6a70cfa70ba70a07ba5e39bd28963cac",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:33:27.944791+08:00",
+      "started_at": "2026-12-11T02:32:45.333145+08:00",
+      "gpu_seconds": 42.61162447929382,
+      "elapsed_seconds": 42.61162447929382,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu1_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-04-FRCNN",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu1_v1/launch.json",
+      "preflight_sha256": "8ff5514534209bd78502125eb2606bab10441b00a53f84091ab01b760164302d",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T02:33:18.915413+08:00",
+      "started_at": "2026-12-11T02:32:45.418342+08:00",
+      "gpu_seconds": 33.497063398361206,
+      "elapsed_seconds": 33.497063398361206,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu2_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-11-FRCNN",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu2_v1/launch.json",
+      "preflight_sha256": "8aab090d6ba3eea6322e2a7ff042bbc88d50b34d38a0265860373c2acde9d595",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T02:33:12.799910+08:00",
+      "started_at": "2026-12-11T02:32:45.381039+08:00",
+      "gpu_seconds": 27.418851852416992,
+      "elapsed_seconds": 27.418851852416992,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu3_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-05-FRCNN",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu3_v1/launch.json",
+      "preflight_sha256": "c754e6f4c9808345e800308c93fe5935ff3a45f3ebd25a0447ea8b45653d4245",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T02:33:15.939249+08:00",
+      "started_at": "2026-12-11T02:32:45.419155+08:00",
+      "gpu_seconds": 30.520074367523193,
+      "elapsed_seconds": 30.520074367523193,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu4_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-13-FRCNN",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu4_v1/launch.json",
+      "preflight_sha256": "566be016d31d63ea1da688cf363a5f24bf84251bbed2a4d7e3372c0c00909f3a",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T02:33:12.909925+08:00",
+      "started_at": "2026-12-11T02:32:45.466078+08:00",
+      "gpu_seconds": 27.44383931159973,
+      "elapsed_seconds": 27.44383931159973,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu6_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-10-FRCNN",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu6_v1/launch.json",
+      "preflight_sha256": "41327e058e88617db06a14afd5f22a7813a7b9a49fe227f8864a7ed72a19a780",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_train_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T02:33:28.090062+08:00",
+      "started_at": "2026-12-11T02:32:45.480681+08:00",
+      "gpu_seconds": 42.609373569488525,
+      "elapsed_seconds": 42.609373569488525,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_train_gpu7_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "train",
+        "--sequences",
+        "MOT17-02-FRCNN,MOT17-09-FRCNN",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu7_v1/launch.json",
+      "preflight_sha256": "0866459de04385b93d711dc9fc6a88c35cc4d6cdf9d31cb8e8253d3966590136",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu1_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:34:11.221756+08:00",
+      "started_at": "2026-12-11T02:33:28.586534+08:00",
+      "gpu_seconds": 42.63519906997681,
+      "elapsed_seconds": 42.63519906997681,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu1_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-04-FRCNN",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu1_v1/launch.json",
+      "preflight_sha256": "e153e91737085402a2d72af3a02b8b2f3b2475224446cd9bb52336fc52918cc2",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu2_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T02:34:02.113338+08:00",
+      "started_at": "2026-12-11T02:33:28.606830+08:00",
+      "gpu_seconds": 33.50648808479309,
+      "elapsed_seconds": 33.50648808479309,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu2_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-11-FRCNN",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu2_v1/launch.json",
+      "preflight_sha256": "6763d18f22291cbbc482b54c0bbf08db1fdee59bef8e9a822982b08770574885",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu3_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T02:33:56.299049+08:00",
+      "started_at": "2026-12-11T02:33:28.611507+08:00",
+      "gpu_seconds": 27.68752145767212,
+      "elapsed_seconds": 27.68752145767212,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu3_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-05-FRCNN",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu3_v1/launch.json",
+      "preflight_sha256": "a7c549ea7472aa7aa55a7f8435af2efc61d3d58b7ba593fa96b8c11b5fa14457",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu4_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T02:33:59.200956+08:00",
+      "started_at": "2026-12-11T02:33:28.615655+08:00",
+      "gpu_seconds": 30.58528161048889,
+      "elapsed_seconds": 30.58528161048889,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu4_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-13-FRCNN",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu4_v1/launch.json",
+      "preflight_sha256": "92ca7ad8b10523701869e6f695f7203a3116464700cd41b23a96da0eaca41754",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu6_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T02:33:56.036232+08:00",
+      "started_at": "2026-12-11T02:33:28.527029+08:00",
+      "gpu_seconds": 27.50917935371399,
+      "elapsed_seconds": 27.50917935371399,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu6_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-10-FRCNN",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu6_v1/launch.json",
+      "preflight_sha256": "f1d10cfd175288e453e70a3e6703cc8e27cb86be8378eeaecbea40e89c7f2880",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_features_val_gpu7_v1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T02:34:11.432777+08:00",
+      "started_at": "2026-12-11T02:33:28.610563+08:00",
+      "gpu_seconds": 42.82219338417053,
+      "elapsed_seconds": 42.82219338417053,
+      "exit_code": 0,
+      "attempt_id": "s31_d_features_val_gpu7_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "extract",
+        "--split",
+        "val",
+        "--sequences",
+        "MOT17-02-FRCNN,MOT17-09-FRCNN",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu7_v1/launch.json",
+      "preflight_sha256": "6a650f7fbb71e8b47af4f810498dacf09f26abd7101834cde454aa0abc6bee5f",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_B1_s13_v1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17_worker.py', 'head', '--lane', 'transfer', '--target', 'B1', '--seed', '13', '--physical', '1']' returned non-zero exit status 1.",
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-11T02:37:57.606915+08:00",
+      "started_at": "2026-12-11T02:34:11.974743+08:00",
+      "gpu_seconds": 225.6321201324463,
+      "elapsed_seconds": 225.6321201324463,
+      "exit_code": 1,
+      "attempt_id": "s31_d_transfer_B1_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "B1",
+        "--seed",
+        "13",
+        "--physical",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": [
+        [
+          0,
+          1
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s13_v1/launch.json",
+      "preflight_sha256": "3d0645425b3be9265eac8b4947dbec2ffbec84c0e4f85b3463a9d81f13fa697b",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_B1_s37_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-11T02:37:57.810328+08:00",
+      "started_at": "2026-12-11T02:34:11.959224+08:00",
+      "gpu_seconds": 225.85105276107788,
+      "elapsed_seconds": 225.85105276107788,
+      "exit_code": -15,
+      "attempt_id": "s31_d_transfer_B1_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "B1",
+        "--seed",
+        "37",
+        "--physical",
+        "2"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "logical_to_physical": [
+        [
+          0,
+          2
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s37_v1/launch.json",
+      "preflight_sha256": "7d72e80071879a100ab768acb07355dff4391d74cff5a10d7bce4cff3cb84cbc",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_B1_s73_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-11T02:37:58.129136+08:00",
+      "started_at": "2026-12-11T02:34:11.980518+08:00",
+      "gpu_seconds": 226.14858675003052,
+      "elapsed_seconds": 226.14858675003052,
+      "exit_code": -15,
+      "attempt_id": "s31_d_transfer_B1_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "B1",
+        "--seed",
+        "73",
+        "--physical",
+        "3"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "logical_to_physical": [
+        [
+          0,
+          3
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s73_v1/launch.json",
+      "preflight_sha256": "071aa9918919247fcbb07ab488b5f9cf0b284fbef4a870c765ee0ee24a3eb700",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s13_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-11T02:37:57.984117+08:00",
+      "started_at": "2026-12-11T02:34:11.943760+08:00",
+      "gpu_seconds": 226.04030752182007,
+      "elapsed_seconds": 226.04030752182007,
+      "exit_code": -15,
+      "attempt_id": "s31_d_transfer_Y2_s13_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "Y2",
+        "--seed",
+        "13",
+        "--physical",
+        "4"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "logical_to_physical": [
+        [
+          0,
+          4
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s13_v1/launch.json",
+      "preflight_sha256": "52a0260ff2b7148e7310ca50b6a5d286d6852c693881152e41ef36f6fb60f4d6",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s37_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-11T02:38:00.691650+08:00",
+      "started_at": "2026-12-11T02:34:11.916176+08:00",
+      "gpu_seconds": 228.77542352676392,
+      "elapsed_seconds": 228.77542352676392,
+      "exit_code": -15,
+      "attempt_id": "s31_d_transfer_Y2_s37_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "Y2",
+        "--seed",
+        "37",
+        "--physical",
+        "6"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "logical_to_physical": [
+        [
+          0,
+          6
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s37_v1/launch.json",
+      "preflight_sha256": "36bbba9e7c23bd0a11eb706b025ea4c8a7ebcb1d28214da3fee15e7aad295f9e",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s73_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-11T02:37:58.124347+08:00",
+      "started_at": "2026-12-11T02:34:11.923676+08:00",
+      "gpu_seconds": 226.20062470436096,
+      "elapsed_seconds": 226.20062470436096,
+      "exit_code": -15,
+      "attempt_id": "s31_d_transfer_Y2_s73_v1",
+      "command": [
+        "/home/imc/anaconda3/envs/mot-det/bin/python",
+        "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py",
+        "head",
+        "--lane",
+        "transfer",
+        "--target",
+        "Y2",
+        "--seed",
+        "73",
+        "--physical",
+        "7"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "logical_to_physical": [
+        [
+          0,
+          7
+        ]
+      ],
+      "preflight_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s73_v1/launch.json",
+      "preflight_sha256": "868c4c11cfa5ce8f510f282706158d3fb5ae99ea92ef294d2d392c3dda1804b6",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": "See preflight exact weight/cache locks"
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "eval_id": "s31_hybrid_dance_bundle.json",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/official/hybrid/dance/bundle.json",
+      "sha256": "4dea0b55bef947ebfd0e4b254712cbb32ca191e930173b167952822575583e0c",
+      "status": "COMPLETED",
+      "reused": false
+    },
+    {
+      "eval_id": "s31_hybrid_sports_bundle.json",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/official/hybrid/sports/bundle.json",
+      "sha256": "08eec2eb5e70ed9701c5bba38880f9a07ff20b600fa84f07c2d7ef397e66f77b",
+      "status": "COMPLETED",
+      "reused": false
+    },
+    {
+      "eval_id": "s31_occ_dance_bundle.json",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/official/occ/dance/bundle.json",
+      "sha256": "6766ca929f5a61d3eea76f0de0cd26d60606e817754cc0e14fd9099dc483de98",
+      "status": "COMPLETED",
+      "reused": false
+    },
+    {
+      "eval_id": "s31_occ_sports_bundle.json",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/official/occ/sports/bundle.json",
+      "sha256": "2c95fbcbd6346490bdcfcc4bfb7e9be915dc0444d5c7580e77da22cfaf1ee103",
+      "status": "COMPLETED",
+      "reused": false
+    },
+    {
+      "eval_id": "reused_s30v2_dance",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/official/dance/bundle.json",
+      "status": "COMPLETED",
+      "reused": true
+    },
+    {
+      "eval_id": "reused_s30v2_sports",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/official/sports/bundle.json",
+      "status": "COMPLETED",
+      "reused": true
+    }
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null,
+    "units": "0\u2013100 ratio metrics; absolute count metrics",
+    "aggregate": "Official TrackEval COMBINED_SEQ; sport strata recomputed by official aggregator",
+    "shared_control_seed": "Source seed0 retained exactly once; not an independent seed replication",
+    "official_scored_mot17": false
+  },
+  "training": {
+    "recipe": {
+      "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+      "total_parameters": 356482,
+      "declared_trainable_parameters": 356482,
+      "effective_capacity_evidence": "All model.parameters() passed to AdamW; CPU acceptance checks trainable count and finite backward. No claim that every scalar has nonzero gradient at every step.",
+      "optimizer": {
+        "name": "AdamW",
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "batch_frames": 3,
+        "gradient_clip_norm": 2.0,
+        "precision": "FP32, TF32 disabled",
+        "schedule": "cosine per optimizer step to 0.1*initial LR"
+      },
+      "loss_weights": {
+        "association": 1.0,
+        "contrastive": 0.5,
+        "visibility": 0.35,
+        "separation": 0.1
+      },
+      "epochs": 6,
+      "selection": "Fixed epoch6 final checkpoint only; no intermediate val checkpoint selection",
+      "validation_frequency": "One completed final-weight full validation evaluation; no observed per-epoch validation metric",
+      "fit_exposure": {
+        "dance": {
+          "fit_items_per_epoch": 20355,
+          "optimizer_steps_per_seed": 40710,
+          "samples_per_seed": 122130
+        },
+        "sports": {
+          "fit_items_per_epoch": 13709,
+          "optimizer_steps_per_seed": 27420,
+          "samples_per_seed": 82254
+        }
+      },
+      "seeds": [
+        13,
+        37,
+        73
+      ],
+      "curve_export": {
+        "wide": "learning_curves.csv",
+        "long": "learning_curves_long.csv",
+        "sampling": "first/every100/epochfinal; full raw steps.jsonl hash-verified on data disk"
+      },
+      "sources": {
+        "scripts/s26_trackers.py": "9e211f80b45f27126dc9f13f8e4eecd51788a5f6f2446f98f8f852f9cfd4f710",
+        "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+        "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+        "scripts/s30_v2_student.py": "47115dc2bf7d9d5c8b7a08106aa42fd5306bdbf591205978a00307bc0257c745"
+      },
+      "mot17_indomain_fit": "NOT_RUN; transfer calibration failed before in-domain wave"
+    },
+    "checkpoints": [
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 13,
+          "epochs": 6,
+          "steps": 40710,
+          "samples": 122130,
+          "parameters": 356482,
+          "fit_items_per_epoch": 20355,
+          "elapsed_seconds": 3820.2329090780113,
+          "peak_bytes": 161798656,
+          "physical_gpu": 4,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "f383bc8bf41c8ffe59d629eb659f2b1dac49f23da931148d924254372630c1e7",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "980699601060027a1ed17e5af78261d9592b6c6c24df2034ab02196ab665aa6a"
+      },
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed37/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 37,
+          "epochs": 6,
+          "steps": 40710,
+          "samples": 122130,
+          "parameters": 356482,
+          "fit_items_per_epoch": 20355,
+          "elapsed_seconds": 3853.5859728800133,
+          "peak_bytes": 165170176,
+          "physical_gpu": 6,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed37/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "51d1a7848d6718b515ffa19697f6b78035f1a87d6b64b01fab097c69fbf7ea69",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "dccddbe44d5f9848ae84da48baf7ba91126247e7a10c8711dfb9cb3a487d05c4"
+      },
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed73/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 73,
+          "epochs": 6,
+          "steps": 40710,
+          "samples": 122130,
+          "parameters": 356482,
+          "fit_items_per_epoch": 20355,
+          "elapsed_seconds": 3847.5890458209906,
+          "peak_bytes": 159259648,
+          "physical_gpu": 7,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed73/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "5b5bb56808bbb1f14a1da66f1cdfb54d4059690696cadfccc7df650c222a6f24",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "aa7210bb27367cf29d2605633f88ed0d656d0c2185873b90e1825c938652ec00"
+      },
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed13/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 13,
+          "epochs": 6,
+          "steps": 27420,
+          "samples": 82254,
+          "parameters": 356482,
+          "fit_items_per_epoch": 13709,
+          "elapsed_seconds": 3040.069291137974,
+          "peak_bytes": 1115077632,
+          "physical_gpu": 1,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed13/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "c30a3ba7630e52c33b9892de3668c0ca5903a411c0a5d26ae35428958ecadaa3",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "2d4cab6198dcb50223c177cdaa21d4250cd0ae958f6bb083b46458a91c97ddc8"
+      },
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed37/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 37,
+          "epochs": 6,
+          "steps": 27420,
+          "samples": 82254,
+          "parameters": 356482,
+          "fit_items_per_epoch": 13709,
+          "elapsed_seconds": 2980.4160829569446,
+          "peak_bytes": 1120490496,
+          "physical_gpu": 2,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed37/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "bdb96cd4ecbbc26ac14dba3a0330938b488208958ce7189615b82a71875bc299",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "1b0e73d6c4f040d402d0a58b4bdbeecbf7b366d5ad35dfdf2f466ee80efbacde"
+      },
+      {
+        "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed73/pair_fit/B2_PAFPN_RT/summary.json",
+        "summary": {
+          "status": "COMPLETED",
+          "arm": "B2_PAFPN_RT",
+          "kind": "pafpn",
+          "seed": 73,
+          "epochs": 6,
+          "steps": 27420,
+          "samples": 82254,
+          "parameters": 356482,
+          "fit_items_per_epoch": 13709,
+          "elapsed_seconds": 3043.6929710019613,
+          "peak_bytes": 1117302272,
+          "physical_gpu": 3,
+          "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed73/pair_fit/B2_PAFPN_RT/final.pt",
+          "checkpoint_sha256": "6953564fdd33b02b17e93d8521fea50cfbb6292f45eb6395afaa0dc6cc63a6a1",
+          "reload": "EXACT"
+        },
+        "selection": "fixed epoch6 final; no val-based checkpoint choice",
+        "raw_step_sha256": "e7d0baee9783e4d34f9af202b484c233d93f965c39ddd6937e76ca5c2353856e"
+      }
+    ],
+    "verification": "post_execution_checks.json; every recorded step finite/sequential; final weights SHA checked"
+  },
+  "environment_artifact_id": null,
+  "resources": {
+    "original_execution_receipt": {
+      "status": "STOPPED_PARTIAL",
+      "at": "2026-12-11T02:38:01.264955+08:00",
+      "failure": {
+        "at": "2026-12-11T02:38:01.262067+08:00",
+        "error": "CalledProcessError(1, ['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17.py', 'execute'])",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s31_pipeline.py\", line 75, in main\n    cpu('d_mot17','s31_mot17','execute')\n  File \"/home/imc/yzy/MOT/scripts/s31_pipeline.py\", line 14, in cpu\n    subprocess.run(command(module,*args,scorer=scorer),cwd=ROOT,env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONPATH=f'{ROOT / \"scripts\"}:{S26 / \"python_deps\"}',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'),stdout=out,stderr=subprocess.STDOUT,check=True)\n  File \"/home/imc/anaconda3/envs/mot-det/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17.py', 'execute']' returned non-zero exit status 1.\n"
+      },
+      "usage": {
+        "wall_hours": 3.8538134674893487,
+        "gpu_hours": 14.16856663816505
+      },
+      "disk": {
+        "used_bytes": 15608549121,
+        "free_bytes": 3051593383936
+      }
+    },
+    "original_wall_hours": 3.8538134674893487,
+    "original_gpu_hours": 14.16856663816505,
+    "reported_data_disk_bytes": 15608549121,
+    "physical_gpu_allowed": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "physical_gpu_forbidden": [
+      0,
+      5
+    ],
+    "gpu_launch_records": "post_execution_checks.json",
+    "cpu_report_controller_CUDA_VISIBLE_DEVICES": "",
+    "post_stop_elapsed_policy": "Calendar elapsed after original stop is not new GPU compute; original eight-hour wall budget expired, no automatic reset",
+    "cpu_core_hours": null,
+    "cpu_core_hours_unavailable_reason": "Not measured in original resource guard",
+    "post_stop_cpu_forensics": {
+      "classification": "post-stop CPU-only engineering evidence, not tracking performance or independent experiment reproduction",
+      "run_id": "s31_poststop_cpu_nan_replay_v1",
+      "status": "REPRODUCED",
+      "elapsed_seconds": 19.946446515037678,
+      "steps_replayed": 853,
+      "gpu_workloads": 0,
+      "optimizer_steps": 0,
+      "tracking_scores_computed": 0,
+      "repair_applied": false,
+      "first_invalid_geometry": {
+        "sequence": "MOT17-02-FRCNN",
+        "source_train_frame": 298,
+        "calibration": [
+          0.55,
+          0.35,
+          0.3
+        ],
+        "area": -896.1766892918922,
+        "aspect": 0.3359019135537576
+      },
+      "nonfinite_box_conversion": {
+        "source_train_frame": 299,
+        "reason": "sqrt of negative area*positive aspect"
+      },
+      "candidate_check": {
+        "status": "PASS",
+        "authoritative_receipt": "evidence/poststop_cpu/candidate_acceptance_v2.json",
+        "scope": "Captured invalid/valid pure states only; original/candidate both retire invalid state with0 retained, valid prediction bitwise equal",
+        "runtime_repair_installed": false,
+        "gpu_acceptance": "NOT_RUN"
+      },
+      "proposal_status": "DRAFT_AWAITING_USER_BUDGET_APPROVAL; separate2h/12GPUh MOT17-only v3, not an automatic extension of S31",
+      "source_hashes": {
+        "/home/imc/yzy/MOT/scripts/s31_cpu_forensics.py": "23c67cc83f3ad68dacbbad0e82edecf9d3bfbefa60355ee7a3193318d98a79b8",
+        "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/protocol.json": "d580291801ff6125cf2fe5e9a6366cc49bdb83486739f6208b89fa2994a2e4ce",
+        "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/result.json": "106be65bfae5a4ba640dcafae224a73289411e4bfd502dc3280be4f6031b66d1",
+        "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/candidate_acceptance.json": "5402086f6e499a16faa7280f01c0aeef5f5dbc4061bae12d0871e6ff7487ae86",
+        "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/candidate_acceptance_v2.json": "d0512a144fbc50a6ebd6bca076db7711763e1d1768ca0fa2e815a1ba4d148c68",
+        "/home/imc/yzy/MOT/local/s31_mot17_runtime_repair_v3/proposal.yaml": "b45217abcf8338bea7909f3e51eb823b4dae04ecc3deadc1476d4105ca69561d"
+      },
+      "limitation": "CPU FP32 head arithmetic may differ slightly from GPU; unchanged failure replay locates numerical fault only. Candidate checks do not establish a full rollout, official score, or GPU acceptance."
+    },
+    "original_absolute_wall_window": {
+      "start": "2026-12-10T22:46:47.536539+08:00",
+      "deadline": "2026-12-11T06:46:47.536539+08:00",
+      "continuation_resets_window": false,
+      "separate_new_budget_authorized": false
+    }
+  },
+  "omissions": [
+    {
+      "file_or_field": "MOT17 official metrics/indomain learning curves",
+      "reason": "Transfer Hybrid calibration failure halted stage before scoring or in-domain fitting"
+    },
+    {
+      "file_or_field": "same-state candidate scores and per-identity causal association attribution",
+      "reason": "Not archived in these independent rollout conditions; no new replay experiment authorized for report completion"
+    },
+    {
+      "file_or_field": "per-epoch validation curves",
+      "reason": "Fixed final-only checkpoint design evaluated once; no intermediate validation measurements"
+    },
+    {
+      "file_or_field": "post-exit raw Sports ROI arrays",
+      "reason": "Anonymous RAM released with controller; current digest receipts compare against S30v2, not independent raw-byte recomputation"
+    },
+    {
+      "file_or_field": "canonical ARIS evidence_check.py",
+      "reason": "Resolver/helper unavailable; transparent local numeric-token existence check recorded, semantic review still required"
+    },
+    {
+      "file_or_field": "independent experiment reproduction",
+      "reason": "Not performed; deterministic reconciliation and same-family semantic reviews do not reproduce experiments"
+    }
+  ],
+  "limitations": [
+    "SAM2-derived occupancy is a quantized archived model pseudo-label, not human visible/depth GT; projection cannot establish true occluder depth.",
+    "PolicyTracker already shared native ORU; new Hybrid bundle is not an ORU-only ablation or an official Hybrid-SORT reproduction.",
+    "All val scopes were previously exposed; no new validation tuning is authorized; fixed promotion gates are investment criteria, not statistical significance or global SOTA proof.",
+    "OCC-only vs silhouette changes full label distribution and independently fitted heads/calibration; it cannot isolate det_quality as the sole causal mediator.",
+    "S27 Dance seed13 retains historical S26 non-strict calibration; Sports is CROSS_TRACKING_DETECTOR_TRANSFER.",
+    "Teacher GT prompts in archived chunks may cross student calibration-tail boundaries; these training tails are not independent of teacher target generation.",
+    "MOT17 v2 forbids the full-train bytetrack_x_mot17 test model; user authorized official ablation plus checksum-verified COCO-only fallback. Dataset-exposure provenance is documentary, not cryptographically attested.",
+    "Original design prose incorrectly described ORU as absent; source PolicyTracker already uses native OC-SORT ORU. No duplicate ORU or ORU-only novelty is established.",
+    "OCM uses official angular normalization 0.20*(0.5-acos(cos)/pi)*confidence, not raw cosine. Hybrid is a custom bundle, not an official Hybrid-SORT reproduction.",
+    "B1 has356,353 parameters and B2 has356,482 (+129); matching nominal recipe is not exact parameter equality.",
+    "MOT17 current detector is approved half-train ablation; reused Dance heads inherit full-MOT17-pretrained upstream feature lineage and target-train-tail calibration, so transfer is not zero-label or exposure-free.",
+    "Cases are post-result lexicographic video sign-stratum samples; no unchanged selected seed13 videos exist. Full causal action evidence is unavailable.",
+    "Native B0_OCSORT_USEBYTE uses its native output policy; B0_KALMAN_MATCHED is the closer strict-emission control. Native B0 comparisons are whole-system references."
+  ],
+  "next_action": "\u7814\u7a76\u7aef\u590d\u6838\u73b0\u6709S31\u90e8\u5206\u7ed3\u679c\u3001\u8d1f\u95e8\u4e0e\u5931\u8d25\u8bc1\u636e\uff0c\u5e76\u7b49\u5f85\u5355\u72ec\u6709\u754cMOT17\u4fee\u590d\u9884\u7b97\u6388\u6743\uff1bS31\u4fdd\u6301\u505c\u6b62\uff0c\u65e0\u664b\u7ea7/\u65b0test35\u5305\uff0cMOT17\u672a\u8bc4\u5206/\u672a\u5b8c\u6210\u3002\u4efb\u4f55\u6062\u590d\u5fc5\u987b\u6709\u5355\u72ec\u7248\u672c/\u8fd0\u884cID\u30012h/12GPUh\u6388\u6743\u9884\u7b97\u53ca\u76f8\u5e94\u5931\u8d25\u4fee\u590d\u95e8\uff0c\u4e0d\u80fd\u9759\u9ed8\u91cd\u7f6e\u539f8h\u9884\u7b97\u3002",
+  "execution_status": "STOPPED_PARTIAL",
+  "scientific_decision": "STOP_CURRENT_METHOD",
+  "reporting_status": "ARCHIVED_STOPPED_PARTIAL_REVIEWS_COMPLETE_USER_DECLINED_MOT17_RERUN",
+  "conditional_scopes": [
+    {
+      "condition": "B2_HYBRID_SAM2_OCC_ONLY",
+      "domain": "dance",
+      "seeds": [
+        13,
+        37,
+        73
+      ],
+      "status": "NOT_RUN",
+      "gate_triggered": false,
+      "reason": "OCC 3-seed mean HOTA did not exceed Y2 on either domain",
+      "potential_videos_per_seed": 25
+    },
+    {
+      "condition": "B2_HYBRID_SAM2_OCC_ONLY",
+      "domain": "sports",
+      "seeds": [
+        13,
+        37,
+        73
+      ],
+      "status": "NOT_RUN",
+      "gate_triggered": false,
+      "reason": "OCC 3-seed mean HOTA did not exceed Y2 on either domain",
+      "potential_videos_per_seed": 45
+    }
+  ]
+}

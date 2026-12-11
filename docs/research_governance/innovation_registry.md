@@ -1,7 +1,9 @@
-## 2026-12-10 · 立项 S31（路线 2 `Hybrid-OC + B2_PAFPN_RT` 实时 SOTA 冲击 + 路线 1 `SAM2` 纯前后遮挡机理闭环与 `MOT17` 第三基准，`DESIGN_READY_NOT_RUN`）
+## 2026-12-11 · S31部分执行归档收口（`STOPPED_PARTIAL / NO_PROMOTION`，用户决定不补跑 MOT17）
 
-- 见 **[S31 任务书](../a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md)** 与 **[S31 冻结协议](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
-- 零检测重训、零 `SAM 2.1` 重提，三轨并进：① 将零参数实时前端升级为 `Hybrid-OC`（`HMIoU + OCM + ORU + TCM + OCR`）验证 `B2_HYBRID_PAFPN_RT` 能否在 `>= 17 FPS` 冲刺 `val25 >= 60.40`（`test35 64–66+` 轻量实时 SOTA）并稳定胜出 `B0_HYBRID / B1_HYBRID`；② 复用 S30 v2 `masks.npz` 构造保留背景的纯像素前后遮挡监督 `B2_PAFPN_RT_SAM2_OCC_ONLY`（均值 `~0.85–0.92`）闭环验证 S30 剪影塌缩根因与排球修复；③ 在标准 `MOT17-train-half → MOT17-val-half` 验证第三基准泛化（带优雅降级保护）。
+- [权威报告](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md) · [实验审计](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md) · [任务书](../a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md) · [协议v2](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)。Track1/2已执行，不能再标DESIGN_READY_NOT_RUN；全S31未完成。
+- Track1 Dance Hybrid `60.270590 ± 0.722408`，vs Y2 `+0.663263`，未过`60.40 / +0.80`门；Sports vs Y2 `−0.820730`。零参数组合属于自定义Hybrid整包，非官方Hybrid-SORT复现或全球SOTA证据；原PolicyTracker已共享native ORU，ORU不是本轮新增缺失组件。无晋级/test35新包。
+- Track2 OCC vs剪影Dance `−0.538514 HOTA / −0.741290 AssA`，Sports `+0.168876 / +2.110472`，共同主门失败；恢复预测质量尺度不足以确证det_quality唯一根因。OCC仍为SAM2伪标签，不是真实前后深度GT。
+- Track3 MOT17数据/ablation权重可用，但迁移Hybrid标定非有限Kalman预测停机，`0/26`官方评分，域内训练未启动；第三基准主张证据不足。原执行`3.853813h / 14.168567 GPUh / 14.537 GiB`，无自动重置过期墙钟预算。两路独立只读审阅已完成（审计 `WARN`，主张 `NO_PROMOTION`），**用户决定本轮就此归档、不补跑 MOT17**，仅作研究端复核与新方向转向。
 
 ## 2026-12-10 · S30 v2 复核收口（`COMPLETED_STAGE_E` · 审计 `PASS` · 剪影蒸馏 `NO_PROMOTION / STOP_ROUTE` · 同步确认 `B2_PAFPN_RT` SportsMOT 3 种子 `+1.404`）
 

@@ -1,0 +1,498 @@
+{
+  "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+  "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+  "locks": {
+    "a_occ_runtime_lock.json": {
+      "at": "2026-12-10T22:46:47.787597+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "01b5f6aae223d0273f3efb23952ec749fa128d23239541803dd1f1a493121b27",
+      "sources": {
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0"
+      },
+      "choices": {
+        "other_mask_projection": "area integral of quantized28x28 GTcrop, exclude ownGT, max across other masks, background1",
+        "audit_groups": "same5 fixed S30v2 diagnostic_train; per-matched-detection cell mean weighted by object-frames; unoccluded maxGTIoU<.05/high>=.30"
+      }
+    },
+    "a_hybrid_runtime_lock.json": {
+      "at": "2026-12-10T22:52:21.409289+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "01b5f6aae223d0273f3efb23952ec749fa128d23239541803dd1f1a493121b27",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_runtime.py": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927"
+      },
+      "choices": {
+        "HMIoU": "IoU*vertical_intersection/vertical_union",
+        "OCM": "exact OC-SORT angular normalized cosine0.20*(0.5-acos(cos)/pi)*det_conf",
+        "ORU": "shared unchanged existing OC-SORT native KF, not applied twice",
+        "TCM": "-0.10 abs confidence difference high stage",
+        "OCR": "last observed HMIoU+normalized learned cosine,legalIoU>=.05 or normalizedcenter<=1.5; B0 cutoff.25; learned calibratedhigh cutoff",
+        "B0_fixed_calibration": [
+          0.0,
+          0.35,
+          0.3
+        ],
+        "no_claim_of_official_HybridSORT_reproduction": true
+      }
+    },
+    "track3_v2_authorization_lock.json": {
+      "at": "2026-12-10T23:12:38.678857+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17.py": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+        "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+        "scripts/s31_mot17_worker.py": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_report.py": "60692792bc54ab3460c7afd7be7755a1f7c4287a8cb99fb12b8d0f7b9e3b415b",
+        "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+        "scripts/s31_scoring.py": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+        "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "decision": "APPROVED_ABLATION",
+        "at": "2026-12-10T23:12:38.675654+08:00",
+        "protocol_version": 2,
+        "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+        "source": "explicit user async reply",
+        "primary": {
+          "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+          "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+        },
+        "fallback": {
+          "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+          "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+          "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+        },
+        "forbidden": "bytetrack_x_mot17.pth.tar",
+        "track1_track2_unchanged": true,
+        "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+      }
+    },
+    "d_mot17_runtime_lock.json": {
+      "at": "2026-12-11T02:32:44.793612+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17.py": "42b8453b65ff731e6a4e1eb7b9dac03f4b6418998bb3b909331a3a2de7da2610",
+        "scripts/s31_mot17_acquire.py": "343a0ecc98e7998a24696e2c08a9b1e9e863a2b2c31e6abfbafc20b20757e487",
+        "scripts/s31_mot17_worker.py": "7076388228d701ce956518afda5923116366d7fc2b6d1154e557fdd4f1d14ce2",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_report.py": "2b225c1b1b675afbfc0ae42fed95b38d60b6f0b0e99fc6e1f48d05ffd2827b9f",
+        "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+        "scripts/s31_scoring.py": "259466993e5b87818163c9a940db758b91a709d87e500aed091419349f072883",
+        "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "detector": {
+          "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+          "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+          "official_model": "ByteTrack_ablation",
+          "num_classes": 1,
+          "person_class": 0,
+          "authorized_resolution": {
+            "decision": "APPROVED_ABLATION",
+            "at": "2026-12-10T23:12:38.675654+08:00",
+            "protocol_version": 2,
+            "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+            "source": "explicit user async reply",
+            "primary": {
+              "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+              "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+            },
+            "fallback": {
+              "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+              "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+              "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+            },
+            "forbidden": "bytetrack_x_mot17.pth.tar",
+            "track1_track2_unchanged": true,
+            "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+          }
+        },
+        "half_split": "floor_N/2",
+        "train_tail": 0.15,
+        "transfer": "frozen Dance heads, train-tail-calibrated on MOT17; no head optimizer",
+        "indomain": "6epochs B1/B2 seeds13,37,73; same weights evaluated plain and Hybrid",
+        "matrix_resolution": "include B1Hybrid transfer as requested in task text; scientific controls unchanged",
+        "val_tuning": false
+      }
+    },
+    "mot17_runtime_lock.json": {
+      "at": "2026-12-11T02:32:44.790696+08:00",
+      "detector": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+        "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+        "official_model": "ByteTrack_ablation",
+        "num_classes": 1,
+        "person_class": 0,
+        "authorized_resolution": {
+          "decision": "APPROVED_ABLATION",
+          "at": "2026-12-10T23:12:38.675654+08:00",
+          "protocol_version": 2,
+          "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+          "source": "explicit user async reply",
+          "primary": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+            "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+          },
+          "fallback": {
+            "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+            "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+            "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+          },
+          "forbidden": "bytetrack_x_mot17.pth.tar",
+          "track1_track2_unchanged": true,
+          "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+        }
+      },
+      "sequences": {
+        "train": {
+          "MOT17-02-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-02-FRCNN",
+            "frames": 300,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "6a4601b5e06db7867a79b399fc5bee0c748da7ebdbcc016799ef6db4b9d7e9f5",
+            "seqinfo_sha256": "ec0d5dfe226973d8a051c639c36418a14c2808aecfad9c664a01b94060dab42a",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-02-FRCNN",
+            "source_frames": [
+              1,
+              300
+            ]
+          },
+          "MOT17-04-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-04-FRCNN",
+            "frames": 525,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "f728ff01b02ee314e72c62a54a47b6671eff51d00c5c6dbc9e3fa875d9e1231f",
+            "seqinfo_sha256": "b378119772a20d507398ea438769729637cfdd31622a4b6134b8ad3a3978e1d0",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-04-FRCNN",
+            "source_frames": [
+              1,
+              525
+            ]
+          },
+          "MOT17-05-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-05-FRCNN",
+            "frames": 418,
+            "width": 640,
+            "height": 480,
+            "digits": 6,
+            "gt_sha256": "f77f1de835040c3fb1bb86c570eb73748b9e32e6d517563ca8dddc223c7924a1",
+            "seqinfo_sha256": "cfc5d1c4d383c74465069581c23b08babe3847392fa77bcc1c511556745b0e46",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-05-FRCNN",
+            "source_frames": [
+              1,
+              418
+            ]
+          },
+          "MOT17-09-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-09-FRCNN",
+            "frames": 262,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "868d23ab5ac115b1ee83fc675b0d8a22a78d33822bb7476bc3357d0ccfa7289a",
+            "seqinfo_sha256": "bad6145a4c2e28e15a9d333b5af46407113660902367cd738e4916d29f297183",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-09-FRCNN",
+            "source_frames": [
+              1,
+              262
+            ]
+          },
+          "MOT17-10-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-10-FRCNN",
+            "frames": 327,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "a1be46ccc21133a3884a7fd0071f0b6874e78fd5e8a28b30abf85fa551108eb3",
+            "seqinfo_sha256": "570bec2eb2fb0c5f89105dd0a52327a34785dc46ecef36c890876648a333644c",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-10-FRCNN",
+            "source_frames": [
+              1,
+              327
+            ]
+          },
+          "MOT17-11-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-11-FRCNN",
+            "frames": 450,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "5fd4c3faf11d7aeb1fe9ce19ff1ccb797896d7de47c0fdca26a7f44d7d0e86e2",
+            "seqinfo_sha256": "cba812ef4ec9f970bc47b415afa4ebed87ac7d90ce6e13cd9e296699cdbf7f62",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-11-FRCNN",
+            "source_frames": [
+              1,
+              450
+            ]
+          },
+          "MOT17-13-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-13-FRCNN",
+            "frames": 375,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "bf4a4a4c2365369b8bb95985a92d72717caa0eb50559e5015578bf5a1ee960a0",
+            "seqinfo_sha256": "5947861eebcdfedec131760bf150d55f0b8ac226b8277d2e4adbbc040901b0c4",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-13-FRCNN",
+            "source_frames": [
+              1,
+              375
+            ]
+          }
+        },
+        "val": {
+          "MOT17-02-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-02-FRCNN",
+            "frames": 300,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "86dc83749c069d18adf985e682a7ed475c3c22b0543049d6dbb574479dd0b8b9",
+            "seqinfo_sha256": "ec0d5dfe226973d8a051c639c36418a14c2808aecfad9c664a01b94060dab42a",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-02-FRCNN",
+            "source_frames": [
+              301,
+              600
+            ]
+          },
+          "MOT17-04-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-04-FRCNN",
+            "frames": 525,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "d79cfc8e89e78aefe92a09431972968f3cf55e6e074928b3e2a76a96c75cfe23",
+            "seqinfo_sha256": "b378119772a20d507398ea438769729637cfdd31622a4b6134b8ad3a3978e1d0",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-04-FRCNN",
+            "source_frames": [
+              526,
+              1050
+            ]
+          },
+          "MOT17-05-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-05-FRCNN",
+            "frames": 419,
+            "width": 640,
+            "height": 480,
+            "digits": 6,
+            "gt_sha256": "639ab83c9c3c641477bf170f793561c892dd34b3159918ab0c5cb63db86de2e0",
+            "seqinfo_sha256": "59eef57cc7e13c44552d86b277badfbd924b20f1974954e30dd9c1a031491d76",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-05-FRCNN",
+            "source_frames": [
+              419,
+              837
+            ]
+          },
+          "MOT17-09-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-09-FRCNN",
+            "frames": 263,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "6a6550ebeab5439110eaaf49e1c546a697fa7608a86d78dd8b08eddef88ba5f5",
+            "seqinfo_sha256": "37b6d9aeeea2d7b9d62a8ae8b5020ea1cb15a427c1acffc05bd95674743cd06d",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-09-FRCNN",
+            "source_frames": [
+              263,
+              525
+            ]
+          },
+          "MOT17-10-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-10-FRCNN",
+            "frames": 327,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "0b470916a6cb00b1b9cdfbd9e34bb64ad1341b9602340d229e3dfe047fb5c5e1",
+            "seqinfo_sha256": "570bec2eb2fb0c5f89105dd0a52327a34785dc46ecef36c890876648a333644c",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-10-FRCNN",
+            "source_frames": [
+              328,
+              654
+            ]
+          },
+          "MOT17-11-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-11-FRCNN",
+            "frames": 450,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "39d774f3d044720a5c42fd192177d8fb07980afb176b573aff0c522ec38116cb",
+            "seqinfo_sha256": "cba812ef4ec9f970bc47b415afa4ebed87ac7d90ce6e13cd9e296699cdbf7f62",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-11-FRCNN",
+            "source_frames": [
+              451,
+              900
+            ]
+          },
+          "MOT17-13-FRCNN": {
+            "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-13-FRCNN",
+            "frames": 375,
+            "width": 1920,
+            "height": 1080,
+            "digits": 6,
+            "gt_sha256": "22ddb40e5d8f7fa961a076953cee283734ca10c38882bd5e1195154f0963418d",
+            "seqinfo_sha256": "5947861eebcdfedec131760bf150d55f0b8ac226b8277d2e4adbbc040901b0c4",
+            "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-13-FRCNN",
+            "source_frames": [
+              376,
+              750
+            ]
+          }
+        }
+      },
+      "protocol": "first floor(N/2) train, remaining val; remap eachhalf to1",
+      "calibration": "last15percent of every train-half sequence",
+      "source_caveats": [
+        "Detector half-train provenance is documented by official model zoo, not a cryptographically attested image manifest.",
+        "Dance pretrained association heads learned on Dance features from S26 detector with full-MOT17 pretraining; historical upstream exposure is disclosed.",
+        "Transfer lane reuses Dance head weights but calibrates on MOT17 train-tail GT; this is calibrated transfer, not zero-label transfer."
+      ]
+    },
+    "continuation_stage_b_lock.json": {
+      "at": "2026-12-10T22:54:59.320108+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "01b5f6aae223d0273f3efb23952ec749fa128d23239541803dd1f1a493121b27",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_runtime.py": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "auto": "B Track2 then C Hybrid then D conditional MOT17 then E report/STOP",
+        "third_track_requires": "user resolution of incorrect full-train detector assertion",
+        "cpu_acceptance": "exact OCC target pooling and shared native ORU state recovery PASS",
+        "GPU1_physical_prefix": "7 frozen-head/motion conditions PASS"
+      }
+    },
+    "b_training_observation_runtime_lock.json": {
+      "at": "2026-12-10T23:10:37.537664+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "01b5f6aae223d0273f3efb23952ec749fa128d23239541803dd1f1a493121b27",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17.py": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+        "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+        "scripts/s31_mot17_worker.py": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_report.py": "60692792bc54ab3460c7afd7be7755a1f7c4287a8cb99fb12b8d0f7b9e3b415b",
+        "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+        "scripts/s31_scoring.py": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+        "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "change": "add GT-free same-input head quality sums during one OCC val rollout; predictions/thresholds/labels/updates unchanged",
+        "reference_heads": [
+          "S30v2 SAM2 silhouette",
+          "S27/S30v2 Y2"
+        ],
+        "scope": "all detector proposals conf>=.10",
+        "no_new_tracking_rollout": true,
+        "results_seen": "engineering gates and historical baselines only; no S31 optimizer/evaluation result"
+      }
+    },
+    "c_hybrid_runtime_lock.json": {
+      "at": "2026-12-11T00:47:19.362692+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17.py": "42b8453b65ff731e6a4e1eb7b9dac03f4b6418998bb3b909331a3a2de7da2610",
+        "scripts/s31_mot17_acquire.py": "343a0ecc98e7998a24696e2c08a9b1e9e863a2b2c31e6abfbafc20b20757e487",
+        "scripts/s31_mot17_worker.py": "7076388228d701ce956518afda5923116366d7fc2b6d1154e557fdd4f1d14ce2",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_report.py": "2b225c1b1b675afbfc0ae42fed95b38d60b6f0b0e99fc6e1f48d05ffd2827b9f",
+        "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+        "scripts/s31_scoring.py": "259466993e5b87818163c9a940db758b91a709d87e500aed091419349f072883",
+        "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "calibration": "exact S24/S27 penalized train-tail grid with STRICT_HIGH_EMIT",
+        "heads": "frozen S27 Dance and S30v2 Sports",
+        "conditional_occ": "3-seed mean HOTA above Y2 in either domain triggers both-domain HybridOCC",
+        "stop": "one route only, no val tuning"
+      }
+    },
+    "b_training_runtime_lock.json": {
+      "at": "2026-12-10T23:01:32.804885+08:00",
+      "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+      "protocol_sha256": "01b5f6aae223d0273f3efb23952ec749fa128d23239541803dd1f1a493121b27",
+      "sources": {
+        "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+        "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+        "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+        "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+        "scripts/s31_mot17.py": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+        "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+        "scripts/s31_mot17_worker.py": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+        "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+        "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+        "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+        "scripts/s31_runtime.py": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927",
+        "scripts/s31_scoring.py": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+        "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+        "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+      },
+      "choices": {
+        "target": "1-max(otherSAM2exclusive28x28 crop area fraction)",
+        "seeds": [
+          13,
+          37,
+          73
+        ],
+        "epochs": 6,
+        "loss_recipe": "exact S26/S27/S30v2",
+        "checkpoint": "fixed final epoch6",
+        "sam2_calls": 0,
+        "detector_training": 0
+      }
+    }
+  }
+}

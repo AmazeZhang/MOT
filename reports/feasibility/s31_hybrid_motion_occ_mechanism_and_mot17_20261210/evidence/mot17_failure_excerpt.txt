@@ -1,0 +1,30 @@
+/media/imc/data/mot-data/third_party/OC_SORT/trackers/ocsort_tracker/ocsort.py:41: RuntimeWarning: invalid value encountered in sqrt
+  w = np.sqrt(x[2] * x[3])
+Calibrated B1_PAFPN_RT strictly on 640 train40 suffix frames.
+eval B1_PAFPN_RT/MOT17-02-FRCNN: rows=6639
+eval B1_PAFPN_RT/MOT17-04-FRCNN: rows=23181
+eval B1_PAFPN_RT/MOT17-05-FRCNN: rows=2694
+eval B1_PAFPN_RT/MOT17-09-FRCNN: rows=2311
+eval B1_PAFPN_RT/MOT17-10-FRCNN: rows=4519
+eval B1_PAFPN_RT/MOT17-11-FRCNN: rows=3970
+eval B1_PAFPN_RT/MOT17-13-FRCNN: rows=2602
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py", line 124, in <module>
+    elif a.action=='head':head(a.lane,a.target,a.seed,a.physical)
+  File "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py", line 104, in head
+    for mode in ('plain','hybrid'):evaluate(model,digest,root/mode,target,mode,seed,physical)
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/imc/yzy/MOT/scripts/s31_mot17_worker.py", line 83, in evaluate
+    native.calibrate(arm,physical)
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/imc/yzy/MOT/scripts/s26_trackers.py", line 781, in calibrate
+    _, _, out = tracker.step(idx, raw, enc, False)
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/imc/yzy/MOT/scripts/s31_hybrid.py", line 66, in step
+    predicted=self.prediction(frame);boxes,feature,quality=encoded;n=len(self.entries)
+  File "/home/imc/yzy/MOT/scripts/s31_hybrid.py", line 60, in prediction
+    if not np.isfinite(box).all():raise RuntimeError('Nonfinite Hybrid-OC Kalman prediction')
+RuntimeError: Nonfinite Hybrid-OC Kalman prediction

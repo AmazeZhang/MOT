@@ -1,0 +1,19 @@
+{
+  "decision": "APPROVED_ABLATION",
+  "at": "2026-12-10T23:12:38.675654+08:00",
+  "protocol_version": 2,
+  "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+  "source": "explicit user async reply",
+  "primary": {
+    "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+    "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+  },
+  "fallback": {
+    "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+    "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+    "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+  },
+  "forbidden": "bytetrack_x_mot17.pth.tar",
+  "track1_track2_unchanged": true,
+  "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+}

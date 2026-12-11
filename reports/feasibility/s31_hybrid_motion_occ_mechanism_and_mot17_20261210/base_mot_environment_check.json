@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "at": "2026-12-11T02:38:01.709843+08:00",
+  "before_package_count": 310,
+  "after_package_count": 310,
+  "safe_runtime_versions": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "opencv-python": "4.11.0.86"
+  },
+  "before_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/base_mot_environment_before.json",
+  "before_sha256": "42091f419ca595695ccd818666efeefb1cb4cf80e0bc5432d03eafeef797f957",
+  "after_source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/base_mot_environment_after.json",
+  "after_sha256": "5dffdccf9c1e59baa0afab1916d17d913ef5c1b538280fff9dfeff2f54851be5",
+  "runtime_overlay": {
+    "path": "/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps",
+    "existing_reused_versions": {
+      "calflops": "0.3.2",
+      "requests": "2.32.3",
+      "idna": "3.10",
+      "certifi": "2025.1.31",
+      "safetensors": "0.5.3",
+      "charset-normalizer": "3.4.1",
+      "regex": "2024.11.6",
+      "transformers": "4.51.3",
+      "faster-coco-eval": "1.7.0",
+      "accelerate": "1.6.0",
+      "pyarrow": "18.1.0",
+      "huggingface-hub": "0.30.2",
+      "einops": "0.8.1",
+      "tokenizers": "0.21.1",
+      "urllib3": "2.3.0",
+      "psutil": "6.1.1"
+    },
+    "excluded_from_base_installation_comparison": true
+  },
+  "limitation": "exact base-installation package-name/version equality, not a byte-for-byte environment filesystem audit; existing S26 PYTHONPATH dependencies recorded separately; full records remain on data disk"
+}

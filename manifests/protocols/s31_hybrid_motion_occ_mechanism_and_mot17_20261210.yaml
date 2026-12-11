@@ -1,5 +1,5 @@
 protocol_id: s31_hybrid_motion_occ_mechanism_and_mot17_20261210
-version: 1
+version: 2
 created_on: '2026-12-10'
 status: DESIGN_READY_NOT_RUN
 task_document: docs/a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md
@@ -39,7 +39,7 @@ purpose: >
   (Track 3 — Route 1b Third Benchmark Generalization: MOT17-train-half -> MOT17-val-half):
       Validate B0_OCSORT / B0_HYBRID / B1_PAFPN_RT / B2_PAFPN_RT (+ Hybrid-OC) on MOT17-val-half
       (7 FRCNN sequences, second half of each train sequence) using standard official
-      bytetrack_x_mot17.pth.tar (MOT17-train-half + CrowdHuman, zero MOT17-val-half overlap) for
+      bytetrack_ablation.pth.tar (documented MOT17-train-half + CrowdHuman) with authorized COCO-only fallback for
       both zero-shot DanceTrack->MOT17 transfer and in-domain MOT17-train-half 3-seed retraining,
       with graceful BLOCKED_UNAVAILABLE_MOT17 fallback if external MOT17 download is blocked.
 
@@ -71,20 +71,29 @@ frozen_assets_and_detectors:
     reused_sam2_masks: /media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/sports_train
     transient_roi_ram_storage_authorized: true
   mot17:
-    detector_ckpt: /media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar
+    detector_ckpt_primary: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar
+    primary_official_name: bytetrack_ablation.pth.tar
+    primary_official_url: https://drive.google.com/uc?id=1iqhM-6V_r1FpOlOzrdP_Ejshgk0DxOob
+    primary_sha256: 26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a
+    detector_ckpt_fallback: /media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth
+    fallback_sha256: 6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161
+    fallback_label: COCO_ONLY_ZERO_MOT17_DETECTOR
+    forbidden_detector: /media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar
     pafpn_projection_lock: frozen S26 pafpn_proj.pt
     split_protocol: standard_ByteTrack_OCSORT_MOT17_half_split_7_FRCNN_sequences
     train_split: first_half_frames_1_to_floor_N_div_2
     val_split: second_half_frames_floor_N_div_2_plus_1_to_N
     calibration_holdout: last_15_percent_of_MOT17_train_half_strictly_zero_val_half_overlap
     provenance_disclosure: >
-      bytetrack_x_mot17.pth.tar is the standard public MOT17-train-half + CrowdHuman YOLOX-X
-      detector used by ByteTrack, OC-SORT, and Hybrid-SORT on MOT17-val-half (zero val-half
-      overlap). Must verify exact checkpoint SHA-256 and zero val-half frame exposure.
+      Prefer official ByteTrack ablation checkpoint documented as MOT17-train-half plus CrowdHuman,
+      verified by strict CPU architecture load and exact SHA-256. Never use the full-MOT17 test detector.
+      If the primary asset cannot be downloaded, use the verified pure COCO checkpoint and disclose
+      COCO_ONLY_ZERO_MOT17_DETECTOR, preserving its 80-class architecture and person-class filtering.
+      Training-data provenance is documentary; no cryptographic per-frame training manifest is available.
     graceful_blocker_policy: >
-      Check /media/imc/data/mot-data/datasets/MOT17 (and downloads) first. If absent, attempt
-      clean download from official MOTChallenge / HuggingFace mirror. If blocked by network,
-      missing mirror, or CAPTCHA, record BLOCKED_UNAVAILABLE_MOT17 without failing Tracks 1 or 2.
+      If MOT17 data acquisition itself is blocked, record BLOCKED_UNAVAILABLE_MOT17 and continue
+      Stage E without affecting Tracks 1/2. The authorized primary/fallback selection is locked before
+      Track 3 GPU work; thresholds, splits, association-head training and all Track 1/2 choices stay fixed.
 
 gpu_safety:
   physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
@@ -195,7 +204,7 @@ stages:
     description: Calibrate and evaluate B0_HYBRID_MOTION, B1_HYBRID_PAFPN_RT, B2_HYBRID_PAFPN_RT (3 seeds) on DanceTrack val25 and SportsMOT val45 (plus conditional B2_HYBRID_SAM2_OCC_ONLY); profile GPU 1 batch=1 FPS/VRAM; conditionally package 5 DanceTrack test35 CodaBench ZIPs under /media/imc/data/mot-data/submissions/s31.
     auto_continue_on_pass: true
   D_track3_mot17:
-    description: If MOT17 is available, extract frozen bytetrack_x_mot17.pth.tar PAFPN features on MOT17 train-half/val-half and run zero-shot transfer + 3-seed in-domain evaluation; otherwise record BLOCKED_UNAVAILABLE_MOT17 cleanly and continue to Stage E.
+    description: If MOT17 is available, extract frozen official ablation (or authorized COCO-only fallback) PAFPN features on MOT17 train-half/val-half and run zero-shot transfer + 3-seed in-domain evaluation; otherwise record BLOCKED_UNAVAILABLE_MOT17 cleanly and continue to Stage E.
     auto_continue_on_pass: true
   E_report_and_audit:
     description: Export complete S31 report bundle, run deterministic verification + fresh semantic audit (EXPERIMENT_AUDIT.md + CLAIMS_FROM_RESULTS.md), update governance docs, and stop.
@@ -236,3 +245,13 @@ resource_limits:
     - tune_hyperparameters_on_val25_val45_or_mot17_val_half
     - read_test35_gt_or_upload_submissions_automatically
     - auto_git_commit_or_push
+
+scientific_amendments:
+  - version: 2
+    date: '2026-12-10'
+    authorized_by: explicit_user_reply
+    scope: Track_3_detector_provenance_only
+    decision: prefer_official_ablation_then_auto_COCO_only_fallback_if_primary_unavailable
+    track1_and_track2_unchanged: true
+    forbidden: full_train_bytetrack_x_mot17_on_val_half
+    results_seen_before_amendment: Stage A engineering gates and historical baseline results only; no S31 closed-loop score.

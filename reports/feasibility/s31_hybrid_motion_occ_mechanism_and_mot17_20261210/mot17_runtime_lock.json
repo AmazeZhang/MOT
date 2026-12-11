@@ -1,0 +1,238 @@
+{
+  "at": "2026-12-11T02:32:44.790696+08:00",
+  "detector": {
+    "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+    "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+    "official_model": "ByteTrack_ablation",
+    "num_classes": 1,
+    "person_class": 0,
+    "authorized_resolution": {
+      "decision": "APPROVED_ABLATION",
+      "at": "2026-12-10T23:12:38.675654+08:00",
+      "protocol_version": 2,
+      "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+      "source": "explicit user async reply",
+      "primary": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+        "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+      },
+      "fallback": {
+        "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+        "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+        "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+      },
+      "forbidden": "bytetrack_x_mot17.pth.tar",
+      "track1_track2_unchanged": true,
+      "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+    }
+  },
+  "sequences": {
+    "train": {
+      "MOT17-02-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-02-FRCNN",
+        "frames": 300,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "6a4601b5e06db7867a79b399fc5bee0c748da7ebdbcc016799ef6db4b9d7e9f5",
+        "seqinfo_sha256": "ec0d5dfe226973d8a051c639c36418a14c2808aecfad9c664a01b94060dab42a",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-02-FRCNN",
+        "source_frames": [
+          1,
+          300
+        ]
+      },
+      "MOT17-04-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-04-FRCNN",
+        "frames": 525,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "f728ff01b02ee314e72c62a54a47b6671eff51d00c5c6dbc9e3fa875d9e1231f",
+        "seqinfo_sha256": "b378119772a20d507398ea438769729637cfdd31622a4b6134b8ad3a3978e1d0",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-04-FRCNN",
+        "source_frames": [
+          1,
+          525
+        ]
+      },
+      "MOT17-05-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-05-FRCNN",
+        "frames": 418,
+        "width": 640,
+        "height": 480,
+        "digits": 6,
+        "gt_sha256": "f77f1de835040c3fb1bb86c570eb73748b9e32e6d517563ca8dddc223c7924a1",
+        "seqinfo_sha256": "cfc5d1c4d383c74465069581c23b08babe3847392fa77bcc1c511556745b0e46",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-05-FRCNN",
+        "source_frames": [
+          1,
+          418
+        ]
+      },
+      "MOT17-09-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-09-FRCNN",
+        "frames": 262,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "868d23ab5ac115b1ee83fc675b0d8a22a78d33822bb7476bc3357d0ccfa7289a",
+        "seqinfo_sha256": "bad6145a4c2e28e15a9d333b5af46407113660902367cd738e4916d29f297183",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-09-FRCNN",
+        "source_frames": [
+          1,
+          262
+        ]
+      },
+      "MOT17-10-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-10-FRCNN",
+        "frames": 327,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "a1be46ccc21133a3884a7fd0071f0b6874e78fd5e8a28b30abf85fa551108eb3",
+        "seqinfo_sha256": "570bec2eb2fb0c5f89105dd0a52327a34785dc46ecef36c890876648a333644c",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-10-FRCNN",
+        "source_frames": [
+          1,
+          327
+        ]
+      },
+      "MOT17-11-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-11-FRCNN",
+        "frames": 450,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "5fd4c3faf11d7aeb1fe9ce19ff1ccb797896d7de47c0fdca26a7f44d7d0e86e2",
+        "seqinfo_sha256": "cba812ef4ec9f970bc47b415afa4ebed87ac7d90ce6e13cd9e296699cdbf7f62",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-11-FRCNN",
+        "source_frames": [
+          1,
+          450
+        ]
+      },
+      "MOT17-13-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/train/MOT17-13-FRCNN",
+        "frames": 375,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "bf4a4a4c2365369b8bb95985a92d72717caa0eb50559e5015578bf5a1ee960a0",
+        "seqinfo_sha256": "5947861eebcdfedec131760bf150d55f0b8ac226b8277d2e4adbbc040901b0c4",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-13-FRCNN",
+        "source_frames": [
+          1,
+          375
+        ]
+      }
+    },
+    "val": {
+      "MOT17-02-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-02-FRCNN",
+        "frames": 300,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "86dc83749c069d18adf985e682a7ed475c3c22b0543049d6dbb574479dd0b8b9",
+        "seqinfo_sha256": "ec0d5dfe226973d8a051c639c36418a14c2808aecfad9c664a01b94060dab42a",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-02-FRCNN",
+        "source_frames": [
+          301,
+          600
+        ]
+      },
+      "MOT17-04-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-04-FRCNN",
+        "frames": 525,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "d79cfc8e89e78aefe92a09431972968f3cf55e6e074928b3e2a76a96c75cfe23",
+        "seqinfo_sha256": "b378119772a20d507398ea438769729637cfdd31622a4b6134b8ad3a3978e1d0",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-04-FRCNN",
+        "source_frames": [
+          526,
+          1050
+        ]
+      },
+      "MOT17-05-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-05-FRCNN",
+        "frames": 419,
+        "width": 640,
+        "height": 480,
+        "digits": 6,
+        "gt_sha256": "639ab83c9c3c641477bf170f793561c892dd34b3159918ab0c5cb63db86de2e0",
+        "seqinfo_sha256": "59eef57cc7e13c44552d86b277badfbd924b20f1974954e30dd9c1a031491d76",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-05-FRCNN",
+        "source_frames": [
+          419,
+          837
+        ]
+      },
+      "MOT17-09-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-09-FRCNN",
+        "frames": 263,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "6a6550ebeab5439110eaaf49e1c546a697fa7608a86d78dd8b08eddef88ba5f5",
+        "seqinfo_sha256": "37b6d9aeeea2d7b9d62a8ae8b5020ea1cb15a427c1acffc05bd95674743cd06d",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-09-FRCNN",
+        "source_frames": [
+          263,
+          525
+        ]
+      },
+      "MOT17-10-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-10-FRCNN",
+        "frames": 327,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "0b470916a6cb00b1b9cdfbd9e34bb64ad1341b9602340d229e3dfe047fb5c5e1",
+        "seqinfo_sha256": "570bec2eb2fb0c5f89105dd0a52327a34785dc46ecef36c890876648a333644c",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-10-FRCNN",
+        "source_frames": [
+          328,
+          654
+        ]
+      },
+      "MOT17-11-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-11-FRCNN",
+        "frames": 450,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "39d774f3d044720a5c42fd192177d8fb07980afb176b573aff0c522ec38116cb",
+        "seqinfo_sha256": "cba812ef4ec9f970bc47b415afa4ebed87ac7d90ce6e13cd9e296699cdbf7f62",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-11-FRCNN",
+        "source_frames": [
+          451,
+          900
+        ]
+      },
+      "MOT17-13-FRCNN": {
+        "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/mot17_split/val/MOT17-13-FRCNN",
+        "frames": 375,
+        "width": 1920,
+        "height": 1080,
+        "digits": 6,
+        "gt_sha256": "22ddb40e5d8f7fa961a076953cee283734ca10c38882bd5e1195154f0963418d",
+        "seqinfo_sha256": "5947861eebcdfedec131760bf150d55f0b8ac226b8277d2e4adbbc040901b0c4",
+        "source_sequence": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-13-FRCNN",
+        "source_frames": [
+          376,
+          750
+        ]
+      }
+    }
+  },
+  "protocol": "first floor(N/2) train, remaining val; remap eachhalf to1",
+  "calibration": "last15percent of every train-half sequence",
+  "source_caveats": [
+    "Detector half-train provenance is documented by official model zoo, not a cryptographically attested image manifest.",
+    "Dance pretrained association heads learned on Dance features from S26 detector with full-MOT17 pretraining; historical upstream exposure is disclosed.",
+    "Transfer lane reuses Dance head weights but calibrates on MOT17 train-tail GT; this is calibrated transfer, not zero-label transfer."
+  ]
+}

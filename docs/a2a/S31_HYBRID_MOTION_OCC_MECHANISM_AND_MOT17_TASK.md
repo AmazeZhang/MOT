@@ -1,7 +1,9 @@
 # S31 服务器实验任务书：路线 2（`Hybrid-OC + B2_PAFPN_RT` 冲击轻量实时 SOTA）与路线 1（`SAM2` 纯前后遮挡机理闭环 + `MOT17` 第三基准）
 
+> 服务器执行状态：`STOPPED_PARTIAL / NO_PROMOTION`，2026-12-11 02:38 停机，**用户决定本轮就此归档、不补跑 MOT17**。Track 1/2 全种子完成但主门失败；MOT17 在 Hybrid 标定非有限 Kalman 预测处失败（`0/26` 官方评分，域内训练未启动）；两路独立只读审阅已完成（[`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md) `WARN` · [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md) `NO_PROMOTION`），原预算已过期，无新 `test35` 包，见 [当前交接](LATEST.md)。原 v1/v2 设计均不等于全 S31 完成。
+
 - **任务 ID / 协议 ID**：`s31_hybrid_motion_occ_mechanism_and_mot17_20261210`
-- **版本冻结协议**：[s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)（`version: 1`，状态 `DESIGN_READY_NOT_RUN`）
+- **版本冻结协议**：[s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)（`version: 2`，Track 3权重最小修订，Track 1/2与预算不变）
 - **遵循契约**：[experiment_task_contract.md](../experiment_task_contract.md) · [experiment_reporting.md](../experiment_reporting.md) · [AGENTS.md](../../AGENTS.md)
 - **立项背景**：S27 确立了单次前向 `356K` 参数的 `B2_PAFPN_RT`（`19.40 FPS / 0.755 GiB`，DanceTrack `val25 59.607 ± 0.583` / 官方 `test35 61.80`），S30 v2 补齐了同模型在 `SportsMOT val45` 的 3 种子战绩（`59.575 ± 0.500`，胜 `B1 +1.404`，篮球 `+3.275`），并揭示了 `SAM 2.1` 人体剪影蒸馏将 `det_quality` 均值从 `0.804` 压至 `0.396` 导致闭环 `AssA` 下滑的解离现象。本轮 **S31 零检测器重训、零 `SAM 2.1` 重复提取**，一次打通硕士论文收官与冲刺轻量实时 SOTA 的三轨闭环。
 
@@ -31,7 +33,7 @@
 
 ### Track 3（路线 1b · 第三权威基准）：`MOT17` 半切分跨基准泛化（优雅降级保护）
 - **数据获取与零泄露契约**：优先检查 `/media/imc/data/mot-data/datasets/MOT17`（或 `downloads`），缺失时尝试从官方 MOTChallenge / HuggingFace 公开镜像下载；**若网络/验证码阻断，记录 `BLOCKED_UNAVAILABLE_MOT17` 后干净跳过，绝不影响 Track 1 与 Track 2 完成**；
-- **标准口径**：沿用 ByteTrack / OC-SORT / Hybrid-SORT 公认的 7 段 FRCNN **`MOT17-train-half`（前半帧）→ `MOT17-val-half`（后半帧）** 协议与标准权重 `/media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar`（冻结 `S26 pafpn_proj.pt`，零 `val-half` 重叠）；同步评测 **DanceTrack 零样本迁移** 与 **`MOT17-train-half` 3 种子域内复训**（`B0_OCSORT` / `B0_HYBRID` / `B1` / `B2` / `B1_HYBRID` / `B2_HYBRID`）。
+- **标准口径**：沿用 ByteTrack / OC-SORT / Hybrid-SORT 公认的 7 段 FRCNN **`MOT17-train-half`（前半帧）→ `MOT17-val-half`（后半帧）** 协议；优先使用官方 `bytetrack_ablation.pth.tar`（SHA-256 `26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a`，已下载并CPU严格加载），网络不可得时自动回退已核验的 `/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth`（SHA-256 `6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161`，标注 `COCO_ONLY_ZERO_MOT17_DETECTOR`）。冻结 `S26 pafpn_proj.pt`，禁止使用完整MOT17 test权重评测half-val；同步评测 **DanceTrack 零样本迁移** 与 **`MOT17-train-half` 3 种子域内复训**（`B0_OCSORT` / `B0_HYBRID` / `B1` / `B2` / `B1_HYBRID` / `B2_HYBRID`）。
 
 ---
 
@@ -54,3 +56,7 @@
 2. **Track 2（机理门）**：`B2_PAFPN_RT_SAM2_OCC_ONLY` 在 DanceTrack `val25` 与 SportsMOT `val45` 上 HOTA/AssA 全面优于 S30 v2 `B2_SAM2_SILHOUETTE`（确证剪影塌缩根因）；附加突破门：排球 3 种子均值超 `B2_Y2 >= +0.50`（`3/3` 胜）；
 3. **Track 3（`MOT17` 门，可用时）**：`B2` 相对等参 `B1` 在 `MOT17-val-half` 取得正增益；
 4. **必交报告包**：`README.md`、`EXPERIMENT_AUDIT.md`、`CLAIMS_FROM_RESULTS.md`、`aggregate_metrics.csv`、`per_sequence_metrics.csv`、`seed_summary.csv`、`efficiency_frontier.csv`、`learning_curves.csv`、`occ_only_target_audit.json`、`mot17_availability.json`、`test35_submissions.json`、`decision.json`、`checks.json`、`artifacts.json`。
+
+## 用户授权修订v2（2026-12-10，Track 3科研结果前）
+
+仅修订MOT17检测权重来源：官方ablation优先，无法获取时自动使用指定SHA的纯COCO权重，保持完整80类检测头并仅保留person。MOT17数据若受阻则按原规程跳过。永久禁用bytetrack_x_mot17在half-val上做无泄漏评测。Track 1/2正文、训练/推理/标定/晋级门与资源上限不改；原v1快照保留。官方文档所述训练范围是来源证据，不是逐帧训练清单的密码学证明。

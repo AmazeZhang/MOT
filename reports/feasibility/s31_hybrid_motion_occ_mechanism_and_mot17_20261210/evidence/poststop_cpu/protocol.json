@@ -1,0 +1,19 @@
+{
+  "run_id": "s31_poststop_cpu_nan_replay_v1",
+  "frozen_at": "2026-12-11T10:55:42.501350+08:00",
+  "question": "Locate first nonfinite geometry state in unchanged failed MOT17 train-tail Hybrid calibration.",
+  "classification": "engineering CPU fault replay, not a tracking research experiment",
+  "inputs": "same cached train-half tail proposals/ROIs, frozen Dance B1 seed13, original calibration grid/order",
+  "cuda_visible_devices": "",
+  "gpu_workloads": 0,
+  "optimizer_steps": 0,
+  "tracking_scores_computed": 0,
+  "repair_applied": false,
+  "limits": {
+    "wall_seconds": 120.0,
+    "torch_threads": 2,
+    "rounds": 1
+  },
+  "source_sha256": "23c67cc83f3ad68dacbbad0e82edecf9d3bfbefa60355ee7a3193318d98a79b8",
+  "gate": "capture invalid state with source frame/config, or report not reproduced within bound; never tune/rerun GPU"
+}

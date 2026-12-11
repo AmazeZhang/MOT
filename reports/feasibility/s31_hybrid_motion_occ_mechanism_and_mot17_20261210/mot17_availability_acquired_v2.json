@@ -1,0 +1,130 @@
+{
+  "status": "DATA_AVAILABLE_DETECTOR_RESOLUTION_PENDING",
+  "at": "2026-12-10T23:17:43.910538+08:00",
+  "source": "https://motchallenge.net/data/MOT17.zip",
+  "archive_sha256": "7b486bb2af5cfedbfabc020511ff933a3edbf12182ce4985eec1a210f20f9e06",
+  "sequences": {
+    "MOT17-02-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-02-FRCNN",
+      "frames": 600,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+      "seqinfo_sha256": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+      "train_frames": [
+        1,
+        300
+      ],
+      "val_frames": [
+        301,
+        600
+      ]
+    },
+    "MOT17-04-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-04-FRCNN",
+      "frames": 1050,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "seqinfo_sha256": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+      "train_frames": [
+        1,
+        525
+      ],
+      "val_frames": [
+        526,
+        1050
+      ]
+    },
+    "MOT17-05-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-05-FRCNN",
+      "frames": 837,
+      "width": 640,
+      "height": 480,
+      "digits": 6,
+      "gt_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+      "seqinfo_sha256": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+      "train_frames": [
+        1,
+        418
+      ],
+      "val_frames": [
+        419,
+        837
+      ]
+    },
+    "MOT17-09-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-09-FRCNN",
+      "frames": 525,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "seqinfo_sha256": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+      "train_frames": [
+        1,
+        262
+      ],
+      "val_frames": [
+        263,
+        525
+      ]
+    },
+    "MOT17-10-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-10-FRCNN",
+      "frames": 654,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+      "seqinfo_sha256": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+      "train_frames": [
+        1,
+        327
+      ],
+      "val_frames": [
+        328,
+        654
+      ]
+    },
+    "MOT17-11-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-11-FRCNN",
+      "frames": 900,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+      "seqinfo_sha256": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+      "train_frames": [
+        1,
+        450
+      ],
+      "val_frames": [
+        451,
+        900
+      ]
+    },
+    "MOT17-13-FRCNN": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/MOT17/data/MOT17-13-FRCNN",
+      "frames": 750,
+      "width": 1920,
+      "height": 1080,
+      "digits": 6,
+      "gt_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+      "seqinfo_sha256": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af",
+      "train_frames": [
+        1,
+        375
+      ],
+      "val_frames": [
+        376,
+        750
+      ]
+    }
+  },
+  "elapsed_seconds": 265.04313537909184,
+  "detector": "full-train test model forbidden for clean half-val; waiting for user scientific-input resolution",
+  "gt_role": "archive acquisition/hash only; no evaluation"
+}

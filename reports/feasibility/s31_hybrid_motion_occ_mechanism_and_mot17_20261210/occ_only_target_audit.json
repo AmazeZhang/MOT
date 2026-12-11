@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "at": "2026-12-10T22:46:51.884840+08:00",
+  "gates": {
+    "unoccluded_ge_090": true,
+    "high_occlusion_le_085": true,
+    "high_strictly_lower": true,
+    "finite": true
+  },
+  "groups": {
+    "all": {
+      "count": 17339,
+      "mean": 0.9356031026200265
+    },
+    "unoccluded": {
+      "count": 9910,
+      "mean": 0.9985372201886356
+    },
+    "high_occlusion": {
+      "count": 2620,
+      "mean": 0.7619059136919393
+    }
+  },
+  "sequences": [
+    {
+      "status": "COMPLETED",
+      "scope": "dance_train",
+      "sequence": "dancetrack0001",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/dance_train/dancetrack0001/masks.npz",
+      "source_sha256": "21c2491970ece20a4a8a2edacc59e30a1868b5b87c231bc74f6d87c381680900",
+      "boxes_source_sha256": "469e33359c2ee8cf9d10afda0f8441ca829c2db6c7a04af79c4172290bc61095",
+      "target_sha256": "6e7d6b7bff8d66a8295661818f9c4b249ac531e8b5d5b951bdf4d2d44ced8cf8",
+      "elapsed_seconds": 0.6542590110329911,
+      "groups": {
+        "all": {
+          "count": 2454,
+          "mean": 0.9015455461048749
+        },
+        "unoccluded": {
+          "count": 956,
+          "mean": 0.9995438724631545
+        },
+        "high_occlusion": {
+          "count": 702,
+          "mean": 0.7546089808231066
+        }
+      },
+      "definition": "clip(1-max(other GT-exclusive quantized mask fractions),0,1); self excluded; background retained",
+      "reference": "SAM2 archived model pseudo-labels, not human occlusion/depth annotations",
+      "precision": "area integral on28x28 uint8 crop/255 piecewise-constant approximation, outsideGT crop=0; not full-resolution reconstruction",
+      "supervision": "archived matched detection indices and GT identity labels, odd physical frames",
+      "sam2_calls": 0
+    },
+    {
+      "status": "COMPLETED",
+      "scope": "dance_train",
+      "sequence": "dancetrack0002",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/dance_train/dancetrack0002/masks.npz",
+      "source_sha256": "7ae35f7733fc345bfedc57e891eaad50a3a2119fa6c786265bf2bbac90a7a7a5",
+      "boxes_source_sha256": "11bafd234288f34950c350e94610f13497d21ac694654930677d7255417cc866",
+      "target_sha256": "bb124fad1d29a45ce7dacc14f4cadb4914cd9b5242583a6333cd3dd893e70eea",
+      "elapsed_seconds": 1.069448352092877,
+      "groups": {
+        "all": {
+          "count": 4600,
+          "mean": 0.9245003480950128
+        },
+        "unoccluded": {
+          "count": 2075,
+          "mean": 0.9996467084482492
+        },
+        "high_occlusion": {
+          "count": 922,
+          "mean": 0.7762441869154411
+        }
+      },
+      "definition": "clip(1-max(other GT-exclusive quantized mask fractions),0,1); self excluded; background retained",
+      "reference": "SAM2 archived model pseudo-labels, not human occlusion/depth annotations",
+      "precision": "area integral on28x28 uint8 crop/255 piecewise-constant approximation, outsideGT crop=0; not full-resolution reconstruction",
+      "supervision": "archived matched detection indices and GT identity labels, odd physical frames",
+      "sam2_calls": 0
+    },
+    {
+      "status": "COMPLETED",
+      "scope": "sports_train",
+      "sequence": "v_-6Os86HzwCs_c001",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/sports_train/v_-6Os86HzwCs_c001/masks.npz",
+      "source_sha256": "99d5d75810261d00e13706ac4e46f665830eb1979f100ad640d78949c4bd5942",
+      "boxes_source_sha256": "30b89eaed803a76a7d834db1bd507aeaeb49894fe1e95eb40ffd220e9c41c67b",
+      "target_sha256": "0ed49aaed82e372356d052b6eddbdf9e5e1b27cba1f6ec28ad98be8b75a3ed5a",
+      "elapsed_seconds": 1.13116239302326,
+      "groups": {
+        "all": {
+          "count": 3953,
+          "mean": 0.9250216834791817
+        },
+        "unoccluded": {
+          "count": 2113,
+          "mean": 0.9959676250201855
+        },
+        "high_occlusion": {
+          "count": 519,
+          "mean": 0.7441278731662184
+        }
+      },
+      "definition": "clip(1-max(other GT-exclusive quantized mask fractions),0,1); self excluded; background retained",
+      "reference": "SAM2 archived model pseudo-labels, not human occlusion/depth annotations",
+      "precision": "area integral on28x28 uint8 crop/255 piecewise-constant approximation, outsideGT crop=0; not full-resolution reconstruction",
+      "supervision": "archived matched detection indices and GT identity labels, odd physical frames",
+      "sam2_calls": 0
+    },
+    {
+      "status": "COMPLETED",
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c029",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/sports_train/v_1yHWGw8DH4A_c029/masks.npz",
+      "source_sha256": "760cdd73af34cfbf25ee5547ce2a43cc5ddc71a9f91d1e4f287eb4b126c19272",
+      "boxes_source_sha256": "d47a96d02cc390f3fe90587fd5ce3b6b3c896e5f99bb7cc508f5cc72d366f853",
+      "target_sha256": "f4f1de0a926cc8cef3a8f5ad8e79d57c0b9aa98962d6753895ffb621c44a47e6",
+      "elapsed_seconds": 0.6271393829956651,
+      "groups": {
+        "all": {
+          "count": 4804,
+          "mean": 0.9781460906941131
+        },
+        "unoccluded": {
+          "count": 4030,
+          "mean": 0.999133539451263
+        },
+        "high_occlusion": {
+          "count": 198,
+          "mean": 0.7665260331799285
+        }
+      },
+      "definition": "clip(1-max(other GT-exclusive quantized mask fractions),0,1); self excluded; background retained",
+      "reference": "SAM2 archived model pseudo-labels, not human occlusion/depth annotations",
+      "precision": "area integral on28x28 uint8 crop/255 piecewise-constant approximation, outsideGT crop=0; not full-resolution reconstruction",
+      "supervision": "archived matched detection indices and GT identity labels, odd physical frames",
+      "sam2_calls": 0
+    },
+    {
+      "status": "COMPLETED",
+      "scope": "sports_train",
+      "sequence": "v_1LwtoLPw2TU_c006",
+      "source": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/masks/sports_train/v_1LwtoLPw2TU_c006/masks.npz",
+      "source_sha256": "47b3108f41665ef3dd9ea0710fdcf6b960241c96154e36f42da37e587fa5304f",
+      "boxes_source_sha256": "c8b7b67cefb2e367432bc9bb27dc6440c2d40034dcdd75d2f577de6d0b35b596",
+      "target_sha256": "c36ff671a8142daa19cca6948d7317eea89bf35d52d2db44013c31bc1540e0df",
+      "elapsed_seconds": 0.4032896979479119,
+      "groups": {
+        "all": {
+          "count": 1528,
+          "mean": 0.9173450853812133
+        },
+        "unoccluded": {
+          "count": 736,
+          "mean": 0.998213633570982
+        },
+        "high_occlusion": {
+          "count": 279,
+          "mean": 0.7626750116707176
+        }
+      },
+      "definition": "clip(1-max(other GT-exclusive quantized mask fractions),0,1); self excluded; background retained",
+      "reference": "SAM2 archived model pseudo-labels, not human occlusion/depth annotations",
+      "precision": "area integral on28x28 uint8 crop/255 piecewise-constant approximation, outsideGT crop=0; not full-resolution reconstruction",
+      "supervision": "archived matched detection indices and GT identity labels, odd physical frames",
+      "sam2_calls": 0
+    }
+  ],
+  "sam2_calls": 0,
+  "interpretation": "engineering label construction gate only; not MOT accuracy or proof of occlusion/depth causality"
+}

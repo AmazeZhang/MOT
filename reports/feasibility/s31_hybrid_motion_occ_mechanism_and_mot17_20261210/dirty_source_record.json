@@ -1,0 +1,26 @@
+{
+  "base_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+  "sources": {
+    "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+    "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+    "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+    "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+    "scripts/s31_mot17.py": "42b8453b65ff731e6a4e1eb7b9dac03f4b6418998bb3b909331a3a2de7da2610",
+    "scripts/s31_mot17_acquire.py": "343a0ecc98e7998a24696e2c08a9b1e9e863a2b2c31e6abfbafc20b20757e487",
+    "scripts/s31_mot17_worker.py": "7076388228d701ce956518afda5923116366d7fc2b6d1154e557fdd4f1d14ce2",
+    "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+    "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+    "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+    "scripts/s31_report.py": "2b225c1b1b675afbfc0ae42fed95b38d60b6f0b0e99fc6e1f48d05ffd2827b9f",
+    "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+    "scripts/s31_scoring.py": "259466993e5b87818163c9a940db758b91a709d87e500aed091419349f072883",
+    "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+    "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+  },
+  "contents": "working-tree scripts plus immutable per-stage data-disk snapshots",
+  "post_stop_additional_source": {
+    "scripts/s31_cpu_forensics.py": "23c67cc83f3ad68dacbbad0e82edecf9d3bfbefa60355ee7a3193318d98a79b8",
+    "evidence/verify_existing.py": "2e833e277ac282ec140523659c992f99f5715e18d52967d2478be4fea44f1a87"
+  },
+  "post_stop_source_role": "CPU engineering replay and report verification only, added after original execution stopped"
+}

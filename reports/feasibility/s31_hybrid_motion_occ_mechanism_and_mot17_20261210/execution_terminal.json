@@ -1,0 +1,17 @@
+{
+  "status": "STOPPED_PARTIAL",
+  "at": "2026-12-11T02:38:01.264955+08:00",
+  "failure": {
+    "at": "2026-12-11T02:38:01.262067+08:00",
+    "error": "CalledProcessError(1, ['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17.py', 'execute'])",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s31_pipeline.py\", line 75, in main\n    cpu('d_mot17','s31_mot17','execute')\n  File \"/home/imc/yzy/MOT/scripts/s31_pipeline.py\", line 14, in cpu\n    subprocess.run(command(module,*args,scorer=scorer),cwd=ROOT,env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONPATH=f'{ROOT / \"scripts\"}:{S26 / \"python_deps\"}',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'),stdout=out,stderr=subprocess.STDOUT,check=True)\n  File \"/home/imc/anaconda3/envs/mot-det/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17.py', 'execute']' returned non-zero exit status 1.\n"
+  },
+  "usage": {
+    "wall_hours": 3.8538134674893487,
+    "gpu_hours": 14.16856663816505
+  },
+  "disk": {
+    "used_bytes": 15608549121,
+    "free_bytes": 3051593383936
+  }
+}

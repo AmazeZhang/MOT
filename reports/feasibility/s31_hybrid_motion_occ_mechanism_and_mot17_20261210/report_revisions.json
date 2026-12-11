@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T02:53:05.274084+08:00",
+  "original_report_snapshot": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/review_snapshots/20261211T024724+0800",
+  "revision_scope": "Stage E factual report completion only; no experimental inputs, scores, protocol, budgets or original run receipts changed",
+  "revisions": [
+    {
+      "file": "aggregate_metrics.csv",
+      "before_sha256": "58379c7b3f40acc81c0e03d7040a6ddf52bce028dbf9d3b0bf58547ad97620bc",
+      "after_sha256": "3a869b8ec91091400dcfabf6070e53ea49d1c42b4dfcd36dc35c08e46c8a9167",
+      "reason": "Add report-contract provenance/frame fields; distinguish attempted unscored MOT17 plain rollouts and failed/cancelled Hybrid calibration from unlaunched stages; metric cells unchanged."
+    },
+    {
+      "file": "per_sequence_metrics.csv",
+      "before_sha256": "3b5fab6f4680959c766ee5c8a477eaf4735214e088e361f3e3d3381463e5e8a9",
+      "after_sha256": "4cd829d608265f206259a3f3565f53919dd122130551ad93c9944dff57800c2a",
+      "reason": "Add report-contract provenance/frame fields; distinguish attempted unscored MOT17 plain rollouts and failed/cancelled Hybrid calibration from unlaunched stages; metric cells unchanged."
+    }
+  ]
+}

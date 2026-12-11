@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "at": "2026-12-11T11:00:08.704541+08:00",
+  "scope": "pure CPU domain-guard candidate check on captured states, not installed into existing experiments",
+  "failing_area": -896.1766892918922,
+  "legacy_invalid_retirement": true,
+  "guarded_invalid_retirement": true,
+  "legacy_invalid_warning": [
+    "invalid value encountered in sqrt"
+  ],
+  "candidate_invalid_warning": [],
+  "valid_prediction_bitwise_identical": true,
+  "candidate_sha256": "9399457a33b2d3df67bca0d7aec8d8a33cc9d4dc9433d0973c9fe941cdfa340f",
+  "proposal_sha256": "b45217abcf8338bea7909f3e51eb823b4dae04ecc3deadc1476d4105ca69561d",
+  "gpu_workloads": 0,
+  "repair_installed": false
+}

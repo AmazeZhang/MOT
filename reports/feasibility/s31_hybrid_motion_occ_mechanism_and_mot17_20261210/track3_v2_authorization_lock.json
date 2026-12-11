@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-10T23:12:38.678857+08:00",
+  "code_commit": "7f5cb1d27b1198f1e21f3728be0370d49178ed1c",
+  "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+  "sources": {
+    "scripts/s31_acceptance.py": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+    "scripts/s31_common.py": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+    "scripts/s31_features.py": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+    "scripts/s31_hybrid.py": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+    "scripts/s31_mot17.py": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+    "scripts/s31_mot17_acquire.py": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+    "scripts/s31_mot17_worker.py": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+    "scripts/s31_occ.py": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+    "scripts/s31_pipeline.py": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+    "scripts/s31_prepare.py": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+    "scripts/s31_report.py": "60692792bc54ab3460c7afd7be7755a1f7c4287a8cb99fb12b8d0f7b9e3b415b",
+    "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+    "scripts/s31_scoring.py": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+    "scripts/s31_test.py": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+    "scripts/s31_track.py": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665"
+  },
+  "choices": {
+    "decision": "APPROVED_ABLATION",
+    "at": "2026-12-10T23:12:38.675654+08:00",
+    "protocol_version": 2,
+    "protocol_sha256": "565042ecce2ff56ca0bf6bddf2d7bc19635221eaae02ecab9b46a0c9b5de4310",
+    "source": "explicit user async reply",
+    "primary": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/acquisition/ablation_candidate/bytetrack_ablation.pth.tar",
+      "sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a"
+    },
+    "fallback": {
+      "path": "/media/imc/data/mot-data/weights/yolox/yolox_x_coco.pth",
+      "sha256": "6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161",
+      "label": "COCO_ONLY_ZERO_MOT17_DETECTOR"
+    },
+    "forbidden": "bytetrack_x_mot17.pth.tar",
+    "track1_track2_unchanged": true,
+    "results_seen": "No S31 benchmark score; only engineering acceptance and historical baselines"
+  }
+}

@@ -1,0 +1,1673 @@
+{
+  "status": "PASS_WITH_STALE_INITIAL_INDEX",
+  "at": "2026-12-11T02:53:21.210248+08:00",
+  "scope": "existing evidence only; no inference, training, TrackEval or GPU probe",
+  "metric_cells": 14175,
+  "seed_summary_cells": 540,
+  "coverage": [
+    {
+      "file": "aggregate_metrics.csv",
+      "rows": 131,
+      "status_counts": {
+        "COMPLETED": 105,
+        "PARTIAL": 6,
+        "FAILED": 6,
+        "NOT_RUN": 14
+      }
+    },
+    {
+      "file": "per_sequence_metrics.csv",
+      "rows": 1652,
+      "status_counts": {
+        "COMPLETED": 1470,
+        "PARTIAL": 42,
+        "FAILED": 42,
+        "NOT_RUN": 98
+      }
+    }
+  ],
+  "fit_steps": 204390,
+  "fits": [
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "980699601060027a1ed17e5af78261d9592b6c6c24df2034ab02196ab665aa6a",
+      "steps": 40710,
+      "samples": 122130,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 20355,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "f383bc8bf41c8ffe59d629eb659f2b1dac49f23da931148d924254372630c1e7"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed37/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "dccddbe44d5f9848ae84da48baf7ba91126247e7a10c8711dfb9cb3a487d05c4",
+      "steps": 40710,
+      "samples": 122130,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 20355,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "51d1a7848d6718b515ffa19697f6b78035f1a87d6b64b01fab097c69fbf7ea69"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed73/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "aa7210bb27367cf29d2605633f88ed0d656d0c2185873b90e1825c938652ec00",
+      "steps": 40710,
+      "samples": 122130,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 20355,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "5b5bb56808bbb1f14a1da66f1cdfb54d4059690696cadfccc7df650c222a6f24"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed13/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "2d4cab6198dcb50223c177cdaa21d4250cd0ae958f6bb083b46458a91c97ddc8",
+      "steps": 27420,
+      "samples": 82254,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 13709,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "c30a3ba7630e52c33b9892de3668c0ca5903a411c0a5d26ae35428958ecadaa3"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed37/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "1b0e73d6c4f040d402d0a58b4bdbeecbf7b366d5ad35dfdf2f466ee80efbacde",
+      "steps": 27420,
+      "samples": 82254,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 13709,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "bdb96cd4ecbbc26ac14dba3a0330938b488208958ce7189615b82a71875bc299"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed73/pair_fit/B2_PAFPN_RT/steps.jsonl",
+      "sha256": "e7d0baee9783e4d34f9af202b484c233d93f965c39ddd6937e76ca5c2353856e",
+      "steps": 27420,
+      "samples": 82254,
+      "epochs": 6,
+      "parameters": 356482,
+      "fit_items_per_epoch": 13709,
+      "finite_all_numeric": true,
+      "finite_gradients": true,
+      "final_checkpoint_sha256": "6953564fdd33b02b17e93d8521fea50cfbb6292f45eb6395afaa0dc6cc63a6a1"
+    }
+  ],
+  "gpu_launches": [
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_a_hybrid_prefix_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s13_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s37_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_dance_OCC_s73_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu1_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu2_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu3_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu4_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu6_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_train_gpu7_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu1_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu2_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu3_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu4_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu6_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_features_sports_val_gpu7_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s13_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s37_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_b_sports_OCC_s73_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B0_s0_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s13_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s37_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_B1_s73_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s13_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s37_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_dance_Y2_s73_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_B0_s0_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s13_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s37_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_profile_Y2_s73_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B0_s0_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s13_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s37_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_B1_s73_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s13_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s37_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_c_sports_Y2_s73_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu1_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu2_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu3_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu4_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu6_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_train_gpu7_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu1_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu2_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu3_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu4_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu6_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_features_val_gpu7_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "COMPLETED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s13_v1/launch.json",
+      "physical": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "status": "FAILED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s37_v1/launch.json",
+      "physical": [
+        2
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "status": "FAILED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s73_v1/launch.json",
+      "physical": [
+        3
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "status": "FAILED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s13_v1/launch.json",
+      "physical": [
+        4
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "status": "FAILED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s37_v1/launch.json",
+      "physical": [
+        6
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "status": "FAILED"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s73_v1/launch.json",
+      "physical": [
+        7
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "status": "FAILED"
+    }
+  ],
+  "base_packages_equal": true,
+  "package_count": 310,
+  "sports_roi_digest_receipts": [
+    {
+      "scope": "sports_train",
+      "sequence": "v_-6Os86HzwCs_c001",
+      "roi_sha256": "59968b7e1727c556170693bd8db5638d3e2521d75ee5e4fb85108c835ef0e5f5",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_-6Os86HzwCs_c003",
+      "roi_sha256": "67d701bcde9af092efe1e1d058c0cba77045ce14ea05c8078e5a22c488a6644c",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_-6Os86HzwCs_c007",
+      "roi_sha256": "24b8b374c6233e3c9265ba9d8fe645dec6c442d6aeedbb6a6cf7627965b85d41",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_-6Os86HzwCs_c009",
+      "roi_sha256": "92709d40606ad64e7ec102359ad6cb9ffbe7c2121acdea85f4f8f16ad5f913ea",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1LwtoLPw2TU_c006",
+      "roi_sha256": "60784e4756c1df86a1f72304afb58d99cdbdf2e63c8c88463de4f32c3cdf45dd",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1LwtoLPw2TU_c012",
+      "roi_sha256": "0be658fc2c62aa32acca264500979d70356a75a7eb70956b1d1e646384f95699",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1LwtoLPw2TU_c014",
+      "roi_sha256": "d02dba466106a15e6290433af521491de7cb71610d94a2cef66e5a5cb8a11456",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1LwtoLPw2TU_c016",
+      "roi_sha256": "984a489231d3e3ef520a7843acbee92fcbc5f180f224e2e3bc3e1bc36cb944b2",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c029",
+      "roi_sha256": "3e2ca4581189561f7417da7960df0eb39ff2ac36e38e0e054a150f301ec74c02",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c047",
+      "roi_sha256": "2fe3967c3d2bac98f93e0345b45c343b0caaab1a16a24586c674a95324d33c21",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c077",
+      "roi_sha256": "797dc9576fd257566532ebc9c24fb39100e80074b06401b8dcf63643e3e37f17",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c601",
+      "roi_sha256": "fb7f3a863fa93386948b352a8032e05228ba3aa4c161325b49e58f45092073b0",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c609",
+      "roi_sha256": "8f17758d1ecfbddd71ccb9c18f48162a7556b156d9f9cceca6574bcaae79de50",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_1yHWGw8DH4A_c610",
+      "roi_sha256": "262c96ef970519e993087d72c89fd0c5288c52a79a0c89f09f3aafe45f8a620d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c001",
+      "roi_sha256": "8a69d4de3d354267a13d2cda77b95c421f868cb246e3d7e866199c8f001a3299",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c002",
+      "roi_sha256": "c0665b54e37b9a83f6c8e1dd46f66d11343a611b0c71ffe4d91dc34a744b30f2",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c005",
+      "roi_sha256": "ecfda8ace9aa36492353a0a75f5b7b18224c62c02b7c75e8c03c468c8a35260f",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c007",
+      "roi_sha256": "5f145c61a3f98d636b5787fa7cd43a239fc2fd2397e1a16379c9127e2eaeff77",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c009",
+      "roi_sha256": "c3c64136542ea5306da9487793334d7da47957d59b8455fbda53b2dcc7e4f886",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_2j7kLB-vEEk_c010",
+      "roi_sha256": "f07a929c6205dae4e8e62b756216a61fa130d026a27e641b453efec774db84d3",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_4LXTUim5anY_c002",
+      "roi_sha256": "be715099dadf7d937e44984e6a4ca3ef97d25c83d8aff6b64a48c876109352c8",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_4LXTUim5anY_c003",
+      "roi_sha256": "c117082f48c0b7e71c71211dc7e32855650dbd11561e6dfad0a1f3067b3c6c77",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_4LXTUim5anY_c010",
+      "roi_sha256": "1727b7ac860979242a82762872cc8c970923af2d8cd31aab5c8b50c2d0c2f886",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_4LXTUim5anY_c012",
+      "roi_sha256": "090d1b6fd25ac9984497bfcc1cc505e2bcaa8c2d5f2e60649da8d51b038095a9",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_4LXTUim5anY_c013",
+      "roi_sha256": "169fb2de51f3ece89c61181e4c17a67ba146c5e7d7ee93f9d3d54e14b996fa72",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_ApPxnw_Jffg_c001",
+      "roi_sha256": "d54975d530c1e8d8b80bce1f113a49ee2a965b69a6f21f8fb032154f2a024ea1",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_ApPxnw_Jffg_c002",
+      "roi_sha256": "95d3eac74f0cd59abff141a0c88d3870df9f141b8cc8409b5dd51839ff56501a",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_ApPxnw_Jffg_c009",
+      "roi_sha256": "5ad84f728ab52fc5f44dd627f5b794bfcd1d96406ea4aa94a411366dfb03e573",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_ApPxnw_Jffg_c015",
+      "roi_sha256": "0a05e5b9295152f15b624bd5bbbe4342a1e5de05016aaaaeabe7c393873a891a",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_ApPxnw_Jffg_c016",
+      "roi_sha256": "1bae4174244566f0c40ace29289461848f79d50879936da02c34e6f33f36d58b",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_CW0mQbgYIF4_c004",
+      "roi_sha256": "4b64395f6ea405f3ce0ea55f8abc45e2b91ec1d0a22647a0281dff424cab1a17",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_CW0mQbgYIF4_c005",
+      "roi_sha256": "05f3a438b4cc361962c5ab216d38ae55c501503ec350a0f659e6ffea5d01ac0c",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_CW0mQbgYIF4_c006",
+      "roi_sha256": "624e58e269853a87399cae5d9f439d492264fa05c26d83f31097f262d74f95d8",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_Dk3EpDDa3o0_c002",
+      "roi_sha256": "171b113a2d9a128d757adc4fe345b1adc746cd99b237682a94f1e3e2bd034143",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_Dk3EpDDa3o0_c007",
+      "roi_sha256": "ee99c69f14e8f7bc8da46c5e5b491ee0c592707f9a0e7da9b963f0908c720f98",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_HdiyOtliFiw_c003",
+      "roi_sha256": "a1cdcca2b982235447874ac9e5c5864fad5aa434157c54cab500af3b66136e0e",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_HdiyOtliFiw_c004",
+      "roi_sha256": "1631c3450a68c77383d603dcf5f25ae1eac5522c4936fc1179c3abbb582f36fb",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_HdiyOtliFiw_c008",
+      "roi_sha256": "9314544f5e98442c5280b0a9de68dd129bde9f3f6005a27749c35779c8dbf8fb",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_HdiyOtliFiw_c010",
+      "roi_sha256": "2c82179a7e4046bc58b0e84d19c7e28aee517ef2dab8637dbc8dd245b9dbd119",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_HdiyOtliFiw_c602",
+      "roi_sha256": "4ddba8e215dfca9bca305cb0e1101d119c113e36d659f1a55c03f3720cb3343c",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_dChHNGIfm4Y_c003",
+      "roi_sha256": "4d065c3fb73e5b7ab5f68a304808da8bcd3b199fb47c78d00b43b438e2273b15",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_gQNyhv8y0QY_c003",
+      "roi_sha256": "36bff0f025c348607e98b6e5d4b68830e7301670f73a62028e3157c95512d957",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_gQNyhv8y0QY_c012",
+      "roi_sha256": "c70b544ad812f3e50fa249929e2bbee7c2398644147b04740a75ad6a8c33a686",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_gQNyhv8y0QY_c013",
+      "roi_sha256": "9d15e12403a2865844474a8f461a30bf7d7ec9c06859c40ad7aacce3bc26652f",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_train",
+      "sequence": "v_iIxMOsCGH58_c013",
+      "roi_sha256": "a7076a6b089117617c9c49dcce1d767a30faa2fd381a1bba75c6ab65eab33e78",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c001",
+      "roi_sha256": "05bb15466085b06dd7e08cdd4f7858bb82eb5f36cafe6a9a29a92de6f99eb52a",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c003",
+      "roi_sha256": "fbfdff48b4e8b1b2599213f4dc0b39042829e0bad954145c63c1661d1840ced8",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c005",
+      "roi_sha256": "0ebfe34b9203922d0c88907b1ddb46cba6958f27ccbf7a407b0e2e84392ea8c7",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c007",
+      "roi_sha256": "ec5edf5fe606dba563864fc717a3643b0d9447679386ae003a72e1975ad46766",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c008",
+      "roi_sha256": "f377dafd26c34cc3271fa2a197c92428b8d148f5f7b96baabaf31e061296b5e7",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_00HRwkvvjtQ_c011",
+      "roi_sha256": "c502d85cc702f5b803346d87b9600a69e04f6c664b6b5eb74310db1e928d30d0",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c004",
+      "roi_sha256": "d7975037d3b2ee78986d890cc9e25cff78c0206e85c0dbb0ab2840394af8506a",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c005",
+      "roi_sha256": "67f5cbaf225af0e13e0031d406f668e915bf3381d8623b1719e98f0fe66f89a2",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c006",
+      "roi_sha256": "88edd995c341a9a6671aa0df8b9af57c63db8534ed6ac42b4ecaf7f904de7a53",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c007",
+      "roi_sha256": "165d6ee0806bee544c838962449717c90ea7dcd803e37dbdb2c691c89d8a4e7d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c008",
+      "roi_sha256": "fc4bdc16689946df32d535776eefad50a78d2a351d5e6ed2141bec7aef3c519c",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_0kUtTtmLaJA_c010",
+      "roi_sha256": "18ebcb9a6a8ec5609edd52f45306b2f9f5af890964400258f93e88dda43d5d3d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_2QhNRucNC7E_c017",
+      "roi_sha256": "5f008bde988479fc00c42952544266ceaf8d74cd4d8e0767fbb2d095a480e863",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_4-EmEtrturE_c009",
+      "roi_sha256": "6bfb171baba89a68c565973035a1d257f05dc04d6963e65bb37f964f7e2af0e7",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_4r8QL_wglzQ_c001",
+      "roi_sha256": "67bd8718f4430a061e6a8faa1be09a4ab88a1a9212d876750ce5f1807c547455",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_5ekaksddqrc_c001",
+      "roi_sha256": "c0555c974c67197c9c6f4eb581ed66d85b5e4ad0034c5a038345fcfe0a814e09",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_5ekaksddqrc_c002",
+      "roi_sha256": "be2098497edd8d1cdeca62508c870c39331f6d30f95ba1d5567c0af49f34e2de",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_5ekaksddqrc_c003",
+      "roi_sha256": "c4fe0e0a7fccc40f35a6eb41ee32ad58f4ae13fc72d4182a41aa0d67f17d61ff",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_5ekaksddqrc_c004",
+      "roi_sha256": "fc9526a4970e77b4c2a67b52bbe7992128bd4c6ca09b53ed17c1f6792b1976c4",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_5ekaksddqrc_c005",
+      "roi_sha256": "dc0fda04a6766aee1bcba5ec737a47d7c9467da38be57ed662e7d6bffc865368",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_9MHDmAMxO5I_c002",
+      "roi_sha256": "7ebbd3a7b6d202e3e2e5b27c20bb21320ad0f72ccc144ffa2933bc9ddb09f2c6",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_9MHDmAMxO5I_c003",
+      "roi_sha256": "ee45d5364d5fd72546c57bcd7d6f8a18934f2fb9c4523c005ec8cf0ff7e4305f",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_9MHDmAMxO5I_c004",
+      "roi_sha256": "260fb81d25ac82ec8310b6404fd2e7bf0b9ba42c12377a45024b6999846742b0",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_9MHDmAMxO5I_c006",
+      "roi_sha256": "71bddf0efc3d73e7ee349f3a6a5fd721352551f1429a04bdd6d2a266df67a287",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_9MHDmAMxO5I_c009",
+      "roi_sha256": "7e75bbf67843ea41f7d19ec483ed2adb504fb2e8cbf8ef2a1a4e7087c2ec20c5",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_BgwzTUxJaeU_c008",
+      "roi_sha256": "92c42942afd379bb735b488fce4520d8380a44cdaf21dc4625d28f811ead066d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_BgwzTUxJaeU_c012",
+      "roi_sha256": "122a3ef8d17f3b2e7ea1fddb611d570879f2fa90e829b8f01b23ff5dba83add9",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_BgwzTUxJaeU_c014",
+      "roi_sha256": "1ff86c9c2db1a3434e27b8bcb1584aad06919ff873bb809aafbab136678d4b5d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_G-vNjfx1GGc_c004",
+      "roi_sha256": "f96bd819163f2037a09e8f956ebe8af4d7eb9e5cec4284723a6b1c28b11758d5",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_G-vNjfx1GGc_c008",
+      "roi_sha256": "cfc77ace270e8973ec8c349c4d1161f4db81e1b8c467cfdeac462f96f29f3921",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_G-vNjfx1GGc_c600",
+      "roi_sha256": "e51ebdc6760d99e051591535c03c0f412ee91a2497e93ea69fa145bd642c5bb5",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_G-vNjfx1GGc_c601",
+      "roi_sha256": "40ec895172827fe141f5ee44f7f5c7b087c9d46edf8201ae2ed0089b95ad995d",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_ITo3sCnpw_k_c007",
+      "roi_sha256": "7e9feb70a241141499067267663a37ab7c680e6a7c52658ceef6baffab9564c6",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_ITo3sCnpw_k_c010",
+      "roi_sha256": "76303c475638c4a2bf19e063dae9247180abda6a01943ac35c13f33e57736cf0",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_ITo3sCnpw_k_c011",
+      "roi_sha256": "8eab2c7ebcc4e0e4231e8b61a9d30dcf6a19169a7771ed65051ce8f677d60205",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_ITo3sCnpw_k_c012",
+      "roi_sha256": "4427407dd7c01b7c6a98913def4dcbd25f209633ce07c2df3fd17d75f9c3a54e",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_cC2mHWqMcjk_c007",
+      "roi_sha256": "6a0f0a17af3bcf27858c6f28cb480def228d71c4ae989507f1b1da4150530a01",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_cC2mHWqMcjk_c008",
+      "roi_sha256": "74cd35f4b439dacb83320cc1438b4683a9a70c0ed99386d16857f4dc46713bb9",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_cC2mHWqMcjk_c009",
+      "roi_sha256": "f9119af67f0e65a192429f1cb7e7c82c992839f60d8ad0b49bb9e9989394dce6",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_dw7LOz17Omg_c053",
+      "roi_sha256": "c5938d200b37d27bb6760051cdfdd1792224ee585a5ff365b69dc77d95d8f03e",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_dw7LOz17Omg_c067",
+      "roi_sha256": "8d8ae9a0889ae66751aa478cdd89fe18e6fc5204beaea4a5c86294bb95cc86a6",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_i2_L4qquVg0_c006",
+      "roi_sha256": "e54d5749519281ba259d6e5675063ffde941da8299202a3d17f518fbdfa9632b",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_i2_L4qquVg0_c007",
+      "roi_sha256": "e6020831eb7ae466e4f15ffa7327c833caf49fba8ba5b3df33d86d15653a884e",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_i2_L4qquVg0_c009",
+      "roi_sha256": "ce74241b490ea4a6b6112844a5f6b83ca1f0e0f38dc3afcb4500467ee09709ae",
+      "roi_raw_available": false
+    },
+    {
+      "scope": "sports_val",
+      "sequence": "v_i2_L4qquVg0_c010",
+      "roi_sha256": "7362a6e90f322f1ab6a3474617fde02d6c4c9f2aab7ef7dc4678bcb0806f461e",
+      "roi_raw_available": false
+    }
+  ],
+  "source_snapshot_records": [
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_mot17_acquire.py",
+      "sha256": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_hybrid_runtime/s31_runtime.py",
+      "sha256": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_occ_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_occ_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/a_occ_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/a_occ_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_mot17.py",
+      "sha256": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_mot17_acquire.py",
+      "sha256": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_mot17_worker.py",
+      "sha256": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_report.py",
+      "sha256": "60692792bc54ab3460c7afd7be7755a1f7c4287a8cb99fb12b8d0f7b9e3b415b",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_runtime.py",
+      "sha256": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_scoring.py",
+      "sha256": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_test.py",
+      "sha256": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_observation_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_observation_runtime/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_mot17.py",
+      "sha256": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_mot17_acquire.py",
+      "sha256": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_mot17_worker.py",
+      "sha256": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_runtime.py",
+      "sha256": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_scoring.py",
+      "sha256": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_test.py",
+      "sha256": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/b_training_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/b_training_runtime/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_mot17.py",
+      "sha256": "42b8453b65ff731e6a4e1eb7b9dac03f4b6418998bb3b909331a3a2de7da2610",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_mot17_acquire.py",
+      "sha256": "343a0ecc98e7998a24696e2c08a9b1e9e863a2b2c31e6abfbafc20b20757e487",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_mot17_worker.py",
+      "sha256": "7076388228d701ce956518afda5923116366d7fc2b6d1154e557fdd4f1d14ce2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_report.py",
+      "sha256": "2b225c1b1b675afbfc0ae42fed95b38d60b6f0b0e99fc6e1f48d05ffd2827b9f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_runtime.py",
+      "sha256": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_scoring.py",
+      "sha256": "259466993e5b87818163c9a940db758b91a709d87e500aed091419349f072883",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_test.py",
+      "sha256": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/c_hybrid_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/c_hybrid_runtime/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_mot17_acquire.py",
+      "sha256": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_runtime.py",
+      "sha256": "9cb4e54f62e38a37005340e766d2de63162a2bc30e20b4da489fa7c588498927",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/continuation_stage_b_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/continuation_stage_b/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_mot17.py",
+      "sha256": "42b8453b65ff731e6a4e1eb7b9dac03f4b6418998bb3b909331a3a2de7da2610",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_mot17_acquire.py",
+      "sha256": "343a0ecc98e7998a24696e2c08a9b1e9e863a2b2c31e6abfbafc20b20757e487",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_mot17_worker.py",
+      "sha256": "7076388228d701ce956518afda5923116366d7fc2b6d1154e557fdd4f1d14ce2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_report.py",
+      "sha256": "2b225c1b1b675afbfc0ae42fed95b38d60b6f0b0e99fc6e1f48d05ffd2827b9f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_runtime.py",
+      "sha256": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_scoring.py",
+      "sha256": "259466993e5b87818163c9a940db758b91a709d87e500aed091419349f072883",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_test.py",
+      "sha256": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/d_mot17_runtime_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/d_mot17_runtime/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_acceptance.py",
+      "sha256": "3ebf4fca4617ba3c07d13772dc4b43954b502f9ab70096431e0bd445d5db1ef2",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_common.py",
+      "sha256": "4251da5fe6810e78e6921b706f26fb3ed41252f9ed5423a1d748f784624ec8d9",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_features.py",
+      "sha256": "0d9120f3513ce9e4297e536f08553abcc82df733fcdbdfa01765b9c73ebff58a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_hybrid.py",
+      "sha256": "106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_mot17.py",
+      "sha256": "4e0cdd9afd39cff767fd5dfe336a2f9eecaaecfce47111cb65c27a9e4e77b419",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_mot17_acquire.py",
+      "sha256": "d50ca3afec3e9ddf60bda56765cc98fc5e4a52c4e0d5774dab8472dc0ac1fe99",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_mot17_worker.py",
+      "sha256": "a0d4cba0f7825fca89d8649da6fd4ad037b93f2c81d48d00b345719ebb5a53e8",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_occ.py",
+      "sha256": "28e568d7d1920f8b572e93325d33355e42302648af725e2bdfcee860c09919b0",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_pipeline.py",
+      "sha256": "58dd27b92d76c77d2b66efc51bdba3187ceea493d7d83b4c79af88725ed4746a",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_prepare.py",
+      "sha256": "7258e0e161c1007aa4cdaef1405f9865dcbad7a9ae13d37a35ddf8bc8172d5c8",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_report.py",
+      "sha256": "60692792bc54ab3460c7afd7be7755a1f7c4287a8cb99fb12b8d0f7b9e3b415b",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_runtime.py",
+      "sha256": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_scoring.py",
+      "sha256": "757253285844b29c673b95ca75b0435533de87f5e69dd5523c57ae725718f971",
+      "current_equal": false
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_test.py",
+      "sha256": "42234750a351e041b5f4421fa85c6718ba9b84f2049e06b629faa301d9418e6f",
+      "current_equal": true
+    },
+    {
+      "lock": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/track3_v2_authorization_lock.json",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/sources/track3_v2_authorization/s31_track.py",
+      "sha256": "43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665",
+      "current_equal": true
+    }
+  ],
+  "initial_artifact_index": {
+    "entries": 7373,
+    "errors": [
+      {
+        "path": "/home/imc/yzy/MOT/reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv",
+        "error": "size_or_sha_changed"
+      },
+      {
+        "path": "/home/imc/yzy/MOT/reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/cases.jsonl",
+        "error": "size_or_sha_changed"
+      },
+      {
+        "path": "/home/imc/yzy/MOT/reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/per_sequence_metrics.csv",
+        "error": "size_or_sha_changed"
+      }
+    ]
+  },
+  "independent_experiment_reproduction": false,
+  "limitations": [
+    "Sports anonymous RAM ROI contents released after controller exit; current digest/archived-receipt equality is not an independent recomputation of those ROI bytes.",
+    "MOT17 has no official scored result; existing unscored trajectories are not performance evidence.",
+    "Base installation package name/version equality does not audit every environment byte."
+  ]
+}

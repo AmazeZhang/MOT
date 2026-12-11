@@ -1,0 +1,137 @@
+{
+  "checkpoints": [
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 13,
+        "epochs": 6,
+        "steps": 40710,
+        "samples": 122130,
+        "parameters": 356482,
+        "fit_items_per_epoch": 20355,
+        "elapsed_seconds": 3820.2329090780113,
+        "peak_bytes": 161798656,
+        "physical_gpu": 4,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "f383bc8bf41c8ffe59d629eb659f2b1dac49f23da931148d924254372630c1e7",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "980699601060027a1ed17e5af78261d9592b6c6c24df2034ab02196ab665aa6a"
+    },
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed37/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 37,
+        "epochs": 6,
+        "steps": 40710,
+        "samples": 122130,
+        "parameters": 356482,
+        "fit_items_per_epoch": 20355,
+        "elapsed_seconds": 3853.5859728800133,
+        "peak_bytes": 165170176,
+        "physical_gpu": 6,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed37/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "51d1a7848d6718b515ffa19697f6b78035f1a87d6b64b01fab097c69fbf7ea69",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "dccddbe44d5f9848ae84da48baf7ba91126247e7a10c8711dfb9cb3a487d05c4"
+    },
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed73/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 73,
+        "epochs": 6,
+        "steps": 40710,
+        "samples": 122130,
+        "parameters": 356482,
+        "fit_items_per_epoch": 20355,
+        "elapsed_seconds": 3847.5890458209906,
+        "peak_bytes": 159259648,
+        "physical_gpu": 7,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed73/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "5b5bb56808bbb1f14a1da66f1cdfb54d4059690696cadfccc7df650c222a6f24",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "aa7210bb27367cf29d2605633f88ed0d656d0c2185873b90e1825c938652ec00"
+    },
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed13/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 13,
+        "epochs": 6,
+        "steps": 27420,
+        "samples": 82254,
+        "parameters": 356482,
+        "fit_items_per_epoch": 13709,
+        "elapsed_seconds": 3040.069291137974,
+        "peak_bytes": 1115077632,
+        "physical_gpu": 1,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed13/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "c30a3ba7630e52c33b9892de3668c0ca5903a411c0a5d26ae35428958ecadaa3",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "2d4cab6198dcb50223c177cdaa21d4250cd0ae958f6bb083b46458a91c97ddc8"
+    },
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed37/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 37,
+        "epochs": 6,
+        "steps": 27420,
+        "samples": 82254,
+        "parameters": 356482,
+        "fit_items_per_epoch": 13709,
+        "elapsed_seconds": 2980.4160829569446,
+        "peak_bytes": 1120490496,
+        "physical_gpu": 2,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed37/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "bdb96cd4ecbbc26ac14dba3a0330938b488208958ce7189615b82a71875bc299",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "1b0e73d6c4f040d402d0a58b4bdbeecbf7b366d5ad35dfdf2f466ee80efbacde"
+    },
+    {
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed73/pair_fit/B2_PAFPN_RT/summary.json",
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "B2_PAFPN_RT",
+        "kind": "pafpn",
+        "seed": 73,
+        "epochs": 6,
+        "steps": 27420,
+        "samples": 82254,
+        "parameters": 356482,
+        "fit_items_per_epoch": 13709,
+        "elapsed_seconds": 3043.6929710019613,
+        "peak_bytes": 1117302272,
+        "physical_gpu": 3,
+        "checkpoint": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/sports/OCC/seed73/pair_fit/B2_PAFPN_RT/final.pt",
+        "checkpoint_sha256": "6953564fdd33b02b17e93d8521fea50cfbb6292f45eb6395afaa0dc6cc63a6a1",
+        "reload": "EXACT"
+      },
+      "selection": "fixed epoch6 final; no val-based checkpoint choice",
+      "raw_step_sha256": "e7d0baee9783e4d34f9af202b484c233d93f965c39ddd6937e76ca5c2353856e"
+    }
+  ],
+  "export": "first/every100/epochfinal; complete raw JSONLs on data disk"
+}

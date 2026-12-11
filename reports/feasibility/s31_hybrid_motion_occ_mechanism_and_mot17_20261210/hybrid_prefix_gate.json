@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "at": "2026-12-10T22:52:45.207799+08:00",
+  "physical_gpu": 1,
+  "gt_read": false,
+  "sequence": "dancetrack0004",
+  "records": [
+    {
+      "target": "B0",
+      "seed": 0,
+      "frames": 200,
+      "sha256": "2331cdbebb9124979a10f67c8ae3b464b84bed48186c56286f9e6a28ccecadc8",
+      "stats": {
+        "oru_gap_reconnections": 16,
+        "ocr_matches": 14,
+        "high_matches": 813,
+        "low_matches": 48,
+        "births": 10
+      },
+      "weight_sha256": null
+    },
+    {
+      "target": "B1",
+      "seed": 13,
+      "frames": 200,
+      "sha256": "7f39d4e1277906d74fe8090efc3d66ff29f47a35679bb2682f05c3a9de101b64",
+      "stats": {
+        "oru_gap_reconnections": 15,
+        "ocr_matches": 4,
+        "high_matches": 822,
+        "low_matches": 52,
+        "births": 11
+      },
+      "weight_sha256": "e32fda63ee4c3032a79e0ad6e0864138e700e195addd1b1931ffada6e8e4a194"
+    },
+    {
+      "target": "B1",
+      "seed": 37,
+      "frames": 200,
+      "sha256": "2dddbfe8a687907db885e9b73613ef33201ac00b5c0128b617244b7e396211a8",
+      "stats": {
+        "oru_gap_reconnections": 18,
+        "ocr_matches": 6,
+        "high_matches": 821,
+        "low_matches": 48,
+        "births": 10
+      },
+      "weight_sha256": "d3c2225f33752915899efd6b387c57c10e8d016ea7ec7b8fcb20ed68a059edab"
+    },
+    {
+      "target": "B1",
+      "seed": 73,
+      "frames": 200,
+      "sha256": "32e09759498a18c77597e44142f83040317c0031e187d5ee0223ba51986be132",
+      "stats": {
+        "oru_gap_reconnections": 14,
+        "ocr_matches": 4,
+        "high_matches": 823,
+        "low_matches": 47,
+        "births": 10
+      },
+      "weight_sha256": "9e0eb5d4de34d178df71d1f0fa4d02003c6dec1e6292e02c6c416ff06dc55b94"
+    },
+    {
+      "target": "Y2",
+      "seed": 13,
+      "frames": 200,
+      "sha256": "e8f6449387a2a10058bed92973f61dbfcd83b37d64d2510715f63b7fb8480acb",
+      "stats": {
+        "oru_gap_reconnections": 16,
+        "ocr_matches": 5,
+        "high_matches": 819,
+        "low_matches": 57,
+        "births": 13
+      },
+      "weight_sha256": "1b257911b142300f54dbd8df550cb0e7ea050a95a5e43f1399459551718a6daf"
+    },
+    {
+      "target": "Y2",
+      "seed": 37,
+      "frames": 200,
+      "sha256": "66de9fdb8ff3c22a2de5e743df45a959315a499384aae74e30b77fdedaf65a47",
+      "stats": {
+        "oru_gap_reconnections": 19,
+        "ocr_matches": 7,
+        "high_matches": 816,
+        "low_matches": 59,
+        "births": 14
+      },
+      "weight_sha256": "0fb2fe7a6db91fa702ef84518116c4460a9f96e5cc11dd5459533a68a928a9d8"
+    },
+    {
+      "target": "Y2",
+      "seed": 73,
+      "frames": 200,
+      "sha256": "68fcbb9ac8303608ab4745a6863954e3dcd258aaba14c2292bcb32ab24bd8a36",
+      "stats": {
+        "oru_gap_reconnections": 25,
+        "ocr_matches": 4,
+        "high_matches": 820,
+        "low_matches": 62,
+        "births": 13
+      },
+      "weight_sha256": "224c1ddb9dcb465743911c0033278f4f5f6704e5c0655652c53d93c43570d3fa"
+    }
+  ],
+  "meaning": "engineering prefix equality at fixed non-selected calibration; no tracking research score"
+}

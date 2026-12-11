@@ -1,0 +1,61 @@
+{
+  "case_id": "s31_video_02",
+  "frame_range": [
+    1,
+    3
+  ],
+  "sampling": "existing exporter lexicographically first seed13 video within sign stratum; frame excerpt fixed first3 frames, chosen after results; descriptive only",
+  "gt_role": "offline coordinate context only; not used online or to align arbitrary numeric tracker IDs",
+  "comparison_type": "independent_rollouts",
+  "identity_mapping": "numeric prediction IDs are branch-local; no cross-branch identity or matched-pair claim",
+  "candidate_scores": "unavailable for these archived rollouts; no new same-state experiment run",
+  "sources": {
+    "trajectory_before": {
+      "path": "/media/imc/data/mot-data/runs/s30_sam2_pixel_visibility_distillation_v2_20261210/students/dance/SAM2/seed13/val_trackers/B2_PAFPN_RT/dancetrack0005.txt",
+      "sha256": "547eb1dc6488c7086cbb989c539ead6c8326e562a56c450a3261599adf20d2be"
+    },
+    "trajectory_after": {
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/students/dance/OCC/seed13/val_trackers/B2_PAFPN_RT/dancetrack0005.txt",
+      "sha256": "2ace255b0d5ba2c7ae7406a4b1070f3b8f3a323be0d35936a7a6879ad0e8da70"
+    },
+    "gt_source": {
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/val/dancetrack0005/gt/gt.txt",
+      "sha256": "994864664feeb88f9ae51ea5248f0f9631a4f209fcfdc04492912748943734aa"
+    }
+  },
+  "rows": {
+    "trajectory_before": [
+      "1,1,902.237854,367.381805,171.589172,313.113251,1,-1,-1,-1",
+      "1,2,858.579224,379.072052,130.686035,283.253937,1,-1,-1,-1",
+      "1,3,832.752319,396.574249,112.422791,253.585541,1,-1,-1,-1",
+      "2,1,903.315613,366.633972,178.421204,313.882263,1,-1,-1,-1",
+      "2,2,850.903198,378.114746,139.252991,284.795593,1,-1,-1,-1",
+      "2,3,815.796204,397.152832,130.922119,249.138794,1,-1,-1,-1",
+      "3,1,905.048767,366.443054,177.928162,313.951477,1,-1,-1,-1",
+      "3,2,847.969482,377.059082,142.266846,288.607239,1,-1,-1,-1",
+      "3,3,802.549133,393.63327,141.360413,258.92276,1,-1,-1,-1"
+    ],
+    "trajectory_after": [
+      "1,1,902.237854,367.381805,171.589172,313.113251,1,-1,-1,-1",
+      "1,2,858.579224,379.072052,130.686035,283.253937,1,-1,-1,-1",
+      "1,3,832.752319,396.574249,112.422791,253.585541,1,-1,-1,-1",
+      "2,1,903.315613,366.633972,178.421204,313.882263,1,-1,-1,-1",
+      "2,2,850.903198,378.114746,139.252991,284.795593,1,-1,-1,-1",
+      "2,3,815.796204,397.152832,130.922119,249.138794,1,-1,-1,-1",
+      "3,1,905.048767,366.443054,177.928162,313.951477,1,-1,-1,-1",
+      "3,2,847.969482,377.059082,142.266846,288.607239,1,-1,-1,-1",
+      "3,3,802.549133,393.63327,141.360413,258.92276,1,-1,-1,-1"
+    ],
+    "gt_source": [
+      "1,0,883,377,108,291,1,1,1",
+      "2,0,884,377,107,292,1,1,1",
+      "3,0,885,375,107,293,1,1,1",
+      "1,2,831,397,110,251,1,1,1",
+      "2,2,814,397,127,250,1,1,1",
+      "3,2,802,394,139,255,1,1,1",
+      "1,3,901,367,174,313,1,1,1",
+      "2,3,903,366,179,315,1,1,1",
+      "3,3,901,365,181,317,1,1,1"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "frozen asset/protocol lineage",
+      "status": "PASS",
+      "evidence": "preflight.json; runtime_lock.json; post_execution_checks.json",
+      "scope": "hash/receipt reconciliation"
+    },
+    {
+      "name": "OCC5-video target sanity",
+      "status": "PASS",
+      "evidence": "occ_only_target_audit.json",
+      "scope": "engineering acceptance only"
+    },
+    {
+      "name": "Hybrid physical200-frame causal prefixes",
+      "status": "PASS",
+      "evidence": "hybrid_prefix_gate.json",
+      "scope": "seven acceptance conditions, not MOT17 completion"
+    },
+    {
+      "name": "official metric export/source values",
+      "status": "PASS",
+      "evidence": "post_execution_checks.json",
+      "metric_cells": 14175,
+      "scope": "Existing official aggregate/per-video source object equality, no rerun"
+    },
+    {
+      "name": "seed summaries",
+      "status": "PASS",
+      "evidence": "post_execution_checks.json",
+      "metric_cells": 540
+    },
+    {
+      "name": "full-fit finite sequential logs and final checkpoints",
+      "status": "PASS",
+      "evidence": "post_execution_checks.json",
+      "steps": 204390,
+      "fit_count": 6
+    },
+    {
+      "name": "all archived GPU launch UUID/PCI/physical mapping",
+      "status": "PASS",
+      "evidence": "post_execution_checks.json",
+      "launches": 55,
+      "scope": "Archived preflight records; no current GPU probe"
+    },
+    {
+      "name": "base installation package snapshots",
+      "status": "PASS",
+      "evidence": "base_mot_environment_check.json",
+      "packages": 310,
+      "scope": "Package-name/version equality, existing PYTHONPATH overlay disclosed"
+    },
+    {
+      "name": "Sports transient ROI digest receipt equality",
+      "status": "PASS",
+      "evidence": "post_execution_checks.json",
+      "sequences": 90,
+      "scope": "Digest equality to S30v2; released RAM bytes unavailable"
+    },
+    {
+      "name": "MOT17 full planned official scoring",
+      "status": "NOT_RUN",
+      "evidence": "mot17_failure_summary.json",
+      "scope": "0/26 scored groups; data/features and6 plain trajectories are engineering partials"
+    },
+    {
+      "name": "fresh semantic reviews",
+      "status": "PASS",
+      "evidence": "EXPERIMENT_AUDIT.md (WARN: Tracks 1/2 verified, MOT17 incomplete/unscored); CLAIMS_FROM_RESULTS.md (PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION)",
+      "scope": "Independent read-only reviews completed; user decided to archive S31 without MOT17 rerun (initial quota failure traces preserved)"
+    },
+    {
+      "name": "independent experiment reproduction",
+      "status": "NOT_RUN",
+      "evidence": "Not authorized or performed"
+    },
+    {
+      "name": "post-stop unchanged CPU fault replay",
+      "status": "PASS",
+      "evidence": "poststop_cpu_forensics.json",
+      "scope": "19.946446515037678sec/853 steps; zero GPU, optimizer, GT scoring and installed repair; not new MOT17 metrics"
+    },
+    {
+      "name": "detached repair candidate pure-state checks",
+      "status": "PASS",
+      "evidence": "evidence/poststop_cpu/candidate_acceptance_v2.json",
+      "scope": "Captured invalid/valid states only; runtime repair/GPU gate NOT_RUN"
+    }
+  ]
+}

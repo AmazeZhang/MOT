@@ -1,0 +1,53 @@
+{
+  "condition": "B2_PAFPN_RT_SAM2_OCC_ONLY",
+  "total_parameters": 356482,
+  "declared_trainable_parameters": 356482,
+  "effective_capacity_evidence": "All model.parameters() passed to AdamW; CPU acceptance checks trainable count and finite backward. No claim that every scalar has nonzero gradient at every step.",
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "batch_frames": 3,
+    "gradient_clip_norm": 2.0,
+    "precision": "FP32, TF32 disabled",
+    "schedule": "cosine per optimizer step to 0.1*initial LR"
+  },
+  "loss_weights": {
+    "association": 1.0,
+    "contrastive": 0.5,
+    "visibility": 0.35,
+    "separation": 0.1
+  },
+  "epochs": 6,
+  "selection": "Fixed epoch6 final checkpoint only; no intermediate val checkpoint selection",
+  "validation_frequency": "One completed final-weight full validation evaluation; no observed per-epoch validation metric",
+  "fit_exposure": {
+    "dance": {
+      "fit_items_per_epoch": 20355,
+      "optimizer_steps_per_seed": 40710,
+      "samples_per_seed": 122130
+    },
+    "sports": {
+      "fit_items_per_epoch": 13709,
+      "optimizer_steps_per_seed": 27420,
+      "samples_per_seed": 82254
+    }
+  },
+  "seeds": [
+    13,
+    37,
+    73
+  ],
+  "curve_export": {
+    "wide": "learning_curves.csv",
+    "long": "learning_curves_long.csv",
+    "sampling": "first/every100/epochfinal; full raw steps.jsonl hash-verified on data disk"
+  },
+  "sources": {
+    "scripts/s26_trackers.py": "9e211f80b45f27126dc9f13f8e4eecd51788a5f6f2446f98f8f852f9cfd4f710",
+    "scripts/s22_train.py": "f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8",
+    "scripts/s31_runtime.py": "fbddbaf41f2a26481eb968dc14b01325d29cc13f8c05b14a96499465646ddcad",
+    "scripts/s30_v2_student.py": "47115dc2bf7d9d5c8b7a08106aa42fd5306bdbf591205978a00307bc0257c745"
+  },
+  "mot17_indomain_fit": "NOT_RUN; transfer calibration failed before in-domain wave"
+}

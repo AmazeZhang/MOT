@@ -1,0 +1,16 @@
+{
+  "status": "AWAITING_SCIENTIFIC_INPUT_RESOLUTION",
+  "evidence": {
+    "bytetrack_readme": {
+      "url": "https://raw.githubusercontent.com/ifzhang/ByteTrack/main/README.md",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/external_evidence/bytetrack_readme.md"
+    },
+    "ocsort_models": {
+      "url": "https://raw.githubusercontent.com/noahcao/OC_SORT/master/docs/MODEL_ZOO.md",
+      "path": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/external_evidence/ocsort_models.md"
+    }
+  },
+  "current_weight": "/media/imc/data/mot-data/weights/yolox/bytetrack_x_mot17.pth.tar",
+  "issue": "Official bytetrack_x_mot17 is full-MOT17 test model; half-val evaluation uses bytetrack_ablation; protocol claims zero half-val detector overlap incorrectly",
+  "independent_tracks_continue": true
+}

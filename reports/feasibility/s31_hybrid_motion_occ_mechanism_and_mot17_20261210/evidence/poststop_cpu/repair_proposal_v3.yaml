@@ -1,0 +1,39 @@
+proposal_id: s31_mot17_runtime_repair_v3_20261211
+status: DRAFT_AWAITING_USER_BUDGET_APPROVAL
+scope: MOT17_remaining_Track3_only
+scientific_question: Complete the unchanged S31 MOT17 transfer and in-domain B1/B2 plain/Hybrid comparisons after numerical-domain acceptance.
+thesis_claim: Same original S31 Track3 claim; no new claim or variant selection.
+original_attempt: /media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210
+preserve_original_failure_and_results: true
+track1_track2_rerun: false
+detector_retraining: false
+sam2_extraction: false
+detector: official_ByteTrack_ablation_sha256_26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a
+new_limits:
+  wall_hours: 2.0
+  gpu_hours: 12.0
+  max_additional_storage_gib: 2.0
+  maximum_repair_rounds: 1
+gpu_allowed_physical: [1, 2, 3, 4, 6, 7]
+gpu_forbidden_physical: [0, 5]
+repair:
+  apply_symmetrically: plain_and_Hybrid_on_MOT17_only
+  change: Retire finite filter states with nonpositive area/aspect before box conversion, preserving native plain track retirement behavior without generating NaN.
+  unexpected_nonfinite_state_or_output: stop_immediately
+  state_clipping_or_reinitialization: false
+  change_matching_thresholds_or_calibration_grid: false
+  change_losses_training_seed_steps_or_splits: false
+  log_every_geometry_retirement: true
+gates:
+  cpu: Captured failure state is retired without sqrt warning; valid-state prediction is identical to original plain prediction.
+  gpu: Physical GPU1 known failing train-tail/calibration and physical200-frame prefix acceptance under verified UUID mapping.
+execution:
+  - Record explicit user budget authorization and a new runtime protocol/run ID before any GPU attempt.
+  - Pass bounded GPU1 repair gate, then reuse checked persistent MOT17 features and frozen detector.
+  - Complete original transfer and six in-domain fits with paired plain/Hybrid calibration and val-half evaluation; preserve and link old partial rollouts.
+  - Export all original planned groups/seeds/sequence metrics, finite-step logs, retirement counts, and audit reports; stop.
+selection_rule: Original fixed epoch6, original train-tail calibration only, no val-half tuning.
+promotion_gate: Original S31 Track3 B2-versus-B1 HOTA gate; report each lane/frontend and all seeds, no rescue selection.
+known_exposure: S31 original six plain transfer trajectory sets exist but no official MOT17 scores were produced; NaN located using train-half calibration only.
+stop_rule: One repair round only; any further numerical/hardware failure or new budget limit stops the route with partial results preserved.
+auto_commit_push_or_upload: false

@@ -1,0 +1,75 @@
+{
+  "status": "FAILED_ENGINEERING_UNSCORED",
+  "data_available": true,
+  "selected_detector": "ByteTrack_ablation",
+  "detector_sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+  "archive_sha256": "7b486bb2af5cfedbfabc020511ff933a3edbf12182ce4985eec1a210f20f9e06",
+  "fallback_selected": false,
+  "full_frames": 5316,
+  "train_half_frames": 2657,
+  "val_half_frames": 2659,
+  "feature_extraction": {
+    "completed_scopes": 14,
+    "sequences_per_half": 7
+  },
+  "unscored_plain_rollouts": 6,
+  "official_scored_groups": 0,
+  "indomain_fits_started": 0,
+  "primary_failure": {
+    "run_id": "s31_d_transfer_B1_s13_v1",
+    "stage": "Hybrid train-tail calibration after successful plain rollout",
+    "error": "Nonfinite Hybrid-OC Kalman prediction",
+    "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s13_v1/stdout.log",
+    "source_sha256": "6f474eb092267cda79fd870c50f01905eb5b362c83d667bf28333f23356ebeb1",
+    "excerpt": "evidence/mot17_failure_excerpt.txt"
+  },
+  "attempts": [
+    {
+      "run_id": "s31_d_transfer_B1_s13_v1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17_worker.py', 'head', '--lane', 'transfer', '--target', 'B1', '--seed', '13', '--physical', '1']' returned non-zero exit status 1.",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s13_v1/result.json",
+      "sha256": "a2df4429bcdbf4a6a1b279a7d0a2ce98a9dd2e8821abd9ced1c0c8ab2f093907"
+    },
+    {
+      "run_id": "s31_d_transfer_B1_s37_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s37_v1/result.json",
+      "sha256": "6a7522df6bd24379c277ebff719abc1afaacad900581fea4cc60a10995cc77f9"
+    },
+    {
+      "run_id": "s31_d_transfer_B1_s73_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_B1_s73_v1/result.json",
+      "sha256": "2b1754c189cb64b3dd88b38aa3fedad2cea8787bc1f307565147af54be2334f5"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s13_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s13_v1/result.json",
+      "sha256": "e29097e413d66ca88f27a4602c5d57792f1cf27d0f647c9ff4887c4db6a3756e"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s37_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s37_v1/result.json",
+      "sha256": "22a1f991ce63215add028b3e346468cddccebc44f46cf03550f177f5337c544d"
+    },
+    {
+      "run_id": "s31_d_transfer_Y2_s73_v1",
+      "status": "FAILED",
+      "reason": "parallel wave cancelled after sibling failure",
+      "source": "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/guards/s31_d_transfer_Y2_s73_v1/result.json",
+      "sha256": "9654d6190321e90c0bda0a00e51fdee75940ecb149ba17ddeb688b7353502a9f"
+    }
+  ],
+  "scientific_result": "INCONCLUSIVE; cannot infer MOT17 B2/B1 performance from unscored trajectory existence",
+  "no_repair_or_rerun_in_stage_e": true,
+  "provenance": "Current detector is approved ablation; inherited Dance association feature lineage includes historical full-MOT17 detector pretraining. Documentary exposure statements are not cryptographic frame-level attestation.",
+  "actual_train_tail_calibration_frames": 402,
+  "legacy_console_message": "native calibrate prints640 train40 suffix frames; recorded suffixes/candidate denominators show402 MOT17-tail frames, not640"
+}

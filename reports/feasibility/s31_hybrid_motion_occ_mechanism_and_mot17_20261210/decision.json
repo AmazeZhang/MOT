@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-11T02:32:26.753767+08:00",
+  "track1_gates": {
+    "hota_mean_ge_6040": false,
+    "mean_vs_s27_b2_ge_080": false,
+    "mean_vs_b1_ge_150": true,
+    "all_seeds_beat_b0_b1": true,
+    "fps_ge_17": true
+  },
+  "track1_pass": false,
+  "test35_trigger": false,
+  "b2_hybrid_hota": [
+    60.64111590385437,
+    60.7325553894043,
+    59.43809747695923
+  ],
+  "b1_hybrid_hota": [
+    58.855849504470825,
+    58.67593288421631,
+    58.56000781059265
+  ],
+  "b0_hybrid_hota": 55.79107999801636,
+  "deltas_vs_y2": [
+    1.1685848236083984,
+    1.6293227672576904,
+    -0.8081197738647461
+  ],
+  "deltas_vs_b1": [
+    1.785266399383545,
+    2.0566225051879883,
+    0.8780896663665771
+  ],
+  "gpu1_fps": [
+    19.08146554558624,
+    19.154647353238865,
+    19.16939092570215
+  ],
+  "track2": {
+    "at": "2026-12-11T00:47:07.201783+08:00",
+    "mechanism_numerical_gate_pass": false,
+    "comparisons": {
+      "dance": {
+        "vs_silhouette": {
+          "HOTA": [
+            -2.1060943603515625,
+            0.863105058670044,
+            -0.37255287170410156
+          ],
+          "AssA": [
+            -3.276374936103821,
+            1.482507586479187,
+            -0.4300028085708618
+          ]
+        },
+        "hota_vs_y2": [
+          -2.3887813091278076,
+          0.717926025390625,
+          -1.405036449432373
+        ]
+      },
+      "sports": {
+        "vs_silhouette": {
+          "HOTA": [
+            0.17428994178771973,
+            -0.06330609321594238,
+            0.3956437110900879
+          ],
+          "AssA": [
+            0.9398102760314941,
+            2.96250581741333,
+            2.4291008710861206
+          ]
+        },
+        "hota_vs_y2": [
+          -0.500720739364624,
+          -0.32718777656555176,
+          -0.5602777004241943
+        ]
+      }
+    },
+    "volleyball_delta_y2": [
+      -0.08362531661987305,
+      -0.4796266555786133,
+      -0.45120716094970703
+    ],
+    "volleyball_bonus_pass": false,
+    "hybrid_occ_trigger": false,
+    "claim_boundary": "whole supervision target change, independently trained heads and train-tail calibration; numerical gate is not proof that det_quality is the sole causal mediator"
+  },
+  "independence": "same benchmarks previously exposed; no local val tuning; no component-only ORU attribution",
+  "next": "Complete authorized MOT17 lane if clean input resolved, then Stage E STOP"
+}

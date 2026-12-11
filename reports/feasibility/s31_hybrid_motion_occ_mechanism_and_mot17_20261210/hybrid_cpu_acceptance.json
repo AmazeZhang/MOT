@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "at": "2026-12-10T22:51:32.311767+08:00",
+  "analytic": [
+    "HMIoU identity/symmetry/bounds"
+  ],
+  "actual_gap_recovery": {
+    "oru_gap_reconnections": 1,
+    "ocr_matches": 0,
+    "high_matches": 4,
+    "low_matches": 0,
+    "births": 1
+  },
+  "oru_frozen_state_seen": true,
+  "oru_implementation": "shared unmodified OC-SORT KalmanFilterNew freeze/unfreeze; no second ORU",
+  "ocm": "official angular-normalized direction:0.20*(0.5-acos(cos)/pi)*confidence",
+  "baseline_note": "S27 already calls native.update(None), so already benefits from ORU; not an ORU ablation"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "at": "2026-12-11T11:00:50.872672+08:00",
+  "checks": {
+    "invalid_retirement_matches_native": true,
+    "invalid_return_arrays_identical": true,
+    "old_invalid_generated_warning": true,
+    "candidate_invalid_warning_absent": true,
+    "captured_valid_prediction_bitwise_identical": true,
+    "captured_valid_retained": true,
+    "retirement_logged": true
+  },
+  "actual_invalid_retained": {
+    "original": 0,
+    "candidate": 0
+  },
+  "original_warning": [
+    "invalid value encountered in sqrt"
+  ],
+  "candidate_warning": [],
+  "retirements": [
+    {
+      "frame": 44,
+      "identity": 36,
+      "area": -896.1766892918922,
+      "aspect": 0.3359019135537576,
+      "reason": "finite_state_outside_positive_geometry_domain"
+    }
+  ],
+  "candidate_sha256": "9399457a33b2d3df67bca0d7aec8d8a33cc9d4dc9433d0973c9fe941cdfa340f",
+  "test_source_sha256": "03a2709b760f02bbdc6d5f9d26009afec1f478f6782d3e01e3af9fd4f35210f1",
+  "gpu_workloads": 0,
+  "repair_installed": false,
+  "scope": "captured invalid and valid states only; this is not a full tracking comparison or a GPU acceptance gate",
+  "receipt_revision": "explicit actual retained counts replace earlier boolean-only candidate_acceptance.json; no candidate code change"
+}

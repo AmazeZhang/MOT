@@ -1,5 +1,15 @@
 # Research findings
 
+<!-- S31_FINDINGS -->
+## 2026-12-11 · S31 fixed-route partial execution, primary gates not met
+
+Dance Hybrid−Y2 is +0.6632626056671143 HOTA with paired deltas [+1.168585,+1.629323,−0.808120], below both frozen promotion thresholds; B2−B1 Hybrid is +1.5733261903127058 with3/3 wins. Sports Hybrid−Y2 is−0.8207301298777239 (3/3 losses), adding18,413.333 mean FP despite higher AssA. Thus the requested bundle does not clear its prespecified investment gate. OCC−silhouette HOTA/AssA is−0.538514/−0.741290 on Dance and+0.168876/+2.110472 on Sports; OCC−Y2 HOTA is−1.025297/−0.462729. Same-input predicted quality recovers relative to silhouette without the planned two-domain closed-loop recovery; this is not sole-mediator causal proof.
+
+MOT17 remains unscored: all14 feature scopes and6 plain trajectories exist, but Hybrid train-tail calibration failed with a nonfinite Kalman prediction; in-domain fits and official scoring never ran. Current detector is approved ablation; inherited Dance feature lineage includes historic full-MOT17 pretraining and transfer uses target-tail calibration. Original execution stopped after3.853813h/14.168567GPUh; its8h wall budget is now expired.
+
+Both initial same-family reviewer attempts produced only quota errors, retained as BLOCKED/REVIEW_UNAVAILABLE traces. Fresh independent read-only reviews are now complete: [`EXPERIMENT_AUDIT.md`](reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md) = **`WARN`** (Tracks 1/2 verified with disclosed caveats; MOT17 `0/26` unscored; `independent_reproduction: NOT_RUN`) and [`CLAIMS_FROM_RESULTS.md`](reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION`**. Deterministic source/coverage/log reconciliation is not independent experiment reproduction. [Report](reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md). Archival decision: **user declined MOT17 rerun (`本轮就此归档，不补跑 MOT17`)**; S31 is permanently archived as `STOPPED_PARTIAL / NO_PROMOTION` with no `test35` packaging, no runtime repair applied, and the expired 8h wall window closed.
+
+
 ## 2026-12-08 · S24 emission policy and cross-benchmark comparisons
 
 - `STRICT_HIGH_EMIT` passed the frozen val25 selection rule. It reduced mean B2 high-overlap switches by 9.7 relative to S23 while adding 18 total switches. Native OC-SORT still had 177.3 fewer high-overlap switches. RECAL and STRICT had byte-identical association traces, supporting an emission-policy effect. [DanceTrack results](reports/feasibility/s24_recal_test35_and_sportsmot_20261208/phase1_policy_selection.json)

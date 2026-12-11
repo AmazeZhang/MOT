@@ -1,0 +1,264 @@
+{
+  "at": "2026-12-11T02:53:05.274084+08:00",
+  "groups": [
+    {
+      "phase": "baseline",
+      "scope": "dance_val",
+      "expected_condition_seed_groups": 11,
+      "official_completed_groups": 11,
+      "expected_video_rows": 275,
+      "official_completed_video_rows": 275,
+      "status_counts": {
+        "COMPLETED": 11
+      },
+      "num_frames_per_group": 25508
+    },
+    {
+      "phase": "baseline",
+      "scope": "sports_val",
+      "expected_condition_seed_groups": 11,
+      "official_completed_groups": 11,
+      "expected_video_rows": 495,
+      "official_completed_video_rows": 495,
+      "status_counts": {
+        "COMPLETED": 11
+      },
+      "num_frames_per_group": 26970
+    },
+    {
+      "phase": "baseline",
+      "scope": "sports_val_basketball",
+      "expected_condition_seed_groups": 11,
+      "official_completed_groups": 11,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 11
+      },
+      "num_frames_per_group": 12557
+    },
+    {
+      "phase": "baseline",
+      "scope": "sports_val_football",
+      "expected_condition_seed_groups": 11,
+      "official_completed_groups": 11,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 11
+      },
+      "num_frames_per_group": 9058
+    },
+    {
+      "phase": "baseline",
+      "scope": "sports_val_volleyball",
+      "expected_condition_seed_groups": 11,
+      "official_completed_groups": 11,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 11
+      },
+      "num_frames_per_group": 5355
+    },
+    {
+      "phase": "occ",
+      "scope": "dance_val",
+      "expected_condition_seed_groups": 3,
+      "official_completed_groups": 3,
+      "expected_video_rows": 75,
+      "official_completed_video_rows": 75,
+      "status_counts": {
+        "COMPLETED": 3
+      },
+      "num_frames_per_group": 25508
+    },
+    {
+      "phase": "occ",
+      "scope": "sports_val",
+      "expected_condition_seed_groups": 3,
+      "official_completed_groups": 3,
+      "expected_video_rows": 135,
+      "official_completed_video_rows": 135,
+      "status_counts": {
+        "COMPLETED": 3
+      },
+      "num_frames_per_group": 26970
+    },
+    {
+      "phase": "occ",
+      "scope": "sports_val_basketball",
+      "expected_condition_seed_groups": 3,
+      "official_completed_groups": 3,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 3
+      },
+      "num_frames_per_group": 12557
+    },
+    {
+      "phase": "occ",
+      "scope": "sports_val_football",
+      "expected_condition_seed_groups": 3,
+      "official_completed_groups": 3,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 3
+      },
+      "num_frames_per_group": 9058
+    },
+    {
+      "phase": "occ",
+      "scope": "sports_val_volleyball",
+      "expected_condition_seed_groups": 3,
+      "official_completed_groups": 3,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 3
+      },
+      "num_frames_per_group": 5355
+    },
+    {
+      "phase": "hybrid",
+      "scope": "dance_val",
+      "expected_condition_seed_groups": 7,
+      "official_completed_groups": 7,
+      "expected_video_rows": 175,
+      "official_completed_video_rows": 175,
+      "status_counts": {
+        "COMPLETED": 7
+      },
+      "num_frames_per_group": 25508
+    },
+    {
+      "phase": "hybrid",
+      "scope": "sports_val",
+      "expected_condition_seed_groups": 7,
+      "official_completed_groups": 7,
+      "expected_video_rows": 315,
+      "official_completed_video_rows": 315,
+      "status_counts": {
+        "COMPLETED": 7
+      },
+      "num_frames_per_group": 26970
+    },
+    {
+      "phase": "hybrid",
+      "scope": "sports_val_basketball",
+      "expected_condition_seed_groups": 7,
+      "official_completed_groups": 7,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 7
+      },
+      "num_frames_per_group": 12557
+    },
+    {
+      "phase": "hybrid",
+      "scope": "sports_val_football",
+      "expected_condition_seed_groups": 7,
+      "official_completed_groups": 7,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 7
+      },
+      "num_frames_per_group": 9058
+    },
+    {
+      "phase": "hybrid",
+      "scope": "sports_val_volleyball",
+      "expected_condition_seed_groups": 7,
+      "official_completed_groups": 7,
+      "expected_video_rows": 0,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "COMPLETED": 7
+      },
+      "num_frames_per_group": 5355
+    },
+    {
+      "phase": "mot17",
+      "scope": "mot17_val_half_indomain",
+      "expected_condition_seed_groups": 12,
+      "official_completed_groups": 0,
+      "expected_video_rows": 84,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "NOT_RUN": 12
+      },
+      "num_frames_per_group": 2659
+    },
+    {
+      "phase": "mot17",
+      "scope": "mot17_val_half_shared_control",
+      "expected_condition_seed_groups": 2,
+      "official_completed_groups": 0,
+      "expected_video_rows": 14,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "NOT_RUN": 2
+      },
+      "num_frames_per_group": 2659
+    },
+    {
+      "phase": "mot17",
+      "scope": "mot17_val_half_transfer",
+      "expected_condition_seed_groups": 12,
+      "official_completed_groups": 0,
+      "expected_video_rows": 84,
+      "official_completed_video_rows": 0,
+      "status_counts": {
+        "PARTIAL": 6,
+        "FAILED": 6
+      },
+      "num_frames_per_group": 2659
+    }
+  ],
+  "conditional_scopes": [
+    {
+      "condition": "B2_HYBRID_SAM2_OCC_ONLY",
+      "domain": "dance",
+      "seeds": [
+        13,
+        37,
+        73
+      ],
+      "status": "NOT_RUN",
+      "gate_triggered": false,
+      "reason": "OCC 3-seed mean HOTA did not exceed Y2 on either domain",
+      "potential_videos_per_seed": 25
+    },
+    {
+      "condition": "B2_HYBRID_SAM2_OCC_ONLY",
+      "domain": "sports",
+      "seeds": [
+        13,
+        37,
+        73
+      ],
+      "status": "NOT_RUN",
+      "gate_triggered": false,
+      "reason": "OCC 3-seed mean HOTA did not exceed Y2 on either domain",
+      "potential_videos_per_seed": 45
+    }
+  ],
+  "test35": {
+    "status": "NOT_TRIGGERED",
+    "five_required_packages": 0,
+    "uploaded": false
+  },
+  "mot17": {
+    "official_scored_groups": 0,
+    "planned_groups": 26,
+    "unscored_plain_rollout_groups": 6,
+    "failed_or_cancelled_hybrid_groups": 6,
+    "unlaunched_groups": 14,
+    "source": "execution_terminal.json and original guards/receipts"
+  },
+  "scope": "Official evaluated coverage, with reused historical baselines and optional untriggered conditions explicit; rows with blank metrics are never zeros."
+}

@@ -1925,3 +1925,57 @@ Stage E已完成并停止，数值晋级门=False；主协议VDA相对BASE ΔHOT
 - **S30 v2 复核归档（`a4ef2b1`，`COMPLETED_STAGE_E`，`EXPERIMENT_AUDIT = PASS`，`NO_PROMOTION / STOP_ROUTE`）：** 独立核对 `seed_summary.csv`、`decision.json`、`efficiency_frontier.csv` 与 `CLAIMS_FROM_RESULTS.md`（`7.191h / 33.776 GPUh / 0.641 GiB`，GPU `0/5` 零触碰）。确认：① 离线像素可见性对齐 `PASS`（`L1 0.4626 -> 0.1142`、`AUROC 0.6676 -> 0.9605`），但因剪影去背景使预测均值从 `0.804` 骤降至 `0.396` 压垮 `det_quality` 与 `7×7` 池化支集，导致闭环 `B2_SAM2_DISTILL` 在 DanceTrack（`59.121` vs `Y2 59.607`）与 SportsMOT（`58.944` vs `Y2 59.575`）均弱于原 `B2_Y2`，正式关闭剪影蒸馏路线；② 同步确证单次前向 `356K` `B2_PAFPN_RT`（`Y2` 版）在 SportsMOT `val45` 3 种子达 `59.575 ± 0.500 HOTA`（胜 `B1 +1.404 HOTA / +2.510 AssA`，篮球 `+3.275`）；③ 零 GT 极简在线 `SAM 2.1` 基线 `TEACHER_YOLOX_SAM2_REF`（全 25 段）实测 `30.346 HOTA @ 1.642 FPS / 5.114 GiB`。
 - **立项 S31（[S31 任务书](a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md) · [S31 冻结协议](../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml) · [LATEST](a2a/LATEST.md)）：** 经用户批准合并推进路线 2 与路线 1，零检测重训、零 `SAM 2.1` 重提：① Track 1 升级严格因果实时 `Hybrid-OC` 前端（`HMIoU + OCM + ORU + TCM + OCR`）并复用 S27/S30 v2 权重评测 DanceTrack `val25` 与 SportsMOT `val45`（过门条件打包 5 份 `test35` ZIP）；② Track 2 复用 S30 v2 `masks.npz` 构造保留背景的纯像素前后遮挡监督 `B2_PAFPN_RT_SAM2_OCC_ONLY`（3 种子）因果闭环剪影塌缩根因与排球修复；③ Track 3 在 `MOT17-train-half → MOT17-val-half` 开展第三基准零样本与 3 种子域内泛化（带 `BLOCKED_UNAVAILABLE_MOT17` 优雅降级保护）。预算硬顶 `<= 8.0h / 35.0 GPUh / 25.0 GiB`，物理 GPU `0/5` 永久禁用。
 - **未执行 / 下一步：** 本地校验 S31 YAML、链接与格式后等待用户确认 `commit` 并 `push`，交由服务器执行 S31。
+
+## 2026-12-10 · S31 Stage A通过，自动开始Track 2
+
+- 已同步7f5cb1d并冻结原协议v1快照；只读核验S26缓存、S27/S30v2三种子权重与85段归档SAM2伪掩码，原MOT环境不修改，物理GPU0/5排除。
+- 原型Hybrid-OC的HMIoU解析门、真实缺口ORU状态恢复门及GPU1的B0/B1/B2七组220帧对物理截断200帧前缀门通过；没有科研HOTA评测。核查到原基线已使用ORU，复用底层且不重复回填。OCM按上游角度归一化方向一致项实现，新增部分是其与HMIoU/TCM/OCR和冻结外观头的组合。
+- 五段标签审计PASS：无遮挡9910个匹配目标均值0.9985372201886356、高遮挡2620个均值0.7619059136919393；从28×28 uint8归档分数做面积投射，保留背景，排除自身GT，零SAM2调用。只是工程/伪标签质量证据。
+- Stage B自动控制器已启动：构造85段OCC目标、匿名RAM重建并逐字节核对Sports PAFPN、训练两域各3种子固定6轮。后续Track 1标定/完整评测/条件打包与报告自动推进，硬预算8h/35GPUh/25GiB，不自动commit/push或上传。
+- MOT17本地数据缺失但官方下载HTTP206可用，正在数据盘获取7段FRCNN所需数据。冻结bytetrack_x_mot17是官方full-train test model，不能冒充half-val无泄漏ablation；已请求科学输入选择并保留来源证据，未启动Track 3 GPU。该问题不阻断Track 1/2。下一步保持当前作业，待用户选择后形成精确修订或记录第三轨跳过。原始证据/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210。
+
+<!-- S31_B_TRACK2_FEATURES_AND_TRAINING -->
+## 2026-12-10 · S31 B_TRACK2_FEATURES_AND_TRAINING
+
+Stage A已过，正执行Track2的特征提取与3种子固定6轮训练；尚无本轮科研结论。 证据`/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210`，限制与精确下一步见[报告](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md)。未自动commit/push或上传。
+
+## 2026-12-10 · S31用户授权仅修订Track 3为v2
+
+- 用户明确仅更换MOT17检测来源：官方ablation优先，获取受阻时自动回退指定纯COCO权重，完整MOT17 test模型继续禁用。已形成协议v2及不可变授权快照，逐字段确认Track 1/2、晋级门、GPU政策和8h/35GPUh/25GiB预算均相同，未暂停6组OCC训练。
+- 官方ablation已通过GoogleDrive获取（793MB）、SHA256 26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a、98,995,378参数的CPU严格加载。纯COCO备选SHA按用户指定6ad4cc404c047ba882042debe946928207dc3c10692c1c7817780ca921625161锁定，保留80类头并仅过滤person。
+- 官方MOT17数据首轮传输在4.23/5.86GB截断；失败日志和原partial不覆盖，新v2尝试从断点另写归档文件，原失败前缀SHA/字节数保留。仅为数据获取兼容恢复，不进行检测重训或SAM重提。来源声明依据官方文档，无逐帧训练清单证明。下一步完成数据验收后自动执行已授权第三轨，再导出Stage E；无需重新确认。
+
+## 2026-12-10 · S31第三轨依赖已就绪，主训练连续运行
+
+官方MOT17.zip断点续传完成（SHA256 7b486bb2af5cfedbfabc020511ff933a3edbf12182ce4985eec1a210f20f9e06），7段FRCNN共5316帧全部到齐；按冻结floor半切为2657/2659帧。官方ablation权重获取与CPU严格加载通过，第三轨v2 ready gate PASS，未使用完整MOT17 test权重。两域各3种子OCC训练仍按原配置运行，原MOT环境未改，GPU0/5排除。下一步自动继续完整训练/评测、Hybrid标定与测速，再执行第三轨并停在Stage E审阅导出，无需再次确认或重启。
+
+<!-- S31_B_TRACK2_COMPLETED -->
+## 2026-12-11 · S31 B_TRACK2_COMPLETED
+
+Track2两域各3种子训练/评测完成，数值门=False；继续Hybrid前端闭环与MOT17，未作最终主张判断。 证据`/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210`，限制与精确下一步见[报告](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md)。未自动commit/push或上传。
+
+<!-- S31_C_HYBRID_COMPLETED -->
+## 2026-12-11 · S31 C_HYBRID_COMPLETED
+
+Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后续冻结阶段。 证据`/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210`，限制与精确下一步见[报告](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md)。未自动commit/push或上传。
+
+<!-- S31_STOPPED_PARTIAL -->
+## 2026-12-11 · S31 STOPPED_PARTIAL
+
+执行已停止，失败/未完成原因：CalledProcessError(1, ['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s31_mot17.py', 'execute'])。 证据`/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210`，限制与精确下一步见[报告](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md)。未自动commit/push或上传。
+
+<!-- S31_STAGE_E_FACTUAL_COMPLETION -->
+## 2026-12-11 · S31 Stage E事实核验与部分结果交接
+
+- 完成Track1/2全种子原始结果导出后的核验与报告字段/覆盖补齐，未重新训练、跟踪或TrackEval。Dance Hybrid `60.27058959007263 HOTA`，过B1门但未过绝对/相对Y2晋级门；Sports相对Y2 `−0.8207301298777239`。OCC机理主门与排球附加门失败，Hybrid-OCC/test35未触发。
+- MOT17数据与ablation权重可用、7序列5316帧、train/val-half 2657/2659，14组特征完成；迁移plain轨迹6组存在但未评分，Hybrid标定非有限Kalman预测导致6attempt失败/取消，域内训练和共享对照未启动。绝不把未评分轨迹称官方结果。原收据墙钟3.8538134674893487h、14.16856663816505 GPUh；当前原8h预算已过期。
+- 实际验证：14,175源指标单元、540种子摘要单元、6拟合/204,390连续有限步骤与final-only权重、55份允许UUID启动归档、310包前后相等、90份Sports ROI哈希回执、93条源码快照记录。Sports原匿名RAM已释放，仅回执可核，不是独立实验复现。初始报告/上下文归档在`/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/review_snapshots/20261211T024724+0800`。
+- 两份初次语义审阅配额错误保存在ignored `.aris/traces/`，无实质裁决；用户继续后恢复同一路线，尚待返回。后续父agent的CPU-only取证单列为停机后工程证据，不更改科学输入/门/预算。
+- 权威[报告](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md)、[覆盖](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/coverage.json)、[核验](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/post_execution_checks.json)、[实验审计](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md)、[主张边界](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md)。后续由用户确认归档决定，详见下文更新。
+
+<!-- S31_POSTSTOP_CPU_FORENSICS_HANDOFF -->
+## 2026-12-11 · S31停止后CPU工程取证、独立审阅完成与正式归档（用户决定不补跑 MOT17）
+
+- **停机后 CPU 取证（非新增科研结果）**：以 `CUDA_VISIBLE_DEVICES=""` 完成 `19.946446515037678` 秒 / `853` 步未改代码的 train-tail 故障回放，定位 `MOT17-02-FRCNN` 源 train 帧 `298`（`cfg=[0.55,0.35,0.30]`）使状态面积降至 `-896.1766892918922`、帧 `299` 转框产生 `NaN`；`0` GPU / optimizer / TrackEval。脱离原实现的候选只通过捕获无效/有效状态测试（`candidate_acceptance_v2.json` 给出 `0/0` 保留与有效预测 bitwise 相等），未安装、未跑 GPU 门。原 `3.853813h / 14.168567 GPUh / 14.537 GiB` 收据不变。证据见 [poststop_cpu_forensics.json](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/poststop_cpu_forensics.json)。
+- **两路独立只读审阅已完成（保留初次配额错误 trace）**：[EXPERIMENT_AUDIT.md](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md) = **`WARN`**（Tracks 1/2 数据、指标、55 次 GPU `0/5` 排除与取证全数核验无误，`MOT17` `0/26` 未评分，`independent_reproduction: NOT_RUN`）；[CLAIMS_FROM_RESULTS.md](../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION`**。
+- **正式归档决定**：**用户决定本轮就此归档、不补跑 MOT17**；S31 以 `STOPPED_PARTIAL / NO_PROMOTION` 归档收口（脱离运行时的 v3 修复草案 `local/s31_mot17_runtime_repair_v3/proposal.yaml` 保持 `DECLINED_BY_USER_ARCHIVED_NO_RERUN` 未执行状态，无 `test35` 新包，原 8h 窗口已过期不续期，不复活 S27/S30/S31 增量变体）。

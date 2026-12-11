@@ -1,0 +1,43 @@
+{
+  "classification": "post-stop CPU-only engineering evidence, not tracking performance or independent experiment reproduction",
+  "run_id": "s31_poststop_cpu_nan_replay_v1",
+  "status": "REPRODUCED",
+  "elapsed_seconds": 19.946446515037678,
+  "steps_replayed": 853,
+  "gpu_workloads": 0,
+  "optimizer_steps": 0,
+  "tracking_scores_computed": 0,
+  "repair_applied": false,
+  "first_invalid_geometry": {
+    "sequence": "MOT17-02-FRCNN",
+    "source_train_frame": 298,
+    "calibration": [
+      0.55,
+      0.35,
+      0.3
+    ],
+    "area": -896.1766892918922,
+    "aspect": 0.3359019135537576
+  },
+  "nonfinite_box_conversion": {
+    "source_train_frame": 299,
+    "reason": "sqrt of negative area*positive aspect"
+  },
+  "candidate_check": {
+    "status": "PASS",
+    "authoritative_receipt": "evidence/poststop_cpu/candidate_acceptance_v2.json",
+    "scope": "Captured invalid/valid pure states only; original/candidate both retire invalid state with0 retained, valid prediction bitwise equal",
+    "runtime_repair_installed": false,
+    "gpu_acceptance": "NOT_RUN"
+  },
+  "proposal_status": "DECLINED_BY_USER_ARCHIVED_NO_RERUN (separate 2h/12GPUh MOT17-only v3 proposal kept unexecuted as post-stop forensic context only)",
+  "source_hashes": {
+    "/home/imc/yzy/MOT/scripts/s31_cpu_forensics.py": "23c67cc83f3ad68dacbbad0e82edecf9d3bfbefa60355ee7a3193318d98a79b8",
+    "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/protocol.json": "d580291801ff6125cf2fe5e9a6366cc49bdb83486739f6208b89fa2994a2e4ce",
+    "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/result.json": "106be65bfae5a4ba640dcafae224a73289411e4bfd502dc3280be4f6031b66d1",
+    "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/candidate_acceptance.json": "5402086f6e499a16faa7280f01c0aeef5f5dbc4061bae12d0871e6ff7487ae86",
+    "/media/imc/data/mot-data/runs/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/forensics/s31_poststop_cpu_nan_replay_v1/candidate_acceptance_v2.json": "d0512a144fbc50a6ebd6bca076db7711763e1d1768ca0fa2e815a1ba4d148c68",
+    "/home/imc/yzy/MOT/local/s31_mot17_runtime_repair_v3/proposal.yaml": "b45217abcf8338bea7909f3e51eb823b4dae04ecc3deadc1476d4105ca69561d"
+  },
+  "limitation": "CPU FP32 head arithmetic may differ slightly from GPU; unchanged failure replay locates numerical fault only. Candidate checks do not establish a full rollout, official score, or GPU acceptance."
+}
