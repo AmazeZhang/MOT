@@ -1,6 +1,19 @@
 # Latest Experiment Handoff
 
-## 当前任务 · S31（`STOPPED_PARTIAL / NO_PROMOTION` · **用户决定不补跑 MOT17 · 正式归档收口**）
+## 当前待执行任务 · S32（`DESIGN_READY_NOT_RUN` · Part 1 `MOT17` 纯 `B1/B2` 三基准满贯收口 + Part 2 官方 `TripleJoy/SAM2MOT` 复现与 `B2_PAFPN_RT` 快慢协同冲刺 70+ SOTA）
+
+- **立项背景**：S31 已完成 `B2_PAFPN_RT` 的机理与运动前端封口（证实 `B2` 在 `Hybrid-OC` 底座下仍 `3/3` 胜 `B1 +1.573` 达 `60.271 @ 19.14 FPS`），并将 `MOT17` 零泄露半切分、`bytetrack_ablation.pth.tar`（`26cb8d28...`）与 14 份 `PAFPN` 特征全部落盘。经用户批准，立项 **S32（零检测器重训、原 MOT 主环境零改动）**：
+  1. **Part 1（独立优先 · ~20–30 分钟）**：直接复用 S31 已落盘 `MOT17` 资产，**严禁运行报错的 `Hybrid-OC`**，仅用稳健原版 `PolicyTracker (STRICT_HIGH_EMIT)` 完成 `B0_OCSORT / B0_KALMAN` + DanceTrack 标定迁移 + `MOT17-train-half` 3 种子域内（`B1_PAFPN_RT` vs `B2_PAFPN_RT`）全部 14 组官方 TrackEval 评分，补齐 **DanceTrack + SportsMOT + MOT17** 三基准满贯；
+  2. **Part 2（冲刺 `70+` SOTA 王牌章 · 免训练）**：在隔离 `/media/imc/data/mot-data/envs/sam2` 克隆官方 **AAAI 2026 `TripleJoy/SAM2MOT`**（首选 `sam2.1_hiera_large.pt`，回退 `sam2.1_hiera_small.pt`），先在 `dancetrack0004` 过冒烟门（`HOTA >= 62.0`, `VRAM <= 20 GiB`），再在冻结 S26 `train40 YOLOX-X` 检测上建立全 25 段 `val25` 权威锚点 **`SAM2MOT_OFFICIAL_YOLOX`**，并正面验证两项由第 3 章 `356K B2_PAFPN_RT` 驱动的免训练原创创新：
+     - **D1**：`SAM2MOT_PLUS_B2_REENTRY` vs `SAM2MOT_PLUS_B1_REENTRY` vs `SAM2MOT_OFFICIAL_YOLOX`（高可见性表观原型库修复长缺口 `2..60` 帧断片重连，冲刺超越官方 `SAM2MOT` 的 70+ SOTA）；
+     - **D2**：`FAST_SLOW_VIS_GATED_SAM2` vs 黑盒 `SMP_MARGIN_ONLY_CTRL`（显式可见性骤降 + 冲突边际双门控在 `<= 15%` 帧唤醒局部 `SAM 2.1` 仲裁，验证 HOTA–FPS Pareto 前沿）；
+     - 过门自动打包官方 DanceTrack `test35` CodaBench ZIP 至 `/media/imc/data/mot-data/submissions/s32`（绝不自动上传）。
+- **硬件与预算红线**：**永久排除物理 GPU 0 与 GPU 5**（仅用 `1,2,3,4,6,7` UUID 白名单）；总预算 `<= 10.0h / 45.0 GPUh / 30.0 GiB`；Stage A1 → E 自动推进并在 Stage E 导出审计报告包后停止（严禁自动 `commit/push` 或上传 CodaBench）。
+- **冻结入口**：[S32 任务书](S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md) · [S32 冻结协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)
+
+---
+
+## 前序阶段 · S31（`STOPPED_PARTIAL / NO_PROMOTION` · **用户决定不补跑 MOT17 · 正式归档收口**）
 
 Track 1/2已完成，主门均失败：Dance Hybrid `60.270590 ± 0.722408 HOTA`（vs Y2 `+0.663263`，未过 `60.40 / +0.80`），Sports Hybrid vs Y2 `−0.820730`。OCC vs剪影的 HOTA/AssA 为Dance `−0.538514 / −0.741290`、Sports `+0.168876 / +2.110472`，两域共同改善门失败（且 Dance/Sports 均弱于 Y2，`−1.025297 / −0.462729`）。无晋级或test35打包/上传。
 

@@ -1,3 +1,8 @@
+## 2026-12-11 · 立项 S32（Part 1 `MOT17` 纯 `B1/B2` 收口 + Part 2 官方 `TripleJoy/SAM2MOT` 复现与 `B2_PAFPN_RT` 快慢协同冲刺 70+ SOTA，`DESIGN_READY_NOT_RUN`）
+
+- 见 **[S32 任务书](../a2a/S32_MOT17_CLOSURE_AND_SAM2MOT_FAST_SLOW_SOTA_TASK.md)** 与 **[S32 冻结协议](../../manifests/protocols/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211.yaml)**（状态 **`NOT_SUPPORTED_BY_PROVENANCE`**，尚未执行）。
+- 零检测器重训、原 MOT 主环境零改动：① Part 1 直接复用 S31 已落盘的 `MOT17` 半切分、`bytetrack_ablation.pth.tar` 与 14 份 `PAFPN` 特征，仅跑稳健原版 `PolicyTracker`（禁用 `Hybrid-OC`）补齐 `MOT17-val-half` 第三基准；② Part 2 克隆官方 AAAI 2026 `TripleJoy/SAM2MOT` 在同冻结 S26 `YOLOX-X` 检测上建立 `val25` 高分锚点，并受控检验 **D1（`SAM2MOT_PLUS_B2_REENTRY` vs `B1_REENTRY` 长缺口表观重连冲 70+ SOTA）** 与 **D2（`FAST_SLOW_VIS_GATED_SAM2` vs 黑盒 `SMP_MARGIN_ONLY_CTRL` `<=15%` 帧可见性门控快慢协同前沿）**，过门条件打包 `test35` ZIP（绝不自动上传）。
+
 ## 2026-12-11 · S31部分执行归档收口（`STOPPED_PARTIAL / NO_PROMOTION`，用户决定不补跑 MOT17）
 
 - [权威报告](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/README.md) · [实验审计](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/CLAIMS_FROM_RESULTS.md) · [任务书](../a2a/S31_HYBRID_MOTION_OCC_MECHANISM_AND_MOT17_TASK.md) · [协议v2](../../manifests/protocols/s31_hybrid_motion_occ_mechanism_and_mot17_20261210.yaml)。Track1/2已执行，不能再标DESIGN_READY_NOT_RUN；全S31未完成。
