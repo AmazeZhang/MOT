@@ -2100,3 +2100,10 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - `S2_CA_BI_ISLAND`：`53.334 HOTA / 60.837 DetA / 47.280 AssA / 61.731 IDF1 / 317 IDSW` @ `1.73 FPS / 8.267 GiB`（评估 `89` 岛提交 `1 swap + 2 stitch = 3`，降 IDSW `357->317`）。
   - 因 `max(S0, S1) = 53.459 < 56.0`（无 M3 模态框 `DetA ~ 60.8–61.6` 物理上限所致），严守 `on_fail: STOP_AND_REPORT_DIAGNOSTIC` 在 Stage B/C/D 前停机。
 - **报告与审阅**：已导出 [`reports/feasibility/s35_rev2_ca_bisam_persistent_sam21_20261212/`](../reports/feasibility/s35_rev2_ca_bisam_persistent_sam21_20261212/README.md)，通过双独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`），未自动 `commit/push`。交由研究端按 `ROUND_2_OF_2` 纪律决定收口切换路线或显式修订接入 `S1_M3_ONLINE`。
+
+
+<!-- S35_REV2B_DESIGN_READY -->
+## 2026-12-12 · S35-rev2 复核与 S35-rev2b 夜间完整闭环修订立项（`DESIGN_READY_NOT_RUN` · `v3`）
+
+- **S35-rev2 复核结论（保留不可变）**：Stage A0 `t_pos` 批传播等价单测 `PASS`（`297` 步 `0.0` mask/ptr 误差）；Stage A1 (`dt0020`, `0.855h / 0.789 GPUh`) 验证 Fix 1 (`S0 +3.44 HOTA / +4.93 AssA`)、Fix 2 (`S1 +1.74 HOTA / IDSW 910→357`) 与 Fix 3 (`M2 3` 次非零干预) 全部生效，仅因原协议把 `>= 56.0` 设在无 M3 模态框（`dt0020 DetA` 上限 `61.1`）上导致提前停机；同时从 `cases.jsonl` 与 `scripts/s35r2_engine.py L1654/L1702` 定位 `M2` 单边非双射换号删轨 Bug（`+120 FN`）。
+- **冻结 S35-rev2b（用户批准选项 A，`DESIGN_READY_NOT_RUN`）**：[S35-rev2b 任务书](a2a/S35_REV2B_CA_BISAM_FULL_OVERNIGHT_TASK.md) · [S35-rev2b 冻结协议](../manifests/protocols/s35_rev2b_ca_bisam_full_overnight_20261212.yaml) · [LATEST](a2a/LATEST.md)。仅做 2 项外科修订（`M2` 闭合双射防删轨约束 + Stage A1 纳入 `S1_M3_ONLINE >= 58.0` 与模态 `>= 52.0`），保持 Stage B (`dev8 >= 66.0`) 与 Stage C (`val25 >= 68/70`) 硬门槛一字不动，硬顶 `9.0h / 45.0 GPUh / 25.0 GiB`（GPU `0/5` 禁碰，零覆写 S35 v1/rev2），未自动 `commit/push`。

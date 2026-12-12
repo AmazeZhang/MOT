@@ -1,7 +1,21 @@
 # Latest Experiment Handoff
 
+<!-- S35_REV2B_DESIGN_READY -->
+## 当前任务 · S35-rev2b 夜间完整闭环已冻结立项（`DESIGN_READY_NOT_RUN` · `v3` 最小修订 · 跑透 Stage B `dev8` → C `val25` → D `test35`）
+
+- **状态声明**：经用户批准选项 A，研究端于 2026-12-12 冻结 **S35-rev2b (`s35_rev2b_ca_bisam_full_overnight_20261212`, `version: 3`)** 最小修订协议与任务书，100% 保留 `S35 v1` 与 `S35-rev2` 历史不可变。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **仅做 2 处外科修订（新建 `scripts/s35r2b_*.py`，Stage B `>= 66.0` 与 Stage C `>= 68/70` 科学门槛一字未降）**：
+  1. **`M2` 闭合双射换号防删轨约束**：修复 `s35r2_engine.py` `L1654/L1702` 单边换号删轨 Bug（`pre:37→post:31` 致 `+120 FN`），强制 `swap` 仅在 `pre_surviving` 内形成闭合置换环（`set(swap_keys)==set(swap_vals)`），`stitch` 仅限 `pre_lost → post_newborns`，并加运行期帧内零删轨硬断言；
+  2. **Stage A1 冒烟门对齐非模态口径**：在 `dancetrack0020`（GPU 1）同步评测 `S0, S1, S1_M3_ONLINE`（复用 S35 v1 互斥 `motion_train32` 冻存 M3 权重）与 `S2`，门槛为模态 `max(S0, S1) >= 52.0` + 非模态 **`S1_M3_ONLINE >= 58.0`** + `M2` 非零干预且零删轨，解锁夜间真正的 **Stage B (`cal6` + `dev8` 6 臂 `>= 66.0`) → Stage C (盲测 `val25` 25 段 6 臂 + 因果校验) → Stage D (过门打包 `test35` ZIP，绝不自动上传) → Stage E (双审计停机)**。
+- **硬件与预算硬顶**：物理 GPU `0/5` 永久禁碰，仅用 `{1,2,3,4,6,7}` UUID；100% Apache 2.0/MIT（严禁 `SAM 3 / DINOv3`）；零改 `mot-det`；总限 **`<= 9.0h` 墙钟 / `<= 45.0 GPUh` / `<= 25.0 GiB`**。
+- **精确下一步**：待用户授权提交推送后交由服务器今夜全自动跑透，明早复核终局结果。
+
+[S35-rev2b 任务书](S35_REV2B_CA_BISAM_FULL_OVERNIGHT_TASK.md) · [S35-rev2b 冻结协议](../../manifests/protocols/s35_rev2b_ca_bisam_full_overnight_20261212.yaml)
+
+---
+
 <!-- S35_REV2_RUNTIME_HANDOFF -->
-## 当前任务 · S35-rev2 已按 Stage A1 硬门止损并完成归因报告与双审阅（`STOPPED_AT_STAGE_A1_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`）
+## 前序阶段 · S35-rev2 已按 Stage A1 硬门止损并完成归因报告与双审阅（`STOPPED_AT_STAGE_A1_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`）
 
 - **状态声明**：服务器端已按冻结协议 `s35_rev2_ca_bisam_persistent_sam21_20261212`（`HEAD = 3b072af`）建立独立新脚本 `scripts/s35r2_*.py` 并执行 Stage A0 → A1（含 `2` 次允许工程修复）与 Stage E 归因报告和双独立只读审阅。**总耗 `0.855h` 墙钟 / `0.789 GPUh` / `0.005 GiB` 非符号链接磁盘**（硬顶 `10.0h / 48.0 GPUh / 25.0 GiB`）；`11/11` 次受保护执行严格使用物理 GPU `1`（允许 UUID，物理 GPU `0/5` 排除），原 `mot-det` `310` 包、`S21–S34` 及 **`S35 v1`** 全部零覆写；**Stage B (`cal6/dev8`)、Stage C (`val25`) 与 Stage D (`test35`) 100% 未执行**，未自动 `commit/push` 或启动 S36。
 - **Stage A0 预检与 `t_pos` 数值等价单测（`PASS`）**：在 GPU 1 上对比 `_batched_propagate_tracks` vs 官方 `sam.track_step`（`t=2..100` 共 `297` 对象步，含 `t=40..50` 遮挡缺口）：`S0_fifo` 与 `M1_chronological` 的 `pred_masks` 和 `obj_ptr` 最大绝对误差均为 **`0.0`**，`object_score_logits` 最大绝对误差分别仅 `9.09e-7` 与 `7.15e-7`。
