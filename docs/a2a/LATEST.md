@@ -1,7 +1,27 @@
 # Latest Experiment Handoff
 
+<!-- S35_DESIGN_READY -->
+## 当前任务 · S35 已冻结立项（`DESIGN_READY_NOT_RUN` · Phase 2 破局主线 `CA-BiSAM` · 100% 开放许可 `SAM 2.1 Large`）
+
+- **状态声明**：研究端已于 2026-12-12 完成 Phase 2 深度调研与开放底座核实（明确排除 Meta 受限审批的 `SAM 3.1` 与 `DINOv3`，全链路锁定 100% Apache 2.0 / MIT 开放资产），冻结 **S35 (`s35_ca_bisam_native_sam21_mot_20261212`)** 任务书与协议；**尚未在服务器执行、尚未产生任何新指标、未执行自动 `git commit/push`**。
+- **核心设计（与 Phase 1 同冻结 `train40 YOLOX-X 800×1440` 检测底座 + 已落盘 `sam2.1_hiera_large.pt`，零检测重训、零主环境修改）**：
+  - 彻底甩掉事后补丁（S33）与空仓库 `TripleJoy/SAM2MOT`（S32），构建常数显存（`O(N_t)`）原生流式 **`SAM 2.1 Large`** 多目标跟踪主循环，执行严格同输入 5 臂受控消融：
+    1. **`S0_SAM2_NATIVE_BASE`**（严格在线 `0` 帧）：干净原生 `SAM 2.1 + TMS` 基线（修复 S30 `30.35 HOTA` 崩盘）；
+    2. **`S1_CA_MEM_ONLINE`**（M1 · 严格在线 `0` 帧）：竞争感知分层记忆保洁（像素排他仲裁、排他可见率 $\nu_i$、遮挡期记忆隔离防劫持、质量/运动分层记忆与失联锚点召回）；
+    3. **`S2_CA_BI_ISLAND`**（M1+M2 · 受控近在线 `W <= 45` 帧 / `1.5–2s`）：稀疏接触岛局部逆向 `SAM 2.1` 传播 + 开放许可 `DINOv2` 排他可见像素掩码净化特征 + 有状态记忆同步仲裁；
+    4. **`S3_RULE_CTRL`**（M1+M2 + 零参数解析替换对照）：遮挡缩水帧的 `YOLOX-X` 非模态框解析替换；
+    5. **`S3_CA_BI_AMODAL`**（完整 `CA-BiSAM` · `W <= 45` 帧）：轻量 `<50K` 残差学习型遮挡感知模态-非模态框对齐头（Stage B 仅训自 `motion_train32`、Stage C/D 仅训自 `train40`，对 `val25/test35` 零泄漏）。
+- **硬门、预算与停止点**：
+  - 严格排除物理 GPU `0/5`，仅使用固定 UUID 白名单物理 GPU `{1,2,3,4,6,7}`；硬顶 **`<= 8.0h` 墙钟 / `<= 36.0 GPUh` / `<= 25.0 GiB`**；
+  - `Stage A0 (预检/锁资产) → A1 (dancetrack0020 工程冒烟门 >= 50.0 HOTA, <= 18 GiB) → B (train40[::8] 标定 + motion_dev8 闸门 >= 66.0 HOTA 且超 S0 >= +1.0) → C (未见盲测 val25 25 段全量 5 臂；在线门 S1 >= 68.0 且超 S0 >= +1.5，近在线突破门 >= 70.0/冲 72+ 且超 S1 >= +1.0 & 超 S0 >= +2.5) → D (过门条件打包盲测 test35 ZIP，绝不自动上传) → E (导出报告包、双独立只读审阅、更新治理文档后立即停止，严禁自动 commit/push 或启动 S36)`。
+- **精确下一步**：待用户审阅确认并推送 S35 任务书与冻结协议后，交由服务器端领取 `s35_ca_bisam_native_sam21_mot_20261212` 执行。
+
+[S35 任务书](S35_CA_BISAM_NATIVE_SAM21_MOT_TASK.md) · [S35 冻结协议](../../manifests/protocols/s35_ca_bisam_native_sam21_mot_20261212.yaml)
+
+---
+
 <!-- S34_RUNTIME_HANDOFF -->
-## 当前任务 · S34 已完成并审计通过（`COMPLETED` · 审计 `PASS` · 主张 `SUPPORTED_WITH_EXPLICIT_SCOPE_BOUNDARIES`）
+## 前序阶段 · S34 已完成并审计通过（`COMPLETED` · 审计 `PASS` · 主张 `SUPPORTED_WITH_EXPLICIT_SCOPE_BOUNDARIES`）
 
 - **状态声明**：服务器端已按冻结协议 `s34_thesis_paper_supplement_and_backup_20261212` 完成 `Stage A → B → C → D → E` 全流程与两路独立只读审阅，**总耗 `1.542h` 墙钟 / `4.827 GPUh` / `3.560 GiB` 新增磁盘**（硬顶 `3.0h / 12.0 GPUh / 10.0 GiB`）；`13/13` 次 GPU 启动（含 `4` 次保留的 Stage C 修复失败尝试）严格绑定物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5`、`mot-det` `310` 包主环境、S25 备份及 S26–S33 历史目录零修改；未执行自动 `git commit/push` 或 CodaBench 上传。
 - **Part 1 · 论文写作收官证据补齐**：

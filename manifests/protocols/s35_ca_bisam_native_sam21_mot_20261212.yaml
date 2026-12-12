@@ -1,0 +1,290 @@
+protocol_id: s35_ca_bisam_native_sam21_mot_20261212
+version: 1
+created_on: '2026-12-12'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S35_CA_BISAM_NATIVE_SAM21_MOT_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212
+claim_level: PHASE2_NATIVE_SAM21_COMPETITOR_AWARE_BIDIRECTIONAL_AMODAL_TRACKING
+scheme: ca_bisam_native_sam21_large_competitor_memory_contact_island_bidirectional_and_amodal_synergy
+
+purpose: >
+  Launch Phase 2 (true 75-82+ SOTA breakthrough on DanceTrack, 100% Apache 2.0 / MIT non-gated
+  open-access stack, ZERO Meta-gated SAM 3.1 or DINOv3 dependencies, ZERO Phase 1 B2_PAFPN_RT
+  micro-tuning, ZERO detector retraining, ZERO mutation of base mot-det env).
+  Build a clean, reproducible native Tracking-by-Segmentation architecture (CA-BiSAM) on the
+  already-verified sam2.1_hiera_large.pt (898 MB) + frozen S26 clean train40 YOLOX-X 800x1440
+  detections (val25 DetA 82.60), solving the two fundamental physical ceilings of prior SAM2-MOT
+  methods (SAM2MOT 75.5 / LiAM-SAM 79.55): (1) causal memory hijacking & irreversible contact
+  identity swaps, and (2) modal-mask shrinkage vs amodal full-body box collapse.
+  Execute a strictly controlled 5-arm ablation ladder sharing identical inputs:
+    - S0_SAM2_NATIVE_BASE (strictly online, 0-frame delay): clean native SAM 2.1 Large streaming
+      multi-object loop + standard Trajectory Management System (TMS: conf filtering, Hungarian
+      matching, untracked-region birth check, logit removal, bounded FIFO memory bank, modal boxes).
+      Fixes S30 TEACHER_YOLOX_SAM2_REF (30.35 HOTA / 83,115 IDSW) collapse cleanly.
+    - S1_CA_MEM_ONLINE (M1, strictly online, 0-frame delay): replaces FIFO memory with Competitor-
+      Aware Stratified Memory Hygiene (pixel-level mIoU & exclusive visibility ratio nu_i(t),
+      winner-takes-overlap pixel arbitration, occlusion-state memory freeze preventing occluder
+      absorption, motion+quality stratified memory selection, clean-anchor re-detection for LOST
+      tracks).
+    - S2_CA_BI_ISLAND (M1+M2, bounded-latency near-online, W_max <= 45 frames / ~1.5-2s): adds
+      Contact-Island Bidirectional Masklet Arbitration (local backward SAM 2.1 pass strictly
+      inside sparse K-track Contact Islands [t_pre, t_post] + Apache-2.0 DINOv2 visible-mask-
+      purified appearance affinity + kinematic consistency + conservative permutation swap that
+      synchronizes track IDs AND clean memory banks at t_post).
+    - S3_RULE_CTRL (M1+M2 + analytic detector-box substitution control): simple non-learned
+      amodal box control substituting matched YOLOX-X box when partial occlusion shrinks modal mask.
+    - S3_CA_BI_AMODAL (M1+M2+M3, full CA-BiSAM, W_max <= 45 frames): adds lightweight (<50K params)
+      Occlusion-Aware Modal-to-Amodal Box Refiner trained cleanly on train40 pairs (modal mask box,
+      matched YOLOX-X amodal box, neighbor occlusion geometry, rolling clean scale -> GT amodal box).
+  Use motion_dev8 (subset of train40; engineering/development gate ONLY, never unbiased claims)
+  for Stage A1/B fast gating, keeping DanceTrack val25 (25 seqs, 25,508 frames) 100% blind until
+  Stage C authoritative evaluation, and conditionally package verified blind test35 CodaBench ZIPs
+  under /media/imc/data/mot-data/submissions/s35 ONLY if Stage C promotion gates pass (never
+  auto-upload).
+
+predecessors:
+  s34_report: reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/README.md
+  s33_report: reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/README.md
+  s30_v2_report: reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/README.md
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+  phase1_frozen_anchors_val25:
+    B0_OCSORT_USEBYTE: 54.547
+    B2_PAFPN_RT_3seed_mean: 59.607
+    B2_PAFPN_RT_s73: 60.246
+    S30_TEACHER_YOLOX_SAM2_REF: 30.346
+    S33_FDTA_ORIG: 64.638
+    S33_FDTA_HUNGARIAN: 64.919
+  phase1_dev8_calibrated_anchor:
+    T2_TH040: 57.572
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  historical_artifact_overwrite_forbidden: true
+  meta_gated_models_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  scorer_env_path: /media/imc/data/mot-data/envs/s01-motip
+  sam2_large_checkpoint:
+    name: sam2.1_hiera_large
+    license: Apache-2.0
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt
+    expected_bytes: 898083611
+    expected_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  detector_caches_reused:
+    source_run: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    detector_identity: clean_train40_yolox_x_800x1440 (val25 static DetA = 82.595)
+    splits_required: [train40, val25, test35]
+    note: Server resolves exact S26 detection cache paths and locks SHA-256 in runtime_lock.json before Stage A1.
+  dinov2_open_access_resolution:
+    license_requirement: Apache-2.0 non-gated ONLY (strictly forbid Meta-gated DINOv3 or SAM3)
+    weight_cache_dir: /media/imc/data/mot-data/weights/dinov2
+    resolution_order:
+      1: dinov2_vitb14_reg (via HF facebook/dinov2-with-registers-base or torch.hub facebookresearch/dinov2)
+      2: dinov2_vitb14 (via HF facebook/dinov2-base or torch.hub facebookresearch/dinov2)
+      3: sam2_hiera_large_fpn_exclusive_mask_pool (zero-download deterministic fallback reusing SAM 2.1 backbone FPN features)
+    record_resolved_choice_in_lock: true
+  data_splits:
+    calibration_subset: DanceTrack train40[::8] (5 train sequences; ZERO val25 tuning)
+    dev_engineering_split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml (motion_dev, 8 seqs, 7,565 frames; subset of train40 -> dev/engineering gate ONLY)
+    amodal_train_split: DanceTrack train40 non-val sequences (32 motion_train seqs for Stage B dev eval; full train40 ONLY for Stage C val25 & Stage D test35 -> zero leakage into val25!)
+    authoritative_unseen_val: DanceTrack val25 (25 seqs, 25,508 frames; 100% untouched until Stage C)
+    blind_test: DanceTrack test35 (35 seqs, 38,551 frames; gt_read_forbidden=true; Stage D conditional only)
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+method_specification:
+  shared_streaming_engine:
+    precision: bfloat16 autocast on RTX 4090 D sm_89 (FP32 fallback ONLY if non-finite detected; disclose in runtime_lock)
+    single_pass_backbone: forward_image(frame_t) computed ONCE per frame and shared across all active tracks N_t
+    constant_memory_pruning: >
+      Keep ONLY active conditioning + selected non-conditioning memory slots per track on GPU
+      (<= 7-8 total slots per track); immediately prune expired frame outputs from GPU memory so
+      VRAM remains O(N_t) and bounded <= 18.0 GiB even on 2,400-frame sequences.
+  arm_s0_sam2_native_base:
+    latency_mode: STRICT_ONLINE_ZERO_DELAY
+    components: >
+      Standard Trajectory Management System (TMS): filter YOLOX-X detections by tau_det; Hungarian
+      1-to-1 matching between propagated masks and detections (mask-box IoU + bbox IoU); spawn new
+      track via SAM 2.1 box prompt only when unmatched high-conf detection has overlap with union
+      occupied mask M_occ < tau_new (and min box area); delete track after T_lost consecutive frames
+      with mask logit < tau_lost; vanilla bounded FIFO memory bank; output tight modal mask boxes.
+  arm_s1_ca_mem_online:
+    latency_mode: STRICT_ONLINE_ZERO_DELAY
+    unique_delta_vs_s0: Competitor-Aware Stratified Memory Hygiene (CA-Mem)
+    components: >
+      (1) Pixel-exclusive arbitration (winner-takes-overlap by per-pixel mask logit);
+      (2) Per-track occlusion telemetry: SAM2 object logit ell_i(t), pairwise max overlap mIoU_i(t),
+          exclusive visibility ratio nu_i(t) = |M_i \ union_{j!=i} M_j| / max(|M_i|, 1), and
+          Kalman/velocity motion consistency IoU s_mot_i(t);
+      (3) 4-state track lifecycle (RELIABLE / CONTESTED_OCCLUDED / LOST / TERMINATED);
+      (4) Memory Quarantine: STRICTLY block memory writes when track is CONTESTED_OCCLUDED or loses
+          pairwise overlap competition (ell_i < ell_j and mIoU_ij > tau_occ), preventing occluder
+          pixel hijacking;
+      (5) Stratified Anchor + Quality/Motion-Ranked Memory Bank: retain 1 best clean conditioning
+          anchor (Quality Reconstruction only on clean high-IoU detector-confirmed frames) + up to
+          6 clean RELIABLE memory slots ranked by (logit * exclusive_visibility * motion_score);
+      (6) Clean-Anchor Re-Detection for LOST tracks (gap <= T_lost, e.g. 45 frames): match unmatched
+          detections against frozen clean anchor (DINOv2 exclusive-mask cosine + motion plausibility)
+          to reactivate ID cleanly before spawning a duplicate newborn ID.
+  arm_s2_ca_bi_island:
+    latency_mode: NEAR_ONLINE_BOUNDED_LATENCY_MAX_45_FRAMES
+    max_lookahead_frames: 45
+    unique_delta_vs_s1: Contact-Island Bidirectional Masklet Arbitration (BI-Island)
+    components: >
+      (1) Sparse Contact Island detection: cluster interacting active tracks (box_IoU > 0.15 or
+          mIoU > 0.05 or CONTESTED/LOST proximity) into local islands I = (T_in, [t_pre, t_post])
+          capped at W_max <= 45 frames (non-contact frames emit with 0 extra latency/compute);
+      (2) Local backward SAM 2.1 propagation ONLY for the K tracks (2 <= K <= 8) in the island
+          from clean exit frame t_post back to clean pre-contact frame t_pre, reusing cached frame
+          backbone features where possible;
+      (3) Mask-purified DINOv2 appearance affinity A_dino(i,j): pool dense DINOv2 patch tokens
+          strictly inside non-overlapping visible pixel masks M_i^excl at t_pre and M_j^excl at t_post;
+      (4) Combined KxK affinity S_ij = alpha_f * F_ij + alpha_b * B_ji + alpha_a * A_dino_ij +
+          alpha_m * M_kin_ij (discrete weights calibrated strictly on train40[::8]); solve optimal
+          1-to-1 Hungarian assignment and commit permutation ONLY when margin >= delta_bi;
+      (5) Stateful Memory Synchronization: when a swap is committed, rewrite track IDs inside the
+          island AND synchronize each track's clean memory bank & anchor at t_post so downstream
+          forward propagation inherits the corrected identity cleanly (fixing S33's stateless patch).
+  arm_s3_rule_ctrl:
+    latency_mode: NEAR_ONLINE_BOUNDED_LATENCY_MAX_45_FRAMES
+    unique_delta_vs_s2: Analytic Modal-to-Amodal Box Substitution Control (0 trainable params)
+    components: >
+      When a track is partially occluded (nu_i < tau_amodal or modal height ratio < 0.85) AND has
+      a 1-to-1 matched YOLOX-X detection box with IoU/containment evidence that expands the occluded
+      side toward the track's rolling clean height/width prior, output the matched YOLOX-X amodal
+      box (otherwise preserve modal/blended box). Tests whether simple analytic substitution already
+      explains M3 DetA recovery.
+  arm_s3_ca_bi_amodal:
+    latency_mode: NEAR_ONLINE_BOUNDED_LATENCY_MAX_45_FRAMES
+    unique_delta_vs_s2: Lightweight Learned Occlusion-Aware Modal-to-Amodal Box Refiner (<50K params)
+    components: >
+      Lightweight residual MLP (<50K trainable params, deterministic seed=73, trained strictly on
+      train40 non-val frames — motion_train32 for Stage B dev8 check, full train40 for Stage C
+      val25 & Stage D test35 — with GIoU + SmoothL1 loss, zero-initialized residual output so step-0
+      equals S3_RULE_CTRL / modal baseline). Inputs per track: normalized modal mask box, matched
+      YOLOX-X box + confidence + match indicator, exclusive visibility nu_i, SAM2 logit, top-2
+      neighbor overlap relative geometry (dx, dy, dw, dh, mIoU), and rolling clean body scale.
+      Outputs refined amodal box with safety clamp preventing wild box inflation on clean frames.
+
+calibration_and_causality_rules:
+  zero_val25_tuning: true
+  calibration_split: train40[::8] (5 sequences only; fixed small discrete grid documented in runtime_lock.json)
+  gt_read_forbidden_at_inference: true
+  online_prefix_parity_check: >
+    Verify 200-frame physical truncation prefix parity on dancetrack0004 for strictly online arms
+    S0_SAM2_NATIVE_BASE and S1_CA_MEM_ONLINE (zero future frame access).
+  near_online_bounded_causality_check: >
+    Verify hard frame-access assertion for S2_CA_BI_ISLAND, S3_RULE_CTRL, and S3_CA_BI_AMODAL:
+    at emission time t, engine NEVER accesses any frame index > t + 45, and physical truncation at
+    frame 250 matches full-video prefix frames [1..200] identically!
+
+stages:
+  A0_preflight_and_asset_lock:
+    description: >
+      Verify GPU 0/5 exclusion and 6-GPU UUID allowlist; verify base mot-det 310-package immutability;
+      verify sam2.1_hiera_large.pt SHA-256 and S26 train40 YOLOX-X detection caches (train40/val25/test35);
+      resolve & cache Apache-2.0 DINOv2 (or fallback per resolution_order); snapshot protocol + s35_*.py hashes.
+    auto_continue_on_pass: true
+  A1_engineering_smoke_dev_seq:
+    description: >
+      Run S0_SAM2_NATIVE_BASE and S1_CA_MEM_ONLINE on crowded train-subset sequence dancetrack0020
+      (physical GPU 1) to verify constant-memory pruning (peak VRAM <= 18.0 GiB), projected 6-GPU
+      val25 runtime <= 1.5h/arm, zero NaN, gt_read=false, and sanity HOTA >= 50.0 (proving S30
+      30.3-HOTA bug is resolved).
+    auto_continue_on_pass: true
+  B_calibrate_and_motion_dev8_gate:
+    description: >
+      Calibrate S0/S1/S2 discrete hyperparameters strictly on train40[::8] (zero val25 access);
+      train Stage-B M3 amodal refiner strictly on motion_train32 (disjoint from motion_dev8);
+      evaluate all 5 arms (S0, S1, S2, S3_RULE_CTRL, S3_CA_BI_AMODAL) on motion_dev8 (8 seqs,
+      6 GPUs parallel). Enforce Stage B Gate before unlocking blind val25.
+    auto_continue_on_pass: true
+  C_authoritative_blind_val25:
+    description: >
+      Retrain final M3 amodal refiner on full train40 (strictly disjoint from val25; zero val25
+      tuning); evaluate all 5 controlled arms across all 25 unseen DanceTrack val25 sequences
+      (25,508 frames, 6 GPUs parallel); run official CPU TrackEval, High-Overlap IDSW & Contact-
+      Island diagnostics, GPU 1 batch=1 FPS & peak VRAM profiling on dancetrack0004, and prefix/
+      bounded-lookahead causality checks.
+    auto_continue_on_pass: true
+  D_conditional_blind_test35_packaging:
+    description: >
+      ONLY if Stage C Online Gate or Near-Online Breakthrough Gate passes: generate and verify
+      blind DanceTrack test35 CodaBench ZIPs (35 seqs, 38,551 frames, gt_read=false, dancetrack0003
+      200-frame prefix check) under /media/imc/data/mot-data/submissions/s35/ for S0 (anchor),
+      S1 (strict online), and winning near-online arm (S3 or S2). NEVER auto-upload to CodaBench.
+    auto_continue_on_pass: true
+  E_report_audit_and_clean_stop:
+    description: >
+      Export complete S35 report bundle (full-precision aggregate & per-sequence CSVs for dev8
+      and val25, 5-arm ablation table, Contact-Island intervention log & reproducible win/loss/
+      unchanged case samples, M3 learning curve, GPU 1 FPS/VRAM profiles, SHA-256 verification),
+      run fresh read-only EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md, update reports/README.md,
+      docs/progress_log.md, and docs/a2a/LATEST.md, and STOP cleanly (no auto commit/push, no S36).
+
+gates:
+  stage_a1_smoke:
+    sequence: dancetrack0020 (dev/train subset; val25 untouched)
+    physical_gpu: 1
+    max_peak_vram_gib: 18.0
+    max_projected_6gpu_val25_hours_per_arm: 1.5
+    min_hota_s0_or_s1: 50.0
+    on_fail: STOP_AND_REPORT_DIAGNOSTIC
+  stage_b_motion_dev8:
+    scope: motion_dev8 (8 seqs, 7,565 frames; dev gate only)
+    best_arm_min_hota: 66.0
+    min_delta_over_s0_hota: 1.0
+    or_min_delta_over_s0_assa: 1.5
+    on_fail: STOP_BEFORE_VAL25_AND_EXPORT_REPORT
+  stage_c_val25_online_gate:
+    scope: DanceTrack val25 (25 seqs, 25,508 frames, unseen)
+    s1_min_hota: 68.0
+    s1_minus_s0_min_hota: 1.5
+    or_s1_minus_s0_min_assa: 2.5
+  stage_c_val25_near_online_breakthrough_gate:
+    scope: DanceTrack val25 (25 seqs, 25,508 frames, unseen)
+    best_near_online_min_hota: 70.0
+    stretch_target_hota: 72.0
+    best_near_online_minus_s1_min_hota: 1.0
+    or_best_near_online_minus_s1_min_assa: 1.5
+    best_near_online_minus_s0_min_hota: 2.5
+  stage_d_test35_trigger: pass_stage_c_online_gate OR pass_stage_c_near_online_breakthrough_gate
+
+resource_limits:
+  max_wall_clock_hours: 8.0
+  max_total_gpu_hours: 36.0
+  max_extra_data_disk_gib: 25.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - mutate_base_mot_python_environment
+    - overwrite_s21_to_s34_artifacts_or_backups
+    - download_or_use_meta_gated_sam3_or_dinov3_weights
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25
+    - report_motion_dev8_as_unseen_validation
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_launch_s36_or_sportsmot_without_research_review
+    - auto_git_commit_or_push

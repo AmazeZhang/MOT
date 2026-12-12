@@ -2047,3 +2047,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **Part 1D（6 张 300-DPI 论文插图）**：导出至 `docs/thesis_paper_pack/figures/`（总计 **`6.40 MB`** `<= 8.0 MB`），覆含 `7×7` 热力图对比、DanceTrack/MOT17 交叉保号定性对照、诚实失败边界、7 范式 Pareto 图与三基准单调梯度图。
 - **Part 2（S26–S34 二次冷备打包与校验）**：在 `/media/imc/data/mot-data/backups/thesis_convergence_20261212/` 产出并完成 `tar -tzf` 与 `sha256sum -c` 双校验：`mot_thesis_s26_s33_core_must_keep_20261212.tar.gz`（`1.121 GiB`，1,508 文件，`7a01441238fb...`）与 `mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz`（`2.291 GiB`，5 文件，`fbe4fd4ee0eb...`），排除一切原图帧、大特征缓存、conda 环境与密钥。
 - **独立审阅与精确下一步**：[`EXPERIMENT_AUDIT.md`](../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/EXPERIMENT_AUDIT.md) = **`PASS`**（`0` CSV 误差、`13/13` GPU 合规、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/CLAIMS_FROM_RESULTS.md) = **`SUPPORTED_WITH_EXPLICIT_SCOPE_BOUNDARIES`**。下一步等待用户审阅并按需通过 `rsync` 下载冷备包、手工 `commit/push` 与视情况补录 CodaBench `test35` 分项。
+
+
+<!-- S35_DESIGN_READY -->
+## 2026-12-12 · Phase 2 启动与 S35 `CA-BiSAM` 冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **Phase 2 战略定调（跳出框级轻量框架，100% 开放许可冲刺 `75–82+` SOTA）**：在 Phase 1（S21–S34，`B2_PAFPN_RT` 三库收口 + 6 张论文高清图 + 二次冷备 `PASS`）完整封板后，研究端完成 2025–2026 DanceTrack `70–89+` 前沿调研与许可核实：① 明确排除需 Meta 人工审批的 Gated 权重（`SAM 3.1`、`DINOv3`），全链路锁定 **100% Apache 2.0 / MIT 开放可复现技术栈**（已落盘的 `sam2.1_hiera_large.pt` + S26 干净 `train40 YOLOX-X 800×1440` + Apache 2.0 `DINOv2`）；② 锚定 `SAM2MOT (75.5)` 与 `LiAM-SAM (79.55, pure SAM 2)` 仍未解决的两大物理瓶颈——**接触期因果记忆劫持/不可逆误换**与**模态掩码缩水致非模态框 `DetA` 塌缩**。
+- **冻结交付物（`DESIGN_READY_NOT_RUN`，未执行任何新 GPU 实验）**：
+  - [S35 任务书](a2a/S35_CA_BISAM_NATIVE_SAM21_MOT_TASK.md)
+  - [S35 冻结协议](../manifests/protocols/s35_ca_bisam_native_sam21_mot_20261212.yaml)（`protocol_id: s35_ca_bisam_native_sam21_mot_20261212`, `version: 1`）
+  - 更新 [LATEST.md](a2a/LATEST.md) 为 S35 当前任务入口（保留 S34 已完成交接记录）。
+- **核心五臂受控设计（同冻结 S26 `train40 YOLOX-X` 检测输入，零 `val25` 调参）**：`S0_SAM2_NATIVE_BASE`（干净原生在线 `SAM 2.1 + TMS` 基线）→ `S1_CA_MEM_ONLINE`（M1：严格 0 延迟竞争感知分层记忆保洁）→ `S2_CA_BI_ISLAND`（M1+M2：`<= 45` 帧受控接触岛局部逆向掩码 + 排他可见掩码净化 `DINOv2` + 有状态记忆同步仲裁）→ `S3_RULE_CTRL`（零参数解析非模态框替换对照）→ `S3_CA_BI_AMODAL`（M1+M2+M3：轻量 `<50K` 残差学习型遮挡感知模态-非模态框对齐头）。
+- **硬红线与精确下一步**：物理 GPU `0/5` 永久禁用，仅限固定 UUID `{1,2,3,4,6,7}`；硬顶 `<= 8.0h / 36.0 GPUh / 25.0 GiB`；经 `Stage A0 → A1 (dancetrack0020 冒烟) → B (motion_dev8 >= 66.0 闸门) → C (盲测 val25 25 段；在线门 >= 68.0 / 近在线门 >= 70.0) → D (过门条件打包 test35 ZIP，绝不自动上传) → E (双审计后停机)`。未执行 `git commit/push`，待用户确认并推送后交由服务器执行 S35。
