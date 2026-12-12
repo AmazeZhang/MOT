@@ -1,0 +1,76 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-12T19:12:46.911797+08:00",
+  "reviewer_or_process": "scripts/s35_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "scripts/s35_report.py inline schema check",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "learning_curves.csv"
+      ],
+      "scope": "all report tables"
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "command": "len(dev8 pseq)==40, len(dev8 agg)==5, val25==SKIPPED",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "Stage A1/B completed, Stage C/D skipped per stop gate"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "stage_b/dev8/official/metrics_summary.json"
+      ],
+      "scope": "dev8 aggregate + per_sequence"
+    },
+    {
+      "name": "paired_comparison_compatibility",
+      "status": "PASS",
+      "command": "identical S26 YOLOX-X caches & CPU TrackEval across all 5 arms",
+      "evidence": [
+        "runtime_lock.json",
+        "calibration_lock.json"
+      ],
+      "scope": "5-arm ladder"
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, mot-det 310 pkgs identical, zero val25/test35 access, non_finite_events=0",
+      "evidence": [
+        "hardware_preflight.json",
+        "base_mot_environment.json",
+        "diagnostics.json"
+      ],
+      "scope": "Stage A0-B"
+    },
+    {
+      "name": "artifact_hashes_and_safe_export",
+      "status": "PASS",
+      "command": "sha256 verified in artifacts.json; no secrets/images/weights copied to Git",
+      "evidence": [
+        "artifacts.json"
+      ],
+      "scope": "report bundle"
+    }
+  ],
+  "cited_prior_checks": [
+    "S26 detector cache gt_read=False locks",
+    "S34 base_mot_environment_before.json immutability"
+  ],
+  "not_accessible_here": [],
+  "limitations": [
+    "val25 and test35 execution skipped per Stage B protocol stop rule."
+  ]
+}

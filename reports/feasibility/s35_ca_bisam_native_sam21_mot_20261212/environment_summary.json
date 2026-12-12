@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-12T19:12:46.898543+08:00",
+  "base_mot_env": {
+    "python": "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam2_env": {
+    "python": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "package_count": 38,
+    "key_packages": {
+      "torch": "2.5.1+cu121",
+      "torchvision": "0.20.1+cu121",
+      "SAM-2": "1.0",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "opencv-python-headless": "4.11.0.86",
+      "PyYAML": "6.0.4",
+      "hydra-core": "1.3.2"
+    }
+  },
+  "hardware": {
+    "gpu_allowed": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "gpu_forbidden": [
+      0,
+      5
+    ],
+    "boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe"
+  }
+}

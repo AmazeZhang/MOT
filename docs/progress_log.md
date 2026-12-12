@@ -2059,3 +2059,17 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - 更新 [LATEST.md](a2a/LATEST.md) 为 S35 当前任务入口（保留 S34 已完成交接记录）。
 - **核心五臂受控设计（同冻结 S26 `train40 YOLOX-X` 检测输入，零 `val25` 调参）**：`S0_SAM2_NATIVE_BASE`（干净原生在线 `SAM 2.1 + TMS` 基线）→ `S1_CA_MEM_ONLINE`（M1：严格 0 延迟竞争感知分层记忆保洁）→ `S2_CA_BI_ISLAND`（M1+M2：`<= 45` 帧受控接触岛局部逆向掩码 + 排他可见掩码净化 `DINOv2` + 有状态记忆同步仲裁）→ `S3_RULE_CTRL`（零参数解析非模态框替换对照）→ `S3_CA_BI_AMODAL`（M1+M2+M3：轻量 `<50K` 残差学习型遮挡感知模态-非模态框对齐头）。
 - **硬红线与精确下一步**：物理 GPU `0/5` 永久禁用，仅限固定 UUID `{1,2,3,4,6,7}`；硬顶 `<= 8.0h / 36.0 GPUh / 25.0 GiB`；经 `Stage A0 → A1 (dancetrack0020 冒烟) → B (motion_dev8 >= 66.0 闸门) → C (盲测 val25 25 段；在线门 >= 68.0 / 近在线门 >= 70.0) → D (过门条件打包 test35 ZIP，绝不自动上传) → E (双审计后停机)`。未执行 `git commit/push`，待用户确认并推送后交由服务器执行 S35。
+
+
+<!-- S35_RUNTIME_HANDOFF -->
+## 2026-12-12 · S35 `CA-BiSAM` Stage A0–B 执行、止损闸门与 Stage E 审计收口（`STOPPED_AT_STAGE_B_GATE`）
+
+- **执行与合规**：按冻结协议 `s35_ca_bisam_native_sam21_mot_20261212`（`HEAD = 624c8ee`）完成 Stage A0 预检锁、Stage A1 单序列工程冒烟与 Stage B 标定及 `motion_dev8` 五臂受控消融；共消耗墙钟 **`2.002h`**（`<= 8.0h`）、卡时 **`5.967 GPUh`**（`<= 36.0 GPUh`）、新增数据盘 **`0.410 GiB`**（`<= 25.0 GiB`）。`90` 次受保护启动全部仅用物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5`、`mot-det` `310` 包、历史 S21–S34 产物及冷备包零改动；盲测 `val25` 与 `test35` 保持 100% 未执行（`SKIPPED`）。
+- **Stage A0 / A1 验收（`PASS`）**：离线 staged 100% Apache 2.0 `dinov2_vitb14_reg`（`86,583,552` 参数）与 `sam2.1_hiera_large.pt`（SHA-256 锁定），锁定 `S26 train40/val25` 与 `S27 test35`（`detector_sha256: 72e3803d...`, `gt_read=false`）缓存；`dancetrack0020`（GPU 1）测得 `S0 = 48.589 HOTA @ 3.19 FPS (4.097 GiB)`、`S1 = 51.717 HOTA (>= 50.0 门槛) @ 2.73 FPS (4.421 GiB <= 18.0 GiB)`，投影 6 卡 `val25` 耗时 `0.433h <= 1.5h`，彻底消除 S30 崩盘。
+- **Stage B 结果（`train40[::8]` 标定 · `motion_train32` 拟合 12,292 参数 M3 · `motion_dev8` 评估，8 段 / `7,565` 帧）**：
+  - `S0_SAM2_NATIVE_BASE`：`49.841 HOTA / 69.802 DetA / 35.866 AssA / 49.673 IDF1 / 77.658 MOTA / 627 IDSW` @ `8.23 FPS / 4.09 GiB`；
+  - `S1_CA_MEM_ONLINE`（M1）：`52.222 HOTA (+2.381) / 70.418 DetA / 39.027 AssA (+3.161) / 52.626 IDF1 / 909 IDSW`（`9.05%` 隔离写入，`340` 次 LOST 召回；但 `672/909 = 73.9%` 仍为 `after_gap` IDSW）；
+  - `S2_CA_BI_ISLAND`（M1+M2）：`52.222 HOTA`（评估 `761` 岛后 `0` 置换，与 `S1` 等同，耗时与显存升至 `6.04 FPS / 8.27 GiB`）；
+  - `S3_RULE_CTRL`：`52.908 HOTA / 72.040 DetA / 80.853 MOTA / 1,008 IDSW`；
+  - `S3_CA_BI_AMODAL`（M1+M2+M3）：**`57.066 HOTA (+7.225 vs S0, +4.844 vs S1, +4.158 vs Rule) / 79.084 DetA / 41.334 AssA / 86.293 MOTA / 1,236 IDSW / FP 2,751 / FN 7,129`** @ `5.90 FPS / 8.28 GiB`。
+- **止损与审阅**：因最佳臂 `57.066 < 66.0` 硬门槛，依 `on_fail: STOP_BEFORE_VAL25_AND_EXPORT_REPORT` 在 Stage B 洁净止损，导出完整报告包至 [`reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/`](../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/README.md)，通过两路独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`），未自动 `commit/push`。下一步交研究端裁决是否针对 `AssA / M2 / LOST-newborn` 瓶颈发布 `S35-rev2` 修订任务。

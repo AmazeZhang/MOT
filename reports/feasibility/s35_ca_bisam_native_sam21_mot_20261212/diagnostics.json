@@ -1,0 +1,163 @@
+{
+  "schema_version": "mot-report-v1",
+  "scope": "motion_dev8",
+  "statistics": [
+    {
+      "name": "m1_memory_quarantine_rate",
+      "definition": "quarantined_writes / (quarantined_writes + clean_writes) for S1_CA_MEM_ONLINE on motion_dev8",
+      "value": 0.090539,
+      "unit": "ratio",
+      "numerator": 6875,
+      "denominator": 75934,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "stage_b_dev8_meta:S1_CA_MEM_ONLINE"
+    },
+    {
+      "name": "m1_lost_reid_recoveries",
+      "definition": "Total clean-anchor DINOv2+motion LOST re-activations across motion_dev8",
+      "value": 340,
+      "unit": "count",
+      "numerator": 340,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "stage_b_dev8_meta:S1_CA_MEM_ONLINE"
+    },
+    {
+      "name": "m2_contact_island_swap_rate",
+      "definition": "islands_swapped / islands_evaluated for S2_CA_BI_ISLAND on motion_dev8",
+      "value": 0.0,
+      "unit": "ratio",
+      "numerator": 0,
+      "denominator": 761,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "stage_b_dev8_meta:S2_CA_BI_ISLAND"
+    },
+    {
+      "name": "m3_occluded_giou_loss_reduction",
+      "definition": "step0 occ_giou_loss minus final occ_giou_loss on motion_train32",
+      "value": 0.086696,
+      "unit": "giou_loss_delta",
+      "numerator": 14883,
+      "denominator": 256802,
+      "scope": "motion_train32",
+      "gt_role": "supervised_train32_only",
+      "source": "m3_train32_json"
+    },
+    {
+      "name": "s1_after_gap_idsw_share",
+      "definition": "Fraction of S1 CLEAR IDSW occurring after unmatched gap > 0 frames on motion_dev8",
+      "value": 0.739274,
+      "unit": "ratio",
+      "numerator": 672,
+      "denominator": 909,
+      "scope": "motion_dev8",
+      "gt_role": "evaluation_only",
+      "source": "stage_b_dev8_scores:clear_overlap"
+    }
+  ],
+  "arms": {
+    "S0_SAM2_NATIVE_BASE": {
+      "mean_fps": 8.234,
+      "max_peak_vram_gib": 4.085,
+      "telemetry": {
+        "quarantined_writes": 0,
+        "clean_writes": 0,
+        "lost_reid_recoveries": 0,
+        "births": 511,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 627,
+        "high_overlap": 330,
+        "after_gap": 559
+      }
+    },
+    "S1_CA_MEM_ONLINE": {
+      "mean_fps": 7.942,
+      "max_peak_vram_gib": 4.414,
+      "telemetry": {
+        "quarantined_writes": 6875,
+        "clean_writes": 69059,
+        "lost_reid_recoveries": 340,
+        "births": 447,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 909,
+        "high_overlap": 561,
+        "after_gap": 672
+      }
+    },
+    "S2_CA_BI_ISLAND": {
+      "mean_fps": 6.043,
+      "max_peak_vram_gib": 8.269,
+      "telemetry": {
+        "quarantined_writes": 6875,
+        "clean_writes": 69059,
+        "lost_reid_recoveries": 340,
+        "births": 447,
+        "islands_opened": 875,
+        "islands_evaluated": 761,
+        "islands_swapped": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 909,
+        "high_overlap": 561,
+        "after_gap": 672
+      }
+    },
+    "S3_RULE_CTRL": {
+      "mean_fps": 6.048,
+      "max_peak_vram_gib": 8.269,
+      "telemetry": {
+        "quarantined_writes": 6875,
+        "clean_writes": 69059,
+        "lost_reid_recoveries": 340,
+        "births": 447,
+        "islands_opened": 875,
+        "islands_evaluated": 761,
+        "islands_swapped": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 1008,
+        "high_overlap": 630,
+        "after_gap": 669
+      }
+    },
+    "S3_CA_BI_AMODAL": {
+      "mean_fps": 5.904,
+      "max_peak_vram_gib": 8.282,
+      "telemetry": {
+        "quarantined_writes": 6875,
+        "clean_writes": 69059,
+        "lost_reid_recoveries": 340,
+        "births": 447,
+        "islands_opened": 875,
+        "islands_evaluated": 761,
+        "islands_swapped": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 1236,
+        "high_overlap": 822,
+        "after_gap": 647
+      }
+    }
+  }
+}

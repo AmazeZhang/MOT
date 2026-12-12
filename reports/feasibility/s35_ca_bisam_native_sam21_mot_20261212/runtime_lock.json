@@ -1,0 +1,98 @@
+{
+  "protocol_id": "s35_ca_bisam_native_sam21_mot_20261212",
+  "at": "2026-12-12T17:08:06.026003+08:00",
+  "code_commit": "624c8eee8271f698afe4d24fa8aa645faf42a9e6",
+  "protocol_sha256": "9875be001b4b07b28046ab003738f4514cf544a5f09d978e216616e708003b54",
+  "precision": "bfloat16",
+  "sam2_checkpoint": {
+    "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "license": "Apache-2.0"
+  },
+  "dinov2": {
+    "resolved_choice": "dinov2_vitb14_reg",
+    "license": "Apache-2.0",
+    "repo_path": "/media/imc/data/mot-data/weights/dinov2/dinov2_repo",
+    "ckpt_path": "/media/imc/data/mot-data/weights/dinov2/dinov2_vitb14_reg4_pretrain.pth",
+    "ckpt_bytes": 346393545,
+    "ckpt_sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+    "param_count": 86583552,
+    "offline_local_load_verified": true
+  },
+  "base_mot_env": {
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam_env": {
+    "python": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "package_count": 38
+  },
+  "scorer_env": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+  "gpu_allowlist": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "gpu_forbidden": [
+    0,
+    5
+  ],
+  "splits_and_caches": {
+    "train40": {
+      "sequence_count": 40,
+      "total_frames": 41796,
+      "total_boxes": 352307,
+      "gt_read": false,
+      "detector_sha256_locked": "S26_native",
+      "sample": {
+        "dancetrack0001": {
+          "boxes_sha256": "469e33359c2ee8cf9d10afda0f8441ca829c2db6c7a04af79c4172290bc61095",
+          "index_sha256": "80539a54c94c99f997db8dd008a8ba511382c7b4dece28309f06ef744633aecd",
+          "frames": 703
+        }
+      }
+    },
+    "val25": {
+      "sequence_count": 25,
+      "total_frames": 25508,
+      "total_boxes": 233444,
+      "gt_read": false,
+      "detector_sha256_locked": "S26_native",
+      "sample": {
+        "dancetrack0004": {
+          "boxes_sha256": "21831a70eedabc17c8c82474d29576cc2749ecb78dc48b7b05e42508927b4ff2",
+          "index_sha256": "22d78a50e595ca22a1eafbc754461befb24fcce517bc3e3bc7fdcfb8f80abc3d",
+          "frames": 1203
+        }
+      }
+    },
+    "test35": {
+      "sequence_count": 35,
+      "total_frames": 38551,
+      "total_boxes": 292428,
+      "gt_read": false,
+      "detector_sha256_locked": "72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2",
+      "sample": {
+        "dancetrack0003": {
+          "boxes_sha256": "36b9e583933ac3f0ab260b1b78cbb726a9f05c31d085dbd362164993eb3cda1e",
+          "index_sha256": "f877f3b852e20f127da68b0d965a650664ed9cc4bc0d5580efbc220343a06c0d",
+          "frames": 1203
+        }
+      }
+    },
+    "split_disjointness_verified": true,
+    "calibration5": [
+      "dancetrack0001",
+      "dancetrack0023",
+      "dancetrack0044",
+      "dancetrack0061",
+      "dancetrack0080"
+    ]
+  },
+  "calibration_grid": "train40[::8] discrete grid (to be locked in Stage B)"
+}

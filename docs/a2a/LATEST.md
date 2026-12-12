@@ -1,22 +1,23 @@
 # Latest Experiment Handoff
 
-<!-- S35_DESIGN_READY -->
-## 当前任务 · S35 已冻结立项（`DESIGN_READY_NOT_RUN` · Phase 2 破局主线 `CA-BiSAM` · 100% 开放许可 `SAM 2.1 Large`）
+<!-- S35_RUNTIME_HANDOFF -->
+## 当前任务 · S35 已按止损门槛停止并完成报告与审计（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`）
 
-- **状态声明**：研究端已于 2026-12-12 完成 Phase 2 深度调研与开放底座核实（明确排除 Meta 受限审批的 `SAM 3.1` 与 `DINOv3`，全链路锁定 100% Apache 2.0 / MIT 开放资产），冻结 **S35 (`s35_ca_bisam_native_sam21_mot_20261212`)** 任务书与协议；**尚未在服务器执行、尚未产生任何新指标、未执行自动 `git commit/push`**。
-- **核心设计（与 Phase 1 同冻结 `train40 YOLOX-X 800×1440` 检测底座 + 已落盘 `sam2.1_hiera_large.pt`，零检测重训、零主环境修改）**：
-  - 彻底甩掉事后补丁（S33）与空仓库 `TripleJoy/SAM2MOT`（S32），构建常数显存（`O(N_t)`）原生流式 **`SAM 2.1 Large`** 多目标跟踪主循环，执行严格同输入 5 臂受控消融：
-    1. **`S0_SAM2_NATIVE_BASE`**（严格在线 `0` 帧）：干净原生 `SAM 2.1 + TMS` 基线（修复 S30 `30.35 HOTA` 崩盘）；
-    2. **`S1_CA_MEM_ONLINE`**（M1 · 严格在线 `0` 帧）：竞争感知分层记忆保洁（像素排他仲裁、排他可见率 $\nu_i$、遮挡期记忆隔离防劫持、质量/运动分层记忆与失联锚点召回）；
-    3. **`S2_CA_BI_ISLAND`**（M1+M2 · 受控近在线 `W <= 45` 帧 / `1.5–2s`）：稀疏接触岛局部逆向 `SAM 2.1` 传播 + 开放许可 `DINOv2` 排他可见像素掩码净化特征 + 有状态记忆同步仲裁；
-    4. **`S3_RULE_CTRL`**（M1+M2 + 零参数解析替换对照）：遮挡缩水帧的 `YOLOX-X` 非模态框解析替换；
-    5. **`S3_CA_BI_AMODAL`**（完整 `CA-BiSAM` · `W <= 45` 帧）：轻量 `<50K` 残差学习型遮挡感知模态-非模态框对齐头（Stage B 仅训自 `motion_train32`、Stage C/D 仅训自 `train40`，对 `val25/test35` 零泄漏）。
-- **硬门、预算与停止点**：
-  - 严格排除物理 GPU `0/5`，仅使用固定 UUID 白名单物理 GPU `{1,2,3,4,6,7}`；硬顶 **`<= 8.0h` 墙钟 / `<= 36.0 GPUh` / `<= 25.0 GiB`**；
-  - `Stage A0 (预检/锁资产) → A1 (dancetrack0020 工程冒烟门 >= 50.0 HOTA, <= 18 GiB) → B (train40[::8] 标定 + motion_dev8 闸门 >= 66.0 HOTA 且超 S0 >= +1.0) → C (未见盲测 val25 25 段全量 5 臂；在线门 S1 >= 68.0 且超 S0 >= +1.5，近在线突破门 >= 70.0/冲 72+ 且超 S1 >= +1.0 & 超 S0 >= +2.5) → D (过门条件打包盲测 test35 ZIP，绝不自动上传) → E (导出报告包、双独立只读审阅、更新治理文档后立即停止，严禁自动 commit/push 或启动 S36)`。
-- **精确下一步**：待用户审阅确认并推送 S35 任务书与冻结协议后，交由服务器端领取 `s35_ca_bisam_native_sam21_mot_20261212` 执行。
+- **状态声明**：服务器端已完成 S35 (`s35_ca_bisam_native_sam21_mot_20261212`) Stage A0 → A1 → B 执行、Stage E 失败归因报告包与两路独立只读审阅。**总耗 `2.002h` 墙钟 / `5.967 GPUh` / `0.410 GiB` 新增数据盘**（上限 `8.0h / 36.0 GPUh / 25.0 GiB`）；`90` 次受保护记录严格限定物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5` 与 `mot-det` 310 包主环境零改动；盲测 **`DanceTrack val25` 与 `test35` 100% 未运行、零泄漏**；未执行自动 `git commit/push`、未启动 S36。
+- **Stage A0/A1 验收（通过）**：冻结资产/缓存锁定通过；`dancetrack0020`（GPU 1，36+ 拥挤舞者）实测 `S0 = 48.589 HOTA @ 3.19 FPS (4.097 GiB)`、`S1 = 51.717 HOTA (>= 50.0 门槛) @ 2.73 FPS (4.421 GiB <= 18.0 GiB)`、投影 6 卡 `val25` 单臂 `0.433h <= 1.5h`、零 NaN，彻底消除 S30 `30.35 HOTA` 崩盘。
+- **Stage B 消融与门槛停机（`train40[::8]` 标定 · `motion_train32` 拟合 M3 · `motion_dev8` 8 段 / `7,565` 帧评估）**：
+  - `S0_SAM2_NATIVE_BASE` (在线 0f)：`49.841 HOTA / 69.802 DetA / 35.866 AssA / 49.673 IDF1 / 77.658 MOTA / 627 IDSW` @ `8.23 FPS / 4.09 GiB`；
+  - `S1_CA_MEM_ONLINE` *(M1, 在线 0f)*：**`52.222 HOTA (+2.381)`** / `70.418 DetA` / **`39.027 AssA (+3.161)`** / `52.626 IDF1 (+2.953)` / `909 IDSW (672 after-gap)`，隔离 `6,875 / 75,934 (9.05%)` 竞争写入并完成 `340` 次 `LOST` 召回；
+  - `S2_CA_BI_ISLAND` *(M1+M2, `<= 45` 帧)*：**`52.222 HOTA`**（评估 `761` 个接触岛后 **`0` 次置换**，因 $F_{ii}=1.0$ 硬编码对角偏置 + 排除岛内 `LOST`-新生号断裂导致未纠偏任何 IDSW，同时 `FPS 7.94 -> 6.04`、VRAM `4.41 -> 8.27 GiB`）；
+  - `S3_RULE_CTRL` *(解析框替换对照)*：`52.908 HOTA / 72.040 DetA / 80.853 MOTA / 1,008 IDSW`；
+  - **`S3_CA_BI_AMODAL`** *(12,292 参数 M3 MLP, 仅 `motion_train32` 拟合)*：**`57.066 HOTA (+7.225 vs S0 / +4.844 vs S1 / +4.158 vs Rule)`** / **`79.084 DetA (+8.666 vs S2)`** / **`41.334 AssA`** / **`86.293 MOTA`** / `1,236 IDSW` / `FP 2,751 / FN 7,129`。
+  - **门限判定**：`57.066 < 66.0` 硬门槛，依协议 `on_fail: STOP_BEFORE_VAL25_AND_EXPORT_REPORT` **停机跳过 Stage C (`val25`) 与 Stage D (`test35`)**。
+- **审阅结论与下一步唯一裁决**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/EXPERIMENT_AUDIT.md) = **`PASS`**（全部 14 个 Git 文件 + 7 个服务器产物 SHA-256 零误差、`40/40` 逐视频行完备、`0.0` 导出误差、`90/90` 守卫记录排除 GPU `0/5`、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`**。
+  - **精确下一步**：由研究端审阅 S35 失败归因（已证实 M3 突破 `79.084 DetA`，唯一剩余天花板为 `AssA = 39–41` 与 `73.9%` `after-gap` IDSW / `M2 0/761` 置换），决定是否签发 **S35-rev2 定向修复任务**（去 $F_{ii}$ 对角偏置 + 纳入 `LOST`-新生号重连进接触岛 + 调松同类服饰 `tau_reid` 并以 `S1+M3` 作对照），或切换路线。
 
-[S35 任务书](S35_CA_BISAM_NATIVE_SAM21_MOT_TASK.md) · [S35 冻结协议](../../manifests/protocols/s35_ca_bisam_native_sam21_mot_20261212.yaml)
+[权威报告](../../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/README.md) · [实验审计](../../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/CLAIMS_FROM_RESULTS.md) · [S35 任务书](S35_CA_BISAM_NATIVE_SAM21_MOT_TASK.md) · [S35 冻结协议](../../manifests/protocols/s35_ca_bisam_native_sam21_mot_20261212.yaml)
 
 ---
 
