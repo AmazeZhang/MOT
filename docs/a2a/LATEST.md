@@ -1,7 +1,25 @@
 # Latest Experiment Handoff
 
+<!-- S35_REV2_DESIGN_READY -->
+## 当前任务 · S35-rev2 夜间长时实验已冻结立项（`DESIGN_READY_NOT_RUN` · `Round 2 / 2` 终局修复轮 · 过门自动冲刺 `val25` + `test35`）
+
+- **状态声明**：研究端已于 2026-12-12 完成 S35 v1 独立复核与 `scripts/s35_engine.py` 逐行源码根因取证，确认 **M3 `AmodalRefinerMLP` (`12,292` 参数) 已打出 `+8.666 DetA / +8.512 MOTA / +4.844 HOTA` 重大突破**（`dt0024` 达 `89.16 HOTA / 97.70 MOTA`），并锁定 `AssA (39–41)` 与 `M2 0/761` 置换的 4 项精确工程/算法根因；现冻结 **S35-rev2 (`s35_rev2_ca_bisam_persistent_sam21_20261212`, `version: 2`, `Round 2 of 2`)** 夜间有界自动任务。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **四大外科手术级修复（新建 `scripts/s35r2_*.py`，100% 保留 S35 v1 不可变历史）**：
+  1. **遮挡期持久 `SAM 2.1` 传播（修复 73.9% `after-gap IDSW` 头号杀手）**：分离“发射（Emission）”与“传播（Propagation）”，所有未 `TERMINATED` 轨迹（含 `lost_frames <= T_lost` 的 `LOST` 轨）每帧保留在 `SAM 2.1` 批传播中，遮挡期仅抑制发射并冻结记忆写入，露头即原号自动重锁；
+  2. **近程时序干净记忆 + `SAM2Base` `t_pos` 数值等价单测**：Stage A0 单测对齐 `sam.track_step`；`S1` 改存**最近 `6` 帧干净 `RELIABLE` 帧**（修正远古槽空间错位）+ `CoI` 重叠隔离 + 下调 `tau_det / tau_reid` 网格，且标定集切至零重叠 **`cal6_motion_train32_step6`**；
+  3. **广义接触岛双向换号 + `LOST → Newborn` 缝合（修复 `0/761` 死锁）**：移除无条件 `F_ii=1.0` 对角偏置（改用岛内最小排他可见率自适应权重 $w_{\text{fwd}}(i)\in[0.05, 0.60]$），并将岛端点扩展为 $\mathcal{T}_{\text{pre}}$（含岛内 `LOST` 老轨）↔ $\mathcal{T}_{\text{post}}$（含新生/重激活轨）矩形二分匹配，同步执行换号/缝合与 $t_{\text{post}}$ 记忆锚点同步；
+  4. **6 臂对称 `2×2` 消融矩阵**：新增严格 0 延迟在线 **`S1_M3_ONLINE`**（`S0 / S1 / S1_M3_ONLINE / S2 / S3_RULE_CTRL / S3_CA_BI_AMODAL`）。
+- **夜间有界自动执行与硬红线**：
+  - 永久禁用物理 GPU `0/5`，仅用允许 UUID `{1,2,3,4,6,7}`；100% Apache 2.0/MIT（严禁 `SAM 3 / DINOv3`）；零修改 `mot-det`；硬顶 **`<= 10.0h` 墙钟 / `<= 48.0 GPUh` / `<= 25.0 GiB`**；
+  - `Stage A0 (预检+t_pos单测) → A1 (dt0020 >= 56.0 HOTA & M2非零干预) → B (cal6 标定 + dev8 6 臂 >= 66.0 闸门) → C (盲测 unseen val25 25 段 6 臂 + 因果截断校验 + GPU1 测速；在线门 >= 68.0 / 近在线门 >= 70.0) → D (过门条件打包盲测 test35 ZIP，绝不自动上传) → E (双独立审计后停机，严禁自动 commit/push 或启 S36)`。
+- **精确下一步**：待用户确认并推送 S35-rev2 后，交由服务器端夜间自动执行；明早复核结果决定晋级 S36 或收口。
+
+[S35-rev2 任务书](S35_REV2_CA_BISAM_PERSISTENT_SAM21_TASK.md) · [S35-rev2 冻结协议](../../manifests/protocols/s35_rev2_ca_bisam_persistent_sam21_20261212.yaml)
+
+---
+
 <!-- S35_RUNTIME_HANDOFF -->
-## 当前任务 · S35 已按止损门槛停止并完成报告与审计（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`）
+## 前序阶段 · S35 v1 已按止损门槛停止并完成报告与审计（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`）
 
 - **状态声明**：服务器端已完成 S35 (`s35_ca_bisam_native_sam21_mot_20261212`) Stage A0 → A1 → B 执行、Stage E 失败归因报告包与两路独立只读审阅。**总耗 `2.002h` 墙钟 / `5.967 GPUh` / `0.410 GiB` 新增数据盘**（上限 `8.0h / 36.0 GPUh / 25.0 GiB`）；`90` 次受保护记录严格限定物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5` 与 `mot-det` 310 包主环境零改动；盲测 **`DanceTrack val25` 与 `test35` 100% 未运行、零泄漏**；未执行自动 `git commit/push`、未启动 S36。
 - **Stage A0/A1 验收（通过）**：冻结资产/缓存锁定通过；`dancetrack0020`（GPU 1，36+ 拥挤舞者）实测 `S0 = 48.589 HOTA @ 3.19 FPS (4.097 GiB)`、`S1 = 51.717 HOTA (>= 50.0 门槛) @ 2.73 FPS (4.421 GiB <= 18.0 GiB)`、投影 6 卡 `val25` 单臂 `0.433h <= 1.5h`、零 NaN，彻底消除 S30 `30.35 HOTA` 崩盘。

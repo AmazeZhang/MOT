@@ -2073,3 +2073,17 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - `S3_RULE_CTRL`：`52.908 HOTA / 72.040 DetA / 80.853 MOTA / 1,008 IDSW`；
   - `S3_CA_BI_AMODAL`（M1+M2+M3）：**`57.066 HOTA (+7.225 vs S0, +4.844 vs S1, +4.158 vs Rule) / 79.084 DetA / 41.334 AssA / 86.293 MOTA / 1,236 IDSW / FP 2,751 / FN 7,129`** @ `5.90 FPS / 8.28 GiB`。
 - **止损与审阅**：因最佳臂 `57.066 < 66.0` 硬门槛，依 `on_fail: STOP_BEFORE_VAL25_AND_EXPORT_REPORT` 在 Stage B 洁净止损，导出完整报告包至 [`reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/`](../reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/README.md)，通过两路独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`），未自动 `commit/push`。下一步交研究端裁决是否针对 `AssA / M2 / LOST-newborn` 瓶颈发布 `S35-rev2` 修订任务。
+
+
+<!-- S35_REV2_DESIGN_READY -->
+## 2026-12-12 · S35 v1 研究端源码根因复盘与 S35-rev2 夜间终局修复轮立项（`DESIGN_READY_NOT_RUN` · `Round 2 / 2`）
+
+- **S35 v1 复核结论（保留为不可变负门记录）**：核实 S35 v1（`2.002h / 5.967 GPUh / 0.410 GiB`，`EXPERIMENT_AUDIT = PASS`，`val25/test35` 零触碰）已确立一项核心正发现——**仅 `12,292` 参数的 `M3 AmodalRefinerMLP` 在互斥 `motion_train32` 拟合后将 `motion_dev8 DetA` 从 `70.418` 暴拉至 `79.084`（`+8.666 DetA / +8.512 MOTA / +4.844 HOTA`，完胜零参数 `S3_RULE_CTRL +7.045 DetA / +4.158 HOTA`，`8/8` 段胜，`dancetrack0024` 达 `89.16 HOTA / 97.70 MOTA`）**。
+- **源码逐行取证锁定 4 项精确根因（`scripts/s35_engine.py`）**：
+  1. `L1308 + L969`：检测漏检 `> 2` 帧即打入 `LOST` 且停止 `SAM 2.1` 传播，导致 3 帧遮挡即永久断轨（贡献 `73.9%` `after-gap IDSW`）；
+  2. `L623 + L518`：`S1` 将远古高分槽伪装成 `t-2..t-6` 喂入空间记忆注意力破坏 2D 连续性，且 `cond_anchor` `t_pos` 无界除 `15`、`tau_det=0.65 / tau_reid=0.78` 过严（且 `cal5` 与 `dev8` 重叠 `dt0044`）；
+  3. `L770 + L660`：`M2` 硬编码 `f_ij=1.0` 对角偏置且排除岛内 `LOST` 与新生号，导致 `0/761` 置换；
+  4. 缺少严格在线 `S1_M3_ONLINE` 臂导致无法在同 M3 下对称剥离 M2 净效。
+- **冻结 S35-rev2 夜间全自动闭环（`Round 2 of 2` 终局轮，`DESIGN_READY_NOT_RUN`）**：
+  - [S35-rev2 任务书](a2a/S35_REV2_CA_BISAM_PERSISTENT_SAM21_TASK.md) · [S35-rev2 冻结协议](../manifests/protocols/s35_rev2_ca_bisam_persistent_sam21_20261212.yaml) · [LATEST](a2a/LATEST.md)。
+  - 在 `scripts/s35r2_*.py` 落地上述 4 项修复（不覆写 S35 v1），采用零重叠 `cal6_motion_train32_step6` 标定与 6 臂对称矩阵（`S0 / S1 / S1_M3_ONLINE / S2 / S3_RULE_CTRL / S3_CA_BI_AMODAL`），预算硬顶 `<= 10.0h / 48.0 GPUh / 25.0 GiB`（物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID，100% 开放许可），按 `A0 (含 t_pos 单测) → A1 (dt0020 >= 56.0 & M2非零干预) → B (dev8 >= 66.0) → C (盲测 val25 25 段 6 臂 + 因果截断校验) → D (过门条件打包 test35 ZIP，绝不自动上传) → E (双审计后停机)` 夜间自动推进。未执行 `git commit/push`。
