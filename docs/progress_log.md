@@ -2021,3 +2021,18 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - **插件消融对比（`val25`）**：上游简单对照 `B1_FDTA_HUNGARIAN_CTRL` 达 **`64.918709 HOTA / 56.315762 AssA / 2531 IDSW @ 10.510 FPS`**（`+0.280690 HOTA, -163 IDSW` vs `B0`）；事后硬遮蔽与余弦重连 `B2_FDTA_VG_HYGIENE = 63.094282 HOTA / 3244 IDSW @ 10.406 FPS`（`-1.543737` vs `B0`）；`B3_FDTA_VG_FSCA_SAM2L = 63.012350 HOTA @ 6.818 FPS / 4.430 GiB`（`val25 SAM2 48.518%`, `288` 次纠偏）。两项主门均失败（`NO_PROMOTION`），`B3_CTRL` 与 `test35` `NOT_TRIGGERED`。
 - **独立核验与两路审阅**：`report_verification.json = PASS`（`1,872/1,872` 单元格与原始 `pedestrian_detailed.csv` 一致，最大误差 `2.97e-06`，`175` 份独立条件回执 `gt_read=false`，`independent_reproduction=false`）；[`EXPERIMENT_AUDIT.md`](../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/EXPERIMENT_AUDIT.md) = **`WARN`**；[`CLAIMS_FROM_RESULTS.md`](../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION`**。
 - **精确下一步**：**关闭 `S33` 事后 `VG-FSCA / VG-HYGIENE` 外挂路线（`CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`）**，严禁对 `val25` 进行事后调参或重启同类微调；仅待用户审阅并在需要时显式发起 `git commit/push`。原始运行目录 `/media/imc/data/mot-data/runs/s33_vg_fsca_fast_slow_and_fdta_sota_20261211`。
+
+
+<!-- THESIS_PAPER_CONVERGENCE_PACK -->
+## 2026-12-12 · S33 研究端复核与硕士/小论文核心成果收敛归档（`docs/thesis_paper_pack/`）
+
+- **S33 复核与止损收口**：确认 S33（`6.815h / 8.481 GPUh / 7.257 GiB`，`61/61` 启动排除物理 GPU `0/5`，`1,872/1,872` 单元零误差，`EXPERIMENT_AUDIT = WARN`）完成 Part A 与 Part B1 全量评测：① `FDTA` 官方 `DanceTrack.pth` 通过零泄漏切分审计（`val25 64.638 HOTA @ 10.43 FPS`，`CLEAN_TRAIN_ONLY`），与我方 `356K B2_PAFPN_RT (s73, 60.246 @ 19.12 FPS)` 形成极具说服力的同机跨范式效率对比（快 `1.83×`、`DetA +5.05`、`IDSW -585`）；② 两条事后免训练外挂均未过门（Part A `-0.100`，Part B1 `B2 -1.544 / B3 -1.626`，而内置 `B1 Hungarian` 零成本 `+0.281 / -163 IDSW`），揭示域内得分边际触发器跨分布 `2–4×` 漂移与 E2E 解码器硬掩码失配。按反陷入原则正式关闭 S33 事后外挂支线（`CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`）。
+- **论文收敛包落盘（[`docs/thesis_paper_pack/`](thesis_paper_pack/README.md)）**：单开独立目录系统汇总全部论文写作资产：
+  - [README.md](thesis_paper_pack/README.md)：硕士 5 章蓝图、小论文定位与学术诚信边界；
+  - [01_method_and_architecture.md](thesis_paper_pack/01_method_and_architecture.md)：逐行核对自 `scripts/s26_trackers.py` 的 `B2_PAFPN_RT` 精确结构、`+129` 参数对照证明与数学公式；
+  - [02_master_metrics_and_tables.md](thesis_paper_pack/02_master_metrics_and_tables.md) & [tables_master.csv](thesis_paper_pack/tables_master.csv)：7 张可发表级主表/盲测表/消融表/7 范式表/分层表/机理表与机读全精度 CSV；
+  - [03_figures_and_story_guide.md](thesis_paper_pack/03_figures_and_story_guide.md)：8 张核心插图蓝图（5 张本地可画 + 3 张需服务器定性渲染）；
+  - [04_missing_gaps_and_server_supplement_list.md](thesis_paper_pack/04_missing_gaps_and_server_supplement_list.md)：P0/P1 仓库缺口补充清单；
+  - [05_server_backup_specification.md](thesis_paper_pack/05_server_backup_specification.md)：S26–S34 核心资产二次冷备分包规范（必存核心包 + 可选大权重包 + 排除项 + 校验与 `rsync` 下载指引）。
+- **立项 S34（`DESIGN_READY_NOT_RUN`，[S34 任务书](a2a/S34_THESIS_PAPER_SUPPLEMENT_AND_BACKUP_TASK.md) · [S34 冻结协议](../manifests/protocols/s34_thesis_paper_supplement_and_backup_20261212.yaml) · [LATEST](a2a/LATEST.md)）**：应用户要求同步冻结轻量补齐与二次备份任务（预计 `< 1.5h`，预算硬顶 `3.0h / 12.0 GPUh / 10.0 GiB`，物理 GPU `0/5` 禁用）：Part 1 补齐 `PAFPN_RT (train40, val25, s73)` `2×2` & $K \in \{1, 3, 5\}$ 消融、统一 `seed 13` `STRICT_HIGH_EMIT` 标定、`FLOPs/MACs` + `MOT17/SportsMOT` GPU 1 FPS/VRAM 及 6 张 300-DPI 论文高清图；Part 2 打包校验两份冷备压缩包。
+- **限制与下一步**：本轮为纯研究端文档冻结（`DESIGN_READY_NOT_RUN`），未执行新 GPU 实验、未执行 `git commit/push`。待用户确认后提交推送，交由服务器执行 S34 并完成二次备份，随后再启动下一阶段跳出框架的 SOTA 探索。

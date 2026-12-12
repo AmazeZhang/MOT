@@ -1,7 +1,21 @@
 # Latest Experiment Handoff
 
+<!-- S34_DESIGN_HANDOFF -->
+## 当前任务 · S34（`DESIGN_READY_NOT_RUN` · 论文写作收官证据补齐 + S26–S34 核心资产二次备份压缩）
+
+- **状态声明**：研究端已于 2026-12-12 完成 S33 复核（正式关闭事后 `VG-FSCA / VG-HYGIENE` 外挂支线）、收敛全部论文成果至 [`docs/thesis_paper_pack/`](../thesis_paper_pack/README.md)，并应用户要求冻结轻量级 **S34** 补充与备份协议（**尚未执行、尚未产生任何新指标或备份压缩包**）。
+- **核心任务（零检测重训、零主环境改动、预计 `< 1.5h`）**：
+  - **Part 1（论文证据补齐）**：① 在最终 `356K PAFPN_RT (train40, val25, seed 73)` 上补齐 `2×2` 正交消融（`MASK_ONLY_K3 / QMEM_ONLY_K0`）与邻居数敏感性（`K=1, 5`）；② 零重训统一 S27 DanceTrack `seed 13` 的 `STRICT_HIGH_EMIT` 标定口径；③ 补齐精确 `FLOPs / MACs` 及 `MOT17 / SportsMOT` GPU 1 `batch=1` FPS/VRAM；④ 导出 6 张 300-DPI 定性/定量高清图至 `docs/thesis_paper_pack/figures/`（总计 `<= 8 MB`）。
+  - **Part 2（S26–S34 核心资产二次冷备打包）**：按 [05_server_backup_specification.md](../thesis_paper_pack/05_server_backup_specification.md) 在 `/media/imc/data/mot-data/backups/thesis_convergence_20261212/` 生成并校验 `mot_thesis_s26_s33_core_must_keep_20261212.tar.gz`（必存核心包 ~1.2–2.0 GB）与 `mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz`（可选上游大权重包 ~2.6 GB），附 `SHA256SUMS.txt` 与 `backup_verification.json`。
+  - **安全与预算**：永久排除物理 GPU `0/5`（仅允许 `{1,2,3,4,6,7}` UUID）；预算硬顶 `<= 3.0h / 12.0 GPUh / 10.0 GiB`；不自动 `commit/push` 或上传 CodaBench。
+- **精确下一步**：待用户确认提交并推送 `docs/thesis_paper_pack/` 与 S34 任务书/协议后，交由服务器端按 `Stage A → E` 执行。
+
+[S34 任务书](S34_THESIS_PAPER_SUPPLEMENT_AND_BACKUP_TASK.md) · [S34 冻结协议](../../manifests/protocols/s34_thesis_paper_supplement_and_backup_20261212.yaml) · [备份规范](../thesis_paper_pack/05_server_backup_specification.md) · [论文收敛包](../thesis_paper_pack/README.md)
+
+---
+
 <!-- S33_RUNTIME_HANDOFF -->
-## 当前任务 · S33 已完成并归档（`COMPLETED_NEGATIVE_PRIMARY_GATES_NOT_MET / NO_PROMOTION` · 审计 `WARN` · 决定 `CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`）
+## 前序阶段 · S33 已完成并归档（`COMPLETED_NEGATIVE_PRIMARY_GATES_NOT_MET / NO_PROMOTION` · 审计 `WARN` · 决定 `CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`）
 
 - **状态声明**：服务器端已按冻结协议 `s33_vg_fsca_fast_slow_and_fdta_sota_20261211` 在 `tmux` 会话 `s33` 全流程执行完毕（`Stage A0 → A1 → B → C → D(NOT_TRIGGERED) → E`），完成确定性原始 CSV 核验与两路独立只读审阅。**总耗 `6.815h` 墙钟 / `8.481 GPUh`（`61/61` 次受保护启动严格使用物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5` 零触碰）/ `7.257 GiB` 额外磁盘**；原 `mot-det`（`310` 包）与历史 S26–S32 工件零修改；未执行自动 `git commit/push` 或 CodaBench 上传。
 - **Part A · 独立快慢 Pareto（DanceTrack `val25` `25,508` 帧 · 冻结 S27 `B2_PAFPN_RT seed73`）**：
