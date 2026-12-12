@@ -1,0 +1,134 @@
+{
+  "schema_version": "mot-report-v1",
+  "scope": "stage_a1_dancetrack0020",
+  "parity_unit_test": {
+    "at": "2026-12-12T19:59:57.007709+08:00",
+    "physical_gpu": 1,
+    "suites": {
+      "S0_fifo": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 9.08970832824707e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      },
+      "M1_chronological": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 7.152557373046875e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "statistics": [
+    {
+      "name": "stage_a0_tpos_parity_max_mask_diff",
+      "definition": "Max abs pred_masks diff between _batched_propagate_tracks and sam.track_step over 297 object-steps (t=2..100)",
+      "value": 0.0,
+      "unit": "abs_diff",
+      "numerator": null,
+      "denominator": 297,
+      "scope": "stage_a0_parity",
+      "gt_role": "none",
+      "source": "stage_a0_parity_json"
+    },
+    {
+      "name": "s1_memory_quarantine_rate",
+      "definition": "quarantined_writes / (quarantined_writes + clean_writes) for S1_CA_MEM_ONLINE on dancetrack0020",
+      "value": 0.160426,
+      "unit": "ratio",
+      "numerator": 3089,
+      "denominator": 19255,
+      "scope": "stage_a1_dancetrack0020",
+      "gt_role": "none",
+      "source": "stage_a1_json"
+    },
+    {
+      "name": "s2_m2_intervention_count",
+      "definition": "islands_swapped + islands_stitched for S2_CA_BI_ISLAND on dancetrack0020",
+      "value": 3,
+      "unit": "count",
+      "numerator": 3,
+      "denominator": 89,
+      "scope": "stage_a1_dancetrack0020",
+      "gt_role": "none",
+      "source": "stage_a1_json"
+    }
+  ],
+  "arms": {
+    "S0_SAM2_NATIVE_BASE": {
+      "fps": 2.758,
+      "peak_vram_gib": 4.107,
+      "projected_6gpu_val25_hours": 0.4282,
+      "telemetry": {
+        "quarantined_writes": 0,
+        "clean_writes": 0,
+        "coi_suppressions": 0,
+        "persistent_sam2_recoveries": 76,
+        "lost_reid_recoveries": 0,
+        "births": 83,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 194,
+        "high_overlap": 142,
+        "after_gap": 169
+      }
+    },
+    "S1_CA_MEM_ONLINE": {
+      "fps": 2.584,
+      "peak_vram_gib": 4.401,
+      "projected_6gpu_val25_hours": 0.4571,
+      "telemetry": {
+        "quarantined_writes": 3089,
+        "clean_writes": 16166,
+        "coi_suppressions": 113,
+        "persistent_sam2_recoveries": 131,
+        "lost_reid_recoveries": 134,
+        "births": 80,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 357,
+        "high_overlap": 280,
+        "after_gap": 239
+      }
+    },
+    "S2_CA_BI_ISLAND": {
+      "fps": 1.73,
+      "peak_vram_gib": 8.267,
+      "projected_6gpu_val25_hours": 0.6825,
+      "telemetry": {
+        "quarantined_writes": 3163,
+        "clean_writes": 15971,
+        "coi_suppressions": 127,
+        "persistent_sam2_recoveries": 135,
+        "lost_reid_recoveries": 113,
+        "births": 78,
+        "islands_opened": 129,
+        "islands_evaluated": 89,
+        "islands_swapped": 1,
+        "islands_stitched": 2,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 317,
+        "high_overlap": 248,
+        "after_gap": 215
+      }
+    }
+  }
+}

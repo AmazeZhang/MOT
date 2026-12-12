@@ -1,0 +1,71 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-12T20:53:49.778043+08:00",
+  "reviewer_or_process": "scripts/s35r2_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "scripts/s35r2_report.py",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "all report tables"
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "command": "Stage A1 3/3 completed; Stage B/C marked SKIPPED",
+      "evidence": [
+        "aggregate_metrics.csv"
+      ],
+      "scope": "Stage A0-A1 completed, B-D skipped"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "stage_a1.json"
+      ],
+      "scope": "stage_a1_dancetrack0020"
+    },
+    {
+      "name": "t_pos_numerical_parity",
+      "status": "PASS",
+      "command": "max_mask_diff=0.000e+00",
+      "evidence": [
+        "stage_a0_parity.json"
+      ],
+      "scope": "t=1..100"
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, S35 v1 & mot-det untouched, non_finite_events=0, gt_read=False",
+      "evidence": [
+        "hardware_preflight.json",
+        "runtime_lock.json"
+      ],
+      "scope": "Stage A0-A1"
+    },
+    {
+      "name": "artifact_hashes_and_safe_export",
+      "status": "PASS",
+      "command": "sha256 verified in artifacts.json",
+      "evidence": [
+        "artifacts.json"
+      ],
+      "scope": "report bundle"
+    }
+  ],
+  "cited_prior_checks": [
+    "S35 v1 report & audits verified intact"
+  ],
+  "not_accessible_here": [],
+  "limitations": [
+    "Stage B-D skipped after Stage A1 gate failed cleanly."
+  ]
+}

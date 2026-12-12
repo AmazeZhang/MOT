@@ -1,0 +1,72 @@
+{
+  "protocol_id": "s35_rev2_ca_bisam_persistent_sam21_20261212",
+  "at": "2026-12-12T20:01:01.796082+08:00",
+  "code_commit": "3b072af51f938007eea15a5c2080a1b31a6d98f5",
+  "protocol_sha256": "54692a5b1e1ea28e6bc508f953a3ab324298db6dec6976b7ea1d9a0b99730e71",
+  "precision": "bfloat16",
+  "sam2_checkpoint": {
+    "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "license": "Apache-2.0"
+  },
+  "dinov2": {
+    "choice": "dinov2_vitb14_reg",
+    "path": "/media/imc/data/mot-data/weights/dinov2/dinov2_vitb14_reg4_pretrain.pth",
+    "bytes": 346393545,
+    "sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+    "license": "Apache-2.0"
+  },
+  "base_mot_env": {
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam_env": {
+    "python": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "package_count": 38
+  },
+  "scorer_env": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+  "gpu_allowlist": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "gpu_forbidden": [
+    0,
+    5
+  ],
+  "cal6_zero_overlap": [
+    "dancetrack0001",
+    "dancetrack0023",
+    "dancetrack0049",
+    "dancetrack0066",
+    "dancetrack0080",
+    "dancetrack0098"
+  ],
+  "s35_v1_intact_verified": true,
+  "parity_unit_test": {
+    "at": "2026-12-12T19:59:57.007709+08:00",
+    "physical_gpu": 1,
+    "suites": {
+      "S0_fifo": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 9.08970832824707e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      },
+      "M1_chronological": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 7.152557373046875e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      }
+    },
+    "passed": true
+  }
+}

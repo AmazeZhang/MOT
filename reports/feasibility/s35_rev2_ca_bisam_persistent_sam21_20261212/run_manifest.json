@@ -1,0 +1,418 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s35_rev2_ca_bisam_persistent_sam21_20261212",
+  "status": "STOPPED_AT_STAGE_A1_GATE",
+  "stage": "E_report_audit_and_clean_stop",
+  "created_at": "2026-12-12T20:53:49.777171+08:00",
+  "decision": "NEGATIVE_STAGE_A1_MODAL_HOTA_GATE_STOPPED_BEFORE_STAGE_B_AND_VAL25",
+  "decision_reason": "Stage A0 (including t=1..100 t_pos numerical parity test: 0.0 pred_masks diff across 297 steps) PASSED. Stage A1 persistent propagation & generalized M2 improved dt0020 (S0 48.59->52.03 HOTA; S1 51.72->53.459 HOTA, AssA 44.70->47.318; S2 committed 1 swaps + 2 stitches; VRAM=8.27<=18.0 GiB; proj val25=0.683<=1.5h), but best(S0, S1)=53.459 < 56.0 min_hota_s0_or_s1 because modal-only SAM2 boxes without M3 hit a DetA~61.1-61.6 ceiling on 36-dancer dt0020. Per protocol on_fail=STOP_AND_REPORT_DIAGNOSTIC, execution stopped cleanly before Stage B/val25/test35.",
+  "protocol": {
+    "path": "manifests/protocols/s35_rev2_ca_bisam_persistent_sam21_20261212.yaml",
+    "sha256": "54692a5b1e1ea28e6bc508f953a3ab324298db6dec6976b7ea1d9a0b99730e71",
+    "frozen_at": "2026-12-12T20:01:01.796082+08:00",
+    "known_results_at_freeze": [
+      "S35 v1 Stage A1 dt0020: S0=48.589, S1=51.717",
+      "S35 v1 Stage B dev8: S0=49.841, S1=52.222, S2=52.222, S3_RULE=52.908, S3_AMODAL=57.066 (dt0020 S3_AMODAL=60.54 / DetA 70.96)"
+    ],
+    "deviations": []
+  },
+  "code": {
+    "commit": "3b072af51f938007eea15a5c2080a1b31a6d98f5",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "dirty_patch_artifact_id": null,
+    "untracked_source_artifact_ids": [
+      "scripts/s35r2_amodal.py",
+      "scripts/s35r2_common.py",
+      "scripts/s35r2_engine.py",
+      "scripts/s35r2_parity_test.py",
+      "scripts/s35r2_preflight.py",
+      "scripts/s35r2_report.py",
+      "scripts/s35r2_score.py",
+      "scripts/s35r2_stage_a1.py",
+      "scripts/s35r2_stage_b.py",
+      "scripts/s35r2_stage_c_d.py",
+      "scripts/s35r2_worker.py"
+    ],
+    "third_party_locks": [
+      "SAM-2 1.0",
+      "dinov2_vitb14_reg (Apache-2.0)"
+    ],
+    "evaluator": "CPU TrackEval via scripts/s35r2_score.py (envs/s01-motip)",
+    "exporter": "scripts/s35r2_report.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "dataset_revision": "/media/imc/data/mot-data/datasets/dancetrack",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "detection_index_artifact_id": "runtime_lock",
+    "feature_index_artifact_id": "runtime_lock",
+    "weights": [
+      {
+        "name": "sam2.1_hiera_large.pt",
+        "source_url": "Apache-2.0 local weight",
+        "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+        "training_data": "SA-V + SA-1B",
+        "overlap_audit": "Zero DanceTrack overlap",
+        "artifact_id": "runtime_lock"
+      },
+      {
+        "name": "dinov2_vitb14_reg4_pretrain.pth",
+        "source_url": "Apache-2.0 facebookresearch/dinov2",
+        "sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+        "training_data": "LVD-142M",
+        "overlap_audit": "Zero DanceTrack overlap",
+        "artifact_id": "runtime_lock"
+      }
+    ],
+    "preprocessing_artifact_id": "runtime_lock",
+    "gt_usage": "Zero GT read at inference (gt_read=False). val25 and test35 completely untouched."
+  },
+  "scopes": [
+    {
+      "scope_id": "stage_a1_dancetrack0020",
+      "dataset_split": "train",
+      "sequences": [
+        "dancetrack0020"
+      ],
+      "frame_ranges": "1-583",
+      "purpose": "persistence, VRAM, FPS, & M2 intervention smoke",
+      "previous_use": "train40 member",
+      "weight_overlap_status": "S26 detector trained on train40",
+      "evaluator_config_artifact_id": "stage_a1_json"
+    },
+    {
+      "scope_id": "motion_dev8",
+      "dataset_split": "train",
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frame_ranges": "SKIPPED",
+      "purpose": "skipped after Stage A1 stop",
+      "previous_use": "N/A",
+      "weight_overlap_status": "N/A",
+      "evaluator_config_artifact_id": "stage_a1_json"
+    },
+    {
+      "scope_id": "val25_blind",
+      "dataset_split": "val",
+      "sequences": [
+        "dancetrack0004",
+        "dancetrack0005",
+        "dancetrack0007",
+        "dancetrack0010",
+        "dancetrack0014",
+        "dancetrack0018",
+        "dancetrack0019",
+        "dancetrack0025",
+        "dancetrack0026",
+        "dancetrack0030",
+        "dancetrack0034",
+        "dancetrack0035",
+        "dancetrack0041",
+        "dancetrack0043",
+        "dancetrack0047",
+        "dancetrack0058",
+        "dancetrack0063",
+        "dancetrack0065",
+        "dancetrack0073",
+        "dancetrack0077",
+        "dancetrack0079",
+        "dancetrack0081",
+        "dancetrack0090",
+        "dancetrack0094",
+        "dancetrack0097"
+      ],
+      "frame_ranges": "SKIPPED",
+      "purpose": "untouched blind validation",
+      "previous_use": "untouched",
+      "weight_overlap_status": "unseen val25",
+      "evaluator_config_artifact_id": "stage_a1_json"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "S0_SAM2_NATIVE_BASE",
+      "description": "S0_SAM2_NATIVE_BASE",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S0_SAM2_NATIVE_BASE",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    },
+    {
+      "condition": "S1_CA_MEM_ONLINE",
+      "description": "S1_CA_MEM_ONLINE",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S1_CA_MEM_ONLINE",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    },
+    {
+      "condition": "S1_M3_ONLINE",
+      "description": "S1_M3_ONLINE",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S1_M3_ONLINE",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    },
+    {
+      "condition": "S2_CA_BI_ISLAND",
+      "description": "S2_CA_BI_ISLAND",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S2_CA_BI_ISLAND",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    },
+    {
+      "condition": "S3_RULE_CTRL",
+      "description": "S3_RULE_CTRL",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S3_RULE_CTRL",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    },
+    {
+      "condition": "S3_CA_BI_AMODAL",
+      "description": "S3_CA_BI_AMODAL",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_SAM2_NATIVE_BASE",
+      "changed_factors": "S3_CA_BI_AMODAL",
+      "fixed_factors": "S26 YOLOX-X caches, sam2.1_hiera_large"
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s35_rev2_ca_bisam_persistent_sam21_20261212_a1",
+      "condition": "S0, S1, S2",
+      "seed": 73,
+      "scope_id": "stage_a1_dancetrack0020",
+      "expected_sequences": 1
+    },
+    {
+      "run_id": "s35_rev2_ca_bisam_persistent_sam21_20261212_dev8",
+      "condition": "6 arms (SKIPPED)",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s35_rev2_ca_bisam_persistent_sam21_20261212_val25",
+      "condition": "6 arms (SKIPPED)",
+      "seed": 73,
+      "scope_id": "val25_blind",
+      "expected_sequences": 25
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "a0_parity_g1_r1",
+      "attempt_id": "a0_parity_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T19:59:55.308858+08:00",
+      "ended_at": "2026-12-12T20:01:01.790684+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 66.48180937767029,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s0_sam2_native_base_r1",
+      "attempt_id": "a1_s0_sam2_native_base_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:01:10.415876+08:00",
+      "ended_at": "2026-12-12T20:04:47.550585+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 217.1346926689148,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s0_sam2_native_base_r2",
+      "attempt_id": "a1_s0_sam2_native_base_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:16:17.099210+08:00",
+      "ended_at": "2026-12-12T20:19:57.379355+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 220.2801284790039,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s0_sam2_native_base_r3",
+      "attempt_id": "a1_s0_sam2_native_base_r3",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:30:54.328210+08:00",
+      "ended_at": "2026-12-12T20:34:34.672545+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 220.34431910514832,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s1_ca_mem_online_r1",
+      "attempt_id": "a1_s1_ca_mem_online_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:04:47.731628+08:00",
+      "ended_at": "2026-12-12T20:09:01.088549+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 253.3569040298462,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s1_ca_mem_online_r2",
+      "attempt_id": "a1_s1_ca_mem_online_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:19:57.562982+08:00",
+      "ended_at": "2026-12-12T20:23:58.928396+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 241.36539673805237,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s1_ca_mem_online_r3",
+      "attempt_id": "a1_s1_ca_mem_online_r3",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:34:34.883823+08:00",
+      "ended_at": "2026-12-12T20:38:30.356543+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 235.47270321846008,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s2_ca_bi_island_r1",
+      "attempt_id": "a1_s2_ca_bi_island_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:09:01.295009+08:00",
+      "ended_at": "2026-12-12T20:15:03.216898+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 361.92187213897705,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s2_ca_bi_island_r2",
+      "attempt_id": "a1_s2_ca_bi_island_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:23:59.138446+08:00",
+      "ended_at": "2026-12-12T20:29:46.010788+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 346.87232518196106,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s2_ca_bi_island_r3",
+      "attempt_id": "a1_s2_ca_bi_island_r3",
+      "status": "FAILED",
+      "started_at": "2026-12-12T20:38:30.568547+08:00",
+      "ended_at": "2026-12-12T20:43:59.357307+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 328.78870916366577,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s35r2_worker.py', '--physical-gpu', '1', '--split', 'train', '--arm', 'S2_CA_BI_ISLAND', '--seqs', 'dancetrack0020', '--out-dir', '/media/imc/data/mot-data/runs/s35_rev2_ca_bisam_persistent_sam21_20261212/stage_a1']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_s2_ca_bi_island_r4",
+      "attempt_id": "a1_s2_ca_bi_island_r4",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T20:45:02.182597+08:00",
+      "ended_at": "2026-12-12T20:50:49.271534+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 347.0889194011688,
+      "exit_code": 0,
+      "failure_reason": null
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "run_id": "s35_rev2_ca_bisam_persistent_sam21_20261212_a1",
+      "eval_id": "stage_a1_score",
+      "scope_id": "stage_a1_dancetrack0020",
+      "status": "COMPLETED",
+      "output_artifact_id": "stage_a1_json"
+    }
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": 0.01,
+    "precision_limitations": "inference in bfloat16 autocast"
+  },
+  "training": null,
+  "environment_artifact_id": "environment_summary",
+  "resources": [
+    {
+      "run_id": "s35_rev2_ca_bisam_persistent_sam21_20261212",
+      "machine_alias": "local_rtx4090d_host",
+      "gpu_model": "NVIDIA GeForce RTX 4090 D",
+      "physical_gpu_ids": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e (0 and 5 permanently excluded)",
+      "logical_to_physical": {
+        "cuda:0": 1
+      },
+      "wall_seconds": 3079.31,
+      "cpu_core_hours": null,
+      "gpu_device_hours": 0.789,
+      "peak_vram_mib": 8465.2,
+      "measurement_method": "s26_guard timestamps & torch.cuda.max_memory_allocated",
+      "phase": "Stage A0 through Stage A1 gate stop"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "training & learning_curves.csv data rows",
+      "reason": "Stage B (M3 training on motion_train32) skipped after Stage A1 gate stop (on_fail=STOP_AND_REPORT_DIAGNOSTIC)."
+    },
+    {
+      "file_or_field": "Stage B cal6/dev8, Stage C val25, Stage D test35",
+      "reason": "Skipped per protocol Stage A1 stop rule (53.459 < 56.0 modal HOTA on dt0020)."
+    },
+    {
+      "file_or_field": "cpu_core_hours",
+      "reason": "Not separately metered by cgroups."
+    }
+  ],
+  "limitations": [
+    "Stage A1 gate required max(S0, S1) >= 56.0 HOTA on dancetrack0020, which uses tight modal SAM 2.1 boxes (DetA ~ 61.1-61.6 without M3), whereas M3 raised dt0020 DetA by +10.35 in S35 v1.",
+    "S1 and S2 still use uncalibrated Stage-A1 default thresholds (tau_det=0.50, tau_reid=0.68) since Stage B cal6 calibration did not execute."
+  ],
+  "next_action": "Research side decides whether to lift Stage A1's modal-only 56.0 HOTA gate (e.g., to >= 53.0 or include S1_M3_ONLINE using S35 v1 m3_train32.pt) or cleanly conclude the Round 2/2 SAM 2.1 + YOLOX-X route per round_boundary."
+}

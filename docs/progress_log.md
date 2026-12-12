@@ -2087,3 +2087,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **冻结 S35-rev2 夜间全自动闭环（`Round 2 of 2` 终局轮，`DESIGN_READY_NOT_RUN`）**：
   - [S35-rev2 任务书](a2a/S35_REV2_CA_BISAM_PERSISTENT_SAM21_TASK.md) · [S35-rev2 冻结协议](../manifests/protocols/s35_rev2_ca_bisam_persistent_sam21_20261212.yaml) · [LATEST](a2a/LATEST.md)。
   - 在 `scripts/s35r2_*.py` 落地上述 4 项修复（不覆写 S35 v1），采用零重叠 `cal6_motion_train32_step6` 标定与 6 臂对称矩阵（`S0 / S1 / S1_M3_ONLINE / S2 / S3_RULE_CTRL / S3_CA_BI_AMODAL`），预算硬顶 `<= 10.0h / 48.0 GPUh / 25.0 GiB`（物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID，100% 开放许可），按 `A0 (含 t_pos 单测) → A1 (dt0020 >= 56.0 & M2非零干预) → B (dev8 >= 66.0) → C (盲测 val25 25 段 6 臂 + 因果截断校验) → D (过门条件打包 test35 ZIP，绝不自动上传) → E (双审计后停机)` 夜间自动推进。未执行 `git commit/push`。
+
+
+<!-- S35_REV2_RUNTIME_HANDOFF -->
+## 2026-12-12 · S35-rev2 Stage A0 `t_pos` 等价单测与 Stage A1 止损收口（`STOPPED_AT_STAGE_A1_GATE`）
+
+- **执行与合规**：严格新建 `scripts/s35r2_*.py`（`HEAD = 3b072af`），零覆写 S35 v1 与 S21–S34，零改动 `mot-det` 310 包；`11/11` 次受保护执行全部使用物理 GPU `1` 允许 UUID（物理 GPU `0/5` 排除）；总耗 **`0.855h`**（`<= 10.0h`）、**`0.789 GPUh`**（`<= 48.0 GPUh`）、新增非符号链接磁盘 **`0.005 GiB`**（`<= 25.0 GiB`）。
+- **Stage A0 验收（`PASS`）**：GPU 1 上 `_batched_propagate_tracks` vs `sam.track_step` 在 `t=2..100`（`297` 对象步，含 `t=40..50` 遮挡缺口）实现 `pred_masks` 与 `obj_ptr` **`0.0`** 最大绝对误差（logit 误差 `<= 9.09e-7`）。
+- **Stage A1 `dancetrack0020`（`2` 次工程修复收口 → `FAIL / STOP`）**：
+  - `S0_SAM2_NATIVE_BASE`：`52.025 HOTA / 61.645 DetA / 44.403 AssA / 58.648 IDF1 / 66.962 MOTA / 194 IDSW` @ `2.76 FPS / 4.107 GiB`（相对 S35 v1 A1 `+3.436 HOTA / +4.925 AssA`, `76` 次持久重锁）；
+  - `S1_CA_MEM_ONLINE`：`53.459 HOTA / 61.062 DetA / 47.318 AssA / 62.012 IDF1 / 65.049 MOTA / 357 IDSW` @ `2.58 FPS / 4.401 GiB`（相对 v1 `+1.742 HOTA / +2.621 AssA`, IDSW `910->357`）；
+  - `S2_CA_BI_ISLAND`：`53.334 HOTA / 60.837 DetA / 47.280 AssA / 61.731 IDF1 / 317 IDSW` @ `1.73 FPS / 8.267 GiB`（评估 `89` 岛提交 `1 swap + 2 stitch = 3`，降 IDSW `357->317`）。
+  - 因 `max(S0, S1) = 53.459 < 56.0`（无 M3 模态框 `DetA ~ 60.8–61.6` 物理上限所致），严守 `on_fail: STOP_AND_REPORT_DIAGNOSTIC` 在 Stage B/C/D 前停机。
+- **报告与审阅**：已导出 [`reports/feasibility/s35_rev2_ca_bisam_persistent_sam21_20261212/`](../reports/feasibility/s35_rev2_ca_bisam_persistent_sam21_20261212/README.md)，通过双独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`），未自动 `commit/push`。交由研究端按 `ROUND_2_OF_2` 纪律决定收口切换路线或显式修订接入 `S1_M3_ONLINE`。

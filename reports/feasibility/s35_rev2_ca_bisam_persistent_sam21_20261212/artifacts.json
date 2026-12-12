@@ -1,0 +1,149 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "artifact_id": "CLAIMS_FROM_RESULTS",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 6390,
+      "sha256": "8057c1d2c43625bb468e48d70ba70851e19dabacaee2ff575395d9ac51f89c47",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "EXPERIMENT_AUDIT",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 5177,
+      "sha256": "f4190887a4212c3e65d4815f39d38659923e62c6427053b5ec6617778fd3ac68",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 4949,
+      "sha256": "140bcdc10a1f530bef1e68c60d9353b2a224ef7235d6890e38d5a430675b71ca",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 4659,
+      "sha256": "19f3c4d3be7a6e796b7762db44025dc0e6f09fe689fd67ca11c2b903293fb600",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 4750,
+      "sha256": "8c02d379facbbb1b06c68aa59be1a59a4a54f5b04d44240894713830e47769b1",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1859,
+      "sha256": "a09f3e164c2cc790fe8292ea1b63d608e40d043189a4e838ea013c84f9391cdd",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 3772,
+      "sha256": "6480c4c12891cf6fe0521270d36f02a15cd24f4fafa4700be1c8710417118e27",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "dirty_source_record",
+      "location": "git",
+      "path": "dirty_source_record.json",
+      "bytes": 1734,
+      "sha256": "c47aa0dad7a08777d3d7650cbf63521781994f11a5d10a0468b91acc32bdac7a",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "environment_summary",
+      "location": "git",
+      "path": "environment_summary.json",
+      "bytes": 769,
+      "sha256": "b50c54658cbc026ed53ad045aca845c91010f94f2abee2e4d009126d6908bda0",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "bytes": 106,
+      "sha256": "ccad7b3137997d5114a3ad9fb568ece9a59377a90612d0ad71d585be038e90a6",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 977,
+      "sha256": "1a4ec9fc0aa35222eb001ee882e7ad1f805d3a325fa3019e9449e568ad871702",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 14693,
+      "sha256": "84ad887ce199de5999ccfaa6c1170c4b6a5db761ba032531d99b98a0c5322158",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "runtime_lock",
+      "location": "git",
+      "path": "runtime_lock.json",
+      "bytes": 1997,
+      "sha256": "2161f022fed8750aff3b1916314114e698d301367886734eeb348aab69941491",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "stage_a0_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s35_rev2_ca_bisam_persistent_sam21_20261212/stage_a0.json",
+      "bytes": 204,
+      "sha256": "41cbe69085502d8291ab2f309f23084d0178f7a3f798794a6e3f555b6c86a9f1",
+      "role": "stage_gate_record"
+    },
+    {
+      "artifact_id": "stage_a0_parity_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s35_rev2_ca_bisam_persistent_sam21_20261212/stage_a0_parity.json",
+      "bytes": 520,
+      "sha256": "533da7e2c28e43b0a3672030f6b710d499bd75d63be4f2181aebdb140fdfefb2",
+      "role": "parity_unit_test"
+    },
+    {
+      "artifact_id": "stage_a1_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s35_rev2_ca_bisam_persistent_sam21_20261212/stage_a1.json",
+      "bytes": 3449,
+      "sha256": "6f86fb4d5ecb572078b7a2d61f96aebc3b4574b2e2ab99ec0d3e98ad405bb0b0",
+      "role": "stage_gate_record"
+    },
+    {
+      "artifact_id": "sam2_large_ckpt",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+      "bytes": 898083611,
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+      "role": "frozen_open_weight"
+    },
+    {
+      "artifact_id": "dinov2_vitb14_reg_ckpt",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/weights/dinov2/dinov2_vitb14_reg4_pretrain.pth",
+      "bytes": 346393545,
+      "sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+      "role": "frozen_open_weight"
+    }
+  ]
+}
