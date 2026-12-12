@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-12T12:38:21.076285+08:00",
+  "checks": [
+    {
+      "name": "gpu_0_and_5_excluded",
+      "status": "PASS",
+      "launches": 13
+    },
+    {
+      "name": "all_authoritative_gpu_launches_completed",
+      "status": "PASS",
+      "authoritative_count": 9,
+      "preserved_failed_attempts": [
+        "s34_c_figures_gpu1",
+        "s34_c_flops_fdta_gpu1",
+        "s34_c_flops_fdta_gpu1_v2",
+        "s34_c_fps_mot17_sports_gpu1"
+      ]
+    },
+    {
+      "name": "base_mot_det_310_packages_unchanged",
+      "status": "PASS",
+      "count": 310
+    },
+    {
+      "name": "part1a_part1b_gt_read_false_and_200f_prefix",
+      "status": "PASS",
+      "verified_arms": 6
+    },
+    {
+      "name": "trackeval_csv_matches_bundle_exact",
+      "status": "PASS"
+    },
+    {
+      "name": "figures_total_size_under_8mb",
+      "status": "PASS",
+      "total_mb": 6.4005
+    },
+    {
+      "name": "backup_tar_tzf_and_sha256sum_pass",
+      "status": "PASS",
+      "total_gib": 3.4123
+    },
+    {
+      "name": "historical_s25_backup_untouched",
+      "status": "PASS"
+    },
+    {
+      "name": "resource_budget_within_hard_caps",
+      "status": "PASS",
+      "wall_hours": 1.5418,
+      "gpu_hours": 4.8273,
+      "extra_disk_gib": 3.5604
+    }
+  ]
+}

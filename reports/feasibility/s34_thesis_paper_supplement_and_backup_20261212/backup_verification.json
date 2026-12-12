@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-12-12T12:37:50.288578+08:00",
+  "git_head": "510be8afdc6f7846a62644128adc0706aae8c87f",
+  "backup_dir": "/media/imc/data/mot-data/backups/thesis_convergence_20261212",
+  "sha256sums_path": "/media/imc/data/mot-data/backups/thesis_convergence_20261212/SHA256SUMS.txt",
+  "sha256sums_sha256": "8ba6f5301b8d9bee7855b607a6a0b8567e8d79270adc65e556618de12ddadc3b",
+  "backup_manifest_path": "/media/imc/data/mot-data/backups/thesis_convergence_20261212/backup_manifest.json",
+  "backup_manifest_sha256": "d4a2d5e22dab0f5b844babaf26a1ea4511364a9ae1e169404053e8f144838005",
+  "sha256sum_cli_check": "PASS",
+  "sha256sum_cli_output": "mot_thesis_s26_s33_core_must_keep_20261212.tar.gz: \u6210\u529f\nmot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz: \u6210\u529f",
+  "no_partial_files": true,
+  "historical_s25_backup_untouched": true,
+  "archives": [
+    {
+      "archive": "mot_thesis_s26_s33_core_must_keep_20261212.tar.gz",
+      "path": "/media/imc/data/mot-data/backups/thesis_convergence_20261212/mot_thesis_s26_s33_core_must_keep_20261212.tar.gz",
+      "compressed_bytes": 1203722234,
+      "compressed_gib": 1.1210536900907755,
+      "raw_bytes": 1320538577,
+      "raw_gib": 1.2298473874107003,
+      "sha256": "7a01441238fb3b64a569e403cc37d56212ee3a9a9c214cdb55f86436b827f29e",
+      "member_count": 1508,
+      "tar_tzf_check": "PASS",
+      "forbidden_scan": "PASS"
+    },
+    {
+      "archive": "mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz",
+      "path": "/media/imc/data/mot-data/backups/thesis_convergence_20261212/mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz",
+      "compressed_bytes": 2460240579,
+      "compressed_gib": 2.2912775902077556,
+      "raw_bytes": 2661484866,
+      "raw_gib": 2.478700937703252,
+      "sha256": "fbe4fd4ee0eb8b3931c44c2bb92d1856c67abe3980825f430779101096fc9e1a",
+      "member_count": 5,
+      "tar_tzf_check": "PASS",
+      "forbidden_scan": "PASS"
+    }
+  ],
+  "total_compressed_bytes": 3663962813,
+  "total_compressed_gib": 3.412331280298531,
+  "exclusions_verified": [
+    "raw_dataset_images (.jpg/.jpeg)",
+    "feature_caches (roi.bin, tokens.npy, boxes.bin)",
+    "conda_envs (/home/imc/anaconda3/envs/*, /media/imc/data/mot-data/envs/*)",
+    "local_secrets (local/, .env, .ssh)",
+    "forbidden_detector (bytetrack_x_mot17.pth.tar)"
+  ]
+}

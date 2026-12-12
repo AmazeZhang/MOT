@@ -1,16 +1,22 @@
 # Latest Experiment Handoff
 
-<!-- S34_DESIGN_HANDOFF -->
-## 当前任务 · S34（`DESIGN_READY_NOT_RUN` · 论文写作收官证据补齐 + S26–S34 核心资产二次备份压缩）
+<!-- S34_RUNTIME_HANDOFF -->
+## 当前任务 · S34 已完成并审计通过（`COMPLETED` · 审计 `PASS` · 主张 `SUPPORTED_WITH_EXPLICIT_SCOPE_BOUNDARIES`）
 
-- **状态声明**：研究端已于 2026-12-12 完成 S33 复核（正式关闭事后 `VG-FSCA / VG-HYGIENE` 外挂支线）、收敛全部论文成果至 [`docs/thesis_paper_pack/`](../thesis_paper_pack/README.md)，并应用户要求冻结轻量级 **S34** 补充与备份协议（**尚未执行、尚未产生任何新指标或备份压缩包**）。
-- **核心任务（零检测重训、零主环境改动、预计 `< 1.5h`）**：
-  - **Part 1（论文证据补齐）**：① 在最终 `356K PAFPN_RT (train40, val25, seed 73)` 上补齐 `2×2` 正交消融（`MASK_ONLY_K3 / QMEM_ONLY_K0`）与邻居数敏感性（`K=1, 5`）；② 零重训统一 S27 DanceTrack `seed 13` 的 `STRICT_HIGH_EMIT` 标定口径；③ 补齐精确 `FLOPs / MACs` 及 `MOT17 / SportsMOT` GPU 1 `batch=1` FPS/VRAM；④ 导出 6 张 300-DPI 定性/定量高清图至 `docs/thesis_paper_pack/figures/`（总计 `<= 8 MB`）。
-  - **Part 2（S26–S34 核心资产二次冷备打包）**：按 [05_server_backup_specification.md](../thesis_paper_pack/05_server_backup_specification.md) 在 `/media/imc/data/mot-data/backups/thesis_convergence_20261212/` 生成并校验 `mot_thesis_s26_s33_core_must_keep_20261212.tar.gz`（必存核心包 ~1.2–2.0 GB）与 `mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz`（可选上游大权重包 ~2.6 GB），附 `SHA256SUMS.txt` 与 `backup_verification.json`。
-  - **安全与预算**：永久排除物理 GPU `0/5`（仅允许 `{1,2,3,4,6,7}` UUID）；预算硬顶 `<= 3.0h / 12.0 GPUh / 10.0 GiB`；不自动 `commit/push` 或上传 CodaBench。
-- **精确下一步**：待用户确认提交并推送 `docs/thesis_paper_pack/` 与 S34 任务书/协议后，交由服务器端按 `Stage A → E` 执行。
+- **状态声明**：服务器端已按冻结协议 `s34_thesis_paper_supplement_and_backup_20261212` 完成 `Stage A → B → C → D → E` 全流程与两路独立只读审阅，**总耗 `1.542h` 墙钟 / `4.827 GPUh` / `3.560 GiB` 新增磁盘**（硬顶 `3.0h / 12.0 GPUh / 10.0 GiB`）；`13/13` 次 GPU 启动（含 `4` 次保留的 Stage C 修复失败尝试）严格绑定物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5`、`mot-det` `310` 包主环境、S25 备份及 S26–S33 历史目录零修改；未执行自动 `git commit/push` 或 CodaBench 上传。
+- **Part 1 · 论文写作收官证据补齐**：
+  - **1A（`PAFPN_RT train40, val25, seed 73` `2×2` & $K \in \{1,3,5\}$ 消融）**：`B1_PAFPN_RT = 57.090533 HOTA / 40.754080 AssA` → `PAFPN_QMEM_ONLY_K0 = 57.483345 (+0.393)` → `PAFPN_MASK_ONLY_K3 = 59.127724 (+2.037)` → `B2_PAFPN_RT (K=3) = 60.246217 (+3.156, DoD 协同 +0.726 HOTA / +0.737 AssA)`，且邻居数呈单峰 `K=1 (58.182) < K=3 (60.246) > K=5 (58.899)`（`gt_read=false`, `200` 帧前缀一致）。
+  - **1B（零重训 `seed 13` `STRICT_HIGH_EMIT` 统一）**：复现 `B1 = 56.937432`、`B2 = 59.472531`（选定阈值完全一致），统一口径 3 种子均值稳固为 `59.607 ± 0.583` vs `57.064 ± 0.115`（`+2.544 HOTA / +3.587 AssA`），彻底消除历史口径差异脚注。
+  - **1C（精确 `FLOPs/MACs` 与 `MOT17 / SportsMOT` GPU 1 实测）**：`YOLOX-X = 790.27 GFLOPs`；`B2_PAFPN_RT` 关联头仅 `145.07 MFLOPs`（`+9.00 MFLOPs` vs `B1`，端到端 `0.0184%`，较 `ViT 225.63 GFLOPs` 低 `1,555×`）；`FDTA = 907.99 GFLOPs`（`FlopCounterMode 897.69G + 解析 MSDeformAttn 5.95G + T=29 4.34G`）。GPU 1 `batch=1`：`MOT17-11-FRCNN = 17.657 FPS`（含解码 `15.360 FPS`, `0.756 GiB`）；`SportsMOT v_00HRwkvvjtQ_c011 = 4.533 FPS`（含解码 `4.379 FPS`, `1.656 GiB`，因迁移检测器在 `conf=0.10` 输出 `94.6 框/帧`）。
+  - **1D（6 张 300-DPI 论文高清图）**：已导出至 [`docs/thesis_paper_pack/figures/`](../thesis_paper_pack/figures/)（总计 **`6.40 MB`** `<= 8.0 MB`），通过图集完整性与视觉检视。
+- **Part 2 · S26–S34 二次冷备压缩与校验（`/media/imc/data/mot-data/backups/thesis_convergence_20261212/`）**：
+  - 核心包 `mot_thesis_s26_s33_core_must_keep_20261212.tar.gz`（`1.121 GiB`，1,508 文件，`sha256: 7a01441238fb...`）+ 辅助大权重包 `mot_thesis_s26_s33_aux_sota_weights_20261212.tar.gz`（`2.291 GiB`，5 文件，`sha256: fbe4fd4ee0eb...`）+ `SHA256SUMS.txt` + `backup_manifest.json`；`tar -tzf` 与 `sha256sum -c` 全通过，零原图/缓存/环境/密钥。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/EXPERIMENT_AUDIT.md) = **`PASS`**（`independent_reproduction: NOT_RUN`，提示 Stage D 冷备截断于 Stage E 报告导出前，最终报告随 Git 保存）。
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/CLAIMS_FROM_RESULTS.md) = **`SUPPORTED_WITH_EXPLICIT_SCOPE_BOUNDARIES`**。
+  - **精确下一步**：待用户审阅 S34 报告与 6 张论文高清图后，按需执行本地 `rsync` 冷备下载（见 [05_server_backup_specification.md](../thesis_paper_pack/05_server_backup_specification.md)）、手工 `git commit/push` 及可选的 CodaBench `test35` 分项补录，随后立项下一阶段高天花板路线。
 
-[S34 任务书](S34_THESIS_PAPER_SUPPLEMENT_AND_BACKUP_TASK.md) · [S34 冻结协议](../../manifests/protocols/s34_thesis_paper_supplement_and_backup_20261212.yaml) · [备份规范](../thesis_paper_pack/05_server_backup_specification.md) · [论文收敛包](../thesis_paper_pack/README.md)
+[权威报告](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/README.md) · [实验审计](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/CLAIMS_FROM_RESULTS.md) · [备份核验](../../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/backup_verification.json) · [S34 任务书](S34_THESIS_PAPER_SUPPLEMENT_AND_BACKUP_TASK.md) · [S34 冻结协议](../../manifests/protocols/s34_thesis_paper_supplement_and_backup_20261212.yaml)
 
 ---
 

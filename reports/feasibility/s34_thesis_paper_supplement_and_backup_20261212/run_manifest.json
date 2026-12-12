@@ -1,0 +1,191 @@
+{
+  "run_id": "s34_thesis_paper_supplement_and_backup_20261212",
+  "status": "COMPLETED",
+  "decision": "THESIS_CONVERGENCE_SUPPLEMENT_AND_BACKUP_COMPLETED",
+  "at": "2026-12-12T12:38:21.080816+08:00",
+  "code_commit": "510be8afdc6f7846a62644128adc0706aae8c87f",
+  "protocol_path": "manifests/protocols/s34_thesis_paper_supplement_and_backup_20261212.yaml",
+  "protocol_sha256": "0c43e00605b4f61678f8463acbc9a6ebb2cdf6c47a670ee963c7ab0cabaa0d87",
+  "seeds": {
+    "part1a": 73,
+    "part1b": 13
+  },
+  "scope": "dancetrack_val25 (25 seqs, 25508 frames) + MOT17-11-FRCNN + SportsMOT v_00HRwkvvjtQ_c011",
+  "resources": {
+    "wall_hours": 1.5417517222222221,
+    "gpu_hours": 4.8272696969244215,
+    "extra_disk_gib": 3.560378650203347
+  },
+  "guarded_runs": {
+    "s34_b_k1_s73": {
+      "run_id": "s34_b_k1_s73",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        3
+      ],
+      "ended_at": "2026-12-12T12:16:23.569153+08:00",
+      "started_at": "2026-12-12T11:06:19.440622+08:00",
+      "gpu_seconds": 4204.128511190414,
+      "elapsed_seconds": 4204.128511190414,
+      "exit_code": 0
+    },
+    "s34_b_k5_s73": {
+      "run_id": "s34_b_k5_s73",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        4
+      ],
+      "ended_at": "2026-12-12T12:16:34.540009+08:00",
+      "started_at": "2026-12-12T11:06:19.515560+08:00",
+      "gpu_seconds": 4215.024428844452,
+      "elapsed_seconds": 4215.024428844452,
+      "exit_code": 0
+    },
+    "s34_b_mask_only_k3_s73": {
+      "run_id": "s34_b_mask_only_k3_s73",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:14:47.048041+08:00",
+      "started_at": "2026-12-12T11:06:19.550434+08:00",
+      "gpu_seconds": 4107.497586250305,
+      "elapsed_seconds": 4107.497586250305,
+      "exit_code": 0
+    },
+    "s34_b_qmem_only_k0_s73": {
+      "run_id": "s34_b_qmem_only_k0_s73",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        2
+      ],
+      "ended_at": "2026-12-12T12:10:57.889086+08:00",
+      "started_at": "2026-12-12T11:06:19.473361+08:00",
+      "gpu_seconds": 3878.4157054424286,
+      "elapsed_seconds": 3878.4157054424286,
+      "exit_code": 0
+    },
+    "s34_b_s13_strict_b1": {
+      "run_id": "s34_b_s13_strict_b1",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        6
+      ],
+      "ended_at": "2026-12-12T11:11:45.809829+08:00",
+      "started_at": "2026-12-12T11:06:19.516610+08:00",
+      "gpu_seconds": 326.29319953918457,
+      "elapsed_seconds": 326.29319953918457,
+      "exit_code": 0
+    },
+    "s34_b_s13_strict_b2": {
+      "run_id": "s34_b_s13_strict_b2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        7
+      ],
+      "ended_at": "2026-12-12T11:12:03.724775+08:00",
+      "started_at": "2026-12-12T11:06:19.529400+08:00",
+      "gpu_seconds": 344.1953556537628,
+      "elapsed_seconds": 344.1953556537628,
+      "exit_code": 0
+    },
+    "s34_c_figures_gpu1": {
+      "run_id": "s34_c_figures_gpu1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s34_figures.py']' returned non-zero exit status 1.",
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:29:01.871116+08:00",
+      "started_at": "2026-12-12T12:28:19.583506+08:00",
+      "gpu_seconds": 42.287556886672974,
+      "elapsed_seconds": 42.287556886672974,
+      "exit_code": 1
+    },
+    "s34_c_figures_gpu1_v2": {
+      "run_id": "s34_c_figures_gpu1_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:30:22.962583+08:00",
+      "started_at": "2026-12-12T12:29:49.524284+08:00",
+      "gpu_seconds": 33.43827772140503,
+      "elapsed_seconds": 33.43827772140503,
+      "exit_code": 0
+    },
+    "s34_c_flops_fdta_gpu1": {
+      "run_id": "s34_c_flops_fdta_gpu1",
+      "status": "FAILED",
+      "reason": "Command '['/media/imc/data/mot-data/envs/fdta/bin/python', '/home/imc/yzy/MOT/scripts/s34_profile.py', 'flops_fdta', '--physical', '1']' returned non-zero exit status 1.",
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:22:39.272390+08:00",
+      "started_at": "2026-12-12T12:22:33.236389+08:00",
+      "gpu_seconds": 6.035943031311035,
+      "elapsed_seconds": 6.035943031311035,
+      "exit_code": 1
+    },
+    "s34_c_flops_fdta_gpu1_v2": {
+      "run_id": "s34_c_flops_fdta_gpu1_v2",
+      "status": "FAILED",
+      "reason": "Command '['/media/imc/data/mot-data/envs/fdta/bin/python', '/home/imc/yzy/MOT/scripts/s34_profile.py', 'flops_fdta', '--physical', '1']' returned non-zero exit status 1.",
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:23:47.115250+08:00",
+      "started_at": "2026-12-12T12:23:41.085500+08:00",
+      "gpu_seconds": 6.029691219329834,
+      "elapsed_seconds": 6.029691219329834,
+      "exit_code": 1
+    },
+    "s34_c_flops_fdta_gpu1_v3": {
+      "run_id": "s34_c_flops_fdta_gpu1_v3",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:24:33.536244+08:00",
+      "started_at": "2026-12-12T12:24:27.292892+08:00",
+      "gpu_seconds": 6.243331670761108,
+      "elapsed_seconds": 6.243331670761108,
+      "exit_code": 0
+    },
+    "s34_c_fps_mot17_sports_gpu1": {
+      "run_id": "s34_c_fps_mot17_sports_gpu1",
+      "status": "FAILED",
+      "reason": "Command '['/home/imc/anaconda3/envs/mot-det/bin/python', '/home/imc/yzy/MOT/scripts/s34_profile.py', 'fps_mot17_sports', '--physical', '1']' returned non-zero exit status 1.",
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:24:39.852580+08:00",
+      "started_at": "2026-12-12T12:24:33.814152+08:00",
+      "gpu_seconds": 6.0383830070495605,
+      "elapsed_seconds": 6.0383830070495605,
+      "exit_code": 1
+    },
+    "s34_c_fps_mot17_sports_gpu1_v2": {
+      "run_id": "s34_c_fps_mot17_sports_gpu1_v2",
+      "status": "COMPLETED",
+      "reason": null,
+      "physical": [
+        1
+      ],
+      "ended_at": "2026-12-12T12:28:19.371780+08:00",
+      "started_at": "2026-12-12T12:24:56.828821+08:00",
+      "gpu_seconds": 202.54293847084045,
+      "elapsed_seconds": 202.54293847084045,
+      "exit_code": 0
+    }
+  },
+  "omissions": []
+}

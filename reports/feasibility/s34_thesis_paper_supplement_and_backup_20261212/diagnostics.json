@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-12T12:38:19.339264+08:00",
+  "part1a": {
+    "name": "pafpn_rt_2x2_and_k_ablation",
+    "definition": "Same-architecture 2x2 and K in {1,3,5} ablation on frozen S26 train40 PAFPN caches, seed 73, STRICT_HIGH_EMIT calibration on train40[::8], official val25 TrackEval",
+    "value": {
+      "B1_PAFPN_RT (Baseline, K=0)": 57.090533,
+      "PAFPN_QMEM_ONLY_K0": 57.483345,
+      "PAFPN_MASK_ONLY_K3": 59.127724,
+      "PAFPN_B2_K1": 58.181965,
+      "B2_PAFPN_RT (Full, K=3)": 60.246217,
+      "PAFPN_B2_K5": 58.898783
+    },
+    "unit": "HOTA (0-100)",
+    "numerator": null,
+    "denominator": 25508,
+    "scope": "dancetrack_val25",
+    "gt_role": "training_and_calibration_only_zero_val25_tuning",
+    "source": "ablation_2x2_and_k.csv"
+  },
+  "part1b": {
+    "name": "seed13_strict_high_emit_unification",
+    "definition": "Zero-retrain STRICT_HIGH_EMIT recalibration of frozen S26 B1/B2 seed 13 checkpoints on train40[::8] and recomputed 3-seed mean",
+    "value": {
+      "b1_s13_legacy": 56.937432289123535,
+      "b1_s13_strict": 56.937432289123535,
+      "b2_s13_legacy": 59.47253108024597,
+      "b2_s13_strict": 59.47253108024597,
+      "b1_3seed_unified_mean": 57.06353783607483,
+      "b2_3seed_unified_mean": 59.60732698440552
+    },
+    "unit": "HOTA (0-100)",
+    "numerator": null,
+    "denominator": 25508,
+    "scope": "dancetrack_val25",
+    "gt_role": "calibration_on_train40_suffixes_only",
+    "source": "seed13_unification.csv"
+  },
+  "part1c": {
+    "name": "flops_and_cross_benchmark_efficiency",
+    "definition": "Exact PyTorch FlopCounterMode FLOPs/MACs (plus analytical MSDeformAttn for FDTA) and GPU 1 batch=1 FPS/VRAM",
+    "value": {
+      "b2_head_mflops": 145.074688,
+      "yolox_gflops": 790.27056,
+      "mot17_11_compute_fps": 17.65654853301406,
+      "sportsmot_bball_compute_fps": 4.533075031013382
+    },
+    "unit": "GFLOPs / FPS",
+    "numerator": null,
+    "denominator": null,
+    "scope": "MOT17-11-FRCNN + SportsMOT v_00HRwkvvjtQ_c011",
+    "gt_role": "gt_read_false",
+    "source": "flops_and_fps.csv"
+  },
+  "part1d": {
+    "name": "publication_figures",
+    "definition": "6 300-DPI PNG figures exported to docs/thesis_paper_pack/figures/",
+    "value": 6.400513648986816,
+    "unit": "MB",
+    "numerator": 6,
+    "denominator": 6,
+    "scope": "docs/thesis_paper_pack/figures/",
+    "gt_role": "visualization_from_archived_rollouts_and_weights",
+    "source": "figures_manifest.json"
+  },
+  "part2": {
+    "name": "secondary_archival_backup",
+    "definition": "Tier-1 core & Tier-2 aux tar.gz archives with tar -tzf and sha256sum -c verification",
+    "value": 3.412331280298531,
+    "unit": "GiB",
+    "numerator": 2,
+    "denominator": 2,
+    "scope": "/media/imc/data/mot-data/backups/thesis_convergence_20261212/",
+    "gt_role": "not_applicable",
+    "source": "backup_verification.json"
+  }
+}
