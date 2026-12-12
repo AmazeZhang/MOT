@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "independent_reproduction": false,
+  "aggregate_rows": 8,
+  "per_sequence_rows": 200,
+  "checked_metric_cells_vs_raw_trackeval_csv": 1872,
+  "max_abs_diff_vs_raw_csv": 2.9658508253760374e-06,
+  "verified_rollout_receipts": 175,
+  "guards_verified": 61,
+  "gpu_0_5_excluded": true,
+  "extra_disk_breakdown_bytes": {
+    "run_dir": 133350873,
+    "weights_fdta": 1578989066,
+    "env_fdta": 6064887502,
+    "third_party_fdta": 14610526,
+    "total_bytes": 7791837967,
+    "total_gib": 7.256714596413076
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-11T18:42:42.420942+08:00",
+  "strict_reload_verified": true,
+  "raw_run_file_sha256": "324b4bf0cda3c88a396de34927ebcb6d24f495348f6ac10feb8260c1a4926d2e",
+  "dancetrack": {
+    "path": "/media/imc/data/mot-data/weights/fdta/DanceTrack.pth",
+    "bytes": 789476548,
+    "sha256": "8fed9a07ab281e1cc733aa3d89a5f22c06ad3985ae5be35ba184ca1ca8bc56c9",
+    "top_keys": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "states"
+    ],
+    "model_param_count": 859,
+    "metadata": {
+      "scheduler": {
+        "milestones": {
+          "6": 1,
+          "9": 1
+        },
+        "gamma": 0.1,
+        "base_lrs": [
+          1e-05,
+          5e-06,
+          0.0001,
+          0.0001
+        ],
+        "last_epoch": 10,
+        "verbose": false,
+        "_step_count": 11,
+        "_get_lr_called_within_step": false,
+        "_last_lr": [
+          1.0000000000000002e-07,
+          5.000000000000001e-08,
+          1.0000000000000002e-06,
+          1.0000000000000002e-06
+        ]
+      },
+      "states": {
+        "start_epoch": 11,
+        "global_step": 111749
+      },
+      "optimizer_stripped_len": 3465342
+    }
+  },
+  "sportsmot": {
+    "path": "/media/imc/data/mot-data/weights/fdta/SportsMOT.pth",
+    "bytes": 789508422,
+    "sha256": "fd3769f4485ff77120d8fff84c09609437a925e1ce204b2982035be39641104a",
+    "top_keys": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "states"
+    ],
+    "model_param_count": 859,
+    "metadata": {
+      "scheduler": {
+        "milestones": {
+          "8": 1,
+          "12": 1
+        },
+        "gamma": 0.1,
+        "base_lrs": [
+          1e-05,
+          5e-06,
+          0.0001,
+          0.0001
+        ],
+        "last_epoch": 9,
+        "verbose": false,
+        "_step_count": 10,
+        "_get_lr_called_within_step": false,
+        "_last_lr": [
+          1.0000000000000002e-06,
+          5.000000000000001e-07,
+          1e-05,
+          1e-05
+        ]
+      },
+      "states": {
+        "start_epoch": 10,
+        "global_step": 64800
+      },
+      "optimizer_stripped_len": 3465866
+    }
+  }
+}

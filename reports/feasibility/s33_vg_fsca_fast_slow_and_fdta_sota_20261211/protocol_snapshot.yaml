@@ -1,0 +1,259 @@
+protocol_id: s33_vg_fsca_fast_slow_and_fdta_sota_20261211
+version: 1
+created_on: '2026-12-11'
+status: DESIGN_READY_NOT_RUN
+task_document: docs/a2a/S33_VG_FSCA_FAST_SLOW_AND_FDTA_SOTA_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211
+claim_level: CROSS_PARADIGM_INFERENCE_TIME_VISIBILITY_GATED_FAST_SLOW_SYNERGY_AND_FDTA_SOTA
+scheme: unified_vg_fsca_sam2l_on_b2_pafpn_rt_pareto_and_cvpr2026_fdta_70plus_sota
+
+purpose: >
+  Execute a unified, zero-training Chapter 5 study validating ONE cross-paradigm inference-time
+  mechanism — Visibility-Gated Fast-Slow Conflict Arbitration (VG-FSCA) + Visibility-Gated
+  Memory Hygiene (VG-HYGIENE) — across BOTH lightweight Tracking-by-Detection (Part A, Chapter 3
+  B2_PAFPN_RT) and verified CVPR 2026 70+ End-to-End SOTA (Part B1, Spongebobbbbbbbb/FDTA),
+  reusing the already-downloaded sam2.1_hiera_large.pt (898 MB) in the isolated sam2 env with
+  ZERO detector retraining, ZERO tracker retraining, and ZERO mutation of the base mot-det env:
+  (Part A — Standalone Fast-Slow Pareto on Chapter 3 B2_PAFPN_RT, DanceTrack val25):
+      Use our own Chapter 3 356K B2_PAFPN_RT (S27 s73, 19.40 FPS) as the default fast tracker
+      and invoke a shared localized short-window SAM 2.1 Large mask arbitrator ONLY on <= 15%
+      conflict frames. Compare A0_B2_PAFPN_RT_FAST vs black-box A1_SMP_MARGIN_ONLY_CTRL vs
+      explicit visibility+margin dual-gated A2_B2_VG_FSCA_SAM2L (plus 3-point budget Pareto
+      sweep ~5%/10%/15% if A2 beats both A0 and A1).
+  (Part B1 — Verified CVPR 2026 70+ SOTA Anchor FDTA + Cross-Paradigm VG-HYGIENE & VG-FSCA):
+      Clone Spongebobbbbbbbb/FDTA (full Python codebase verified via GitHub API) and download
+      official HuggingFace checkpoints/DanceTrack.pth (789 MB) and checkpoints/SportsMOT.pth
+      (789 MB). Execute a MANDATORY zero-leakage split audit first (checking whether HF
+      DanceTrack.pth is train-only [~63-74.5 on val25] or train+val [>78 on val25], automatically
+      routing clean unseen validation to SportsMOT val45 if DanceTrack.pth includes val!).
+      Then evaluate strictly controlled training-free inference plugins on the clean unseen val
+      split: B0_FDTA_ORIG vs B1_FDTA_HUNGARIAN_CTRL (simple assignment control) vs
+      B2_FDTA_VG_HYGIENE (zero-SAM2 visibility-gated memory hygiene + object-max tie rescue +
+      post-30-frame long-occlusion re-entry) vs B3_FDTA_VG_FSCA_SAM2L (shared localized SAM 2.1
+      Large conflict arbitration on <= 10-15% conflict frames) + matched margin-only control
+      B3_CTRL_FDTA_MARGIN_SAM2L when B3 is positive.
+  Conditionally package verified DanceTrack test35 CodaBench ZIPs under
+  /media/imc/data/mot-data/submissions/s33 ONLY when promotion gates pass (never auto-upload).
+
+predecessors:
+  s32_report: reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/README.md
+  s32_run_dir: /media/imc/data/mot-data/runs/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211
+  s32_part2_blocker: reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/part2_sam2mot_blocker.json
+  s27_report: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md
+  s27_val25_b2_pafpn_3seed_mean_hota: 59.60732698440552
+  s27_test35_codabench_milestone: docs/milestones/dancetrack_test35_codabench_20261209.md
+  s26_run_dir: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  tracker_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2_large_checkpoint:
+    name: sam2.1_hiera_large
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt
+    expected_bytes: 898083611
+    expected_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  sam2_small_fallback:
+    name: sam2.1_hiera_small
+    config: configs/sam2.1/sam2.1_hiera_s.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_small.pt
+  fdta_upstream:
+    repo_url: https://github.com/Spongebobbbbbbbb/FDTA
+    local_checkout: /media/imc/data/mot-data/third_party/FDTA
+    isolated_env_path: /media/imc/data/mot-data/envs/fdta
+    inference_requires_depth_maps: false
+    hf_repo_id: Spongebobbbbbbbb/FDTA
+    hf_checkpoints:
+      dancetrack:
+        remote_path: checkpoints/DanceTrack.pth
+        local_path: /media/imc/data/mot-data/weights/fdta/DanceTrack.pth
+        expected_bytes: 789476548
+      sportsmot:
+        remote_path: checkpoints/SportsMOT.pth
+        local_path: /media/imc/data/mot-data/weights/fdta/SportsMOT.pth
+        expected_bytes: 789508422
+  dancetrack_reused_assets:
+    s26_detector_and_pafpn_caches: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209
+    s27_b2_s73_checkpoint: S27 verified B2_PAFPN_RT seed 73 checkpoint (lock exact path & SHA-256 in runtime_lock.json)
+    calibration_sequences_dancetrack: train40[::8] (5 DanceTrack train sequences; ZERO val25 tuning)
+    test35_gt_read_forbidden: true
+  independence_policy: >
+    Part A (B2_PAFPN_RT + local SAM 2.1 Large) is 100% self-contained on already-local verified
+    assets and MUST execute to completion even if Part B1 encounters external download or CUDA op
+    build issues. Conversely, if Part A fails its Stage A1 smoke gate, Part B1 MUST still proceed
+    cleanly. Neither branch may overwrite historical S26-S32 artifacts.
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+shared_sam2_local_arbitrator_spec:
+  module_role: >
+    Single reusable short-window pixel-mask conflict arbitrator powered by sam2.1_hiera_large.pt
+    in /media/imc/data/mot-data/envs/sam2, shared by BOTH Part A (B2_PAFPN_RT) and Part B1 (FDTA).
+  window_definition: >
+    Around a triggered conflict frame t_trig involving K locally overlapping/competing tracks
+    (2 <= K <= 6), extract a short contiguous window [t_pre, t_post] where t_pre = max(t_start,
+    t_trig - 6) selects a clean pre-conflict anchor frame and t_post = min(t_end, t_trig + 8),
+    merging adjacent triggers separated by <= 8 frames with hard cap window_len <= 20 frames.
+  mask_propagation_and_override: >
+    Initialize SAM 2.1 Large ONLY on the K conflicting tracks using their pre-conflict boxes at
+    t_pre; propagate masks forward across [t_pre, t_post] (no full-video memory bank accumulation,
+    eliminating long-horizon drift). At post-conflict exit frames, compute mask-to-box overlap
+    (IoU / mask-coverage) matrix between propagated track masks and post-conflict detections.
+    Apply a conservative permutation override ONLY when the SAM 2.1 optimal 1-to-1 permutation
+    unambiguously contradicts the fast tracker with confidence margin >= delta_arb (calibrated
+    strictly on train calibration subset from {0.10, 0.15, 0.20}; safe fallback to fast tracker
+    otherwise). Log every triggered window, invoked frame fraction, override count, and win/loss
+    case samples.
+
+part_a_standalone_fast_slow_policy:
+  benchmark: DanceTrack val25 (25 seqs, 25,508 frames; frozen S26 train40 YOLOX-X 800x1440 dets)
+  calibration_subset: DanceTrack train40[::8] (5 seqs; ZERO val25 hyperparameter tuning)
+  stage_a1_smoke_gate:
+    sequence: dancetrack0004
+    physical_gpu: 1
+    max_vram_gib: 18.0
+    max_projected_6gpu_val25_hours: 1.5
+    non_destructive_requirement: A2_B2_VG_FSCA_SAM2L_hota >= A0_B2_PAFPN_RT_FAST_hota - 0.50
+  arms:
+    - A0_B2_PAFPN_RT_FAST (S27 s73 unmodified fast baseline, 0% SAM2 frames)
+    - A1_SMP_MARGIN_ONLY_CTRL (black-box Hungarian top1-top2 margin < tau_m trigger, calibrated on train40[::8] to <= 15% SAM2 frames)
+    - A2_B2_VG_FSCA_SAM2L (explicit B2 min det_quality < tau_vis AND margin < tau_m_vis AND box overlap trigger, calibrated on train40[::8] to <= 15% SAM2 frames)
+  optional_pareto_sweep: >
+    ONLY if A2_B2_VG_FSCA_SAM2L beats BOTH A0 and A1 on val25, evaluate 2 additional calibrated
+    trigger budgets (~5% and ~10% SAM2 frame fraction, calibrated on train40[::8]) to complete a
+    clean 4-point (0% / 5% / 10% / 15%) HOTA-vs-FPS Pareto curve on DanceTrack val25.
+
+part_b1_fdta_sota_policy:
+  official_inference_defaults:
+    config: configs/dancetrack.yaml (or configs/sportsmot.yaml)
+    det_thresh: 0.3
+    newborn_thresh: 0.6
+    id_thresh: 0.2
+    miss_tolerance: 30
+    assignment_protocol: object-max
+    input_modality: RGB_only_zero_depth_maps
+  mandatory_zero_leakage_split_audit: >
+    Run unmodified official FDTA DanceTrack.pth on DanceTrack val25 first (and inspect checkpoint
+    keys/epoch metadata):
+    - Case 1 (Clean train-only): val25 HOTA in [63.0, 74.5]. DanceTrack val25 is accepted as the
+      primary clean unseen validation benchmark (with SportsMOT val45 as secondary confirmation).
+    - Case 2 (Val leakage detected): val25 HOTA > 78.0 (indicating HF checkpoint was trained on
+      train+val). IMMEDIATELY flag DANCETRACK_CKPT_INCLUDES_VAL_LEAKAGE, FORBID claiming any
+      val25 metric from DanceTrack.pth as unseen validation, and automatically pivot primary clean
+      unseen validation to SportsMOT val45 using official SportsMOT.pth (strictly train-only per
+      official README 74.2 table). Calibrate plugins strictly on 5 train seqs; DanceTrack.pth may
+      then ONLY be used for blind CodaBench test35 packaging if clean SportsMOT val45 gate passes.
+  diagnostic_audit_before_plugins: >
+    On the unmodified FDTA_ORIG baseline (clean unseen val split), measure exact official HOTA,
+    DetA, AssA, IDF1, MOTA, IDSW, GPU 1 batch=1 FPS & VRAM, plus exact failure counts:
+    (1) object-max competing-ID runner-up drops forced to newborn (runtime_tracker.py lines 221-222);
+    (2) post-gap (> 30 frames) newborn fragmentations after MISS_TOLERANCE deletion;
+    (3) high-overlap low-margin IDSW events.
+  arms_on_clean_unseen_val:
+    - B0_FDTA_ORIG (unmodified official FDTA baseline)
+    - B1_FDTA_HUNGARIAN_CTRL (simple assignment control switching object-max -> hungarian, 0 extra params)
+    - B2_FDTA_VG_HYGIENE (training-free, zero-SAM2: visibility/overlap-gated trajectory_features hygiene + conflict-aware Hungarian tie rescue for competing IDs + clean-frame prototype archive for gap in [31, 90] long-occlusion re-entry)
+    - B3_FDTA_VG_FSCA_SAM2L (FDTA + VG-HYGIENE + shared localized SAM 2.1 Large short-window conflict arbitration triggered on <= 10-15% high-overlap low-margin conflict frames)
+    - B3_CTRL_FDTA_MARGIN_SAM2L (conditional: run at matched SAM2 frame budget if B3 beats B2 and B0, isolating visibility-gating contribution from black-box margin triggering)
+  calibration_rule: >
+    Calibrate all plugin thresholds (overlap/visibility hygiene gate, re-entry similarity tau_re,
+    SAM2 trigger budget <= 10-15%, delta_arb) strictly on 5 train sequences (DanceTrack train40[::8]
+    for Case 1; 5 SportsMOT train sequences for Case 2). ZERO tuning on val25 or val45.
+
+stages:
+  A0_preflight_and_asset_setup:
+    description: >
+      Verify GPU 0/5 exclusion and 6-GPU UUID allowlist; verify local sam2.1_hiera_large.pt SHA-256
+      and S26/S27 assets; clone Spongebobbbbbbbb/FDTA (lock commit SHA), build isolated
+      /media/imc/data/mot-data/envs/fdta + compile models/ops (zero mutation of base mot-det),
+      and download official HF DanceTrack.pth & SportsMOT.pth (lock byte sizes & SHA-256).
+    auto_continue_on_pass: true
+  A1_dual_smoke_and_zero_leakage_audit:
+    description: >
+      (1) Part A smoke on dancetrack0004 (GPU 1) verifying shared sam2_local_window_arbitrator
+      latency, VRAM <= 18 GiB, and non-destructive arbitration + train40[::8] budget calibration;
+      (2) Part B1 mandatory zero-leakage split audit of FDTA DanceTrack.pth on val25 (and
+      SportsMOT.pth smoke/val45 check if needed), selecting Case 1 vs Case 2 automatically.
+    auto_continue_on_pass: true
+  B_part_a_fast_slow_val25:
+    description: >
+      Execute Part A arms (A0, A1, A2) across all 25 DanceTrack val25 sequences (6 GPUs sharded),
+      score official TrackEval, profile GPU 1 batch=1 end-to-end FPS & VRAM, and run 5%/10% budget
+      Pareto sweep ONLY if A2 beats both A0 and A1.
+    auto_continue_on_pass: true
+  C_part_b1_fdta_plugins_clean_val:
+    description: >
+      Run FDTA_ORIG failure diagnostic + calibrate B2/B3 strictly on 5 train seqs + execute
+      B0_FDTA_ORIG, B1_FDTA_HUNGARIAN_CTRL, B2_FDTA_VG_HYGIENE, B3_FDTA_VG_FSCA_SAM2L (and
+      conditional B3_CTRL_FDTA_MARGIN_SAM2L) on clean unseen val split + GPU 1 FPS/VRAM profile.
+      If Case 1 passes on DanceTrack val25 and time permits within budget, optionally confirm B0 vs
+      winner on SportsMOT val45 (zero-tuning cross-benchmark check).
+    auto_continue_on_pass: true
+  D_conditional_test35_packaging:
+    description: >
+      Package verified blind DanceTrack test35 CodaBench ZIPs (35 seqs / 38,551 frames / zero GT /
+      dancetrack0003 200-frame prefix check) under /media/imc/data/mot-data/submissions/s33 ONLY for
+      branches passing promotion gates. NEVER auto-upload to CodaBench.
+    auto_continue_on_pass: true
+  E_report_and_audit:
+    description: >
+      Export complete S33 report bundle (full-precision aggregate & per-sequence CSVs, Pareto table,
+      trigger & conflict case samples, FPS/VRAM profiles, SHA-256 verification), run fresh read-only
+      EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md, update governance docs (reports/README.md,
+      docs/progress_log.md, docs/a2a/LATEST.md), and STOP cleanly (no auto git commit/push).
+
+promotion_gates:
+  part_a_standalone_fast_slow:
+    beats_fast_b2_min_hota: 1.00
+    test35_packaging_min_hota_gain: 1.50
+    beats_smp_margin_only_at_matched_or_lower_sam2_rate: true
+    sam2_invoked_frame_fraction_max: 0.15
+    gpu1_fps_target_min: 5.0
+  part_b1_fdta_sota_plugin:
+    clean_unseen_val_required: true
+    beats_b0_fdta_orig_min_hota: 0.40
+    or_beats_b0_fdta_orig_min_assa: 0.70
+    beats_b1_hungarian_ctrl: true
+    idsw_not_worse_than_b0_pct_max: 5.0
+    sam2_invoked_frame_fraction_max: 0.15
+    test35_packaging_trigger: >
+      If Part B1 gate passes on clean unseen val split, package BOTH B0_FDTA_ORIG_test35.zip AND
+      the winning plugin ZIP (B2_FDTA_VG_HYGIENE_test35.zip and/or B3_FDTA_VG_FSCA_SAM2L_test35.zip)
+      for paired blind CodaBench verification.
+
+resource_limits:
+  max_wall_clock_hours: 10.0
+  max_total_gpu_hours: 45.0
+  max_extra_data_disk_gib: 30.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - mutate_base_mot_python_environment
+    - overwrite_s26_to_s32_artifacts
+    - retrain_any_detector_or_tracker
+    - claim_val25_as_unseen_if_fdta_ckpt_includes_val
+    - tune_hyperparameters_on_val25_or_sportsmot_val45
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_git_commit_or_push

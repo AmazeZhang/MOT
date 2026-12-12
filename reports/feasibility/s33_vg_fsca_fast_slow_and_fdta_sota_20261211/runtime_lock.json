@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-11T18:42:26.059487+08:00",
+  "protocol_id": "s33_vg_fsca_fast_slow_and_fdta_sota_20261211",
+  "protocol_sha256": "bbcb61f0c4efca6ea977dfbe5140851911cc9cc04516436bfdbd76536602810a",
+  "sam2": {
+    "env": "2.5.1+cu121 /media/imc/data/mot-data/third_party/sam2/sam2/__init__.py",
+    "weight": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml"
+  },
+  "part_a_b2_s73": {
+    "checkpoint": "/media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/conditions/seed73/pair_fit/B2_PAFPN_RT/final.pt",
+    "checkpoint_sha256": "224c1ddb9dcb465743911c0033278f4f5f6704e5c0655652c53d93c43570d3fa",
+    "calibration": [
+      0.55,
+      0.35,
+      0.3
+    ],
+    "dancetrack_val25_seqs": 25,
+    "dancetrack_val25_frames": 25508,
+    "dancetrack_train_cal_seqs": [
+      "dancetrack0001",
+      "dancetrack0023",
+      "dancetrack0044",
+      "dancetrack0061",
+      "dancetrack0080"
+    ]
+  },
+  "part_b1_fdta": {
+    "repo": "/media/imc/data/mot-data/third_party/FDTA",
+    "commit": "b3b3b778acf93fa4269663b5ea1fd1d5ff8c6730",
+    "env_check": "2.4.0+cu124 1.26.4 True NVIDIA GeForce RTX 4090 D",
+    "fdta_data_root": "/media/imc/data/mot-data/runs/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/fdta_data",
+    "dancetrack_ckpt": {
+      "path": "/media/imc/data/mot-data/weights/fdta/DanceTrack.pth",
+      "bytes": 789476548,
+      "sha256": "8fed9a07ab281e1cc733aa3d89a5f22c06ad3985ae5be35ba184ca1ca8bc56c9"
+    },
+    "sportsmot_ckpt": {
+      "path": "/media/imc/data/mot-data/weights/fdta/SportsMOT.pth",
+      "bytes": 789508422,
+      "sha256": "fd3769f4485ff77120d8fff84c09609437a925e1ce204b2982035be39641104a"
+    },
+    "sportsmot_val45_seqs": 45,
+    "sportsmot_val45_frames": 26970
+  }
+}

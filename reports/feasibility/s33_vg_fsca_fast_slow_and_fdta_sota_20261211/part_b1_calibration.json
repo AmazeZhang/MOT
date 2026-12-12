@@ -1,0 +1,97 @@
+{
+  "at": "2026-12-12T00:28:49.909150+08:00",
+  "dataset": "DanceTrack",
+  "calibration_sequences": [
+    "dancetrack0001",
+    "dancetrack0023",
+    "dancetrack0044",
+    "dancetrack0061",
+    "dancetrack0080"
+  ],
+  "total_train_frames": 2000,
+  "b0_train": {
+    "idf1_proxy": 98.61914316062787,
+    "switches": 31,
+    "objective": 93.96914316062787,
+    "invoked_frames": 0,
+    "invoked_fraction": 0.0,
+    "override_count": 0
+  },
+  "b1_train": {
+    "idf1_proxy": 98.61033251703891,
+    "switches": 31,
+    "objective": 93.9603325170389,
+    "invoked_frames": 0,
+    "invoked_fraction": 0.0,
+    "override_count": 0
+  },
+  "b2_best": {
+    "idf1_proxy": 98.49794906601352,
+    "switches": 36,
+    "objective": 93.09794906601351,
+    "invoked_frames": 0,
+    "invoked_fraction": 0.0,
+    "override_count": 0,
+    "tau_ov": 0.55,
+    "tau_det_clean": 0.65,
+    "tau_re": 0.84
+  },
+  "b3_trig_selected": {
+    "idf1_proxy": 98.49794906601352,
+    "switches": 36,
+    "objective": 93.09794906601351,
+    "invoked_frames": 230,
+    "invoked_fraction": 0.115,
+    "override_count": 0,
+    "tau_iov_sam": 0.4,
+    "tau_m_fdta": 0.08
+  },
+  "b3_ctrl_selected": {
+    "idf1_proxy": 98.49794906601352,
+    "switches": 36,
+    "objective": 93.09794906601351,
+    "invoked_frames": 540,
+    "invoked_fraction": 0.27,
+    "override_count": 0,
+    "tau_m_ctrl": 0.01
+  },
+  "delta_arb": 0.2,
+  "plugin_cfg": {
+    "tau_ov": 0.55,
+    "tau_det_clean": 0.65,
+    "tau_re": 0.84,
+    "tau_iov_sam": 0.4,
+    "tau_m_fdta": 0.08,
+    "tau_m_ctrl": 0.01
+  },
+  "delta_trials": [
+    {
+      "idf1_proxy": 98.53045325779037,
+      "switches": 38,
+      "objective": 92.83045325779037,
+      "invoked_frames": 230,
+      "invoked_fraction": 0.115,
+      "override_count": 1,
+      "delta_arb": 0.1
+    },
+    {
+      "idf1_proxy": 98.53045325779037,
+      "switches": 38,
+      "objective": 92.83045325779037,
+      "invoked_frames": 230,
+      "invoked_fraction": 0.115,
+      "override_count": 1,
+      "delta_arb": 0.15
+    },
+    {
+      "idf1_proxy": 98.53045325779037,
+      "switches": 38,
+      "objective": 92.83045325779037,
+      "invoked_frames": 230,
+      "invoked_fraction": 0.115,
+      "override_count": 1,
+      "delta_arb": 0.2
+    }
+  ],
+  "val_read": false
+}

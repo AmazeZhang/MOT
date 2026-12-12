@@ -1,0 +1,943 @@
+{
+  "part_a": [
+    {
+      "arm": "A1_SMP_MARGIN_ONLY_CTRL",
+      "seq": "dancetrack0004",
+      "overrides": [
+        {
+          "frame": 122,
+          "t_pre": 119,
+          "track_ids": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "diff_tids": [
+            4
+          ],
+          "fast_local": {
+            "1": 1,
+            "3": 2,
+            "4": 3,
+            "5": 0
+          },
+          "sam_local": {
+            "1": 1,
+            "3": 2,
+            "4": 4,
+            "5": 0
+          },
+          "mean_gain": 0.23207969963550568,
+          "min_pair_margin": 0.23207969963550568
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 128,
+        "invoked_fraction": 0.10640066500415628,
+        "sam_calls": 128,
+        "sam_steps": 269,
+        "windows_count": 16,
+        "override_count": 1,
+        "skip_count": 58,
+        "sam_time_ms": 30488.244723528624,
+        "peak_vram_gib": 3.6616768836975098,
+        "delta_arb": 0.15
+      }
+    },
+    {
+      "arm": "A1_SMP_MARGIN_ONLY_CTRL",
+      "seq": "dancetrack0014",
+      "overrides": [
+        {
+          "frame": 8,
+          "t_pre": 2,
+          "track_ids": [
+            1,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "diff_tids": [
+            11
+          ],
+          "fast_local": {
+            "1": 8,
+            "6": 6,
+            "7": 5,
+            "9": 3,
+            "10": 10,
+            "11": 9
+          },
+          "sam_local": {
+            "1": 8,
+            "6": 6,
+            "7": 5,
+            "9": 3,
+            "10": 10,
+            "11": 12
+          },
+          "mean_gain": 0.1530085802078247,
+          "min_pair_margin": 0.1530085802078247
+        },
+        {
+          "frame": 87,
+          "t_pre": 71,
+          "track_ids": [
+            3,
+            6,
+            7,
+            8
+          ],
+          "diff_tids": [
+            3,
+            7
+          ],
+          "fast_local": {
+            "3": null,
+            "6": null,
+            "7": 6,
+            "8": null
+          },
+          "sam_local": {
+            "3": 6,
+            "6": null,
+            "7": 9,
+            "8": null
+          },
+          "mean_gain": 0.5262310206890106,
+          "min_pair_margin": 0.4570900797843933
+        },
+        {
+          "frame": 107,
+          "t_pre": 93,
+          "track_ids": [
+            3,
+            4,
+            5,
+            11
+          ],
+          "diff_tids": [
+            11
+          ],
+          "fast_local": {
+            "3": 8,
+            "4": null,
+            "5": 7,
+            "11": 4
+          },
+          "sam_local": {
+            "3": 8,
+            "4": null,
+            "5": 7,
+            "11": 10
+          },
+          "mean_gain": 0.15783590078353882,
+          "min_pair_margin": 0.15783590078353882
+        },
+        {
+          "frame": 342,
+          "t_pre": 332,
+          "track_ids": [
+            3,
+            7,
+            9,
+            10,
+            12,
+            16
+          ],
+          "diff_tids": [
+            16
+          ],
+          "fast_local": {
+            "3": 8,
+            "7": 0,
+            "9": 7,
+            "10": 5,
+            "12": 3,
+            "16": 1
+          },
+          "sam_local": {
+            "3": 8,
+            "7": 0,
+            "9": 7,
+            "10": 5,
+            "12": 3,
+            "16": 11
+          },
+          "mean_gain": 0.1560024917125702,
+          "min_pair_margin": 0.1560024917125702
+        },
+        {
+          "frame": 623,
+          "t_pre": 614,
+          "track_ids": [
+            1,
+            24
+          ],
+          "diff_tids": [
+            1
+          ],
+          "fast_local": {
+            "1": 3,
+            "24": null
+          },
+          "sam_local": {
+            "1": 8,
+            "24": null
+          },
+          "mean_gain": 0.38362130522727966,
+          "min_pair_margin": 0.38362130522727966
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 383,
+        "invoked_fraction": 0.3183707398171239,
+        "sam_calls": 383,
+        "sam_steps": 790,
+        "windows_count": 47,
+        "override_count": 7,
+        "skip_count": 201,
+        "sam_time_ms": 90358.57142833993,
+        "peak_vram_gib": 3.724453926086426,
+        "delta_arb": 0.15
+      }
+    },
+    {
+      "arm": "A2_B2_VG_FSCA_SAM2L",
+      "seq": "dancetrack0004",
+      "overrides": [
+        {
+          "frame": 122,
+          "t_pre": 119,
+          "track_ids": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "diff_tids": [
+            4
+          ],
+          "fast_local": {
+            "1": 1,
+            "3": 2,
+            "4": 3,
+            "5": 0
+          },
+          "sam_local": {
+            "1": 1,
+            "3": 2,
+            "4": 4,
+            "5": 0
+          },
+          "mean_gain": 0.23207969963550568,
+          "min_pair_margin": 0.23207969963550568
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 105,
+        "invoked_fraction": 0.08728179551122195,
+        "sam_calls": 105,
+        "sam_steps": 247,
+        "windows_count": 14,
+        "override_count": 1,
+        "skip_count": 57,
+        "sam_time_ms": 28382.73055618629,
+        "peak_vram_gib": 3.707742214202881,
+        "delta_arb": 0.15
+      }
+    },
+    {
+      "arm": "A2_B2_VG_FSCA_SAM2L",
+      "seq": "dancetrack0014",
+      "overrides": [
+        {
+          "frame": 8,
+          "t_pre": 2,
+          "track_ids": [
+            1,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "diff_tids": [
+            11
+          ],
+          "fast_local": {
+            "1": 8,
+            "6": 6,
+            "7": 5,
+            "9": 3,
+            "10": 10,
+            "11": 9
+          },
+          "sam_local": {
+            "1": 8,
+            "6": 6,
+            "7": 5,
+            "9": 3,
+            "10": 10,
+            "11": 12
+          },
+          "mean_gain": 0.1530085802078247,
+          "min_pair_margin": 0.1530085802078247
+        },
+        {
+          "frame": 87,
+          "t_pre": 71,
+          "track_ids": [
+            3,
+            6,
+            7,
+            8
+          ],
+          "diff_tids": [
+            3,
+            7
+          ],
+          "fast_local": {
+            "3": null,
+            "6": null,
+            "7": 6,
+            "8": null
+          },
+          "sam_local": {
+            "3": 6,
+            "6": null,
+            "7": 9,
+            "8": null
+          },
+          "mean_gain": 0.5264623314142227,
+          "min_pair_margin": 0.4574016034603119
+        },
+        {
+          "frame": 107,
+          "t_pre": 93,
+          "track_ids": [
+            3,
+            4,
+            5,
+            11
+          ],
+          "diff_tids": [
+            11
+          ],
+          "fast_local": {
+            "3": 8,
+            "4": null,
+            "5": 7,
+            "11": 4
+          },
+          "sam_local": {
+            "3": 8,
+            "4": null,
+            "5": 7,
+            "11": 10
+          },
+          "mean_gain": 0.15783590078353882,
+          "min_pair_margin": 0.15783590078353882
+        },
+        {
+          "frame": 342,
+          "t_pre": 332,
+          "track_ids": [
+            3,
+            7,
+            9,
+            10,
+            12,
+            16
+          ],
+          "diff_tids": [
+            16
+          ],
+          "fast_local": {
+            "3": 8,
+            "7": 0,
+            "9": 7,
+            "10": 5,
+            "12": 3,
+            "16": 1
+          },
+          "sam_local": {
+            "3": 8,
+            "7": 0,
+            "9": 7,
+            "10": 5,
+            "12": 3,
+            "16": 11
+          },
+          "mean_gain": 0.1560024917125702,
+          "min_pair_margin": 0.1560024917125702
+        },
+        {
+          "frame": 580,
+          "t_pre": 574,
+          "track_ids": [
+            9,
+            18
+          ],
+          "diff_tids": [
+            18
+          ],
+          "fast_local": {
+            "9": 1,
+            "18": 5
+          },
+          "sam_local": {
+            "9": 1,
+            "18": 10
+          },
+          "mean_gain": 0.17774531245231628,
+          "min_pair_margin": 0.17774531245231628
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 403,
+        "invoked_fraction": 0.3349958437240233,
+        "sam_calls": 403,
+        "sam_steps": 854,
+        "windows_count": 52,
+        "override_count": 8,
+        "skip_count": 228,
+        "sam_time_ms": 92268.55507411528,
+        "peak_vram_gib": 3.7236971855163574,
+        "delta_arb": 0.15
+      }
+    }
+  ],
+  "part_b1": [
+    {
+      "arm": "B3_FDTA_VG_FSCA_SAM2L",
+      "seq": "dancetrack0004",
+      "overrides": [
+        {
+          "frame": 128,
+          "t_pre": 117,
+          "track_ids": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "diff_tids": [
+            5
+          ],
+          "fast_local": {
+            "0": 4,
+            "1": 3,
+            "2": 2,
+            "3": 1,
+            "5": null
+          },
+          "sam_local": {
+            "0": 4,
+            "1": 3,
+            "2": 2,
+            "3": 1,
+            "5": 0
+          },
+          "mean_gain": 0.28979459404945374,
+          "min_pair_margin": 0.28979459404945374
+        },
+        {
+          "frame": 129,
+          "t_pre": 117,
+          "track_ids": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "diff_tids": [
+            5
+          ],
+          "fast_local": {
+            "0": 4,
+            "1": 3,
+            "2": 2,
+            "3": 1,
+            "5": null
+          },
+          "sam_local": {
+            "0": 4,
+            "1": 3,
+            "2": 2,
+            "3": 1,
+            "5": 0
+          },
+          "mean_gain": 0.3768513798713684,
+          "min_pair_margin": 0.3768513798713684
+        },
+        {
+          "frame": 165,
+          "t_pre": 155,
+          "track_ids": [
+            8,
+            9,
+            10
+          ],
+          "diff_tids": [
+            8
+          ],
+          "fast_local": {
+            "8": null,
+            "9": null,
+            "10": null
+          },
+          "sam_local": {
+            "8": 0,
+            "9": null,
+            "10": null
+          },
+          "mean_gain": 0.32317668199539185,
+          "min_pair_margin": 0.32317668199539185
+        },
+        {
+          "frame": 166,
+          "t_pre": 155,
+          "track_ids": [
+            8,
+            9,
+            10
+          ],
+          "diff_tids": [
+            8
+          ],
+          "fast_local": {
+            "8": null,
+            "9": null,
+            "10": null
+          },
+          "sam_local": {
+            "8": 0,
+            "9": null,
+            "10": null
+          },
+          "mean_gain": 0.30380019545555115,
+          "min_pair_margin": 0.30380019545555115
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 290,
+        "invoked_fraction": 0.24106400665004157,
+        "sam_calls": 290,
+        "sam_steps": 648,
+        "windows_count": 33,
+        "override_count": 4,
+        "skip_count": 158,
+        "sam_time_ms": 60691.113219363615,
+        "peak_vram_gib": 3.7124266624450684,
+        "delta_arb": 0.2
+      }
+    },
+    {
+      "arm": "B3_FDTA_VG_FSCA_SAM2L",
+      "seq": "dancetrack0005",
+      "overrides": [
+        {
+          "frame": 8,
+          "t_pre": 1,
+          "track_ids": [
+            0,
+            1,
+            2
+          ],
+          "diff_tids": [
+            1
+          ],
+          "fast_local": {
+            "0": 2,
+            "1": 1,
+            "2": 0
+          },
+          "sam_local": {
+            "0": 2,
+            "1": 3,
+            "2": 0
+          },
+          "mean_gain": 0.43918596813455224,
+          "min_pair_margin": 0.43918596813455224
+        },
+        {
+          "frame": 72,
+          "t_pre": 63,
+          "track_ids": [
+            1,
+            2,
+            3
+          ],
+          "diff_tids": [
+            2
+          ],
+          "fast_local": {
+            "1": 5,
+            "2": 0,
+            "3": 2
+          },
+          "sam_local": {
+            "1": 5,
+            "2": 3,
+            "3": 2
+          },
+          "mean_gain": 0.22368735074996948,
+          "min_pair_margin": 0.22368735074996948
+        },
+        {
+          "frame": 194,
+          "t_pre": 188,
+          "track_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diff_tids": [
+            1
+          ],
+          "fast_local": {
+            "0": 3,
+            "1": 4,
+            "2": 0,
+            "3": 2
+          },
+          "sam_local": {
+            "0": 3,
+            "1": 1,
+            "2": 0,
+            "3": 2
+          },
+          "mean_gain": 0.2067490816116333,
+          "min_pair_margin": 0.2067490816116333
+        },
+        {
+          "frame": 515,
+          "t_pre": 506,
+          "track_ids": [
+            6,
+            7,
+            8
+          ],
+          "diff_tids": [
+            6
+          ],
+          "fast_local": {
+            "6": null,
+            "7": null,
+            "8": null
+          },
+          "sam_local": {
+            "6": 4,
+            "7": null,
+            "8": null
+          },
+          "mean_gain": 0.2885424494743347,
+          "min_pair_margin": 0.2885424494743347
+        },
+        {
+          "frame": 1156,
+          "t_pre": 1144,
+          "track_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "diff_tids": [
+            1
+          ],
+          "fast_local": {
+            "0": 2,
+            "1": 0,
+            "2": 4,
+            "3": 1
+          },
+          "sam_local": {
+            "0": 2,
+            "1": 3,
+            "2": 4,
+            "3": 1
+          },
+          "mean_gain": 0.25759637355804443,
+          "min_pair_margin": 0.25759637355804443
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 335,
+        "invoked_fraction": 0.27847049044056527,
+        "sam_calls": 335,
+        "sam_steps": 575,
+        "windows_count": 35,
+        "override_count": 5,
+        "skip_count": 120,
+        "sam_time_ms": 61814.67511376832,
+        "peak_vram_gib": 3.6824355125427246,
+        "delta_arb": 0.2
+      }
+    },
+    {
+      "arm": "B3_FDTA_VG_FSCA_SAM2L",
+      "seq": "dancetrack0014",
+      "overrides": [
+        {
+          "frame": 38,
+          "t_pre": 30,
+          "track_ids": [
+            4,
+            9
+          ],
+          "diff_tids": [
+            9
+          ],
+          "fast_local": {
+            "4": 4,
+            "9": null
+          },
+          "sam_local": {
+            "4": 4,
+            "9": 5
+          },
+          "mean_gain": 0.3690078854560852,
+          "min_pair_margin": 0.3690078854560852
+        },
+        {
+          "frame": 47,
+          "t_pre": 39,
+          "track_ids": [
+            9,
+            12
+          ],
+          "diff_tids": [
+            9
+          ],
+          "fast_local": {
+            "9": null,
+            "12": null
+          },
+          "sam_local": {
+            "9": 6,
+            "12": null
+          },
+          "mean_gain": 0.3602004647254944,
+          "min_pair_margin": 0.3602004647254944
+        },
+        {
+          "frame": 57,
+          "t_pre": 39,
+          "track_ids": [
+            9,
+            12
+          ],
+          "diff_tids": [
+            12
+          ],
+          "fast_local": {
+            "9": null,
+            "12": null
+          },
+          "sam_local": {
+            "9": null,
+            "12": 9
+          },
+          "mean_gain": 0.3342706561088562,
+          "min_pair_margin": 0.3342706561088562
+        },
+        {
+          "frame": 445,
+          "t_pre": 427,
+          "track_ids": [
+            21,
+            22
+          ],
+          "diff_tids": [
+            22
+          ],
+          "fast_local": {
+            "21": 12,
+            "22": null
+          },
+          "sam_local": {
+            "21": 12,
+            "22": 1
+          },
+          "mean_gain": 0.38285529613494873,
+          "min_pair_margin": 0.38285529613494873
+        },
+        {
+          "frame": 603,
+          "t_pre": 597,
+          "track_ids": [
+            6,
+            23
+          ],
+          "diff_tids": [
+            23
+          ],
+          "fast_local": {
+            "6": 1,
+            "23": null
+          },
+          "sam_local": {
+            "6": 1,
+            "23": 0
+          },
+          "mean_gain": 0.29937052726745605,
+          "min_pair_margin": 0.29937052726745605
+        }
+      ],
+      "summary": {
+        "total_frames": 1203,
+        "invoked_frames": 846,
+        "invoked_fraction": 0.7032418952618454,
+        "sam_calls": 846,
+        "sam_steps": 2350,
+        "windows_count": 152,
+        "override_count": 10,
+        "skip_count": 330,
+        "sam_time_ms": 198748.35497082677,
+        "peak_vram_gib": 3.724700927734375,
+        "delta_arb": 0.2
+      }
+    },
+    {
+      "arm": "B3_FDTA_VG_FSCA_SAM2L",
+      "seq": "dancetrack0018",
+      "overrides": [
+        {
+          "frame": 41,
+          "t_pre": 24,
+          "track_ids": [
+            8,
+            9
+          ],
+          "diff_tids": [
+            9
+          ],
+          "fast_local": {
+            "8": null,
+            "9": null
+          },
+          "sam_local": {
+            "8": null,
+            "9": 3
+          },
+          "mean_gain": 0.41609007120132446,
+          "min_pair_margin": 0.41609007120132446
+        },
+        {
+          "frame": 64,
+          "t_pre": 51,
+          "track_ids": [
+            7,
+            11,
+            12
+          ],
+          "diff_tids": [
+            12
+          ],
+          "fast_local": {
+            "7": null,
+            "11": null,
+            "12": null
+          },
+          "sam_local": {
+            "7": null,
+            "11": null,
+            "12": 0
+          },
+          "mean_gain": 0.46004581451416016,
+          "min_pair_margin": 0.46004581451416016
+        },
+        {
+          "frame": 95,
+          "t_pre": 87,
+          "track_ids": [
+            7,
+            13
+          ],
+          "diff_tids": [
+            13
+          ],
+          "fast_local": {
+            "7": 2,
+            "13": null
+          },
+          "sam_local": {
+            "7": 2,
+            "13": 1
+          },
+          "mean_gain": 0.5858215093612671,
+          "min_pair_margin": 0.5858215093612671
+        },
+        {
+          "frame": 113,
+          "t_pre": 95,
+          "track_ids": [
+            2,
+            13
+          ],
+          "diff_tids": [
+            13
+          ],
+          "fast_local": {
+            "2": 4,
+            "13": null
+          },
+          "sam_local": {
+            "2": 4,
+            "13": 0
+          },
+          "mean_gain": 0.4318465292453766,
+          "min_pair_margin": 0.4318465292453766
+        },
+        {
+          "frame": 143,
+          "t_pre": 130,
+          "track_ids": [
+            14,
+            16
+          ],
+          "diff_tids": [
+            16
+          ],
+          "fast_local": {
+            "14": 5,
+            "16": null
+          },
+          "sam_local": {
+            "14": 5,
+            "16": 0
+          },
+          "mean_gain": 0.3910766839981079,
+          "min_pair_margin": 0.3910766839981079
+        }
+      ],
+      "summary": {
+        "total_frames": 503,
+        "invoked_frames": 330,
+        "invoked_fraction": 0.6560636182902585,
+        "sam_calls": 330,
+        "sam_steps": 984,
+        "windows_count": 56,
+        "override_count": 13,
+        "skip_count": 114,
+        "sam_time_ms": 79515.11408819351,
+        "peak_vram_gib": 3.7454323768615723,
+        "delta_arb": 0.2
+      }
+    }
+  ]
+}

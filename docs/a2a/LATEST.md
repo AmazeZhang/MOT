@@ -1,7 +1,26 @@
 # Latest Experiment Handoff
 
-<!-- S33_DESIGN_HANDOFF -->
-## 当前任务 · S33（`DESIGN_READY_NOT_RUN` · 统一免训练快慢协同 `VG-FSCA` 双范式验证：Part A `B2_PAFPN_RT` 独立快慢 Pareto + Part B1 CVPR 2026 `FDTA` 70+ SOTA 锚点）
+<!-- S33_RUNTIME_HANDOFF -->
+## 当前任务 · S33 已完成并归档（`COMPLETED_NEGATIVE_PRIMARY_GATES_NOT_MET / NO_PROMOTION` · 审计 `WARN` · 决定 `CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`）
+
+- **状态声明**：服务器端已按冻结协议 `s33_vg_fsca_fast_slow_and_fdta_sota_20261211` 在 `tmux` 会话 `s33` 全流程执行完毕（`Stage A0 → A1 → B → C → D(NOT_TRIGGERED) → E`），完成确定性原始 CSV 核验与两路独立只读审阅。**总耗 `6.815h` 墙钟 / `8.481 GPUh`（`61/61` 次受保护启动严格使用物理 GPU `{1,2,3,4,6,7}` UUID，物理 GPU `0/5` 零触碰）/ `7.257 GiB` 额外磁盘**；原 `mot-det`（`310` 包）与历史 S26–S32 工件零修改；未执行自动 `git commit/push` 或 CodaBench 上传。
+- **Part A · 独立快慢 Pareto（DanceTrack `val25` `25,508` 帧 · 冻结 S27 `B2_PAFPN_RT seed73`）**：
+  - `Stage A1` 冒烟门 (`dancetrack0004`) 通过（`A2 = 61.669719` vs `A0 = 61.379665`，`+0.290054`，`4.463 GiB`，`0.055h`）。
+  - 全量 `val25`：`A0_B2_PAFPN_RT_FAST = 60.246217 HOTA / 45.359015 AssA / 60.893389 IDF1 / 2109 IDSW @ 19.124 FPS / 0.755 GiB`；`A1_SMP_MARGIN_ONLY_CTRL = 60.120159 @ 12.734 FPS`（`val25 SAM2 24.224%`）；`A2_B2_VG_FSCA_SAM2L = 60.145807 @ 13.060 FPS / 4.463 GiB`（`val25 SAM2 22.754%`, `61` 次纠偏）。`A2` 相对黑盒 `A1` 略占优（`+0.025648` 且更低触发），但相对快基线 `A0` 净差 **`-0.100410 HOTA`** 且训练标定阈值迁移到 `val25` 超出 `<= 15%` 门限（`pass_gate = false`，条件 `5%/10%` Pareto 未触发）。
+- **Part B1 · CVPR 2026 `FDTA`（官方 `DanceTrack.pth` · 纯 RGB 无深度图推理）**：
+  - **强制零泄漏审计**：`B0_FDTA_ORIG = 64.638019 HOTA / 55.763865 AssA / 75.275916 DetA / 69.837780 IDF1 / 2694 IDSW @ 10.433 FPS`（处于 `[63.0, 74.5]` 区间，判定 `CASE_1_CLEAN_DANCETRACK_VAL25 / CLEAN_TRAIN_ONLY`），并定量记录 `object_max_runnerup_competing_drops=3688` 与 `post_gap_miss_tolerance_deletions=1377`。
+  - **受控消融（`val25`）**：上游简单切换 `B1_FDTA_HUNGARIAN_CTRL` 达 **`64.918709 HOTA / 56.315762 AssA / 2531 IDSW @ 10.510 FPS`**（`+0.280690 HOTA / -163 IDSW` vs `B0`）；事后硬特征掩蔽+余弦重连 `B2_FDTA_VG_HYGIENE = 63.094282 HOTA / 3244 IDSW @ 10.406 FPS`（`-1.543737` vs `B0`）；`B3_FDTA_VG_FSCA_SAM2L = 63.012350 HOTA @ 6.818 FPS / 4.430 GiB`（`val25 SAM2 48.518%`, `288` 次纠偏）。两支线均未过晋级门（`NO_PROMOTION`），`B3_CTRL` 与 `test35` ZIP 均 `NOT_TRIGGERED`。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/EXPERIMENT_AUDIT.md) = **`WARN`**（全量 `1,872` 单元格 CSV 对齐、GPU `0/5` 排除、环境不变量、零 `val` 调参均核验无误；保留早期 `s33_a1_part_a_cal*` 失败/超预算试次及 `val25` 触发率漂移披露；`independent_reproduction: NOT_RUN`）。
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION`**。
+  - **精确下一步**：按反兔子洞政策正式关闭 S33 事后外挂路线（**`CLOSE_S33_POST_HOC_VG_FSCA_ROUTE`**，禁止 `val25` 事后调参）；已完整交付审阅报告与干净工作区，等待用户确认后可另行通知提交/推送（`NO auto commit/push`）。
+
+[权威报告](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/README.md) · [实验审计](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/CLAIMS_FROM_RESULTS.md) · [S33 任务书](S33_VG_FSCA_FAST_SLOW_AND_FDTA_SOTA_TASK.md) · [S33 冻结协议](../../manifests/protocols/s33_vg_fsca_fast_slow_and_fdta_sota_20261211.yaml)
+
+---
+
+<!-- S33_DESIGN_HISTORY -->
+## 立项历史 · S33（`DESIGN_READY_NOT_RUN` 原立项设计摘要）
 
 - **状态声明**：研究端已于 2026-12-11 完成 S32 复核与路线 B 上游真实代码/权重实查（核验 `Spongebobbbbbbbb/FDTA` 具备完整 `.py` 源码与 HF `DanceTrack.pth` / `SportsMOT.pth`，且 `submit_and_evaluate.py` 推理零深度图依赖），并经用户确认采用 **A + B1 组合推进**，冻结 S33 协议与任务书（**尚未执行、尚未产生任何新指标**）。
 - **核心设计（零重训、零主环境修改、复用已落盘 `sam2.1_hiera_large.pt`）**：
