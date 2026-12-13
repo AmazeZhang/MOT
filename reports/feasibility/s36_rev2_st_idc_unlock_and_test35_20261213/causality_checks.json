@@ -1,0 +1,103 @@
+{
+  "at": "2026-12-13T14:40:25.466139+08:00",
+  "dancetrack0004": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A1_S0_RULE_CTRL": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A2_S0_M3_ONLINE": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A3_KIN_LINK_CTRL": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    },
+    "A4_ST_IDC_LINK": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 791,
+      "trunc_rows_le_200": 791,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    }
+  },
+  "gpu1_profile_dancetrack0004": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "frames": 1203,
+      "elapsed_seconds": 99.13005573197734,
+      "fps": 12.13557271926295,
+      "peak_vram_gib": 2.1700797080993652,
+      "reused_from_s36_v1": true
+    },
+    "A1_S0_RULE_CTRL": {
+      "frames": 1203,
+      "elapsed_seconds": 99.23374213301577,
+      "fps": 12.122892618394498,
+      "peak_vram_gib": 2.1700797080993652,
+      "reused_from_s36_v1": true
+    },
+    "A2_S0_M3_ONLINE": {
+      "frames": 1203,
+      "elapsed_seconds": 100.80401920597069,
+      "fps": 11.934047962333088,
+      "peak_vram_gib": 2.1701269149780273,
+      "reused_from_s36_v1": true
+    },
+    "A3_KIN_LINK_CTRL": {
+      "frames": 1203,
+      "elapsed_seconds": 100.80076035798993,
+      "fps": 11.934433785296786,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    },
+    "A4_ST_IDC_LINK": {
+      "frames": 1203,
+      "elapsed_seconds": 101.26795400097035,
+      "fps": 11.879374989529984,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "frames": 1203,
+      "elapsed_seconds": 101.63671733706724,
+      "fps": 11.836273656993269,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    }
+  }
+}

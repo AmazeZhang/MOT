@@ -1,0 +1,1043 @@
+{
+  "schema_version": "mot-report-v1",
+  "scope": "val25_unseen",
+  "unit_tests": {
+    "at": "2026-12-13T13:41:26.278104+08:00",
+    "physical_gpu": 1,
+    "s0_parity": {
+      "checked_object_steps": 297,
+      "max_pred_masks_abs_diff": 0.0,
+      "max_logit_abs_diff": 9.08970832824707e-07,
+      "max_obj_ptr_abs_diff": 0.0,
+      "passed": true
+    },
+    "st_idc_unit_tests": {
+      "st_idc_trainable_params": 478338,
+      "param_budget_ok": true,
+      "full_links": 1,
+      "trunc_links": 1,
+      "max_lookahead": 60,
+      "prefix_200_diffs": 0,
+      "passed": true
+    },
+    "passed": true
+  },
+  "s36_v1_readonly_integrity": {
+    "verified_files": 147,
+    "mismatches": 0
+  },
+  "gpu1_profile_dancetrack0004": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "frames": 1203,
+      "elapsed_seconds": 99.13005573197734,
+      "fps": 12.13557271926295,
+      "peak_vram_gib": 2.1700797080993652,
+      "reused_from_s36_v1": true
+    },
+    "A1_S0_RULE_CTRL": {
+      "frames": 1203,
+      "elapsed_seconds": 99.23374213301577,
+      "fps": 12.122892618394498,
+      "peak_vram_gib": 2.1700797080993652,
+      "reused_from_s36_v1": true
+    },
+    "A2_S0_M3_ONLINE": {
+      "frames": 1203,
+      "elapsed_seconds": 100.80401920597069,
+      "fps": 11.934047962333088,
+      "peak_vram_gib": 2.1701269149780273,
+      "reused_from_s36_v1": true
+    },
+    "A3_KIN_LINK_CTRL": {
+      "frames": 1203,
+      "elapsed_seconds": 100.80076035798993,
+      "fps": 11.934433785296786,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    },
+    "A4_ST_IDC_LINK": {
+      "frames": 1203,
+      "elapsed_seconds": 101.26795400097035,
+      "fps": 11.879374989529984,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "frames": 1203,
+      "elapsed_seconds": 101.63671733706724,
+      "fps": 11.836273656993269,
+      "peak_vram_gib": 2.1701269149780273,
+      "max_lookahead_verified": 60
+    }
+  },
+  "causality_dancetrack0004": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A1_S0_RULE_CTRL": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A2_S0_M3_ONLINE": {
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "passed": true,
+      "reused_from_s36_v1": true
+    },
+    "A3_KIN_LINK_CTRL": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    },
+    "A4_ST_IDC_LINK": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 791,
+      "trunc_rows_le_200": 791,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 792,
+      "trunc_rows_le_200": 792,
+      "exact_diffs": 0,
+      "max_lookahead_verified": 60,
+      "passed": true
+    }
+  },
+  "clear_overlap_val25": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 22,
+          "high_overlap": 15,
+          "after_gap": 18
+        },
+        "dancetrack0005": {
+          "idsw": 5,
+          "high_overlap": 5,
+          "after_gap": 3
+        },
+        "dancetrack0007": {
+          "idsw": 10,
+          "high_overlap": 5,
+          "after_gap": 8
+        },
+        "dancetrack0010": {
+          "idsw": 7,
+          "high_overlap": 5,
+          "after_gap": 7
+        },
+        "dancetrack0014": {
+          "idsw": 71,
+          "high_overlap": 51,
+          "after_gap": 56
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 49,
+          "high_overlap": 38,
+          "after_gap": 39
+        },
+        "dancetrack0025": {
+          "idsw": 11,
+          "high_overlap": 5,
+          "after_gap": 5
+        },
+        "dancetrack0026": {
+          "idsw": 121,
+          "high_overlap": 83,
+          "after_gap": 86
+        },
+        "dancetrack0030": {
+          "idsw": 13,
+          "high_overlap": 12,
+          "after_gap": 11
+        },
+        "dancetrack0034": {
+          "idsw": 59,
+          "high_overlap": 42,
+          "after_gap": 47
+        },
+        "dancetrack0035": {
+          "idsw": 26,
+          "high_overlap": 20,
+          "after_gap": 18
+        },
+        "dancetrack0041": {
+          "idsw": 159,
+          "high_overlap": 75,
+          "after_gap": 142
+        },
+        "dancetrack0043": {
+          "idsw": 17,
+          "high_overlap": 8,
+          "after_gap": 12
+        },
+        "dancetrack0047": {
+          "idsw": 20,
+          "high_overlap": 17,
+          "after_gap": 13
+        },
+        "dancetrack0058": {
+          "idsw": 7,
+          "high_overlap": 6,
+          "after_gap": 6
+        },
+        "dancetrack0063": {
+          "idsw": 159,
+          "high_overlap": 85,
+          "after_gap": 97
+        },
+        "dancetrack0065": {
+          "idsw": 4,
+          "high_overlap": 2,
+          "after_gap": 2
+        },
+        "dancetrack0073": {
+          "idsw": 13,
+          "high_overlap": 10,
+          "after_gap": 12
+        },
+        "dancetrack0077": {
+          "idsw": 6,
+          "high_overlap": 6,
+          "after_gap": 3
+        },
+        "dancetrack0079": {
+          "idsw": 37,
+          "high_overlap": 31,
+          "after_gap": 30
+        },
+        "dancetrack0081": {
+          "idsw": 79,
+          "high_overlap": 40,
+          "after_gap": 66
+        },
+        "dancetrack0090": {
+          "idsw": 48,
+          "high_overlap": 32,
+          "after_gap": 46
+        },
+        "dancetrack0094": {
+          "idsw": 75,
+          "high_overlap": 45,
+          "after_gap": 61
+        },
+        "dancetrack0097": {
+          "idsw": 7,
+          "high_overlap": 2,
+          "after_gap": 6
+        }
+      },
+      "combined": {
+        "idsw": 1025,
+        "high_overlap": 640,
+        "after_gap": 794
+      }
+    },
+    "A1_S0_RULE_CTRL": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 24,
+          "high_overlap": 19,
+          "after_gap": 18
+        },
+        "dancetrack0005": {
+          "idsw": 13,
+          "high_overlap": 13,
+          "after_gap": 3
+        },
+        "dancetrack0007": {
+          "idsw": 10,
+          "high_overlap": 5,
+          "after_gap": 8
+        },
+        "dancetrack0010": {
+          "idsw": 7,
+          "high_overlap": 5,
+          "after_gap": 7
+        },
+        "dancetrack0014": {
+          "idsw": 79,
+          "high_overlap": 58,
+          "after_gap": 58
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 51,
+          "high_overlap": 39,
+          "after_gap": 34
+        },
+        "dancetrack0025": {
+          "idsw": 13,
+          "high_overlap": 5,
+          "after_gap": 4
+        },
+        "dancetrack0026": {
+          "idsw": 122,
+          "high_overlap": 81,
+          "after_gap": 86
+        },
+        "dancetrack0030": {
+          "idsw": 11,
+          "high_overlap": 11,
+          "after_gap": 8
+        },
+        "dancetrack0034": {
+          "idsw": 58,
+          "high_overlap": 42,
+          "after_gap": 45
+        },
+        "dancetrack0035": {
+          "idsw": 26,
+          "high_overlap": 20,
+          "after_gap": 16
+        },
+        "dancetrack0041": {
+          "idsw": 166,
+          "high_overlap": 77,
+          "after_gap": 144
+        },
+        "dancetrack0043": {
+          "idsw": 19,
+          "high_overlap": 12,
+          "after_gap": 14
+        },
+        "dancetrack0047": {
+          "idsw": 23,
+          "high_overlap": 20,
+          "after_gap": 15
+        },
+        "dancetrack0058": {
+          "idsw": 7,
+          "high_overlap": 6,
+          "after_gap": 6
+        },
+        "dancetrack0063": {
+          "idsw": 175,
+          "high_overlap": 100,
+          "after_gap": 99
+        },
+        "dancetrack0065": {
+          "idsw": 4,
+          "high_overlap": 2,
+          "after_gap": 2
+        },
+        "dancetrack0073": {
+          "idsw": 13,
+          "high_overlap": 10,
+          "after_gap": 12
+        },
+        "dancetrack0077": {
+          "idsw": 6,
+          "high_overlap": 6,
+          "after_gap": 2
+        },
+        "dancetrack0079": {
+          "idsw": 42,
+          "high_overlap": 34,
+          "after_gap": 33
+        },
+        "dancetrack0081": {
+          "idsw": 91,
+          "high_overlap": 50,
+          "after_gap": 71
+        },
+        "dancetrack0090": {
+          "idsw": 58,
+          "high_overlap": 39,
+          "after_gap": 52
+        },
+        "dancetrack0094": {
+          "idsw": 77,
+          "high_overlap": 49,
+          "after_gap": 62
+        },
+        "dancetrack0097": {
+          "idsw": 7,
+          "high_overlap": 2,
+          "after_gap": 6
+        }
+      },
+      "combined": {
+        "idsw": 1102,
+        "high_overlap": 705,
+        "after_gap": 805
+      }
+    },
+    "A2_S0_M3_ONLINE": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 25,
+          "high_overlap": 20,
+          "after_gap": 17
+        },
+        "dancetrack0005": {
+          "idsw": 37,
+          "high_overlap": 28,
+          "after_gap": 2
+        },
+        "dancetrack0007": {
+          "idsw": 16,
+          "high_overlap": 11,
+          "after_gap": 7
+        },
+        "dancetrack0010": {
+          "idsw": 7,
+          "high_overlap": 5,
+          "after_gap": 7
+        },
+        "dancetrack0014": {
+          "idsw": 108,
+          "high_overlap": 83,
+          "after_gap": 60
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 57,
+          "high_overlap": 47,
+          "after_gap": 33
+        },
+        "dancetrack0025": {
+          "idsw": 25,
+          "high_overlap": 11,
+          "after_gap": 6
+        },
+        "dancetrack0026": {
+          "idsw": 171,
+          "high_overlap": 115,
+          "after_gap": 87
+        },
+        "dancetrack0030": {
+          "idsw": 11,
+          "high_overlap": 11,
+          "after_gap": 7
+        },
+        "dancetrack0034": {
+          "idsw": 67,
+          "high_overlap": 51,
+          "after_gap": 45
+        },
+        "dancetrack0035": {
+          "idsw": 33,
+          "high_overlap": 27,
+          "after_gap": 21
+        },
+        "dancetrack0041": {
+          "idsw": 189,
+          "high_overlap": 86,
+          "after_gap": 144
+        },
+        "dancetrack0043": {
+          "idsw": 29,
+          "high_overlap": 21,
+          "after_gap": 19
+        },
+        "dancetrack0047": {
+          "idsw": 45,
+          "high_overlap": 44,
+          "after_gap": 19
+        },
+        "dancetrack0058": {
+          "idsw": 6,
+          "high_overlap": 5,
+          "after_gap": 5
+        },
+        "dancetrack0063": {
+          "idsw": 238,
+          "high_overlap": 140,
+          "after_gap": 91
+        },
+        "dancetrack0065": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0073": {
+          "idsw": 15,
+          "high_overlap": 12,
+          "after_gap": 13
+        },
+        "dancetrack0077": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 1
+        },
+        "dancetrack0079": {
+          "idsw": 50,
+          "high_overlap": 44,
+          "after_gap": 36
+        },
+        "dancetrack0081": {
+          "idsw": 116,
+          "high_overlap": 69,
+          "after_gap": 85
+        },
+        "dancetrack0090": {
+          "idsw": 71,
+          "high_overlap": 51,
+          "after_gap": 51
+        },
+        "dancetrack0094": {
+          "idsw": 88,
+          "high_overlap": 51,
+          "after_gap": 61
+        },
+        "dancetrack0097": {
+          "idsw": 5,
+          "high_overlap": 1,
+          "after_gap": 4
+        }
+      },
+      "combined": {
+        "idsw": 1413,
+        "high_overlap": 937,
+        "after_gap": 821
+      }
+    },
+    "A3_KIN_LINK_CTRL": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 25,
+          "high_overlap": 20,
+          "after_gap": 17
+        },
+        "dancetrack0005": {
+          "idsw": 37,
+          "high_overlap": 28,
+          "after_gap": 3
+        },
+        "dancetrack0007": {
+          "idsw": 12,
+          "high_overlap": 10,
+          "after_gap": 4
+        },
+        "dancetrack0010": {
+          "idsw": 5,
+          "high_overlap": 4,
+          "after_gap": 5
+        },
+        "dancetrack0014": {
+          "idsw": 105,
+          "high_overlap": 82,
+          "after_gap": 57
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 55,
+          "high_overlap": 46,
+          "after_gap": 31
+        },
+        "dancetrack0025": {
+          "idsw": 25,
+          "high_overlap": 11,
+          "after_gap": 6
+        },
+        "dancetrack0026": {
+          "idsw": 169,
+          "high_overlap": 114,
+          "after_gap": 85
+        },
+        "dancetrack0030": {
+          "idsw": 10,
+          "high_overlap": 10,
+          "after_gap": 6
+        },
+        "dancetrack0034": {
+          "idsw": 63,
+          "high_overlap": 49,
+          "after_gap": 41
+        },
+        "dancetrack0035": {
+          "idsw": 30,
+          "high_overlap": 23,
+          "after_gap": 19
+        },
+        "dancetrack0041": {
+          "idsw": 179,
+          "high_overlap": 85,
+          "after_gap": 135
+        },
+        "dancetrack0043": {
+          "idsw": 29,
+          "high_overlap": 21,
+          "after_gap": 19
+        },
+        "dancetrack0047": {
+          "idsw": 44,
+          "high_overlap": 43,
+          "after_gap": 18
+        },
+        "dancetrack0058": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 3
+        },
+        "dancetrack0063": {
+          "idsw": 236,
+          "high_overlap": 140,
+          "after_gap": 91
+        },
+        "dancetrack0065": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0073": {
+          "idsw": 15,
+          "high_overlap": 12,
+          "after_gap": 13
+        },
+        "dancetrack0077": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 1
+        },
+        "dancetrack0079": {
+          "idsw": 50,
+          "high_overlap": 44,
+          "after_gap": 36
+        },
+        "dancetrack0081": {
+          "idsw": 112,
+          "high_overlap": 67,
+          "after_gap": 81
+        },
+        "dancetrack0090": {
+          "idsw": 71,
+          "high_overlap": 51,
+          "after_gap": 51
+        },
+        "dancetrack0094": {
+          "idsw": 83,
+          "high_overlap": 51,
+          "after_gap": 58
+        },
+        "dancetrack0097": {
+          "idsw": 5,
+          "high_overlap": 1,
+          "after_gap": 4
+        }
+      },
+      "combined": {
+        "idsw": 1368,
+        "high_overlap": 920,
+        "after_gap": 784
+      }
+    },
+    "A4_ST_IDC_LINK": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 24,
+          "high_overlap": 20,
+          "after_gap": 16
+        },
+        "dancetrack0005": {
+          "idsw": 37,
+          "high_overlap": 28,
+          "after_gap": 3
+        },
+        "dancetrack0007": {
+          "idsw": 12,
+          "high_overlap": 10,
+          "after_gap": 4
+        },
+        "dancetrack0010": {
+          "idsw": 5,
+          "high_overlap": 4,
+          "after_gap": 5
+        },
+        "dancetrack0014": {
+          "idsw": 103,
+          "high_overlap": 81,
+          "after_gap": 55
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 53,
+          "high_overlap": 45,
+          "after_gap": 31
+        },
+        "dancetrack0025": {
+          "idsw": 24,
+          "high_overlap": 11,
+          "after_gap": 6
+        },
+        "dancetrack0026": {
+          "idsw": 168,
+          "high_overlap": 114,
+          "after_gap": 84
+        },
+        "dancetrack0030": {
+          "idsw": 11,
+          "high_overlap": 11,
+          "after_gap": 7
+        },
+        "dancetrack0034": {
+          "idsw": 63,
+          "high_overlap": 49,
+          "after_gap": 42
+        },
+        "dancetrack0035": {
+          "idsw": 29,
+          "high_overlap": 22,
+          "after_gap": 18
+        },
+        "dancetrack0041": {
+          "idsw": 178,
+          "high_overlap": 85,
+          "after_gap": 135
+        },
+        "dancetrack0043": {
+          "idsw": 29,
+          "high_overlap": 21,
+          "after_gap": 19
+        },
+        "dancetrack0047": {
+          "idsw": 43,
+          "high_overlap": 42,
+          "after_gap": 17
+        },
+        "dancetrack0058": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 3
+        },
+        "dancetrack0063": {
+          "idsw": 237,
+          "high_overlap": 140,
+          "after_gap": 91
+        },
+        "dancetrack0065": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0073": {
+          "idsw": 14,
+          "high_overlap": 11,
+          "after_gap": 12
+        },
+        "dancetrack0077": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 1
+        },
+        "dancetrack0079": {
+          "idsw": 49,
+          "high_overlap": 44,
+          "after_gap": 35
+        },
+        "dancetrack0081": {
+          "idsw": 112,
+          "high_overlap": 67,
+          "after_gap": 81
+        },
+        "dancetrack0090": {
+          "idsw": 70,
+          "high_overlap": 49,
+          "after_gap": 50
+        },
+        "dancetrack0094": {
+          "idsw": 84,
+          "high_overlap": 49,
+          "after_gap": 57
+        },
+        "dancetrack0097": {
+          "idsw": 5,
+          "high_overlap": 1,
+          "after_gap": 4
+        }
+      },
+      "combined": {
+        "idsw": 1358,
+        "high_overlap": 912,
+        "after_gap": 776
+      }
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "per_sequence": {
+        "dancetrack0004": {
+          "idsw": 24,
+          "high_overlap": 20,
+          "after_gap": 16
+        },
+        "dancetrack0005": {
+          "idsw": 37,
+          "high_overlap": 28,
+          "after_gap": 3
+        },
+        "dancetrack0007": {
+          "idsw": 12,
+          "high_overlap": 10,
+          "after_gap": 4
+        },
+        "dancetrack0010": {
+          "idsw": 5,
+          "high_overlap": 4,
+          "after_gap": 5
+        },
+        "dancetrack0014": {
+          "idsw": 105,
+          "high_overlap": 83,
+          "after_gap": 56
+        },
+        "dancetrack0018": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0019": {
+          "idsw": 56,
+          "high_overlap": 48,
+          "after_gap": 34
+        },
+        "dancetrack0025": {
+          "idsw": 25,
+          "high_overlap": 11,
+          "after_gap": 6
+        },
+        "dancetrack0026": {
+          "idsw": 173,
+          "high_overlap": 117,
+          "after_gap": 86
+        },
+        "dancetrack0030": {
+          "idsw": 11,
+          "high_overlap": 11,
+          "after_gap": 7
+        },
+        "dancetrack0034": {
+          "idsw": 64,
+          "high_overlap": 49,
+          "after_gap": 43
+        },
+        "dancetrack0035": {
+          "idsw": 27,
+          "high_overlap": 22,
+          "after_gap": 17
+        },
+        "dancetrack0041": {
+          "idsw": 182,
+          "high_overlap": 85,
+          "after_gap": 136
+        },
+        "dancetrack0043": {
+          "idsw": 29,
+          "high_overlap": 19,
+          "after_gap": 17
+        },
+        "dancetrack0047": {
+          "idsw": 44,
+          "high_overlap": 43,
+          "after_gap": 18
+        },
+        "dancetrack0058": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 3
+        },
+        "dancetrack0063": {
+          "idsw": 241,
+          "high_overlap": 141,
+          "after_gap": 92
+        },
+        "dancetrack0065": {
+          "idsw": 0,
+          "high_overlap": 0,
+          "after_gap": 0
+        },
+        "dancetrack0073": {
+          "idsw": 14,
+          "high_overlap": 11,
+          "after_gap": 12
+        },
+        "dancetrack0077": {
+          "idsw": 4,
+          "high_overlap": 4,
+          "after_gap": 1
+        },
+        "dancetrack0079": {
+          "idsw": 48,
+          "high_overlap": 44,
+          "after_gap": 35
+        },
+        "dancetrack0081": {
+          "idsw": 112,
+          "high_overlap": 69,
+          "after_gap": 81
+        },
+        "dancetrack0090": {
+          "idsw": 71,
+          "high_overlap": 50,
+          "after_gap": 52
+        },
+        "dancetrack0094": {
+          "idsw": 87,
+          "high_overlap": 52,
+          "after_gap": 60
+        },
+        "dancetrack0097": {
+          "idsw": 5,
+          "high_overlap": 1,
+          "after_gap": 4
+        }
+      },
+      "combined": {
+        "idsw": 1380,
+        "high_overlap": 926,
+        "after_gap": 788
+      }
+    }
+  },
+  "st_idc_link_telemetry": {
+    "A3_KIN_LINK_CTRL": {
+      "links_committed": 98,
+      "candidates_scored": 3945,
+      "splits_committed": 0,
+      "max_lookahead_verified": 60
+    },
+    "A4_ST_IDC_LINK": {
+      "links_committed": 187,
+      "candidates_scored": 3550,
+      "splits_committed": 0,
+      "max_lookahead_verified": 60
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "links_committed": 308,
+      "candidates_scored": 12639,
+      "splits_committed": 169,
+      "max_lookahead_verified": 60
+    }
+  },
+  "stage_c_gates": {
+    "best_st_idc_arm": "A5_ST_IDC_SPLIT_LINK",
+    "best_st_idc_hota": 68.54774951934814,
+    "delta_hota_over_a2": 1.5761256217956543,
+    "delta_assa_over_a2": 2.8854787349700928,
+    "beats_a2": true,
+    "beats_a3_kin_ctrl": true,
+    "stage_c_st_idc_passed": true,
+    "package_st_idc_winner_in_stage_d": true,
+    "trigger_stage_d": true
+  },
+  "stage_d_test35": {
+    "at": "2026-12-13T15:07:15.122826+08:00",
+    "status": "PASS",
+    "packaged_arms": [
+      "A0_S0_PERSISTENT_SAM2",
+      "A2_S0_M3_ONLINE",
+      "A5_ST_IDC_SPLIT_LINK"
+    ],
+    "st_idc_qualified": true,
+    "st_idc_best_arm": "A5_ST_IDC_SPLIT_LINK",
+    "zips": {
+      "A0_S0_PERSISTENT_SAM2": {
+        "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A0_S0_PERSISTENT_SAM2_test35.zip",
+        "zip_bytes": 2788130,
+        "zip_sha256": "258f25831a275c7fc083387ee662ed217fb8664e13b9fcf10f7261f445fe2311",
+        "sequences": 35,
+        "expected_total_frames": 38551,
+        "total_rows": 277287,
+        "gt_read": false
+      },
+      "A2_S0_M3_ONLINE": {
+        "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A2_S0_M3_ONLINE_test35.zip",
+        "zip_bytes": 4791466,
+        "zip_sha256": "9fc8cb215643d35b22d25b0d6b7305a6055ce5993c32332f9b5fb671e0eabcac",
+        "sequences": 35,
+        "expected_total_frames": 38551,
+        "total_rows": 277287,
+        "gt_read": false
+      },
+      "A5_ST_IDC_SPLIT_LINK": {
+        "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A5_ST_IDC_SPLIT_LINK_test35.zip",
+        "zip_bytes": 4790039,
+        "zip_sha256": "30a323d6a8dc29ca7ee5c50d8c034f5f7d123ad675a0dee0753bf5ed45a7b3ed",
+        "sequences": 35,
+        "expected_total_frames": 38551,
+        "total_rows": 277246,
+        "gt_read": false
+      }
+    },
+    "causality_0003": {
+      "A0_S0_PERSISTENT_SAM2": {
+        "sequence": "dancetrack0003",
+        "trunc_frames": 200,
+        "prefix_checked": 200,
+        "full_rows_le_200": 2168,
+        "trunc_rows_le_200": 2168,
+        "diffs_le_200": 0,
+        "cache_trunc_diffs_le_200": 0,
+        "gt_read": false,
+        "passed": true
+      },
+      "A2_S0_M3_ONLINE": {
+        "sequence": "dancetrack0003",
+        "trunc_frames": 200,
+        "prefix_checked": 200,
+        "full_rows_le_200": 2168,
+        "trunc_rows_le_200": 2168,
+        "diffs_le_200": 0,
+        "cache_trunc_diffs_le_200": 0,
+        "gt_read": false,
+        "passed": true
+      },
+      "A5_ST_IDC_SPLIT_LINK": {
+        "sequence": "dancetrack0003",
+        "trunc_frames": 260,
+        "prefix_checked": 200,
+        "full_rows_le_200": 2168,
+        "trunc_rows_le_200": 2168,
+        "diffs_le_200": 0,
+        "cache_trunc_diffs_le_200": 0,
+        "gt_read": false,
+        "passed": true
+      }
+    },
+    "gt_read": false,
+    "auto_upload_executed": false
+  }
+}

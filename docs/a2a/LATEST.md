@@ -1,7 +1,33 @@
 # Latest Experiment Handoff
 
+<!-- S36_REV2_RUNTIME_HANDOFF -->
+## 当前任务 · S36-rev2 已完成 6 臂 `val25` 总评、过突破门并打包 3 份盲测 `test35` ZIP（`COMPLETED_STAGE_C_AND_D_PASS` · 审计 `PASS` · 主张 `SUPPORTED_WITH_EXPLICIT_BOUNDARIES_AND_KINEMATIC_PARITY_NUANCE`）
+
+- **状态声明**：服务器端已按冻结协议 `s36_rev2_st_idc_unlock_and_test35_20261213`（`version: 2`, `HEAD = c41f2d1`）新建隔离脚本 `scripts/s36r2_*.py`，只读复用 S36 v1 `147` 项缓存/模型/轨迹（SHA-256 零篡改，零重复 `train40/val25` `SAM 2.1` 前向），顺序完成 **Stage A0 → B → C → D → E** 及双独立只读审阅。**总耗 `1.441h` 墙钟 / `2.058 GPUh` 卡时 / `0.283 GiB` 新增磁盘**（硬顶 `4.5h / 20.0 GPUh / 15.0 GiB`）；`28/28` 次受保护执行仅使用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包与 `S21–S36 v1` 零改动；未自动上传 CodaBench、未自动 `commit/push`、未启动 S37。
+- **Stage B（零 `val25` 泄漏标定与训练）**：`motion_train32` 训 `478,338` 参数 `STIDCNet`（`1,106` 窗，`loss 0.3703 -> 0.0951`）并在 `motion_dev8`（`7,565` 帧）锁定 `A3=0.35 (62.349)`, `A4=0.40 (62.329)`, `A5=0.45 (62.371 vs A2 61.927)`；全 `train40` 终训 `STIDCNet`（`1,400` 窗，`loss 0.3755 -> 0.1169`）。
+- **Stage C 权威未见 `DanceTrack val25` 六臂总评（25 段 / `25,508` 帧，`seed=73`）**：
+  - `A0_S0_PERSISTENT_SAM2`（在线 `0f`）：`64.057 HOTA / 75.321 DetA / 54.694 AssA / 67.921 IDF1 / 83.645 MOTA / 1,025 IDSW` @ `12.14 FPS / 2.170 GiB`（`200f` 截断 `0` 误差）；
+  - `A1_S0_RULE_CTRL`（在线 `0f`）：`64.310 HOTA / 75.763 DetA / 54.797 AssA / 68.105 IDF1 / 84.417 MOTA / 1,102 IDSW` @ `12.12 FPS / 2.170 GiB`（`200f` 截断 `0` 误差）；
+  - `A2_S0_M3_ONLINE`（在线 `0f` 主力）：**`66.972 HOTA / 79.447 DetA / 56.616 AssA / 68.863 IDF1 / 87.504 MOTA / 1,413 IDSW`** @ `11.93 FPS / 2.170 GiB`（`200f` 截断 `0` 误差）；
+  - `A3_KIN_LINK_CTRL`（近在线 `<=60f` 零参数运动学对照）：`68.533 HOTA / 79.188 DetA / 59.471 AssA / 71.790 IDF1 / 87.524 MOTA / 1,368 IDSW` @ `11.93 FPS / 2.170 GiB`（`260f->200f` 截断 `0` 误差）；
+  - `A4_ST_IDC_LINK`（近在线 `<=60f`）：`68.439 HOTA / 79.007 DetA / 59.436 AssA / `**`72.423 IDF1`**` / 87.523 MOTA / `**`1,358 IDSW (776 AfterGap)`** @ `11.88 FPS / 2.170 GiB`（`260f->200f` 截断 `0` 误差）；
+  - **`A5_ST_IDC_SPLIT_LINK`**（近在线 `<=60f` 突破门胜出）：**`68.548 HOTA / 79.182 DetA / 59.501 AssA / 72.153 IDF1 / 87.519 MOTA / 1,380 IDSW`** @ `11.84 FPS / 2.170 GiB`（`260f->200f` 截断 `0` 误差，`max_lookahead = 60`）。
+  - **突破门与论文主张边界**：`A5` 通过全部协议突破门（`68.548 >= 68.0`, `+1.576 >= +0.80 HOTA`, `+2.885 >= +1.50 AssA`, `> A3 = 68.533`），但需诚实界定：`A2 -> A3/A4/A5` 约 `+1.56` HOTA 跃升中 **`~99%` 来自有界滑窗连轨 (`W <= 60f`)**；`A5` 相对零参数 `A3` 在 HOTA 上仅微增 `+0.015`（`7/6/12` 胜/平/负），而 `ST-IDC` 的真实增量集中在长时身份一致性 **`IDF1`（`A4 +0.633`, `A5 +0.364`）** 与 `A4` 降切换（`-10 IDSW`）。
+- **Stage D 盲测 `DanceTrack test35`（`35` 段 / `38,551` 帧，`gt_read=False`，绝不自动上传）**：已生成并核验 3 份可提交 ZIP（均通过 `35/35` 序列、`38,551` 帧及 `dancetrack0003` 同口径 `200f/260f->200f` 截断 `0` 误差）：
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A0_S0_PERSISTENT_SAM2_test35.zip`（`277,287` 行，`sha256: 258f2583...`）
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A2_S0_M3_ONLINE_test35.zip`（`277,287` 行，`sha256: 9fc8cb21...`）
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A5_ST_IDC_SPLIT_LINK_test35.zip`（`277,246` 行，`sha256: 30a323d6...`）
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/EXPERIMENT_AUDIT.md) = **`PASS`**（`27/27` 最终报告账本 SHA-256 零误差、`0.0` CSV/JSON 偏差、全唯一主码、`28/28` 守卫排除 GPU `0/5`、`147/147` S36 v1 只读零篡改、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/CLAIMS_FROM_RESULTS.md) = **`SUPPORTED_WITH_EXPLICIT_BOUNDARIES_AND_KINEMATIC_PARITY_NUANCE`**。
+  - **精确下一步**：待用户审阅后确认提交推送；可由人工择机将 `/media/imc/data/mot-data/submissions/s36_rev2/*.zip` 提交至 CodaBench 获取盲测 `test35` 官方分项分，并由研究端决定是否在多随机种子（`13, 37, 73`）或第二基准（`SportsMOT`）展开收官验证。
+
+[权威报告](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/README.md) · [实验审计](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/CLAIMS_FROM_RESULTS.md) · [S36-rev2 任务书](S36_REV2_ST_IDC_UNLOCK_AND_TEST35_TASK.md) · [S36-rev2 冻结协议](../../manifests/protocols/s36_rev2_st_idc_unlock_and_test35_20261213.yaml)
+
+---
+
 <!-- S36_REV2_DESIGN_READY -->
-## 当前任务 · S36-rev2 已冻结立项（`DESIGN_READY_NOT_RUN` · 零重复 `SAM 2.1` 算力解锁 `ST-IDC` 六臂 `val25` 闭环 + 盲测 `test35` 打包）
+## 前序立项 · S36-rev2 已冻结立项（`DESIGN_READY_NOT_RUN` · 见上方实测执行交接）
 
 - **状态声明**：研究端已完成 S36 v1 验收（未见 `val25` 严格在线 **`A2_S0_M3_ONLINE = 66.972 HOTA`**，`25/25` 胜 `A0/A1`，超 CVPR 2026 `FDTA 64.919` `+2.053` @ `11.93 FPS / 2.170 GiB`，`821/1413 (58.1%)` 为 `after-gap` IDSW），经用户批准于 2026-12-13 冻结 **S36-rev2（`s36_rev2_st_idc_unlock_and_test35_20261213`, `version: 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
 - **核心动作（只读复用 S36 v1 `cache/{train40,val25}` 与 `m3_train32/40.pt`，零覆写 S36 v1，零额外 `train40/val25` `SAM 2.1` 前向）**：

@@ -1,0 +1,54 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-13T15:07:23.937444+08:00",
+  "reviewer_or_process": "scripts/s36r2_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "agg=21 pseq=150 unique 5-tuple keys",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "learning_curves.csv"
+      ]
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ]
+    },
+    {
+      "name": "causality_and_unit_tests",
+      "status": "PASS",
+      "command": "val_causal=True test35_causal=True",
+      "evidence": [
+        "causality_checks.json",
+        "test35_packaging_verification.json"
+      ]
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, S36 v1 147 files SHA-256 unchanged, mot-det untouched, zero DINOv2",
+      "evidence": [
+        "run_manifest.json",
+        "runtime_lock.json"
+      ]
+    }
+  ],
+  "cited_prior_checks": [
+    "S26/S27 detector cache gt_read=False",
+    "S34 base_mot_environment_before.json 310-pkg baseline",
+    "S36 v1 Stage A1 val25 A0/A1/A2 tracks & caches"
+  ],
+  "not_accessible_here": [
+    "DanceTrack test35 CodaBench official ground-truth evaluation (blind test)"
+  ],
+  "limitations": []
+}

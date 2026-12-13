@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-13T15:07:15.122826+08:00",
+  "status": "PASS",
+  "packaged_arms": [
+    "A0_S0_PERSISTENT_SAM2",
+    "A2_S0_M3_ONLINE",
+    "A5_ST_IDC_SPLIT_LINK"
+  ],
+  "st_idc_qualified": true,
+  "st_idc_best_arm": "A5_ST_IDC_SPLIT_LINK",
+  "zips": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A0_S0_PERSISTENT_SAM2_test35.zip",
+      "zip_bytes": 2788130,
+      "zip_sha256": "258f25831a275c7fc083387ee662ed217fb8664e13b9fcf10f7261f445fe2311",
+      "sequences": 35,
+      "expected_total_frames": 38551,
+      "total_rows": 277287,
+      "gt_read": false
+    },
+    "A2_S0_M3_ONLINE": {
+      "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A2_S0_M3_ONLINE_test35.zip",
+      "zip_bytes": 4791466,
+      "zip_sha256": "9fc8cb215643d35b22d25b0d6b7305a6055ce5993c32332f9b5fb671e0eabcac",
+      "sequences": 35,
+      "expected_total_frames": 38551,
+      "total_rows": 277287,
+      "gt_read": false
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "zip_path": "/media/imc/data/mot-data/submissions/s36_rev2/A5_ST_IDC_SPLIT_LINK_test35.zip",
+      "zip_bytes": 4790039,
+      "zip_sha256": "30a323d6a8dc29ca7ee5c50d8c034f5f7d123ad675a0dee0753bf5ed45a7b3ed",
+      "sequences": 35,
+      "expected_total_frames": 38551,
+      "total_rows": 277246,
+      "gt_read": false
+    }
+  },
+  "causality_0003": {
+    "A0_S0_PERSISTENT_SAM2": {
+      "sequence": "dancetrack0003",
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 2168,
+      "trunc_rows_le_200": 2168,
+      "diffs_le_200": 0,
+      "cache_trunc_diffs_le_200": 0,
+      "gt_read": false,
+      "passed": true
+    },
+    "A2_S0_M3_ONLINE": {
+      "sequence": "dancetrack0003",
+      "trunc_frames": 200,
+      "prefix_checked": 200,
+      "full_rows_le_200": 2168,
+      "trunc_rows_le_200": 2168,
+      "diffs_le_200": 0,
+      "cache_trunc_diffs_le_200": 0,
+      "gt_read": false,
+      "passed": true
+    },
+    "A5_ST_IDC_SPLIT_LINK": {
+      "sequence": "dancetrack0003",
+      "trunc_frames": 260,
+      "prefix_checked": 200,
+      "full_rows_le_200": 2168,
+      "trunc_rows_le_200": 2168,
+      "diffs_le_200": 0,
+      "cache_trunc_diffs_le_200": 0,
+      "gt_read": false,
+      "passed": true
+    }
+  },
+  "gt_read": false,
+  "auto_upload_executed": false
+}
