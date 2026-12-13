@@ -1,0 +1,188 @@
+protocol_id: s36_rev2_st_idc_unlock_and_test35_20261213
+version: 2
+created_on: '2026-12-13'
+status: DESIGN_READY_NOT_RUN
+round_boundary: ROUND_2_OF_2_AMODAL_SAM2_AND_LEARNED_ST_IDC_COMPLETION
+task_document: docs/a2a/S36_REV2_ST_IDC_UNLOCK_AND_TEST35_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213
+claim_level: PHASE2_AMODAL_SAM2_PLUS_LEARNED_ST_IDC_VAL25_CLOSURE_AND_BLIND_TEST35_PACKAGING
+scheme: amodal_st_sam_rev2_reuse_s36_caches_unlock_st_idc_val25_6arm_and_package_test35
+
+purpose: >
+  Complete Stage B -> C -> D -> E of S36 (Amodal-ST-SAM) by READ-ONLY reusing the verified,
+  immutable S36 v1 caches (40 train40 + 25 val25 S0 telemetry & 256-dim obj_ptr .npz files,
+  m3_train32.pt, m3_train40.pt, and Stage A1 val25 A0/A1/A2 tracks) with ZERO redundant SAM 2.1
+  recomputation on train40/val25 and ZERO overwrite of S36 v1 or S21-S35.
+  In S36 v1 (0.686h / 2.429 GPUh, EXPERIMENT_AUDIT=PASS), strictly online A2_S0_M3_ONLINE
+  achieved 66.972 HOTA on unseen DanceTrack val25 (25/25 wins over A0=64.057 [+2.914] and
+  A1=64.310 [+2.661], +2.053 above CVPR 2026 FDTA_HUNGARIAN=64.919, +7.365 above Phase 1
+  B2=59.607 @ 11.93 FPS / 2.170 GiB, 0 truncation diffs), stopping solely because the Stage A1
+  online threshold was set at 68.0 (-1.028 short) while CLEAR confirmed 821/1413 (58.1%) of A2
+  IDSW are after-gap fragmentations — the exact target of learned ST-IDC (A4/A5).
+  S36-rev2 unlocks:
+    - Stage B: Train internal 478K-param ST-IDC on motion_train32, calibrate A3/A4/A5 discrete
+      thresholds strictly on motion_dev8 (ZERO val25 access), and train final ST-IDC on full
+      train40 (seed=73, disjoint from val25 & test35).
+    - Stage C: Evaluate A3_KIN_LINK_CTRL, A4_ST_IDC_LINK, and A5_ST_IDC_SPLIT_LINK on unseen
+      DanceTrack val25 (25 seqs, 25,508 frames; zero val25 tuning) alongside frozen A0/A1/A2,
+      verifying official CPU TrackEval, CLEAR diagnostics, reproducible win/loss/unchanged case
+      samples, GPU 1 dt0004 FPS/VRAM, and 260f->200f bounded causality truncation parity.
+    - Stage D: Generate and verify blind DanceTrack test35 CodaBench ZIPs (35 seqs, 38,551
+      frames, gt_read=false, dt0003 prefix check) under /media/imc/data/mot-data/submissions/s36_rev2/
+      for A0_S0_PERSISTENT_SAM2 and A2_S0_M3_ONLINE (online SOTA beating FDTA +2.05 on val25),
+      PLUS the winning ST-IDC arm (A4 or A5) whenever it strictly beats BOTH A2 and A3 on val25.
+      NEVER auto-upload to CodaBench!
+
+predecessors:
+  s36_v1_report: reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/README.md
+  s36_v1_run_dir: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213
+  s36_v1_val25_verified_anchors:
+    A0_S0_PERSISTENT_SAM2: 64.057457447052
+    A1_S0_RULE_CTRL: 64.31041955947876
+    A2_S0_M3_ONLINE: 66.97162389755249
+  s33_fdta_val25_anchors:
+    B0_FDTA_ORIG: 64.638019
+    B1_FDTA_HUNGARIAN: 64.918709
+  phase1_val25_anchors:
+    B0_OCSORT_USEBYTE: 54.547
+    B2_PAFPN_RT_3seed_mean: 59.607
+    B2_PAFPN_RT_s73: 60.246
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  historical_artifact_overwrite_forbidden: true
+  s36_v1_overwrite_forbidden: true
+  meta_gated_models_forbidden: true
+  heuristic_dinov2_m1_m2_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  scorer_env_path: /media/imc/data/mot-data/envs/s01-motip
+  sam2_large_checkpoint:
+    name: sam2.1_hiera_large
+    license: Apache-2.0
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt
+    expected_bytes: 898083611
+    expected_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  reused_readonly_s36_v1_artifacts:
+    train40_cache_dir: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+    val25_cache_dir: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/val25
+    m3_train32_ckpt: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt
+    m3_train40_ckpt: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train40.pt
+    val25_a0_a1_a2_tracks_dir: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a1/tracks
+    stage_a1_summary_json: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a1.json
+  detector_caches_reused:
+    train_and_val: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features
+    test35: /media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/test_features
+    detector_identity: clean_train40_yolox_x_800x1440 (gt_read=false verified)
+  data_splits:
+    split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+    internal_st_idc_train: motion_train32 (32 seqs, disjoint from motion_dev8 and val25)
+    internal_st_idc_cal: motion_dev8 (8 seqs, strictly for ST-IDC threshold calibration; ZERO val25 peeking)
+    final_st_idc_train: train40 (40 seqs, strictly disjoint from val25 and test35)
+    authoritative_unseen_val: DanceTrack val25 (25 seqs, 25,508 frames; ZERO hyperparameter tuning!)
+    blind_test: DanceTrack test35 (35 seqs, 38,551 frames; gt_read_forbidden=true)
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+stages:
+  A0_preflight_and_cache_lock:
+    description: >
+      Verify GPU 0/5 exclusion and 6-GPU UUID allowlist; verify mot-det 310-package immutability,
+      S21-S36 v1 intactness, SHA-256 of reused S36 v1 caches (40 train40 + 25 val25 .npz,
+      m3_train32.pt, m3_train40.pt, stage_a1 tracks) & sam2.1_hiera_large.pt; lock s36r2_*.py &
+      protocol hashes.
+    auto_continue_on_pass: true
+  B_train_and_calibrate_st_idc_on_train40:
+    description: >
+      READ-ONLY reuse S36 v1 cache/train40 & m3_train32.pt / m3_train40.pt (ZERO SAM2 recompute,
+      ZERO val25 access!):
+      (1) Train internal STIDCNet (478,338 params, seed=73, 24 ep) on motion_train32;
+      (2) Calibrate A3_KIN_LINK_CTRL, A4_ST_IDC_LINK, and A5_ST_IDC_SPLIT_LINK discrete thresholds
+          strictly on motion_dev8, logging internal dev8 comparison CSV & calibration_lock.json;
+      (3) Train final Stage-C STIDCNet checkpoint on full train40 (seed=73, same locked recipe,
+          strictly disjoint from val25 & test35); export learning_curves.csv.
+    auto_continue_on_pass: true
+  C_authoritative_blind_val25_6arm:
+    description: >
+      READ-ONLY reuse S36 v1 cache/val25, m3_train40.pt, and unmodified A0/A1/A2 val25 tracks
+      (ZERO val25 tuning, gt_read=false):
+      (1) Evaluate A3_KIN_LINK_CTRL, A4_ST_IDC_LINK, and A5_ST_IDC_SPLIT_LINK on all 25 unseen
+          val25 sequences;
+      (2) Score official CPU TrackEval + CLEAR across ALL 6 arms (A0..A5) together;
+      (3) Measure GPU 1 batch=1 end-to-end FPS/VRAM on dancetrack0004 & verify 260f->200f bounded
+          lookahead causality truncation parity (exact_diffs == 0 and max_lookahead <= 60) for
+          A3/A4/A5; export reproducible win/loss/unchanged stitch & split case samples.
+    auto_continue_on_pass: true
+  D_blind_test35_packaging:
+    description: >
+      Run clean persistent S0 + M3 on blind DanceTrack test35 (35 seqs, 38,551 frames, 6 GPUs
+      parallel, gt_read=false, caching compact test35 telemetry once!) and package verified blind
+      CodaBench ZIPs under /media/imc/data/mot-data/submissions/s36_rev2/:
+      (1) ALWAYS package A0_S0_PERSISTENT_SAM2_test35.zip and A2_S0_M3_ONLINE_test35.zip (since
+          A2=66.972 already beat FDTA=64.919 by +2.053 & won 25/25 over A0/A1 on val25);
+      (2) ADDITIONALLY package winning ST-IDC arm (A4_ST_IDC_LINK_test35.zip or
+          A5_ST_IDC_SPLIT_LINK_test35.zip) ONLY IF it strictly beats BOTH A2_S0_M3_ONLINE AND
+          A3_KIN_LINK_CTRL on unseen val25!
+      Verify 35/35 seqs, 38,551 frames, gt_read=false, and dancetrack0003 200f (or 260f->200f)
+      prefix truncation parity. NEVER auto-upload to CodaBench.
+    auto_continue_on_pass: true
+  E_report_audit_and_clean_stop:
+    description: >
+      Export complete S36-rev2 report bundle (full-precision val25 6-arm aggregate & per-sequence
+      CSVs, internal dev8 calibration CSV, ST-IDC learning curves, stitch/split telemetry &
+      reproducible win/loss/unchanged case samples, GPU 1 FPS/VRAM & causality parity checks,
+      test35 packaging verification, SHA-256 verification), run fresh read-only EXPERIMENT_AUDIT.md
+      and CLAIMS_FROM_RESULTS.md, update reports/README.md, docs/progress_log.md, and
+      docs/a2a/LATEST.md, and STOP cleanly (no auto commit/push, no S37).
+
+gates:
+  stage_c_val25_st_idc_breakthrough_gate:
+    scope: DanceTrack val25 (25 seqs, 25,508 frames, unseen)
+    best_st_idc_arm_in: [A4_ST_IDC_LINK, A5_ST_IDC_SPLIT_LINK]
+    min_hota: 68.0
+    stretch_target_hota: 70.0
+    beats_a2_s0_m3_online_min_hota: 0.80
+    or_beats_a2_s0_m3_online_min_assa: 1.50
+    beats_a3_kin_link_ctrl: true
+  stage_d_test35_packaging_rule:
+    always_package: [A0_S0_PERSISTENT_SAM2, A2_S0_M3_ONLINE]
+    conditional_package_st_idc_winner: best_st_idc_hota > a2_hota AND best_st_idc_hota > a3_hota
+
+resource_limits:
+  max_wall_clock_hours: 4.5
+  max_total_gpu_hours: 20.0
+  max_extra_data_disk_gib: 15.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - mutate_base_mot_python_environment
+    - overwrite_s21_to_s36_v1_artifacts_or_backups
+    - recompute_s36_v1_train40_or_val25_sam2_caches
+    - download_or_use_meta_gated_sam3_or_dinov3_weights
+    - use_refuted_heuristic_dinov2_m1_m2_reid_or_swaps
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_launch_s37_or_sportsmot_without_research_review
+    - auto_git_commit_or_push

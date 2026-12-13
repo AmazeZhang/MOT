@@ -1,7 +1,23 @@
 # Latest Experiment Handoff
 
+<!-- S36_REV2_DESIGN_READY -->
+## 当前任务 · S36-rev2 已冻结立项（`DESIGN_READY_NOT_RUN` · 零重复 `SAM 2.1` 算力解锁 `ST-IDC` 六臂 `val25` 闭环 + 盲测 `test35` 打包）
+
+- **状态声明**：研究端已完成 S36 v1 验收（未见 `val25` 严格在线 **`A2_S0_M3_ONLINE = 66.972 HOTA`**，`25/25` 胜 `A0/A1`，超 CVPR 2026 `FDTA 64.919` `+2.053` @ `11.93 FPS / 2.170 GiB`，`821/1413 (58.1%)` 为 `after-gap` IDSW），经用户批准于 2026-12-13 冻结 **S36-rev2（`s36_rev2_st_idc_unlock_and_test35_20261213`, `version: 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **核心动作（只读复用 S36 v1 `cache/{train40,val25}` 与 `m3_train32/40.pt`，零覆写 S36 v1，零额外 `train40/val25` `SAM 2.1` 前向）**：
+  1. **Stage B**：基于只读缓存 `cache/train40`（零碰 `val25`），在 `motion_train32` 训 `478K` 参数 `STIDCNet` 并在 `motion_dev8` 标定 `A3/A4/A5` 阈值，再用全 `train40` 训最终 `ST-IDC` (`seed=73`)；
+  2. **Stage C**：在未见 `val25`（25 段 / `25,508` 帧）补齐 `A3_KIN_LINK_CTRL`、`A4_ST_IDC_LINK`、`A5_ST_IDC_SPLIT_LINK` 与原 `A0/A1/A2` 统一 6 臂 TrackEval + CLEAR + 案例 + GPU 1 FPS/VRAM + `260f→200f` 真实视频有界因果截断校验（突破门 `>= 68.0` 冲 `70+`，超 `A2 >= +0.80 HOTA / +1.50 AssA` 且胜 `A3`）；
+  3. **Stage D**：6 卡跑盲测 `test35`（35 段 / `38,551` 帧，零 GT），必打包 `A0` 与 `A2` ZIP，且若 `A4` 或 `A5` 在 `val25` 上严格同时击败 `A2` 与 `A3` 则同步打包胜出 `ST-IDC` ZIP 至 `/media/imc/data/mot-data/submissions/s36_rev2/`（**严禁自动上传 CodaBench**）；
+  4. **Stage E**：导出报告与双独立只读审阅后停机。
+- **硬件与预算硬顶**：物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID；零改 `mot-det`；零用 Meta 受限权重或启发式 `DINOv2`；硬顶 **`<= 4.5h` 墙钟 / `<= 20.0 GPUh` / `<= 15.0 GiB`**。
+- **精确下一步**：待用户授权提交推送后交由服务器执行 S36-rev2，约 `1.5–2.5h` 即可拿齐 `val25` 6 臂总表与 `test35` 盲测 ZIP。
+
+[S36-rev2 任务书](S36_REV2_ST_IDC_UNLOCK_AND_TEST35_TASK.md) · [S36-rev2 冻结协议](../../manifests/protocols/s36_rev2_st_idc_unlock_and_test35_20261213.yaml)
+
+---
+
 <!-- S36_RUNTIME_HANDOFF -->
-## 当前任务 · S36 已跑出未见 `val25` 严格在线新高（`66.972 HOTA`）并依 Stage A1 硬门有序停机（`STOPPED_AT_STAGE_A1_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`）
+## 前序阶段 · S36 v1 已跑出未见 `val25` 严格在线新高（`66.972 HOTA`）并依 Stage A1 硬门有序停机（`STOPPED_AT_STAGE_A1_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`）
 
 - **状态声明**：服务器端已按冻结协议 `s36_amodal_sam2_st_idc_mot_20261213`（`version: 1`, `HEAD = 0c8294a`）落地独立脚本 `scripts/s36_*.py`（零启发式 `DINOv2`、零 Meta 受限权重），完成 **Stage A0 + Stage A1（`train40` 全量缓存 + M3 拟合 + 25 段未见 `DanceTrack val25` `A0/A1/A2` 实测）** 并导出 Stage E 报告包及两路独立只读审阅。**总耗 `0.686h` 墙钟 / `2.429 GPUh` 卡时 / `0.281 GiB` 新增磁盘**（硬顶 `8.0h / 36.0 GPUh / 25.0 GiB`）；`27/27` 次受保护执行严格使用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包与 `S21–S35` 零修改；**Stage B (`ST-IDC` 训练与 `dev8` 标定)、Stage C (`val25` `A3/A4/A5`) 与盲测 `test35`（Stage D）未运行**，未自动 `commit/push` 或启动 S37。
 - **Stage A0 验收（`PASS`）**：GPU 1 上 `S0 t_pos` 297 步 `pred_masks`/`obj_ptr` 最大误差 **`0.0`**（logit `<= 9.09e-7`）；`STIDCNet` 共 **`478,338`** 参数（在 `[250K, 700K]` 内），合成 `260f -> 200f` 因果截断误差 **`0`**、`max_lookahead = 60 <= 60`。
