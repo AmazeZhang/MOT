@@ -1,7 +1,30 @@
 # Latest Experiment Handoff
 
+<!-- S35_REV2B_RUNTIME_HANDOFF -->
+## 当前任务 · S35-rev2b 已按 Stage B 硬门洁净收口并完成双审阅（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE`）
+
+- **状态声明**：服务器端已按冻结协议 `s35_rev2b_ca_bisam_full_overnight_20261212`（`version: 3`, `HEAD = e0fe181`）新建隔离脚本 `scripts/s35r2b_*.py`，顺序完成 **Stage A0 → Stage A1 → Stage B (`cal6` + `motion_train32` M3 + `motion_dev8` 6 臂)** 并导出 Stage E 报告包及两路独立只读审阅。**总耗 `2.599h` 墙钟 / `9.188 GPUh` 卡时 / `0.121 GiB` 新增磁盘**（硬顶 `9.0h / 45.0 GPUh / 25.0 GiB`）；`155/155` 次受保护执行仅用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包、`S21–S34`、`S35 v1` 及 `S35-rev2` 全部零修改；**盲测 `DanceTrack val25` 与 `test35` 100% 未执行**，未自动 `commit/push` 或启动 S36。
+- **Stage A0 + Stage A1 验收（全部 `PASS`）**：
+  - Stage A0：`t_pos` 297 步 `pred_masks`/`obj_ptr` 误差 **`0.0`**（logit `<= 9.09e-7`），`M2` 闭合双射 3 组单测全过。
+  - Stage A1（`dancetrack0020`, GPU 1）：`S0 = 52.025`、`S1 = 53.459 (>= 52.0)`、**`S1_M3_ONLINE = 61.195 (>= 58.0, 71.662 DetA / 52.636 AssA)`**、`S2 = 53.793`（`2 swap + 2 stitch = 4`，**`m2_deleted_surviving_tracks = 0`**），峰值显存 `8.275 <= 18.0 GiB`、投影 6 卡 `val25` `0.731 <= 1.5h`。
+- **Stage B 6 臂终局结果与归因（`cal6` 锁定 `S0_td050_tn030 / S1_nu055_r055 / S2_ds005_st045`，`motion_dev8` 8 段 / `7,565` 帧）**：
+  - `S0_SAM2_NATIVE_BASE`：**`56.443 HOTA / 71.289 DetA / 45.098 AssA / 59.029 IDF1 / 78.949 MOTA / 618 IDSW`** @ `7.54 FPS / 4.061 GiB`（持久传播完成 `378` 次恢复，相对 S35 v1 `S0 = 49.841` 大涨 **`+6.602 HOTA / +9.232 AssA`**）；
+  - `S1_CA_MEM_ONLINE`：`54.743 HOTA / 69.936 DetA / 43.138 AssA / 58.088 IDF1 / 75.727 MOTA / 1,822 IDSW` @ `7.40 FPS / 4.438 GiB`（`cal6` 选中宽松 `theta_nu=0.55, tau_reid=0.55` 触发 `596` 次 DINOv2 Re-ID 与 `1,358` 次 CoI 抑制，导致同类服饰段分裂，`dt0033` `69.439 -> 52.863`，低于 `S0` `-1.700`）；
+  - **`S1_M3_ONLINE`**：**`60.206 HOTA / 78.982 DetA / 46.048 AssA / 60.515 IDF1 / 85.775 MOTA / 2,515 IDSW`** @ `7.20 FPS / 4.437 GiB`（相对 `S1` `+5.463 HOTA / +9.046 DetA / +10.048 MOTA`，超过 `S0` `+3.763` 及 Phase 1 `T2_TH040 = 57.572` `+2.634`，但 `AssA = 46.048` 封顶导致 **`60.206 < 66.0` 硬门槛**）；
+  - `S2_CA_BI_ISLAND`：`53.794 HOTA / 69.726 DetA / 41.795 AssA / 1,828 IDSW` @ `5.55 FPS / 8.284 GiB`（`860` 评估岛提交 `11 swap + 30 stitch = 41`，**`m2_deleted_surviving_tracks = 0`**，改善极拥挤 `dt0044` `31.120 -> 32.271`，但在 `dt0033` 发生 `-5.358` 反伤，低于 `S1` `-0.948`）；
+  - `S3_RULE_CTRL`：`54.746 HOTA / 71.702 DetA / 42.039 AssA / 2,089 IDSW` @ `5.53 FPS / 8.284 GiB`；
+  - `S3_CA_BI_AMODAL`：`59.094 HOTA / 78.625 DetA / 44.568 AssA / 2,502 IDSW` @ `5.45 FPS / 8.293 GiB`（低于同形态在线臂 `S1_M3_ONLINE` `-1.112`）。
+- **审阅结论与 `Round 2/2` 正式收口行动**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/EXPERIMENT_AUDIT.md) = **`PASS`**（全部 19 项 SHA-256 零误差、`aggregate/per_sequence/learning_curves` 零误差与零重复主码、`155/155` 守卫排除 GPU `0/5`、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/CLAIMS_FROM_RESULTS.md) = **`NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE`**（机理子项 `PARTIALLY_SUPPORTED_STAGE_B_GATE_NOT_MET`）。
+  - **精确下一步**：依协议 `ROUND_2_OF_2` 纪律正式**关闭 `SAM 2.1 + YOLOX-X` 支线**（不再开启第 3 轮微调）；待用户批示提交推送本次报告后，由研究端设计全新 **S36**（脱离基于外观记忆/岛修补的脆弱后处理范式，转向高上限检测底座 + 统一运动时序关联路线）。
+
+[权威报告](../../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/README.md) · [实验审计](../../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/CLAIMS_FROM_RESULTS.md) · [S35-rev2b 任务书](S35_REV2B_CA_BISAM_FULL_OVERNIGHT_TASK.md) · [S35-rev2b 冻结协议](../../manifests/protocols/s35_rev2b_ca_bisam_full_overnight_20261212.yaml)
+
+---
+
 <!-- S35_REV2B_DESIGN_READY -->
-## 当前任务 · S35-rev2b 夜间完整闭环已冻结立项（`DESIGN_READY_NOT_RUN` · `v3` 最小修订 · 跑透 Stage B `dev8` → C `val25` → D `test35`）
+## 前序立项 · S35-rev2b 夜间完整闭环已冻结立项（`DESIGN_READY_NOT_RUN` · 见上方实测执行交接）
 
 - **状态声明**：经用户批准选项 A，研究端于 2026-12-12 冻结 **S35-rev2b (`s35_rev2b_ca_bisam_full_overnight_20261212`, `version: 3`)** 最小修订协议与任务书，100% 保留 `S35 v1` 与 `S35-rev2` 历史不可变。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
 - **仅做 2 处外科修订（新建 `scripts/s35r2b_*.py`，Stage B `>= 66.0` 与 Stage C `>= 68/70` 科学门槛一字未降）**：

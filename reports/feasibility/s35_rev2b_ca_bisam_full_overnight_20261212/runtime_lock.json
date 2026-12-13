@@ -1,0 +1,108 @@
+{
+  "protocol_id": "s35_rev2b_ca_bisam_full_overnight_20261212",
+  "at": "2026-12-12T22:05:09.826435+08:00",
+  "code_commit": "e0fe181e8295426eb18410c00e97fc323dc11a33",
+  "protocol_sha256": "060ceffa9249938aeaa159564489ecb614f0720c745ef0b377393ad4aa6913b7",
+  "precision": "bfloat16",
+  "sam2_checkpoint": {
+    "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "license": "Apache-2.0"
+  },
+  "dinov2": {
+    "choice": "dinov2_vitb14_reg",
+    "path": "/media/imc/data/mot-data/weights/dinov2/dinov2_vitb14_reg4_pretrain.pth",
+    "bytes": 346393545,
+    "sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+    "license": "Apache-2.0"
+  },
+  "s35_v1_m3_smoke_ckpt": {
+    "path": "/media/imc/data/mot-data/runs/s35_ca_bisam_native_sam21_mot_20261212/stage_b/m3_train32.pt",
+    "sha256": "c3e977bd2642055d04d7722b4ff25c946cb130c4a75a015b5d2416496079e132",
+    "trained_only_on": "motion_train32"
+  },
+  "base_mot_env": {
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam_env": {
+    "python": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "package_count": 38
+  },
+  "scorer_env": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+  "gpu_allowlist": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "gpu_forbidden": [
+    0,
+    5
+  ],
+  "cal6_zero_overlap": [
+    "dancetrack0001",
+    "dancetrack0023",
+    "dancetrack0049",
+    "dancetrack0066",
+    "dancetrack0080",
+    "dancetrack0098"
+  ],
+  "s35_v1_and_rev2_intact_verified": true,
+  "parity_unit_test": {
+    "at": "2026-12-12T22:05:08.242898+08:00",
+    "physical_gpu": 1,
+    "suites": {
+      "S0_fifo": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 9.08970832824707e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      },
+      "M1_chronological": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 7.152557373046875e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      }
+    },
+    "bijection_unit_tests": {
+      "passed": true,
+      "cases": {
+        "reject_one_sided_half_swap": {
+          "actions": {},
+          "passed": true
+        },
+        "accept_closed_2cycle_swap": {
+          "actions": {
+            "31": 37,
+            "37": 31
+          },
+          "passed": true
+        },
+        "accept_3cycle_plus_disjoint_stitch": {
+          "actions": {
+            "1": 2,
+            "2": 3,
+            "3": 1,
+            "10": 50
+          },
+          "types": {
+            "1": "swap",
+            "2": "swap",
+            "3": "swap",
+            "10": "stitch"
+          },
+          "passed": true
+        }
+      }
+    },
+    "passed": true
+  }
+}

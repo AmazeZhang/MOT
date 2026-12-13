@@ -1,0 +1,2130 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s35_rev2b_ca_bisam_full_overnight_20261212",
+  "status": "STOPPED_AT_STAGE_B_GATE",
+  "stage": "E_report_audit_and_clean_stop",
+  "created_at": "2026-12-13T00:44:15.442365+08:00",
+  "decision": "NEGATIVE_STAGE_B_DEV8_GATE_NOT_MET_CLOSE_SAM21_YOLOX_ROUTE",
+  "protocol": {
+    "path": "manifests/protocols/s35_rev2b_ca_bisam_full_overnight_20261212.yaml",
+    "sha256": "060ceffa9249938aeaa159564489ecb614f0720c745ef0b377393ad4aa6913b7",
+    "frozen_at": "2026-12-12T22:05:09.826435+08:00",
+    "deviations": []
+  },
+  "code": {
+    "commit": "e0fe181e8295426eb18410c00e97fc323dc11a33",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "untracked_source_artifact_ids": [
+      "scripts/s35r2b_amodal.py",
+      "scripts/s35r2b_common.py",
+      "scripts/s35r2b_engine.py",
+      "scripts/s35r2b_parity_test.py",
+      "scripts/s35r2b_preflight.py",
+      "scripts/s35r2b_report.py",
+      "scripts/s35r2b_score.py",
+      "scripts/s35r2b_stage_a1.py",
+      "scripts/s35r2b_stage_b.py",
+      "scripts/s35r2b_stage_c_d.py",
+      "scripts/s35r2b_worker.py"
+    ],
+    "third_party_locks": [
+      "SAM-2 1.0",
+      "dinov2_vitb14_reg (Apache-2.0)"
+    ],
+    "evaluator": "CPU TrackEval via scripts/s35r2b_score.py (envs/s01-motip)",
+    "exporter": "scripts/s35r2b_report.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "gt_usage": "Zero GT read at inference (gt_read=False). M3 Stage B trained strictly on motion_train32; Stage C trained on train40; val25/test35 strictly unseen."
+  },
+  "attempts": [
+    {
+      "run_id": "a0_parity_bijection_g1_r1",
+      "attempt_id": "a0_parity_bijection_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:04:03.336553+08:00",
+      "ended_at": "2026-12-12T22:05:09.823475+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 66.48690366744995,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s0_sam2_native_base_r1",
+      "attempt_id": "a1_s0_sam2_native_base_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:05:18.320376+08:00",
+      "ended_at": "2026-12-12T22:08:58.573542+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 220.2531487941742,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s1_ca_mem_online_r1",
+      "attempt_id": "a1_s1_ca_mem_online_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:08:58.781017+08:00",
+      "ended_at": "2026-12-12T22:12:54.084441+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 235.30340552330017,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s1_m3_online_r1",
+      "attempt_id": "a1_s1_m3_online_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:12:54.294434+08:00",
+      "ended_at": "2026-12-12T22:16:58.664953+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 244.37050247192383,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_s2_ca_bi_island_r1",
+      "attempt_id": "a1_s2_ca_bi_island_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:16:58.872241+08:00",
+      "ended_at": "2026-12-12T22:23:09.857077+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 370.98481965065,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g1_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.176422+08:00",
+      "ended_at": "2026-12-12T23:58:51.926079+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 113.74964213371277,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g2_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.123611+08:00",
+      "ended_at": "2026-12-13T00:00:00.509989+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 182.38636016845703,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g3_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.098870+08:00",
+      "ended_at": "2026-12-12T23:59:18.675378+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 140.57649517059326,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g4_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.174603+08:00",
+      "ended_at": "2026-12-13T00:00:41.336971+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 223.1623616218567,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g6_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.156228+08:00",
+      "ended_at": "2026-12-13T00:02:09.428133+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 311.2718861103058,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s0_sam2_native_base_g7_r1",
+      "attempt_id": "b_dev8_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:56:58.133044+08:00",
+      "ended_at": "2026-12-13T00:00:13.552571+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 195.41950917243958,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g1_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.909062+08:00",
+      "ended_at": "2026-12-13T00:04:03.869807+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 113.96072959899902,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g2_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.889372+08:00",
+      "ended_at": "2026-12-13T00:05:20.217915+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 190.3285255432129,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g3_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.907989+08:00",
+      "ended_at": "2026-12-13T00:04:31.098485+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 141.19048714637756,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g4_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.910269+08:00",
+      "ended_at": "2026-12-13T00:05:59.808556+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 229.89827013015747,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g6_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.844043+08:00",
+      "ended_at": "2026-12-13T00:07:42.133824+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 332.28976345062256,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_ca_mem_online_g7_r1",
+      "attempt_id": "b_dev8_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:02:09.909485+08:00",
+      "ended_at": "2026-12-13T00:05:30.549840+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 200.64034581184387,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g1_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.667958+08:00",
+      "ended_at": "2026-12-13T00:09:40.511823+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 117.84384751319885,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g2_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.666208+08:00",
+      "ended_at": "2026-12-13T00:10:55.679376+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 193.01315093040466,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g3_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.691055+08:00",
+      "ended_at": "2026-12-13T00:10:06.356857+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 143.66579508781433,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g4_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.665058+08:00",
+      "ended_at": "2026-12-13T00:11:41.077259+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 238.41218614578247,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g6_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.668660+08:00",
+      "ended_at": "2026-12-13T00:13:25.684388+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 343.0157115459442,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s1_m3_online_g7_r1",
+      "attempt_id": "b_dev8_s1_m3_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:07:42.742700+08:00",
+      "ended_at": "2026-12-13T00:11:10.900692+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 208.1579782962799,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g1_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.219824+08:00",
+      "ended_at": "2026-12-13T00:15:44.151529+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 137.9317009449005,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g2_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.242332+08:00",
+      "ended_at": "2026-12-13T00:18:04.657377+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 278.4150321483612,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g3_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.184451+08:00",
+      "ended_at": "2026-12-13T00:16:32.983846+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 186.7993779182434,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g4_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.249458+08:00",
+      "ended_at": "2026-12-13T00:18:19.899111+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 293.64964032173157,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g6_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.261813+08:00",
+      "ended_at": "2026-12-13T00:21:31.029462+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 484.76763105392456,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s2_ca_bi_island_g7_r1",
+      "attempt_id": "b_dev8_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:13:26.251364+08:00",
+      "ended_at": "2026-12-13T00:18:09.909644+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 283.658264875412,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g1_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.967000+08:00",
+      "ended_at": "2026-12-13T00:31:56.468081+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 140.50106525421143,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g2_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.976065+08:00",
+      "ended_at": "2026-12-13T00:34:13.973979+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 277.99789786338806,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g3_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.891871+08:00",
+      "ended_at": "2026-12-13T00:32:47.996200+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 192.10431289672852,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g4_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.979108+08:00",
+      "ended_at": "2026-12-13T00:34:42.129324+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 306.1502013206482,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g6_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.934672+08:00",
+      "ended_at": "2026-12-13T00:37:47.921352+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 491.9866633415222,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_ca_bi_amodal_g7_r1",
+      "attempt_id": "b_dev8_s3_ca_bi_amodal_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:29:35.961648+08:00",
+      "ended_at": "2026-12-13T00:34:20.054017+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 284.09235763549805,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g1_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.467692+08:00",
+      "ended_at": "2026-12-13T00:23:51.253455+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 139.78575587272644,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g2_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.423334+08:00",
+      "ended_at": "2026-12-13T00:26:05.779706+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 274.35635685920715,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g3_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.493364+08:00",
+      "ended_at": "2026-12-13T00:24:41.672036+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 190.17865586280823,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g4_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.492028+08:00",
+      "ended_at": "2026-12-13T00:26:28.254464+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 296.76241993904114,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g6_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.495546+08:00",
+      "ended_at": "2026-12-13T00:29:35.387803+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 483.8922393321991,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_dev8_s3_rule_ctrl_g7_r1",
+      "attempt_id": "b_dev8_s3_rule_ctrl_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T00:21:31.472928+08:00",
+      "ended_at": "2026-12-13T00:26:15.209311+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 283.7363703250885,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g1_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:09.870928+08:00",
+      "ended_at": "2026-12-12T23:48:55.403516+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 1125.5325722694397,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g2_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:09.943012+08:00",
+      "ended_at": "2026-12-12T23:56:21.321674+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 1571.3786480426788,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g3_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:09.951632+08:00",
+      "ended_at": "2026-12-12T23:47:56.532020+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 1066.580372095108,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g4_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:09.976495+08:00",
+      "ended_at": "2026-12-12T23:46:02.879874+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 952.9033637046814,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g6_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:09.976809+08:00",
+      "ended_at": "2026-12-12T23:51:43.274159+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 1293.2973363399506,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "b_t40_s2_s2_ca_bi_island_g7_r1",
+      "attempt_id": "b_t40_s2_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:30:10.004028+08:00",
+      "ended_at": "2026-12-12T23:49:11.506777+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 1141.5027339458466,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.683650+08:00",
+      "ended_at": "2026-12-12T22:27:05.976059+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 196.29239177703857,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.661949+08:00",
+      "ended_at": "2026-12-12T22:26:14.642212+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 144.98024702072144,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.607513+08:00",
+      "ended_at": "2026-12-12T22:26:05.641489+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 136.03396010398865,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.663154+08:00",
+      "ended_at": "2026-12-12T22:25:44.534984+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 114.8718147277832,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.639929+08:00",
+      "ended_at": "2026-12-12T22:26:35.698045+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 166.058100938797,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn030_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td040_tn030_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:23:49.608432+08:00",
+      "ended_at": "2026-12-12T22:25:08.287280+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.67882895469666,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.496247+08:00",
+      "ended_at": "2026-12-12T22:30:25.939426+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 199.4431631565094,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.416614+08:00",
+      "ended_at": "2026-12-12T22:29:34.657038+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 148.2404065132141,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.493055+08:00",
+      "ended_at": "2026-12-12T22:29:22.388242+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 135.8951714038849,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.402529+08:00",
+      "ended_at": "2026-12-12T22:29:01.284363+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 114.88181900978088,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.471013+08:00",
+      "ended_at": "2026-12-12T22:29:52.797930+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 166.32690143585205,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td040_tn035_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td040_tn035_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:27:06.420732+08:00",
+      "ended_at": "2026-12-12T22:28:25.267742+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.84699273109436,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.364312+08:00",
+      "ended_at": "2026-12-12T22:33:43.001477+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 196.63714981079102,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.288563+08:00",
+      "ended_at": "2026-12-12T22:32:51.576360+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 145.2877812385559,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.382870+08:00",
+      "ended_at": "2026-12-12T22:32:42.502197+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 136.11931204795837,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.383317+08:00",
+      "ended_at": "2026-12-12T22:32:24.319360+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 117.93602752685547,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.428528+08:00",
+      "ended_at": "2026-12-12T22:33:12.801899+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 166.37335586547852,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn030_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td050_tn030_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:30:26.420679+08:00",
+      "ended_at": "2026-12-12T22:31:45.075975+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.65529012680054,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.656088+08:00",
+      "ended_at": "2026-12-12T22:37:03.240414+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 199.58431100845337,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.681019+08:00",
+      "ended_at": "2026-12-12T22:36:09.039231+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 145.35819673538208,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.660404+08:00",
+      "ended_at": "2026-12-12T22:36:02.875882+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 139.2154622077942,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.663863+08:00",
+      "ended_at": "2026-12-12T22:35:41.884474+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.22059631347656,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.562276+08:00",
+      "ended_at": "2026-12-12T22:36:27.025774+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 163.46348190307617,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td050_tn035_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td050_tn035_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:33:43.619363+08:00",
+      "ended_at": "2026-12-12T22:35:02.357066+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.73769116401672,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.728155+08:00",
+      "ended_at": "2026-12-12T22:40:20.506931+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 196.77876091003418,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.738135+08:00",
+      "ended_at": "2026-12-12T22:39:29.061469+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 145.32331895828247,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.739691+08:00",
+      "ended_at": "2026-12-12T22:39:19.961012+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 136.22130680084229,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.738913+08:00",
+      "ended_at": "2026-12-12T22:39:01.820293+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.08136558532715,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.644378+08:00",
+      "ended_at": "2026-12-12T22:39:50.074660+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 166.4302680492401,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn030_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td060_tn030_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:37:03.737497+08:00",
+      "ended_at": "2026-12-12T22:38:22.726151+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.98863792419434,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g1_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.845019+08:00",
+      "ended_at": "2026-12-12T22:43:40.734452+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 199.889417886734,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g2_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.865677+08:00",
+      "ended_at": "2026-12-12T22:42:46.319913+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 145.45422101020813,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g3_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.891303+08:00",
+      "ended_at": "2026-12-12T22:42:37.855699+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 136.9643816947937,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g4_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.844068+08:00",
+      "ended_at": "2026-12-12T22:42:19.063188+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.21910452842712,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g6_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.913660+08:00",
+      "ended_at": "2026-12-12T22:43:08.096010+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 167.1823353767395,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s0_td060_tn035_s0_sam2_native_base_g7_r1",
+      "attempt_id": "cal_s0_td060_tn035_s0_sam2_native_base_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:40:20.892165+08:00",
+      "ended_at": "2026-12-12T22:41:39.814647+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 78.92246699333191,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.013855+08:00",
+      "ended_at": "2026-12-12T22:47:47.413781+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 203.39991188049316,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.051670+08:00",
+      "ended_at": "2026-12-12T22:46:56.028687+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 151.97700238227844,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.056919+08:00",
+      "ended_at": "2026-12-12T22:46:43.922305+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 139.86537098884583,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.065869+08:00",
+      "ended_at": "2026-12-12T22:46:22.538800+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.4729151725769,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.021033+08:00",
+      "ended_at": "2026-12-12T22:47:16.566560+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 172.54551339149475,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r055_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu055_r055_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:44:24.065109+08:00",
+      "ended_at": "2026-12-12T22:45:46.283108+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.21798515319824,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.910084+08:00",
+      "ended_at": "2026-12-12T22:51:14.281162+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 206.37106227874756,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.925289+08:00",
+      "ended_at": "2026-12-12T22:50:20.266853+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 152.34155917167664,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.886711+08:00",
+      "ended_at": "2026-12-12T22:50:08.148473+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 140.26174187660217,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.885650+08:00",
+      "ended_at": "2026-12-12T22:49:46.316854+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.43118834495544,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.908888+08:00",
+      "ended_at": "2026-12-12T22:50:40.966292+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 173.05738973617554,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r062_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu055_r062_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:47:47.942942+08:00",
+      "ended_at": "2026-12-12T22:49:10.001556+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.05859613418579,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.836747+08:00",
+      "ended_at": "2026-12-12T22:54:40.967357+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 206.1305956840515,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.754223+08:00",
+      "ended_at": "2026-12-12T22:53:46.405679+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 151.65144109725952,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.898951+08:00",
+      "ended_at": "2026-12-12T22:53:34.743421+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 139.84445357322693,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.856850+08:00",
+      "ended_at": "2026-12-12T22:53:10.713731+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 115.85686564445496,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.847189+08:00",
+      "ended_at": "2026-12-12T22:54:08.152803+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 173.3056001663208,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu055_r070_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu055_r070_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:51:14.873693+08:00",
+      "ended_at": "2026-12-12T22:52:37.268453+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.39474439620972,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.432312+08:00",
+      "ended_at": "2026-12-12T22:58:08.057461+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 206.62513422966003,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.432811+08:00",
+      "ended_at": "2026-12-12T22:57:11.183057+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 149.75023078918457,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.465467+08:00",
+      "ended_at": "2026-12-12T22:57:01.480231+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 140.01474905014038,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.414324+08:00",
+      "ended_at": "2026-12-12T22:56:40.269785+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.85544443130493,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.442611+08:00",
+      "ended_at": "2026-12-12T22:57:35.435647+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 173.99302077293396,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r055_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu065_r055_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:54:41.453985+08:00",
+      "ended_at": "2026-12-12T22:56:03.623064+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.16906404495239,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.423957+08:00",
+      "ended_at": "2026-12-12T23:01:33.048961+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 204.62498903274536,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.421848+08:00",
+      "ended_at": "2026-12-12T23:00:41.516549+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 153.09468603134155,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.399115+08:00",
+      "ended_at": "2026-12-12T23:00:27.916495+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 139.5173635482788,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.374398+08:00",
+      "ended_at": "2026-12-12T23:00:06.963285+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.58887147903442,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.415898+08:00",
+      "ended_at": "2026-12-12T23:01:01.644558+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 173.22864437103271,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r062_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu065_r062_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T22:58:08.373355+08:00",
+      "ended_at": "2026-12-12T22:59:30.687580+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.31420969963074,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g1_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.541221+08:00",
+      "ended_at": "2026-12-12T23:04:59.918703+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 206.37746739387512,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g2_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.600619+08:00",
+      "ended_at": "2026-12-12T23:04:03.506522+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 149.9058871269226,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g3_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.519960+08:00",
+      "ended_at": "2026-12-12T23:03:54.406652+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 140.8866741657257,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g4_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.598522+08:00",
+      "ended_at": "2026-12-12T23:03:31.727540+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 118.12900066375732,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g6_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.586408+08:00",
+      "ended_at": "2026-12-12T23:04:24.068291+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 170.4818685054779,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s1_nu065_r070_s1_ca_mem_online_g7_r1",
+      "attempt_id": "cal_s1_nu065_r070_s1_ca_mem_online_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:01:33.606201+08:00",
+      "ended_at": "2026-12-12T23:02:55.810327+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 82.20410990715027,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g1_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.202391+08:00",
+      "ended_at": "2026-12-12T23:24:53.041335+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 280.83892822265625,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g2_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.070583+08:00",
+      "ended_at": "2026-12-12T23:23:48.878911+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 216.80831146240234,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g3_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.221787+08:00",
+      "ended_at": "2026-12-12T23:23:31.195035+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 198.9732313156128,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g4_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.221431+08:00",
+      "ended_at": "2026-12-12T23:22:36.508989+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 144.28754234313965,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g6_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.179349+08:00",
+      "ended_at": "2026-12-12T23:23:46.129132+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 213.94976830482483,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st045_s2_ca_bi_island_g7_r1",
+      "attempt_id": "cal_s2_ds005_st045_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:20:12.108907+08:00",
+      "ended_at": "2026-12-12T23:21:59.379796+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 107.27087306976318,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g1_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.464527+08:00",
+      "ended_at": "2026-12-12T23:10:23.325344+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 279.86080837249756,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g1_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.589783+08:00",
+      "ended_at": "2026-12-12T23:25:05.931887+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 12.342098712921143,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g2_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.502933+08:00",
+      "ended_at": "2026-12-12T23:09:22.965058+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 219.46211004257202,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g2_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g2_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.582323+08:00",
+      "ended_at": "2026-12-12T23:25:02.990789+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 9.408461570739746,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g3_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.530660+08:00",
+      "ended_at": "2026-12-12T23:09:01.946692+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 198.41601657867432,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g3_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g3_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.574703+08:00",
+      "ended_at": "2026-12-12T23:25:02.971040+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 9.396332025527954,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g4_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.488752+08:00",
+      "ended_at": "2026-12-12T23:08:04.102280+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 140.61351251602173,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g4_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g4_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.507201+08:00",
+      "ended_at": "2026-12-12T23:25:02.812548+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 9.305331468582153,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g6_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.529702+08:00",
+      "ended_at": "2026-12-12T23:09:17.106057+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 213.57633996009827,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g6_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g6_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.479594+08:00",
+      "ended_at": "2026-12-12T23:25:05.803261+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 12.323651313781738,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g7_r1",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:05:43.516476+08:00",
+      "ended_at": "2026-12-12T23:07:30.191700+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 106.67521548271179,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st052_s2_ca_bi_island_g7_r2",
+      "attempt_id": "cal_s2_ds005_st052_s2_ca_bi_island_g7_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:24:53.552261+08:00",
+      "ended_at": "2026-12-12T23:25:03.031916+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 9.479639768600464,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g1_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.341886+08:00",
+      "ended_at": "2026-12-12T23:29:46.543666+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 280.2017652988434,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g2_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.396471+08:00",
+      "ended_at": "2026-12-12T23:28:47.517479+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 221.1209921836853,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g3_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.365846+08:00",
+      "ended_at": "2026-12-12T23:28:24.444871+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 198.0790092945099,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g4_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.392755+08:00",
+      "ended_at": "2026-12-12T23:27:33.053010+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 146.66023778915405,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g6_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.392020+08:00",
+      "ended_at": "2026-12-12T23:28:35.334043+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 208.94200730323792,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds005_st060_s2_ca_bi_island_g7_r1",
+      "attempt_id": "cal_s2_ds005_st060_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:25:06.353188+08:00",
+      "ended_at": "2026-12-12T23:26:50.346214+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 103.99301266670227,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g1_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.895937+08:00",
+      "ended_at": "2026-12-12T23:15:06.574491+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 282.67853927612305,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g2_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.882525+08:00",
+      "ended_at": "2026-12-12T23:14:03.913752+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 220.0312089920044,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g3_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.824913+08:00",
+      "ended_at": "2026-12-12T23:13:48.736899+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 204.91198110580444,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g4_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.888700+08:00",
+      "ended_at": "2026-12-12T23:12:46.986010+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 143.0972957611084,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g6_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.885505+08:00",
+      "ended_at": "2026-12-12T23:13:53.820424+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 209.93490386009216,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds008_st052_s2_ca_bi_island_g7_r1",
+      "attempt_id": "cal_s2_ds008_st052_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:10:23.818431+08:00",
+      "ended_at": "2026-12-12T23:12:12.589404+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 108.77095746994019,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g1_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:07.066535+08:00",
+      "ended_at": "2026-12-12T23:19:48.767544+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 281.7009947299957,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g2_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:07.064309+08:00",
+      "ended_at": "2026-12-12T23:18:46.334029+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 219.26970505714417,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g3_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:07.088171+08:00",
+      "ended_at": "2026-12-12T23:18:26.676994+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 199.588805437088,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g4_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:07.101739+08:00",
+      "ended_at": "2026-12-12T23:17:30.065627+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 142.96387004852295,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g6_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:06.995878+08:00",
+      "ended_at": "2026-12-12T23:18:33.839055+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 206.84316229820251,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "cal_s2_ds012_st052_s2_ca_bi_island_g7_r1",
+      "attempt_id": "cal_s2_ds012_st052_s2_ca_bi_island_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-12T23:15:07.088638+08:00",
+      "ended_at": "2026-12-12T23:16:53.596754+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 106.50809931755066,
+      "exit_code": 0,
+      "failure_reason": null
+    }
+  ],
+  "training": {
+    "stage_b_m3_train32": {
+      "at": "2026-12-12T23:56:57.581670+08:00",
+      "seed": 73,
+      "trainable_params": 12292,
+      "train_seqs_count": 32,
+      "train_seqs": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0023",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0039",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "sample_count": 260487,
+      "occluded_sample_count": 17285,
+      "step0_giou_loss": 0.12121540307998657,
+      "final_giou_loss": 0.0658678188920021,
+      "occ_step0_giou_loss": 0.22541502118110657,
+      "occ_final_giou_loss": 0.14598168432712555,
+      "ckpt_path": "/media/imc/data/mot-data/runs/s35_rev2b_ca_bisam_full_overnight_20261212/stage_b/m3_train32.pt",
+      "curve_csv": "/media/imc/data/mot-data/runs/s35_rev2b_ca_bisam_full_overnight_20261212/stage_b/m3_train32_curve.csv"
+    },
+    "stage_c_m3_train40": null
+  },
+  "resources": [
+    {
+      "run_id": "s35_rev2b_ca_bisam_full_overnight_20261212",
+      "machine_alias": "local_rtx4090d_host",
+      "physical_gpu_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "wall_seconds": 9354.77,
+      "gpu_device_hours": 9.188,
+      "extra_disk_gib": 0.121,
+      "peak_vram_gib": 8.293
+    }
+  ]
+}

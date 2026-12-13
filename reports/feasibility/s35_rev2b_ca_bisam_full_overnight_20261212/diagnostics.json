@@ -1,0 +1,350 @@
+{
+  "schema_version": "mot-report-v1",
+  "authoritative_scope": "motion_dev8",
+  "parity_and_bijection_unit_test": {
+    "at": "2026-12-12T22:05:08.242898+08:00",
+    "physical_gpu": 1,
+    "suites": {
+      "S0_fifo": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 9.08970832824707e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      },
+      "M1_chronological": {
+        "checked_object_steps": 297,
+        "max_pred_masks_abs_diff": 0.0,
+        "max_logit_abs_diff": 7.152557373046875e-07,
+        "max_obj_ptr_abs_diff": 0.0,
+        "passed": true
+      }
+    },
+    "bijection_unit_tests": {
+      "passed": true,
+      "cases": {
+        "reject_one_sided_half_swap": {
+          "actions": {},
+          "passed": true
+        },
+        "accept_closed_2cycle_swap": {
+          "actions": {
+            "31": 37,
+            "37": 31
+          },
+          "passed": true
+        },
+        "accept_3cycle_plus_disjoint_stitch": {
+          "actions": {
+            "1": 2,
+            "2": 3,
+            "3": 1,
+            "10": 50
+          },
+          "types": {
+            "1": "swap",
+            "2": "swap",
+            "3": "swap",
+            "10": "stitch"
+          },
+          "passed": true
+        }
+      }
+    },
+    "passed": true
+  },
+  "statistics": [
+    {
+      "name": "stage_a0_tpos_parity_max_mask_diff",
+      "definition": "Max abs pred_masks diff between _batched_propagate_tracks and sam.track_step over 297 object-steps (t=2..100)",
+      "value": 0.0,
+      "unit": "abs_diff",
+      "numerator": null,
+      "denominator": 297,
+      "scope": "stage_a0_parity",
+      "gt_role": "none",
+      "source": "stage_a0_parity_json"
+    },
+    {
+      "name": "m1_memory_quarantine_rate",
+      "definition": "quarantined_writes / (quarantined_writes + clean_writes) for S1_CA_MEM_ONLINE on motion_dev8",
+      "value": 0.167093,
+      "unit": "ratio",
+      "numerator": 13527,
+      "denominator": 80955,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "motion_dev8"
+    },
+    {
+      "name": "m2_bijective_interventions",
+      "definition": "islands_swapped + islands_stitched for S2_CA_BI_ISLAND on motion_dev8",
+      "value": 41,
+      "unit": "count",
+      "numerator": 41,
+      "denominator": 860,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "motion_dev8"
+    },
+    {
+      "name": "m2_deleted_surviving_tracks_total",
+      "definition": "Surviving tracks deleted across all M2 island rewrites on motion_dev8 (must be 0)",
+      "value": 0,
+      "unit": "count",
+      "numerator": 0,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "none",
+      "source": "motion_dev8"
+    }
+  ],
+  "stage_a1_arms": {
+    "S0_SAM2_NATIVE_BASE": {
+      "mean_fps": 2.753,
+      "max_peak_vram_gib": 4.107,
+      "telemetry": {
+        "quarantined_writes": 0,
+        "clean_writes": 0,
+        "coi_suppressions": 0,
+        "persistent_sam2_recoveries": 76,
+        "lost_reid_recoveries": 0,
+        "births": 83,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 194,
+        "high_overlap": 142,
+        "after_gap": 169
+      }
+    },
+    "S1_CA_MEM_ONLINE": {
+      "mean_fps": 2.59,
+      "max_peak_vram_gib": 4.401,
+      "telemetry": {
+        "quarantined_writes": 3089,
+        "clean_writes": 16166,
+        "coi_suppressions": 113,
+        "persistent_sam2_recoveries": 131,
+        "lost_reid_recoveries": 134,
+        "births": 80,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 357,
+        "high_overlap": 280,
+        "after_gap": 239
+      }
+    },
+    "S1_M3_ONLINE": {
+      "mean_fps": 2.494,
+      "max_peak_vram_gib": 4.401,
+      "telemetry": {
+        "quarantined_writes": 3089,
+        "clean_writes": 16166,
+        "coi_suppressions": 113,
+        "persistent_sam2_recoveries": 131,
+        "lost_reid_recoveries": 134,
+        "births": 80,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 595,
+        "high_overlap": 486,
+        "after_gap": 224
+      }
+    },
+    "S2_CA_BI_ISLAND": {
+      "mean_fps": 1.615,
+      "max_peak_vram_gib": 8.275,
+      "telemetry": {
+        "quarantined_writes": 3099,
+        "clean_writes": 16162,
+        "coi_suppressions": 102,
+        "persistent_sam2_recoveries": 134,
+        "lost_reid_recoveries": 134,
+        "births": 81,
+        "islands_opened": 175,
+        "islands_evaluated": 151,
+        "islands_swapped": 2,
+        "islands_stitched": 2,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 368,
+        "high_overlap": 285,
+        "after_gap": 234
+      }
+    }
+  },
+  "stage_b_dev8_arms": {
+    "S0_SAM2_NATIVE_BASE": {
+      "mean_fps": 7.54,
+      "max_peak_vram_gib": 4.061,
+      "telemetry": {
+        "quarantined_writes": 0,
+        "clean_writes": 0,
+        "coi_suppressions": 0,
+        "persistent_sam2_recoveries": 378,
+        "lost_reid_recoveries": 0,
+        "births": 284,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 618,
+        "high_overlap": 403,
+        "after_gap": 487
+      }
+    },
+    "S1_CA_MEM_ONLINE": {
+      "mean_fps": 7.403,
+      "max_peak_vram_gib": 4.438,
+      "telemetry": {
+        "quarantined_writes": 13527,
+        "clean_writes": 67428,
+        "coi_suppressions": 1358,
+        "persistent_sam2_recoveries": 470,
+        "lost_reid_recoveries": 596,
+        "births": 247,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 1822,
+        "high_overlap": 1162,
+        "after_gap": 867
+      }
+    },
+    "S1_M3_ONLINE": {
+      "mean_fps": 7.198,
+      "max_peak_vram_gib": 4.437,
+      "telemetry": {
+        "quarantined_writes": 13527,
+        "clean_writes": 67428,
+        "coi_suppressions": 1358,
+        "persistent_sam2_recoveries": 470,
+        "lost_reid_recoveries": 596,
+        "births": 247,
+        "islands_opened": 0,
+        "islands_evaluated": 0,
+        "islands_swapped": 0,
+        "islands_stitched": 0,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 0
+      },
+      "clear_combined": {
+        "idsw": 2515,
+        "high_overlap": 1685,
+        "after_gap": 742
+      }
+    },
+    "S2_CA_BI_ISLAND": {
+      "mean_fps": 5.546,
+      "max_peak_vram_gib": 8.284,
+      "telemetry": {
+        "quarantined_writes": 13639,
+        "clean_writes": 67343,
+        "coi_suppressions": 1222,
+        "persistent_sam2_recoveries": 466,
+        "lost_reid_recoveries": 649,
+        "births": 259,
+        "islands_opened": 1034,
+        "islands_evaluated": 860,
+        "islands_swapped": 11,
+        "islands_stitched": 30,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 1828,
+        "high_overlap": 1191,
+        "after_gap": 878
+      }
+    },
+    "S3_RULE_CTRL": {
+      "mean_fps": 5.526,
+      "max_peak_vram_gib": 8.284,
+      "telemetry": {
+        "quarantined_writes": 13639,
+        "clean_writes": 67343,
+        "coi_suppressions": 1222,
+        "persistent_sam2_recoveries": 466,
+        "lost_reid_recoveries": 649,
+        "births": 259,
+        "islands_opened": 1034,
+        "islands_evaluated": 860,
+        "islands_swapped": 11,
+        "islands_stitched": 30,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 2089,
+        "high_overlap": 1409,
+        "after_gap": 884
+      }
+    },
+    "S3_CA_BI_AMODAL": {
+      "mean_fps": 5.451,
+      "max_peak_vram_gib": 8.293,
+      "telemetry": {
+        "quarantined_writes": 13639,
+        "clean_writes": 67343,
+        "coi_suppressions": 1222,
+        "persistent_sam2_recoveries": 466,
+        "lost_reid_recoveries": 649,
+        "births": 259,
+        "islands_opened": 1034,
+        "islands_evaluated": 860,
+        "islands_swapped": 11,
+        "islands_stitched": 30,
+        "m2_deleted_surviving_tracks": 0,
+        "non_finite_events": 0,
+        "max_lookahead_verified": 45
+      },
+      "clear_combined": {
+        "idsw": 2502,
+        "high_overlap": 1725,
+        "after_gap": 757
+      }
+    }
+  },
+  "stage_c_val25_arms": null,
+  "stage_c_gpu1_profile_0004": null,
+  "stage_c_causality_0004": null,
+  "stage_d_test35": null
+}

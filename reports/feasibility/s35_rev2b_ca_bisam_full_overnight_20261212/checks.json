@@ -1,0 +1,61 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-13T00:44:15.445902+08:00",
+  "reviewer_or_process": "scripts/s35r2b_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "scripts/s35r2b_report.py",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "learning_curves.csv"
+      ]
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ]
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "command": "a1=4, dev8=48 pseq (6 arms x 8 seqs), val25=SKIPPED",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ]
+    },
+    {
+      "name": "a0_parity_and_bijection",
+      "status": "PASS",
+      "command": "t_pos + closed bijection unit tests PASS",
+      "evidence": [
+        "diagnostics.json"
+      ]
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, S35 v1/rev2 & mot-det untouched, zero deleted M2 tracks",
+      "evidence": [
+        "run_manifest.json",
+        "diagnostics.json"
+      ]
+    }
+  ],
+  "cited_prior_checks": [
+    "S26 detector cache gt_read=False lock",
+    "S34 base_mot_environment_before.json 310-pkg baseline"
+  ],
+  "not_accessible_here": [],
+  "limitations": [
+    "Stage C val25 and Stage D test35 intentionally skipped per Stage B protocol stop rule."
+  ]
+}
