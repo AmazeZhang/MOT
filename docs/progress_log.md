@@ -2165,3 +2165,28 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - **`A5_ST_IDC_SPLIT_LINK`**：**`68.548 HOTA / 79.182 DetA / 59.501 AssA / 72.153 IDF1 / 87.519 MOTA / 1,380 IDSW`** @ `11.84 FPS / 2.170 GiB`（过 `>= 68.0`、`+0.80 HOTA / +1.50 AssA` vs `A2` 及 `> A3` 突破门；`260f->200f` 截断 `0` 误差、`max_lookahead = 60`）。其中 `+1.56` HOTA 跃升主要由 `W<=60f` 有界连轨驱动（`A5` vs `A3` HOTA `+0.015`，`IDF1 +0.364`，`A4 IDF1 +0.633`）。
 - **Stage D（盲测 `test35` 打包，`gt_read=False`，未自动上传）**：已生成并核验 `A0_S0_PERSISTENT_SAM2_test35.zip`（`277,287` 行）、`A2_S0_M3_ONLINE_test35.zip`（`277,287` 行）与 **`A5_ST_IDC_SPLIT_LINK_test35.zip`**（`277,246` 行）于 `/media/imc/data/mot-data/submissions/s36_rev2/`（均过 `35/35` 序列、`38,551` 帧及 `dt0003` 同口径截断 `0` 误差）。
 - **报告、双审阅与收口状态**：导出 [`reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/`](../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/README.md)（`27/27` SHA-256 零误差、`0.0` 表格偏差），通过双独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = SUPPORTED_WITH_EXPLICIT_BOUNDARIES_AND_KINEMATIC_PARITY_NUANCE`，`independent_reproduction: NOT_RUN`）；未自动 `commit/push` 或启动 S37。下一步：待用户审阅确认提交推送，可选人工提交 `test35` ZIP 至 CodaBench。
+
+
+<!-- S36_REV2_CODABENCH_TEST35_MILESTONE -->
+## 2026-12-13 · S36-rev2 DanceTrack 官方 `test35` CodaBench 盲测完整五项指标归档（`A5 = 73.5 / A2 = 72.8 / A0 = 69.6`）
+
+- **官方盲测回执（用户人工上传至 CodaBench `competitions/14885`，`2026-12-13 17:23–17:24`，`35` 段 / `38,551` 帧，零 GT 盲测）**：
+  - `A0_S0_PERSISTENT_SAM2_test35.zip`（ID `1108782`, `sha256: 258f2583...`）：**`HOTA 69.6 | DetA 79.4 | AssA 61.2 | MOTA 88.6 | IDF1 73.5`**；
+  - `A2_S0_M3_ONLINE_test35.zip`（ID `1108785`, `sha256: 9fc8cb21...`，严格在线 `0f`，`12,292` 参数 `M3`）：**`HOTA 72.8 (+3.2) | DetA 83.8 (+4.4) | AssA 63.4 (+2.2) | MOTA 91.7 (+3.1) | IDF1 74.3 (+0.8)`**；
+  - `A5_ST_IDC_SPLIT_LINK_test35.zip`（ID `1108786`, `sha256: 30a323d6...`，近在线 `<=60f`）：**`HOTA 73.5 (+3.9 vs A0 / +0.7 vs A2) | DetA 83.6 | AssA 64.7 (+3.5 / +1.3) | MOTA 91.7 | IDF1 76.7 (+3.2 / +2.4)`**。
+- **核心里程碑意义与诚实边界**：在**同冻结 `train40 YOLOX-X 800×1440` 检测底座 + 100% Apache 2.0 `SAM 2.1 Large`**、零 `val25/test35` 训练的干净口径下，Phase 2 相对 Phase 1 同底座 `B2_PAFPN_RT (61.80)` 净跃升 **`+11.7` HOTA**（`A2` 在线即 `+11.0`）；`A5` 在 `HOTA/DetA/AssA/MOTA` 四项全面超过 CVPR 2026 `FDTA (train-only 71.7 / 81.0 / 63.5 / 91.3)`，且 `A5` `AssA = 64.7` 已追平 `SAM2MOT (~64.5)`，剩余 `~2.0` 分差距主要来自检测底座上限（`DetA 83.6–83.8` vs `SAM2MOT Co-DINO-L ~88.5`）。保留 `CLAIMS_FROM_RESULTS.md` 边界：`A3` 未提交 CodaBench、`val25` 上 `A3` 解释了 `A5` 相对 `A2` 约 `99%` HOTA 增益而 `ST-IDC` 主要差异化在 `IDF1`；当前为单种子（`seed=73`）与单一基准。
+- **里程碑文档**：[dancetrack_test35_s36_rev2_codabench_20261213.md](milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)（历史 S36-rev2 报告包保持不可变；未执行 `git commit/push`）。下一步：待用户拍板 **S37** 方向（强开放检测器冲 `78–82+ test35` + 3 种子 & SportsMOT `val45` 跨库验证）。
+
+
+<!-- S37_DESIGN_READY -->
+## 2026-12-13 · S37 跨检测器普适冲顶（Apache 2.0 `D-FINE-X`）+ 3 种子 + `SportsMOT val45` 冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **冻结交付物（经用户批准方案 A，`DESIGN_READY_NOT_RUN`，未执行任何新 GPU 运行或 `git commit/push`）**：
+  - [S37 冻结协议](../manifests/protocols/s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml)（`protocol_id: s37_dfine_universal_amodal_sam_and_sportsmot_20261213`, `version: 1`）
+  - [S37 服务器任务书](a2a/S37_DFINE_UNIVERSAL_AMODAL_SAM_AND_SPORTSMOT_TASK.md)
+  - 更新 [LATEST.md](a2a/LATEST.md) 为 S37 当前入口。
+- **三大核心支柱（100% Apache 2.0/MIT 开放许可，零 Meta 受限权重、零启发式 `DINOv2`）**：
+  1. **支柱 1（Stage B0）**：只读复用 S36 v1 `YOLOX-X + SAM 2.1` 缓存，零重复 SAM 2.1 前向补齐 `DanceTrack val25` 3 种子（`13, 37, 73`）`A0..A5`；
+  2. **支柱 2（Stages A1 → C1 → D）**：新建隔离 `/media/imc/data/mot-data/envs/dfine` 环境（`mot-det` 310 包与 `sam2` 38 包零改动），引入 ICLR 2025 Spotlight Apache 2.0 **`ustc-community/dfine-xlarge-obj2coco`（59.3 AP）**，在未见 `motion_dev8` 上零样本 vs `motion_train32` 精调对决（保留 80 类预训练 `person` 头，含 1 次 `960×960` 回退），过门后跑 `DanceTrack val25` 6 臂 3 种子并条件打包盲测 `test35` 4 份 ZIP（`A0 / A2 / A3 / 最佳 ST-IDC`, `seed=73`）至 `/media/imc/data/mot-data/submissions/s37/`（绝不自动上传）；
+  3. **支柱 3（Stage C2）**：在 **SportsMOT `val45`**（Overall / Basketball / Football / Volleyball，100% 竞赛规范干净 `Objects365+COCO -> SportsMOT train45` 精调）评测 7 臂（含零样本 DanceTrack `M3` 迁移与 3 种子域内 `M3 + ST-IDC`），检验对 Phase 1 排球俯拍负增益的彻底修复。
+- **预算与安全**：物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID；硬顶 `<= 9.5h / 45.0 GPUh / 30.0 GiB`。待用户审阅确认提交推送后交由服务器端执行。

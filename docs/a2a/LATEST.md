@@ -1,7 +1,22 @@
 # Latest Experiment Handoff
 
+<!-- S37_DESIGN_READY -->
+## 当前任务 · S37 `Amodal-ST-SAM` 跨检测器普适冲顶（Apache 2.0 `D-FINE-X`）+ 3 种子 + `SportsMOT val45` 已冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **状态声明**：研究端已完整归档 S36-rev2 官方盲测 `DanceTrack test35` 五项里程碑（`A5 = 73.5 / DetA 83.6 / AssA 64.7 / MOTA 91.7 / IDF1 76.7`，`A2 = 72.8`，`A0 = 69.6`，见 [dancetrack_test35_s36_rev2_codabench_20261213.md](../milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)），并经用户批准方案 A 于 2026-12-13 冻结 **S37（`s37_dfine_universal_amodal_sam_and_sportsmot_20261213`, `version: 1`, `Round 1 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **三支柱闭环设计（100% Apache 2.0/MIT 开放资产，零 Meta 受限权重、零启发式 `DINOv2`、零 `val25/val45` 调参）**：
+  1. **支柱 1（Stage B0 · `~15m`）**：只读复用 S36 v1 `147` 项 `YOLOX-X + SAM 2.1` 缓存（零重复 `SAM 2.1` 前向），完成 `DanceTrack val25` **3 种子（`13, 37, 73`）** `A0..A5` 确认与 `mean ± std`；
+  2. **支柱 2（Stages A1 → C1 → D · 跨检测器普适性与冲破 `SAM2MOT 75.5–75.8`）**：新建隔离环境 `/media/imc/data/mot-data/envs/dfine`（保持 `mot-det` 310 包与 `sam2` 38 包 100% 不可变），拉取 100% Apache 2.0 ICLR 2025 Spotlight **`ustc-community/dfine-xlarge-obj2coco`（`59.3 COCO AP`）**；先在未见 `motion_dev8` 上受控对决 `D1_ZEROSHOT` vs `D2_M32_FT`（保留完整 80 类预训练 `person` 头；若 `640×640` 未胜 `YOLOX-X +0.50` 授权最多 1 次 `960×960` 回退），过门后用胜出 `D-FINE-X` 跑 `DanceTrack val25` 6 臂 3 种子（`A2 - A0 >= +1.50` 且最佳 `>= 70.50` 晋级），条件打包盲测 `test35` 4 份 ZIP（`A0 / A2 / A3 / 最佳 ST-IDC`，`seed=73`）至 `/media/imc/data/mot-data/submissions/s37/`（**绝不自动上传**）；
+  3. **支柱 3（Stage C2 · `SportsMOT val45` 跨基准）**：从纯 `Objects365+COCO` `D-FINE-X` 仅在 `SportsMOT train45` 精调（100% 符合 SportsMOT 规则、零外部 MOT 数据），在 `val45`（`45` 段，分 Overall / Basketball / Football / Volleyball 四口径）评估 7 臂（含**零样本迁移 DanceTrack `12K M3`** 与 **3 种子域内 `M3 + ST-IDC`**），重点检验能否彻底解决 Phase 1 排球俯拍负增益问题。
+- **硬件与预算硬顶**：物理 GPU `0/5` 永久禁碰，仅用允许 UUID `{1,2,3,4,6,7}`；零改 `mot-det (310)` 与 `sam2 (38)`；零覆写 `S21–S36-rev2`；硬顶 **`<= 9.5h` 墙钟 / `<= 45.0 GPUh` / `<= 30.0 GiB`**（预估 `~3.5–4.5h`）。
+- **精确下一步**：待用户审阅确认并推送 S37 协议、任务书与 S36-rev2 盲测里程碑后，交由服务器端新建 `scripts/s37_*.py` 顺序自动执行至 Stage E 双审阅停机。
+
+[S37 任务书](S37_DFINE_UNIVERSAL_AMODAL_SAM_AND_SPORTSMOT_TASK.md) · [S37 冻结协议](../../manifests/protocols/s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml) · [S36-rev2 盲测里程碑](../milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)
+
+---
+
 <!-- S36_REV2_RUNTIME_HANDOFF -->
-## 当前任务 · S36-rev2 已完成 6 臂 `val25` 总评、过突破门并打包 3 份盲测 `test35` ZIP（`COMPLETED_STAGE_C_AND_D_PASS` · 审计 `PASS` · 主张 `SUPPORTED_WITH_EXPLICIT_BOUNDARIES_AND_KINEMATIC_PARITY_NUANCE`）
+## 前序阶段 · S36-rev2 已完成 6 臂 `val25` 总评、过突破门并获盲测 `test35` 官方五项回执（`A5 = 73.5 / A2 = 72.8 / A0 = 69.6` · 审计 `PASS`）
 
 - **状态声明**：服务器端已按冻结协议 `s36_rev2_st_idc_unlock_and_test35_20261213`（`version: 2`, `HEAD = c41f2d1`）新建隔离脚本 `scripts/s36r2_*.py`，只读复用 S36 v1 `147` 项缓存/模型/轨迹（SHA-256 零篡改，零重复 `train40/val25` `SAM 2.1` 前向），顺序完成 **Stage A0 → B → C → D → E** 及双独立只读审阅。**总耗 `1.441h` 墙钟 / `2.058 GPUh` 卡时 / `0.283 GiB` 新增磁盘**（硬顶 `4.5h / 20.0 GPUh / 15.0 GiB`）；`28/28` 次受保护执行仅使用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包与 `S21–S36 v1` 零改动；未自动上传 CodaBench、未自动 `commit/push`、未启动 S37。
 - **Stage B（零 `val25` 泄漏标定与训练）**：`motion_train32` 训 `478,338` 参数 `STIDCNet`（`1,106` 窗，`loss 0.3703 -> 0.0951`）并在 `motion_dev8`（`7,565` 帧）锁定 `A3=0.35 (62.349)`, `A4=0.40 (62.329)`, `A5=0.45 (62.371 vs A2 61.927)`；全 `train40` 终训 `STIDCNet`（`1,400` 窗，`loss 0.3755 -> 0.1169`）。
@@ -13,14 +28,15 @@
   - `A4_ST_IDC_LINK`（近在线 `<=60f`）：`68.439 HOTA / 79.007 DetA / 59.436 AssA / `**`72.423 IDF1`**` / 87.523 MOTA / `**`1,358 IDSW (776 AfterGap)`** @ `11.88 FPS / 2.170 GiB`（`260f->200f` 截断 `0` 误差）；
   - **`A5_ST_IDC_SPLIT_LINK`**（近在线 `<=60f` 突破门胜出）：**`68.548 HOTA / 79.182 DetA / 59.501 AssA / 72.153 IDF1 / 87.519 MOTA / 1,380 IDSW`** @ `11.84 FPS / 2.170 GiB`（`260f->200f` 截断 `0` 误差，`max_lookahead = 60`）。
   - **突破门与论文主张边界**：`A5` 通过全部协议突破门（`68.548 >= 68.0`, `+1.576 >= +0.80 HOTA`, `+2.885 >= +1.50 AssA`, `> A3 = 68.533`），但需诚实界定：`A2 -> A3/A4/A5` 约 `+1.56` HOTA 跃升中 **`~99%` 来自有界滑窗连轨 (`W <= 60f`)**；`A5` 相对零参数 `A3` 在 HOTA 上仅微增 `+0.015`（`7/6/12` 胜/平/负），而 `ST-IDC` 的真实增量集中在长时身份一致性 **`IDF1`（`A4 +0.633`, `A5 +0.364`）** 与 `A4` 降切换（`-10 IDSW`）。
-- **Stage D 盲测 `DanceTrack test35`（`35` 段 / `38,551` 帧，`gt_read=False`，绝不自动上传）**：已生成并核验 3 份可提交 ZIP（均通过 `35/35` 序列、`38,551` 帧及 `dancetrack0003` 同口径 `200f/260f->200f` 截断 `0` 误差）：
-  - `/media/imc/data/mot-data/submissions/s36_rev2/A0_S0_PERSISTENT_SAM2_test35.zip`（`277,287` 行，`sha256: 258f2583...`）
-  - `/media/imc/data/mot-data/submissions/s36_rev2/A2_S0_M3_ONLINE_test35.zip`（`277,287` 行，`sha256: 9fc8cb21...`）
-  - `/media/imc/data/mot-data/submissions/s36_rev2/A5_ST_IDC_SPLIT_LINK_test35.zip`（`277,246` 行，`sha256: 30a323d6...`）
+- **Stage D 盲测 `DanceTrack test35`（`35` 段 / `38,551` 帧，`gt_read=False`，绝不自动上传；已由用户于 `2026-12-13 17:23–17:24` 手动上传 CodaBench 获得完整五项官方盲测分）**：
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A0_S0_PERSISTENT_SAM2_test35.zip`（`277,287` 行，`sha256: 258f2583...`，CodaBench `1108782`）：**`HOTA 69.6 | DetA 79.4 | AssA 61.2 | MOTA 88.6 | IDF1 73.5`**
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A2_S0_M3_ONLINE_test35.zip`（`277,287` 行，`sha256: 9fc8cb21...`，CodaBench `1108785`）：**`HOTA 72.8 (+3.2) | DetA 83.8 (+4.4) | AssA 63.4 (+2.2) | MOTA 91.7 (+3.1) | IDF1 74.3 (+0.8)`**
+  - `/media/imc/data/mot-data/submissions/s36_rev2/A5_ST_IDC_SPLIT_LINK_test35.zip`（`277,246` 行，`sha256: 30a323d6...`，CodaBench `1108786`）：**`HOTA 73.5 (+3.9 vs A0 / +0.7 vs A2) | DetA 83.6 | AssA 64.7 (+3.5 / +1.3) | MOTA 91.7 | IDF1 76.7 (+3.2 / +2.4)`**
+  - 完整盲测归档见 [dancetrack_test35_s36_rev2_codabench_20261213.md](../milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)（历史 S36-rev2 报告包保持不可变）。
 - **审阅结论与精确下一步**：
   - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/EXPERIMENT_AUDIT.md) = **`PASS`**（`27/27` 最终报告账本 SHA-256 零误差、`0.0` CSV/JSON 偏差、全唯一主码、`28/28` 守卫排除 GPU `0/5`、`147/147` S36 v1 只读零篡改、`independent_reproduction: NOT_RUN`）；
   - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/CLAIMS_FROM_RESULTS.md) = **`SUPPORTED_WITH_EXPLICIT_BOUNDARIES_AND_KINEMATIC_PARITY_NUANCE`**。
-  - **精确下一步**：待用户审阅后确认提交推送；可由人工择机将 `/media/imc/data/mot-data/submissions/s36_rev2/*.zip` 提交至 CodaBench 获取盲测 `test35` 官方分项分，并由研究端决定是否在多随机种子（`13, 37, 73`）或第二基准（`SportsMOT`）展开收官验证。
+  - **精确下一步**：已完整归档 S36-rev2 官方盲测 `test35` 里程碑（`A5 = 73.5 / A2 = 72.8 / A0 = 69.6`）；待用户拍板 **S37** 战略方向（① 换装 100% Apache 2.0 强开放检测器如 `Co-DINO-L` / `RF-DETR-L` / `D-FINE-X` 攻破 `DetA 83.8 -> 88+` 冲刺 `77–80+ test35`，② 补齐 3 种子 `13, 37, 73` 与 **SportsMOT `val45`** 跨基准验证，或两者组合）。
 
 [权威报告](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/README.md) · [实验审计](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/CLAIMS_FROM_RESULTS.md) · [S36-rev2 任务书](S36_REV2_ST_IDC_UNLOCK_AND_TEST35_TASK.md) · [S36-rev2 冻结协议](../../manifests/protocols/s36_rev2_st_idc_unlock_and_test35_20261213.yaml)
 
