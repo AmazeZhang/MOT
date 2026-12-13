@@ -1,0 +1,264 @@
+protocol_id: s36_amodal_sam2_st_idc_mot_20261213
+version: 1
+created_on: '2026-12-13'
+status: DESIGN_READY_NOT_RUN
+round_boundary: ROUND_1_OF_2_AMODAL_SAM2_AND_LEARNED_ST_IDC_ROUTE
+task_document: docs/a2a/S36_AMODAL_SAM2_ST_IDC_MOT_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213
+claim_level: PHASE2_AMODAL_MASKLET_TRACKING_WITH_LEARNED_SPATIO_TEMPORAL_IDENTITY_CORRECTION
+scheme: amodal_st_sam_clean_persistent_sam2_m3_amodal_plus_learned_st_idc_tracklet_graph
+
+purpose: >
+  Launch a structurally distinct Phase 2 paradigm — Amodal-ST-SAM (Amodal Masklet Tracking with
+  Learned Spatio-Temporal Identity Correction) — on 100% Apache 2.0 / MIT open-access assets
+  (sam2.1_hiera_large.pt + frozen S26/S27 clean train40 YOLOX-X 800x1440; ZERO Meta-gated SAM 3
+  or DINOv3 weights; ZERO heuristic DINOv2 Re-ID / CoI / swap thresholds which S35-rev2b cleanly
+  refuted under uniform costumes; ZERO detector retraining; ZERO mutation of base mot-det env;
+  ZERO overwrite of S21-S35 artifacts).
+  Directly synthesizes the two proven breakthroughs from S35 (clean persistent SAM 2.1 propagation
+  S0 [72.76 HOTA / 91.79 MOTA on cal6 without M3; 618 IDSW vs M1's 1,822] + lightweight 12K
+  M3 AmodalRefinerMLP [+8.67 to +9.05 DetA / +4.84 to +5.46 HOTA across 8/8 seqs]) with a
+  compact, purely LEARNED Spatio-Temporal Identity Corrector (ST-IDC, ~400K params, inspired by
+  2026 MOTIC/MOTIP2 spatial-temporal context rather than fragile single-frame clothing appearance)
+  operating strictly on cached clean S0+M3 tracklets within a bounded lookahead window W <= 60f.
+  Two clean consecutive stages on unseen DanceTrack val25 (25 seqs, 25,508 frames; ZERO val25
+  hyperparameter tuning):
+    - Stage 1 (Stage A1): Establish the true unseen DanceTrack val25 anchor of clean persistent
+      SAM 2.1 (A0_S0_PERSISTENT_SAM2) vs zero-param analytic substitution (A1_S0_RULE_CTRL) vs
+      strictly online Amodal-SAM2 (A2_S0_M3_ONLINE, M3 trained cleanly on full train40, zero
+      val25 leakage, 0-frame delay, ~7.5 FPS / 4.1 GiB VRAM).
+    - Stage 2 (Stage B -> C): Using the already-cached train40 S0+M3 tracklets (zero extra SAM2
+      pass!), train & calibrate compact ST-IDC strictly on train40 (internal motion_train32 ->
+      motion_dev8 calibration ONLY, zero val25 access!), then evaluate on unseen val25:
+      A3_KIN_LINK_CTRL (zero-param bidirectional kinematic control) vs A4_ST_IDC_LINK (learned
+      fragment stitching, zero artificial splitting) vs A5_ST_IDC_SPLIT_LINK (severe occlusion-
+      collision node split + learned ST-IDC re-linking).
+  Conditionally package verified blind DanceTrack test35 CodaBench ZIPs under
+  /media/imc/data/mot-data/submissions/s36/ ONLY when Stage A1/C promotion gates pass (NEVER
+  auto-upload).
+
+predecessors:
+  s35_rev2b_report: reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/README.md
+  s35_rev2b_verdict: NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE (closes heuristic DINOv2 M1/M2)
+  s35_v1_report: reports/feasibility/s35_ca_bisam_native_sam21_mot_20261212/README.md
+  s34_report: reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/README.md
+  s33_report: reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/README.md
+  phase1_and_sota_val25_anchors:
+    B0_OCSORT_USEBYTE: 54.547
+    B2_PAFPN_RT_3seed_mean: 59.607
+    B2_PAFPN_RT_s73: 60.246
+    S30_TEACHER_YOLOX_SAM2_REF: 30.346
+    S33_FDTA_ORIG: 64.638
+    S33_FDTA_HUNGARIAN: 64.919
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  historical_artifact_overwrite_forbidden: true
+  meta_gated_models_forbidden: true
+  heuristic_dinov2_m1_m2_forbidden: true
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  scorer_env_path: /media/imc/data/mot-data/envs/s01-motip
+  sam2_large_checkpoint:
+    name: sam2.1_hiera_large
+    license: Apache-2.0
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt
+    expected_bytes: 898083611
+    expected_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  detector_caches_reused:
+    train_and_val: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features
+    test35: /media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/test_features
+    detector_identity: clean_train40_yolox_x_800x1440 (gt_read=false verified)
+  data_splits:
+    split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+    internal_st_idc_train: motion_train32 (32 seqs, disjoint from motion_dev8 and val25)
+    internal_st_idc_cal: motion_dev8 (8 seqs, strictly for ST-IDC threshold/split calibration; ZERO val25 peeking)
+    final_m3_and_st_idc_train: train40 (40 seqs, strictly disjoint from val25 and test35)
+    authoritative_unseen_val: DanceTrack val25 (25 seqs, 25,508 frames; ZERO hyperparameter tuning!)
+    blind_test: DanceTrack test35 (35 seqs, 38,551 frames; gt_read_forbidden=true; Stage D conditional only)
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+method_specification:
+  clean_base_stream_s0:
+    engine_basis: Verified S35-rev2b S0_SAM2_NATIVE_BASE (t_pos 0.0-diff parity, persistent propagation through occlusion, ZERO heuristic DINOv2 Re-ID/CoI/island swaps)
+    locked_s0_params_from_s35r2b_cal6:
+      tau_det: 0.50
+      tau_new: 0.30
+      t_lost: 25
+    cached_per_frame_telemetry: >
+      For every emitted track i at frame t, cache lightweight telemetry to disk (train40 & val25):
+      modal_box, matched_det_box, det_conf, score, nu_i (exclusive visibility), ell_i (SAM2 logit),
+      miou_i (max neighbor mask overlap), roll_w, roll_h, top1_nbr_box, AND clean-frame SAM 2.1
+      256-dim obj_ptr (ALREADY produced inside SAM 2.1 track_step at zero extra forward cost!).
+  m3_amodal_refiner:
+    architecture: AmodalRefinerMLP (12,292 trainable params, zero-initialized residual output, GIoU + SmoothL1 loss, seed=73)
+    training_boundary: >
+      Train Stage-A1/C M3 strictly on full train40 S0 rollouts vs train40 GT boxes (100% disjoint
+      from val25 and test35). Also save Stage-B internal M3 trained strictly on motion_train32 for
+      leakage-free internal ST-IDC calibration on motion_dev8.
+  learned_st_idc_corrector:
+    latency_mode: NEAR_ONLINE_BOUNDED_SLIDING_WINDOW_MAX_60_FRAMES
+    max_lookahead_frames: 60
+    parameter_budget: compact ~300K-600K trainable params (avoiding S28's 18.6M memorization!)
+    architecture: >
+      Spatio-Temporal Tracklet Context Transformer (ST-IDC):
+      (1) Tracklet Endpoint Temporal Encoder: lightweight 2-layer 1D Transformer / GRU encoding the
+          last L=16 frames of ending tracklet T_i and first L=16 frames of starting tracklet T_j
+          using normalized spatio-temporal tokens [cx, cy, w, h, vx, vy, nu, ell, miou, rel_t]
+          plus masked mean of clean-frame SAM 2.1 obj_ptr (nu >= 0.75, miou < 0.15, ell >= 2.0);
+      (2) Pairwise Kinematic & Group-Topology Bridge: temporal gap dt in [-3, 60], bidirectional
+          constant-velocity & damped-velocity extrapolation error (fwd_err, bwd_err), predicted IoU,
+          log-scale delta (dlog_w, dlog_h), normalized clean obj_ptr cosine similarity, and local
+          competing-candidate rank / density context;
+      (3) Contextual Pairwise Cross-Attention & Calibrated Link Head: attends over all competing
+          candidate pairs within the sliding 60-frame window and outputs calibrated link logit s_ij;
+      (4) Sliding-Window 1-to-1 Hungarian / Min-Cost Linking: strictly accesses only frames <= t + 60,
+          linking pairs with P(link | i, j) >= tau_link while respecting temporal non-overlap
+          constraints (merging linked tracklets and interpolating brief 1-5 frame gaps optionally
+          disabled by default so DetA stays pure and uninflated).
+    training_and_augmentation: >
+      Trained strictly on train40 (motion_train32 for Stage B dev8 calibration; full train40 for
+      Stage C val25 & Stage D test35; deterministic seed=73):
+      Match train40 S0+M3 tracklets to train40 GT IDs; extract real fragmented positive pairs AND
+      generate rich MOTIP2-style Spatial-ID-Switch & Synthetic Occlusion Cutout pairs (splitting
+      clean GT-matched tracklets across random gaps dt in [1, 60] plus hard spatially-nearest
+      cross-ID negatives). Optimize Binary Focal/BCE + window-level InfoNCE contrastive loss.
+  six_controlled_arms_val25:
+    A0_S0_PERSISTENT_SAM2:
+      latency_mode: STRICT_ONLINE_ZERO_DELAY
+      description: Clean persistent native SAM 2.1 Large + TMS (ZERO heuristic DINOv2, modal boxes).
+    A1_S0_RULE_CTRL:
+      latency_mode: STRICT_ONLINE_ZERO_DELAY
+      description: A0 + zero-parameter analytic YOLOX-X occlusion box substitution control.
+    A2_S0_M3_ONLINE:
+      latency_mode: STRICT_ONLINE_ZERO_DELAY
+      description: Strictly online Amodal-SAM2 (A0 + train40-trained 12K M3 AmodalRefinerMLP).
+    A3_KIN_LINK_CTRL:
+      latency_mode: NEAR_ONLINE_BOUNDED_MAX_60F
+      description: A2 + zero-parameter bidirectional kinematic tracklet stitching control (calibrated on motion_dev8).
+    A4_ST_IDC_LINK:
+      latency_mode: NEAR_ONLINE_BOUNDED_MAX_60F
+      description: A2 + Learned ST-IDC Tracklet Linker (pure fragment stitching, ZERO artificial splitting).
+    A5_ST_IDC_SPLIT_LINK:
+      latency_mode: NEAR_ONLINE_BOUNDED_MAX_60F
+      description: A2 + severe occlusion-collision node splitting (mIoU > 0.55 & nu < 0.45 for >= 2f) + Learned ST-IDC re-linking.
+
+calibration_and_causality_rules:
+  zero_val25_tuning: true
+  st_idc_calibration_split: motion_dev8 (using motion_train32-trained M3 & ST-IDC ONLY; ZERO val25 access)
+  gt_read_forbidden_at_inference: true
+  online_prefix_parity_check: >
+    Verify 200-frame physical truncation prefix parity on dancetrack0004 for A0, A1, and A2.
+  near_online_bounded_causality_check: >
+    Verify hard sliding-window lookahead assertion (never accesses frame > t + 60) AND 260-frame
+    physical truncation exact prefix match on frames [1..200] on dancetrack0004 for A3, A4, A5.
+
+stages:
+  A0_preflight_and_asset_lock:
+    description: >
+      Verify GPU 0/5 exclusion and 6-GPU UUID allowlist; verify mot-det 310-package immutability,
+      S21-S35 intactness (incl. S35 v1, rev2, rev2b), sam2.1_hiera_large.pt, S26/S27 caches; lock
+      s36_*.py & protocol hashes.
+    auto_continue_on_pass: true
+  A1_unseen_val25_amodal_online_anchor:
+    description: >
+      (1) Run clean S0 persistent SAM 2.1 rollouts on train40 (6 GPUs parallel, caching compact
+          telemetry + clean obj_ptr for BOTH M3 and ST-IDC training -> zero redundant SAM2 passes!);
+      (2) Train Stage-B M3 on motion_train32 and final M3 on full train40 (< 5 min total);
+      (3) Run unseen DanceTrack val25 (25 seqs, 25,508 frames, 6 GPUs parallel) for A0, A1, A2
+          (caching compact val25 telemetry + obj_ptr ONCE so Stage C takes minutes!);
+      (4) Score official CPU TrackEval, GPU 1 batch=1 FPS/VRAM on dt0004, and 200f prefix parity.
+      Enforce Stage A1 Gate (A2 >= 68.0 HOTA & A2 - A0 >= +2.0 & A2 > A1) before Stage B.
+    auto_continue_on_pass: true
+  B_train_and_calibrate_st_idc_on_train40:
+    description: >
+      Using cached train40 S0+M3 tracklets (ZERO val25 access!):
+      (1) Train internal ST-IDC on motion_train32 (seed=73) and calibrate A3_KIN_LINK_CTRL,
+          A4_ST_IDC_LINK, and A5_ST_IDC_SPLIT_LINK discrete thresholds strictly on motion_dev8;
+          log internal dev8 comparison (A2 vs A3 vs A4 vs A5) and lock calibration_lock.json;
+      (2) Train final Stage-C ST-IDC checkpoint on full train40 (seed=73, same locked recipe &
+          hyperparameters, strictly disjoint from val25 and test35); export learning_curves.csv.
+    auto_continue_on_pass: true
+  C_authoritative_blind_val25_st_idc:
+    description: >
+      Evaluate A3_KIN_LINK_CTRL, A4_ST_IDC_LINK, and A5_ST_IDC_SPLIT_LINK on cached unseen
+      DanceTrack val25 A2 stream (zero val25 tuning, gt_read=false); score official CPU TrackEval,
+      CLEAR High-Overlap & After-Gap IDSW, stitch/split intervention stats, reproducible win/loss/
+      unchanged case samples, GPU 1 end-to-end FPS/VRAM overhead, and 260f->200f bounded causality
+      truncation parity on dancetrack0004.
+    auto_continue_on_pass: true
+  D_conditional_blind_test35_packaging:
+    description: >
+      ONLY if Stage A1 Online Gate (A2 >= 68.0) OR Stage C ST-IDC Gate passes: run clean test35
+      (35 seqs, 38,551 frames, 6 GPUs parallel, gt_read=false, dt0003 200f prefix check) and
+      package verified blind CodaBench ZIPs under /media/imc/data/mot-data/submissions/s36/ for:
+      A0_S0_PERSISTENT_SAM2_test35.zip, A2_S0_M3_ONLINE_test35.zip, and winning ST-IDC arm
+      (A4 or A5) if it beats A2 on val25. NEVER auto-upload to CodaBench.
+    auto_continue_on_pass: true
+  E_report_audit_and_clean_stop:
+    description: >
+      Export complete S36 report bundle (full-precision val25 6-arm aggregate & per-sequence CSVs,
+      internal dev8 ST-IDC calibration CSV, M3 & ST-IDC learning curves, stitch/split telemetry &
+      reproducible case samples, FPS/VRAM & causality parity checks, SHA-256 verification), run
+      fresh read-only EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md, update reports/README.md,
+      docs/progress_log.md, and docs/a2a/LATEST.md, and STOP cleanly (no auto commit/push, no S37).
+
+gates:
+  stage_a1_val25_online_gate:
+    scope: DanceTrack val25 (25 seqs, 25,508 frames, unseen)
+    a2_s0_m3_online_min_hota: 68.0
+    a2_minus_a0_min_hota: 2.0
+    a2_strictly_beats_a1_rule_ctrl: true
+    max_peak_vram_gib: 18.0
+    on_fail: STOP_AND_REPORT_VAL25_ANCHOR
+  stage_b_internal_dev8_sanity:
+    scope: motion_dev8 (internal calibration check only; non-blocking diagnostic unless ST-IDC fails to beat A2 on dev8)
+    log_a2_vs_a3_vs_a4_vs_a5: true
+  stage_c_val25_st_idc_breakthrough_gate:
+    scope: DanceTrack val25 (25 seqs, 25,508 frames, unseen)
+    best_st_idc_arm_in: [A4_ST_IDC_LINK, A5_ST_IDC_SPLIT_LINK]
+    min_hota: 70.0
+    stretch_target_hota: 73.0
+    beats_a2_s0_m3_online_min_hota: 0.80
+    or_beats_a2_s0_m3_online_min_assa: 1.50
+    beats_a3_kin_link_ctrl: true
+  stage_d_test35_trigger: pass_stage_a1_val25_online_gate OR pass_stage_c_val25_st_idc_breakthrough_gate
+
+resource_limits:
+  max_wall_clock_hours: 8.0
+  max_total_gpu_hours: 36.0
+  max_extra_data_disk_gib: 25.0
+  max_repair_attempts_per_stage: 2
+  forbidden_actions:
+    - touch_physical_gpu_0_or_5
+    - mutate_base_mot_python_environment
+    - overwrite_s21_to_s35_rev2b_artifacts_or_backups
+    - download_or_use_meta_gated_sam3_or_dinov3_weights
+    - use_refuted_heuristic_dinov2_m1_m2_reid_or_swaps
+    - retrain_any_detector
+    - tune_hyperparameters_on_val25
+    - read_test35_gt_or_upload_submissions_automatically
+    - auto_launch_s37_or_sportsmot_without_research_review
+    - auto_git_commit_or_push

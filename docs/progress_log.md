@@ -2123,3 +2123,12 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - `S2_CA_BI_ISLAND`：`53.794 HOTA / 69.726 DetA / 41.795 AssA / 1,828 IDSW` @ `5.55 FPS / 8.284 GiB`（`11 swap + 30 stitch = 41`, `m2_deleted_surviving_tracks = 0`, 低于 `S1` `-0.948`）；
   - `S3_RULE_CTRL`：`54.746 HOTA` · `S3_CA_BI_AMODAL`：`59.094 HOTA / 78.625 DetA / 44.568 AssA / 2,502 IDSW`（低于 `S1_M3_ONLINE` `-1.112`）。
 - **报告、双审阅与收口状态**：严格依 `on_fail: STOP_BEFORE_VAL25_AND_CLOSE_SAM21_YOLOX_ROUTE` 在 Stage B 停机，盲测 **`val25` 与 `test35` 100% 未执行**；导出 [`reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/`](../reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/README.md)，通过双独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE`）；未自动 `commit/push` 或启动 S36。下一步：关闭 `SAM 2.1 + YOLOX-X` 支线，待用户审阅提交后转入新路线设计。
+
+
+<!-- S36_DESIGN_READY -->
+## 2026-12-13 · S35-rev2b 正式收口关闭启发式 `M1/M2` 与 S36 `Amodal-ST-SAM` 新主线冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **S35-rev2b 研究端复核与路线收口（严格遵守 `ROUND_2_OF_2`）**：核实 S35-rev2b（`2.599h / 9.188 GPUh / 0.121 GiB`，`EXPERIMENT_AUDIT = PASS`，`val25/test35` 零触碰）确立两项正资产与两项负结论：① 干净持久 `S0` 在 `dev8` 较 v1 大涨 `+6.602 HOTA / +9.232 AssA`（仅 `618 IDSW`），在 `cal6` 上不加 `M3` 已达 `72.76 HOTA / 91.79 MOTA`；② 仅 `12K` 参数 `M3 AmodalRefinerMLP` 再次在 `8/8` 段全胜，提供 `+9.046 DetA / +10.048 MOTA / +5.463 HOTA`（`dt0024 = 91.69 HOTA / 98.36 MOTA`）；③ 启发式 `DINOv2` Re-ID（`M1`）与换号（`M2`）在同装束人群中严重误连（`IDSW 618→1,822`, `dt0033 -16.58 / -5.36`），故正式永久关闭启发式 `M1/M2` 支线。
+- **冻结全新学习型主线 S36（`s36_amodal_sam2_st_idc_mot_20261213`, `Round 1 of 2`, `DESIGN_READY_NOT_RUN`）**：
+  - [S36 任务书](a2a/S36_AMODAL_SAM2_ST_IDC_MOT_TASK.md) · [S36 冻结协议](../manifests/protocols/s36_amodal_sam2_st_idc_mot_20261213.yaml) · [LATEST](a2a/LATEST.md)。
+  - 彻底弃用启发式 `DINOv2` 阈值，在未见 `DanceTrack val25`（25 段 / `25,508` 帧）上建立 6 臂受控矩阵：`A0_S0_PERSISTENT_SAM2` → `A1_S0_RULE_CTRL` → **`A2_S0_M3_ONLINE`（严格在线主力）** → `A3_KIN_LINK_CTRL`（零参数双向运动学连轨对照）→ **`A4_ST_IDC_LINK`（学习型 `~400K` 参数群体时空身份纠错滑窗 `W<=60f` 纯连轨）** → **`A5_ST_IDC_SPLIT_LINK`（重遮挡碰撞拆轨+学习重连）**。全部标定与训练严格限于 `train40`（零 `val25` 泄漏），硬顶 `<= 8.0h / 36.0 GPUh / 25.0 GiB`（物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID，100% Apache 2.0/MIT），过门条件打包盲测 `test35` ZIP（绝不自动上传），未自动 `commit/push`。

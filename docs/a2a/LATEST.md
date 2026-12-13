@@ -1,7 +1,22 @@
 # Latest Experiment Handoff
 
+<!-- S36_DESIGN_READY -->
+## 当前任务 · S36 Phase 2 新主线 `Amodal-ST-SAM` 已冻结立项（`DESIGN_READY_NOT_RUN` · 零启发式 `DINOv2` · 持久非模态 `SAM 2.1` + 学习型时空身份纠错 `ST-IDC`）
+
+- **状态声明**：研究端已于 2026-12-13 完成 S35-rev2b 终局复核，依 `ROUND_2_OF_2` 纪律**正式永久关闭启发式 `DINOv2` `M1/M2` 支线**，并冻结全新学习型时空范式 **S36（`s36_amodal_sam2_st_idc_mot_20261213`, `version: 1`, `Round 1 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **核心设计（100% Apache 2.0/MIT 开放资产，零 Meta 受限权重、零检测重训、零 `val25` 调参）**：
+  1. **Stage A1（快速未见 `val25` 在线验底）**：彻底剔除失效启发式 `DINOv2`，复用 S35-rev2b 校验通过的干净持久 `SAM 2.1`（`S0`, `tau_det=0.50, tau_new=0.30, t_lost=25`）+ 免费自带 `256`-dim 干净帧 `obj_ptr`，在全 `train40` 拟合 `12K` 参数 `M3 AmodalRefinerMLP` 后，直接在 25 段未见 `DanceTrack val25` 上实测 **`A0_S0_PERSISTENT_SAM2` vs `A1_S0_RULE_CTRL` vs 严格在线主力 `A2_S0_M3_ONLINE`**（门限：`A2 >= 68.0` 且超 `A0 >= +2.0` & 胜 `A1`）；
+  2. **Stage B → C（核心创新 · 学习型群体时空身份纠错 `ST-IDC`）**：基于已缓存 `train40` 轨迹段（零额外 `SAM 2.1` 前向、零碰 `val25`），在 `motion_train32 → motion_dev8` 完成内部标定并在全 `train40` 训最终 `~400K` 参数时空上下文 Transformer（编码双向轨迹端点时序、运动学桥接、干净 `obj_ptr` 与同窗竞争上下文，结合 `MOTIP2` 式 `Spatial ID Switches` + 合成遮挡截断与 BCE+InfoNCE 监督），在未见 `val25` 有界滑窗（`W <= 60f`）上受控对比 **`A3_KIN_LINK_CTRL`（零参数运动学对照）vs `A4_ST_IDC_LINK`（纯断轨连轨）vs `A5_ST_IDC_SPLIT_LINK`（重遮挡碰撞拆轨+重连）**（突破门：`>= 70.0` 冲 `73+`，超 `A2 >= +0.80 HOTA / +1.50 AssA` 且胜 `A3`）；
+  3. **Stage D → E**：任一主门通过即条件打包盲测 `test35` ZIP（`/media/imc/data/mot-data/submissions/s36/`，绝不自动上传），导出完整报告包与双独立只读审阅后停机。
+- **硬件与预算红线**：物理 GPU `0/5` 永久禁用，仅用允许 UUID `{1,2,3,4,6,7}`；零改 `mot-det` 310 包；零覆写 S21–S35；硬顶 **`<= 8.0h` 墙钟 / `<= 36.0 GPUh` / `<= 25.0 GiB`**。
+- **精确下一步**：待用户审阅确认并推送 S36 协议与任务书后，交由服务器端领取 `s36_amodal_sam2_st_idc_mot_20261213` 执行。
+
+[S36 任务书](S36_AMODAL_SAM2_ST_IDC_MOT_TASK.md) · [S36 冻结协议](../../manifests/protocols/s36_amodal_sam2_st_idc_mot_20261213.yaml)
+
+---
+
 <!-- S35_REV2B_RUNTIME_HANDOFF -->
-## 当前任务 · S35-rev2b 已按 Stage B 硬门洁净收口并完成双审阅（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE`）
+## 前序阶段 · S35-rev2b 已按 Stage B 硬门洁净收口并完成双审阅（`STOPPED_AT_STAGE_B_GATE` · 审计 `PASS` · 主张 `NEGATIVE_STAGE_B_GATE_CLOSE_SAM21_YOLOX_ROUTE`）
 
 - **状态声明**：服务器端已按冻结协议 `s35_rev2b_ca_bisam_full_overnight_20261212`（`version: 3`, `HEAD = e0fe181`）新建隔离脚本 `scripts/s35r2b_*.py`，顺序完成 **Stage A0 → Stage A1 → Stage B (`cal6` + `motion_train32` M3 + `motion_dev8` 6 臂)** 并导出 Stage E 报告包及两路独立只读审阅。**总耗 `2.599h` 墙钟 / `9.188 GPUh` 卡时 / `0.121 GiB` 新增磁盘**（硬顶 `9.0h / 45.0 GPUh / 25.0 GiB`）；`155/155` 次受保护执行仅用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包、`S21–S34`、`S35 v1` 及 `S35-rev2` 全部零修改；**盲测 `DanceTrack val25` 与 `test35` 100% 未执行**，未自动 `commit/push` 或启动 S36。
 - **Stage A0 + Stage A1 验收（全部 `PASS`）**：
