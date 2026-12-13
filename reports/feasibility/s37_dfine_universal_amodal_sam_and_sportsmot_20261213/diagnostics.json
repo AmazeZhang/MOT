@@ -1,0 +1,132 @@
+{
+  "schema_version": "mot-report-v1",
+  "s36_v1_readonly_mismatches": 0,
+  "dfine_smoke": {
+    "at": "2026-12-13T17:54:42.555583+08:00",
+    "physical_gpu": 1,
+    "dfine_dir": "/media/imc/data/mot-data/weights/dfine/dfine-xlarge-obj2coco",
+    "trainable_params": 62621560,
+    "num_labels": 80,
+    "person_label_0": "person",
+    "smoke_loss": 69.42630767822266,
+    "unused_grad_params": 0,
+    "peak_vram_gib": 1.4630017280578613,
+    "passed": true
+  },
+  "stage_a1_shootout": {
+    "at": "2026-12-13T22:07:24.407452+08:00",
+    "scope": "motion_dev8_static_DetA",
+    "d0_yolox_train40": {
+      "best_static_DetA": 87.04903329673567,
+      "best_threshold": 0.35,
+      "overall": {
+        "DetA": 87.04903329673567,
+        "DetRe": 91.19614017637151,
+        "DetPr": 92.78413041641838,
+        "LocA": 92.77870529576352,
+        "TP": 78325,
+        "FP": 1386,
+        "FN": 2774
+      }
+    },
+    "candidates": {
+      "D1_DFINE_X_ZEROSHOT": {
+        "deta": 63.68587448408729,
+        "threshold": 0.5,
+        "res": 640,
+        "family": "D1",
+        "model_m32": "/media/imc/data/mot-data/weights/dfine/dfine-xlarge-obj2coco"
+      },
+      "D2_DFINE_X_M32_FT_640": {
+        "deta": 75.38723169188751,
+        "threshold": 0.6,
+        "res": 640,
+        "family": "D2",
+        "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_640"
+      },
+      "D2_DFINE_X_M32_FT_960": {
+        "deta": 78.72663579489056,
+        "threshold": 0.6,
+        "res": 960,
+        "family": "D2",
+        "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_960"
+      }
+    },
+    "fallback_960_triggered": true,
+    "winner_name": "D2_DFINE_X_M32_FT_960",
+    "winner": {
+      "deta": 78.72663579489056,
+      "threshold": 0.6,
+      "res": 960,
+      "family": "D2",
+      "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_960"
+    },
+    "delta_over_d0_yolox": -8.322397501845117,
+    "gate_required_min_delta": 0.5,
+    "passed": false,
+    "winner_model_final": null,
+    "winner_dev8_cal_det": null,
+    "winner_train40_det": null,
+    "winner_val25_det": null
+  },
+  "stage_c1_gpu1_dt0004": null,
+  "stage_c2_gpu1_c011": {
+    "SP_A0_PERSISTENT_SAM2": {
+      "frames": 734,
+      "elapsed_seconds": 96.99911617906764,
+      "fps": 7.567079257144786,
+      "peak_vram_gib": 3.7449374198913574
+    },
+    "SP_A1_RULE_CTRL": {
+      "frames": 734,
+      "elapsed_seconds": 97.25046792102512,
+      "fps": 7.547521525511472,
+      "peak_vram_gib": 3.7449374198913574
+    },
+    "SP_A2_M3_ZERO_SHOT_DANCE": {
+      "frames": 734,
+      "elapsed_seconds": 101.67847427900415,
+      "fps": 7.218833732554989,
+      "peak_vram_gib": 3.7449846267700195
+    },
+    "SP_A2_M3_INDOMAIN": {
+      "frames": 734,
+      "elapsed_seconds": 101.7733055279823,
+      "fps": 7.212107302520391,
+      "peak_vram_gib": 3.7449846267700195
+    },
+    "SP_A3_KIN_LINK_CTRL": {
+      "frames": 734,
+      "elapsed_seconds": 102.36959481902886,
+      "fps": 7.170097735539354,
+      "peak_vram_gib": 3.7449846267700195
+    },
+    "SP_A4_ST_IDC_LINK": {
+      "frames": 734,
+      "elapsed_seconds": 102.3596442489652,
+      "fps": 7.170794753982553,
+      "peak_vram_gib": 3.7449846267700195
+    },
+    "SP_A5_ST_IDC_SPLIT_LINK": {
+      "frames": 734,
+      "elapsed_seconds": 102.30186638003215,
+      "fps": 7.174844662885508,
+      "peak_vram_gib": 3.7449846267700195
+    }
+  },
+  "stage_c1_gates": null,
+  "stage_c2_gates": {
+    "indomain_a2_wins_over_a0_seeds": 3,
+    "overall_a2_indomain_minus_a0": 5.113138755162552,
+    "volleyball_a2_indomain_minus_a0": 5.6243062019348145,
+    "zero_shot_dance_m3_minus_a0": 4.8781633377075195,
+    "causal_ok": true,
+    "passed": true
+  },
+  "stage_d_test35": {
+    "at": "2026-12-13T22:07:35.495208+08:00",
+    "status": "SKIPPED_STAGE_C1_GATE_NOT_MET",
+    "passed": false,
+    "auto_upload_executed": false
+  }
+}

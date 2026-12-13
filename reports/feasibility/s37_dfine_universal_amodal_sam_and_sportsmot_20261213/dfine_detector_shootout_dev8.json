@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-13T22:07:24.407452+08:00",
+  "scope": "motion_dev8_static_DetA",
+  "d0_yolox_train40": {
+    "best_static_DetA": 87.04903329673567,
+    "best_threshold": 0.35,
+    "overall": {
+      "DetA": 87.04903329673567,
+      "DetRe": 91.19614017637151,
+      "DetPr": 92.78413041641838,
+      "LocA": 92.77870529576352,
+      "TP": 78325,
+      "FP": 1386,
+      "FN": 2774
+    }
+  },
+  "candidates": {
+    "D1_DFINE_X_ZEROSHOT": {
+      "deta": 63.68587448408729,
+      "threshold": 0.5,
+      "res": 640,
+      "family": "D1",
+      "model_m32": "/media/imc/data/mot-data/weights/dfine/dfine-xlarge-obj2coco"
+    },
+    "D2_DFINE_X_M32_FT_640": {
+      "deta": 75.38723169188751,
+      "threshold": 0.6,
+      "res": 640,
+      "family": "D2",
+      "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_640"
+    },
+    "D2_DFINE_X_M32_FT_960": {
+      "deta": 78.72663579489056,
+      "threshold": 0.6,
+      "res": 960,
+      "family": "D2",
+      "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_960"
+    }
+  },
+  "fallback_960_triggered": true,
+  "winner_name": "D2_DFINE_X_M32_FT_960",
+  "winner": {
+    "deta": 78.72663579489056,
+    "threshold": 0.6,
+    "res": 960,
+    "family": "D2",
+    "model_m32": "/media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/models/dfine/d2_dance_m32_960"
+  },
+  "delta_over_d0_yolox": -8.322397501845117,
+  "gate_required_min_delta": 0.5,
+  "passed": false,
+  "winner_model_final": null,
+  "winner_dev8_cal_det": null,
+  "winner_train40_det": null,
+  "winner_val25_det": null
+}

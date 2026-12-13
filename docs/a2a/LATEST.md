@@ -1,5 +1,30 @@
 # Latest Experiment Handoff
 
+<!-- S37_RUNTIME_HANDOFF -->
+## 当前任务 · S37 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_MIXED_GATES` · 审计 `PASS` · 支柱 1 `PASS` · 支柱 2 `A1 FAIL -> 跳过 C1/D` · 支柱 3 `SportsMOT val45 PASS`）
+
+- **状态声明**：服务器端已按冻结协议 [`s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml`](../../manifests/protocols/s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml)（`version: 1`, `HEAD = e9df8b1`）新建隔离脚本 `scripts/s37_*.py` 与隔离环境 `/media/imc/data/mot-data/envs/dfine`（`59` 包，`mot-det` `310` 包与 `sam2` `38` 包及 S21–S36-rev2 产物 100% 不可变，`147/147` S36 v1 复用文件 SHA-256 零篡改），顺序执行 **Stage A0 → B0 → A1 → C1(跳过) → D(跳过) → C2 → E** 及双独立只读审阅后停机。**总耗 `7.797h` 墙钟 / `21.727 GPUh` 卡时 / `7.634 GiB` 新增磁盘（峰值显存 `6.068 GiB <= 22.0 GiB`）**；`147/147` 守卫记录仅使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰）；未自动上传 CodaBench、未自动 `commit/push`、未启动 S38。
+- **支柱 1（Stage B0 · `DanceTrack val25` `YOLOX-X` 3 种子 `{13, 37, 73}` 确认）**：`seed 73` 与 S36-rev2 六臂 `0.0` 差对齐；3 种子均值 `A0 = 64.057 ± 0.000`, `A1 = 64.310 ± 0.000`, **`A2_S0_M3_ONLINE = 66.970 ± 0.007`**（`79.447 DetA / 56.613 AssA / 87.501 MOTA`，`3/3` 种子及每种子 `25/25` 序列全胜 `A0/A1`），`A3_KIN_LINK_CTRL = 68.525 ± 0.083 (59.464 AssA / 71.990 IDF1)`，`A4_ST_IDC_LINK = 68.371 ± 0.092 (72.294 IDF1 最高 / 1,354.0 IDSW 最低)`，`A5_ST_IDC_SPLIT_LINK = 68.435 ± 0.171`。
+- **支柱 2（Stage A1 · `motion_dev8` 静态 `DetA` 门控失败 → 干净跳过 `C1` 与 `D`）**：`D0_YOLOX_TRAIN40 = 87.049033 (th=0.35)` vs `D1_DFINE_X_ZEROSHOT = 63.685874 (th=0.50)` vs `D2_DFINE_X_M32_FT_640 = 75.387232 (th=0.60)` vs 1 次回退 `D2_DFINE_X_M32_FT_960 = 78.726636 (th=0.60)`（`-8.322398 < +0.50`）。严格依 `on_fail` 跳过 Stage C1 与 Stage D（`test35` ZIP 未打包、`auto_upload_executed = false`），边界限定为 6 轮 `stride=2` `motion_train32` 受控预算结果。
+- **支柱 3（Stage C2 · `SportsMOT val45` `45` 段 / `26,970` 帧 7 臂 × 3 种子，`Objects365+COCO -> train45` 纯净 `D-FINE-X` 微调，零外部 MOT 数据）**：
+  - `holdout5` `DetA = 86.7990 >= 72.0` 锁定 `tau_det = 0.55`；
+  - `SP_A0_PERSISTENT_SAM2`: `72.203 ± 0.000`（篮球 `75.106` / 足球 `67.944` / 排球 `74.552`）；
+  - `SP_A1_RULE_CTRL`: `72.782 ± 0.000`（`+0.579 vs A0`）；
+  - **`SP_A2_M3_ZERO_SHOT_DANCE`**（零样本迁移 DanceTrack `M3`）: **`77.081 ± 0.000`**（**`+4.878 vs A0`, `45/45` 全正**，篮球 `79.289` / 足球 `73.386` / 排球 `79.872`）；
+  - **`SP_A2_M3_INDOMAIN`**: **`77.316 ± 0.009`**（**`+5.113 vs A0`, `3/3` 种子全正**, 排球 **`80.177 [+5.624 vs A0]`** 彻底解决 Phase 1 负增益）；
+  - `SP_A3_KIN_LINK_CTRL`: `78.069 ± 0.014`（`71.661 AssA / 81.863 IDF1`）；
+  - **`SP_A4_ST_IDC_LINK`**: **`78.630 ± 0.038`**（**`72.693 AssA / 82.979 IDF1 / 604.7 IDSW`**, `3/3` 种子在总体与全三类全超 `A3` **`+0.560 HOTA / +1.032 AssA / +1.116 IDF1`**，篮球 `80.521` / 足球 **`75.167`** / 排球 **`81.604`**）；
+  - `SP_A5_ST_IDC_SPLIT_LINK`: `78.571 ± 0.033`（篮球 **`80.677`** 最高）；
+  - GPU 1 `v_00HRwkvvjtQ_c011`：`7.17–7.57 FPS / 3.745 GiB`，`200f` 与 `260f->200f` 截断 `0` 误差（`max_lookahead = 60`）。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/EXPERIMENT_AUDIT.md) = **`PASS`**（`31/31` SHA-256、`10/10` CSV `0.000e+00` 偏差、`147/147` 守卫排除 GPU `0/5`、全部工程修复及 `15` 次失败保留披露，`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/CLAIMS_FROM_RESULTS.md) 明确界定了 `DanceTrack YOLOX-X` 3 种子稳健性、`D-FINE-X` 6 轮负门控边界与 `SportsMOT val45` 双重突破；
+  - **精确下一步**：待用户审阅 S37 结果并确认是否 `git commit/push`，然后由研究端拍板 **S38 / 论文收官**（保持停机，不自动运行任何 GPU 任务或上传）。
+
+[权威报告](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/README.md) · [实验审计](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/CLAIMS_FROM_RESULTS.md) · [S37 任务书](S37_DFINE_UNIVERSAL_AMODAL_SAM_AND_SPORTSMOT_TASK.md) · [S37 冻结协议](../../manifests/protocols/s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml)
+
+---
+
 <!-- S37_DESIGN_READY -->
 ## 当前任务 · S37 `Amodal-ST-SAM` 跨检测器普适冲顶（Apache 2.0 `D-FINE-X`）+ 3 种子 + `SportsMOT val45` 已冻结立项（`DESIGN_READY_NOT_RUN`）
 

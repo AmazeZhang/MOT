@@ -1,0 +1,129 @@
+{
+  "protocol_id": "s37_dfine_universal_amodal_sam_and_sportsmot_20261213",
+  "version": 1,
+  "at": "2026-12-13T17:54:45.189178+08:00",
+  "code_commit": "e9df8b1ed08ee78740266473f1db0df74c9653be",
+  "protocol_sha256": "1b22b57b40f283aec19ee1adfb785aae9b12b56296d7048b7d0088f927409d36",
+  "envs": {
+    "mot_det": {
+      "package_count": 310,
+      "matches_s34_baseline": true
+    },
+    "sam2": {
+      "package_count": 38,
+      "matches_s36_baseline": true
+    },
+    "dfine": {
+      "package_count": 59
+    }
+  },
+  "assets": {
+    "sam2_checkpoint": {
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+      "bytes": 898083611,
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+    },
+    "s36_v1_reused_count": 147,
+    "sportsmot_root": "/media/imc/data/mot-data/datasets/sportsmot",
+    "sportsmot_train45_verified": 45,
+    "sportsmot_val45_verified": 45,
+    "dfine_weights": {
+      ".cache/huggingface/.gitignore": {
+        "bytes": 1,
+        "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+      },
+      ".cache/huggingface/CACHEDIR.TAG": {
+        "bytes": 191,
+        "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+      },
+      ".cache/huggingface/download/.gitattributes.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".cache/huggingface/download/.gitattributes.metadata": {
+        "bytes": 101,
+        "sha256": "19c3e8980001c0b18ecfdf7d6927a7e290202b0daac26726507c1c7c87f19d52"
+      },
+      ".cache/huggingface/download/README.md.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".cache/huggingface/download/README.md.metadata": {
+        "bytes": 101,
+        "sha256": "81cffc37c0c1173f72d11978f2ee6b505f63217300773d315383a21f4e218170"
+      },
+      ".cache/huggingface/download/config.json.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".cache/huggingface/download/config.json.metadata": {
+        "bytes": 101,
+        "sha256": "0bf83f2fc825cbb0fc5fdcd5a77d44c8476aaf3205e1b3b1240c07915d89a622"
+      },
+      ".cache/huggingface/download/model.safetensors.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".cache/huggingface/download/model.safetensors.metadata": {
+        "bytes": 124,
+        "sha256": "2e602a9b0682f437bae11dee4bde4da4b1abd33135bae37c39cccb7eb934f45c"
+      },
+      ".cache/huggingface/download/preprocessor_config.json.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".cache/huggingface/download/preprocessor_config.json.metadata": {
+        "bytes": 101,
+        "sha256": "c644e9cbaac00118859ea52bb0581b32b6058e3db33b2083cd6bab89ff864ba9"
+      },
+      ".cache/huggingface/trees/15f18d917eaddcedf9e3ffb082adcfb97a0b2d4d.json": {
+        "bytes": 747,
+        "sha256": "de5be6b08f85706a8fb85fbebe79363204bec35cc17148a49bbdb07014315564"
+      },
+      ".gitattributes": {
+        "bytes": 1519,
+        "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+      },
+      "README.md": {
+        "bytes": 2821,
+        "sha256": "70ada8b6ea8fe1bbc9aeb4b376309f9708fce6bfbd4677526e01b08086786a66"
+      },
+      "config.json": {
+        "bytes": 6974,
+        "sha256": "cad171dc7c4e51891f57db3fdee3d47b68ca73a786b61fddbeeb63ccc883e5b2"
+      },
+      "model.safetensors": {
+        "bytes": 251619400,
+        "sha256": "19246b6d70c175d552752c8b7fac9b37516d8b14df2476a2cfd174837fc4df37"
+      },
+      "preprocessor_config.json": {
+        "bytes": 470,
+        "sha256": "7e9e2245806aa3ef068a5321f5eebee3116fa4cec560173231954ffaca930eca"
+      }
+    }
+  },
+  "gpu_allowlist": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "gpu_forbidden": [
+    0,
+    5
+  ],
+  "dfine_smoke": {
+    "at": "2026-12-13T17:54:42.555583+08:00",
+    "physical_gpu": 1,
+    "dfine_dir": "/media/imc/data/mot-data/weights/dfine/dfine-xlarge-obj2coco",
+    "trainable_params": 62621560,
+    "num_labels": 80,
+    "person_label_0": "person",
+    "smoke_loss": 69.42630767822266,
+    "unused_grad_params": 0,
+    "peak_vram_gib": 1.4630017280578613,
+    "passed": true
+  }
+}
