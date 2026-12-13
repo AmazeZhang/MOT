@@ -1,7 +1,26 @@
 # Latest Experiment Handoff
 
+<!-- S36_RUNTIME_HANDOFF -->
+## 当前任务 · S36 已跑出未见 `val25` 严格在线新高（`66.972 HOTA`）并依 Stage A1 硬门有序停机（`STOPPED_AT_STAGE_A1_GATE` · 审计 `PASS` · 主张 `PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`）
+
+- **状态声明**：服务器端已按冻结协议 `s36_amodal_sam2_st_idc_mot_20261213`（`version: 1`, `HEAD = 0c8294a`）落地独立脚本 `scripts/s36_*.py`（零启发式 `DINOv2`、零 Meta 受限权重），完成 **Stage A0 + Stage A1（`train40` 全量缓存 + M3 拟合 + 25 段未见 `DanceTrack val25` `A0/A1/A2` 实测）** 并导出 Stage E 报告包及两路独立只读审阅。**总耗 `0.686h` 墙钟 / `2.429 GPUh` 卡时 / `0.281 GiB` 新增磁盘**（硬顶 `8.0h / 36.0 GPUh / 25.0 GiB`）；`27/27` 次受保护执行严格使用物理 GPU `{1,2,3,4,6,7}`（`0/5` 零触碰），`mot-det` 310 包与 `S21–S35` 零修改；**Stage B (`ST-IDC` 训练与 `dev8` 标定)、Stage C (`val25` `A3/A4/A5`) 与盲测 `test35`（Stage D）未运行**，未自动 `commit/push` 或启动 S37。
+- **Stage A0 验收（`PASS`）**：GPU 1 上 `S0 t_pos` 297 步 `pred_masks`/`obj_ptr` 最大误差 **`0.0`**（logit `<= 9.09e-7`）；`STIDCNet` 共 **`478,338`** 参数（在 `[250K, 700K]` 内），合成 `260f -> 200f` 因果截断误差 **`0`**、`max_lookahead = 60 <= 60`。
+- **Stage A1 权威未见 `DanceTrack val25` 实测（25 段 / `25,508` 帧，严格在线 0 延迟，`seed=73`，零 `val25` 调参）**：
+  - `A0_S0_PERSISTENT_SAM2`：**`64.057 HOTA / 75.321 DetA / 54.694 AssA / 67.921 IDF1 / 83.645 MOTA / 1,025 IDSW`** @ `12.14 FPS / 2.170 GiB`（`dt0004`），`200f` 截断 `0` 误差；
+  - `A1_S0_RULE_CTRL`：`64.310 HOTA / 75.763 DetA / 54.797 AssA / 68.105 IDF1 / 84.417 MOTA / 1,102 IDSW` @ `12.12 FPS / 2.170 GiB`，`200f` 截断 `0` 误差；
+  - **`A2_S0_M3_ONLINE`**（`train40` 拟合 `12,292` 参数 M3，`occ_giou_loss 0.2369 -> 0.1488`）：**`66.972 HOTA / 79.447 DetA / 56.616 AssA / 68.863 IDF1 / 87.504 MOTA / 1,413 IDSW (937 HighOvl / 821 AfterGap)`** @ `11.93 FPS / 2.170 GiB`（`dt0004`），`val25` 全 split 峰值显存 `<= 5.862 GiB`，`200f` 截断 **`0`** 误差！
+  - **关键增量与跨基准对比**：`A2` 在 **`25/25`** 序列全胜 `A0`（`+2.914 HOTA / +4.125 DetA / +1.922 AssA / +3.859 MOTA`，最高 `dt0030 +6.441`）和 **`25/25`** 胜解析对照 `A1`（`+2.661`），大幅领先 CVPR 2026 **`S33_FDTA_HUNGARIAN (64.919)` `+2.053 HOTA`** 及 Phase 1 **`B2_PAFPN_RT (59.607)` `+7.365 HOTA`**；同时 CLEAR 显示 `A2` 有 `821 / 1,413 (58.1%)` 的 `after-gap` IDSW，与 `ST-IDC` 设计目标高度匹配。
+- **审阅结论与下一步二选一裁决**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/EXPERIMENT_AUDIT.md) = **`PASS`**（`16/16` SHA-256 零误差、`max_abs_diff = 0.0`、全唯一主码、`27/27` 守卫排除 GPU `0/5`、`71/71` `gt_read=False`、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/CLAIMS_FROM_RESULTS.md) = **`PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`**。
+  - **已完整冻存后续资产待您裁决（严守 `on_fail: STOP_AND_REPORT_VAL25_ANCHOR`）**：`train40`（40 段）与 `val25`（25 段）完整 `S0` 遥测 + `256`-dim `obj_ptr` 缓存及 `m3_train32.pt / m3_train40.pt` 已保存于服务器运行目录。研究端可选择：**① 签发 `S36-rev2` 解锁 Stage B → C**（无需任何额外 `SAM 2.1` 前向，约 `15–20` 分钟内直接训完 `ST-IDC` 并实测 `val25 A3/A4/A5` 冲刺 `70+` 并条件打包 `test35`）；或 **② 叠加强开放检测器（`RF-DETR / Co-DINO`）** 提升检测上线后冲顶 `test35`。
+
+[权威报告](../../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/README.md) · [实验审计](../../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/CLAIMS_FROM_RESULTS.md) · [S36 任务书](S36_AMODAL_SAM2_ST_IDC_MOT_TASK.md) · [S36 冻结协议](../../manifests/protocols/s36_amodal_sam2_st_idc_mot_20261213.yaml)
+
+---
+
 <!-- S36_DESIGN_READY -->
-## 当前任务 · S36 Phase 2 新主线 `Amodal-ST-SAM` 已冻结立项（`DESIGN_READY_NOT_RUN` · 零启发式 `DINOv2` · 持久非模态 `SAM 2.1` + 学习型时空身份纠错 `ST-IDC`）
+## 前序立项 · S36 Phase 2 新主线 `Amodal-ST-SAM` 已冻结立项（`DESIGN_READY_NOT_RUN` · 见上方实测执行交接）
 
 - **状态声明**：研究端已于 2026-12-13 完成 S35-rev2b 终局复核，依 `ROUND_2_OF_2` 纪律**正式永久关闭启发式 `DINOv2` `M1/M2` 支线**，并冻结全新学习型时空范式 **S36（`s36_amodal_sam2_st_idc_mot_20261213`, `version: 1`, `Round 1 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
 - **核心设计（100% Apache 2.0/MIT 开放资产，零 Meta 受限权重、零检测重训、零 `val25` 调参）**：

@@ -1,0 +1,58 @@
+{
+  "protocol_id": "s36_amodal_sam2_st_idc_mot_20261213",
+  "at": "2026-12-13T11:09:41.018970+08:00",
+  "code_commit": "0c8294a5e4f571620a671864d1d24b8a1a208446",
+  "protocol_sha256": "44653141c2df31e4b3c089d129bd5477941284503be6d00375c3f8f396b3783c",
+  "precision": "bfloat16",
+  "sam2_checkpoint": {
+    "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "license": "Apache-2.0"
+  },
+  "heuristic_dinov2_removed": true,
+  "base_mot_env": {
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam_env": {
+    "python": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "package_count": 38
+  },
+  "scorer_env": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+  "gpu_allowlist": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "gpu_forbidden": [
+    0,
+    5
+  ],
+  "s35_history_intact": true,
+  "unit_tests": {
+    "at": "2026-12-13T11:09:40.010934+08:00",
+    "physical_gpu": 1,
+    "s0_parity": {
+      "checked_object_steps": 297,
+      "max_pred_masks_abs_diff": 0.0,
+      "max_logit_abs_diff": 9.08970832824707e-07,
+      "max_obj_ptr_abs_diff": 0.0,
+      "passed": true
+    },
+    "st_idc_unit_tests": {
+      "st_idc_trainable_params": 478338,
+      "param_budget_ok": true,
+      "full_links": 1,
+      "trunc_links": 1,
+      "max_lookahead": 60,
+      "prefix_200_diffs": 0,
+      "passed": true
+    },
+    "passed": true
+  }
+}

@@ -2132,3 +2132,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **冻结全新学习型主线 S36（`s36_amodal_sam2_st_idc_mot_20261213`, `Round 1 of 2`, `DESIGN_READY_NOT_RUN`）**：
   - [S36 任务书](a2a/S36_AMODAL_SAM2_ST_IDC_MOT_TASK.md) · [S36 冻结协议](../manifests/protocols/s36_amodal_sam2_st_idc_mot_20261213.yaml) · [LATEST](a2a/LATEST.md)。
   - 彻底弃用启发式 `DINOv2` 阈值，在未见 `DanceTrack val25`（25 段 / `25,508` 帧）上建立 6 臂受控矩阵：`A0_S0_PERSISTENT_SAM2` → `A1_S0_RULE_CTRL` → **`A2_S0_M3_ONLINE`（严格在线主力）** → `A3_KIN_LINK_CTRL`（零参数双向运动学连轨对照）→ **`A4_ST_IDC_LINK`（学习型 `~400K` 参数群体时空身份纠错滑窗 `W<=60f` 纯连轨）** → **`A5_ST_IDC_SPLIT_LINK`（重遮挡碰撞拆轨+学习重连）**。全部标定与训练严格限于 `train40`（零 `val25` 泄漏），硬顶 `<= 8.0h / 36.0 GPUh / 25.0 GiB`（物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID，100% Apache 2.0/MIT），过门条件打包盲测 `test35` ZIP（绝不自动上传），未自动 `commit/push`。
+
+
+<!-- S36_RUNTIME_HANDOFF -->
+## 2026-12-13 · S36 Stage A0–A1 未见 `val25` 在线验底（`A2 = 66.972 HOTA`, `STOPPED_AT_STAGE_A1_GATE`）
+
+- **执行与合规**：按冻结协议 `s36_amodal_sam2_st_idc_mot_20261213`（`HEAD = 0c8294a`）编写独立脚本 `scripts/s36_*.py`（零启发式 `DINOv2`、零 Meta 受限权重），`27/27` 次受保护执行严格使用物理 GPU `{1,2,3,4,6,7}`（`0/5` 排除），`mot-det` 310 包与 `S21–S35` 零修改；总耗 **`0.686h`**（`<= 8.0h`）、**`2.429 GPUh`**（`<= 36.0 GPUh`）、新增磁盘 **`0.281 GiB`**（`<= 25.0 GiB`）。
+- **Stage A0（`PASS`）**：GPU 1 上 `S0 t_pos` 297 步 `pred_masks`/`obj_ptr` 最大误差 `0.0`（logit `<= 9.09e-7`）；`STIDCNet` `478,338` 参数、合成 `260f -> 200f` 截断零误差、`max_lookahead = 60 <= 60`。
+- **Stage A1（`train40` 缓存+M3 拟合 → 未见 `DanceTrack val25` 25 段 / `25,508` 帧实测，`seed=73`）**：
+  - `A0_S0_PERSISTENT_SAM2`：`64.057 HOTA / 75.321 DetA / 54.694 AssA / 67.921 IDF1 / 83.645 MOTA / 1,025 IDSW` @ `12.14 FPS / 2.170 GiB`（`dt0004`）；
+  - `A1_S0_RULE_CTRL`：`64.310 HOTA / 75.763 DetA / 54.797 AssA / 68.105 IDF1 / 84.417 MOTA / 1,102 IDSW` @ `12.12 FPS / 2.170 GiB`；
+  - **`A2_S0_M3_ONLINE`**：**`66.972 HOTA / 79.447 DetA / 56.616 AssA / 68.863 IDF1 / 87.504 MOTA / 1,413 IDSW (937 HighOvl / 821 AfterGap)`** @ `11.93 FPS / 2.170 GiB`（`25/25` 序列全胜 `A0 +2.914` 与 `A1 +2.661`，领先 CVPR 2026 `FDTA 64.919 +2.053`、`B2 59.607 +7.365`，峰值显存 `<= 5.862 GiB`，3 臂 `200f` 因果截断误差均为 `0`）。
+- **守规停机与审阅**：因 `66.972 < 68.0` 硬门槛，依 `on_fail: STOP_AND_REPORT_VAL25_ANCHOR` 在解锁 Stage B 前停机，Stage B/C/D 跳过且 `test35` 未运行；导出 [`reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/`](../reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/README.md)，通过两路独立只读审阅（`EXPERIMENT_AUDIT = PASS`，`CLAIMS_FROM_RESULTS = PARTIALLY_SUPPORTED_STAGE_A1_GATE_NOT_MET`），未自动 `commit/push` 或启 S37。已冻存 `train40` + `val25` `obj_ptr` 缓存待研究端决策是否签发修订解锁 Stage B→C `ST-IDC`。

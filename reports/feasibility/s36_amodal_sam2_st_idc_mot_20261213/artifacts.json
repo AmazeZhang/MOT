@@ -1,0 +1,133 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 3294,
+      "sha256": "95a533573d00665f4dda5e28bf3c5c84d7cdd74024cd22edb204cd687d4b2543",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 1546,
+      "sha256": "68ed904eb861695910b991bb9984e0b916683a47d5767fb9ff9498a7ce15a4a7",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 1001,
+      "sha256": "d9eb3c5437c7fd9a16e32b8107e8942ed515bf532c0a8e0a8657b5ec32a8ef61",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1331,
+      "sha256": "c294059ea513e3f143dcb77dc49989e7176a024c1ca8a0534cb9bf562f6c1bf4",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 11127,
+      "sha256": "9a186dd079dc9a8ae4b2107f7c5f2fb0f75c3fe6487624c9ae96b991e94fe465",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "dirty_source_record",
+      "location": "git",
+      "path": "dirty_source_record.json",
+      "bytes": 1993,
+      "sha256": "16e6e1f74c264c9205a6ce921ec50dfebbaac46d0e92c54967c7b81909a5530e",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "environment_summary",
+      "location": "git",
+      "path": "environment_summary.json",
+      "bytes": 769,
+      "sha256": "f4e38f79ff7efec119f38ec4a7a38f4e02a65f49c2c6fd5bdf50099356cc9420",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "bytes": 12541,
+      "sha256": "f04b0629351f3acb24a1ceac096b996e660c8a0f12d633dd9b62169ef6acb593",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 21673,
+      "sha256": "b5f6010facb2e5accf78e1d48472d668f083e1cd3be001ec8708fd92c8750722",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 18860,
+      "sha256": "0a0ca6a1a77459f2755d6f3e4670daa555016628272a2ed81c07a9a82eb055f1",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "runtime_lock",
+      "location": "git",
+      "path": "runtime_lock.json",
+      "bytes": 1548,
+      "sha256": "a2475a2dac92ab3754d072c343c75f1a1a319e0e041991564b42a8e62b7e36d8",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "stage_a0_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a0.json",
+      "bytes": 196,
+      "sha256": "fcc1ac157fceebe4d6f362b832847081d20820875ca337248fb44c629f5ca0db",
+      "role": "stage_gate_record"
+    },
+    {
+      "artifact_id": "stage_a0_parity_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a0_parity.json",
+      "bytes": 489,
+      "sha256": "741cd053699c03b05887abcfb3171d481a974d206e3264243d8c3cc3bb10ceb5",
+      "role": "parity_unit_test"
+    },
+    {
+      "artifact_id": "stage_a1_json",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a1.json",
+      "bytes": 14845,
+      "sha256": "da4da5380307718addfb4758032d0bf6a253fbeeabd10c32e2c7282f3c0e02e0",
+      "role": "stage_gate_record"
+    },
+    {
+      "artifact_id": "stage_a1_val25_scores",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a1/official/metrics_summary.json",
+      "bytes": 41302,
+      "sha256": "978b05d0027379727884c58e47c67e6dc7336db9178ea3277da48ce3c131f1fa",
+      "role": "authoritative_trackeval_json"
+    },
+    {
+      "artifact_id": "sam2_large_ckpt",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt",
+      "bytes": 898083611,
+      "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+      "role": "frozen_open_weight"
+    }
+  ]
+}

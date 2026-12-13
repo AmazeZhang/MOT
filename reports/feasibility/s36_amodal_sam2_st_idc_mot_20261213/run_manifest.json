@@ -1,0 +1,523 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s36_amodal_sam2_st_idc_mot_20261213",
+  "status": "STOPPED_AT_STAGE_A1_GATE",
+  "stage": "E_report_audit_and_clean_stop",
+  "created_at": "2026-12-13T11:50:59.947356+08:00",
+  "decision": "NEGATIVE_STAGE_A1_VAL25_ONLINE_GATE_NOT_MET",
+  "protocol": {
+    "path": "manifests/protocols/s36_amodal_sam2_st_idc_mot_20261213.yaml",
+    "sha256": "44653141c2df31e4b3c089d129bd5477941284503be6d00375c3f8f396b3783c",
+    "frozen_at": "2026-12-13T11:09:41.018970+08:00",
+    "deviations": []
+  },
+  "code": {
+    "commit": "0c8294a5e4f571620a671864d1d24b8a1a208446",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "untracked_source_artifact_ids": [
+      "scripts/s36_amodal.py",
+      "scripts/s36_common.py",
+      "scripts/s36_engine.py",
+      "scripts/s36_parity_test.py",
+      "scripts/s36_preflight.py",
+      "scripts/s36_report.py",
+      "scripts/s36_score.py",
+      "scripts/s36_st_idc.py",
+      "scripts/s36_stage_a1.py",
+      "scripts/s36_stage_b.py",
+      "scripts/s36_stage_c.py",
+      "scripts/s36_stage_d.py",
+      "scripts/s36_worker.py"
+    ],
+    "third_party_locks": [
+      "SAM-2 1.0 (Apache-2.0)",
+      "Zero heuristic DINOv2"
+    ],
+    "evaluator": "CPU TrackEval via scripts/s36_score.py (envs/s01-motip)",
+    "exporter": "scripts/s36_report.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "gt_usage": "Zero GT read at inference (gt_read=False). M3 & ST-IDC trained strictly on train40 (or motion_train32/dev8 internally). val25 and test35 unseen."
+  },
+  "attempts": [
+    {
+      "run_id": "a0_unit_tests_g1_r1",
+      "attempt_id": "a0_unit_tests_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:07:25.936786+08:00",
+      "ended_at": "2026-12-13T11:07:31.960236+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 6.023402690887451,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_parity_test.py', '--physical-gpu', '1', '--out-json', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a0_parity.json']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a0_unit_tests_g1_r2",
+      "attempt_id": "a0_unit_tests_g1_r2",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:08:11.413037+08:00",
+      "ended_at": "2026-12-13T11:08:47.568603+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 36.155508041381836,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_parity_test.py', '--physical-gpu', '1', '--out-json', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/stage_a0_parity.json']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a0_unit_tests_g1_r3",
+      "attempt_id": "a0_unit_tests_g1_r3",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:09:04.590469+08:00",
+      "ended_at": "2026-12-13T11:09:41.015971+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 36.425485610961914,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_causal_a0_s0_persistent_sam2_r1",
+      "attempt_id": "a1_causal_a0_s0_persistent_sam2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:45:20.169241+08:00",
+      "ended_at": "2026-12-13T11:45:44.537367+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 24.368109703063965,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_causal_a1_s0_rule_ctrl_r1",
+      "attempt_id": "a1_causal_a1_s0_rule_ctrl_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:47:30.931887+08:00",
+      "ended_at": "2026-12-13T11:47:55.308788+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 24.37689447402954,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_causal_a2_s0_m3_online_r1",
+      "attempt_id": "a1_causal_a2_s0_m3_online_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:49:44.677259+08:00",
+      "ended_at": "2026-12-13T11:50:09.061179+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 24.383904218673706,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_prof_a0_s0_persistent_sam2_r1",
+      "attempt_id": "a1_prof_a0_s0_persistent_sam2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:43:34.054474+08:00",
+      "ended_at": "2026-12-13T11:45:19.948474+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 105.89398241043091,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_prof_a1_s0_rule_ctrl_r1",
+      "attempt_id": "a1_prof_a1_s0_rule_ctrl_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:45:44.824949+08:00",
+      "ended_at": "2026-12-13T11:47:30.723969+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 105.8990044593811,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_prof_a2_s0_m3_online_r1",
+      "attempt_id": "a1_prof_a2_s0_m3_online_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:47:55.519705+08:00",
+      "ended_at": "2026-12-13T11:49:44.460522+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 108.9408004283905,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g1_r1",
+      "attempt_id": "a1_t40_a0_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:50.069250+08:00",
+      "ended_at": "2026-12-13T11:09:59.130190+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 9.060904741287231,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '1', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0016,dancetrack0045,dancetrack0062,dancetrack0066,dancetrack0001,dancetrack0099', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g1_r2",
+      "attempt_id": "a1_t40_a0_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.737745+08:00",
+      "ended_at": "2026-12-13T11:23:36.259643+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 788.5218827724457,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g2_r1",
+      "attempt_id": "a1_t40_a0_g2_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:50.029841+08:00",
+      "ended_at": "2026-12-13T11:09:59.070834+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 9.040953874588013,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '2', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0023,dancetrack0044,dancetrack0061,dancetrack0006,dancetrack0075,dancetrack0082,dancetrack0020', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g2_r2",
+      "attempt_id": "a1_t40_a0_g2_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.794951+08:00",
+      "ended_at": "2026-12-13T11:28:07.798677+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 1060.003710269928,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g3_r1",
+      "attempt_id": "a1_t40_a0_g3_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:50.065645+08:00",
+      "ended_at": "2026-12-13T11:09:59.128375+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 9.06269907951355,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '3', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0069,dancetrack0037,dancetrack0055,dancetrack0098,dancetrack0033,dancetrack0057,dancetrack0086', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g3_r2",
+      "attempt_id": "a1_t40_a0_g3_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.769128+08:00",
+      "ended_at": "2026-12-13T11:23:02.268448+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 754.499303817749,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g4_r1",
+      "attempt_id": "a1_t40_a0_g4_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:49.963570+08:00",
+      "ended_at": "2026-12-13T11:09:59.004451+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 9.040825605392456,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '4', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0029,dancetrack0015,dancetrack0052,dancetrack0074,dancetrack0008,dancetrack0024,dancetrack0027', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g4_r2",
+      "attempt_id": "a1_t40_a0_g4_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.736830+08:00",
+      "ended_at": "2026-12-13T11:21:50.629520+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 682.8926725387573,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g6_r1",
+      "attempt_id": "a1_t40_a0_g6_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:50.076815+08:00",
+      "ended_at": "2026-12-13T11:09:59.124855+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 9.048004627227783,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '6', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0039,dancetrack0012,dancetrack0051,dancetrack0072,dancetrack0087,dancetrack0032,dancetrack0096', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g6_r2",
+      "attempt_id": "a1_t40_a0_g6_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.798980+08:00",
+      "ended_at": "2026-12-13T11:25:27.086299+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 899.2873022556305,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_t40_a0_g7_r1",
+      "attempt_id": "a1_t40_a0_g7_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-13T11:09:49.997228+08:00",
+      "ended_at": "2026-12-13T11:09:59.045816+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 9.048545837402344,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam2/bin/python', '/home/imc/yzy/MOT/scripts/s36_worker.py', '--physical-gpu', '7', '--split', 'train', '--arm', 'A0_S0_PERSISTENT_SAM2', '--seqs', 'dancetrack0053,dancetrack0002,dancetrack0049,dancetrack0068,dancetrack0080,dancetrack0083', '--out-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/train40_s0_rollout', '--cache-dir', '/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_t40_a0_g7_r2",
+      "attempt_id": "a1_t40_a0_g7_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:10:27.759597+08:00",
+      "ended_at": "2026-12-13T11:23:54.449048+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 806.6894369125366,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g1_r1",
+      "attempt_id": "a1_v25_a0_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.478334+08:00",
+      "ended_at": "2026-12-13T11:39:31.464821+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 565.9864711761475,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g2_r1",
+      "attempt_id": "a1_v25_a0_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.442079+08:00",
+      "ended_at": "2026-12-13T11:37:39.038244+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 453.5961458683014,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g3_r1",
+      "attempt_id": "a1_v25_a0_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.464373+08:00",
+      "ended_at": "2026-12-13T11:39:09.850743+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 544.3863530158997,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g4_r1",
+      "attempt_id": "a1_v25_a0_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.448200+08:00",
+      "ended_at": "2026-12-13T11:38:03.361450+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 477.9132330417633,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g6_r1",
+      "attempt_id": "a1_v25_a0_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.494047+08:00",
+      "ended_at": "2026-12-13T11:40:31.898467+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 626.4044036865234,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_v25_a0_g7_r1",
+      "attempt_id": "a1_v25_a0_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-13T11:30:05.475449+08:00",
+      "ended_at": "2026-12-13T11:39:24.432660+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 558.957195520401,
+      "exit_code": 0,
+      "failure_reason": null
+    }
+  ],
+  "training": {
+    "m3_train32": {
+      "at": "2026-12-13T11:28:59.950565+08:00",
+      "seed": 73,
+      "trainable_params": 12292,
+      "train_seqs_count": 32,
+      "train_seqs": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0023",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0039",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "sample_count": 259811,
+      "occluded_sample_count": 16385,
+      "step0_giou_loss": 0.11995355784893036,
+      "final_giou_loss": 0.06522070616483688,
+      "occ_step0_giou_loss": 0.22278280556201935,
+      "occ_final_giou_loss": 0.14022859930992126,
+      "ckpt_path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt",
+      "curve_csv": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32_curve.csv"
+    },
+    "m3_train40": {
+      "at": "2026-12-13T11:30:04.996676+08:00",
+      "seed": 73,
+      "trainable_params": 12292,
+      "train_seqs_count": 40,
+      "train_seqs": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0012",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0020",
+        "dancetrack0023",
+        "dancetrack0024",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0039",
+        "dancetrack0044",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0053",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0086",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "sample_count": 335065,
+      "occluded_sample_count": 24428,
+      "step0_giou_loss": 0.13096752762794495,
+      "final_giou_loss": 0.07179324328899384,
+      "occ_step0_giou_loss": 0.23688580095767975,
+      "occ_final_giou_loss": 0.14880961179733276,
+      "ckpt_path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train40.pt",
+      "curve_csv": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train40_curve.csv"
+    },
+    "st_idc_train32": null,
+    "st_idc_train40": null
+  },
+  "resources": [
+    {
+      "run_id": "s36_amodal_sam2_st_idc_mot_20261213",
+      "physical_gpu_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "wall_seconds": 2468.85,
+      "gpu_device_hours": 2.429,
+      "extra_disk_gib": 0.281,
+      "peak_vram_gib": 5.862
+    }
+  ]
+}

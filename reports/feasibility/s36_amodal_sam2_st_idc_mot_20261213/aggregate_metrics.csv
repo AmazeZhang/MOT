@@ -1,0 +1,7 @@
+run_id,condition,seed,scope_id,sequence,status,num_frames,HOTA,DetA,AssA,IDF1,MOTA,IDSW,FP,FN,Frag,source_artifact_id,source_locator,missing_reason
+s36_amodal_sam2_st_idc_mot_20261213_val25,A0_S0_PERSISTENT_SAM2,73,val25_unseen,COMBINED_SEQ,COMPLETED,25508,64.057457447052,75.32140016555786,54.69352602958679,67.92128904882274,83.64542434309877,1025,14092,21705,3363,stage_a1_val25_scores,scores.A0_S0_PERSISTENT_SAM2.COMBINED_SEQ,
+s36_amodal_sam2_st_idc_mot_20261213_val25,A1_S0_RULE_CTRL,73,val25_unseen,COMBINED_SEQ,COMPLETED,25508,64.31041955947876,75.76318979263306,54.7974169254303,68.10471601574942,84.41691687245722,1102,13185,20798,3329,stage_a1_val25_scores,scores.A1_S0_RULE_CTRL.COMBINED_SEQ,
+s36_amodal_sam2_st_idc_mot_20261213_val25,A2_S0_M3_ONLINE,73,val25_unseen,COMBINED_SEQ,COMPLETED,25508,66.97162389755249,79.44663166999817,56.615954637527466,68.86282057363847,87.50421944676391,1413,9554,17167,2704,stage_a1_val25_scores,scores.A2_S0_M3_ONLINE.COMBINED_SEQ,
+s36_amodal_sam2_st_idc_mot_20261213_val25,A3_KIN_LINK_CTRL,73,val25_unseen,COMBINED_SEQ,SKIPPED,25508,,,,,,,,,,stage_a1_json,passed=false,Skipped after Stage A1 gate failed (A2=66.972).
+s36_amodal_sam2_st_idc_mot_20261213_val25,A4_ST_IDC_LINK,73,val25_unseen,COMBINED_SEQ,SKIPPED,25508,,,,,,,,,,stage_a1_json,passed=false,Skipped after Stage A1 gate failed (A2=66.972).
+s36_amodal_sam2_st_idc_mot_20261213_val25,A5_ST_IDC_SPLIT_LINK,73,val25_unseen,COMBINED_SEQ,SKIPPED,25508,,,,,,,,,,stage_a1_json,passed=false,Skipped after Stage A1 gate failed (A2=66.972).

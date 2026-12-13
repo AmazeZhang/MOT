@@ -1,0 +1,52 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-13T11:50:59.948845+08:00",
+  "reviewer_or_process": "scripts/s36_report.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "unique 5-tuple keys verified",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "learning_curves.csv"
+      ]
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ]
+    },
+    {
+      "name": "causality_and_unit_tests",
+      "status": "PASS",
+      "command": "all_causal_zero_diff=True",
+      "evidence": [
+        "diagnostics.json"
+      ]
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, S21-S35 & mot-det untouched, zero DINOv2",
+      "evidence": [
+        "run_manifest.json",
+        "runtime_lock.json"
+      ]
+    }
+  ],
+  "cited_prior_checks": [
+    "S26 detector cache gt_read=False",
+    "S34 base_mot_environment_before.json 310-pkg baseline"
+  ],
+  "not_accessible_here": [],
+  "limitations": [
+    "Stage B/C/D skipped after Stage A1 gate failed."
+  ]
+}
