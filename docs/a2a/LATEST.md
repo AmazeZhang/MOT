@@ -1,7 +1,22 @@
 # Latest Experiment Handoff
 
+<!-- S38_DESIGN_READY -->
+## 当前任务 · S38 SAM 2.1 原生 `TMS+CoI` 冲顶（同 `YOLOX-X` 冲 `76–78+ test35` & `SportsMOT 80+`）+ Phase 2 论文总装图集与冷备收官已冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **状态声明**：研究端结合 S36-rev2 盲测 `test35` 五项指标（`DetA 83.8 / MOTA 91.7` 已全面高于 `SAM2MOT DetA 79.7–80.3 / MOTA 88.5–89.2`，全部 2 分差距仅在 `AssA 64.7 vs 71.3`）与 `scripts/s36_engine.py (L770–857)` 四处源码根因，经用户批准“整夜两边都做”于 2026-12-14 冻结 **S38（`s38_sam2_tms_coi_sota_and_phase2_closure_20261214`, `version: 1`, `Round 2 of 2` 终局轮）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **核心设计（零检测重训、零 `DINOv2`、零 Meta 受限权重、100% Apache 2.0/MIT）**：
+  1. **Part 1（Stages A0 → B → C1 → D · `DanceTrack` 原生 `S0_V2_TMS_COI` 破局）**：用 SAM 2.1 原生信号落地四大升级——`t_lost=60` 长遮挡持久传播、`CoI` 前景独占+高 Logit 记忆写入防污染、Logit 驱动自跟踪（打破 `unmatched_det_frames > 2` 过早静音）与无遮挡质量重构。先在未见 `motion_dev8` 上做 6 档加性消融（`V2_C0_REF .. V2_C5_STRICT_COI`，零碰 `val25`），过门（`M3 HOTA >= V2_C0 + 0.50` 且 `AssA` 净增）后在 `DanceTrack val25` 跑 6 臂 3 种子 `{13, 37, 73}`，过晋级门（`max >= 69.50` 或 `V2_A2_ONLINE >= 68.00`）条件打包 **4 份盲测 `test35` ZIP**（`V2_A0 / V2_A2_ONLINE / V2_A3_KIN / 最佳 V2_ST_IDC`, `seed=73`）至 `/media/imc/data/mot-data/submissions/s38/`（**绝不自动上传**）；
+  2. **Part 2（Stage C2 · `SportsMOT val45` `S0_V2` 冲 `80+`）**：只读复用 S37 已验 `SportsMOT D-FINE-X` 缓存（`tau_det=0.55`），评估 `SP_V2_A0..A5` 7 臂 3 种子（含零样本 DanceTrack `V2 M3`），若本地存在 `SportsMOT test` 同步条件打包（零下载、绝不自动上传）；
+  3. **Part 3（Stage P · 无论 B/C1 过门与否必执行）**：严格从已审阅 CSV/JSON 生成 4 张 300-DPI Phase 2 论文高清图（`docs/thesis_paper_pack/figures/fig7..fig10.png`, 总 `<= 8.0 MB`），并打包校验 `/media/imc/data/mot-data/backups/phase2_closure_20261214/mot_thesis_s35_s38_phase2_core_20261214.tar.gz` + `SHA256SUMS.txt`；随后完成 Stage E 双独立只读审计停机。
+- **硬件与预算硬顶**：物理 GPU `0/5` 禁碰，仅用 `{1,2,3,4,6,7}` UUID；`mot-det (310)` / `sam2 (38)` / `dfine (59)` 三环境零改动；`S21–S37` 零覆写；硬顶 **`<= 9.0h` 墙钟 / `<= 42.0 GPUh` / `<= 25.0 GiB`**（预估 `~3.5–4.5h`）。
+- **精确下一步**：待用户确认提交推送后交由服务器端新建 `scripts/s38_*.py` 整夜自动执行至 Stage E 停机。
+
+[S38 任务书](S38_SAM2_TMS_COI_SOTA_AND_PHASE2_CLOSURE_TASK.md) · [S38 冻结协议](../../manifests/protocols/s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml)
+
+---
+
 <!-- S37_RUNTIME_HANDOFF -->
-## 当前任务 · S37 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_MIXED_GATES` · 审计 `PASS` · 支柱 1 `PASS` · 支柱 2 `A1 FAIL -> 跳过 C1/D` · 支柱 3 `SportsMOT val45 PASS`）
+## 前序阶段 · S37 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_MIXED_GATES` · 审计 `PASS` · 支柱 1 `PASS` · 支柱 2 `A1 FAIL -> 跳过 C1/D` · 支柱 3 `SportsMOT val45 PASS`）
 
 - **状态声明**：服务器端已按冻结协议 [`s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml`](../../manifests/protocols/s37_dfine_universal_amodal_sam_and_sportsmot_20261213.yaml)（`version: 1`, `HEAD = e9df8b1`）新建隔离脚本 `scripts/s37_*.py` 与隔离环境 `/media/imc/data/mot-data/envs/dfine`（`59` 包，`mot-det` `310` 包与 `sam2` `38` 包及 S21–S36-rev2 产物 100% 不可变，`147/147` S36 v1 复用文件 SHA-256 零篡改），顺序执行 **Stage A0 → B0 → A1 → C1(跳过) → D(跳过) → C2 → E** 及双独立只读审阅后停机。**总耗 `7.797h` 墙钟 / `21.727 GPUh` 卡时 / `7.634 GiB` 新增磁盘（峰值显存 `6.068 GiB <= 22.0 GiB`）**；`147/147` 守卫记录仅使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰）；未自动上传 CodaBench、未自动 `commit/push`、未启动 S38。
 - **支柱 1（Stage B0 · `DanceTrack val25` `YOLOX-X` 3 种子 `{13, 37, 73}` 确认）**：`seed 73` 与 S36-rev2 六臂 `0.0` 差对齐；3 种子均值 `A0 = 64.057 ± 0.000`, `A1 = 64.310 ± 0.000`, **`A2_S0_M3_ONLINE = 66.970 ± 0.007`**（`79.447 DetA / 56.613 AssA / 87.501 MOTA`，`3/3` 种子及每种子 `25/25` 序列全胜 `A0/A1`），`A3_KIN_LINK_CTRL = 68.525 ± 0.083 (59.464 AssA / 71.990 IDF1)`，`A4_ST_IDC_LINK = 68.371 ± 0.092 (72.294 IDF1 最高 / 1,354.0 IDSW 最低)`，`A5_ST_IDC_SPLIT_LINK = 68.435 ± 0.171`。

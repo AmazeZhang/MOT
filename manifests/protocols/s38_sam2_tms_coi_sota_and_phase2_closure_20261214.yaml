@@ -1,0 +1,348 @@
+protocol_id: s38_sam2_tms_coi_sota_and_phase2_closure_20261214
+version: 1
+created_on: '2026-12-14'
+status: DESIGN_READY_NOT_RUN
+round_boundary: ROUND_2_OF_2_PHASE2_SAM2_TMS_COI_BREAKTHROUGH_AND_FINAL_CLOSURE
+task_document: docs/a2a/S38_SAM2_TMS_COI_SOTA_AND_PHASE2_CLOSURE_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214
+claim_level: PHASE2_SAM2_NATIVE_TMS_COI_DANCETRACK_AND_SPORTSMOT_SOTA_PLUS_THESIS_CLOSURE
+scheme: sam2_native_tms_coi_amodal_st_sam_v2_plus_phase2_figures_and_cold_backup
+
+purpose: >
+  Execute the unified overnight Phase 2 breakthrough and closure package (S38):
+    - Scientific Diagnosis Driving Part 1 (from S36-rev2 CodaBench blind test35 five-metric audit
+      and line-by-line source audit of scripts/s36_engine.py L770-857):
+      On DanceTrack blind test35, S36-rev2 A2/A5 ALREADY surpass SAM2MOT (75.5/75.8) in BOTH DetA
+      (83.8/83.6 vs 79.7-80.3) and MOTA (91.7 vs 88.5-89.2) using frozen train40 YOLOX-X! The
+      entire remaining gap to SAM2MOT (73.5 vs 75.5-75.8) resides strictly in AssA (64.7 vs 71.3-72.2)
+      and IDF1 (76.7 vs 83.4-83.9), caused by four concrete bottlenecks in S36's S0 core:
+        (1) L810 forces tracks into LOST/no-emission after only 2 missed detections even when SAM 2.1
+            itself confidently segments the dancer (cur_ell >= 2.0);
+        (2) L774 terminates LOST tracks at t_lost=25 (~1.25s), permanently deleting cond_anchor before
+            DanceTrack's common 30-60f full occlusions end;
+        (3) L825 blindly encodes every matched frame with cur_ell >= 0.0 into FIFO memory with ZERO
+            Cross-Object Interaction (CoI) occlusion guard, allowing occluded tracks to overwrite
+            their clean FIFO memory with the occluder;
+        (4) No unoccluded Quality Reconstruction re-prompting when SAM 2.1 masks drift from clean
+            high-confidence detections, and premature LOST tracks drop out of valid_occ allowing
+            duplicate newborn spawns.
+    - Part 1 (DanceTrack S0_V2_TMS_COI + 12K M3 + 478K ST-IDC on EXACT frozen train40 YOLOX-X):
+      Introduce 100% SAM 2.1-native TMS+CoI (ZERO DINOv2, ZERO heuristic Re-ID, ZERO new detector
+      training, 100% Apache 2.0/MIT). First run a clean 6-candidate additive ablation on motion_dev8
+      (ZERO val25 peeking), promote the winning S0_V2 config if it strictly beats S36 S0 on
+      motion_dev8, evaluate full 6-arm 3-seed {13, 37, 73} on unseen DanceTrack val25, and
+      conditionally package 4 verified blind DanceTrack test35 CodaBench ZIPs under
+      /media/imc/data/mot-data/submissions/s38/ (V2_A0, V2_A2_ONLINE, V2_A3_KIN, best V2_ST_IDC,
+      locked seed=73, NEVER auto-upload!).
+    - Part 2 (SportsMOT val45 S0_V2 Verification + Optional Local SportsMOT test Check):
+      READ-ONLY reuse S37's verified SportsMOT D-FINE-X detection caches (gt_read=false, 100%
+      SportsMOT-rule-clean Objects365+COCO -> SportsMOT train45) to test whether S0_V2_TMS_COI
+      pushes SportsMOT val45 beyond S37's 78.630 (targeting 80.0+ HOTA across Basketball/Football/
+      Volleyball, 3 seeds {13, 37, 73}, including zero-shot DanceTrack V2 M3 transfer). If SportsMOT
+      test split already exists locally on disk, also package verified blind test ZIPs (zero download
+      and zero auto-upload).
+    - Part 3 (Phase 2 Thesis Closure Artifacts):
+      Generate 4 publication-grade 300-DPI Phase 2 figures under docs/thesis_paper_pack/figures/
+      (total <= 8.0 MB) and build + SHA-256-verify the Phase 2 core cold backup tarball
+      (/media/imc/data/mot-data/backups/phase2_closure_20261214/) covering S35-S38 weights,
+      blind test35 ZIPs, and report bundles (zero raw images/envs/secrets).
+
+predecessors:
+  s36_rev2_report: reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/README.md
+  s36_rev2_codabench_milestone: docs/milestones/dancetrack_test35_s36_rev2_codabench_20261213.md
+  s37_report: reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/README.md
+  s37_audit: reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/EXPERIMENT_AUDIT.md
+  s37_dancetrack_yolox_val25_3seed_anchors:
+    A0_S0_PERSISTENT_SAM2: 64.057457
+    A1_S0_RULE_CTRL: 64.310420
+    A2_S0_M3_ONLINE: 66.970036
+    A3_KIN_LINK_CTRL: 68.524881
+    A4_ST_IDC_LINK: 68.371292
+    A5_ST_IDC_SPLIT_LINK: 68.434773
+  s36_rev2_dancetrack_test35_codabench_anchors_s73:
+    A0: {HOTA: 69.6, DetA: 79.4, AssA: 61.2, MOTA: 88.6, IDF1: 73.5}
+    A2: {HOTA: 72.8, DetA: 83.8, AssA: 63.4, MOTA: 91.7, IDF1: 74.3}
+    A5: {HOTA: 73.5, DetA: 83.6, AssA: 64.7, MOTA: 91.7, IDF1: 76.7}
+  s37_sportsmot_val45_3seed_anchors:
+    SP_A0: 72.202975
+    SP_A2_ZS_DANCE: 77.081138
+    SP_A2_INDOMAIN: 77.316113
+    SP_A3_KIN: 78.069389
+    SP_A4_ST_IDC: 78.629561
+    SP_A5_SPLIT: 78.571498
+
+frozen_assets_and_environments:
+  detector_retraining_forbidden: true
+  base_mot_env_mutation_forbidden: true
+  sam2_env_mutation_forbidden: true
+  dfine_env_mutation_forbidden: true
+  historical_artifact_overwrite_forbidden: true
+  meta_gated_models_forbidden: true
+  heuristic_dinov2_m1_m2_forbidden: true
+  base_mot_env_path: /home/imc/anaconda3/envs/mot-det
+  base_mot_expected_packages: 310
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2_expected_packages: 38
+  dfine_isolated_env_path: /media/imc/data/mot-data/envs/dfine
+  dfine_expected_packages: 59
+  scorer_env_path: /media/imc/data/mot-data/envs/s01-motip
+  sam2_large_checkpoint:
+    name: sam2.1_hiera_large
+    license: Apache-2.0
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+    path: /media/imc/data/mot-data/weights/sam2/sam2.1_hiera_large.pt
+    expected_bytes: 898083611
+    expected_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  reused_readonly_detector_caches:
+    dancetrack_train_val: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features
+    dancetrack_test35: /media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/test_features
+    sportsmot_train45: /media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/dfine_det/sports_train45
+    sportsmot_val45: /media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/dfine_det/sports_val45
+    sportsmot_holdout5_cal: /media/imc/data/mot-data/runs/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/dfine_det/sports_holdout5_cal
+    s36_m3_train32_ckpt_for_dev8_ablation: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt
+  data_splits:
+    dancetrack:
+      manifest: manifests/datasets/dancetrack.yaml
+      split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+      internal_train: motion_train32 (32 seqs)
+      internal_cal: motion_dev8 (8 seqs; strictly for S0_V2 additive ablation & ST-IDC calibration; ZERO val25 peeking)
+      final_train: train40 (40 seqs, 41,796 frames; disjoint from val25 & test35)
+      authoritative_val: val25 (25 seqs, 25,508 frames; ZERO tuning!)
+      blind_test: test35 (35 seqs, 38,551 frames; gt_read_forbidden=true)
+    sportsmot:
+      acquisition_record: /media/imc/data/mot-data/runs/s24_recal_test35_and_sportsmot_20261208/acquisition/sportsmot/result.json
+      train_split: sportsmot_train45 (45 seqs; internal 40 train / 5 every-9th cal holdout)
+      authoritative_val: "sportsmot_val45 (45 seqs: basketball 15, football 15, volleyball 15; ZERO tuning!)"
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+seeds:
+  primary_multiseed: [13, 37, 73]
+  locked_test35_packaging_seed: 73
+  best_seed_cherry_picking_forbidden: true
+
+s0_v2_tms_coi_ablation_grid_on_motion_dev8:
+  selection_rule: >
+    Run all 6 additive configs strictly on DanceTrack motion_dev8 (8 seqs, 7,565 frames; ZERO
+    val25 access). Score BOTH raw modal S0_V2 and M3-refined S0_V2 (applying read-only frozen
+    S36 m3_train32.pt, strictly disjoint from motion_dev8!). Select winning config among
+    V2_C1..V2_C5 strictly by highest motion_dev8 M3-refined HOTA (tie-break by AssA).
+  candidates:
+    V2_C0_REF:
+      t_lost: 25
+      max_self_track: 2
+      tau_self: 99.0
+      tau_mem: 0.0
+      coi_enable: false
+      tau_coi: 1.0
+      tau_nu_mem: 0.0
+      qr_enable: false
+      lost_occ_protect: false
+    V2_C1_PERSIST60:
+      t_lost: 60
+      max_self_track: 2
+      tau_self: 99.0
+      tau_mem: 0.0
+      coi_enable: false
+      tau_coi: 1.0
+      tau_nu_mem: 0.0
+      qr_enable: false
+      lost_occ_protect: true
+    V2_C2_COI_MEM:
+      t_lost: 60
+      max_self_track: 2
+      tau_self: 99.0
+      tau_mem: 2.0
+      coi_enable: true
+      tau_coi: 0.75
+      tau_nu_mem: 0.50
+      qr_enable: false
+      lost_occ_protect: true
+    V2_C3_SELF_COI:
+      t_lost: 60
+      max_self_track: 10
+      tau_self: 2.0
+      tau_mem: 2.0
+      coi_enable: true
+      tau_coi: 0.75
+      tau_nu_mem: 0.50
+      qr_enable: false
+      lost_occ_protect: true
+    V2_C4_FULL_QR:
+      t_lost: 60
+      max_self_track: 10
+      tau_self: 2.0
+      tau_mem: 2.0
+      coi_enable: true
+      tau_coi: 0.75
+      tau_nu_mem: 0.50
+      qr_enable: true
+      qr_mb_iou: 0.35
+      qr_nu_min: 0.70
+      qr_miou_max: 0.20
+      lost_occ_protect: true
+    V2_C5_STRICT_COI:
+      t_lost: 60
+      max_self_track: 10
+      tau_self: 3.0
+      tau_mem: 3.0
+      coi_enable: true
+      tau_coi: 0.70
+      tau_nu_mem: 0.55
+      qr_enable: true
+      qr_mb_iou: 0.35
+      qr_nu_min: 0.70
+      qr_miou_max: 0.20
+      lost_occ_protect: true
+
+stages:
+  A0_preflight_and_locks:
+    description: >
+      Verify physical GPU 0/5 exclusion & 6-GPU UUID allowlist; verify mot-det (310), sam2 (38),
+      dfine (59) immutability; verify sam2.1_hiera_large.pt & reused S26/S27/S36/S37 read-only
+      assets; run S0_V2 t_pos parity unit test on GPU 1 (297 steps, 0.0 mask/ptr diff when
+      configured as V2_C0_REF) & ST-IDC same-batch 2-cycle unit test; check whether SportsMOT test
+      split exists locally on disk (read-only check, zero download).
+    auto_continue_on_pass: true
+
+  B_dancetrack_dev8_tms_coi_ablation:
+    description: >
+      Run all 6 additive S0_V2 configs (V2_C0_REF .. V2_C5_STRICT_COI) strictly on DanceTrack
+      motion_dev8 (8 seqs, 7,565 frames; 6 GPUs parallel; ZERO val25 peeking). Verify V2_C0_REF
+      reproduces S36 S0 anchor on motion_dev8, score both raw modal and M3-refined (via frozen
+      m3_train32.pt) TrackEval + CLEAR metrics for all 6 configs, and lock the winning V2 config.
+    auto_continue_on_pass: true
+
+  C1_dancetrack_v2_val25_6arm_3seed:
+    condition: runs_iff_stage_b_v2_beats_v2_c0_ref_on_dev8
+    description: >
+      Using the locked winning S0_V2 config on frozen train40 YOLOX-X caches (ZERO val25 tuning,
+      gt_read=false):
+      (1) Cache compact S0_V2 telemetry + 256-dim obj_ptr on DanceTrack train40 (40 seqs) & val25
+          (25 seqs) across 6 GPUs;
+      (2) Train 12K M3 (16 epochs, matching S36/S37 B0 exact recipe) & 478K ST-IDC (24 epochs,
+          W<=60f) across 3 seeds {13, 37, 73} with per-seed calibration strictly on motion_dev8 ->
+          final fit on train40;
+      (3) Evaluate all 6 arms (V2_A0, V2_A1, V2_A2_ONLINE, V2_A3_KIN, V2_A4_ST_IDC, V2_A5_SPLIT)
+          on unseen DanceTrack val25 via unified CPU TrackEval + CLEAR;
+      (4) Measure GPU 1 batch=1 FPS/VRAM on dancetrack0004 & verify 200f / 260f->200f causality
+          truncation parity (0 exact diffs, max_lookahead <= 60).
+    auto_continue_on_pass: true
+
+  D_dancetrack_v2_blind_test35_packaging:
+    condition: runs_iff_stage_c1_promotion_gate_passes
+    description: >
+      Run locked winning S0_V2 + M3 + ST-IDC on blind DanceTrack test35 (35 seqs, 38,551 frames,
+      6 GPUs parallel, gt_read=false) and package 4 verified CodaBench ZIPs under
+      /media/imc/data/mot-data/submissions/s38/ using locked seed=73:
+        1. V2_A0_TMS_COI_SAM2_test35.zip
+        2. V2_A2_TMS_COI_M3_ONLINE_test35.zip
+        3. V2_A3_TMS_COI_KIN_LINK_test35.zip
+        4. Best ST-IDC arm by val25 3-seed mean HOTA (V2_A4 or V2_A5).
+      Verify 35/35 seqs, 38,551 frames, gt_read=false, and dancetrack0003 200f / 260f->200f
+      causality truncation parity (0 diffs). NEVER auto-upload to CodaBench!
+    auto_continue_on_pass: true
+
+  C2_sportsmot_v2_val45_7arm_3seed:
+    condition: runs_iff_stage_b_v2_beats_v2_c0_ref_on_dev8
+    description: >
+      READ-ONLY reuse S37's verified SportsMOT D-FINE-X caches (dfine_det/sports_{train45,val45,
+      holdout5_cal}, gt_read=false, tau_det=0.55) to evaluate the locked winning S0_V2_TMS_COI
+      config on unseen SportsMOT val45 (45 seqs; Overall + Basketball 15 / Football 15 /
+      Volleyball 15; 3 seeds {13, 37, 73}; ZERO val45 tuning!):
+        - SP_V2_A0_PERSISTENT_SAM2
+        - SP_V2_A1_RULE_CTRL
+        - SP_V2_A2_M3_ZERO_SHOT_DANCE (using DanceTrack V2 m3_train40_s73.pt, ZERO SportsMOT M3 fit)
+        - SP_V2_A2_M3_INDOMAIN (3 seeds)
+        - SP_V2_A3_KIN_LINK_CTRL (3 seeds)
+        - SP_V2_A4_ST_IDC_LINK (3 seeds)
+        - SP_V2_A5_ST_IDC_SPLIT_LINK (3 seeds)
+      Verify GPU 1 FPS/VRAM & 200f / 260f->200f causality truncation parity (0 diffs) on
+      v_00HRwkvvjtQ_c011. If SportsMOT test split already exists locally on disk, also package
+      verified blind test ZIPs under /media/imc/data/mot-data/submissions/s38_sportsmot/ (zero
+      auto-upload); otherwise record SPORTSMOT_TEST_NOT_LOCAL cleanly.
+    auto_continue_on_pass: true
+
+  P_phase2_figures_and_cold_backup:
+    condition: ALWAYS_RUN_BEFORE_STAGE_E
+    description: >
+      (1) Generate 4 crisp 300-DPI publication-grade Phase 2 figures (total <= 8.0 MB) in
+          docs/thesis_paper_pack/figures/:
+            - fig7_phase1_vs_phase2_frontier.png
+            - fig8_amodal_m3_cross_domain_ablation.png
+            - fig9_sportsmot_three_sports_resolution.png
+            - fig10_st_idc_mechanism_and_causality.png
+          using strictly verified CSV/JSON numbers from S27/S30/S32/S33/S36-rev2/S37/S38.
+      (2) Build and SHA-256 verify the Phase 2 core cold backup archive under
+          /media/imc/data/mot-data/backups/phase2_closure_20261214/:
+            - mot_thesis_s35_s38_phase2_core_20261214.tar.gz (all trained M3, ST-IDC, SportsMOT
+              D-FINE weights, S36-rev2 & S38 blind test35 ZIPs, S35-S38 report bundles, zero raw
+              images/feature caches/envs/secrets)
+            - SHA256SUMS.txt + backup_manifest.json + tar -tzf / sha256sum -c verification.
+    auto_continue_on_pass: true
+
+  E_report_and_dual_audit:
+    description: >
+      Export complete full-precision CSV/JSON/SHA-256 report bundle to
+      reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/, run independent
+      read-only EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md, update reports/README.md,
+      docs/progress_log.md, and docs/a2a/LATEST.md, and STOP without auto commit/push or auto
+      CodaBench upload.
+
+gates:
+  stage_b_dev8_v2_gate:
+    primary_metric: motion_dev8_M3_HOTA
+    requirements:
+      - winning_v2_dev8_M3_HOTA >= v2_c0_ref_dev8_M3_HOTA + 0.50
+      - winning_v2_dev8_M3_AssA > v2_c0_ref_dev8_M3_AssA
+    on_fail: SKIP_C1_D_C2_PROCEED_TO_STAGE_P_FIGURES_BACKUP_AND_STAGE_E
+  stage_c1_val25_v2_promotion_gate:
+    primary_metric: DanceTrack_val25_3seed_mean_HOTA
+    requirements:
+      - V2_A2_ONLINE_3seed_mean > V2_A0_3seed_mean + 1.50
+      - max(V2_A2..V2_A5)_3seed_mean >= 69.50 (strictly +0.98 over S37 YOLOX A3=68.525) OR V2_A2_ONLINE_3seed_mean >= 68.00 (strictly +1.03 over S37 A2=66.970)
+      - causality_exact_diffs == 0 and max_lookahead <= 60
+    on_fail: SKIP_STAGE_D_TEST35_CONTINUE_TO_C2_P_E
+
+resource_limits:
+  max_wall_clock_hours: 9.0
+  max_gpu_hours: 42.0
+  max_new_disk_gib: 25.0
+  max_peak_vram_gib_per_gpu: 22.0
+  max_engineering_repair_attempts_per_stage: 2
+  run_output_dir: /media/imc/data/mot-data/runs/s38_sam2_tms_coi_sota_and_phase2_closure_20261214
+  test35_submissions_dir: /media/imc/data/mot-data/submissions/s38
+  backup_output_dir: /media/imc/data/mot-data/backups/phase2_closure_20261214
+
+forbidden_actions:
+  - touch_physical_gpu_0_or_5
+  - mutate_mot_det_sam2_or_dfine_envs
+  - retrain_any_detector
+  - overwrite_s21_to_s37_artifacts_or_backups
+  - use_sam3_sam31_or_dinov3_meta_gated_weights
+  - reintroduce_heuristic_dinov2_m1_m2
+  - tune_hyperparameters_on_val25_or_sportsmot_val45
+  - read_dancetrack_test35_gt
+  - auto_upload_codabench
+  - auto_git_commit_or_push
+  - auto_launch_s39_without_research_review
