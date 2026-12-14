@@ -2229,3 +2229,13 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **视觉核查与后校验修正**：核查 S38 Stage P 生成的 4 张 300-DPI 图，发现原 `fig7_phase1_vs_phase2_frontier.png` 右图给 Phase 1 `B2` 填充了未核实的 `test35 DetA/AssA` 柱子（仅 `HOTA=61.80` 为官方已回传值）。为保持 S38 原始审计文件不可变，新增本地修正脚本 [`scripts/s38p_fix_figures_local.py`](../scripts/s38p_fix_figures_local.py) 导出 [`fig7_phase1_vs_phase2_frontier_v2.png`](thesis_paper_pack/figures/fig7_phase1_vs_phase2_frontier_v2.png)（明确标注 `B2` 与 `SAM2MOT` 分项 `not verified`、文献值斜纹区分）与 [`fig8_amodal_m3_cross_domain_ablation_v2.png`](thesis_paper_pack/figures/fig8_amodal_m3_cross_domain_ablation_v2.png)（优化标签防遮挡并补标零样本 `+4.88`），并生成 `figures_v2_manifest.json` 哈希清单。
 - **论文总装包全面升级（`docs/thesis_paper_pack/`）**：更新 [`README.md`](thesis_paper_pack/README.md)（6 章优硕完整框架 + 两篇小论文定位）、[`02_master_metrics_and_tables.md`](thesis_paper_pack/02_master_metrics_and_tables.md)（新增表 8–11 完整收纳 Phase 2 DanceTrack 3 种子/盲测 `test35` 五项、SportsMOT `val45` 3 种子四分层与零样本 `M3`、S35/S37/S38 机理边界及双范式全景对比）、[`03_figures_and_story_guide.md`](thesis_paper_pack/03_figures_and_story_guide.md)（全 10 张已落地高清图清单与图注）及 [`05_server_backup_specification.md`](thesis_paper_pack/05_server_backup_specification.md)（补入 Phase 2 `925.69 MiB` 冷备包与 Phase 1+2 一键 `rsync` 下载校验命令）。
 - **状态**：全部 Phase 1 + Phase 2 实验、冷备与论文总装包已圆满闭环；保留可审阅工作树，未执行自动 `git commit/push`。下一步：待用户确认后提交推送，即可开始本地拉取冷备与论文正文撰写。
+
+
+<!-- S39_DESIGN_READY -->
+## 2026-12-14 · S39 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `ST-IDC` 跨代基础模型扩展立项（`DESIGN_READY_NOT_RUN`）
+
+- **冻结交付物（用户已获批 `SAM 3.1` 权重，`DESIGN_READY_NOT_RUN`，未执行任何新 GPU 运行或自动 `git commit/push`）**：
+  - [S39 冻结协议](../manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml)（`protocol_id: s39_sam31_multiplex_amodal_m3_dancetrack_20261214`, `version: 1`）
+  - [S39 服务器任务书](a2a/S39_SAM31_MULTIPLEX_AMODAL_M3_DANCETRACK_TASK.md)
+  - 更新 [LATEST.md](a2a/LATEST.md) 为 S39 当前入口（保留 Phase 1 + Phase 2A Apache 2.0 封板成果 100% 独立不可变）。
+- **核心设计**：新建隔离环境 `/media/imc/data/mot-data/envs/sam31` 与 `third_party/sam3`（`mot-det 310 / sam2 38 / dfine 59` 零改动），接入 `sam3.1_multiplex.pt`（严禁写 Token 至 Git/日志）；经 GPU 1 `dancetrack0004` 显存/速度/精度冒烟后，在 DanceTrack `val25` 评 7 臂 × 3 种子（含**零样本跨代迁移 `SAM 2.1 -> SAM 3.1` `12K M3`** 与域内 3 种子 `M3 + ST-IDC`），过门条件打包 4 份盲测 `test35` ZIP 至 `/media/imc/data/mot-data/submissions/s39/`（绝不自动上传），硬顶 `<= 9.5h / 45.0 GPUh / 25.0 GiB`（GPU `0/5` 禁碰）。待用户审阅确认提交推送。

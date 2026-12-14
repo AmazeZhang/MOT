@@ -1,7 +1,22 @@
 # Latest Experiment Handoff
 
+<!-- S39_DESIGN_READY -->
+## 当前任务 · S39 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `ST-IDC` 跨代基础模型扩展已冻结立项（`DESIGN_READY_NOT_RUN`）
+
+- **状态声明**：用户已正式获批并取得 Meta **`SAM 3.1`（`facebook/sam3.1`, `sam3.1_multiplex.pt`）** 权重；在保持 Phase 1（`B2_PAFPN_RT` `61.80 test35`）与 Phase 2A（100% Apache 2.0 `SAM 2.1`，`DanceTrack test35 = 73.5` / `SportsMOT val45 = 78.63`）100% 封板不可变的前提下，研究端于 2026-12-14 冻结基础模型代际扩展实验 **S39（`s39_sam31_multiplex_amodal_m3_dancetrack_20261214`, `version: 1`, `Round 1 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **核心设计（零重训 `SAM 3.1`、零改动历史三环境、零泄密、零 `val25` 调参）**：
+  1. **Stage A0 → A1（环境隔离 + 权重锁定 + GPU 1 冒烟）**：新建隔离环境 `/media/imc/data/mot-data/envs/sam31` 与 `third_party/sam3`（`mot-det 310 / sam2 38 / dfine 59` 零改动）；优先使用 `/media/imc/data/mot-data/weights/sam31/sam3.1_multiplex.pt` 或服务器已有 HF 认证下载（严禁向 Git/日志写 Token）；在 GPU 1 `dancetrack0004` 验证显存 `<= 22.0 GiB`、6 卡投影 `<= 4.0h`、`M31_A0 >= 62.0 HOTA`；
+  2. **Stage B → C（DanceTrack `val25` 7 臂 × 3 种子 `{13, 37, 73}`）**：6 卡并行缓存 `train40 / val25` `SAM 3.1` 遥测，受控评测 `M31_A0_NATIVE_SAM31`、`M31_A1_RULE_CTRL`、**零样本跨代迁移 `M31_A2_M3_ZERO_SHOT_SAM2`**（直接套用 `SAM 2.1` 训出的 `12K M3`）、域内 `M31_A2_M3_INDOMAIN (3-seed)`、`M31_A3_KIN`、`M31_A4_ST_IDC`、`M31_A5_SPLIT`；
+  3. **Stage D → E（条件打包盲测 `test35` 4 包冲 `80–84+`）**：若 `M31_A2_INDOMAIN >= M31_A0 + 1.00` 且最佳 `val25 >= 72.00`，自动打包 4 份盲测 `test35` ZIP（`M31_A0 / M31_A2_ZS / M31_A2_INDOMAIN / 最优连轨臂`, `seed=73`）至 `/media/imc/data/mot-data/submissions/s39/`（**绝不自动上传**），完成双独立只读审计后停机。
+- **硬件与预算硬顶**：物理 GPU `0/5` 永久禁碰，仅用 `{1,2,3,4,6,7}` UUID；硬顶 **`<= 9.5h` / `<= 45.0 GPUh` / `<= 25.0 GiB`**。
+- **精确下一步**：待用户确认提交推送并在服务器放置 `sam3.1_multiplex.pt`（或登录 `hf auth login`）后，交由服务器端开跑 S39。
+
+[S39 任务书](S39_SAM31_MULTIPLEX_AMODAL_M3_DANCETRACK_TASK.md) · [S39 冻结协议](../../manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml)
+
+---
+
 <!-- S38_RUNTIME_HANDOFF -->
-## 当前任务 · S38 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_NEGATIVE_GATES_WITH_CLOSURE` · 审计 `PASS` · Stage B 负门控跳过 `C1/D/C2` · Phase 2 四图与冷备 `PASS`）
+## 前序阶段 · S38 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_NEGATIVE_GATES_WITH_CLOSURE` · 审计 `PASS` · Stage B 负门控跳过 `C1/D/C2` · Phase 2 四图与冷备 `PASS`）
 
 - **状态声明**：服务器端已按冻结协议 [`s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml`](../../manifests/protocols/s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml)（`version: 1`, `HEAD = 1930173`, `Round 2 / 2`）完成 **Stage A0 → B → C1(跳过) → D(跳过) → C2(跳过) → P → E** 及双独立只读审阅后停机。**总耗 `0.716h` 墙钟 / `2.100 GPUh` 卡时 / `1.180 GiB` 新增磁盘（峰值显存 `8.476 GiB <= 22.0 GiB`）**；`38/38` 守卫（`37 COMPLETED`, `1 FAILED` 首轮单测路径错误 `a0_unit_g1_r1` 已保留）仅使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰），三环境（`mot-det 310`、`sam2 38`、`dfine 59`）与 `S21–S37` 零改动；未自动 `commit/push`、未自动上传 CodaBench、未启动 S39。
 - **Stage A0 验收（`PASS`）**：GPU 1 `dancetrack0004` `297` 步（`1,176` 行）`V2_C0_REF` 与 S36 `S0` 达成 **`0.0` ID/坐标/置信度误差**；`ST-IDC` 2-环防护单测通过；本地只读探测 `SPORTSMOT_TEST_NOT_LOCAL`。
