@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-14T03:26:58.041248+08:00",
+  "protocol_id": "s38_sam2_tms_coi_sota_and_phase2_closure_20261214",
+  "protocol_sha256": "23a4166a4f7378017539395ad696cf2dbe504d2ec7aed22b6dfc33d747c6ff70",
+  "code_commit": "19301731db781965d41e9ea0cb34b617a3024538",
+  "envs": {
+    "mot_det": {
+      "package_count": 310,
+      "matches_s34_baseline": true
+    },
+    "sam2": {
+      "package_count": 38,
+      "matches_s36_baseline": true
+    },
+    "dfine": {
+      "package_count": 59,
+      "matches_s37_baseline": true
+    }
+  },
+  "assets": {
+    "sam2_large_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "s36_m3_train32_sha256": "a6aa813b4b09bae8a928f4af89a12b8576708f07f1afb930e940c92bfa3a0623",
+    "dancetrack_yolox_caches_gt_read_false": 100,
+    "sportsmot_dfine_caches_gt_read_false": 95,
+    "sportsmot_test_status": "SPORTSMOT_TEST_NOT_LOCAL"
+  },
+  "unit_tests": {
+    "at": "2026-12-14T03:26:54.459578+08:00",
+    "physical_gpu": 1,
+    "seq": "dancetrack0004",
+    "steps": 297,
+    "row_count": 1176,
+    "id_mismatches": 0,
+    "max_coord_diff": 0.0,
+    "max_score_diff": 0.0,
+    "s36_v1_val25_dt0004_cached": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/val25/dancetrack0004.npz",
+    "st_idc_2cycle": {
+      "synthetic_2cycle_passed": true,
+      "rows": 2,
+      "links_committed": 1,
+      "candidates_scored": 2,
+      "max_lookahead_verified": 59,
+      "sample_links": [
+        {
+          "t_commit": 70,
+          "tail_tid": 1,
+          "tail_end": 11,
+          "head_tid": 2,
+          "head_start": 10,
+          "prob": 0.956
+        }
+      ]
+    },
+    "passed": true
+  },
+  "hardware_boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe"
+}

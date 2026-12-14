@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-14T04:08:48.368613+08:00",
+  "base_mot_env": {
+    "package_count": 310,
+    "matches_s34_baseline": true
+  },
+  "sam2_env": {
+    "package_count": 38,
+    "matches_s36_baseline": true
+  },
+  "dfine_env": {
+    "package_count": 59,
+    "matches_s37_baseline": true
+  },
+  "hardware": {
+    "gpu_allowed": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "gpu_forbidden": [
+      0,
+      5
+    ],
+    "boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe"
+  }
+}

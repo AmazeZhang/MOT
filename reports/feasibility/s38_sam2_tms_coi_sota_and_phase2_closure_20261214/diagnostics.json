@@ -1,0 +1,100 @@
+{
+  "schema_version": "mot-report-v1",
+  "unit_tests": {
+    "at": "2026-12-14T03:26:54.459578+08:00",
+    "physical_gpu": 1,
+    "seq": "dancetrack0004",
+    "steps": 297,
+    "row_count": 1176,
+    "id_mismatches": 0,
+    "max_coord_diff": 0.0,
+    "max_score_diff": 0.0,
+    "s36_v1_val25_dt0004_cached": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/cache/val25/dancetrack0004.npz",
+    "st_idc_2cycle": {
+      "synthetic_2cycle_passed": true,
+      "rows": 2,
+      "links_committed": 1,
+      "candidates_scored": 2,
+      "max_lookahead_verified": 59,
+      "sample_links": [
+        {
+          "t_commit": 70,
+          "tail_tid": 1,
+          "tail_end": 11,
+          "head_tid": 2,
+          "head_start": 10,
+          "prob": 0.956
+        }
+      ]
+    },
+    "passed": true
+  },
+  "stage_b_summary": {
+    "winner": "V2_C3_SELF_COI",
+    "delta_hota": -0.9067416191101074,
+    "delta_assa": -0.7722347974777222,
+    "passed": false
+  },
+  "stage_c1_gpu1_dt0004": null,
+  "stage_c1_gates": null,
+  "stage_d_test35": {
+    "at": "2026-12-14T04:05:35.274806+08:00",
+    "status": "SKIPPED_STAGE_C1_GATE_NOT_MET",
+    "passed": false,
+    "auto_upload_executed": false
+  },
+  "stage_c2_gpu1_c011": null,
+  "stage_c2_sportsmot_test_status": "SPORTSMOT_TEST_NOT_LOCAL",
+  "stage_p_summary": {
+    "at": "2026-12-14T04:08:48.179911+08:00",
+    "figures": {
+      "at": "2026-12-14T04:07:33.621708+08:00",
+      "count": 4,
+      "total_bytes": 725935,
+      "total_mb": 0.6923,
+      "figures": [
+        {
+          "file": "fig7_phase1_vs_phase2_frontier.png",
+          "path": "/home/imc/yzy/MOT/docs/thesis_paper_pack/figures/fig7_phase1_vs_phase2_frontier.png",
+          "bytes": 167387,
+          "mb": 0.1596,
+          "sha256": "55fb094d022546b8a91719c6ff93011ca4c8224aafbf8835502bd8d321557f0c"
+        },
+        {
+          "file": "fig8_amodal_m3_cross_domain_ablation.png",
+          "path": "/home/imc/yzy/MOT/docs/thesis_paper_pack/figures/fig8_amodal_m3_cross_domain_ablation.png",
+          "bytes": 259353,
+          "mb": 0.2473,
+          "sha256": "a3fc232b0efbe08d52c85dcb1f29bf8b9804624cc7a14b07c6d61b51ec5462a2"
+        },
+        {
+          "file": "fig9_sportsmot_three_sports_resolution.png",
+          "path": "/home/imc/yzy/MOT/docs/thesis_paper_pack/figures/fig9_sportsmot_three_sports_resolution.png",
+          "bytes": 131774,
+          "mb": 0.1257,
+          "sha256": "18994892f22ca11a4f8ecf9c9d4a97811e0b150ea9e577598c3666d781b7c641"
+        },
+        {
+          "file": "fig10_st_idc_mechanism_and_causality.png",
+          "path": "/home/imc/yzy/MOT/docs/thesis_paper_pack/figures/fig10_st_idc_mechanism_and_causality.png",
+          "bytes": 167421,
+          "mb": 0.1597,
+          "sha256": "a895cc44482a140bdbc80323cec9e8405e7d4985e9bf5f76e889fc73dcc9643f"
+        }
+      ]
+    },
+    "backup": {
+      "at": "2026-12-14T04:08:48.168774+08:00",
+      "archive": "mot_thesis_s35_s38_phase2_core_20261214.tar.gz",
+      "archive_path": "/media/imc/data/mot-data/backups/phase2_closure_20261214/mot_thesis_s35_s38_phase2_core_20261214.tar.gz",
+      "archive_bytes": 970656120,
+      "archive_sha256": "48c58f959f6c6e022f0b1e6fe431cb7f1ca212e569fccd43cfe61757d4c8ee89",
+      "raw_total_bytes": 1046590314,
+      "file_count": 570,
+      "tar_tzf_count": 570,
+      "sha256sum_check": "mot_thesis_s35_s38_phase2_core_20261214.tar.gz: OK",
+      "passed": true
+    },
+    "passed": true
+  }
+}

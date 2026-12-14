@@ -1,5 +1,29 @@
 # Latest Experiment Handoff
 
+<!-- S38_RUNTIME_HANDOFF -->
+## 当前任务 · S38 已完成收口并停机待审（`COMPLETED_PARTIAL_OR_NEGATIVE_GATES_WITH_CLOSURE` · 审计 `PASS` · Stage B 负门控跳过 `C1/D/C2` · Phase 2 四图与冷备 `PASS`）
+
+- **状态声明**：服务器端已按冻结协议 [`s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml`](../../manifests/protocols/s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml)（`version: 1`, `HEAD = 1930173`, `Round 2 / 2`）完成 **Stage A0 → B → C1(跳过) → D(跳过) → C2(跳过) → P → E** 及双独立只读审阅后停机。**总耗 `0.716h` 墙钟 / `2.100 GPUh` 卡时 / `1.180 GiB` 新增磁盘（峰值显存 `8.476 GiB <= 22.0 GiB`）**；`38/38` 守卫（`37 COMPLETED`, `1 FAILED` 首轮单测路径错误 `a0_unit_g1_r1` 已保留）仅使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰），三环境（`mot-det 310`、`sam2 38`、`dfine 59`）与 `S21–S37` 零改动；未自动 `commit/push`、未自动上传 CodaBench、未启动 S39。
+- **Stage A0 验收（`PASS`）**：GPU 1 `dancetrack0004` `297` 步（`1,176` 行）`V2_C0_REF` 与 S36 `S0` 达成 **`0.0` ID/坐标/置信度误差**；`ST-IDC` 2-环防护单测通过；本地只读探测 `SPORTSMOT_TEST_NOT_LOCAL`。
+- **Stage B（`DanceTrack motion_dev8` 6 档 `TMS+CoI` 加性消融 · 机制性负结论）**：套用与 `dev8` 严格互斥的冻结 `S36 m3_train32.pt`：
+  - `V2_C0_REF_M3`: **`61.926651 HOTA / 48.253 AssA / 61.141 IDF1`**（精确 `0.0` 差对齐 S36-rev2 锚点；`RAW 56.827`）；
+  - `V2_C1_PERSIST60_M3`: `60.943651 HOTA`（`-0.983`, `AssA 46.606`, `IDSW 814 -> 880`）；
+  - `V2_C2_COI_MEM_M3`: `56.864035 HOTA`（`-5.063`, `AssA 40.939`, `IDSW 1,170`：`tau_mem=2.0 + tau_nu_mem=0.50` 造成 FIFO 记忆饥饿）；
+  - **`V2_C3_SELF_COI_M3`**（消融最佳）: **`61.019909 HOTA`**（`+4.156 HOTA / +6.542 AssA` 挽救 `C2`，`1,218` 帧自跟踪并取得全组最高 **`61.358 IDF1`**，但因叠加 `C1+C2` 回归仍 `-0.907 HOTA / -0.772 AssA` 低于 `C0`）；
+  - `V2_C4_FULL_QR_M3` / `V2_C5_STRICT_COI_M3`: `54.248 / 54.561 HOTA`（`mb_iou < 0.35` 对人体边界框自然面积过触发 `30,143 / 29,469` 次重提示，虽将 `DetA` 推至 `80.937`、`MOTA` 推至 `89.100`，却大幅破坏时序身份连续性致 `AssA 36.518`）。
+  - **门控与边界**：严格依 `on_fail` 跳过 `Stage C1 / D / C2`（零 `val25/test35/val45` 泄露与无效耗卡）；仅否定预注册 `V2_C1..V2_C5` 组合（未否定单独隔离 `self_track` 等温和变体），S36-rev2（`test35 73.5 / 72.8`）与 S37（`SportsMOT val45 78.630`）保持 Phase 2 权威结果。
+- **Stage P（Phase 2 论文总装 4 图与冷备校验 · `PASS`）**：
+  - 生成 4 张 300-DPI 论文图 [`fig7..fig10.png`](../thesis_paper_pack/figures/)，总计 **`0.6923 MB <= 8.0 MB`**；
+  - 构建校验 `/media/imc/data/mot-data/backups/phase2_closure_20261214/mot_thesis_s35_s38_phase2_core_20261214.tar.gz`（**`570` 文件 / `925.69 MiB`**，`tar -tzf = 570`、`LC_ALL=C sha256sum -c OK`，零原图/缓存/环境/密钥）。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/EXPERIMENT_AUDIT.md) = **`PASS`**（`36/36` `artifacts.json` SHA-256 零误差、`12/12` CSV `0.0` 偏差、`38/38` 守卫排除 GPU `0/5`、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/CLAIMS_FROM_RESULTS.md) 明确界定了 Stage B 负门控归因与 Phase 2 论文收官交付物；
+  - **精确下一步**：待用户审阅 S38 机制分析、论文图集 `fig7..fig10` 及冷备清单后，确认是否执行 `git commit/push` 并进入论文终稿收官（保持停机，不自动运行 GPU 任务或上传）。
+
+[权威报告](../../reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/README.md) · [实验审计](../../reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/CLAIMS_FROM_RESULTS.md) · [S38 任务书](S38_SAM2_TMS_COI_SOTA_AND_PHASE2_CLOSURE_TASK.md) · [S38 冻结协议](../../manifests/protocols/s38_sam2_tms_coi_sota_and_phase2_closure_20261214.yaml)
+
+---
+
 <!-- S38_DESIGN_READY -->
 ## 当前任务 · S38 SAM 2.1 原生 `TMS+CoI` 冲顶（同 `YOLOX-X` 冲 `76–78+ test35` & `SportsMOT 80+`）+ Phase 2 论文总装图集与冷备收官已冻结立项（`DESIGN_READY_NOT_RUN`）
 
