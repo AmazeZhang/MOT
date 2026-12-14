@@ -2250,3 +2250,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **只读 CPU 缓存诊断（单段可行性信号，不替代门控结论）**：零额外耗卡评估 `M31_A2_M3_ZERO_SHOT_SAM2 = 61.279 HOTA (79.404 DetA / 47.369 AssA / 87.048 MOTA)`，较 `A0` **`+1.775 HOTA / +3.737 DetA`（`FP 528->420, FN 260->152`）**，胜于 `M31_A1_RULE_CTRL = 59.754`。
 - **导出与双审阅**：完成 [`reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/`](../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/README.md)（`19/19` `artifacts.json` SHA-256 零误差），通过双独立只读审阅（[`EXPERIMENT_AUDIT.md`](../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/EXPERIMENT_AUDIT.md) = **`PASS`**，[`CLAIMS_FROM_RESULTS.md`](../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/CLAIMS_FROM_RESULTS.md)，`independent_reproduction: NOT_RUN`）；保留可审阅工作树，未自动 `commit/push`。下一步：由研究端决定是否修改协议门控与 FP 抑制/密集显存测试以启动 `S39-rev2 (Round 2 / 2)`。
 
+
+## 2026-12-14：S39-rev2（`Round 2 / 2`）`SAM 3.1 Object Multiplex` 校准与全库 `val25/test35` 方案冻结立项（`DESIGN_READY_NOT_RUN`）
+
+### 已完成（仅研究端立项与协议冻结，尚未在服务器执行）
+
+- 结合 S39 v1（`HEAD = 9f14b32`, `AUDIT = PASS`）在 `dancetrack0004` 上的实测与止损诊断（`M31_A0 = 59.504` 已超 S36 `A0 = 57.997` `+1.507 HOTA / +4.048 AssA`，零样本 `SAM 2.1 M3` 直接推至 `61.279 [+1.775]`，真实 `256` 维 `obj_ptr` `4,854/4,854` 提取；仅因单视频 `62.0` 门偏高、开放词 `"person"` `FP=528` 与 `batch=4` 占 `21.622 GiB` 触发止损），起草并冻结 **S39-rev2** 协议 [`manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml`](../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)（`version: 2`, `Round 2 of 2`）与任务书 [`docs/a2a/S39_REV2_SAM31_MULTIPLEX_VAL25_AND_TEST35_TASK.md`](a2a/S39_REV2_SAM31_MULTIPLEX_VAL25_AND_TEST35_TASK.md)。
+- 明确两项定向修订：1）将 `batched_grounding_batch_size` / `postprocess_batch_size` 降至 `2`（`>21.0 GiB` 自动回退 `1`）并在 GPU 1 用 `train40` 最密集序列做显存压测；2）在 `motion_dev8`（零碰 `val25`）上 6 卡扫描 `default_output_prob_thresh in {0.50, 0.60, 0.70}`，以 `>= S36_A0_dev8 + 1.00 (57.827)` 过门后顺序执行 `train40` 3 种子训练、未见 `val25` 7 臂 × 3 种子评测、条件打包 4 份盲测 `test35` ZIP（绝不自动上传）及 Stage E 双独立只读审计。
+- 更新 `docs/a2a/LATEST.md` 为当前任务入口；严格保持 GPU `0/5` 禁碰、四环境（`mot-det 310 / sam2 38 / dfine 59 / sam31 70`）及 `S21–S39 v1` 不可变。
+
+### 限制与下一步
+
+- 本次仅完成协议与任务书冻结（`DESIGN_READY_NOT_RUN`），尚未在服务器运行、尚未产生新实验指标、未执行 `git commit/push`。
+- 下一步：待用户确认后提交推送，交由服务器端新建隔离脚本 `scripts/s39r2_*.py` 执行 S39-rev2 至 Stage E 停机。

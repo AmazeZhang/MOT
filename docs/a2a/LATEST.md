@@ -1,7 +1,22 @@
 # Latest Experiment Handoff
 
+<!-- S39_REV2_DESIGN_READY -->
+## 当前任务 · S39-rev2 校准版 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `478K ST-IDC`（`DanceTrack val25` 7 臂 × 3 种子 + 条件盲测 `test35`）已冻结立项（`DESIGN_READY_NOT_RUN` · `Round 2 / 2` 终局轮）
+
+- **状态声明**：研究端结合 S39 v1（`HEAD = 9f14b32`, `AUDIT = PASS`）的精确止损归因，经用户批准于 2026-12-14 冻结 **S39-rev2（`s39_rev2_sam31_multiplex_val25_and_test35_20261214`, `version: 2`, `Round 2 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
+- **相比 S39 v1 的两项精准修订（零重训 `SAM 3.1`、四环境不可变、零 `val25` 调参）**：
+  1. **密集人群显存压测 + 安全批大小**：将 `batched_grounding_batch_size` 与 `postprocess_batch_size` 从 `4` 降至 `2`（若 `> 21.0 GiB` 或 OOM 自动回退 `1`），先在物理 GPU 1 上用 `train40` 最拥挤序列（`dancetrack0020` 及最大并发 GT 序列）验证 `<= 22.0 GiB` 与 `0 OOM`；
+  2. **零泄露 `motion_dev8` 阈值校准替代单序列 `62.0` 门**：在 `motion_dev8`（`8` 段 / `7,565` 帧）上 6 卡并行扫描 `default_output_prob_thresh in {0.50, 0.60, 0.70}` 抑制开放词 `"person"` 背景 FP，按 `M31_A0` HOTA 锁定最优阈值，过门条件对齐历史 `S36_A0_dev8`（`>= 56.827 + 1.00 = 57.827`），胜出阈值的 `8` 份 `dev8` 缓存直接复用至 Stage B；
+  3. **完整全库与盲测闭环（Stages B → C → D → E）**：复用已验 `envs/sam31 (70)`、`sam3.1_multiplex.pt (sha256: 0567debe...)`、`third_party/sam3 (e5c4f025...)` 与冻结 `SAM 2.1` `12K M3`（`m3_train40.pt`），新建隔离脚本 `scripts/s39r2_*.py`（不修改 `s39_*.py`）；在 `train40` 训 3 种子 `{13, 37, 73}` `12K M3` + `478K ST-IDC`（真实 256 维 `obj_ptr`），在未见 `DanceTrack val25` 评测 **7 臂 × 3 种子**（透明披露 `SAM 3.1` 原生 `hotstart_delay=15` 与 Meta 协议隔离），过晋级门（`M31_A2_INDOMAIN >= M31_A0 + 1.00` 且 `max >= 72.00`）条件打包 **4 份盲测 `test35` ZIP** 至 `/media/imc/data/mot-data/submissions/s39_rev2/`（**绝不自动上传**），完成后执行双独立只读审计停机。
+- **硬件与预算硬顶**：物理 GPU `0/5` 永久禁碰，仅用 `{1,2,3,4,6,7}` UUID；四环境（`mot-det 310 / sam2 38 / dfine 59 / sam31 70`）与 `S21–S39 v1` 100% 不可变；硬顶 **`<= 9.5h` / `<= 45.0 GPUh` / `<= 25.0 GiB` / `<= 22.0 GiB` VRAM**（预估 `~2.0–2.5h`）。
+- **精确下一步**：待用户确认 `git commit/push` 后，交由服务器端拉取 `origin/main` 并按 S39-rev2 任务书自动执行至 Stage E 停机。
+
+[S39-rev2 任务书](S39_REV2_SAM31_MULTIPLEX_VAL25_AND_TEST35_TASK.md) · [S39-rev2 冻结协议](../../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)
+
+---
+
 <!-- S39_RUNTIME_HANDOFF -->
-## 当前任务 · S39 已完成 Stage A0/A1 止损导出并停机待审（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS` · Stage A1 `59.504 < 62.0` 触发停机 · `Stage B/C/D SKIPPED` · `Round 1 / 2`）
+## 前序阶段 · S39 v1 已完成 Stage A0/A1 止损导出并停机待审（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS` · Stage A1 `59.504 < 62.0` 触发停机 · `Stage B/C/D SKIPPED` · `Round 1 / 2`）
 
 - **状态声明**：服务器端已同步 `origin/main`（`HEAD = f09771c`）并按冻结协议 [`s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml`](../../manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml)（`version: 1`, `Round 1 of 2`）完成 **Stage A0 → Stage A1 → Stage E（止损诊断导出与双独立只读审阅）** 后停机。**总耗 `0.118h` 墙钟 / `0.121 GPUh` 卡时 / `7.408 GiB` 新增磁盘（含 `envs/sam31 = 7.276 GiB`、`third_party/sam3 = 0.128 GiB`、`RUN = 0.004 GiB`，峰值显存 `21.622 GiB <= 22.0 GiB`）**；`5/5` 守卫（`3 FAILED` 早期兼容/OOM 试跑 `a0_unit_g1_r1/r2`、`a1_smoke_dt0004_g1_r1` 均已保留）仅使用物理 GPU `1`（GPU `0/5` 零触碰），`mot-det (310)` / `sam2 (38)` / `dfine (59)` 与历史 `S21–S38` 100% 不可变，**0 Token 泄露**、未触碰 `val25` 其余 24 段及盲测 `test35`，未自动 `commit/push` 或上传 CodaBench，未启动 S40 / Round 2。
 - **Stage A0 验收（`PASS`）**：

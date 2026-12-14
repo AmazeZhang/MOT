@@ -1,0 +1,250 @@
+protocol_id: s39_rev2_sam31_multiplex_val25_and_test35_20261214
+version: 2
+created_on: '2026-12-14'
+status: DESIGN_READY_NOT_RUN
+round_boundary: ROUND_2_OF_2_FINAL_SAM31_FOUNDATION_SCALING_AND_AMODAL_M3_PLUGIN
+task_document: docs/a2a/S39_REV2_SAM31_MULTIPLEX_VAL25_AND_TEST35_TASK.md
+task_contract: docs/experiment_task_contract.md
+report_contract: docs/experiment_reporting.md
+report_directory: reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214
+claim_level: PHASE2B_FOUNDATION_MODEL_SCALING_SAM31_MULTIPLEX_PLUS_12K_M3_AND_ST_IDC
+scheme: sam31_object_multiplex_calibrated_thresh_plus_zeroshot_and_indomain_12k_m3_plus_bounded_st_idc
+
+purpose: >
+  Revised Round 2 of 2 (final SAM 3.1 scaling round) addressing the two exact root causes that
+  triggered S39 v1's clean Stage A1 stop on dancetrack0004 (59.504 < 62.0):
+    1. Miscalibrated single-sequence gate: On dancetrack0004, historical S36 SAM 2.1 A0 is only
+       57.997 HOTA (vs val25 mean 64.057), so S39 v1 M31_A0 (59.504) already beat S36 A0 by
+       +1.507 HOTA / +4.048 AssA / -83 FN, and zero-shot SAM 2.1 12K M3 immediately boosted it
+       to 61.279 HOTA (+1.775 HOTA / +3.737 DetA). S39-rev2 replaces the single-sequence 62.0 gate
+       with a proper 8-sequence motion_dev8 calibration & gate anchored to S36_A0_dev8 (56.827)
+       with ZERO val25 peeking.
+    2. Open-vocabulary "person" FP inflation & dense-crowd VRAM headroom: S39 v1 used default
+       default_output_prob_thresh=0.5 (producing 528 FP vs S36 212 FP on dt0004) and batch_size=4
+       (hitting 21.622 GiB at max_obj=7). S39-rev2 lowers batched_grounding_batch_size &
+       postprocess_batch_size to 2 (fallback 1 if >21.0 GiB), runs a dense-crowd VRAM stress test
+       on train40 before full caching, and calibrates default_output_prob_thresh in {0.50, 0.60, 0.70}
+       strictly on motion_dev8 before caching train40, evaluating all 7 arms x 3 seeds on unseen
+       DanceTrack val25, and conditionally packaging 4 blind test35 CodaBench ZIPs.
+  License & Separation Discipline: Phase 1 (B2_PAFPN_RT, 61.80 test35) and Phase 2A (100% Apache 2.0
+  SAM 2.1, DanceTrack test35 = 73.5 / SportsMOT val45 = 78.63) remain 100% frozen & untouched;
+  SAM 3.1 is recorded explicitly as a Meta-licensed Foundation-Model Scaling extension.
+
+predecessors:
+  s39_v1_diagnostic_report: reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/README.md
+  s39_v1_runtime_lock: reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/runtime_lock.json
+  s36_rev2_codabench_milestone: docs/milestones/dancetrack_test35_s36_rev2_codabench_20261213.md
+  s37_report: reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/README.md
+  s38_report: reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/README.md
+  s36_sam21_motion_dev8_anchors:
+    A0_S0_PERSISTENT_SAM2_RAW: 56.827
+    A2_S0_M3_ONLINE_TRAIN32: 61.926651
+  sam21_dancetrack_val25_3seed_anchors:
+    A0_S0_PERSISTENT_SAM2: 64.057457
+    A2_S0_M3_ONLINE: 66.970036
+    A3_KIN_LINK_CTRL: 68.524881
+    A4_ST_IDC_LINK: 68.371130
+    A5_ST_IDC_SPLIT_LINK: 68.434773
+  sam21_dancetrack_test35_codabench_anchors_s73:
+    A0: {HOTA: 69.6, DetA: 79.4, AssA: 61.2, MOTA: 88.6, IDF1: 73.5}
+    A2: {HOTA: 72.8, DetA: 83.8, AssA: 63.4, MOTA: 91.7, IDF1: 74.3}
+    A5: {HOTA: 73.5, DetA: 83.6, AssA: 64.7, MOTA: 91.7, IDF1: 76.7}
+
+frozen_assets_and_environments:
+  base_mot_env_mutation_forbidden: true
+  sam2_env_mutation_forbidden: true
+  dfine_env_mutation_forbidden: true
+  sam31_env_mutation_forbidden: true
+  historical_artifact_overwrite_forbidden: true
+  sam31_retraining_forbidden: true
+  base_mot_env_path: /home/imc/anaconda3/envs/mot-det
+  base_mot_expected_packages: 310
+  sam2_isolated_env_path: /media/imc/data/mot-data/envs/sam2
+  sam2_expected_packages: 38
+  dfine_isolated_env_path: /media/imc/data/mot-data/envs/dfine
+  dfine_expected_packages: 59
+  sam31_isolated_env_path: /media/imc/data/mot-data/envs/sam31
+  sam31_expected_packages: 70
+  scorer_env_path: /media/imc/data/mot-data/envs/s01-motip
+  sam31_repo_checkout_dir: /media/imc/data/mot-data/third_party/sam3
+  sam31_repo_expected_commit: e5c4f025d249bee7882e25251e6c331f3830d101
+  sam31_checkpoint_path: /media/imc/data/mot-data/weights/sam31/sam3.1_multiplex.pt
+  sam31_checkpoint_resolved_expected: /media/imc/data/mot-data/facebook__sam3.1_main/sam3.1_multiplex.pt
+  sam31_checkpoint_expected_bytes: 3502755717
+  sam31_checkpoint_expected_sha256: 0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6
+  sam31_license_disclosure: Meta_SAM_License_User_Approved_Gated_Weights
+  reused_readonly_assets:
+    sam2_m3_train40_s73_ckpt: /media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train40.pt
+    sam2_m3_train40_s73_sha256: 804b3dd847cb893170ebfdcd266e30b962fb093e6249e999c332425e10ad3776
+    s26_yolox_train_val_caches: /media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features
+    s27_yolox_test35_caches: /media/imc/data/mot-data/runs/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/test_features
+  data_splits:
+    dancetrack:
+      manifest: manifests/datasets/dancetrack.yaml
+      split_manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+      internal_train: motion_train32 (32 seqs, 34,231 frames)
+      internal_cal: motion_dev8 (8 seqs, 7,565 frames; strictly for prob_thresh & M3/ST-IDC calibration; ZERO val25 peeking)
+      final_train: train40 (40 seqs, 41,796 frames; disjoint from val25 & test35)
+      authoritative_val: val25 (25 seqs, 25,508 frames; ZERO tuning!)
+      blind_test: test35 (35 seqs, 38,551 frames; gt_read_forbidden=true)
+
+gpu_safety:
+  physical_gpu_allowed: [1, 2, 3, 4, 6, 7]
+  physical_gpu_forbidden: [0, 5]
+  six_gpu_uuids:
+    1: 'GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e'
+    2: 'GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d'
+    3: 'GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b'
+    4: 'GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05'
+    6: 'GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d'
+    7: 'GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c'
+  cuda_device_order: PCI_BUS_ID
+  postflight_utilization_only_retry_seconds: 30
+  immediate_stop_events:
+    - any_new_xid
+    - pcie_link_down
+    - card_not_present
+    - gpu_disappearance
+    - node_reboot_required
+    - nonfinite_state_or_output
+
+seeds:
+  primary_multiseed: [13, 37, 73]
+  locked_test35_packaging_seed: 73
+  best_seed_cherry_picking_forbidden: true
+
+sam31_runtime_config:
+  text_prompt: "person"
+  max_num_objects: 128
+  multiplex_count: 16
+  use_fa3: false
+  use_rope_real: true
+  compile: false
+  warm_up: false
+  async_loading_frames: true
+  initial_batch_sizes:
+    batched_grounding_batch_size: 2
+    postprocess_batch_size: 2
+  fallback_batch_sizes_if_vram_gt_21gib:
+    batched_grounding_batch_size: 1
+    postprocess_batch_size: 1
+  prob_thresh_calibration_grid_dev8: [0.50, 0.60, 0.70]
+  causality_disclosure: >
+    SAM 3.1 Object Multiplex natively uses hotstart_delay=15 and recondition_every_nth_frame=16
+    (15-frame streaming confirmation buffer). Downstream M3 AmodalRefinerMLP is strictly 0-frame
+    online and ST-IDC is strictly <=60-frame causal (verified by 200f vs 260f->200f truncation parity).
+
+arms_dancetrack_val25:
+  M31_A0_NATIVE_SAM31: "Official SAM 3.1 Object Multiplex (text_prompt='person', dev8-locked default_output_prob_thresh, raw modal mask boxes, 0 extra params)"
+  M31_A1_RULE_CTRL: "Analytic modal-to-amodal rule control matching SAM 3.1 masks to frozen train40 YOLOX-X boxes (0 extra params)"
+  M31_A2_M3_ZERO_SHOT_SAM2: "ZERO-SHOT plug-in of SAM 2.1-trained 12K M3 (m3_train40.pt, sha256 804b3dd8, ZERO SAM 3.1 M3 training!)"
+  M31_A2_M3_INDOMAIN: "12,292-param M3 AmodalRefinerMLP fitted strictly on DanceTrack train40 SAM 3.1 rollouts (3 seeds {13, 37, 73})"
+  M31_A3_KIN_LINK_CTRL: "Zero-param bounded-window (W<=60f) bidirectional kinematic linking on M31_A2_M3_INDOMAIN"
+  M31_A4_ST_IDC_LINK: "478K ST-IDC bounded-window (W<=60f) linking on M31_A2_M3_INDOMAIN using real SAM 3.1 256d demuxed obj_ptr (3 seeds {13, 37, 73})"
+  M31_A5_ST_IDC_SPLIT_LINK: "478K ST-IDC collision-split + linking (W<=60f) on M31_A2_M3_INDOMAIN (3 seeds {13, 37, 73})"
+
+stages:
+  A0_preflight_and_readonly_asset_lock:
+    description: >
+      Verify physical GPU 0/5 exclusion & 6-GPU UUID allowlist; verify immutability of all four
+      environments (mot-det 310, sam2 38, dfine 59, sam31 70) and S21-S39 v1 artifacts; verify
+      sam3.1_multiplex.pt SHA-256 (0567debe...) and third_party/sam3 commit (e5c4f025...); verify
+      default_output_prob_thresh parameter propagation inside build_sam3_multiplex_video_predictor
+      and record exact resolved config in runtime_lock.json.
+    auto_continue_on_pass: true
+
+  A1_dense_vram_stress_and_dev8_prob_thresh_calibration:
+    description: >
+      Two-part gate with ZERO val25 peeking:
+        (1) Dense-crowd VRAM stress test on physical GPU 1 using the highest-concurrency train40
+            sequence (dancetrack0020 plus the train40 sequence with maximum concurrent GT dancers
+            if different) at batched_grounding_batch_size=2, postprocess_batch_size=2 (auto-fallback
+            to 1 if peak_vram_gib > 21.0 or OOM). Lock the verified safe batch size (gate:
+            peak_vram_gib <= 22.0, 0 OOM, 0 non-finite events, real 256d obj_ptr extracted).
+        (2) 6-GPU parallel sweep of default_output_prob_thresh in {0.50, 0.60, 0.70} strictly on
+            motion_dev8 (8 seqs, 7,565 frames, gt_read=false during rollout). Evaluate M31_A0 on
+            motion_dev8 via CPU TrackEval and lock the winning prob_thresh by highest M31_A0 HOTA
+            (tie-breaker: highest AssA, then lowest FP). Reuse the winning prob_thresh's 8 dev8
+            .npz caches in Stage B.
+    auto_continue_on_pass: true
+
+  B_train40_cache_and_3seed_training:
+    description: >
+      Run SAM 3.1 Object Multiplex with the Stage A1 locked prob_thresh & safe batch size across
+      6 allowed GPUs on motion_train32 (32 seqs, 34,231 frames, gt_read=false) and combine with the
+      winning Stage A1 motion_dev8 caches to form complete train40 (40 seqs, 41,796 frames). For
+      each seed in {13, 37, 73}: fit internal M3 on motion_train32 -> calibrate A3/A4/A5 thresholds
+      strictly on motion_dev8 (ZERO val25 peeking!) -> fit final 12K M3 (16 ep) and 478K ST-IDC
+      (24 ep, using real 256d SAM 3.1 demuxed obj_ptr) on full train40.
+    auto_continue_on_pass: true
+
+  C_authoritative_unseen_val25_7arm_3seed:
+    description: >
+      Run SAM 3.1 Object Multiplex (locked prob_thresh & safe batch size) across 6 allowed GPUs on
+      unseen DanceTrack val25 (25 seqs, 25,508 frames, gt_read=false, ZERO val25 tuning) caching
+      compact telemetry once. Evaluate all 7 arms (M31_A0, M31_A1, M31_A2_ZERO_SHOT_SAM2,
+      M31_A2_INDOMAIN, M31_A3, M31_A4, M31_A5) across 3 seeds {13, 37, 73} via unified CPU
+      TrackEval + CLEAR; measure GPU 1 batch=1 FPS/VRAM on dancetrack0004; verify 200f vs
+      260f->200f downstream causality truncation parity (0 diffs) for M3 + ST-IDC on cached rollouts
+      (transparently disclosing SAM 3.1 native hotstart_delay=15).
+    auto_continue_on_pass: true
+
+  D_blind_test35_packaging:
+    condition: runs_iff_stage_c_promotion_gate_passes
+    description: >
+      Run SAM 3.1 Object Multiplex (locked prob_thresh & safe batch size) across 6 allowed GPUs on
+      blind DanceTrack test35 (35 seqs, 38,551 frames, gt_read=false) and package 4 verified
+      CodaBench ZIPs under /media/imc/data/mot-data/submissions/s39_rev2/ using locked seed=73:
+        1. M31_A0_NATIVE_SAM31_test35.zip
+        2. M31_A2_M3_ZERO_SHOT_SAM2_test35.zip
+        3. M31_A2_M3_INDOMAIN_test35.zip
+        4. Best linked arm by val25 3-seed mean HOTA (M31_A3_KIN or M31_A4/A5_ST_IDC).
+      Verify 35/35 seqs, 38,551 frames, gt_read=false, and dancetrack0003 prefix parity.
+      NEVER auto-upload to CodaBench!
+    auto_continue_on_pass: true
+
+  E_report_and_dual_audit:
+    description: >
+      Export full-precision aggregate/per-sequence/seed CSVs, dev8 prob_thresh calibration table,
+      dense-crowd VRAM stress record, learning curves, ST-IDC calibration lock, causality checks,
+      test35 packaging manifest, case samples, and SHA-256 ledgers to
+      reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/; run
+      independent read-only EXPERIMENT_AUDIT.md and CLAIMS_FROM_RESULTS.md; update
+      reports/README.md, docs/progress_log.md, and docs/a2a/LATEST.md; STOP cleanly without
+      auto commit/push or CodaBench upload.
+
+gates:
+  stage_a1_dense_and_dev8_gate:
+    requirements:
+      - dense_crowd_peak_vram_gib <= 22.0
+      - dense_crowd_oom_count == 0
+      - projected_6gpu_train40_val25_hours <= 4.0
+      - winning_motion_dev8_M31_A0_HOTA >= 57.827 (strictly S36_A0_dev8 56.827 + 1.00)
+    on_fail: STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT
+  stage_c_val25_promotion_gate:
+    primary_metric: DanceTrack_val25_3seed_mean_HOTA
+    requirements:
+      - M31_A2_M3_INDOMAIN_3seed_mean >= M31_A0_NATIVE_SAM31 + 1.00 (proves 12K M3 gain on SAM 3.1)
+      - max(M31_A0..M31_A5)_val25_HOTA >= 72.00 (strictly +3.45 above S36/S37 SAM 2.1 val25 = 68.55)
+    on_fail: SKIP_STAGE_D_TEST35_EXPORT_REPORT_AND_AUDIT
+
+resource_limits:
+  max_wall_clock_hours: 9.5
+  max_gpu_hours: 45.0
+  max_new_disk_gib: 25.0
+  max_peak_vram_gib_per_gpu: 22.0
+  max_engineering_repair_attempts_per_stage: 2
+  run_output_dir: /media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_test35_20261214
+  test35_submissions_dir: /media/imc/data/mot-data/submissions/s39_rev2
+
+forbidden_actions:
+  - touch_physical_gpu_0_or_5
+  - mutate_mot_det_sam2_dfine_or_sam31_envs
+  - overwrite_s21_to_s39_v1_artifacts_or_backups
+  - commit_or_log_hf_tokens_or_secrets
+  - retrain_sam31_weights
+  - tune_hyperparameters_on_val25
+  - read_dancetrack_test35_gt
+  - auto_upload_codabench
+  - auto_git_commit_or_push
+  - auto_launch_s40_without_research_review
