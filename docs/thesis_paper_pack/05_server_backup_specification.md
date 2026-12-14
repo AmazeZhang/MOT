@@ -55,3 +55,26 @@
    rsync -avP <server_user>@<server_host>:/media/imc/data/mot-data/backups/thesis_convergence_20261212/ ~/MOT_Backup_20261212/
    cd ~/MOT_Backup_20261212 && shasum -a 256 -c SHA256SUMS.txt
    ```
+
+
+---
+
+## 四、Phase 2 核心资产二次冷备归档（S35–S38 · 已由 S38 Stage P 校验 `PASS`）
+
+- **备份目录（服务器端）**：`/media/imc/data/mot-data/backups/phase2_closure_20261214/`
+- **压缩包**：`mot_thesis_s35_s38_phase2_core_20261214.tar.gz`（**`970,656,120` 字节 / `925.69 MiB`**，内含 **`570`** 个文件，原始总字节 `1,046,590,314 B`）
+- **SHA-256**：`48c58f959f6c6e022f0b1e6fe431cb7f1ca212e569fccd43cfe61757d4c8ee89`（`tar -tzf` 与 `sha256sum -c SHA256SUMS.txt` 均验收 `OK`，零原图/特征缓存/环境/密钥）
+- **包含内容**：S35–S38 全部训练权重（`12K M3`、`478K ST-IDC`、SportsMOT `D-FINE-X`）、S36-rev2 盲测 `test35` 三份已评 ZIP、S35–S38 全量脚本、协议与权威报告包。
+
+### 本地一键拉取 Phase 1 + Phase 2 全套冷备命令
+
+```bash
+# 1. 拉取 Phase 1 冷备（S26–S34，核心包 1.12 GiB + 辅助大权重包 2.29 GiB）
+mkdir -p ~/MOT_Backup_Full/phase1_s26_s34 ~/MOT_Backup_Full/phase2_s35_s38
+rsync -avP <server_user>@<server_host>:/media/imc/data/mot-data/backups/thesis_convergence_20261212/ ~/MOT_Backup_Full/phase1_s26_s34/
+(cd ~/MOT_Backup_Full/phase1_s26_s34 && shasum -a 256 -c SHA256SUMS.txt)
+
+# 2. 拉取 Phase 2 冷备（S35–S38，核心包 925.7 MiB）
+rsync -avP <server_user>@<server_host>:/media/imc/data/mot-data/backups/phase2_closure_20261214/ ~/MOT_Backup_Full/phase2_s35_s38/
+(cd ~/MOT_Backup_Full/phase2_s35_s38 && shasum -a 256 -c SHA256SUMS.txt)
+```

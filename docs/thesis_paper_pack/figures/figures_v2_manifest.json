@@ -1,0 +1,22 @@
+{
+  "purpose": "post-hoc local figure correction; S38 Stage P originals kept unchanged",
+  "files": [
+    {
+      "file": "fig7_phase1_vs_phase2_frontier_v2.png",
+      "bytes": 181127,
+      "sha256": "6ab5c8f1daed649c1b3dc2854cc0bb871e44745c925e22171186699dd3e49a84"
+    },
+    {
+      "file": "fig8_amodal_m3_cross_domain_ablation_v2.png",
+      "bytes": 246166,
+      "sha256": "339c91e7d01a43b5d71e92e3ced7678440037919b21408f8753513bcc4e749d7"
+    }
+  ],
+  "sources": [
+    "reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/seed_summary.csv",
+    "reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/yolox_val25_3seed_summary.csv",
+    "reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/sportsmot_val45_seed_summary.csv",
+    "reports/feasibility/s38_sam2_tms_coi_sota_and_phase2_closure_20261214/dev8_tms_coi_ablation.csv",
+    "docs/milestones/dancetrack_test35_s36_rev2_codabench_20261213.md"
+  ]
+}
