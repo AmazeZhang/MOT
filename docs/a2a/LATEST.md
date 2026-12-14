@@ -1,7 +1,29 @@
 # Latest Experiment Handoff
 
+<!-- S39_RUNTIME_HANDOFF -->
+## 当前任务 · S39 已完成 Stage A0/A1 止损导出并停机待审（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS` · Stage A1 `59.504 < 62.0` 触发停机 · `Stage B/C/D SKIPPED` · `Round 1 / 2`）
+
+- **状态声明**：服务器端已同步 `origin/main`（`HEAD = f09771c`）并按冻结协议 [`s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml`](../../manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml)（`version: 1`, `Round 1 of 2`）完成 **Stage A0 → Stage A1 → Stage E（止损诊断导出与双独立只读审阅）** 后停机。**总耗 `0.118h` 墙钟 / `0.121 GPUh` 卡时 / `7.408 GiB` 新增磁盘（含 `envs/sam31 = 7.276 GiB`、`third_party/sam3 = 0.128 GiB`、`RUN = 0.004 GiB`，峰值显存 `21.622 GiB <= 22.0 GiB`）**；`5/5` 守卫（`3 FAILED` 早期兼容/OOM 试跑 `a0_unit_g1_r1/r2`、`a1_smoke_dt0004_g1_r1` 均已保留）仅使用物理 GPU `1`（GPU `0/5` 零触碰），`mot-det (310)` / `sam2 (38)` / `dfine (59)` 与历史 `S21–S38` 100% 不可变，**0 Token 泄露**、未触碰 `val25` 其余 24 段及盲测 `test35`，未自动 `commit/push` 或上传 CodaBench，未启动 S40 / Round 2。
+- **Stage A0 验收（`PASS`）**：
+  - 锁定用户上传权重 `/media/imc/data/mot-data/weights/sam31/sam3.1_multiplex.pt -> /media/imc/data/mot-data/facebook__sam3.1_main/sam3.1_multiplex.pt`（`3,502,755,717` 字节，`sha256: 0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6`，`Meta_SAM_License_User_Approved_Gated_Weights`）与官方代码 `/media/imc/data/mot-data/third_party/sam3`（commit `e5c4f025d249bee7882e25251e6c331f3830d101`），在隔离环境 `/media/imc/data/mot-data/envs/sam31`（`70` 包、`torch 2.10.0+cu128`）中完成集成；
+  - 经 24 GiB 适配（`use_fa3=False` 回退 SDPA、`max_num_objects=128`、`batched_grounding_batch_size=4 / postprocess_batch_size=4`、以及兼容 `init_state` 签名与 `max_frame_num_to_track` 边界）后，GPU 1 `30` 帧单测（`109` 行）验证 **真实 `256` 维 `obj_ptr` 提取成功**（`109/109`, `0` 零填充）、`22` 维特征全有限、`ST-IDC` 同批 2-环防护单测通过。
+- **Stage A1 冒烟与门控结果（`GATE_FAIL`: `59.504 < 62.0` -> 严格停机）**：
+  - GPU 1 实测完整 `dancetrack0004`（`1,203` 帧）：`peak_vram_gib = 21.622 <= 22.0`（**PASS**）、`4.303 FPS` 推算 6 卡 `train40+val25` `0.724h <= 4.0h`（**PASS**）、**`4,854/4,854` 真实 256d `obj_ptr` 提取**、`non_finite_events = 0`；
+  - **`M31_A0_NATIVE_SAM31` HOTA = `59.504` (`75.667 DetA / 46.960 AssA / 63.072 IDF1 / 82.338 MOTA / 22 IDSW / 528 FP / 260 FN / 117 Frag`)**，未达到预注册 `>= 62.0` 门槛；严格执行 `on_fail: STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT`，完整跳过 `Stage B / C / D`。
+  - **关键机制定位（含 CPU 缓存只读诊断）**：
+    1. 核查历史 `S36-rev2` 同序列 `dancetrack0004` 实测锚点：`A0_S0_PERSISTENT_SAM2 = 57.997 HOTA (78.687 DetA / 42.912 AssA / 212 FP / 343 FN)`——`M31_A0` 实际已超 `S36 A0` **`+1.507 HOTA` 与 `+4.048 AssA` / `-83 FN`**，协议中预设 `62.0` 门相对 `dt0004` 自身难度偏高；但 SAM 3.1 开放词 `"person"` 引入额外背景检出（`4,854` 预测框 vs `4,586` GT 框，`+268` 多余框）使 `FP = 528` 拉低 `DetA`。
+    2. 零额外耗卡、基于缓存 `stage_a1/cache/dancetrack0004.npz` 的只读 CPU 诊断显示：**零样本跨代迁移 `M31_A2_M3_ZERO_SHOT_SAM2 = 61.279 HOTA (79.404 DetA / 47.369 AssA / 64.513 IDF1 / 87.048 MOTA / 22 IDSW / 420 FP / 152 FN / 65 Frag)`**，较 `M31_A0` **`+1.775 HOTA / +3.737 DetA`（同时消减 `108` FP 与 `108` FN）** 并明显胜过 `M31_A1_RULE_CTRL = 59.754`；但仅属 `N=1` 诊断信号，不替代 Stage A1 止损门，且未测试密集人群（`max_obj > 15`）显存上限（`dt0004` 仅 `max_obj=7` 已占 `21.622 GiB`）。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/EXPERIMENT_AUDIT.md) = **`PASS`**（初审发现并已修复 `s39_report.py` 磁盘路径统计偏差 `0.004 -> 7.408 GiB`；`19/19` `artifacts.json` SHA-256 零误差、`5/5` 守卫排除 GPU `0/5`、`independent_reproduction: NOT_RUN`）；
+  - [`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/CLAIMS_FROM_RESULTS.md) 严格界定了 `SUPPORTED`（24 GiB 运行包络 & FP 诊断）、`PARTIALLY_SUPPORTED_SINGLE_SEQ_DIAGNOSTIC`（1 段零样本 M3 `+1.775` 信号）与 `NOT_RUN / NOT_CLAIMED`（`val25 / test35 / ST-IDC`）；
+  - **精确下一步**：由研究端审阅 S39 止损与诊断结果并确认 `git commit/push`；若发起 **`S39-rev2`（`Round 2 / 2`）**，应先在新版协议中修订两点再重跑：1）用 `motion_dev8`（对标 `S36 A0` 基线）+ 拥挤序列显存压力测试（验证 `max_obj >= 20` 是否突破 `22.0 GiB`）替代单一 `dt0004 >= 62.0` 门；2）针对开放词 `"person"` `FP=528` 做 `det_thresh / confirmation` 或检测先验抑制消融（零碰 `val25`）。
+
+[权威报告](../../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/README.md) · [实验审计](../../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/CLAIMS_FROM_RESULTS.md) · [S39 任务书](S39_SAM31_MULTIPLEX_AMODAL_M3_DANCETRACK_TASK.md) · [S39 冻结协议](../../manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml)
+
+---
+
 <!-- S39_DESIGN_READY -->
-## 当前任务 · S39 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `ST-IDC` 跨代基础模型扩展已冻结立项（`DESIGN_READY_NOT_RUN`）
+## 历史立项 · S39 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `ST-IDC` 跨代基础模型扩展已冻结立项（`DESIGN_READY_NOT_RUN`）
 
 - **状态声明**：用户已正式获批并取得 Meta **`SAM 3.1`（`facebook/sam3.1`, `sam3.1_multiplex.pt`）** 权重；在保持 Phase 1（`B2_PAFPN_RT` `61.80 test35`）与 Phase 2A（100% Apache 2.0 `SAM 2.1`，`DanceTrack test35 = 73.5` / `SportsMOT val45 = 78.63`）100% 封板不可变的前提下，研究端于 2026-12-14 冻结基础模型代际扩展实验 **S39（`s39_sam31_multiplex_amodal_m3_dancetrack_20261214`, `version: 1`, `Round 1 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
 - **核心设计（零重训 `SAM 3.1`、零改动历史三环境、零泄密、零 `val25` 调参）**：

@@ -1,0 +1,110 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s39_sam31_multiplex_amodal_m3_dancetrack_20261214",
+  "version": 1,
+  "status": "STOPPED_AT_STAGE_A1_DIAGNOSTIC",
+  "stage": "E_report_and_dual_audit",
+  "created_at": "2026-12-14T20:54:42.055052+08:00",
+  "protocol": {
+    "path": "manifests/protocols/s39_sam31_multiplex_amodal_m3_dancetrack_20261214.yaml",
+    "sha256": "e26fe5b6057b8e3d743bd128652347956b7e0ce849993d4923e44024912b83a1",
+    "deviations": []
+  },
+  "code": {
+    "commit": "f09771c9b8dcdce1ae1d7c7edbfcc1829bde4252",
+    "dirty": true,
+    "scripts": [
+      "scripts/s39_amodal.py",
+      "scripts/s39_common.py",
+      "scripts/s39_preflight.py",
+      "scripts/s39_report.py",
+      "scripts/s39_sam31_engine.py",
+      "scripts/s39_score.py",
+      "scripts/s39_st_idc.py",
+      "scripts/s39_stage_a1.py",
+      "scripts/s39_stage_b.py",
+      "scripts/s39_stage_c.py",
+      "scripts/s39_stage_d.py",
+      "scripts/s39_unit_test.py",
+      "scripts/s39_worker.py"
+    ]
+  },
+  "attempts": [
+    {
+      "run_id": "a0_unit_g1_r1",
+      "attempt_id": "a0_unit_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T20:39:53.618484+08:00",
+      "ended_at": "2026-12-14T20:40:21.575652+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 27.957146883010864,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39_unit_test.py', '--physical-gpu', '1', '--out-json', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a0_unit_tests.json', '--tmp-npz', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a0_smoke_dt0004_30f.npz']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a0_unit_g1_r2",
+      "attempt_id": "a0_unit_g1_r2",
+      "status": "FAILED",
+      "started_at": "2026-12-14T20:41:22.324536+08:00",
+      "ended_at": "2026-12-14T20:41:53.794873+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 31.470322847366333,
+      "exit_code": -6,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39_unit_test.py', '--physical-gpu', '1', '--out-json', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a0_unit_tests.json', '--tmp-npz', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a0_smoke_dt0004_30f.npz']' died with <Signals.SIGABRT: 6>."
+    },
+    {
+      "run_id": "a0_unit_g1_r3",
+      "attempt_id": "a0_unit_g1_r3",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T20:42:50.069415+08:00",
+      "ended_at": "2026-12-14T20:43:25.179977+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 35.11055541038513,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_smoke_dt0004_g1_r1",
+      "attempt_id": "a1_smoke_dt0004_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T20:43:34.088887+08:00",
+      "ended_at": "2026-12-14T20:44:09.206370+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 35.117454290390015,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39_worker.py', '--physical-gpu', '1', '--img-root', '/media/imc/data/mot-data/datasets/dancetrack/val', '--det-root', '/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/val', '--arm', 'M31_A0_NATIVE_SAM31', '--seqs', 'dancetrack0004', '--out-dir', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a1', '--cache-dir', '/media/imc/data/mot-data/runs/s39_sam31_multiplex_amodal_m3_dancetrack_20261214/stage_a1/cache', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_smoke_dt0004_g1_r2",
+      "attempt_id": "a1_smoke_dt0004_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T20:44:33.474731+08:00",
+      "ended_at": "2026-12-14T20:49:41.000498+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 307.5257611274719,
+      "exit_code": 0,
+      "failure_reason": null
+    }
+  ],
+  "resources": [
+    {
+      "run_id": "s39_sam31_multiplex_amodal_m3_dancetrack_20261214",
+      "physical_gpu_ids": [
+        1
+      ],
+      "wall_seconds": 423.98,
+      "gpu_device_hours": 0.121,
+      "extra_disk_gib": 7.408
+    }
+  ]
+}

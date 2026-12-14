@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-14T20:43:25.180380+08:00",
+  "protocol_id": "s39_sam31_multiplex_amodal_m3_dancetrack_20261214",
+  "protocol_sha256": "e26fe5b6057b8e3d743bd128652347956b7e0ce849993d4923e44024912b83a1",
+  "code_commit": "f09771c9b8dcdce1ae1d7c7edbfcc1829bde4252",
+  "envs": {
+    "mot_det": {
+      "package_count": 310,
+      "matches_s34_baseline": true
+    },
+    "sam2": {
+      "package_count": 38,
+      "matches_s36_baseline": true
+    },
+    "dfine": {
+      "package_count": 59,
+      "matches_s37_baseline": true
+    },
+    "sam31": {
+      "package_count": 70,
+      "isolated": true
+    }
+  },
+  "assets": {
+    "sam31_checkpoint_path": "/media/imc/data/mot-data/weights/sam31/sam3.1_multiplex.pt",
+    "sam31_checkpoint_resolved": "/media/imc/data/mot-data/facebook__sam3.1_main/sam3.1_multiplex.pt",
+    "sam31_checkpoint_bytes": 3502755717,
+    "sam31_checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "sam31_license_disclosure": "Meta_SAM_License_User_Approved_Gated_Weights",
+    "third_party_sam3_dir": "/media/imc/data/mot-data/third_party/sam3",
+    "third_party_sam3_commit": "e5c4f025d249bee7882e25251e6c331f3830d101",
+    "sam2_m3_train40_s73_ckpt": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train40.pt",
+    "sam2_m3_train40_s73_sha256": "804b3dd847cb893170ebfdcd266e30b962fb093e6249e999c332425e10ad3776",
+    "dancetrack_yolox_caches_gt_read_false": 100
+  },
+  "sam31_api_and_unit_tests": {
+    "at": "2026-12-14T20:43:21.764490+08:00",
+    "physical_gpu": 1,
+    "sam3_builder_signature": "(checkpoint_path: Optional[str] = None, bpe_path: Optional[str] = None, max_num_objects: int = 16, multiplex_count: int = 16, use_fa3: bool = True, use_rope_real: bool = True, compile: bool = False, warm_up: bool = False, session_expiration_sec: int = 1200, default_output_prob_thresh: float = 0.5, async_loading_frames: bool = True)",
+    "sam3_predictor_class": "Sam3MultiplexVideoPredictor",
+    "sam3_model_class": "Sam3MultiplexTrackingWithInteractivity",
+    "sam3_model_kwargs": {
+      "max_num_objects": 128,
+      "hotstart_delay": 15,
+      "recondition_every_nth_frame": 16,
+      "masklet_confirmation_enable": true,
+      "use_fa3": false,
+      "use_rope_real": true
+    },
+    "smoke_seq": "dancetrack0004",
+    "smoke_frames": 30,
+    "smoke_rows": 109,
+    "smoke_elapsed_seconds": 7.19644700596109,
+    "smoke_fps": 4.168723812618902,
+    "smoke_peak_vram_gib": 20.31466245651245,
+    "m3_feature_shape": [
+      109,
+      22
+    ],
+    "m3_features_all_finite": true,
+    "sam31_obj_ptr_exposed": true,
+    "sam31_obj_ptr_zero_padded": false,
+    "telemetry": {
+      "obj_ptr_found_count": 109,
+      "obj_ptr_zero_padded_count": 0,
+      "obj_ptr_dim": 256,
+      "num_obj_dropped_total": 0,
+      "max_obj_tracked_frame": 4,
+      "non_finite_events": 0
+    },
+    "st_idc_2cycle": {
+      "synthetic_2cycle_passed": true,
+      "rows": 2,
+      "links_committed": 1,
+      "candidates_scored": 2,
+      "max_lookahead_verified": 59,
+      "sample_links": [
+        {
+          "t_commit": 70,
+          "tail_tid": 1,
+          "tail_end": 11,
+          "head_tid": 2,
+          "head_start": 10,
+          "prob": 0.956
+        }
+      ]
+    },
+    "passed": true
+  },
+  "hardware_boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe"
+}

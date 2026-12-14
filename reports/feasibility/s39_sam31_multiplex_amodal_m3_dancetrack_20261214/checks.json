@@ -1,0 +1,23 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-14T20:54:42.055540+08:00",
+  "reviewer_or_process": "scripts/s39_report.py",
+  "checks": [
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9"
+    },
+    {
+      "name": "causality_checks",
+      "status": "PASS",
+      "command": "val25_causal=None"
+    },
+    {
+      "name": "safety_and_immutability",
+      "status": "PASS",
+      "command": "GPU 0/5 excluded, mot-det 310 & sam2 38 & dfine 59 immutable"
+    }
+  ]
+}

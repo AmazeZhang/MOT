@@ -1,0 +1,106 @@
+{
+  "schema_version": "mot-report-v1",
+  "stage_a0_lock": {
+    "status": "PASS",
+    "begin": "2026-12-14T20:42:41.740955+08:00",
+    "at": "2026-12-14T20:43:25.180666+08:00",
+    "sam31_checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "third_party_sam3_commit": "e5c4f025d249bee7882e25251e6c331f3830d101",
+    "sam31_obj_ptr_exposed": true,
+    "sam31_obj_ptr_zero_padded": false,
+    "passed": true
+  },
+  "stage_a1_smoke": {
+    "at": "2026-12-14T20:49:45.723308+08:00",
+    "status": "GATE_FAIL",
+    "passed": false,
+    "sequence": "dancetrack0004",
+    "frames": 1203,
+    "elapsed_seconds": 279.5413491881918,
+    "fps": 4.303477834293919,
+    "peak_vram_gib": 21.622241973876953,
+    "projected_6gpu_train40_val25_hours": 0.7240483269358263,
+    "gate_thresholds": {
+      "requirements": [
+        "peak_vram_gib <= 22.0",
+        "projected_6gpu_train40_val25_hours <= 4.0",
+        "dancetrack0004_M31_A0_HOTA >= 62.0"
+      ],
+      "on_fail": "STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT"
+    },
+    "metrics": {
+      "HOTA": 59.504324197769165,
+      "DetA": 75.66733956336975,
+      "AssA": 46.95986211299896,
+      "IDF1": 63.07203389830508,
+      "MOTA": 82.3375490623637,
+      "IDSW": 22,
+      "FP": 528,
+      "FN": 260,
+      "Frag": 117
+    },
+    "feature_telemetry": {
+      "rows": 4854,
+      "feature_dim": 22,
+      "all_finite": true,
+      "yolox_matched_fraction": 0.9256283477544294,
+      "nu_mean": 0.9857990145683289,
+      "nu_p10": 0.9899928748607636,
+      "ell_mean": 8.587949752807617,
+      "miou_mean": 0.027797631919384003,
+      "obj_ptr_found_count": 4854,
+      "obj_ptr_zero_padded_count": 0,
+      "obj_ptr_dim": 256,
+      "num_obj_dropped_total": 0,
+      "max_obj_tracked_frame": 7,
+      "non_finite_events": 0
+    },
+    "note_on_obj_ptr": "256d SAM 3.1 obj_ptr extracted"
+  },
+  "stage_a1_cpu_cache_diagnostic": {
+    "M31_A0_NATIVE_SAM31": {
+      "HOTA": 59.504324197769165,
+      "DetA": 75.66733956336975,
+      "AssA": 46.95986211299896,
+      "IDF1": 63.07203389830508,
+      "MOTA": 82.3375490623637,
+      "IDSW": 22,
+      "FP": 528,
+      "FN": 260,
+      "Frag": 117
+    },
+    "M31_A1_RULE_CTRL": {
+      "HOTA": 59.75383520126343,
+      "DetA": 76.1001706123352,
+      "AssA": 47.06682860851288,
+      "IDF1": 63.22033898305085,
+      "MOTA": 82.86088094199738,
+      "IDSW": 30,
+      "FP": 512,
+      "FN": 244,
+      "Frag": 111
+    },
+    "M31_A2_M3_ZERO_SHOT_SAM2": {
+      "HOTA": 61.27941012382507,
+      "DetA": 79.40421104431152,
+      "AssA": 47.36936092376709,
+      "IDF1": 64.51271186440678,
+      "MOTA": 87.04753597906672,
+      "IDSW": 22,
+      "FP": 420,
+      "FN": 152,
+      "Frag": 65
+    }
+  },
+  "stage_b_status": {
+    "status": "SKIPPED",
+    "passed": false
+  },
+  "stage_c_gpu1_dt0004": null,
+  "stage_c_gates": null,
+  "stage_d_test35": {
+    "status": "SKIPPED",
+    "passed": false,
+    "auto_upload_executed": false
+  }
+}
