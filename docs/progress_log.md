@@ -2520,3 +2520,11 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 核对 18 项归档（16 项直接匹配、2 项 CSV 在内存恢复 CRLF）、7 份脚本、9 份协议依赖、任务与协议、8 项 MK3 哈希记录、40 段帧数、2+64 行成绩和 14 个未跑占位。CPU 求解器通过 7 个夹具、300 组矩阵和另 300 个随机图的枚举及冲突选择对拍。
 - train32 的 WITNESS 对 BASE 提升 1.210666 HOTA、2.300173 AssA，12 胜、14 平、6 负，IDSW 增加 36，机会门只过 1/3。维持 `STOP_SUPPORT`。未独立复跑 TrackEval，未评测 SHARED 或 dev8，未启动 GPU。
 - 下一步仅在下次同步时从 Stage A 原计分文件、候选图和既有预测核对落盘 CSV 并补选环明细。缺件标缺，不重跑。
+
+## 2026-12-15 · S43 Stage A 只读补档完成并停机（维持 `STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）
+
+- 从 `origin/main`（`HEAD = e402d7a`）按 [s43_round1_review_20261215.md](research/s43_round1_review_20261215.md) 第 4 节新建只读脚本 [s43_stage_a_addendum.py](../scripts/s43_stage_a_addendum.py)，在纯 CPU（`CUDA_VISIBLE_DEVICES=""`、`gpu_probed = false`、`0.0 GPUh`）下直接读取来源尝试 `attempt_003_stage_a_pass_eng_stop_support` 的既有 `stage_a/` 与 `attempts/` 产物，未重跑预测/TrackEval、未读取 `dev8` GT、未修改原报告 `s43_shared_view_cycles_v1_20261215` 或启动 B/C/D。
+- 计分与修复留证：`train32_{base,witness}_scores.json` 读回全量 `2 + 64` 行（`594` 项指标）与落盘 `aggregate_metrics.csv`/`per_sequence_metrics.csv` 逐值核对 **`max_abs_float_diff = 0.0`**（`0` 偏差、`14/14` `dev8` 占位行均空）；`attempt_001_failed_stage_a/task-2979.log` 与 `attempt_002_failed_stage_a/task-2986.log` 原件日志全文与 SHA-256 已归档至 `repair_records.json`（`compatibility_repairs_used = 2`）。
+- 盲态图与逐切点选环分解：从 `candidate_graphs.pt` 导出 `40` 段（`32 train32 + 8 dev8`）逐视频统计并与 `train32/dev8_graph_stats.json` 总和精确相等；逐行比对 `32` 组 `train32_predictions/{BASE,WITNESS}` 确认仅 ID 列变更、每块映射唯一双射、Block 0 恒等、持久共享 ID 按左出右入输出 ID 闭合分解无孤立弧，且 `100%` 匹配锁定候选图环并经 `propagate_ids_from_cut_cycles` 正向回放零行差还原，精确得到 **`44` 个切口共 `46` 环（`2: 43, 3: 3, 4: 0`）、`95` 移动顶点次**（`14` 个平局段全部为 `0` 选环 / `0` 改行）。
+- 补档报告与事后时间戳哈希已归档至 [reports/feasibility/s43_stage_a_evidence_addendum_v1/](../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)（`generated_post_hoc: true`，`missing_or_unavailable: []`，`artifacts.json` `8/8` SHA-256 精确通过），同步更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未执行 `git commit/push`。
+- 下一步：维持 `STOP_SUPPORT` 结论，等待研究端复核本补档并由用户指示是否提交推送。

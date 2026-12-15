@@ -1,0 +1,656 @@
+{
+  "source_attempt_id": "attempt_003_stage_a_pass_eng_stop_support",
+  "generated_post_hoc": true,
+  "hashed_at_utc": "2026-12-15T14:40:19+00:00",
+  "hashed_at_local": "2026-12-15T22:40:19+08:00",
+  "raw_stage_a_artifacts": {
+    "candidate_graphs_pt": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/candidate_graphs.pt",
+      "exists": true,
+      "size_bytes": 8485956,
+      "mtime_utc": "2026-12-15T14:15:02+00:00",
+      "sha256": "e36c98b81a1a2f1be26b1fc542565b3509a0d5b08f5c6dfc1b1eb2db52fd5cd6"
+    },
+    "train32_base_scores_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_base_scores.json",
+      "exists": true,
+      "size_bytes": 10999,
+      "mtime_utc": "2026-12-15T14:15:49+00:00",
+      "sha256": "2019219f0ef3b885f49602b259eba2209a2d1055a89283ceba99be984edc89dc"
+    },
+    "train32_witness_scores_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_witness_scores.json",
+      "exists": true,
+      "size_bytes": 11003,
+      "mtime_utc": "2026-12-15T14:16:25+00:00",
+      "sha256": "82b496a242d0765807cb2d87201d6c70087a9e81339054a2af9b8fd57266c964"
+    },
+    "train32_graph_stats_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_graph_stats.json",
+      "exists": true,
+      "size_bytes": 318,
+      "mtime_utc": "2026-12-15T14:14:58+00:00",
+      "sha256": "854f6066949be33dd1bf0699b544773d4d5ef98083d93c8317c8b8cd2573c333"
+    },
+    "dev8_graph_stats_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/dev8_graph_stats.json",
+      "exists": true,
+      "size_bytes": 311,
+      "mtime_utc": "2026-12-15T14:14:58+00:00",
+      "sha256": "f3ecf498809446ba1de90d4365e5108756e43ecdf78d15b5ffde3dac5b52bedd"
+    },
+    "stage_a_lock_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/stage_a_lock.json",
+      "exists": true,
+      "size_bytes": 10509,
+      "mtime_utc": "2026-12-15T14:15:03+00:00",
+      "sha256": "a8320501fd2ffed94a1b9b27a3baf0f82ac1ebff838b879047e2a58392014132"
+    },
+    "stage_a_summary_json": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/stage_a_summary.json",
+      "exists": true,
+      "size_bytes": 25392,
+      "mtime_utc": "2026-12-15T14:16:25+00:00",
+      "sha256": "57f85f2b8dd688db9b4ec2904d6c0f429457a795bc2857c70612b0f669e5252e"
+    },
+    "train32_mk3_pt": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_mk3.pt",
+      "exists": true,
+      "size_bytes": 47481456,
+      "mtime_utc": "2026-12-15T14:15:02+00:00",
+      "sha256": "cd21b84b61305f3cd4162354b0c8acb51481f3b3ddc111572d05555367260989"
+    },
+    "train32_gt_npz": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz",
+      "exists": true,
+      "size_bytes": 1880135,
+      "mtime_utc": "2026-12-15T14:15:09+00:00",
+      "sha256": "d0b92a12117164370ca2f180124acbb6a225181613bf09a9bbc7a5285a8b8433"
+    }
+  },
+  "failed_attempt_logs": {
+    "attempt_001_task_2979_log": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_001_failed_stage_a/task-2979.log",
+      "exists": true,
+      "size_bytes": 1230,
+      "mtime_utc": "2026-12-15T14:13:46+00:00",
+      "sha256": "5970e0db09b8bf74de1f916eddb99d0cd74c0550365d18485fb717b7f97d583e"
+    },
+    "attempt_002_task_2986_log": {
+      "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_002_failed_stage_a/task-2986.log",
+      "exists": true,
+      "size_bytes": 975,
+      "mtime_utc": "2026-12-15T14:14:32+00:00",
+      "sha256": "8e272df5221c127865e74a8416ba0a4d36e80587c931cf577dd9df8c2c5a1ce8"
+    }
+  },
+  "original_report_csvs": {
+    "aggregate_metrics_csv": {
+      "path": "/home/imc/yzy/MOT/reports/feasibility/s43_shared_view_cycles_v1_20261215/aggregate_metrics.csv",
+      "exists": true,
+      "size_bytes": 1936,
+      "mtime_utc": "2026-12-15T14:17:20+00:00",
+      "sha256": "bebb4f0183eab139f6d7c2f8b935c8cc42deae1617738d841fbdc06f99e81706"
+    },
+    "per_sequence_metrics_csv": {
+      "path": "/home/imc/yzy/MOT/reports/feasibility/s43_shared_view_cycles_v1_20261215/per_sequence_metrics.csv",
+      "exists": true,
+      "size_bytes": 15719,
+      "mtime_utc": "2026-12-15T14:17:20+00:00",
+      "sha256": "1c253ac0df7a820264dd0073b4cb3764d5cd32caa069b11b4003cb583b81d41c"
+    },
+    "artifacts_json": {
+      "path": "/home/imc/yzy/MOT/reports/feasibility/s43_shared_view_cycles_v1_20261215/artifacts.json",
+      "exists": true,
+      "size_bytes": 2899,
+      "mtime_utc": "2026-12-15T14:20:10+00:00",
+      "sha256": "717a58453bcf6a44cd91933054449c3e797de9716b3641998ab5bc78c9c240a5"
+    }
+  },
+  "train32_prediction_files": [
+    {
+      "seq": "dancetrack0001",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0001.txt",
+        "exists": true,
+        "size_bytes": 244584,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "29df02a525bb22b122d7cca6fd88ff17ca3e9b35b48f7f183c353ec4a921f96b"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0001.txt",
+        "exists": true,
+        "size_bytes": 244584,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "29df02a525bb22b122d7cca6fd88ff17ca3e9b35b48f7f183c353ec4a921f96b"
+      }
+    },
+    {
+      "seq": "dancetrack0002",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0002.txt",
+        "exists": true,
+        "size_bytes": 465709,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "17df79375b95ddd2e285ab3baf6d44da63e07f55cfe3776f0bbe2f553e7afa13"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0002.txt",
+        "exists": true,
+        "size_bytes": 465709,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "660573cc4050f715cd532d8f8e8992288cfbc6b175b9bca2744be5d6d67d31d5"
+      }
+    },
+    {
+      "seq": "dancetrack0006",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0006.txt",
+        "exists": true,
+        "size_bytes": 518315,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "a027847c81a37635fdb4291325e5138c38de306b838145dcda3d5334681a61a8"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0006.txt",
+        "exists": true,
+        "size_bytes": 518314,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "25706a06199ef82c1c8ac660613f0fcced122798ae0bb26979d08a385792114c"
+      }
+    },
+    {
+      "seq": "dancetrack0008",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0008.txt",
+        "exists": true,
+        "size_bytes": 338899,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "018bc4faf40024946b899bcc06686fb8a3ad4e919ad4b6384010828859532af4"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0008.txt",
+        "exists": true,
+        "size_bytes": 338899,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "95eecb16870fb2e37e74f5472dfca4dca25730acf45880c56cfe6f797fa4db54"
+      }
+    },
+    {
+      "seq": "dancetrack0015",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0015.txt",
+        "exists": true,
+        "size_bytes": 537517,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "71dfe667186108b2fe51d62dca92101dfe3a65678bf1bb693ca217b5c901db5b"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0015.txt",
+        "exists": true,
+        "size_bytes": 537517,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "71dfe667186108b2fe51d62dca92101dfe3a65678bf1bb693ca217b5c901db5b"
+      }
+    },
+    {
+      "seq": "dancetrack0016",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0016.txt",
+        "exists": true,
+        "size_bytes": 645843,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "db7d1a82ea40b97f9b7f474c39c81cdf59c6cbe22139b5eb9ba49437d68f9f24"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0016.txt",
+        "exists": true,
+        "size_bytes": 645843,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "db7d1a82ea40b97f9b7f474c39c81cdf59c6cbe22139b5eb9ba49437d68f9f24"
+      }
+    },
+    {
+      "seq": "dancetrack0023",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0023.txt",
+        "exists": true,
+        "size_bytes": 647386,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "7f80b11ad29f230b1da2e26151855fb61cb48dabe283cc616c7073777e491b18"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0023.txt",
+        "exists": true,
+        "size_bytes": 647633,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "41121a3707b9e168ddd29501a188e25ac04e35c9f45a4504dfcd3df13f2bf079"
+      }
+    },
+    {
+      "seq": "dancetrack0027",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0027.txt",
+        "exists": true,
+        "size_bytes": 165229,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "3a0f14a3cf4712a98abaedb8423cab9b2695848fb972b383bbda30ac7cd8d795"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0027.txt",
+        "exists": true,
+        "size_bytes": 165229,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "3a0f14a3cf4712a98abaedb8423cab9b2695848fb972b383bbda30ac7cd8d795"
+      }
+    },
+    {
+      "seq": "dancetrack0029",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0029.txt",
+        "exists": true,
+        "size_bytes": 395464,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "e4be196d9612146b9718760712ef4e3ab91a89c00011635c91e4a2ff609dda3d"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0029.txt",
+        "exists": true,
+        "size_bytes": 395464,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "e4be196d9612146b9718760712ef4e3ab91a89c00011635c91e4a2ff609dda3d"
+      }
+    },
+    {
+      "seq": "dancetrack0032",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0032.txt",
+        "exists": true,
+        "size_bytes": 164296,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "4d3e69c75e3c9d8ebb23fce63aa270760e36d4945f6e655f68ce81c5b73bd4c8"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0032.txt",
+        "exists": true,
+        "size_bytes": 164297,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "b854bdcfb0fe6aab35ed93c1c3ede26cd027b9ca6b1d17b34a799a8f315f0052"
+      }
+    },
+    {
+      "seq": "dancetrack0039",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0039.txt",
+        "exists": true,
+        "size_bytes": 309111,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "eea80fd1cd7eb316825bd31446d208b5d589fb63c4fb844aeb943a76e0b0cfe4"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0039.txt",
+        "exists": true,
+        "size_bytes": 309111,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "eea80fd1cd7eb316825bd31446d208b5d589fb63c4fb844aeb943a76e0b0cfe4"
+      }
+    },
+    {
+      "seq": "dancetrack0045",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0045.txt",
+        "exists": true,
+        "size_bytes": 767061,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "a3bb2ef4438d8ac392efdfb162279a64cf04a87a1b699b373a327576d97936c4"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0045.txt",
+        "exists": true,
+        "size_bytes": 768068,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "c97089c6e09d5e0c52b8ac32f696a2f3aeb7db3f980a91bab1a9749a10f173b6"
+      }
+    },
+    {
+      "seq": "dancetrack0049",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0049.txt",
+        "exists": true,
+        "size_bytes": 473026,
+        "mtime_utc": "2026-12-15T14:15:11+00:00",
+        "sha256": "07434123927c4aa0b8b84a9a449176f6fc850d083c5e46c4b605c6cce2ba20c7"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0049.txt",
+        "exists": true,
+        "size_bytes": 473026,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "b664d851e5be9723a9febebc348a3f96d4207c8048bdb61fb10fe6db1f5c6955"
+      }
+    },
+    {
+      "seq": "dancetrack0051",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0051.txt",
+        "exists": true,
+        "size_bytes": 523559,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "056d3b993bcfc637d14525e3f3758debba3963ed959cd06a200136ed87cd93cf"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0051.txt",
+        "exists": true,
+        "size_bytes": 523559,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "af12532fe6c38254898ad9a6bcb9fb97d412b3b4f9bc2e5f5c0a954f425901bc"
+      }
+    },
+    {
+      "seq": "dancetrack0052",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0052.txt",
+        "exists": true,
+        "size_bytes": 219298,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "6fdce63e3948bba943f08c2ed67c6f112745b394e0271fb78c8ecff8738f6c43"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0052.txt",
+        "exists": true,
+        "size_bytes": 219298,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "6fdce63e3948bba943f08c2ed67c6f112745b394e0271fb78c8ecff8738f6c43"
+      }
+    },
+    {
+      "seq": "dancetrack0055",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0055.txt",
+        "exists": true,
+        "size_bytes": 294591,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "25c5fd4682e1557a0909e75fab171ebe5c2de1dac11979cc63673e198193eb4f"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0055.txt",
+        "exists": true,
+        "size_bytes": 294591,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "bd02da317f1d1622ea18a4a49d0ff8b30eb2cab3a8cbbff881c95f858e9c5143"
+      }
+    },
+    {
+      "seq": "dancetrack0057",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0057.txt",
+        "exists": true,
+        "size_bytes": 150834,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "7f8ae5ad2d49236d6f1a500591196a010c31300a0338f77399a5db59644b3f54"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0057.txt",
+        "exists": true,
+        "size_bytes": 150834,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "7f8ae5ad2d49236d6f1a500591196a010c31300a0338f77399a5db59644b3f54"
+      }
+    },
+    {
+      "seq": "dancetrack0061",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0061.txt",
+        "exists": true,
+        "size_bytes": 302133,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "7556e700473b89003c07d8f2747d4de2dba048bca50eb1f75e6ac4a8c06041b7"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0061.txt",
+        "exists": true,
+        "size_bytes": 302133,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "7556e700473b89003c07d8f2747d4de2dba048bca50eb1f75e6ac4a8c06041b7"
+      }
+    },
+    {
+      "seq": "dancetrack0062",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0062.txt",
+        "exists": true,
+        "size_bytes": 312489,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "23a07ea8b378e73b9a9a67bf3e39258d507be9e327d868e2a3037d13c410228f"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0062.txt",
+        "exists": true,
+        "size_bytes": 312489,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "b55de2921a2029ccefbfd1288ad2084cb7bcd786a5e617396928b70acf70e617"
+      }
+    },
+    {
+      "seq": "dancetrack0066",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0066.txt",
+        "exists": true,
+        "size_bytes": 300984,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "de15aefefa239b1f7a1700cc48f36a6d4e64ac64fa66a8e176c4fe0e8ba74aeb"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0066.txt",
+        "exists": true,
+        "size_bytes": 300984,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "de15aefefa239b1f7a1700cc48f36a6d4e64ac64fa66a8e176c4fe0e8ba74aeb"
+      }
+    },
+    {
+      "seq": "dancetrack0068",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0068.txt",
+        "exists": true,
+        "size_bytes": 299024,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "86996c04538f5759abcc99ddf26324b978229da25b44de63493757883acc9706"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0068.txt",
+        "exists": true,
+        "size_bytes": 299024,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "d5a25ba8808e71fd979afd591831a668e7ca878bd8b418f5ba4a099d91647246"
+      }
+    },
+    {
+      "seq": "dancetrack0069",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0069.txt",
+        "exists": true,
+        "size_bytes": 412884,
+        "mtime_utc": "2026-12-15T14:15:12+00:00",
+        "sha256": "ffad515e28c500767781b9ec56b356265b108aab9a114bf22a5d60aca3d1badd"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0069.txt",
+        "exists": true,
+        "size_bytes": 412884,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "ffad515e28c500767781b9ec56b356265b108aab9a114bf22a5d60aca3d1badd"
+      }
+    },
+    {
+      "seq": "dancetrack0072",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0072.txt",
+        "exists": true,
+        "size_bytes": 288743,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "b5113cd982df9be65dc8238caba6336c136f0c65298649c51f68858f9077a7b2"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0072.txt",
+        "exists": true,
+        "size_bytes": 288741,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "6bdf151c5c917c76db739472ba0eb03ef5e569f996c91bde6b2be1149fa68e16"
+      }
+    },
+    {
+      "seq": "dancetrack0074",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0074.txt",
+        "exists": true,
+        "size_bytes": 262188,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "f18ed5b669024440520175ba5323467c8048fa07304f9a40d6a8b75c68b50ced"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0074.txt",
+        "exists": true,
+        "size_bytes": 262188,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "f18ed5b669024440520175ba5323467c8048fa07304f9a40d6a8b75c68b50ced"
+      }
+    },
+    {
+      "seq": "dancetrack0075",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0075.txt",
+        "exists": true,
+        "size_bytes": 250911,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "c9284b33df912f467443ae57f15f652c1d75be05851f105fcf1b2256a90b2f71"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0075.txt",
+        "exists": true,
+        "size_bytes": 250911,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "9714a4bea9571023e01c42aab5c9672268c0e1cb49a062e21fa62dbd64a93189"
+      }
+    },
+    {
+      "seq": "dancetrack0080",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0080.txt",
+        "exists": true,
+        "size_bytes": 594493,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "8d30cc166a74d9fa4a5381f9ca176d75eb60ddd36299cde527e1dc29e0c25a91"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0080.txt",
+        "exists": true,
+        "size_bytes": 594493,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "8d30cc166a74d9fa4a5381f9ca176d75eb60ddd36299cde527e1dc29e0c25a91"
+      }
+    },
+    {
+      "seq": "dancetrack0082",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0082.txt",
+        "exists": true,
+        "size_bytes": 624424,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "17ee9dd5a9fdbf13e98971de6b97194bbbee3ef0dbfd043338e5126a8f748105"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0082.txt",
+        "exists": true,
+        "size_bytes": 624424,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "9dcc288ba8dccdb912ff4760ee168e6c30057fed0c03fa4a0b4d31d7c22b2aa9"
+      }
+    },
+    {
+      "seq": "dancetrack0083",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0083.txt",
+        "exists": true,
+        "size_bytes": 757705,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "80b32fe5c72caecc2171c3ee70e104a953d1b2831c3dbe99ae569e61ae10dcd5"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0083.txt",
+        "exists": true,
+        "size_bytes": 757705,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "90f26ff64e57c197d0ba706ccec486fb70fc1b7840347d8b0d37f0b64f24a617"
+      }
+    },
+    {
+      "seq": "dancetrack0087",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0087.txt",
+        "exists": true,
+        "size_bytes": 525310,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "89036e867f31c52552e4c984d48900591b7736ecf5b177f5194b4ebea4461b28"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0087.txt",
+        "exists": true,
+        "size_bytes": 525305,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "ab2351aa4d547fac20f1ba417fd06d283b52c6b54f60266f4c33f81e39181eb5"
+      }
+    },
+    {
+      "seq": "dancetrack0096",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0096.txt",
+        "exists": true,
+        "size_bytes": 778914,
+        "mtime_utc": "2026-12-15T14:15:13+00:00",
+        "sha256": "a7f412b7e3e26316a180ef7326776fd2555f87dcefc4ce5ac4ead755b6dce81d"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0096.txt",
+        "exists": true,
+        "size_bytes": 778914,
+        "mtime_utc": "2026-12-15T14:15:14+00:00",
+        "sha256": "a7f412b7e3e26316a180ef7326776fd2555f87dcefc4ce5ac4ead755b6dce81d"
+      }
+    },
+    {
+      "seq": "dancetrack0098",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0098.txt",
+        "exists": true,
+        "size_bytes": 410640,
+        "mtime_utc": "2026-12-15T14:15:14+00:00",
+        "sha256": "1a94b0c8e1b99eb54cc16d81d72762c9ac029eca58a2eda84bfe3e1ef2365351"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0098.txt",
+        "exists": true,
+        "size_bytes": 410541,
+        "mtime_utc": "2026-12-15T14:15:14+00:00",
+        "sha256": "8f9e56f3f5c4f5bbdcbaa68fc929daf00a1710547cb70b9f1e35467a0f7c87c2"
+      }
+    },
+    {
+      "seq": "dancetrack0099",
+      "BASE": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/BASE/dancetrack0099.txt",
+        "exists": true,
+        "size_bytes": 299641,
+        "mtime_utc": "2026-12-15T14:15:14+00:00",
+        "sha256": "cbb76bc7ace3e38d98e7b98ea9f4d89b42d5c9a7f00edcc3a24946cccc5549c9"
+      },
+      "WITNESS": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions/WITNESS/dancetrack0099.txt",
+        "exists": true,
+        "size_bytes": 299641,
+        "mtime_utc": "2026-12-15T14:15:14+00:00",
+        "sha256": "77b507241b1eaa3969d1be73508e9da89ee7585be9f05f7f1179a6072a557767"
+      }
+    }
+  ]
+}

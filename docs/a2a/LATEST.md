@@ -4,9 +4,9 @@
 
 [权威回传 5ff5a15](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md) · [研究裁决及补档清单](../research/s43_round1_review_20261215.md)。A 的 GT 辅助 WITNESS 在 train32 相对 MK3 提升 1.211 HOTA、2.300 AssA，12 胜、14 平、6 负，IDSW 增加 36。机会门只过 1/3。SHARED 未评测，B/C/D 均未运行。
 
-**当前服务器任务仅为 S43 A 阶段只读补档。** 按[复核报告第 4 节](../research/s43_round1_review_20261215.md)从原 Stage A 计分 JSON、锁定候选图和两组原预测核对 CSV 与逐切点选环记录。缺件即登记，不重算预测或评分，不开 GPU，不修改原包，不启动第二轮。
-
-请将核对结果、逐视频统计、选环明细、原件哈希和缺件说明单独保存到 `reports/feasibility/s43_stage_a_evidence_addendum_v1/`，注明来源尝试 `attempt_003_stage_a_pass_eng_stop_support`。更新交接入口、报告索引和进度日志后停止，等待研究端复核。
+**S43 A 阶段只读补档已完成并停机（维持 `STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）。** 按[复核报告第 4 节](../research/s43_round1_review_20261215.md)从来源尝试 `attempt_003_stage_a_pass_eng_stop_support` 只读核对并归档至 [`reports/feasibility/s43_stage_a_evidence_addendum_v1/`](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)（事后补算哈希时间戳明确标注 `generated_post_hoc: true`，原报告与原 `stage_a/` 预测/计分未改动，未重跑预测/评分/GT、未探卡、未开 GPU、未启动 B/C/D 或第二轮，未自动 `commit/push`）：
+- **计分 JSON 读回与失败修复记录（`PASS`）**：从 `train32_{base,witness}_scores.json` 读回 `2 + 64` 行（`594` 项指标）与落盘 `aggregate_metrics.csv`/`per_sequence_metrics.csv` 逐值比对 **`max_abs_float_diff = 0.0`**（`0` 浮点/整数偏差，`14/14` `dev8` 占位全空），`attempt_001/002` 原日志全文、SHA-256 与修复原因已留存 `repair_records.json`；
+- **盲态图与逐切点选环分解（`PASS`）**：从锁定 `candidate_graphs.pt` 导出全部 `40` 段（`32 train32 + 8 dev8`）构图与跳过分量计数（与 `train32/dev8_graph_stats.json` 汇总完全一致）；逐行对齐 `32` 组 `train32_predictions/{BASE,WITNESS}` 确认仅 ID 列变更、逐块映射唯一双射、Block 0 恒等、左出右入持久 ID 闭合分解且 100% 匹配候选环与正向回放，精确核对为 **`44` 个切口共 `46` 环（`2: 43, 3: 3, 4: 0`）、`95` 个移动顶点次**（`14` 个平局段均为 `0` 选环 / `0` 改行）；缺件 `missing_or_unavailable = []`、`artifacts.json` `8/8` 精确通过。等待研究端复核补档（是否提交推送由用户决定）。
 
 <!-- S43_STAGE_A_STOP_SUPPORT -->
 ### 2026-12-15 · S43 Round 1 Stage A 服务器停机记录（`STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）

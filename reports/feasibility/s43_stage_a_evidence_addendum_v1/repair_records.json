@@ -1,0 +1,72 @@
+{
+  "source_attempt_id": "attempt_003_stage_a_pass_eng_stop_support",
+  "generated_post_hoc": true,
+  "recorded_at_utc": "2026-12-15T14:40:18+00:00",
+  "compatibility_repairs_used": 2,
+  "failed_attempts": [
+    {
+      "attempt_id": "attempt_001_failed_stage_a",
+      "status": "FAILED",
+      "repair_reason_recorded": "Synthetic test bug in synth_big (s43_stage_a.py:115): left empty [16,30] between [1,15] and [31,45] so no adjacent >8-vertex cut existed.",
+      "log_file": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_001_failed_stage_a/task-2979.log",
+        "exists": true,
+        "size_bytes": 1230,
+        "mtime_utc": "2026-12-15T14:13:46+00:00",
+        "sha256": "5970e0db09b8bf74de1f916eddb99d0cd74c0550365d18485fb717b7f97d583e"
+      },
+      "log_text": "/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)\n  warnings.warn(\"xFormers is not available (SwiGLU)\")\n/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)\n  warnings.warn(\"xFormers is not available (Attention)\")\n/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)\n  warnings.warn(\"xFormers is not available (Block)\")\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s43_stage_a.py\", line 599, in <module>\n    res = run_stage_a()\n          ^^^^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s43_stage_a.py\", line 389, in run_stage_a\n    graph_tests = _run_graph_and_propagation_unit_tests(dev8_mk3[dev8[0]], dev8_graphs[dev8[0]])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s43_stage_a.py\", line 127, in _run_graph_and_propagation_unit_tests\n    assert g_big[\"stats\"][\"skipped_components_gt8\"] == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "attempt_id": "attempt_002_failed_stage_a",
+      "status": "FAILED",
+      "repair_reason_recorded": "NameError: DATA not imported in s43_stage_a.py:406 (replaced with TRACKEVAL_ROOT.parent).",
+      "log_file": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_002_failed_stage_a/task-2986.log",
+        "exists": true,
+        "size_bytes": 975,
+        "mtime_utc": "2026-12-15T14:14:32+00:00",
+        "sha256": "8e272df5221c127865e74a8416ba0a4d36e80587c931cf577dd9df8c2c5a1ce8"
+      },
+      "log_text": "/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)\n  warnings.warn(\"xFormers is not available (SwiGLU)\")\n/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)\n  warnings.warn(\"xFormers is not available (Attention)\")\n/media/imc/data/mot-data/weights/dinov2/dinov2_repo/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)\n  warnings.warn(\"xFormers is not available (Block)\")\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s43_stage_a.py\", line 599, in <module>\n    res = run_stage_a()\n          ^^^^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s43_stage_a.py\", line 406, in run_stage_a\n    \"trackeval_repo\": _git_repo_info(DATA / \"third_party/MOTIP\", st_a / \"motip_dirty.diff\"),\n                                     ^^^^\nNameError: name 'DATA' is not defined\n"
+    }
+  ],
+  "attempt_003_subprocess_logs": [
+    {
+      "subproc_id": "stage_a_export_train32_gt",
+      "returncode": 0,
+      "elapsed_seconds": 7.3096,
+      "log_file": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_export_train32_gt.log",
+        "exists": true,
+        "size_bytes": 0,
+        "mtime_utc": "2026-12-15T14:15:10+00:00",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "subproc_id": "stage_a_score_train32_base",
+      "returncode": 0,
+      "elapsed_seconds": 35.6103,
+      "log_file": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_base.log",
+        "exists": true,
+        "size_bytes": 165,
+        "mtime_utc": "2026-12-15T14:15:49+00:00",
+        "sha256": "839a126a1b193169c51840651d4be6067d962328306f4ba02582f4861a4ff387"
+      }
+    },
+    {
+      "subproc_id": "stage_a_score_train32_witness",
+      "returncode": 0,
+      "elapsed_seconds": 35.5146,
+      "log_file": {
+        "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_witness.log",
+        "exists": true,
+        "size_bytes": 168,
+        "mtime_utc": "2026-12-15T14:16:25+00:00",
+        "sha256": "d942eebc79c142e7811432d7fe7df777ef2347f2665f925d14684dfd59618373"
+      }
+    }
+  ]
+}

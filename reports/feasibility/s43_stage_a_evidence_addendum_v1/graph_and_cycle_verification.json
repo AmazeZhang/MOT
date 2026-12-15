@@ -1,0 +1,95 @@
+{
+  "source_attempt_id": "attempt_003_stage_a_pass_eng_stop_support",
+  "generated_post_hoc": true,
+  "verified_at_utc": "2026-12-15T14:40:19+00:00",
+  "aggregate_parity": {
+    "motion_train32": {
+      "sum_matches_stage_a_json": true,
+      "computed_totals": {
+        "total_cuts": 2271,
+        "cuts_with_candidates": 2025,
+        "eligible_components_le8": 3444,
+        "skipped_components_gt8": 250,
+        "skipped_vertices_gt8": 3252,
+        "k2": 11151,
+        "k3": 6464,
+        "k4": 6410,
+        "nodes": 13392,
+        "crops": 40176
+      },
+      "stage_a_json_totals": {
+        "total_blocks": 2303,
+        "total_cuts": 2271,
+        "cuts_with_candidates": 2025,
+        "eligible_components_le8": 3444,
+        "skipped_components_gt8": 250,
+        "skipped_vertices_gt8": 3252,
+        "cycles_by_k": {
+          "2": 11151,
+          "3": 6464,
+          "4": 6410
+        },
+        "unique_participating_nodes": 13392,
+        "unique_crop_rows": 40176
+      }
+    },
+    "motion_dev8": {
+      "sum_matches_stage_a_json": true,
+      "computed_totals": {
+        "total_cuts": 501,
+        "cuts_with_candidates": 347,
+        "eligible_components_le8": 629,
+        "skipped_components_gt8": 188,
+        "skipped_vertices_gt8": 2206,
+        "k2": 2961,
+        "k3": 2872,
+        "k4": 4138,
+        "nodes": 2974,
+        "crops": 8922
+      },
+      "stage_a_json_totals": {
+        "total_blocks": 509,
+        "total_cuts": 501,
+        "cuts_with_candidates": 347,
+        "eligible_components_le8": 629,
+        "skipped_components_gt8": 188,
+        "skipped_vertices_gt8": 2206,
+        "cycles_by_k": {
+          "2": 2961,
+          "3": 2872,
+          "4": 4138
+        },
+        "unique_participating_nodes": 2974,
+        "unique_crop_rows": 8922
+      }
+    }
+  },
+  "cycle_reconstruction_integrity": {
+    "row_alignment_ok": true,
+    "only_id_col_changed": true,
+    "graph_row_index_parity": true,
+    "block_mapping_unique": true,
+    "block0_identity_ok": true,
+    "no_orphan_or_unclosed_transitions": true,
+    "all_cycles_in_candidate_graph": true,
+    "forward_replay_exact_match": true,
+    "errors": [],
+    "total_chosen_cycles": 46,
+    "total_moved_vertex_occurrences": 95,
+    "cycles_by_k": {
+      "2": 43,
+      "3": 3,
+      "4": 0
+    },
+    "cuts_with_chosen_cycles_total": 44,
+    "summary_46_cycles_95_moved_exact": true,
+    "all_checks_passed": true
+  },
+  "candidate_graphs_pt": {
+    "path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/candidate_graphs.pt",
+    "exists": true,
+    "size_bytes": 8485956,
+    "mtime_utc": "2026-12-15T14:15:02+00:00",
+    "sha256": "e36c98b81a1a2f1be26b1fc542565b3509a0d5b08f5c6dfc1b1eb2db52fd5cd6"
+  }
+}
