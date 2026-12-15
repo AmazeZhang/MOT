@@ -1,0 +1,99 @@
+protocol_id: s40_m3_output_controls_v1_20261215
+version: 1
+date: "2026-12-15"
+status: DESIGN_ONLY_NOT_RUN
+task: docs/a2a/S40_M3_OUTPUT_CONTROLS_TASK.md
+round: 1
+maximum_rounds: 2
+objective: "Test if the frozen M3 output refiner beats the best simple correction with upstream track IDs fixed."
+prior_access: "S36, S36-rev2, S37, S38 and S39 results known, including dev8, val and reported test numbers. New controls unseen. Development screen only."
+source_commit_for_reference: 1f74332
+data:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  fit: {key: motion_train, sequences: 32, frames: 34231}
+  evaluate: {key: motion_dev, sequences: 8, frames: 7565}
+  frame_range: "1..seqLength inclusive, all frames, use manifest sequence order"
+  root: /media/imc/data/mot-data
+  cache: runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+  reference_checkpoint: runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt
+  anchor_csv: reports/feasibility/s36_rev2_st_idc_unlock_and_test35_20261213/dev8_internal_metrics.csv
+  overlap: "YOLOX-X fitted on train40 including dev8. SAM 2.1-L pretraining overlap unknown. No fresh holdout claim."
+  prohibit: [train40_head, val25, test35, SportsMOT, MOT17, SAM_forward, detector_forward, track_linking, upload]
+  gt: "fit only for matched examples on train32. dev8 GT only in evaluation and offline diagnostics after predictions locked."
+shared:
+  seeds: [73]
+  mode: fixed_S0_output_only
+  prediction_key: [sequence, frame, original_tid]
+  allowed_change: xyxy_only
+  fit_pairs: "s36_amodal.build_training_arrays, framewise Hungarian on 1-IoU, retain IoU >= 0.35"
+  train_pairs: 259811
+  nonclean_pairs: 16385
+  reference: "scripts/s36_engine.py emit_arm_from_cache and write_mot_txt; ordered original rows, same scores, same rounding"
+  bounds: "Use s36_amodal.decode_delta_batch_np final image clipping for SCALE and MIX. A0/A1/M3 exact S36 code."
+conditions:
+  A0: {source: A0_S0_PERSISTENT_SAM2, trainable: 0}
+  A1: {source: A1_S0_RULE_CTRL, trainable: 0}
+  SCALE: {fit_scalars: 2, rule: "componentwise median GT/modal width and height ratios on paired train32, clamp each to [1, 2], unchanged center"}
+  MIX: {fit_scalars: 1, rule: "train32 rows with has_det. X=(det-modal)/[W,H,W,H], Y=(GT-modal)/[W,H,W,H]. alpha=clip(sum(X*Y)/sum(X*X),0,1), zero denominator => 0. output modal+alpha*(det-modal), no detection => modal."}
+  LIN22: {inputs: "1..22", model: "Linear(22,4) zero weight and bias, same bounded decoder", trainable: 92}
+  NO_CONTEXT: {model: "S36 architecture, 22 inputs. Replace roll_wh with (0,0) and nbr_box with None before feature construction on fit and eval. Retain nu,ell,miou and decoder gates.", nominal: 12292}
+  M3: {source: A2_S0_M3_ONLINE, nominal: 12292, freeze: true, historical_seed: 73}
+fit:
+  trained_arms: [LIN22, NO_CONTEXT]
+  seed_reset_per_arm: 73
+  device: cpu
+  dtype: float32
+  initialization: "NO_CONTEXT exact S36 init including zero final head. Use the CPU RNG state immediately after seeded S36 MLP construction to generate the same 16 randperm(N) orders for both fitted arms."
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  epsilon: 1.0e-8
+  scheduler: "CosineAnnealingLR T_max=16 eta_min=0 per epoch"
+  batch: 512
+  epochs: 16
+  gradient_norm_clip: 2
+  exposure: "16*N examples, 16*ceil(N/512) optimizer updates per fitted arm, retain partial batch"
+  loss: "s36_amodal.py GIoU + 15*mean(weight*normalized SmoothL1); clean iff nu>=0.85 and miou<0.08, weights clean=1 else=2"
+  select: final_epoch_16_only
+  disclosure: "Frozen M3 is historical, verify RNG recipe and sorted row order against S36. Report active dimensions and actual updates. No paired-initialization or pure history attribution."
+stages:
+  - {id: LOCK, wall_minutes: 60, pass: FIT, fail: EXPORT}
+  - {id: FIT, wall_minutes: 75, pass: SCORE, fail: EXPORT}
+  - {id: SCORE, wall_minutes: 75, pass: EXPORT, fail: EXPORT}
+  - {id: EXPORT, wall_minutes: 30, pass: STOP, fail: STOP}
+expected:
+  main_aggregate: 7
+  main_per_sequence: 56
+  analytic_fits: 2
+  new_learned_fits: 2
+  evaluation_frequency: "Once per arm after locking every output on dev8. A0/M3 parity checked before interpreting new scores."
+gate:
+  evaluator: "S36 TrackEval COMBINED_SEQ + CLEAR, 0-100 points, counts raw"
+  primary: HOTA
+  reference_hota: 61.92665100097656
+  reference_idsw: 814
+  parity: "All five ratio metrics within 1e-5 points of anchor CSV A2, IDSW/FP/FN/Frag exact. All arms identical frame/ID/score keys and row counts, no duplicate frame-ID keys."
+  strongest: "highest aggregate HOTA among [A0,A1,SCALE,MIX,LIN22], exact ties resolved in listed order"
+  requirements_all:
+    min_M3_minus_strongest_HOTA: 0.50
+    min_M3_minus_strongest_AssA: 0.0
+    min_M3_minus_strongest_IDF1: 0.0
+    min_strict_sequence_HOTA_wins_vs_same_strongest: 6
+    min_M3_minus_NO_CONTEXT_HOTA: 0.20
+  interpretation: "Investment thresholds only. IDSW and per-GT collateral harm mandatory review before round 2."
+  pass: ELIGIBLE_FOR_RESEARCH_REVIEW_ONLY
+  fail: STOP_MECHANISM_ROUTE_NO_RETUNING
+  incomplete: BLOCKED_NO_CONCLUSION
+resources:
+  gpu_hours: 0
+  cuda_visible_devices: ""
+  max_cpu_threads_total: 8
+  ram_gib: 24
+  new_disk_gib: 5
+  wall_minutes_including_repairs: 240
+  implementation_person_hours: 6
+  max_engineering_retry_total: 1
+  automatic_round_2: false
+report: reports/diagnostics/s40_m3_output_controls_v1_20261215

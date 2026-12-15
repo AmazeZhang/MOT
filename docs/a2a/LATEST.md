@@ -1,7 +1,15 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · 当前决策与候选任务 S40
+
+**DESIGN_ONLY_NOT_RUN。** 硕士论文按[研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md)进入写作。主结果以 [S37](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/README.md) 和[单种子测试回报](../milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)为准。A2 改坐标并保留 ID，A5 使用最多 60 帧前视，A3 无盲测。S39-rev2 已停，不再续跑。
+
+ICML 支线的唯一候选为 [S40 任务书](S40_M3_OUTPUT_CONTROLS_TASK.md)与 [v1 协议](../../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)。下一步在用户下发后由服务器实现 CPU 入口，先锁定 S36 缓存、train32 权重与切分。未下发、未锁运行环境、无结果。获执行指令后限 LOCK → FIT → SCORE → EXPORT，失败直接导出，最后停止。不得自动扩到三种子、验证集、盲测或 GPU。
+
+## 历史任务归档
+
 <!-- S39_REV2_RUNTIME_HANDOFF -->
-## 当前状态 · S39-rev2（`Round 2 / 2` 终局轮）已完成 Stage A0/A1 止损导出并停机待审（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS_WITH_DISCLOSURES` · 硬件全过 / `dev8` 精度门 `31.993 < 57.827` 触发停机 · `Stage B/C/D SKIPPED`）
+## 已结束 · S39-rev2（`Round 2 / 2`，`STOPPED_AT_STAGE_A1_DIAGNOSTIC`，`dev8` 精度门 `31.993 < 57.827`，`Stage B/C/D SKIPPED`）
 
 - **状态声明**：服务器端已拉取 `origin/main`（`HEAD = f8b9a50`）并按冻结协议 [`s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml`](../../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)（`version: 2`, `Round 2 of 2`）执行 **Stage A0 → Stage A1 → Stage E（止损诊断导出与双独立只读审阅）** 后停机。**总耗 `2.776h`（`9,995.31s <= 9.5h`）/ `5.490 GPUh`（`<= 45.0`）/ `0.215 GiB` 新增磁盘（`<= 25.0`）**；`35/35` 守卫严格使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰），四环境（`mot-det 310 / sam2 38 / dfine 59 / sam31 70`）、`third_party/sam3 (e5c4f025)` 与 `S21–S39 v1` 100% 不可变，**`0` Token 泄露**、零触碰 `val25` 与盲测 `test35`，未自动 `commit/push` 或生成/上传任何 ZIP。
 - **Stage A0 & 工程运行修复（`PASS`）**：
