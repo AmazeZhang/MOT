@@ -1,16 +1,21 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · S41 评测研究（DESIGN_ONLY_NOT_RUN）
+<!-- S41A_RUNTIME_HANDOFF -->
+## 2026-12-15 · 当前状态：S41-A 已有证据只读补交已完成并停机（`A_PASS_STOP_FOR_REVIEW` · 纯 CPU `0.000 GPUh` · **S41-B 尚未获批执行**）
 
-**当前唯一可下发项为 S41-A，补交已有证据。** [任务书](S41_HOTA_PREFIX_AUDIT_TASK.md) · [v1 协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml) · [查新与研究决策](../research/s41_icml_evaluation_novelty_20261215.md) · [S40 权威报告](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/README.md)。未下发、未执行、未锁运行环境。S40 的 M3 机制判定保持 STOP，硕士论文继续成稿。
+- **状态声明**：服务器端已拉取 `origin/main`（`HEAD = 6b50ece`），严格按 [`S41_HOTA_PREFIX_AUDIT_TASK.md`](S41_HOTA_PREFIX_AUDIT_TASK.md) 与 [`s41_hota_prefix_audit_v1_20261215.yaml`](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)（`version: 1`, `A_ONLY`）完成 **S41-A（`A0 -> A1 -> A2`）** 只读核验与导出后停机：**`CUDA_VISIBLE_DEVICES=""`、`gpu_probed = false`、`0.0 GPUh`、`1.398s`（`<= 30m`）、峰值 RAM `1.0497 GiB <= 2.0`、未读 GT、未重跑 TrackEval/推理/训练、未修改 S40 原件，亦未启动 S41-B 或自动 `commit/push`**。原 S40 `M3` 机制路线仍保持 **`STOP_MECHANISM_ROUTE_NO_RETUNING`**。
+- **A0 & A1 核验结果（`PASS`）**：
+  - **四份 S40 服务器源 JSON 与清单/切分哈希锁定**：`artifacts.json`（`4,711 B`, `25a800871aabd986ea256005d4ccf11c2c85924bc9b301f93fb6cdf9e848ac89`）、`score_summary.json`（`58,747 B`, `4a3284a280dfab1064c190e493b5eee8bb323fd8e5cb2454e814a73182432b66`）、`fit_summary.json`（`10,928 B`, `71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a`）、`lock_summary.json`（`6,615 B`, `03c622ef8f0e59810df1bbb03e892d80862a2c1d4ac963229e13eb538a0ede52`）、`reconciliation_id_maps.json`（`16,441 B`, `5f784d711f6d4ca696be21ace37b0f5e406c1d1641afcdad2b10c63ed280ad4a`）及切分 `dd0b7fef...` 100% 匹配协议与 `artifacts.json`；
+  - **56 份预测文件与 CSV 复核**：`s41_extract_s40.py` 与 `s41a_verify_and_export.py` 实测 `aggregate_metrics.csv`（`7/7` 行, `diff=0.0`）、`per_sequence_metrics.csv`（`56/56` 行, `diff=0.0`）全过；`56/56` 预测 `.txt` SHA-256 与 `locked_prediction_sha256` 逐一吻合（`all_predictions_verified = true`），每臂 **`78,549` 行**、帧号严格在 `[1, seqLength]`、`0` 重复 `(frame, id)` 键，且全 `8/8` 序列在全部 `7` 臂间保持完全一致的 `(frame, id, score)` 顺序；
+  - **既有 `clear_overlap` 分组汇总**：`A0`（`idsw=630, after_gap=504, consecutive=126, high_overlap_iou030=430`）、`A1`（`681 / 505 / 176 / 464`）、`SCALE`（`637 / 510 / 127 / 442`）、`MIX`（`925 / 484 / 441 / 667`）、`LIN22`（`943 / 552 / 391 / 715`）、`NO_CONTEXT`（`816 / 502 / 314 / 587`）、`M3`（`814 / 505 / 309 / 585`），精准确认 `A0/M3/MIX idsw = 630/814/925`、`A0/M3 after_gap = 504/505`（S38 参考口径）与 `consecutive = idsw - after_gap`。磁盘上**无**逐事件 CLEAR 表或 `after_gap × high_overlap_iou030` 交叉表（仅分组整型计数）。
+- **精确下一步**：呈报研究端与用户审阅 [`reports/engineering/s41a_s40_existing_evidence_20261215/README.md`](../../reports/engineering/s41a_s40_existing_evidence_20261215/README.md) 后确认是否 `git commit/push`。**S41-B 仍未获执行指令**——须经研究端复核 `A_PASS_STOP_FOR_REVIEW` 并由用户另行显式下发 B 后方可执行；硕士论文照常按 [研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md) 写作。
 
-**可直接转发给服务器的指令**
-
-> 仅执行 S41-A v1。先核对 docs/a2a/S41_HOTA_PREFIX_AUDIT_TASK.md 和对应协议。只读提取 S40 的既有 clear_overlap，核对四份源 JSON、7 组汇总、56 行逐段及 56 份预测，按模板交付 reports/engineering/s41a_s40_existing_evidence_20261215/ 并更新交接。缺失则列清单，禁止重建、重评、重训、GPU 探测、自动进入 B、提交或推送。导出后停机。
-
-**S41-B 未获执行指令**。只有 A_PASS 经研究端复核、用户另行下发 B 才允许新诊断。完成 B 后无条件停止。本入口优先于下方历史记录。
+[S41-A 工程补交报告](../../reports/engineering/s41a_s40_existing_evidence_20261215/README.md) · [提取 JSON](../../reports/engineering/s41a_s40_existing_evidence_20261215/evidence/s40_existing.json) · [预测与键序校验](../../reports/engineering/s41a_s40_existing_evidence_20261215/evidence/prediction_checks.json) · [S41 任务书](S41_HOTA_PREFIX_AUDIT_TASK.md) · [S41 冻结协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 
 ## 历史执行记录
+
+<!-- S41_DESIGN_ONLY_ARCHIVE -->
+- **S41 2026-12-15 立项记录**：[S41 任务书](S41_HOTA_PREFIX_AUDIT_TASK.md)、[`s41_hota_prefix_audit_v1_20261215.yaml`](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml) 与 [查新研究笔记](../research/s41_icml_evaluation_novelty_20261215.md)（A 已完成并停于 `A_PASS_STOP_FOR_REVIEW`；B 仍待独立授权）。
 
 <!-- S40_RUNTIME_HANDOFF -->
 ## 2026-12-15 · 已结束 S40（`COMPLETED` · 门控 `STOP_MECHANISM_ROUTE_NO_RETUNING` · 纯 CPU `0.000 GPUh`）

@@ -1,0 +1,332 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s41a_s40_existing_evidence_20261215",
+  "status": "COMPLETED",
+  "stage": "A2_EXPORT_STOP",
+  "created_at": "2026-12-15T15:25:52.956694+08:00",
+  "decision": "A_PASS_STOP_FOR_REVIEW",
+  "decision_reason": "All S40 source JSON hashes (4/4), S40 CSV rows (7 agg / 56 per-seq), 56/56 prediction hashes and (frame,id,score) orders (78,549 rows/arm), and CLEAR counts (A0=630/504, M3=814/505, MIX=925/484) verified read-only without GT or GPU access; stopped at A_PASS_STOP_FOR_REVIEW awaiting explicit S41-B dispatch.",
+  "protocol": {
+    "path": "manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml",
+    "sha256": "3ddeaed286b573de8b2b141473da4152795469af9561f1eda3e8f9e1660b72fa",
+    "frozen_at": "2026-12-15",
+    "known_results_at_freeze": [
+      "S35",
+      "S36",
+      "S36-rev2",
+      "S37",
+      "S38",
+      "S39",
+      "S40"
+    ],
+    "deviations": []
+  },
+  "code": {
+    "commit": "6b50ece6ea7a9ebd3579e36bbca737b80cb63163",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "dirty_patch_artifact_id": null,
+    "untracked_source_artifact_ids": [
+      "s41a_verify_and_export"
+    ],
+    "third_party_locks": [
+      "none_no_evaluator_invoked_in_s41a"
+    ],
+    "extractor": "scripts/s41_extract_s40.py",
+    "verifier_and_exporter": "scripts/s41a_verify_and_export.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack (metadata & split lengths only; GT NOT accessed in S41-A)",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "s40_bundle_artifacts_sha256": "25a800871aabd986ea256005d4ccf11c2c85924bc9b301f93fb6cdf9e848ac89",
+    "s40_source_dir": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215",
+    "weights": [],
+    "gt_usage": "NONE (strictly prohibited and not read in S41-A)"
+  },
+  "scopes": [
+    {
+      "scope_id": "motion_dev8",
+      "dataset_split": "train_subset_8",
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frame_ranges": "1..seqLength",
+      "purpose": "read-only extraction & integrity verification of existing S40 evidence",
+      "previous_use": "S35-S40 repeated dev set",
+      "weight_overlap_status": "in_yolox_train40_no_fresh_holdout_claim",
+      "evaluator_config_artifact_id": "s40_score_summary"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "A0",
+      "description": "S40 existing arm A0 read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "A0"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "A1",
+      "description": "S40 existing arm A1 read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "A1"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "SCALE",
+      "description": "S40 existing arm SCALE read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "SCALE"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "MIX",
+      "description": "S40 existing arm MIX read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "MIX"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "LIN22",
+      "description": "S40 existing arm LIN22 read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "LIN22"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "NO_CONTEXT",
+      "description": "S40 existing arm NO_CONTEXT read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "NO_CONTEXT"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "M3",
+      "description": "S40 existing arm M3 read-only verification",
+      "config_artifact_id": "s40_fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "M3"
+      ],
+      "fixed_factors": [
+        "s40_locked_predictions",
+        "upstream_S0_track_ids",
+        "row_order"
+      ]
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "A0",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "A1",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "SCALE",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "MIX",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "LIN22",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "NO_CONTEXT",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "condition": "M3",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "attempt_id": "s41a_unittest_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:25:51.558224+08:00",
+      "ended_at": "2026-12-15T15:25:51.558224+08:00",
+      "command": "CUDA_VISIBLE_DEVICES='' PYTHONPATH=/home/imc/yzy/MOT /media/imc/data/mot-data/envs/s01-motip/bin/python -m unittest tests/test_s41_evidence.py -v",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.036,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "attempt_id": "s41a_extract_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:25:51.558224+08:00",
+      "ended_at": "2026-12-15T15:25:51.558224+08:00",
+      "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 /media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41_extract_s40.py --out /home/imc/yzy/MOT/reports/engineering/s41a_s40_existing_evidence_20261215/evidence/s40_existing.json",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": null,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": [
+        "s40_artifacts_json",
+        "s40_score_summary",
+        "s40_fit_summary",
+        "s40_lock_summary",
+        "s40_reconciliation_id_maps"
+      ]
+    },
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "attempt_id": "s41a_verify_export_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:25:51.558224+08:00",
+      "ended_at": "2026-12-15T15:25:52.956834+08:00",
+      "command": "CUDA_VISIBLE_DEVICES='' /media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41a_verify_and_export.py",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 1.398,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": [
+        "s40_existing"
+      ]
+    }
+  ],
+  "authoritative_evaluations": [],
+  "metric_contract": {
+    "ratio_scale": "s40_existing_csv_referenced_only",
+    "count_unit": "integer",
+    "aggregation": "sum_over_8_dev8_sequences_matching_S40_COMBINED_SEQ",
+    "missing_csv": "not_applicable_s41a_no_new_scoring",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": 0.0,
+    "precision_limitations": "grouped CLEAR counts only; cross_tab and per-event table not on disk in S40"
+  },
+  "training": null,
+  "environment_artifact_id": "environment_summary",
+  "resources": [
+    {
+      "run_id": "s41a_s40_existing_evidence_20261215",
+      "machine_alias": "local_server",
+      "gpu_model": "NONE_CPU_ONLY_NO_PROBE",
+      "physical_gpu_ids": [],
+      "CUDA_VISIBLE_DEVICES": "",
+      "logical_to_physical": "not_applicable_cpu_only",
+      "wall_seconds": 1.398,
+      "cpu_core_hours": 0.001553,
+      "gpu_device_hours": 0.0,
+      "peak_vram_mib": 0.0,
+      "peak_ram_gib": 1.0497,
+      "new_disk_bytes": 126039,
+      "measurement_method": "perf_counter_and_rusage_self",
+      "phase": "A0_A1_A2"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "aggregate_metrics.csv / per_sequence_metrics.csv",
+      "reason": "S41-A produces no new tracking evaluation and indexes S40 authoritative CSVs (7 agg / 56 per-seq rows) verified with 0.0 max_abs_diff."
+    },
+    {
+      "file_or_field": "learning_curves.csv / training",
+      "reason": "S41-A performs zero model training or fitting."
+    },
+    {
+      "file_or_field": "case_template.json / cases.jsonl",
+      "reason": "S41-A performs zero GT reads or new case extraction; S40 per-event CLEAR table is not stored on disk."
+    },
+    {
+      "file_or_field": "clear_overlap cross-tab (after_gap x high_overlap_iou030)",
+      "reason": "Not serialized by S40 scripts/s40_score.py; only grouped per-(arm,seq) counts exist."
+    },
+    {
+      "file_or_field": "S41-B (prefix HOTA audit)",
+      "reason": "Strictly out of scope; requires separate explicit dispatch after S41-A research review."
+    }
+  ],
+  "limitations": [
+    "S41-A is a pure read-only engineering evidence delivery stage; S41-B has NOT been authorized or run.",
+    "S40 clear_overlap stores only grouped integer totals per (arm, seq), so after_gap and high_overlap_iou030 overlap cannot be cross-tabulated from existing files.",
+    "S40 M3 mechanism verdict remains STOP_MECHANISM_ROUTE_NO_RETUNING."
+  ],
+  "next_action": "Stop at A_PASS_STOP_FOR_REVIEW; await research review of S41-A evidence and explicit separate authorization before any S41-B execution."
+}

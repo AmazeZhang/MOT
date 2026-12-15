@@ -1,0 +1,1675 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "decision": "A_PASS_STOP_FOR_REVIEW",
+  "comparison_type": "read_only_existing_s40_evidence_extraction_no_new_tracking_or_hota",
+  "unit_of_analysis": "s40_grouped_clear_overlap_counts_and_locked_prediction_files",
+  "totals_by_arm": {
+    "A0": {
+      "idsw": 630,
+      "after_gap": 504,
+      "high_overlap_iou030": 430,
+      "consecutive": 126
+    },
+    "A1": {
+      "idsw": 681,
+      "after_gap": 505,
+      "high_overlap_iou030": 464,
+      "consecutive": 176
+    },
+    "SCALE": {
+      "idsw": 637,
+      "after_gap": 510,
+      "high_overlap_iou030": 442,
+      "consecutive": 127
+    },
+    "MIX": {
+      "idsw": 925,
+      "after_gap": 484,
+      "high_overlap_iou030": 667,
+      "consecutive": 441
+    },
+    "LIN22": {
+      "idsw": 943,
+      "after_gap": 552,
+      "high_overlap_iou030": 715,
+      "consecutive": 391
+    },
+    "NO_CONTEXT": {
+      "idsw": 816,
+      "after_gap": 502,
+      "high_overlap_iou030": 587,
+      "consecutive": 314
+    },
+    "M3": {
+      "idsw": 814,
+      "after_gap": 505,
+      "high_overlap_iou030": 585,
+      "consecutive": 309
+    }
+  },
+  "per_sequence_clear_overlap": {
+    "A0": {
+      "dancetrack0012": {
+        "idsw": 104,
+        "after_gap": 81,
+        "high_overlap_iou030": 74,
+        "consecutive": 23
+      },
+      "dancetrack0020": {
+        "idsw": 190,
+        "after_gap": 162,
+        "high_overlap_iou030": 149,
+        "consecutive": 28
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "dancetrack0033": {
+        "idsw": 30,
+        "after_gap": 21,
+        "high_overlap_iou030": 24,
+        "consecutive": 9
+      },
+      "dancetrack0037": {
+        "idsw": 24,
+        "after_gap": 16,
+        "high_overlap_iou030": 20,
+        "consecutive": 8
+      },
+      "dancetrack0044": {
+        "idsw": 208,
+        "after_gap": 167,
+        "high_overlap_iou030": 101,
+        "consecutive": 41
+      },
+      "dancetrack0053": {
+        "idsw": 10,
+        "after_gap": 7,
+        "high_overlap_iou030": 5,
+        "consecutive": 3
+      },
+      "dancetrack0086": {
+        "idsw": 61,
+        "after_gap": 48,
+        "high_overlap_iou030": 55,
+        "consecutive": 13
+      }
+    },
+    "A1": {
+      "dancetrack0012": {
+        "idsw": 109,
+        "after_gap": 84,
+        "high_overlap_iou030": 77,
+        "consecutive": 25
+      },
+      "dancetrack0020": {
+        "idsw": 215,
+        "after_gap": 169,
+        "high_overlap_iou030": 161,
+        "consecutive": 46
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "dancetrack0033": {
+        "idsw": 34,
+        "after_gap": 20,
+        "high_overlap_iou030": 28,
+        "consecutive": 14
+      },
+      "dancetrack0037": {
+        "idsw": 24,
+        "after_gap": 12,
+        "high_overlap_iou030": 21,
+        "consecutive": 12
+      },
+      "dancetrack0044": {
+        "idsw": 216,
+        "after_gap": 159,
+        "high_overlap_iou030": 105,
+        "consecutive": 57
+      },
+      "dancetrack0053": {
+        "idsw": 12,
+        "after_gap": 8,
+        "high_overlap_iou030": 7,
+        "consecutive": 4
+      },
+      "dancetrack0086": {
+        "idsw": 68,
+        "after_gap": 51,
+        "high_overlap_iou030": 63,
+        "consecutive": 17
+      }
+    },
+    "SCALE": {
+      "dancetrack0012": {
+        "idsw": 108,
+        "after_gap": 84,
+        "high_overlap_iou030": 78,
+        "consecutive": 24
+      },
+      "dancetrack0020": {
+        "idsw": 194,
+        "after_gap": 166,
+        "high_overlap_iou030": 156,
+        "consecutive": 28
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "dancetrack0033": {
+        "idsw": 29,
+        "after_gap": 21,
+        "high_overlap_iou030": 23,
+        "consecutive": 8
+      },
+      "dancetrack0037": {
+        "idsw": 24,
+        "after_gap": 16,
+        "high_overlap_iou030": 20,
+        "consecutive": 8
+      },
+      "dancetrack0044": {
+        "idsw": 205,
+        "after_gap": 167,
+        "high_overlap_iou030": 99,
+        "consecutive": 38
+      },
+      "dancetrack0053": {
+        "idsw": 10,
+        "after_gap": 6,
+        "high_overlap_iou030": 6,
+        "consecutive": 4
+      },
+      "dancetrack0086": {
+        "idsw": 64,
+        "after_gap": 48,
+        "high_overlap_iou030": 58,
+        "consecutive": 16
+      }
+    },
+    "MIX": {
+      "dancetrack0012": {
+        "idsw": 144,
+        "after_gap": 76,
+        "high_overlap_iou030": 111,
+        "consecutive": 68
+      },
+      "dancetrack0020": {
+        "idsw": 333,
+        "after_gap": 173,
+        "high_overlap_iou030": 271,
+        "consecutive": 160
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "dancetrack0033": {
+        "idsw": 53,
+        "after_gap": 22,
+        "high_overlap_iou030": 44,
+        "consecutive": 31
+      },
+      "dancetrack0037": {
+        "idsw": 37,
+        "after_gap": 12,
+        "high_overlap_iou030": 28,
+        "consecutive": 25
+      },
+      "dancetrack0044": {
+        "idsw": 262,
+        "after_gap": 157,
+        "high_overlap_iou030": 128,
+        "consecutive": 105
+      },
+      "dancetrack0053": {
+        "idsw": 11,
+        "after_gap": 6,
+        "high_overlap_iou030": 7,
+        "consecutive": 5
+      },
+      "dancetrack0086": {
+        "idsw": 82,
+        "after_gap": 37,
+        "high_overlap_iou030": 76,
+        "consecutive": 45
+      }
+    },
+    "LIN22": {
+      "dancetrack0012": {
+        "idsw": 157,
+        "after_gap": 89,
+        "high_overlap_iou030": 126,
+        "consecutive": 68
+      },
+      "dancetrack0020": {
+        "idsw": 319,
+        "after_gap": 188,
+        "high_overlap_iou030": 270,
+        "consecutive": 131
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "dancetrack0033": {
+        "idsw": 58,
+        "after_gap": 28,
+        "high_overlap_iou030": 49,
+        "consecutive": 30
+      },
+      "dancetrack0037": {
+        "idsw": 43,
+        "after_gap": 19,
+        "high_overlap_iou030": 35,
+        "consecutive": 24
+      },
+      "dancetrack0044": {
+        "idsw": 249,
+        "after_gap": 169,
+        "high_overlap_iou030": 128,
+        "consecutive": 80
+      },
+      "dancetrack0053": {
+        "idsw": 16,
+        "after_gap": 11,
+        "high_overlap_iou030": 12,
+        "consecutive": 5
+      },
+      "dancetrack0086": {
+        "idsw": 98,
+        "after_gap": 47,
+        "high_overlap_iou030": 93,
+        "consecutive": 51
+      }
+    },
+    "NO_CONTEXT": {
+      "dancetrack0012": {
+        "idsw": 135,
+        "after_gap": 76,
+        "high_overlap_iou030": 104,
+        "consecutive": 59
+      },
+      "dancetrack0020": {
+        "idsw": 280,
+        "after_gap": 179,
+        "high_overlap_iou030": 230,
+        "consecutive": 101
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "dancetrack0033": {
+        "idsw": 43,
+        "after_gap": 20,
+        "high_overlap_iou030": 34,
+        "consecutive": 23
+      },
+      "dancetrack0037": {
+        "idsw": 35,
+        "after_gap": 13,
+        "high_overlap_iou030": 28,
+        "consecutive": 22
+      },
+      "dancetrack0044": {
+        "idsw": 239,
+        "after_gap": 164,
+        "high_overlap_iou030": 116,
+        "consecutive": 75
+      },
+      "dancetrack0053": {
+        "idsw": 15,
+        "after_gap": 11,
+        "high_overlap_iou030": 11,
+        "consecutive": 4
+      },
+      "dancetrack0086": {
+        "idsw": 66,
+        "after_gap": 38,
+        "high_overlap_iou030": 62,
+        "consecutive": 28
+      }
+    },
+    "M3": {
+      "dancetrack0012": {
+        "idsw": 134,
+        "after_gap": 78,
+        "high_overlap_iou030": 103,
+        "consecutive": 56
+      },
+      "dancetrack0020": {
+        "idsw": 285,
+        "after_gap": 180,
+        "high_overlap_iou030": 232,
+        "consecutive": 105
+      },
+      "dancetrack0024": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "dancetrack0033": {
+        "idsw": 46,
+        "after_gap": 23,
+        "high_overlap_iou030": 37,
+        "consecutive": 23
+      },
+      "dancetrack0037": {
+        "idsw": 31,
+        "after_gap": 13,
+        "high_overlap_iou030": 24,
+        "consecutive": 18
+      },
+      "dancetrack0044": {
+        "idsw": 238,
+        "after_gap": 164,
+        "high_overlap_iou030": 118,
+        "consecutive": 74
+      },
+      "dancetrack0053": {
+        "idsw": 13,
+        "after_gap": 9,
+        "high_overlap_iou030": 9,
+        "consecutive": 4
+      },
+      "dancetrack0086": {
+        "idsw": 64,
+        "after_gap": 37,
+        "high_overlap_iou030": 60,
+        "consecutive": 27
+      }
+    }
+  },
+  "cross_tab_available": false,
+  "per_event_clear_table_on_disk": false,
+  "statistics": [
+    {
+      "name": "A0_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 630,
+      "unit": "integer_events",
+      "numerator": 630,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A0.idsw"
+    },
+    {
+      "name": "A0_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.8,
+      "unit": "proportion",
+      "numerator": 504,
+      "denominator": 630,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A0.after_gap"
+    },
+    {
+      "name": "A0_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 126,
+      "unit": "integer_events",
+      "numerator": 126,
+      "denominator": 630,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A0.consecutive"
+    },
+    {
+      "name": "A0_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.68254,
+      "unit": "proportion",
+      "numerator": 430,
+      "denominator": 630,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A0.high_overlap_iou030"
+    },
+    {
+      "name": "A1_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 681,
+      "unit": "integer_events",
+      "numerator": 681,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A1.idsw"
+    },
+    {
+      "name": "A1_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.741557,
+      "unit": "proportion",
+      "numerator": 505,
+      "denominator": 681,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A1.after_gap"
+    },
+    {
+      "name": "A1_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 176,
+      "unit": "integer_events",
+      "numerator": 176,
+      "denominator": 681,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A1.consecutive"
+    },
+    {
+      "name": "A1_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.681351,
+      "unit": "proportion",
+      "numerator": 464,
+      "denominator": 681,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.A1.high_overlap_iou030"
+    },
+    {
+      "name": "SCALE_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 637,
+      "unit": "integer_events",
+      "numerator": 637,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.SCALE.idsw"
+    },
+    {
+      "name": "SCALE_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.800628,
+      "unit": "proportion",
+      "numerator": 510,
+      "denominator": 637,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.SCALE.after_gap"
+    },
+    {
+      "name": "SCALE_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 127,
+      "unit": "integer_events",
+      "numerator": 127,
+      "denominator": 637,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.SCALE.consecutive"
+    },
+    {
+      "name": "SCALE_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.693878,
+      "unit": "proportion",
+      "numerator": 442,
+      "denominator": 637,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.SCALE.high_overlap_iou030"
+    },
+    {
+      "name": "MIX_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 925,
+      "unit": "integer_events",
+      "numerator": 925,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.MIX.idsw"
+    },
+    {
+      "name": "MIX_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.523243,
+      "unit": "proportion",
+      "numerator": 484,
+      "denominator": 925,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.MIX.after_gap"
+    },
+    {
+      "name": "MIX_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 441,
+      "unit": "integer_events",
+      "numerator": 441,
+      "denominator": 925,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.MIX.consecutive"
+    },
+    {
+      "name": "MIX_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.721081,
+      "unit": "proportion",
+      "numerator": 667,
+      "denominator": 925,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.MIX.high_overlap_iou030"
+    },
+    {
+      "name": "LIN22_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 943,
+      "unit": "integer_events",
+      "numerator": 943,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.LIN22.idsw"
+    },
+    {
+      "name": "LIN22_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.585366,
+      "unit": "proportion",
+      "numerator": 552,
+      "denominator": 943,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.LIN22.after_gap"
+    },
+    {
+      "name": "LIN22_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 391,
+      "unit": "integer_events",
+      "numerator": 391,
+      "denominator": 943,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.LIN22.consecutive"
+    },
+    {
+      "name": "LIN22_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.758218,
+      "unit": "proportion",
+      "numerator": 715,
+      "denominator": 943,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.LIN22.high_overlap_iou030"
+    },
+    {
+      "name": "NO_CONTEXT_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 816,
+      "unit": "integer_events",
+      "numerator": 816,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.NO_CONTEXT.idsw"
+    },
+    {
+      "name": "NO_CONTEXT_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.615196,
+      "unit": "proportion",
+      "numerator": 502,
+      "denominator": 816,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.NO_CONTEXT.after_gap"
+    },
+    {
+      "name": "NO_CONTEXT_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 314,
+      "unit": "integer_events",
+      "numerator": 314,
+      "denominator": 816,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.NO_CONTEXT.consecutive"
+    },
+    {
+      "name": "NO_CONTEXT_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.719363,
+      "unit": "proportion",
+      "numerator": 587,
+      "denominator": 816,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.NO_CONTEXT.high_overlap_iou030"
+    },
+    {
+      "name": "M3_clear_idsw_total",
+      "definition": "Total CLEAR IDSW events extracted from S40 score_summary.clear_overlap across 8 motion_dev8 sequences",
+      "value": 814,
+      "unit": "integer_events",
+      "numerator": 814,
+      "denominator": 81099,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.M3.idsw"
+    },
+    {
+      "name": "M3_after_gap_share",
+      "definition": "Fraction of CLEAR IDSW events with gap_unmatched_frames > 0 (after_gap / idsw)",
+      "value": 0.620393,
+      "unit": "proportion",
+      "numerator": 505,
+      "denominator": 814,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.M3.after_gap"
+    },
+    {
+      "name": "M3_consecutive_idsw_total",
+      "definition": "idsw - after_gap (switches occurring without unmatched gap)",
+      "value": 309,
+      "unit": "integer_events",
+      "numerator": 309,
+      "denominator": 814,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.M3.consecutive"
+    },
+    {
+      "name": "M3_high_overlap_iou030_share",
+      "definition": "Fraction of CLEAR IDSW events where matched GT has max IoU >= 0.30 with another GT on switch frame (may overlap after_gap)",
+      "value": 0.718673,
+      "unit": "proportion",
+      "numerator": 585,
+      "denominator": 814,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:totals.M3.high_overlap_iou030"
+    }
+  ],
+  "per_sequence_statistics": [
+    {
+      "sequence": "dancetrack0012",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 104,
+        "after_gap": 81,
+        "high_overlap_iou030": 74,
+        "consecutive": 23
+      },
+      "unit": "event_counts",
+      "numerator": 104,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 190,
+        "after_gap": 162,
+        "high_overlap_iou030": 149,
+        "consecutive": 28
+      },
+      "unit": "event_counts",
+      "numerator": 190,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 30,
+        "after_gap": 21,
+        "high_overlap_iou030": 24,
+        "consecutive": 9
+      },
+      "unit": "event_counts",
+      "numerator": 30,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 24,
+        "after_gap": 16,
+        "high_overlap_iou030": 20,
+        "consecutive": 8
+      },
+      "unit": "event_counts",
+      "numerator": 24,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 208,
+        "after_gap": 167,
+        "high_overlap_iou030": 101,
+        "consecutive": 41
+      },
+      "unit": "event_counts",
+      "numerator": 208,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 10,
+        "after_gap": 7,
+        "high_overlap_iou030": 5,
+        "consecutive": 3
+      },
+      "unit": "event_counts",
+      "numerator": 10,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "A0_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 61,
+        "after_gap": 48,
+        "high_overlap_iou030": 55,
+        "consecutive": 13
+      },
+      "unit": "event_counts",
+      "numerator": 61,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A0.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 109,
+        "after_gap": 84,
+        "high_overlap_iou030": 77,
+        "consecutive": 25
+      },
+      "unit": "event_counts",
+      "numerator": 109,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 215,
+        "after_gap": 169,
+        "high_overlap_iou030": 161,
+        "consecutive": 46
+      },
+      "unit": "event_counts",
+      "numerator": 215,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 34,
+        "after_gap": 20,
+        "high_overlap_iou030": 28,
+        "consecutive": 14
+      },
+      "unit": "event_counts",
+      "numerator": 34,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 24,
+        "after_gap": 12,
+        "high_overlap_iou030": 21,
+        "consecutive": 12
+      },
+      "unit": "event_counts",
+      "numerator": 24,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 216,
+        "after_gap": 159,
+        "high_overlap_iou030": 105,
+        "consecutive": 57
+      },
+      "unit": "event_counts",
+      "numerator": 216,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 12,
+        "after_gap": 8,
+        "high_overlap_iou030": 7,
+        "consecutive": 4
+      },
+      "unit": "event_counts",
+      "numerator": 12,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "A1_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 68,
+        "after_gap": 51,
+        "high_overlap_iou030": 63,
+        "consecutive": 17
+      },
+      "unit": "event_counts",
+      "numerator": 68,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.A1.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 108,
+        "after_gap": 84,
+        "high_overlap_iou030": 78,
+        "consecutive": 24
+      },
+      "unit": "event_counts",
+      "numerator": 108,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 194,
+        "after_gap": 166,
+        "high_overlap_iou030": 156,
+        "consecutive": 28
+      },
+      "unit": "event_counts",
+      "numerator": 194,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 2,
+        "high_overlap_iou030": 2,
+        "consecutive": 1
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 29,
+        "after_gap": 21,
+        "high_overlap_iou030": 23,
+        "consecutive": 8
+      },
+      "unit": "event_counts",
+      "numerator": 29,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 24,
+        "after_gap": 16,
+        "high_overlap_iou030": 20,
+        "consecutive": 8
+      },
+      "unit": "event_counts",
+      "numerator": 24,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 205,
+        "after_gap": 167,
+        "high_overlap_iou030": 99,
+        "consecutive": 38
+      },
+      "unit": "event_counts",
+      "numerator": 205,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 10,
+        "after_gap": 6,
+        "high_overlap_iou030": 6,
+        "consecutive": 4
+      },
+      "unit": "event_counts",
+      "numerator": 10,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "SCALE_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 64,
+        "after_gap": 48,
+        "high_overlap_iou030": 58,
+        "consecutive": 16
+      },
+      "unit": "event_counts",
+      "numerator": 64,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.SCALE.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 144,
+        "after_gap": 76,
+        "high_overlap_iou030": 111,
+        "consecutive": 68
+      },
+      "unit": "event_counts",
+      "numerator": 144,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 333,
+        "after_gap": 173,
+        "high_overlap_iou030": 271,
+        "consecutive": 160
+      },
+      "unit": "event_counts",
+      "numerator": 333,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 53,
+        "after_gap": 22,
+        "high_overlap_iou030": 44,
+        "consecutive": 31
+      },
+      "unit": "event_counts",
+      "numerator": 53,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 37,
+        "after_gap": 12,
+        "high_overlap_iou030": 28,
+        "consecutive": 25
+      },
+      "unit": "event_counts",
+      "numerator": 37,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 262,
+        "after_gap": 157,
+        "high_overlap_iou030": 128,
+        "consecutive": 105
+      },
+      "unit": "event_counts",
+      "numerator": 262,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 11,
+        "after_gap": 6,
+        "high_overlap_iou030": 7,
+        "consecutive": 5
+      },
+      "unit": "event_counts",
+      "numerator": 11,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "MIX_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 82,
+        "after_gap": 37,
+        "high_overlap_iou030": 76,
+        "consecutive": 45
+      },
+      "unit": "event_counts",
+      "numerator": 82,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.MIX.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 157,
+        "after_gap": 89,
+        "high_overlap_iou030": 126,
+        "consecutive": 68
+      },
+      "unit": "event_counts",
+      "numerator": 157,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 319,
+        "after_gap": 188,
+        "high_overlap_iou030": 270,
+        "consecutive": 131
+      },
+      "unit": "event_counts",
+      "numerator": 319,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 58,
+        "after_gap": 28,
+        "high_overlap_iou030": 49,
+        "consecutive": 30
+      },
+      "unit": "event_counts",
+      "numerator": 58,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 43,
+        "after_gap": 19,
+        "high_overlap_iou030": 35,
+        "consecutive": 24
+      },
+      "unit": "event_counts",
+      "numerator": 43,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 249,
+        "after_gap": 169,
+        "high_overlap_iou030": 128,
+        "consecutive": 80
+      },
+      "unit": "event_counts",
+      "numerator": 249,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 16,
+        "after_gap": 11,
+        "high_overlap_iou030": 12,
+        "consecutive": 5
+      },
+      "unit": "event_counts",
+      "numerator": 16,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "LIN22_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 98,
+        "after_gap": 47,
+        "high_overlap_iou030": 93,
+        "consecutive": 51
+      },
+      "unit": "event_counts",
+      "numerator": 98,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.LIN22.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 135,
+        "after_gap": 76,
+        "high_overlap_iou030": 104,
+        "consecutive": 59
+      },
+      "unit": "event_counts",
+      "numerator": 135,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 280,
+        "after_gap": 179,
+        "high_overlap_iou030": 230,
+        "consecutive": 101
+      },
+      "unit": "event_counts",
+      "numerator": 280,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 43,
+        "after_gap": 20,
+        "high_overlap_iou030": 34,
+        "consecutive": 23
+      },
+      "unit": "event_counts",
+      "numerator": 43,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 35,
+        "after_gap": 13,
+        "high_overlap_iou030": 28,
+        "consecutive": 22
+      },
+      "unit": "event_counts",
+      "numerator": 35,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 239,
+        "after_gap": 164,
+        "high_overlap_iou030": 116,
+        "consecutive": 75
+      },
+      "unit": "event_counts",
+      "numerator": 239,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 15,
+        "after_gap": 11,
+        "high_overlap_iou030": 11,
+        "consecutive": 4
+      },
+      "unit": "event_counts",
+      "numerator": 15,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "NO_CONTEXT_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 66,
+        "after_gap": 38,
+        "high_overlap_iou030": 62,
+        "consecutive": 28
+      },
+      "unit": "event_counts",
+      "numerator": 66,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.NO_CONTEXT.dancetrack0086"
+    },
+    {
+      "sequence": "dancetrack0012",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 134,
+        "after_gap": 78,
+        "high_overlap_iou030": 103,
+        "consecutive": 56
+      },
+      "unit": "event_counts",
+      "numerator": 134,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0012"
+    },
+    {
+      "sequence": "dancetrack0020",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 285,
+        "after_gap": 180,
+        "high_overlap_iou030": 232,
+        "consecutive": 105
+      },
+      "unit": "event_counts",
+      "numerator": 285,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0020"
+    },
+    {
+      "sequence": "dancetrack0024",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 3,
+        "after_gap": 1,
+        "high_overlap_iou030": 2,
+        "consecutive": 2
+      },
+      "unit": "event_counts",
+      "numerator": 3,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0024"
+    },
+    {
+      "sequence": "dancetrack0033",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 46,
+        "after_gap": 23,
+        "high_overlap_iou030": 37,
+        "consecutive": 23
+      },
+      "unit": "event_counts",
+      "numerator": 46,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0033"
+    },
+    {
+      "sequence": "dancetrack0037",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 31,
+        "after_gap": 13,
+        "high_overlap_iou030": 24,
+        "consecutive": 18
+      },
+      "unit": "event_counts",
+      "numerator": 31,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0037"
+    },
+    {
+      "sequence": "dancetrack0044",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 238,
+        "after_gap": 164,
+        "high_overlap_iou030": 118,
+        "consecutive": 74
+      },
+      "unit": "event_counts",
+      "numerator": 238,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0044"
+    },
+    {
+      "sequence": "dancetrack0053",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 13,
+        "after_gap": 9,
+        "high_overlap_iou030": 9,
+        "consecutive": 4
+      },
+      "unit": "event_counts",
+      "numerator": 13,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0053"
+    },
+    {
+      "sequence": "dancetrack0086",
+      "name": "M3_clear_overlap_counts",
+      "definition": "Grouped per-sequence CLEAR IDSW event breakdown {idsw, after_gap, consecutive, high_overlap_iou030}",
+      "value": {
+        "idsw": 64,
+        "after_gap": 37,
+        "high_overlap_iou030": 60,
+        "consecutive": 27
+      },
+      "unit": "event_counts",
+      "numerator": 64,
+      "denominator": null,
+      "scope": "motion_dev8",
+      "gt_role": "s40_historical_offline_clear_summary_no_gt_read_in_s41a",
+      "source": "s40_existing_json:clear.M3.dancetrack0086"
+    }
+  ],
+  "limitations": [
+    "S41-A extracts grouped CLEAR counts already saved by S40; no per-event CLEAR table or after_gap x high_overlap_iou030 cross-tab exists on disk.",
+    "after_gap and high_overlap_iou030 can co-occur on the same switch event and must NOT be summed.",
+    "S41-A tests only asset integrity and CLEAR marginals; it does NOT test S41-B's HOTA prefix-reassignment hypothesis.",
+    "S40 motion_dev8 overlaps YOLOX-X train40 fine-tuning and was inspected across S35-S40; M3 route remains STOPPED."
+  ]
+}

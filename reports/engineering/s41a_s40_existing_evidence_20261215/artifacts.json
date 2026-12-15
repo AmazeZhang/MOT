@@ -1,0 +1,101 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 10375,
+      "sha256": "bfefc7ed28509051c6770db35a1f393aa11dec9dbab747178c39a767df55d1e8",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 2157,
+      "sha256": "9a5157fbf3b0c8b64c14c2a4b181804eaddb8e2379d84ef7dc3de9a6d16f8418",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 55534,
+      "sha256": "4347cccbd24c653ce1046128d251a171e77130ec09c051a94547179268da1b11",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "dirty_source_record",
+      "location": "git",
+      "path": "dirty_source_record.json",
+      "bytes": 905,
+      "sha256": "b3e99cfb68cce80a04b348773a627821c8e71fa47560a844afe1b10780fbc851",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "environment_summary",
+      "location": "git",
+      "path": "environment_summary.json",
+      "bytes": 398,
+      "sha256": "666c561d2f09eee1487451bbfd9680cf858b7fc5ab8935bb406b1bb758d1190c",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "evidence_prediction_checks",
+      "location": "git",
+      "path": "evidence/prediction_checks.json",
+      "bytes": 46927,
+      "sha256": "e3efbd674a075d0b92e529b4e50a23868d747f6333d1ffc15a97cdbc6e882751",
+      "role": "evidence_extract"
+    },
+    {
+      "artifact_id": "evidence_s40_existing",
+      "location": "git",
+      "path": "evidence/s40_existing.json",
+      "bytes": 22275,
+      "sha256": "c73b197213b7f9c6a430a5bf871c88fe37eee6c7e7c7890b95ff9799aee59540",
+      "role": "evidence_extract"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 11183,
+      "sha256": "f6c4cae2432dc09be8cc945b56abe043b4e5b836ad6d93ffdbbe04a585d359c7",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "s40_lock_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/lock_summary.json",
+      "bytes": 6615,
+      "sha256": "03c622ef8f0e59810df1bbb03e892d80862a2c1d4ac963229e13eb538a0ede52",
+      "role": "s40_readonly_source_summary"
+    },
+    {
+      "artifact_id": "s40_fit_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/fit_summary.json",
+      "bytes": 10928,
+      "sha256": "71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a",
+      "role": "s40_readonly_source_summary"
+    },
+    {
+      "artifact_id": "s40_score_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/score_summary.json",
+      "bytes": 58747,
+      "sha256": "4a3284a280dfab1064c190e493b5eee8bb323fd8e5cb2454e814a73182432b66",
+      "role": "s40_readonly_source_summary"
+    },
+    {
+      "artifact_id": "s40_reconciliation_id_maps",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/reconciliation_id_maps.json",
+      "bytes": 16441,
+      "sha256": "5f784d711f6d4ca696be21ace37b0f5e406c1d1641afcdad2b10c63ed280ad4a",
+      "role": "s40_readonly_source_id_map"
+    }
+  ]
+}

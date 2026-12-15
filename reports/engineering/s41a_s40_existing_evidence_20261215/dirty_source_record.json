@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-15T15:25:52.954228+08:00",
+  "head_commit": "6b50ece6ea7a9ebd3579e36bbca737b80cb63163",
+  "dirty": true,
+  "status_lines": [
+    "?? reports/engineering/s41a_s40_existing_evidence_20261215/",
+    "?? scripts/s41a_verify_and_export.py"
+  ],
+  "files": {
+    "scripts/s41_extract_s40.py": {
+      "bytes": 4662,
+      "sha256": "2034ec3aa1b103327c70c5dfae44f9245ae310812a2229aa9e0ecfc5b28f6ea0"
+    },
+    "scripts/s41a_verify_and_export.py": {
+      "bytes": 43853,
+      "sha256": "b0908d4077b79a9c6ed0c2ec318e9e581f5f30fdb52a81ebf3079cc60f3d32fa"
+    },
+    "tests/test_s41_evidence.py": {
+      "bytes": 3823,
+      "sha256": "af2abf544cf500665134920202ccd611c374164d2f0b966d7987f8c5a9b59363"
+    },
+    "manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml": {
+      "bytes": 5628,
+      "sha256": "3ddeaed286b573de8b2b141473da4152795469af9561f1eda3e8f9e1660b72fa"
+    }
+  }
+}

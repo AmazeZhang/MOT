@@ -1,0 +1,65 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-15T15:25:52.956499+08:00",
+  "reviewer_or_process": "scripts/s41a_verify_and_export.py",
+  "checks": [
+    {
+      "name": "s40_source_hashes_and_protocol_locks",
+      "status": "PASS",
+      "command": "Verify artifacts.json (25a80087...), split (dd0b7fef...), score_summary, fit_summary, lock_summary, reconciliation_id_maps",
+      "evidence": [
+        "evidence/prediction_checks.json"
+      ],
+      "scope": "s40_m3_output_controls_v1_20261215"
+    },
+    {
+      "name": "s40_csv_coverage_and_source_parity",
+      "status": "PASS",
+      "command": "agg=7/7 (diff=0.0), pseq=56/56 (diff=0.0)",
+      "evidence": [
+        "evidence/prediction_checks.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "s41_extract_s40_and_56_prediction_hashes",
+      "status": "PASS",
+      "command": "56/56 prediction files SHA-256 verified vs fit_summary.locked_prediction_sha256",
+      "evidence": [
+        "evidence/s40_existing.json",
+        "evidence/prediction_checks.json"
+      ],
+      "scope": "predictions/{A0..M3}/dancetrack*.txt"
+    },
+    {
+      "name": "prediction_row_counts_frame_bounds_unique_keys_score_order",
+      "status": "PASS",
+      "command": "78,549 rows/arm, 1<=frame<=T, 0 dup (frame,id), identical (frame,id,score) order across 7 arms x 8 seqs",
+      "evidence": [
+        "evidence/prediction_checks.json"
+      ],
+      "scope": "motion_dev8_56_files"
+    },
+    {
+      "name": "clear_overlap_reference_counts_and_identities",
+      "status": "PASS",
+      "command": "A0/M3/MIX idsw=630/814/925, A0/M3 after_gap=504/505, consecutive=idsw-after_gap",
+      "evidence": [
+        "evidence/s40_existing.json",
+        "diagnostics.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "cpu_only_no_gt_no_gpu_probe_resource_bounds",
+      "status": "PASS",
+      "command": "CUDA_VISIBLE_DEVICES='', gpu_probed=False, elapsed=1.398s <= 1800s, peak_ram=1.0497 GiB <= 2.0",
+      "evidence": [
+        "environment_summary.json",
+        "run_manifest.json"
+      ],
+      "scope": "S41-A"
+    }
+  ]
+}

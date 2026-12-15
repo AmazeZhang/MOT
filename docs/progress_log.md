@@ -2365,3 +2365,25 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 写入[创新台账](research_governance/innovation_registry.md)、[任务书](a2a/S41_HOTA_PREFIX_AUDIT_TASK.md)、[协议](../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)及 [LATEST](a2a/LATEST.md)。A 只核对既有文件，B 需独立授权。未发令、未建结果包、未访问服务器原始输入、未运行新的 TrackEval 或 GPU，未提交推送。
 - [提取器](../scripts/s41_extract_s40.py)和[测试](../tests/test_s41_evidence.py)经本地 unittest 四项通过，覆盖模拟源表、预测缺失、计数越界、源哈希异常及两帧有理数构造。核对 YAML、来源与切分哈希、8 段 7,565 帧、56 行历史覆盖、预算、停止条件、文档链接及 git diff --check。数学构造不代表真实换配率，B 实现归服务器。
 - 下一步仅下发 S41-A v1。回传 clear_overlap、逐段键与哈希核验后停止。A 缺证标不确定，B 不自动启动，S40 不重开。
+
+
+<!-- S41A_RUNTIME_HANDOFF -->
+## 2026-12-15 · S41-A S40 既有证据只读补交与预测锁定核验完成（`A_PASS_STOP_FOR_REVIEW` · 纯 CPU `0.000 GPUh` · S41-B 未下发）
+
+### 已完成
+
+- **纯 CPU 只读合规与单测验收**：同步 `origin/main`（`HEAD = 6b50ece`）后严格按 [`s41_hota_prefix_audit_v1_20261215.yaml`](../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)（`A_ONLY`）先在 `s01-motip` CPU 环境跑通 `tests/test_s41_evidence.py`（`4 passed`），随后运行 [`scripts/s41_extract_s40.py`](../scripts/s41_extract_s40.py) 与只读核验导出脚本 [`scripts/s41a_verify_and_export.py`](../scripts/s41a_verify_and_export.py)。全程 `CUDA_VISIBLE_DEVICES=""`、`gpu_probed = false`、`0.0 GPUh`、`1.398s`（`<= 30m`）、峰值 RAM `1.0497 GiB <= 2.0`、零 GT 读取、零 TrackEval/重训/重评、零修改 S40 原件，未触碰 S41-B。
+- **A0（源锁与哈希）**：锁定并核对 S40 `artifacts.json`（`4,711 B`, `25a800871aabd986ea256005d4ccf11c2c85924bc9b301f93fb6cdf9e848ac89`）、切分（`2,786 B`, `dd0b7fef...`）及服务器 4 份源 JSON（`score_summary.json` `58,747 B` `4a3284a2...`、`fit_summary.json` `10,928 B` `71a3abb1...`、`lock_summary.json` `6,615 B` `03c622ef...`、`reconciliation_id_maps.json` `16,441 B` `5f784d71...`），与 S40 清单和 S41 协议 100% 一致；`56/56` 预测文件 SHA-256 与 `locked_prediction_sha256` 全部吻合（`all_predictions_verified = true`）。
+- **A1（CSV、逐行键序与 `clear_overlap` 实测提取）**：
+  - S40 `aggregate_metrics.csv`（`7/7`）与 `per_sequence_metrics.csv`（`56/56`）相对 `score_summary.json` 最大绝对差 `0.000e+00`；`56/56` 预测 `.txt` 每臂总行数严格等于 `78,549`、帧号全部落在 `[1, seqLength]`、`0` 重复 `(frame, id)` 键，全 `8` 序列在全部 `7` 臂间 `(frame, id, score)` 顺序完全一致；
+  - 提取 `evidence/s40_existing.json` 与 `evidence/prediction_checks.json`：7 臂总体 `(idsw / after_gap / consecutive / high_overlap_iou030)` 分别为 `A0 (630 / 504 / 126 / 430)`、`A1 (681 / 505 / 176 / 464)`、`SCALE (637 / 510 / 127 / 442)`、`MIX (925 / 484 / 441 / 667)`、`LIN22 (943 / 552 / 391 / 715)`、`NO_CONTEXT (816 / 502 / 314 / 587)`、`M3 (814 / 505 / 309 / 585)`，精确匹配 `A0/M3/MIX idsw = 630/814/925`、`A0/M3 after_gap = 504/505`（S38 参考口径）与 `consecutive = idsw - after_gap`。同时确认服务器磁盘仅有按 `(arm, seq)` 分组的整型计数，无落盘逐事件 CLEAR 表或 `after_gap × high_overlap_iou030` 交叉表。
+
+### 验收与产物
+
+- 报告包：[`reports/engineering/s41a_s40_existing_evidence_20261215/`](../reports/engineering/s41a_s40_existing_evidence_20261215/README.md)（含 `README.md`、`run_manifest.json`、`checks.json`、`diagnostics.json`、`environment_summary.json`、`dirty_source_record.json`、`artifacts.json` 及 `evidence/{s40_existing,prediction_checks}.json`）。
+- 同步更新 `docs/a2a/LATEST.md` 与 `reports/README.md`；工作树保留待审阅，未执行 `git commit/push`。
+
+### 限制与下一步
+
+- 本阶段仅验证现有 S40 产物完整性与 CLEAR 边际汇总（因无逐事件表，不可推测 `after_gap` 与 `high_overlap_iou030` 的交叉重叠分布）；S40 `M3` 机制路线维持 `STOP_MECHANISM_ROUTE_NO_RETUNING`。
+- **精确下一步**：呈报研究端与用户审阅 S41-A 交付包（`A_PASS_STOP_FOR_REVIEW`），待研究端复核且用户另行显式下发指令后才决定是否开展 S41-B（未经授权绝不自动运行 B、不动 GPU、不提交推送）。
