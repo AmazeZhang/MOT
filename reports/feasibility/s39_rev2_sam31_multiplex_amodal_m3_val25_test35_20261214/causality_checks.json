@@ -1,0 +1,5 @@
+{
+  "sam31_native_causality_disclosure": "SAM 3.1 Object Multiplex natively uses hotstart_delay=15 and recondition_every_nth_frame=16 (15-frame streaming confirmation buffer). Downstream M3 AmodalRefinerMLP is strictly 0-frame online and ST-IDC is strictly <=60-frame causal (verified by 200f vs 260f->200f truncation parity).\n",
+  "val25_dt0004": null,
+  "test35_dt0003": null
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": "mot-report-v1",
+  "stage_a0": {
+    "status": "PASS",
+    "begin": "2026-12-14T22:25:07.612047+08:00",
+    "at": "2026-12-14T22:25:19.537768+08:00",
+    "sam31_checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "third_party_sam3_commit": "e5c4f025d249bee7882e25251e6c331f3830d101",
+    "threshold_inspection": {
+      "upstream_interactivity_propagate_accepts_output_prob_thresh": true,
+      "upstream_interactivity_forwards_to_super": false,
+      "upstream_tracking_base_uses_output_prob_thresh_in_body": false,
+      "effective_detector_thresh_attr": "predictor.model.score_threshold_detection (upstream builder default 0.4)",
+      "effective_birth_thresh_attr": "predictor.model.new_det_thresh (upstream builder default 0.65)",
+      "s39r2_synchronization_policy": "For each scanned prob_thresh in {0.50, 0.60, 0.70}: set default_output_prob_thresh=th AND synchronize predictor.model.score_threshold_detection=th and predictor.model.new_det_thresh=max(0.65, th).",
+      "run_backbone_and_detection_uses_score_threshold_detection": true
+    },
+    "passed": true
+  },
+  "stage_a1": {
+    "at": "2026-12-15T01:11:42.926864+08:00",
+    "status": "GATE_FAIL",
+    "passed": false,
+    "locked_safe_batch_size": 2,
+    "dense_crowd_peak_vram_gib": 12.28455638885498,
+    "dev8_max_peak_vram_gib": 14.101250171661377,
+    "max_peak_vram_gib": 14.101250171661377,
+    "projected_6gpu_train40_val25_hours": 1.3572493330879714,
+    "winning_prob_thresh": 0.7,
+    "winning_tag": "th_070",
+    "winning_cache_dir": "/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/cache/dev8_cal/th_070",
+    "winning_dev8_M31_A0": {
+      "HOTA": 31.99251890182495,
+      "DetA": 36.517760157585144,
+      "AssA": 28.483903408050537,
+      "IDF1": 31.8495217006719,
+      "MOTA": 1.4957027830182863,
+      "IDSW": 2043,
+      "FP": 43177,
+      "FN": 34666,
+      "Frag": 6663
+    },
+    "winning_dev8_M31_A2_ZS": {
+      "HOTA": 35.06135046482086,
+      "DetA": 41.91278517246246,
+      "AssA": 29.634717106819153,
+      "IDF1": 34.45278222003527,
+      "MOTA": 16.281335158263357,
+      "IDSW": 3784,
+      "FP": 36311,
+      "FN": 27800,
+      "Frag": 5949
+    },
+    "s36_dev8_a0_anchor": 56.827,
+    "delta_over_s36_dev8_a0": -24.834481098175047,
+    "sweep_rows": [
+      {
+        "prob_thresh": 0.5,
+        "tag": "th_050",
+        "arm": "M31_A0_NATIVE_SAM31",
+        "frames": 7565,
+        "HOTA": 31.870564818382263,
+        "DetA": 37.15113401412964,
+        "AssA": 27.864286303520203,
+        "IDF1": 32.17796001600675,
+        "MOTA": -5.633854918063108,
+        "IDSW": 2217,
+        "FP": 51838,
+        "FN": 31613,
+        "Frag": 8163,
+        "max_peak_vram_gib": 14.097883224487305,
+        "mean_seq_fps": 2.2074237413244027
+      },
+      {
+        "prob_thresh": 0.5,
+        "tag": "th_050",
+        "arm": "M31_A2_M3_ZERO_SHOT_SAM2",
+        "frames": 7565,
+        "HOTA": 35.395747423172,
+        "DetA": 43.41525137424469,
+        "AssA": 29.187709093093872,
+        "IDF1": 35.83100815138442,
+        "MOTA": 13.156759022922602,
+        "IDSW": 4118,
+        "FP": 43268,
+        "FN": 23043,
+        "Frag": 7197,
+        "max_peak_vram_gib": 14.097883224487305,
+        "mean_seq_fps": 2.2074237413244027
+      },
+      {
+        "prob_thresh": 0.6,
+        "tag": "th_060",
+        "arm": "M31_A0_NATIVE_SAM31",
+        "frames": 7565,
+        "HOTA": 30.71504235267639,
+        "DetA": 36.17447018623352,
+        "AssA": 26.674947142601013,
+        "IDF1": 29.976327875290448,
+        "MOTA": -9.97916127202555,
+        "IDSW": 2352,
+        "FP": 53990,
+        "FN": 32850,
+        "Frag": 7951,
+        "max_peak_vram_gib": 14.101250171661377,
+        "mean_seq_fps": 2.155746323000212
+      },
+      {
+        "prob_thresh": 0.6,
+        "tag": "th_060",
+        "arm": "M31_A2_M3_ZERO_SHOT_SAM2",
+        "frames": 7565,
+        "HOTA": 33.98936092853546,
+        "DetA": 42.21477508544922,
+        "AssA": 27.744117379188538,
+        "IDF1": 33.25442625096816,
+        "MOTA": 9.33180433790799,
+        "IDSW": 4539,
+        "FP": 45066,
+        "FN": 23926,
+        "Frag": 7203,
+        "max_peak_vram_gib": 14.101250171661377,
+        "mean_seq_fps": 2.155746323000212
+      },
+      {
+        "prob_thresh": 0.7,
+        "tag": "th_070",
+        "arm": "M31_A0_NATIVE_SAM31",
+        "frames": 7565,
+        "HOTA": 31.99251890182495,
+        "DetA": 36.517760157585144,
+        "AssA": 28.483903408050537,
+        "IDF1": 31.8495217006719,
+        "MOTA": 1.4957027830182863,
+        "IDSW": 2043,
+        "FP": 43177,
+        "FN": 34666,
+        "Frag": 6663,
+        "max_peak_vram_gib": 12.784698486328125,
+        "mean_seq_fps": 2.2957653026335763
+      },
+      {
+        "prob_thresh": 0.7,
+        "tag": "th_070",
+        "arm": "M31_A2_M3_ZERO_SHOT_SAM2",
+        "frames": 7565,
+        "HOTA": 35.06135046482086,
+        "DetA": 41.91278517246246,
+        "AssA": 29.634717106819153,
+        "IDF1": 34.45278222003527,
+        "MOTA": 16.281335158263357,
+        "IDSW": 3784,
+        "FP": 36311,
+        "FN": 27800,
+        "Frag": 5949,
+        "max_peak_vram_gib": 12.784698486328125,
+        "mean_seq_fps": 2.2957653026335763
+      }
+    ],
+    "stress": {
+      "at": "2026-12-15T00:26:11.089732+08:00",
+      "stress_sequences": [
+        "dancetrack0020"
+      ],
+      "densest_train40_seq": "dancetrack0020",
+      "densest_train40_concurrent_gt": 40,
+      "locked_safe_batch_size": 2,
+      "dense_crowd_peak_vram_gib": 12.28455638885498,
+      "dense_crowd_oom_or_fail_attempts": 0,
+      "attempts": [
+        {
+          "batch_size": 2,
+          "status": "OK",
+          "max_peak_vram_gib": 12.28455638885498,
+          "non_finite_events": 0,
+          "obj_ptr_found_count": 20345,
+          "obj_ptr_zero_padded_count": 0,
+          "num_obj_dropped_total": 0,
+          "per_seq": {
+            "dancetrack0020": {
+              "frames": 583,
+              "peak_vram_gib": 12.28455638885498,
+              "fps": 1.4306829854811924,
+              "max_obj_tracked_frame": 68
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stage_b": {
+    "status": "SKIPPED_STAGE_A1_GATE_FAIL",
+    "passed": false
+  },
+  "stage_c": {
+    "status": "SKIPPED_STAGE_A1_GATE_FAIL",
+    "passed": false
+  },
+  "stage_d": {
+    "status": "SKIPPED_STAGE_A1_GATE_FAIL",
+    "passed": false,
+    "auto_upload_executed": false
+  }
+}

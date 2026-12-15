@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-14T22:25:19.537538+08:00",
+  "protocol_id": "s39_rev2_sam31_multiplex_val25_and_test35_20261214",
+  "protocol_sha256": "6003a692657afa30340f44f7363982c78b3972582b2f3e6daa43920d6f2c56e8",
+  "code_commit": "f8b9a504b458a61513a31ac7fc5a339531ac31c2",
+  "envs": {
+    "mot_det": {
+      "package_count": 310,
+      "matches_s34_baseline": true
+    },
+    "sam2": {
+      "package_count": 38,
+      "matches_s36_baseline": true
+    },
+    "dfine": {
+      "package_count": 59,
+      "matches_s37_baseline": true
+    },
+    "sam31": {
+      "package_count": 70,
+      "matches_s39_v1_baseline": true
+    }
+  },
+  "assets": {
+    "sam31_checkpoint_path": "/media/imc/data/mot-data/weights/sam31/sam3.1_multiplex.pt",
+    "sam31_checkpoint_resolved": "/media/imc/data/mot-data/facebook__sam3.1_main/sam3.1_multiplex.pt",
+    "sam31_checkpoint_bytes": 3502755717,
+    "sam31_checkpoint_sha256": "0567debeec80ba4ac6369540c6c248025283cb3ff2b92827509e57e2b3541cb6",
+    "third_party_sam3_commit": "e5c4f025d249bee7882e25251e6c331f3830d101",
+    "sam2_m3_train40_s73_sha256": "804b3dd847cb893170ebfdcd266e30b962fb093e6249e999c332425e10ad3776",
+    "s39_v1_artifacts_verified": 19,
+    "dancetrack_yolox_caches_gt_read_false": 100,
+    "threshold_propagation_inspection": {
+      "upstream_interactivity_propagate_accepts_output_prob_thresh": true,
+      "upstream_interactivity_forwards_to_super": false,
+      "upstream_tracking_base_uses_output_prob_thresh_in_body": false,
+      "effective_detector_thresh_attr": "predictor.model.score_threshold_detection (upstream builder default 0.4)",
+      "effective_birth_thresh_attr": "predictor.model.new_det_thresh (upstream builder default 0.65)",
+      "s39r2_synchronization_policy": "For each scanned prob_thresh in {0.50, 0.60, 0.70}: set default_output_prob_thresh=th AND synchronize predictor.model.score_threshold_detection=th and predictor.model.new_det_thresh=max(0.65, th).",
+      "run_backbone_and_detection_uses_score_threshold_detection": true
+    }
+  },
+  "runtime_config": {
+    "text_prompt": "person",
+    "max_num_objects": 128,
+    "multiplex_count": 16,
+    "use_fa3": false,
+    "use_rope_real": true,
+    "compile": false,
+    "warm_up": false,
+    "async_loading_frames": true,
+    "initial_batch_sizes": {
+      "batched_grounding_batch_size": 2,
+      "postprocess_batch_size": 2
+    },
+    "fallback_batch_sizes_if_vram_gt_21gib": {
+      "batched_grounding_batch_size": 1,
+      "postprocess_batch_size": 1
+    },
+    "prob_thresh_calibration_grid_dev8": [
+      0.5,
+      0.6,
+      0.7
+    ],
+    "causality_disclosure": "SAM 3.1 Object Multiplex natively uses hotstart_delay=15 and recondition_every_nth_frame=16 (15-frame streaming confirmation buffer). Downstream M3 AmodalRefinerMLP is strictly 0-frame online and ST-IDC is strictly <=60-frame causal (verified by 200f vs 260f->200f truncation parity).\n"
+  },
+  "st_idc_2cycle_cpu_test": {
+    "rows": 2,
+    "links_committed": 1,
+    "candidates_scored": 2,
+    "max_lookahead_verified": 59,
+    "sample_links": [
+      {
+        "t_commit": 70,
+        "tail_tid": 1,
+        "tail_end": 11,
+        "head_tid": 2,
+        "head_start": 10,
+        "prob": 0.956
+      }
+    ]
+  },
+  "hardware_boot_id": "660f2f27-7b01-4e92-b2e5-7cf5a0f717fe"
+}

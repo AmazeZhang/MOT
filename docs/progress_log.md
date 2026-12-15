@@ -2263,3 +2263,21 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - 本次仅完成协议与任务书冻结（`DESIGN_READY_NOT_RUN`），尚未在服务器运行、尚未产生新实验指标、未执行 `git commit/push`。
 - 下一步：待用户确认后提交推送，交由服务器端新建隔离脚本 `scripts/s39r2_*.py` 执行 S39-rev2 至 Stage E 停机。
+
+
+<!-- S39_REV2_RUNTIME_HANDOFF -->
+## 2026-12-15 · S39-rev2（`Round 2 / 2`）`SAM 3.1 Object Multiplex` 密集显存与 `motion_dev8` 阈值校准止损收官（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS_WITH_DISCLOSURES`）
+
+- **执行与合规**：按冻结协议 [`s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml`](../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)（`version: 2`, `HEAD = f8b9a50`, `Round 2 of 2`）新建完全隔离脚本 `scripts/s39r2_*.py`；四环境（`mot-det 310 / sam2 38 / dfine 59 / sam31 70`）、`third_party/sam3 (e5c4f025)` 与历史 `S21–S39 v1` 100% 不可变，`0` Token 泄露；`35/35` 守卫仅使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰），总耗 **`2.776h`**（`9995.31s <= 9.5h`）/ **`5.490 GPUh`**（`<= 45.0`）/ **`0.215 GiB`** 新增磁盘（`<= 25.0`）。
+- **工程诊断与无损修复（均保留失败日志且零改 `third_party/sam3`）**：
+  1. **密集显存 OOM 修复**：定位上游 `video_tracking_multiplex.py:1427` 笔误导致 `offload_output_to_cpu_for_eval=True` 未能将复用后历史帧退回 CPU、且重条件化向 `output_dict_per_obj` 持续堆积张量；在 `scripts/s39r2_sam31_engine.py` 合入无损 `t - 10` 滑动窗口 + 每百帧清扫 CPU offload（`dancetrack0004` 200 帧实测与原版 `789/789` 行精确等价）并在 `scripts/s39r2_worker.py` 启用 `expandable_segments:True`，将 40 人并发 `dancetrack0020 (bs=2)` 峰值显存从 OOM 降至 **`12.285 GiB`**、1203 帧 `dancetrack0044` 降至 **`14.098–14.101 GiB`**（`<= 22.0`）。
+  2. **移除前 `obj_ptr` 捕获与空桶重重置保护**：分别解决 Step 4 `_tracker_remove_objects` 提前删映射造成的极少数（`<0.05%`）`obj_ptr` 漏采与上游 `video_tracking_multiplex_demo.py:2571` 空桶 `_reset_tracking_results` 误重置崩溃，实现 Stage A1 全 `24` 次 `dev8` 推理 **`293,173 / 293,173` 真实 256 维 `obj_ptr`（`0` 零填充）** 与 `0` NaN。
+- **Stage A0 & Stage A1 实测结果（零 `val25/test35` 泄露）**：
+  - 硬件与速度门全过：密集压测 **`12.285 GiB <= 22.0`**、6 卡 `train40+val25` 投影 **`1.357h <= 4.0h`**；
+  - `motion_dev8`（`8` 段 / `7,565` 帧）三阈值官方 TrackEval + CLEAR 扫描：
+    - `th=0.50`：`M31_A0 = 31.870565`（`51,838 FP / 31,613 FN / 2,217 IDSW`）→ `M31_A2_ZS = 35.395747`（**`+3.525183` HOTA / `+6.264 DetA` / `-8,570 FP & FN`**）；
+    - `th=0.60`：`M31_A0 = 30.715042`（`53,990 FP / 32,850 FN / 2,352 IDSW`）→ `M31_A2_ZS = 33.989361`（**`+3.274319` HOTA**）；
+    - **胜出 `th=0.70`**：`M31_A0 = 31.992519`（`36.518 DetA / 28.484 AssA / 31.850 IDF1 / 1.496 MOTA / 2,043 IDSW / 43,177 FP / 34,666 FN`）→ **`M31_A2_ZS = 35.061350`**（**`+3.068832` HOTA / `+5.395 DetA` / `-6,866 FP & FN`**）。
+  - 机理对照：稀疏 `dancetrack0024`（6 人）达 `86.769 -> 91.420 HOTA`，而拥挤重遮挡 `dt0044/53/20` 因开放词 `"person"` + `recondition_every_nth_frame=16` 大量新生重复/半遮挡碎框，分别跌至 `21.259 / 18.465 / 23.526 HOTA`。因 `31.993 < 57.827`（较 `S36_A0_dev8 = 56.827` 低 **`-24.834`**），严格执行 `on_fail: STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT` 跳过 `Stage B/C/D`，`val25` 与 `test35` 零触碰、零 ZIP 生成或自动上传。
+- **报告、双独立审阅与交接**：导出 [`reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/README.md)（`25/25` `artifacts.json` SHA-256 零误差、`0.000e+00` CSV 偏差），通过双独立只读审阅（[`EXPERIMENT_AUDIT.md`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/EXPERIMENT_AUDIT.md) = **`PASS_WITH_DISCLOSURES`**，[`CLAIMS_FROM_RESULTS.md`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/CLAIMS_FROM_RESULTS.md)，`independent_reproduction: NOT_RUN`）；未自动 `commit/push`。
+- **精确下一步**：由用户审阅本次报告与 `git status` 并决定是否提交推送；研究侧按 `Round 2 of 2` 收官边界停止开放词 `"person"` `SAM 3.1` 扩训，保持 Phase 1（`61.80`）+ Phase 2A（Apache 2.0 `SAM 2.1 + 12K M3 + ST-IDC`, DanceTrack `test35 = 73.5`, SportsMOT `val45 = 78.63`）为论文主力贡献，并将 S39/S39-rev2 作为“基础模型尺度扩展与 `12K M3` 零样本跨代泛化边界”实证材料收归论文。

@@ -1,7 +1,29 @@
 # Latest Experiment Handoff
 
+<!-- S39_REV2_RUNTIME_HANDOFF -->
+## 当前状态 · S39-rev2（`Round 2 / 2` 终局轮）已完成 Stage A0/A1 止损导出并停机待审（`STOPPED_AT_STAGE_A1_DIAGNOSTIC` · 审计 `PASS_WITH_DISCLOSURES` · 硬件全过 / `dev8` 精度门 `31.993 < 57.827` 触发停机 · `Stage B/C/D SKIPPED`）
+
+- **状态声明**：服务器端已拉取 `origin/main`（`HEAD = f8b9a50`）并按冻结协议 [`s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml`](../../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)（`version: 2`, `Round 2 of 2`）执行 **Stage A0 → Stage A1 → Stage E（止损诊断导出与双独立只读审阅）** 后停机。**总耗 `2.776h`（`9,995.31s <= 9.5h`）/ `5.490 GPUh`（`<= 45.0`）/ `0.215 GiB` 新增磁盘（`<= 25.0`）**；`35/35` 守卫严格使用物理 GPU `{1,2,3,4,6,7}`（GPU `0/5` 零触碰），四环境（`mot-det 310 / sam2 38 / dfine 59 / sam31 70`）、`third_party/sam3 (e5c4f025)` 与 `S21–S39 v1` 100% 不可变，**`0` Token 泄露**、零触碰 `val25` 与盲测 `test35`，未自动 `commit/push` 或生成/上传任何 ZIP。
+- **Stage A0 & 工程运行修复（`PASS`）**：
+  - AST 锁定上游 `Sam3MultiplexTracking.propagate_in_video` 有效阈值为 `score_threshold_detection` 与 `new_det_thresh = max(0.65, th)`；
+  - 合入三项严格隔离运行端工程修复（零改动 `third_party/sam3` 源码或模型权重；首轮 OOM/崩溃日志均保留于 `guards/`）：（1）`t - 10` 无损滑动窗口 + 每百帧清扫老帧 CPU offload 与 `expandable_segments:True`（`dancetrack0004` `200f` 与原版 `789/789` 行 `exact_equal=True`）；（2）Step 4 移除前 `obj_ptr` 捕获；（3）`_safe_remove_objects` 空桶误重置保护。
+- **Stage A1 密集人群压测与 `motion_dev8` 阈值校准（零 `val25` 窥探）**：
+  - **硬件门全过**：40 人并发 `dancetrack0020`（GPU 1, `bs=2`）峰值显存 **`12.285 GiB <= 22.0`**（`20,345/20,345` 真实 `obj_ptr`）；全 `dev8` 最高峰值 `14.101 GiB`（1203 帧 `dt0044`）；6 卡 `train40+val25` 投影 **`1.357h <= 4.0h`**；全 24 次 `dev8` 推理 **`293,173/293,173` 真实 256d `obj_ptr`（`0` 零填充）**、`0` 非有限值。
+  - **`motion_dev8`（`8` 段 / `7,565` 帧）官方 TrackEval + CLEAR 实测**：
+    - `th=0.50`：`M31_A0 = 31.871`（`51,838 FP / 31,613 FN / 2,217 IDSW`）→ `M31_A2_ZS = 35.396`（**`+3.525` HOTA**）；
+    - `th=0.60`：`M31_A0 = 30.715`（`53,990 FP / 32,850 FN / 2,352 IDSW`）→ `M31_A2_ZS = 33.989`（**`+3.274` HOTA**）；
+    - **胜出 `th=0.70`**：`M31_A0 = 31.993`（`36.518 DetA / 28.484 AssA / 31.850 IDF1 / 1.496 MOTA / 2,043 IDSW / 43,177 FP / 34,666 FN`）→ **`M31_A2_ZS = 35.061`**（**`+3.069` HOTA / `+5.395` DetA / `-6,866` FP & FN**）。
+  - **门控与止损结论（`GATE_FAIL`: `31.993 < 57.827`）**：开放词 `"person"` 在干净 6 人段 `dt0024` 取得 `86.769 -> 91.420 HOTA`，但在密集重遮挡舞者段（`dt0044/53/20`）因持续重条件新生框造成 `43,177–53,990` 虚警与高漏检，整体较 `S36_A0_dev8 = 56.827` 低 `-24.834`；按 `on_fail: STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT` 严格跳过 `Stage B/C/D`。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/EXPERIMENT_AUDIT.md) = **`PASS_WITH_DISCLOSURES`**（`25/25` `artifacts.json` SHA-256 零误差、`0.000e+00` CSV 偏差、`35/35` 守卫排除 GPU `0/5`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/CLAIMS_FROM_RESULTS.md) 明确界定 `SAM 3.1` 显存/FP 边界与 `12K M3` 零样本跨代增益；
+  - **精确下一步**：请用户审阅本轮代码与报告并确认是否 `git commit/push`；依 `Round 2 of 2` 终局原则终止开放词 `"person"` `SAM 3.1` 路线，保留 Phase 1（`61.80`）+ Phase 2A（Apache 2.0 `SAM 2.1 + 12K M3 + ST-IDC`, DanceTrack `test35 = 73.5`, SportsMOT `val45 = 78.63`）作论文主干贡献（后续仅可选验证检测框条件化 `SAM 3.1` 扩展）。
+
+[权威报告](../../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/README.md) · [实验审计](../../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/CLAIMS_FROM_RESULTS.md) · [S39-rev2 任务书](S39_REV2_SAM31_MULTIPLEX_VAL25_AND_TEST35_TASK.md) · [S39-rev2 冻结协议](../../manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml)
+
+---
+
 <!-- S39_REV2_DESIGN_READY -->
-## 当前任务 · S39-rev2 校准版 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `478K ST-IDC`（`DanceTrack val25` 7 臂 × 3 种子 + 条件盲测 `test35`）已冻结立项（`DESIGN_READY_NOT_RUN` · `Round 2 / 2` 终局轮）
+## 前序立项 · S39-rev2 校准版 `SAM 3.1 Object Multiplex` + 即插即用 `12K M3` & `478K ST-IDC`（`DanceTrack val25` 7 臂 × 3 种子 + 条件盲测 `test35`）已冻结立项（`DESIGN_READY_NOT_RUN` · `Round 2 / 2` 终局轮）
 
 - **状态声明**：研究端结合 S39 v1（`HEAD = 9f14b32`, `AUDIT = PASS`）的精确止损归因，经用户批准于 2026-12-14 冻结 **S39-rev2（`s39_rev2_sam31_multiplex_val25_and_test35_20261214`, `version: 2`, `Round 2 of 2`）**。**尚未在服务器执行、尚未产生新指标、未执行自动 `git commit/push`。**
 - **相比 S39 v1 的两项精准修订（零重训 `SAM 3.1`、四环境不可变、零 `val25` 调参）**：

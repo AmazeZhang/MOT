@@ -1,0 +1,504 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s39_rev2_sam31_multiplex_val25_and_test35_20261214",
+  "version": 2,
+  "status": "STOPPED_AT_STAGE_A1_DIAGNOSTIC",
+  "stage": "E_report_and_dual_audit",
+  "created_at": "2026-12-15T01:15:38.288973+08:00",
+  "protocol": {
+    "path": "manifests/protocols/s39_rev2_sam31_multiplex_val25_and_test35_20261214.yaml",
+    "sha256": "6003a692657afa30340f44f7363982c78b3972582b2f3e6daa43920d6f2c56e8",
+    "deviations": []
+  },
+  "code": {
+    "commit": "f8b9a504b458a61513a31ac7fc5a339531ac31c2",
+    "dirty": true,
+    "scripts": [
+      "scripts/s39r2_amodal.py",
+      "scripts/s39r2_common.py",
+      "scripts/s39r2_preflight.py",
+      "scripts/s39r2_report.py",
+      "scripts/s39r2_sam31_engine.py",
+      "scripts/s39r2_score.py",
+      "scripts/s39r2_st_idc.py",
+      "scripts/s39r2_stage_a1.py",
+      "scripts/s39r2_stage_b.py",
+      "scripts/s39r2_stage_c.py",
+      "scripts/s39r2_stage_d.py",
+      "scripts/s39r2_worker.py"
+    ]
+  },
+  "attempts": [
+    {
+      "run_id": "a1_stress_bs1_0020_g1_r1",
+      "attempt_id": "a1_stress_bs1_0020_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T22:30:51.622490+08:00",
+      "ended_at": "2026-12-14T22:34:49.664973+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 238.0424566268921,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39r2_worker.py', '--physical-gpu', '1', '--img-root', '/media/imc/data/mot-data/datasets/dancetrack/train', '--det-root', '/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train', '--arm', 'M31_A0_NATIVE_SAM31', '--seqs', 'dancetrack0020', '--out-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/stage_a1/dense_stress_bs1', '--prob-thresh', '0.50', '--batch-size', '1', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_stress_bs1_0020_g1_r2",
+      "attempt_id": "a1_stress_bs1_0020_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:06:03.914802+08:00",
+      "ended_at": "2026-12-14T23:13:33.297591+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 449.382773399353,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_stress_bs2_0020_g1_r1",
+      "attempt_id": "a1_stress_bs2_0020_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T22:27:26.538810+08:00",
+      "ended_at": "2026-12-14T22:30:51.408356+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 204.86950612068176,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39r2_worker.py', '--physical-gpu', '1', '--img-root', '/media/imc/data/mot-data/datasets/dancetrack/train', '--det-root', '/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train', '--arm', 'M31_A0_NATIVE_SAM31', '--seqs', 'dancetrack0020', '--out-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/stage_a1/dense_stress_bs2', '--prob-thresh', '0.50', '--batch-size', '2', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_stress_bs2_0020_g1_r2",
+      "attempt_id": "a1_stress_bs2_0020_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T22:58:52.423267+08:00",
+      "ended_at": "2026-12-14T23:06:03.704195+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 431.28091311454773,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_stress_bs2_0020_g1_r3",
+      "attempt_id": "a1_stress_bs2_0020_g1_r3",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:43:20.885272+08:00",
+      "ended_at": "2026-12-14T23:50:37.664992+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 436.77970337867737,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g1_r1",
+      "attempt_id": "a1_th_050_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T23:13:33.748308+08:00",
+      "ended_at": "2026-12-14T23:23:14.678116+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 580.9297704696655,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_050_g1_r2",
+      "attempt_id": "a1_th_050_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.181872+08:00",
+      "ended_at": "2026-12-15T00:04:35.749118+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 837.5672333240509,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g2_r1",
+      "attempt_id": "a1_th_050_g2_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T23:13:33.741493+08:00",
+      "ended_at": "2026-12-14T23:23:12.136491+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 578.3949613571167,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_050_g2_r2",
+      "attempt_id": "a1_th_050_g2_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.143522+08:00",
+      "ended_at": "2026-12-15T00:03:08.228846+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 750.0853111743927,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g3_r1",
+      "attempt_id": "a1_th_050_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:13:33.755352+08:00",
+      "ended_at": "2026-12-14T23:21:51.835813+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 498.0804488658905,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g3_r2",
+      "attempt_id": "a1_th_050_g3_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.183481+08:00",
+      "ended_at": "2026-12-14T23:58:20.565559+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 462.3820631504059,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g4_r1",
+      "attempt_id": "a1_th_050_g4_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T23:13:33.763125+08:00",
+      "ended_at": "2026-12-14T23:23:10.067846+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 576.3046689033508,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39r2_worker.py', '--physical-gpu', '4', '--img-root', '/media/imc/data/mot-data/datasets/dancetrack/train', '--det-root', '/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train', '--arm', 'M31_A0_NATIVE_SAM31', '--seqs', 'dancetrack0044', '--out-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/stage_a1/dev8_rollouts/th_050', '--cache-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/cache/dev8_cal/th_050', '--prob-thresh', '0.50', '--batch-size', '1', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_th_050_g4_r2",
+      "attempt_id": "a1_th_050_g4_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.212360+08:00",
+      "ended_at": "2026-12-15T00:14:32.320641+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 1434.1082684993744,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g6_r1",
+      "attempt_id": "a1_th_050_g6_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-14T23:13:33.811109+08:00",
+      "ended_at": "2026-12-14T23:23:11.644528+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 577.8333778381348,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_050_g6_r2",
+      "attempt_id": "a1_th_050_g6_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.160797+08:00",
+      "ended_at": "2026-12-15T00:02:03.112452+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 684.9516496658325,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g7_r1",
+      "attempt_id": "a1_th_050_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:13:33.812312+08:00",
+      "ended_at": "2026-12-14T23:21:51.828787+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 498.0164523124695,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_050_g7_r2",
+      "attempt_id": "a1_th_050_g7_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-14T23:50:38.221405+08:00",
+      "ended_at": "2026-12-14T23:58:50.550514+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 492.3290958404541,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g1_r1",
+      "attempt_id": "a1_th_060_g1_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.142207+08:00",
+      "ended_at": "2026-12-15T00:16:24.439898+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 104.29765605926514,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_060_g1_r2",
+      "attempt_id": "a1_th_060_g1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:18.948693+08:00",
+      "ended_at": "2026-12-15T00:43:57.480322+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 1058.5316154956818,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g2_r1",
+      "attempt_id": "a1_th_060_g2_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.176226+08:00",
+      "ended_at": "2026-12-15T00:16:24.265031+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 104.08876752853394,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_060_g2_r2",
+      "attempt_id": "a1_th_060_g2_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:18.992405+08:00",
+      "ended_at": "2026-12-15T00:39:04.662957+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 765.6705482006073,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g3_r1",
+      "attempt_id": "a1_th_060_g3_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.158683+08:00",
+      "ended_at": "2026-12-15T00:16:24.567022+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 104.40830731391907,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_060_g3_r2",
+      "attempt_id": "a1_th_060_g3_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:19.006308+08:00",
+      "ended_at": "2026-12-15T00:33:56.097931+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 457.09160709381104,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g4_r1",
+      "attempt_id": "a1_th_060_g4_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.190756+08:00",
+      "ended_at": "2026-12-15T00:16:19.921080+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 99.73028612136841,
+      "exit_code": 1,
+      "failure_reason": "Command '['/media/imc/data/mot-data/envs/sam31/bin/python', '/home/imc/yzy/MOT/scripts/s39r2_worker.py', '--physical-gpu', '4', '--img-root', '/media/imc/data/mot-data/datasets/dancetrack/train', '--det-root', '/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train', '--arm', 'M31_A0_NATIVE_SAM31', '--seqs', 'dancetrack0044', '--out-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/stage_a1/dev8_rollouts/th_060', '--cache-dir', '/media/imc/data/mot-data/runs/s39_rev2_sam31_multiplex_val25_and_test35_20261214/cache/dev8_cal/th_060', '--prob-thresh', '0.60', '--batch-size', '2', '--skip-existing']' returned non-zero exit status 1."
+    },
+    {
+      "run_id": "a1_th_060_g4_r2",
+      "attempt_id": "a1_th_060_g4_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:18.968259+08:00",
+      "ended_at": "2026-12-15T00:50:57.348729+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 1478.3804557323456,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g6_r1",
+      "attempt_id": "a1_th_060_g6_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.113216+08:00",
+      "ended_at": "2026-12-15T00:16:23.983455+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 103.87019062042236,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_060_g6_r2",
+      "attempt_id": "a1_th_060_g6_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:18.995560+08:00",
+      "ended_at": "2026-12-15T00:37:49.050707+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 690.05513215065,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_060_g7_r1",
+      "attempt_id": "a1_th_060_g7_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T00:14:40.148851+08:00",
+      "ended_at": "2026-12-15T00:16:24.160136+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 104.01123595237732,
+      "exit_code": -15,
+      "failure_reason": "parallel wave cancelled after sibling failure"
+    },
+    {
+      "run_id": "a1_th_060_g7_r2",
+      "attempt_id": "a1_th_060_g7_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:26:19.005861+08:00",
+      "ended_at": "2026-12-15T00:34:32.826267+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 493.8204002380371,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g1_r1",
+      "attempt_id": "a1_th_070_g1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.296149+08:00",
+      "ended_at": "2026-12-15T01:08:45.392254+08:00",
+      "physical": [
+        1
+      ],
+      "gpu_seconds": 1060.0960929393768,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g2_r1",
+      "attempt_id": "a1_th_070_g2_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.364414+08:00",
+      "ended_at": "2026-12-15T01:03:42.597580+08:00",
+      "physical": [
+        2
+      ],
+      "gpu_seconds": 757.2331535816193,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g3_r1",
+      "attempt_id": "a1_th_070_g3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.399796+08:00",
+      "ended_at": "2026-12-15T00:58:37.722124+08:00",
+      "physical": [
+        3
+      ],
+      "gpu_seconds": 452.3223145008087,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g4_r1",
+      "attempt_id": "a1_th_070_g4_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.401819+08:00",
+      "ended_at": "2026-12-15T01:09:50.108201+08:00",
+      "physical": [
+        4
+      ],
+      "gpu_seconds": 1124.7063694000244,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g6_r1",
+      "attempt_id": "a1_th_070_g6_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.328734+08:00",
+      "ended_at": "2026-12-15T01:00:23.223554+08:00",
+      "physical": [
+        6
+      ],
+      "gpu_seconds": 557.8948061466217,
+      "exit_code": 0,
+      "failure_reason": null
+    },
+    {
+      "run_id": "a1_th_070_g7_r1",
+      "attempt_id": "a1_th_070_g7_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T00:51:05.360371+08:00",
+      "ended_at": "2026-12-15T00:59:41.657586+08:00",
+      "physical": [
+        7
+      ],
+      "gpu_seconds": 516.297201871872,
+      "exit_code": 0,
+      "failure_reason": null
+    }
+  ],
+  "resources": [
+    {
+      "run_id": "s39_rev2_sam31_multiplex_val25_and_test35_20261214",
+      "physical_gpu_ids": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "wall_seconds": 9995.31,
+      "gpu_device_hours": 5.49,
+      "extra_disk_gib": 0.215
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-15T00:26:11.089732+08:00",
+  "stress_sequences": [
+    "dancetrack0020"
+  ],
+  "densest_train40_seq": "dancetrack0020",
+  "densest_train40_concurrent_gt": 40,
+  "locked_safe_batch_size": 2,
+  "dense_crowd_peak_vram_gib": 12.28455638885498,
+  "dense_crowd_oom_or_fail_attempts": 0,
+  "attempts": [
+    {
+      "batch_size": 2,
+      "status": "OK",
+      "max_peak_vram_gib": 12.28455638885498,
+      "non_finite_events": 0,
+      "obj_ptr_found_count": 20345,
+      "obj_ptr_zero_padded_count": 0,
+      "num_obj_dropped_total": 0,
+      "per_seq": {
+        "dancetrack0020": {
+          "frames": 583,
+          "peak_vram_gib": 12.28455638885498,
+          "fps": 1.4306829854811924,
+          "max_obj_tracked_frame": 68
+        }
+      }
+    }
+  ]
+}
