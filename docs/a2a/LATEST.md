@@ -1,6 +1,16 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · S42 研究端复核完成，路线关闭，当前无执行任务
+## 2026-12-15 · 当前唯一候选任务 S43 v1，设计完成，尚未执行
+
+[研究决策与查新](../research/phase3_icml_identity_recovery_20261215.md) · [实验端任务书](S43_SHARED_VIEW_CYCLES_TASK.md) · [版本化协议](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml) · [数学夹具](../../manifests/fixtures/s43_cycle_contract_v1.json)
+
+**状态为 DESIGN_READY_NOT_RUN。** S42 已关闭。用户将 S43 v1 明确交给实验端后，才启动首次筛选。实验端负责实现并冻结代码和执行快照。研究端尚未运行数据、探测 GPU 或取得 S43 分数。首步只在 CPU 核验资产、复现 MK3 和检查 train32 的可改动空间。A 不通过立即停止。B、C、D 仅在各自前置门和预算允许时自动推进。最后必停，不扩至正式验证或测试。
+
+可转交给实验端的指令如下。
+
+> 请按 S43_SHARED_VIEW_CYCLES_TASK.md 和 s43_shared_view_cycles_v1_20261215.yaml 仅执行 S43 第一轮。锁定 5358696 的已核验输入及本次设计文件，先跑 A。过门后严格遵守单卡 UUID 预检及 0/5 禁令，累计不超过 2.5 GPUh。保持 MK3 框、候选与 12 套标定预算一致，锁定 14×8 输出后才读取 dev8 GT。任何停止条件触发时保留原件并回传，不调参、不自动扩跑、不提交推送。
+
+### 历史决策 · S42 研究端复核完成，路线关闭
 
 [权威 004 报告](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [研究端复核](../research/s42_resume_004_review_20261215.md)。VALUE 62.087，MK3 63.527，KEEP 63.123，八项仅 DetA 通过。GT 辅助结果不可部署。仅重复使用的 dev8 和 seed 73。维持 FAIL_CLOSE_S42_NO_RETUNE，禁止续跑、调参或自动扩集。下一步将负消融归入学位论文。ICML 方向先评估独立身份信息的来源与可用性，无新服务器任务。
 

@@ -1,0 +1,125 @@
+protocol_id: s43_shared_view_cycles_v1_20261215
+version: 1
+date: "2026-12-15"
+status: DESIGN_READY_NOT_RUN
+base_commit: 53586967bb379622fa672167d833a778f3b01706
+task: docs/a2a/S43_SHARED_VIEW_CYCLES_TASK.md
+rationale: docs/research/phase3_icml_identity_recovery_20261215.md
+authorization: "Design handoff only. On explicit user dispatch of S43 v1, A through D advance automatically only on the stated gates. No background execution or automatic confirmation."
+question: "At equal candidate support, can shared per-observation uncertainty in the gain over keeping the incumbent correct persistent ID swaps better than calibrated point scores and equally many edits?"
+claim_scope: "Frozen encoder, postprocessing on MK3, adjacent visible block boundaries, engineering and development evidence only. No true-ID, online, distributional or HOTA guarantee."
+round: 1
+max_rounds: 2
+prior_access: "S01-S42 outcomes including dev8, val, and user-recorded test scores known. No S43 scores inspected. No external preregistration."
+paths:
+  repo: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  under_data:
+    frames: datasets/dancetrack/train
+    s0: runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+    s40_fit: runs/s40_m3_output_controls_v1_20261215/fit_summary.json
+    s42_lock: runs/s42_association_value_v1_20261215/stage_a/provenance_lock.json
+    dev_ref: runs/s42_stage_b_resume_004_v1_1_20261215/predictions/MK3
+    dino_repo: weights/dinov2/dinov2_repo
+    dino_weight: weights/dinov2/dinov2_vitb14_reg4_pretrain.pth
+    feature_python: envs/sam2/bin/python
+    score_python: envs/s01-motip/bin/python
+    evaluator: third_party/MOTIP/TrackEval
+    output: runs/s43_shared_view_cycles_v1_20261215
+  report: reports/feasibility/s43_shared_view_cycles_v1_20261215
+locks:
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  manifests/fixtures/s43_cycle_contract_v1.json: 20b6740fae4b9ad7dc846f6bd2ee561110c8ec971e55056c97e4db5c83427c47
+  reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/evidence/stage_r2_prediction_lock.json: b0c3b4a2981783f9fa30213eb733685ff4bcf84888cd1506d1dec092405950d8
+  reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/artifacts.json: 9a3d884ecff41c27950b17671307ebd3d18485c8a4683bbc43314a97ed473350
+  reports/feasibility/s35_rev2b_ca_bisam_full_overnight_20261212/runtime_lock.json: 7abfb0fcebcaca2252a8b7dacaffba80844c8396dc9b2cec3318c7b2fc02a5ed
+  reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/hardware_preflight.json: 692bf370c6db2cf2c7d5df47a583e31dc602d064a08a282b5baf1e252a04a824
+  scripts/s42_decoders.py: 1c7fd93791a2e21667bb4b689c79540b3a984a14b2e197465edbc09d684b6f4d
+  scripts/s42_common.py: 0f2e1c56114dcd98bf12a5d9d4faaa818d8822312643f930f41106ee48d85328
+  scripts/s42_score_helper.py: ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691
+inputs:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  cal: {key: motion_train, videos: 32, frames: 34231}
+  dev: {key: motion_dev, videos: 8, frames: 7565}
+  frames: "Manifest order. Each sequence 1..seqLength inclusive including empty frames. Validate counts against seqinfo and S42 provenance."
+  overlap: "YOLOX-X train40 includes dev8, initialized with MOT17/CrowdHuman lineage. S40 MIX fitted on train32. SAM2.1 and DINOv2 pretraining overlap unknown. Both splits previously inspected."
+  upstream: "Per video replay S42 MK3 using S36 cache and S40 exact alpha. Kinematic 0.35, W=60, original dedup. Attach source key (seq,frame,S0_tid) to each retained row before sort, no approximate reverse match."
+  fit_sha256: 71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a
+  mix_alpha: 0.9076528040395438
+  expected_dev_rows: 78531
+  dev_MK3: {HOTA: 63.5270893573761, DetA: 82.15113878250122, AssA: 49.2754191160202, IDF1: 62.956837687151534, MOTA: 89.71627270373249, IDSW: 904, FP: 2434, FN: 5002, Frag: 1305}
+  dino: {name: dinov2_vitb14_reg, bytes: 346393545, sha256: 73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71, license: Apache-2.0}
+  gt: "Generate candidate graph and manifest before GT. train32 GT only in isolated opportunity/calibration/evaluation. No S43 dev GT reads until every dev prediction is locked. No GT in descriptors, candidate construction, action or replay. dev GT only for scoring and post-lock diagnosis."
+  prohibited: [val25, test35, SportsMOT, MOT17, external_download, prompt_tuning, upstream_retraining, upstream_detector_or_SAM_inference, background_jobs, uploads]
+common:
+  seed: 73
+  learned_network_parameters: 0
+  selected_scalar_penalties: 12
+  optimizer_steps: 0
+  training_exposures: 0
+  checkpoint_selection: "None. One frozen DINOv2, one scalar penalty per scored rule fitted only on train32. Seed controls engineering only, no seed inference."
+  timing: "Postprocessor. First block identity. 15-frame nonoverlapping blocks starting at 1, clip final at T. At end of block t decide labels for t using only blocks t-1,t of frozen MK3. Up to 14 more frames beyond MK3 availability. No end-to-end online claim."
+  node: "For a cut, eligible original MK3 ID has >=3 rows in each adjacent block. All its rows form the respective node. Never condition on corrected labels."
+  graph: "Undirected edge when eligible IDs have box IoU >=0.10 in at least one common frame across either block. All simple directed cycles of length 2,3,4 using these edges, including reverse orientations. Canonical rotation starts at smallest numeric ID. Deduplicate. Skip entire connected components above 8 vertices in all arms and report coverage."
+  propagation: "At each cut choose disjoint cycles. Permutation pi maps left source i to right source j. P_first(i)=i; P_t(j)=P_prev(pi_inverse(j)). Untouched, absent and newborn keys use identity extension of pi and prior assignment. Keep dormant mappings forever. Emit all MK3 rows replacing only integer ID, no resort, no geometry/score/row edits."
+  sampling: "Per eligible node with at least one admissible cycle, order by frame. Choose zero-based indices 0, floor((n-1)/2), n-1. Same samples, crop support and feature cache for all arms."
+render:
+  boxes: "Use frozen MK3 text xywh exactly. Half-open boxes. For overlap use original coordinates. For crops define 10% extension on each side. RGB via cv2 as S36. Sample 224x112 HxW expanded rectangle by bilinear grid_sample align_corners=False, output pixel centers, outside fill ImageNet mean via normalized zero padding."
+  normalization: "float32 RGB /255, mean [0.485,0.456,0.406], std [0.229,0.224,0.225]. Test mask membership on continuous sample centers. Fill masked pixels with normalized zero after sampling."
+  views:
+    RAW: expanded crop
+    BOX: RAW zero outside target
+    MASK: "BOX additionally zero pixels covered by ANY other same-frame MK3 box except protected central 50% width x 70% height of target."
+    SHIFT: "Negative control on BOX. Flatten inside-target raster indices in row-major order. Circularly shift additional MASK erasure indicators by floor(n_inside/2). Erase exactly as many positions. Report effective changes and overlap."
+  extraction: "Offline strict load from local hub, pretrained=False then strict state_dict, eval + inference_mode. fp32, TF32 off, deterministic algorithms, batch 32 except final, fixed frame/tid/view order. L2 normalize final x_norm_clstoken and mean of x_norm_patchtokens (128x768 per image before mean, exclude CLS/registers). Aggregate each descriptor by L2-normalized mean over the same three rows. No augmentation."
+  other_descriptors: "PTR uses L2-normalized S36 obj_ptrs matched by source key. RGB uses 3 concatenated 16-bin marginal histograms of BOX inside-target RGB before normalization, [0,1] clipped bin=min(15,floor(16*x)). Normalize each row then node as above. Norm <1e-8 maps to zero with count. No nonfinite values."
+scores:
+  unit: "Integer ticks round-to-nearest-even(1e6*clamp(cos,-1,1)), float64 dot of cached normalized descriptors. Directed scores old i->i and new i->pi(i). Delta sums new minus old on moved vertices only. Use exact rational comparisons, no float ties."
+  views: [RAW, BOX, MASK]
+  rules:
+    MOTION: "Negative Euclidean distance between right first center and extrapolated left last center, divided by max(1,left last height). Velocity from first and last left rows over frame gap. Round to ticks, no cosine clamp."
+    PTR: "S36 obj_ptr cosine"
+    RGB: "BOX histogram cosine"
+    CLS: "BOX DINO CLS cosine"
+    RAW: "RAW DINO patch mean cosine"
+    BOX: "BOX DINO patch mean cosine"
+    MASK: "MASK DINO patch mean cosine"
+    MEAN: "Mean of nine patch cosines per edge over the three views on each side. Average before differencing."
+    SYNC: "Minimum cycle Delta over the three synchronized scenarios, one common view index for all left and right nodes."
+    SEP: "Sum over moved i of min(new edge over 9) minus max(old edge over 9)."
+    SHAM: "SHARED using RAW, BOX, SHIFT in place of RAW, BOX, MASK."
+    SHARED: "Primary. Minimum cycle Delta over all 3^(2k) simultaneous assignments of one view per node. Same node view on both incident edges. Exact cycle DP in task. Not an independent minimum per edge."
+  solve: "Except COUNT, per connected component maximize sum [gain(c)-tau*len(c)] over vertex-disjoint cycles with strictly positive penalized gains. Empty allowed. Ties prefer fewer moved IDs, then lexicographically smallest sorted list of canonical numeric cycles. Exact subset enumeration or bitmask DP."
+  extras:
+    BASE: "Unchanged MK3. Always available, same emission schedule."
+    COUNT: "dev matched control. At each cut match total moved IDs of SHARED across all eligible components jointly, allowing reallocation between components within the cut. Maximize MEAN without penalty, including zero/negative cycles, same final lex tie. Always feasible. No GT. Not an independently tuned method."
+    WITNESS: "train32 diagnostic only. Score(i,j) = sum_g matched_count(i,g)*matched_count(j,g)/(rows_i*rows_j), rounded to ticks. All rows per node. Same graph and solve at tau=0. No GT at inference. Neither a deployable method nor an upper bound."
+calibration:
+  thresholds: [zero, p50, p90, p97]
+  definition: "Per rule collect strictly positive raw gain/k from all train32 cycles. Use nearest-rank ceil(p*N), no interpolation. Empty maps to zero. Preserve all four requested labels incl duplicates and hash-linked aliases."
+  select: "Among four train32 TrackEval COMBINED_SEQ HOTA results and BASE as OFF choose max HOTA. Exact ties: fewer moved IDs summed over cuts, then OFF, p97, p90, p50, zero. OFF maps all cuts to identity. Lock all 12 selections before any dev visual extraction."
+  ordering: "Per scope sort run labels by ascending SHA256(UTF8('S43|73|'+scope+'|'+label)); scope cal or dev, labels RULE@threshold for cal, otherwise arm names. Generate COUNT after SHARED, then score in sorted order. Log order and immutable cache hashes."
+  counts: "cal deployable 1+12*4=49 aggregate,1568 per-video, WITNESS separately 1+32. dev 1+12+1=14 aggregate,112 per-video. BASE reused from A for cal. No seed copies. Predictions without actions identical to BASE."
+evaluation:
+  metrics: [HOTA, DetA, AssA, IDF1, MOTA, IDSW, FP, FN, Frag]
+  official: "Pinned S42 TrackEval COMBINED_SEQ points on 0..100 and CLEAR counts. Sequence paired. No averaging clips as official HOTA. Margins are investment criteria, not significance."
+  C: "Max dev HOTA over BASE and all selected rules except SHARED, plus COUNT. Tie priority BASE, rule order listed in task, COUNT."
+  primary_gate_all:
+    SHARED_minus_BASE: {HOTA_min: 1.0, AssA_min: 1.5, IDF1_min: 1.0, DetA_min: -0.30, IDSW_max_increase: 0, strict_HOTA_wins_min: 5}
+    SHARED_minus_C: {HOTA_min: 0.30, AssA_min: 0.30}
+  interpretation: "PASS -> stop for research review, eligible only for separately designed confirmation. FAIL -> close, no retuning or winner replacement. Missing evidence -> INCONCLUSIVE stop."
+stages:
+  A: "CPU only. Provenance, exact MK3 dev hashes, sidecar replay, unit and negative controls, freeze blind graphs. Score train32 BASE and WITNESS separately. Auto B only if WITNESS-BASE >=2 HOTA, >=3 AssA and strictly higher HOTA in >=8/32 videos. Otherwise STOP_SUPPORT. Not a proof of impossibility."
+  B: "Only after A PASS. Isolated single GPU train32 crop smoke on first 32 sorted requests then extraction. Numerical and independence checks. Auto C on complete PASS."
+  C: "CPU train32 calibration only. Auto D only if selected SHARED not OFF, train32 SHARED-BASE HOTA >=0.30 and AssA >0. Otherwise STOP_CAL. No dev scoring."
+  D: "Reverify GPU, extract dev once, CPU 14 arms. Lock 112 outputs before GT, then one score, diagnostics, audit and STOP regardless of results."
+resources:
+  ceilings:
+    A: {wall_hours: 3.0, gpu_hours: 0, new_GiB: 2}
+    B: {wall_hours: 2.0, gpu_hours: 1.5, new_GiB: 6}
+    C: {wall_hours: 3.5, gpu_hours: 0, new_GiB: 4}
+    D: {wall_hours: 2.5, gpu_hours: 1.0, new_GiB: 4}
+  total: {wall_hours: 11, gpu_hours: 2.5, new_GiB: 16, engineering_hours_included: 4, cpu_threads_total: 12, host_RAM_GiB: 32, peak_VRAM_GiB: 18, maximum_GPUs_at_once: 1}
+  preflight: "Immediately before EVERY GPU attempt incl smoke and retries, individually verify allowed physical index/PCI/UUID/allocation against S33 hardware_preflight.json states. No broad GPU enumeration or GPU 0/5 queries. Pick first verified idle allowed card in [1,2,3,4,6,7], no compute or other active allocation. CUDA_DEVICE_ORDER=PCI_BUS_ID, CUDA_VISIBLE_DEVICES=single verified UUID, record logical 0 mapping. CPU stages hide all GPUs."
+  stop: "Any mismatch, no idle allowed card, new Xid/PCIe Link Down/Card not present, disappearance, OOM, nonfinite, failed science gate, changed inputs, missing provenance or exhausted budget -> preserve and stop. Never interfere with unrelated jobs."
+  repairs: "At most 2 cumulative compatibility retries within limits, fresh attempt IDs with lineage. Only paths, API, export or test fixture issues with invariant semantics. Never change precision, batch, data, score, thresholds or gate. No repeat after scientific stop."

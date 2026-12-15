@@ -1,3 +1,5 @@
+> [S43 首轮任务书](../docs/a2a/S43_SHARED_VIEW_CYCLES_TASK.md)和[研究决策](../docs/research/phase3_icml_identity_recovery_20261215.md)已准备。当前没有 S43 运行或成绩。最近完成的实验为下方 S42 004。
+
 > [S42 续跑 004 研究端复核](../docs/research/s42_resume_004_review_20261215.md)已完成。16 组汇总、128 条逐段和独立 ORACLE 齐全。VALUE 对 MK3 为 −1.440 HOTA，对 KEEP 为 −1.036，八门过一，停止。
 
 <!-- S42_004_RUNTIME_HANDOFF -->

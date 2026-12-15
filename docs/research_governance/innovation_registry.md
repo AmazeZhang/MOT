@@ -1,3 +1,7 @@
+## 2026-12-15 · S43 观测共享的身份置换决策，设计就绪，未运行
+
+[研究判断](../research/phase3_icml_identity_recovery_20261215.md) · [任务书](../a2a/S43_SHARED_VIEW_CYCLES_TASK.md) · [v1 协议](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml)。检验同一观测在原配和新配共用视图时，最坏相对收益能否在固定 MK3 行下筛出更可靠的身份置换。闭合换号、DINOv2 和动态规划均有先例。主张限于这项约束的增量与外推性，尚无证据证明首创或达标。固定对照含单视图、独立边、同步、均值、等面积移位和逐切点等量改动。仅首轮设计，八项门槛联立，失败关闭，成功仅允许评议确认方案。S42 保持关闭。
+
 ## 2026-12-15 · S42 边际关联收益回归，004 完成，FAIL_CLOSE_S42_NO_RETUNE
 
 [原研究判断](../research/icml_sota_decision_20261215.md) · [首次停机](../research/s42_round1_return_review_20261215.md) · [004 交接](../a2a/S42_STAGE_B_RESUME_004_TASK.md) · [最终复核](../research/s42_resume_004_review_20261215.md)。24 维 VALUE 在 dev8 seed 73 的 HOTA 为 62.087，低于 MK3 63.527 和 KEEP 63.123，八项门槛只通过 DetA。GT 代理在相同状态下对 KEEP 的 164 个变更块为 74 正、90 负。保留解析特例和负消融，关闭现有实现，不扩跑，不主张边际收益学习有效或已达 SOTA。
