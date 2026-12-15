@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-15T23:25:11.925506+08:00",
+  "stage": "A",
+  "passed": true,
+  "wall_seconds": 23.435833308147267,
+  "gpu_seconds": 15.070416228845716,
+  "gpu_hours": 0.004186226730234921,
+  "run_disk_gib": 0.01643123012036085,
+  "max_rss_mib": 1171.3125,
+  "f_parity": {
+    "train32_rows": 264279,
+    "dev8_rows": 78531,
+    "exact_40_match": true
+  },
+  "unit_tests": {
+    "utility_and_fixtures": {
+      "fixtures_passed": 8,
+      "fixture_q_values_checked": 53,
+      "fixture_max_abs_err": 4.440892098500626e-16,
+      "random_seed73_cases_passed": 100,
+      "random_max_abs_err": 2.220446049250313e-16,
+      "edge_cases_passed": true,
+      "passed": true
+    },
+    "fit_and_count": {
+      "w_reproducible": true,
+      "fold_isolation": true,
+      "off_tie_break": true,
+      "count_tie_break": true,
+      "passed": true
+    },
+    "extra_edge_cases": {
+      "m_gt8_repro": true,
+      "empty_frames": true,
+      "shared_port_separation": true,
+      "unordered_r_canonical": true,
+      "passed": true
+    }
+  },
+  "smoke_96f": {
+    "sequence": "dancetrack0001",
+    "f_start": 608,
+    "f_end": 703,
+    "frames": 96,
+    "cached_rows": 672,
+    "elapsed_seconds": 9.621122743934393,
+    "fps": 9.978045448024545,
+    "peak_vram_gib": 2.7913894653320312,
+    "telemetry": {
+      "persistent_sam2_recoveries": 0,
+      "births": 7,
+      "non_finite_events": 0
+    },
+    "gt_read": false,
+    "physical_gpu": 1,
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "device_name": "NVIDIA GeForce RTX 4090 D",
+    "at": "2026-12-15T23:25:11.308642+08:00",
+    "subproc_wall_seconds": 15.070416228845716,
+    "decoded_r_rows": 672,
+    "decoded_r_frame_min": 608,
+    "decoded_r_frame_max": 703,
+    "smoke_trace_exact_match": true,
+    "smoke_npz_bytes": 291892,
+    "projected_b_gpu_hours": 0.9529532773368583,
+    "projected_d_gpu_hours": 0.21060125450770742,
+    "projected_b_cache_gib": 0.09693278166620681,
+    "projected_d_cache_gib": 0.02142200033025195,
+    "budget_projection_ok": true
+  }
+}

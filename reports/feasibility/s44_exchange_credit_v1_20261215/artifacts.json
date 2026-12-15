@@ -1,0 +1,136 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "STOPPED",
+  "generated_at": "2026-12-16T00:50:09.095712+08:00",
+  "git_paths_relative_to": "report_directory",
+  "server_root": "/media/imc/data/mot-data",
+  "self_hash_excluded": true,
+  "files": [
+    {
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 14080,
+      "sha256": "886ae9a671ce3b41a331186e58a7925c502e330ca4dd8bd62cc810a3cfb509a3"
+    },
+    {
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 9973,
+      "sha256": "22069a4cd0628979eefc043dc0ba0bf97f109231360d71a5adaae1c58749f033"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1474,
+      "sha256": "339550619bba157530b1bfe1724ccf5b7da67a481dc43486395ac60ab4972eb6"
+    },
+    {
+      "path": "aggregate_metrics.csv",
+      "bytes": 7175,
+      "sha256": "863b1b36215ffab01be948f062e9d7fb9e62b3580203042960401f5c07c94fe3"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 20316,
+      "sha256": "defe73097fb4eaaec9d9e6d4cf33807a142859867fd22c7b24ec9962a64f131c"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 1219,
+      "sha256": "b7c9873871d3a4ba108e89a63022a9355b001f2f4f56d9cd5e0f079a38e6fb5f"
+    },
+    {
+      "path": "diagnostics.json",
+      "bytes": 5233,
+      "sha256": "bf8ce29884ce1021172e26843d634a0cccec0503a9538d6280edeed5b273778e"
+    },
+    {
+      "path": "evidence/attempts.json",
+      "bytes": 30631,
+      "sha256": "98cea1563ab6983b1959c6b913ac05f013c04b6dc325f4c8be176286cdba1961"
+    },
+    {
+      "path": "evidence/f_lock.json",
+      "bytes": 5521,
+      "sha256": "09934407340a86853104118af1d69669fd9e5cd021747b671ad6354e8b58a616"
+    },
+    {
+      "path": "evidence/git_dirty.diff",
+      "bytes": 12776,
+      "sha256": "44aa3fb355698be20b0744e78d8bae81c87ab33399f85b0f82b03756f4ed3939"
+    },
+    {
+      "path": "evidence/gpu_preflight_stage_a.json",
+      "bytes": 2156,
+      "sha256": "61016daab56d0f1c41de92f216a9208f19a0033b922473e076c4a7ea89d2a3ff"
+    },
+    {
+      "path": "evidence/gpu_preflight_stage_b.json",
+      "bytes": 2156,
+      "sha256": "0b2f1753c5082214652f6888876b3e740c5b4223a5e76d08c8f079bac28a4c11"
+    },
+    {
+      "path": "evidence/per_sequence_graph_summary.csv",
+      "bytes": 12309,
+      "sha256": "4527bbbadcd0785a11f003ca6bafc01abc042fddf960a36f4c1f3b29b3a21775"
+    },
+    {
+      "path": "evidence/source_hashes.json",
+      "bytes": 1637,
+      "sha256": "0fe084adc08f83f8d4b291f4d02e5861e7debda25c8d692b2403833ff2b7a9fb"
+    },
+    {
+      "path": "evidence/stage_a_lock.json",
+      "bytes": 35624,
+      "sha256": "b7eac67555b71c5e562af33a39dfe4a53cb9ec45b6bf15cd85844c66945d2c96"
+    },
+    {
+      "path": "evidence/stage_a_summary.json",
+      "bytes": 2050,
+      "sha256": "05830b62931319713d8306c326d68aec1a4d9940701eb2ff829c535166786bd4"
+    },
+    {
+      "path": "evidence/stage_b_summary.json",
+      "bytes": 1021,
+      "sha256": "81d8438072a03e8686b2bb21a21fc963f107e20cb82e5111fe5718b6aa04e6a2"
+    },
+    {
+      "path": "evidence/stage_c_arm_provenance.json",
+      "bytes": 5835,
+      "sha256": "c1c295ab69dd345aa5b446fcf4224ed7d7f8d554b9724f8e181c8c14bdef5caf"
+    },
+    {
+      "path": "evidence/stage_c_fits_and_weak_diag.json",
+      "bytes": 42231,
+      "sha256": "e346273c61c72d13fc55927c524625dfd0a6b226631cc91e5f18c4f9970f929d"
+    },
+    {
+      "path": "evidence/stage_c_summary.json",
+      "bytes": 2805,
+      "sha256": "dbdba45ce78d72ed97eda66b63791d0191dcb5f4dae9b556966eddda1addb6e2"
+    },
+    {
+      "path": "evidence/train32_switches_compressed.csv.gz",
+      "bytes": 85072,
+      "sha256": "66fc7023dcfee72575daaa8292496411575fafb3dea86cc52dffc6d93bb140d2"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 4299,
+      "sha256": "db20e39aaa212dd47af55c2c69cc04750f11a73d7ed5ba105b06300aaf48d470"
+    },
+    {
+      "path": "omissions.json",
+      "bytes": 233,
+      "sha256": "684a22c51e3a9d187afcdaf54db4f5f91aa051bf27c64453fd1bd0214fbc778b"
+    },
+    {
+      "path": "per_sequence_metrics.csv",
+      "bytes": 205773,
+      "sha256": "9f26d65b1aa4e5a972e8bb4973ef0a736af55712626d27d57fe1b2375919d4e2"
+    },
+    {
+      "path": "run_manifest.json",
+      "bytes": 3328,
+      "sha256": "3d444e8ae48c141c878c03050bd643a4880c8aa50fecb278575d4ca44ff96c0a"
+    }
+  ],
+  "missing_artifacts": []
+}

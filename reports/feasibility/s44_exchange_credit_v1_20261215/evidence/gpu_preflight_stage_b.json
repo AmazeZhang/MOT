@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-15T23:25:26.556182+08:00",
+  "allowed_order": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "forbidden_never_probed": [
+    0,
+    5
+  ],
+  "probed_by_uuid": {
+    "1": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "2": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "3": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "4": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "6": {
+      "physical_index": 6,
+      "pci_bus_id": "0000:9d:00.0",
+      "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "7": {
+      "physical_index": 7,
+      "pci_bus_id": "0000:9e:00.0",
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    }
+  },
+  "selected": {
+    "physical_index": 1,
+    "pci_bus_id": "0000:35:00.0",
+    "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "memory_total_mib": 24564,
+    "memory_used_mib": 18,
+    "utilization_gpu": 0,
+    "compute_apps": [],
+    "idle_eligible": true
+  }
+}

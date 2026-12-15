@@ -1,0 +1,179 @@
+{
+  "schema_version": "mot-report-v1",
+  "smoke_96f": {
+    "sequence": "dancetrack0001",
+    "f_start": 608,
+    "f_end": 703,
+    "frames": 96,
+    "cached_rows": 672,
+    "elapsed_seconds": 9.621122743934393,
+    "fps": 9.978045448024545,
+    "peak_vram_gib": 2.7913894653320312,
+    "telemetry": {
+      "persistent_sam2_recoveries": 0,
+      "births": 7,
+      "non_finite_events": 0
+    },
+    "gt_read": false,
+    "physical_gpu": 1,
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "device_name": "NVIDIA GeForce RTX 4090 D",
+    "at": "2026-12-15T23:25:11.308642+08:00",
+    "subproc_wall_seconds": 15.070416228845716,
+    "decoded_r_rows": 672,
+    "decoded_r_frame_min": 608,
+    "decoded_r_frame_max": 703,
+    "smoke_trace_exact_match": true,
+    "smoke_npz_bytes": 291892,
+    "projected_b_gpu_hours": 0.9529532773368583,
+    "projected_d_gpu_hours": 0.21060125450770742,
+    "projected_b_cache_gib": 0.09693278166620681,
+    "projected_d_cache_gib": 0.02142200033025195,
+    "budget_projection_ok": true
+  },
+  "stage_b_summary": {
+    "at": "2026-12-16T00:32:14.690422+08:00",
+    "stage": "B",
+    "decision": "PASS_TO_C",
+    "passed": true,
+    "gt_read": false,
+    "wall_seconds": 4009.3074831960257,
+    "gpu_seconds": 3864.411374039948,
+    "gpu_hours": 1.0734476038999856,
+    "new_disk_gib": 0.14277469366788864,
+    "max_rss_mib": 1171.3125,
+    "total_switches_train32": 1350,
+    "total_gap_candidates_train32": 386,
+    "max_weak_m_train32": 251,
+    "fold_train_counts": [
+      {
+        "fold": 0,
+        "fit_switches": 1113,
+        "nonempty_fit_videos": 24
+      },
+      {
+        "fold": 1,
+        "fit_switches": 890,
+        "nonempty_fit_videos": 23
+      },
+      {
+        "fold": 2,
+        "fit_switches": 1043,
+        "nonempty_fit_videos": 23
+      },
+      {
+        "fold": 3,
+        "fit_switches": 1004,
+        "nonempty_fit_videos": 23
+      }
+    ],
+    "blind_bundle_sha256": "0144724d4e3757e1a2c371a8c882b0f981d2c863655f4191d2e747c2cc962b8e",
+    "gate_checks": {
+      "all_32_complete": true,
+      "every_fold_has_data": true,
+      "has_weak_ge3": true,
+      "budget_ok": true
+    }
+  },
+  "stage_c_summary": {
+    "at": "2026-12-16T00:45:17.746498+08:00",
+    "stage": "C",
+    "decision": "STOP_CAL",
+    "passed": false,
+    "wall_seconds": 770.6971498460043,
+    "gpu_hours": 0.0,
+    "new_disk_gib": 0.26259145233780146,
+    "max_rss_mib": 1171.3125,
+    "f_parity_max_diff": 0.0,
+    "selected_rules": {
+      "EDGE": {
+        "selected_rule": "OFF",
+        "selected_condition": "EDGE_OFF",
+        "canonical_scored_arm": "F",
+        "threshold_value": null,
+        "oof_hota": 81.27238750457764,
+        "oof_assa": 73.09161424636841,
+        "n_b_switches": 0,
+        "all_threshold_hota": {
+          "OFF": 81.27238750457764,
+          "m010": 73.72841238975525,
+          "zero": 73.92101883888245,
+          "p010": 74.49525594711304
+        }
+      },
+      "SOLO": {
+        "selected_rule": "OFF",
+        "selected_condition": "SOLO_OFF",
+        "canonical_scored_arm": "F",
+        "threshold_value": null,
+        "oof_hota": 81.27238750457764,
+        "oof_assa": 73.09161424636841,
+        "n_b_switches": 0,
+        "all_threshold_hota": {
+          "OFF": 81.27238750457764,
+          "m010": 80.33273816108704,
+          "zero": 81.08493685722351,
+          "p010": 81.1341643333435
+        }
+      },
+      "END": {
+        "selected_rule": "OFF",
+        "selected_condition": "END_OFF",
+        "canonical_scored_arm": "F",
+        "threshold_value": null,
+        "oof_hota": 81.27238750457764,
+        "oof_assa": 73.09161424636841,
+        "n_b_switches": 0,
+        "all_threshold_hota": {
+          "OFF": 81.27238750457764,
+          "m010": 80.30929565429688,
+          "zero": 80.72959184646606,
+          "p010": 80.90236783027649
+        }
+      },
+      "HALF": {
+        "selected_rule": "OFF",
+        "selected_condition": "HALF_OFF",
+        "canonical_scored_arm": "F",
+        "threshold_value": null,
+        "oof_hota": 81.27238750457764,
+        "oof_assa": 73.09161424636841,
+        "n_b_switches": 0,
+        "all_threshold_hota": {
+          "OFF": 81.27238750457764,
+          "m010": 75.85479617118835,
+          "zero": 77.01284289360046,
+          "p010": 79.00627255439758
+        }
+      },
+      "PHI": {
+        "selected_rule": "OFF",
+        "selected_condition": "PHI_OFF",
+        "canonical_scored_arm": "F",
+        "threshold_value": null,
+        "oof_hota": 81.27238750457764,
+        "oof_assa": 73.09161424636841,
+        "n_b_switches": 0,
+        "all_threshold_hota": {
+          "OFF": 81.27238750457764,
+          "m010": 79.89299893379211,
+          "zero": 80.20131587982178,
+          "p010": 80.93342781066895
+        }
+      }
+    },
+    "gate_c_checks": {
+      "phi_not_off": false,
+      "phi_oof_hota_ge_f_plus_020": false,
+      "phi_oof_hota_minus_f": 0.0,
+      "phi_oof_assa_gt_f": false,
+      "phi_oof_assa_minus_f": 0.0,
+      "phi_diff_from_end_videos_count": 0,
+      "phi_diff_from_end_videos": [],
+      "budget_ok": true
+    },
+    "witness_hota_train32": 80.67936301231384,
+    "unique_scored_count": 21
+  },
+  "stage_d_summary": null
+}

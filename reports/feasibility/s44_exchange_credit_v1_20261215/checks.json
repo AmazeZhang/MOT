@@ -1,0 +1,55 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "executed_at": "2026-12-16T00:50:09.092556+08:00",
+  "reviewer_or_process": "scripts/s44_export.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "evidence": [
+        "F parity 40/40",
+        "no duplicate (frame,id)"
+      ]
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "evidence": [
+        "agg=32 (32)",
+        "seq=760 (760)"
+      ]
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "evidence": [
+        "readback_cells=6237",
+        "max_abs_diff=0.000e+00"
+      ]
+    },
+    {
+      "name": "paired_comparison_compatibility",
+      "status": "PASS",
+      "evidence": [
+        "all F/B/cal/dev arms share exact public F detection rows"
+      ]
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "evidence": [
+        "8 fixtures",
+        "100 Random(73)",
+        "96f smoke trace parity"
+      ]
+    },
+    {
+      "name": "artifact_hashes_and_safe_export",
+      "status": "PASS",
+      "evidence": [
+        "self-verified via artifacts.json"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,24 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 当前唯一任务 S44 v1，夜间首轮，设计完成，未执行
+<!-- S44_RUNTIME_HANDOFF -->
+## 2026-12-16 · S44 Round 1 服务器执行完成并按门停机（`STOP_CAL` · Stage C 标定终止 · `1.0776 GPUh`）
 
-[服务器任务书](S44_EXCHANGE_CREDIT_TASK.md) · [冻结设计](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml) · [数学夹具](../../manifests/fixtures/s44_exchange_credit_v1.json) · [研究判断](../research/s44_icml_decision_20261215.md)
+- **状态声明**：服务器端按 [`S44_EXCHANGE_CREDIT_TASK.md`](S44_EXCHANGE_CREDIT_TASK.md) 与 [`s44_exchange_credit_v1_20261215.yaml`](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)（`8926fc1`）新建隔离脚本 `scripts/s44_{common,mk3,graph,utility,fit,sam_reverse,stage_a,stage_b,stage_c,stage_d,export}.py` 执行 **S44 Round 1**：完成 **Stage A（`PASS`）→ Stage B（`PASS_TO_C`）→ Stage C（`STOP_CAL`）** 与双独立只读审阅后已按门停机，**Stage D 严格 `NOT_RUN`（零 `dev8` 反向推理、零 `dev8` GT 读取）**。总墙钟 `4,803.4 s`（`1.334 h <= 10.50 h`）、单卡 **`1.0776 GPUh <= 3.70 GPUh`**（仅定向预检并用物理 GPU `1` `RTX 4090 D`，物理 `0/5` 零探测零接触）、新增运行磁盘 `0.422 GiB <= 16 GiB`、峰值 RSS `1,171.3 MiB <= 32 GiB`，未自动 `commit/push` 或开启第二轮。
+- **Stage A & Stage B 工程与盲态结果（`PASS`）**：
+  - **`Stage A`（`23.44s`, `0.0042 GPUh`）**：`23/23` 仓库锁（其中 `2` 份 S42-004 CSV 因工作区 CRLF 以 `git HEAD`/LF 归一化匹配）与全部上游缓存/权重通过；`40/40` `F`（MK3）与 S43 BASE（`264,279` 行）及 S42-004 MK3（`78,531` 行）逐字节哈希一致；`8` 夹具（`max_err = 4.44e-16`）、`100` `Random(73)`（`max_err = 2.22e-16`）与边缘单测全过；`dancetrack0001` 末尾 `703..608` 96 帧反向冒烟 `9.98 FPS`、`2.79 GiB` 显存、`dt0001` 检测/图像偏移哈希逐帧对齐；
+  - **`Stage B`（`4,009.31s`, `1.0734 GPUh`, `gt_read=false`）**：`32/32` `train32`（`34,231` 帧）全片反向推理与构图锁定，产成 **`257,910` 锚点、`257,911` 短段、`680` 重叠丢弃 B 边、`1,350` 开关（含 `386` 真实跨缺口 `dt>=2` 候选）、`61` 弱连通分量（`max_weak_m = 251`）**，4 折均非空（`1113/890/1043/1004` 开关），盲包于 GT 读取前锁定。
+- **Stage C（`770.70s`, 纯 CPU `0.0 GPUh`）核心结果与 Gate C（`0/4 -> STOP_CAL`）**：
+  - **官方 `motion_train32` TrackEval `COMBINED_SEQ`（`21` 组唯一输出全评，`F` 复现 S43 BASE 差 `0.000e+00`，`6,237` 个落盘 CSV 单元反读差 `0.000e+00`）**：
+    - `R`（离线原生反向 SAM 2.1 Large + MK3）：**`81.659102 HOTA (90.309924 DetA / 73.860854 AssA / 83.911677 IDF1 / 764 IDSW)`**（较 `F` `+0.386715 HOTA` / `-263 IDSW`，`16 胜 / 16 负`）；
+    - `JOIN`（`#B > #F` 边数，仅切 `25` 开关 / `12,278` 行）：`81.389856 HOTA (73.362398 AssA / 1,018 IDSW)`（较 `F` `+0.117469`）；
+    - `F`（前向基线 MK3）：**`81.272388 HOTA (90.401530 DetA / 73.091614 AssA / 83.240683 IDF1 / 1,027 IDSW)`**；
+    - 全切 `B = 73.843586 HOTA (1,713 IDSW)`、`SMOOTH = 75.494957 HOTA`、`WITNESS`（GT 诊断 `PHI > 1e-9`，`412` 开关）`= 80.679363 HOTA (72.144043 AssA / 1,152 IDSW)`（`19 胜 / 2 平 / 11 负`，在 `dancetrack0066/0039/0057/0008/0051` 出现严重尾部塌缩）；
+    - **5 组 4 折学习头（`587` 闭式系数 / `0` 梯度步）OOF 标定**：`EDGE (73.73–74.50)`、`SOLO (80.33–81.13)`、`END (80.31–80.90)`、`HALF (75.85–79.01)`、`PHI (79.89–80.93)` 在 `-0.10 / 0 / +0.10` 上**全部严格低于 `F`**，五头一致选定 **`OFF`（`= F`）**，`PHI != END` 为 **`0/32`** 视频 → **Gate C `0/4` 通过，依协议触发 `STOP_CAL`（禁止调参或启动 Stage D）**。
+- **双独立只读审阅与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s44_exchange_credit_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s44_exchange_credit_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确 `train32` 上 `Q` 边际效用（含 `WITNESS` 与五头 `OFF`）证伪边界与 `dev8`/`val25`/`test35`/SOTA/在线禁宣称边界；
+  - **精确下一步**：维持 `STOP_CAL`，等待研究端复核回传包；是否 `git commit` 与 `git push` 由用户确认。
 
-仅在用户向实验端下发 S44 后执行。先核对四份文件和依赖锁，服务器实现独立入口，保存命令与运行快照。A 工程及 96 帧冒烟 → B 倒放 train32 → C 四折拟合与标定 → D 一次 dev8 评分。仅过门且预算足够时自动继续。C 要求 PHI 非 OFF、对 F 至少 +0.20 HOTA、AssA 严格提升且与 END 至少两段决策不同。首次失败或 D 结束即归档回传，不进入第二轮。
-
-单卡最多 3.70 GPUh，总墙钟上限 10.5 小时。按任务书只定向验证允许的 UUID，物理 0、5 禁止使用或探测。全片离线，禁止 val/test、上传或改写旧结果。预计报告目录为 `reports/feasibility/s44_exchange_credit_v1_20261215/`。尚无 S44 实验结果。
+[S44 报告总览](../../reports/feasibility/s44_exchange_credit_v1_20261215/README.md) · [实验审计](../../reports/feasibility/s44_exchange_credit_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s44_exchange_credit_v1_20261215/CLAIMS_FROM_RESULTS.md) · [任务书](S44_EXCHANGE_CREDIT_TASK.md) · [协议 v1](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)
 
 ## 历史记录 · 2026-12-15 · S43 研究端复核完成，维持 STOP_SUPPORT
 

@@ -1,0 +1,90 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s44_exchange_credit_v1_20261215",
+  "status": "STOPPED",
+  "stage": "C",
+  "created_at": "2026-12-16T00:50:09.072500+08:00",
+  "decision": "STOP_CAL",
+  "decision_reason": "Final stage=C, decision=STOP_CAL; closed-form 587-coeff weighted ridge (0 gradient steps); offline complete-video.",
+  "protocol": {
+    "path": "manifests/protocols/s44_exchange_credit_v1_20261215.yaml",
+    "sha256": "ff475993382e6429a4d00b5ef133a9be6b1c960d0d6f2d78a47a659dd1c1c07b",
+    "frozen_at": "2026-12-15",
+    "known_results_at_freeze": [
+      "S01-S43 outcomes; no prior S44 scores"
+    ],
+    "deviations": [
+      "2/23 S42-004 CSV locks checked via git HEAD & LF normalization due to git text=auto CRLF working copy"
+    ]
+  },
+  "code": {
+    "commit": "8926fc1a86590e2f044c878822e6508b1a18f3f1",
+    "dirty": true,
+    "source_index_artifact_id": "source_hashes",
+    "dirty_patch_artifact_id": "git_dirty_diff",
+    "untracked_source_artifact_ids": [
+      "scripts/s44_common.py",
+      "scripts/s44_export.py",
+      "scripts/s44_fit.py",
+      "scripts/s44_graph.py",
+      "scripts/s44_mk3.py",
+      "scripts/s44_sam_reverse.py",
+      "scripts/s44_stage_a.py",
+      "scripts/s44_stage_b.py",
+      "scripts/s44_stage_c.py",
+      "scripts/s44_stage_d.py",
+      "scripts/s44_utility.py"
+    ],
+    "third_party_locks": [
+      "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318"
+    ],
+    "evaluator": "scripts/s42_score_helper.py (TrackEval MOTIP ffc0e905)",
+    "exporter": "scripts/s44_export.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "dataset_revision": "train40_motion_split_v1",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "weights": [
+      {
+        "repo": "/media/imc/data/mot-data/third_party/sam2",
+        "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+        "weights_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+        "weights_bytes": 898083611,
+        "s36_precision": "bfloat16",
+        "s36_commit": "0c8294a5e4f571620a671864d1d24b8a1a208446"
+      }
+    ],
+    "gt_usage": {
+      "train32_gt": "Used ONLY in Stage C (CPU) AFTER blind train32 graph & features locked",
+      "dev8_gt": "NEVER_ACCESSED"
+    }
+  },
+  "training": {
+    "optimizer": "Closed-form normal equations (numpy.linalg.solve, weighted ridge lambda=0.001 on beta[1:])",
+    "gradient_steps": 0,
+    "epochs_explanation": "No epochs or gradient curve because all 5 heads solve exact 587x587 normal equations once per fold/refit.",
+    "params_per_head": 587
+  },
+  "resources": {
+    "total_wall_seconds": 4803.440466350177,
+    "total_gpu_hours": 1.0776338306302204,
+    "total_run_disk_gib": 0.42190465424209833,
+    "stage_a": {
+      "wall_s": 23.435833308147267,
+      "gpu_h": 0.004186226730234921
+    },
+    "stage_b": {
+      "wall_s": 4009.3074831960257,
+      "gpu_h": 1.0734476038999856
+    },
+    "stage_c": {
+      "wall_s": 770.6971498460043,
+      "gpu_h": 0.0
+    },
+    "stage_d": null
+  },
+  "next_action": "Await research review & user instruction; do NOT start Round 2 or val/test/uploads automatically."
+}

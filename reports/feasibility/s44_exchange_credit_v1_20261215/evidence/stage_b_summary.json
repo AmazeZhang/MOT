@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-16T00:32:14.690422+08:00",
+  "stage": "B",
+  "decision": "PASS_TO_C",
+  "passed": true,
+  "gt_read": false,
+  "wall_seconds": 4009.3074831960257,
+  "gpu_seconds": 3864.411374039948,
+  "gpu_hours": 1.0734476038999856,
+  "new_disk_gib": 0.14277469366788864,
+  "max_rss_mib": 1171.3125,
+  "total_switches_train32": 1350,
+  "total_gap_candidates_train32": 386,
+  "max_weak_m_train32": 251,
+  "fold_train_counts": [
+    {
+      "fold": 0,
+      "fit_switches": 1113,
+      "nonempty_fit_videos": 24
+    },
+    {
+      "fold": 1,
+      "fit_switches": 890,
+      "nonempty_fit_videos": 23
+    },
+    {
+      "fold": 2,
+      "fit_switches": 1043,
+      "nonempty_fit_videos": 23
+    },
+    {
+      "fold": 3,
+      "fit_switches": 1004,
+      "nonempty_fit_videos": 23
+    }
+  ],
+  "blind_bundle_sha256": "0144724d4e3757e1a2c371a8c882b0f981d2c863655f4191d2e747c2cc962b8e",
+  "gate_checks": {
+    "all_32_complete": true,
+    "every_fold_has_data": true,
+    "has_weak_ge3": true,
+    "budget_ok": true
+  }
+}
