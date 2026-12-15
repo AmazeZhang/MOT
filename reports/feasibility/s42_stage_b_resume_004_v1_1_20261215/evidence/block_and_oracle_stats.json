@@ -1,0 +1,1189 @@
+{
+  "block_arm_stats": {
+    "NEW": {
+      "arm": "NEW",
+      "elapsed_seconds": 3.8752,
+      "total_rows": 78549,
+      "actions_link": 0,
+      "actions_new": 5601,
+      "link_rate": 0.0,
+      "candidate_edges_total": 333092,
+      "positive_edges_total": 0,
+      "positive_edge_frac": 0.0,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 0,
+          "actions_new": 888,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 37952,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 0,
+          "actions_new": 1298,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 159428,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 0,
+          "actions_new": 306,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 6984,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 0,
+          "actions_new": 427,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 12833,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 0,
+          "actions_new": 568,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 15438,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 0,
+          "actions_new": 1066,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 54784,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 0,
+          "actions_new": 407,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 7933,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 0,
+          "actions_new": 641,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 37740,
+            "positive_count": 0,
+            "positive_frac": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "CONST": {
+      "arm": "CONST",
+      "elapsed_seconds": 4.4628,
+      "total_rows": 78549,
+      "actions_link": 5451,
+      "actions_new": 150,
+      "link_rate": 0.9732190680235672,
+      "candidate_edges_total": 89847,
+      "positive_edges_total": 89847,
+      "positive_edge_frac": 1.0,
+      "tie_events_total": 5500,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 865,
+          "actions_new": 23,
+          "tie_events": 877,
+          "score_stats": {
+            "count": 10135,
+            "positive_count": 10135,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1250,
+          "actions_new": 48,
+          "tie_events": 1262,
+          "score_stats": {
+            "count": 43466,
+            "positive_count": 43466,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 300,
+          "actions_new": 6,
+          "tie_events": 300,
+          "score_stats": {
+            "count": 1800,
+            "positive_count": 1800,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 414,
+          "actions_new": 13,
+          "tie_events": 419,
+          "score_stats": {
+            "count": 3438,
+            "positive_count": 3438,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 559,
+          "actions_new": 9,
+          "tie_events": 561,
+          "score_stats": {
+            "count": 3992,
+            "positive_count": 3992,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 1040,
+          "actions_new": 26,
+          "tie_events": 1053,
+          "score_stats": {
+            "count": 14952,
+            "positive_count": 14952,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 401,
+          "actions_new": 6,
+          "tie_events": 402,
+          "score_stats": {
+            "count": 2042,
+            "positive_count": 2042,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 622,
+          "actions_new": 19,
+          "tie_events": 626,
+          "score_stats": {
+            "count": 10022,
+            "positive_count": 10022,
+            "positive_frac": 1.0,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "q10": 1.0,
+            "q50": 1.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        }
+      }
+    },
+    "KEEP": {
+      "arm": "KEEP",
+      "elapsed_seconds": 3.6675,
+      "total_rows": 78549,
+      "actions_link": 5326,
+      "actions_new": 275,
+      "link_rate": 0.9509016247098733,
+      "candidate_edges_total": 94470,
+      "positive_edges_total": 5326,
+      "positive_edge_frac": 0.05637768603789563,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 855,
+          "actions_new": 33,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10404,
+            "positive_count": 855,
+            "positive_frac": 0.08217993079584775,
+            "mean": 0.08217993079584775,
+            "std": 0.274638653088449,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1224,
+          "actions_new": 74,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 45232,
+            "positive_count": 1224,
+            "positive_frac": 0.027060488149982312,
+            "mean": 0.027060488149982312,
+            "std": 0.16225972430355898,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 299,
+          "actions_new": 7,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 1818,
+            "positive_count": 299,
+            "positive_frac": 0.16446644664466448,
+            "mean": 0.16446644664466448,
+            "std": 0.3706983066763891,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 410,
+          "actions_new": 17,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 3471,
+            "positive_count": 410,
+            "positive_frac": 0.11812157879573609,
+            "mean": 0.11812157879573609,
+            "std": 0.3227520277527917,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 556,
+          "actions_new": 12,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 4040,
+            "positive_count": 556,
+            "positive_frac": 0.13762376237623763,
+            "mean": 0.13762376237623763,
+            "std": 0.34450466238593425,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 966,
+          "actions_new": 100,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 17319,
+            "positive_count": 966,
+            "positive_frac": 0.055776892430278883,
+            "mean": 0.055776892430278883,
+            "std": 0.22949037169585126,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 398,
+          "actions_new": 9,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 2082,
+            "positive_count": 398,
+            "positive_frac": 0.19116234390009607,
+            "mean": 0.19116234390009607,
+            "std": 0.39321660973910744,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 1.0,
+            "max": 1.0
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 618,
+          "actions_new": 23,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10104,
+            "positive_count": 618,
+            "positive_frac": 0.06116389548693587,
+            "mean": 0.06116389548693587,
+            "std": 0.23963070207258302,
+            "min": 0.0,
+            "q10": 0.0,
+            "q50": 0.0,
+            "q90": 0.0,
+            "max": 1.0
+          }
+        }
+      }
+    },
+    "EDGE": {
+      "arm": "EDGE",
+      "elapsed_seconds": 5.708,
+      "total_rows": 78549,
+      "actions_link": 5181,
+      "actions_new": 420,
+      "link_rate": 0.9250133904659882,
+      "candidate_edges_total": 102124,
+      "positive_edges_total": 5308,
+      "positive_edge_frac": 0.05197602914104422,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 822,
+          "actions_new": 66,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 11547,
+            "positive_count": 858,
+            "positive_frac": 0.07430501428942582,
+            "mean": -0.8263064782820998,
+            "std": 0.46789012524346246,
+            "min": -1.4330397844314575,
+            "q10": -1.0244432926177978,
+            "q50": -0.9776403903961182,
+            "q90": -0.6456470727920534,
+            "max": 1.2082072496414185
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1186,
+          "actions_new": 112,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 49156,
+            "positive_count": 1220,
+            "positive_frac": 0.024818943770851982,
+            "mean": -0.926688223656163,
+            "std": 0.28949263413913884,
+            "min": -1.5151790380477905,
+            "q10": -1.037551462650299,
+            "q50": -0.9915730953216553,
+            "q90": -0.8504999876022339,
+            "max": 1.1694326400756836
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 299,
+          "actions_new": 7,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 1818,
+            "positive_count": 299,
+            "positive_frac": 0.16446644664466448,
+            "mean": -0.6855978035953048,
+            "std": 0.7229781387912354,
+            "min": -1.0960441827774048,
+            "q10": -1.0281329154968262,
+            "q50": -1.008225917816162,
+            "q90": 0.9775306582450867,
+            "max": 1.0891046524047852
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 396,
+          "actions_new": 31,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 3753,
+            "positive_count": 410,
+            "positive_frac": 0.10924593658406608,
+            "mean": -0.7584087602633367,
+            "std": 0.5642239218892313,
+            "min": -1.298052191734314,
+            "q10": -1.0243578910827638,
+            "q50": -0.9808273315429688,
+            "q90": 0.49222856760025097,
+            "max": 1.1591200828552246
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 550,
+          "actions_new": 18,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 4143,
+            "positive_count": 552,
+            "positive_frac": 0.1332367849384504,
+            "mean": -0.7337796872950625,
+            "std": 0.6139424903574406,
+            "min": -1.0883058309555054,
+            "q10": -1.0241820096969605,
+            "q50": -0.9827660322189331,
+            "q90": 0.6722991704940798,
+            "max": 1.0849456787109375
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 923,
+          "actions_new": 143,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 19075,
+            "positive_count": 954,
+            "positive_frac": 0.05001310615989515,
+            "mean": -0.8567486294170508,
+            "std": 0.3913774904862534,
+            "min": -1.6345391273498535,
+            "q10": -1.0363500356674193,
+            "q50": -0.9697519540786743,
+            "q90": -0.6891226291656493,
+            "max": 1.22394859790802
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 395,
+          "actions_new": 12,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 2128,
+            "positive_count": 395,
+            "positive_frac": 0.18562030075187969,
+            "mean": -0.6448172180461732,
+            "std": 0.6960431803889942,
+            "min": -1.1779630184173584,
+            "q10": -1.0211285829544068,
+            "q50": -0.9783499240875244,
+            "q90": 0.7964825272560119,
+            "max": 1.1111458539962769
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 610,
+          "actions_new": 31,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10504,
+            "positive_count": 620,
+            "positive_frac": 0.059025133282559025,
+            "mean": -0.877661658579346,
+            "std": 0.43491645013493896,
+            "min": -1.4040322303771973,
+            "q10": -1.0329581260681153,
+            "q50": -1.0013239979743958,
+            "q90": -0.8363058924674986,
+            "max": 1.1109930276870728
+          }
+        }
+      }
+    },
+    "LENGTH": {
+      "arm": "LENGTH",
+      "elapsed_seconds": 5.6012,
+      "total_rows": 78549,
+      "actions_link": 5181,
+      "actions_new": 420,
+      "link_rate": 0.9250133904659882,
+      "candidate_edges_total": 102291,
+      "positive_edges_total": 5301,
+      "positive_edge_frac": 0.051822741003607356,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 822,
+          "actions_new": 66,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 11533,
+            "positive_count": 851,
+            "positive_frac": 0.07378825977629411,
+            "mean": -18.90005271616781,
+            "std": 13.125606317559777,
+            "min": -32.09415805080663,
+            "q10": -28.65139065324354,
+            "q50": -24.416794343428176,
+            "q90": -1.988752602395546,
+            "max": 30.451572705322587
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1186,
+          "actions_new": 112,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 49316,
+            "positive_count": 1221,
+            "positive_frac": 0.024758699002352176,
+            "mean": -21.35518356456258,
+            "std": 9.647305773804694,
+            "min": -32.90508572012186,
+            "q10": -28.793290891751134,
+            "q50": -25.03437407925687,
+            "q90": -8.157139295960327,
+            "max": 31.151122283935546
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 299,
+          "actions_new": 7,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 1818,
+            "positive_count": 299,
+            "positive_frac": 0.16446644664466448,
+            "mean": -18.701779447791406,
+            "std": 20.09260110548688,
+            "min": -31.89488571882248,
+            "q10": -29.68318579537528,
+            "q50": -28.407629297465924,
+            "q90": 26.6344280800847,
+            "max": 31.01497481851017
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 396,
+          "actions_new": 31,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 3784,
+            "positive_count": 411,
+            "positive_frac": 0.108615221987315,
+            "mean": -18.20634777969541,
+            "std": 15.325999196211555,
+            "min": -31.95364299992673,
+            "q10": -28.907859689238034,
+            "q50": -25.442381914366376,
+            "q90": 7.302350776872784,
+            "max": 29.449325561523438
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 550,
+          "actions_new": 18,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 4143,
+            "positive_count": 552,
+            "positive_frac": 0.1332367849384504,
+            "mean": -19.260004947908385,
+            "std": 17.01743537739469,
+            "min": -31.34658107441433,
+            "q10": -29.07911099341451,
+            "q50": -27.447250319081682,
+            "q90": 17.795372442976834,
+            "max": 30.88838731738883
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 923,
+          "actions_new": 143,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 19049,
+            "positive_count": 952,
+            "positive_frac": 0.04997637671268833,
+            "mean": -16.10858161988375,
+            "std": 11.542057207855922,
+            "min": -33.29378328825298,
+            "q10": -27.646242724449664,
+            "q50": -19.80466769291804,
+            "q90": -1.9130694667745078,
+            "max": 29.718060804449994
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 395,
+          "actions_new": 12,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 2128,
+            "positive_count": 395,
+            "positive_frac": 0.18562030075187969,
+            "mean": -16.971244111161784,
+            "std": 19.258571835372514,
+            "min": -30.914489736107633,
+            "q10": -29.152134035987327,
+            "q50": -27.294013267572325,
+            "q90": 21.862064689517325,
+            "max": 29.278234181119437
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 610,
+          "actions_new": 31,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10520,
+            "positive_count": 620,
+            "positive_frac": 0.058935361216730035,
+            "mean": -21.88512852683574,
+            "std": 12.44812261774016,
+            "min": -31.51349059173039,
+            "q10": -29.202059398198728,
+            "q50": -27.150489315390587,
+            "q90": -6.061964453105087,
+            "max": 28.81995127751277
+          }
+        }
+      }
+    },
+    "SIGN": {
+      "arm": "SIGN",
+      "elapsed_seconds": 5.6371,
+      "total_rows": 78549,
+      "actions_link": 5219,
+      "actions_new": 382,
+      "link_rate": 0.9317978932333512,
+      "candidate_edges_total": 100606,
+      "positive_edges_total": 5372,
+      "positive_edge_frac": 0.05339641770868537,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 835,
+          "actions_new": 53,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 11386,
+            "positive_count": 876,
+            "positive_frac": 0.07693658879325488,
+            "mean": -18.40629363005272,
+            "std": 13.487531281143822,
+            "min": -33.47540061932633,
+            "q10": -28.660517750659682,
+            "q50": -24.155481702307952,
+            "q90": -1.877941674523468,
+            "max": 29.936000736759862
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1198,
+          "actions_new": 100,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 48154,
+            "positive_count": 1228,
+            "positive_frac": 0.02550151596959754,
+            "mean": -21.58903722078533,
+            "std": 9.927627236144257,
+            "min": -38.1090358377413,
+            "q10": -29.040688348646015,
+            "q50": -25.241265160446407,
+            "q90": -9.034151048122085,
+            "max": 30.787643051147462
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 299,
+          "actions_new": 7,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 1818,
+            "positive_count": 299,
+            "positive_frac": 0.16446644664466448,
+            "mean": -18.80046863820559,
+            "std": 20.348472213500358,
+            "min": -32.38426208496094,
+            "q10": -30.033929942483326,
+            "q50": -28.425939422536207,
+            "q90": 26.51320229877125,
+            "max": 30.704998344182968
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 399,
+          "actions_new": 28,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 3760,
+            "positive_count": 421,
+            "positive_frac": 0.11196808510638298,
+            "mean": -17.605431347404686,
+            "std": 15.840042545994768,
+            "min": -31.106200189513956,
+            "q10": -28.87519003215589,
+            "q50": -25.294636380295834,
+            "q90": 9.41521618662667,
+            "max": 29.812687253670983
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 551,
+          "actions_new": 17,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 4129,
+            "positive_count": 559,
+            "positive_frac": 0.13538387018648584,
+            "mean": -18.74670317598157,
+            "std": 17.610690290718722,
+            "min": -31.590187394144575,
+            "q10": -28.969939263330566,
+            "q50": -27.10884600877762,
+            "q90": 22.030706332007647,
+            "max": 29.80892673549611
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 930,
+          "actions_new": 136,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 18823,
+            "positive_count": 970,
+            "positive_frac": 0.05153269935716942,
+            "mean": -15.804085206192765,
+            "std": 11.805469370849446,
+            "min": -38.71405726984928,
+            "q10": -27.562939787603387,
+            "q50": -19.24982801396796,
+            "q90": -1.8901562976837158,
+            "max": 29.736566841602325
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 395,
+          "actions_new": 12,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 2128,
+            "positive_count": 398,
+            "positive_frac": 0.18703007518796994,
+            "mean": -16.34488010737085,
+            "std": 20.02630203103122,
+            "min": -31.943857970221494,
+            "q10": -29.31092174797647,
+            "q50": -26.87899460656601,
+            "q90": 24.71264149098588,
+            "max": 28.726977062852757
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 612,
+          "actions_new": 29,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10408,
+            "positive_count": 621,
+            "positive_frac": 0.05966564181398924,
+            "mean": -21.65113489804302,
+            "std": 12.838387836897601,
+            "min": -31.75058205619113,
+            "q10": -29.23169043660164,
+            "q50": -26.814787832547555,
+            "q90": -6.093804295945148,
+            "max": 29.317867509249982
+          }
+        }
+      }
+    },
+    "VALUE": {
+      "arm": "VALUE",
+      "elapsed_seconds": 5.7778,
+      "total_rows": 78549,
+      "actions_link": 5317,
+      "actions_new": 284,
+      "link_rate": 0.9492947687912873,
+      "candidate_edges_total": 98117,
+      "positive_edges_total": 10238,
+      "positive_edge_frac": 0.10434481282550424,
+      "tie_events_total": 0,
+      "missing_cosine_counts": {
+        "endpoint_ptr_cos_zero": 0,
+        "window_mean_ptr_cos_zero": 0,
+        "hist_ptr_early_late_cos_zero": 0
+      },
+      "per_sequence": {
+        "dancetrack0012": {
+          "rows": 12390,
+          "actions_link": 842,
+          "actions_new": 46,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 11403,
+            "positive_count": 1388,
+            "positive_frac": 0.12172235376655266,
+            "mean": -3.564430670563716,
+            "std": 5.837713852812638,
+            "min": -14.93691684384095,
+            "q10": -9.015366827220763,
+            "q50": -4.29735756326386,
+            "q90": 0.4038017247497238,
+            "max": 29.81325599882338
+          }
+        },
+        "dancetrack0020": {
+          "rows": 18423,
+          "actions_link": 1220,
+          "actions_new": 78,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 47039,
+            "positive_count": 3493,
+            "positive_frac": 0.0742575309849274,
+            "mean": -5.806476836233014,
+            "std": 5.5040204748242285,
+            "min": -20.9529791668404,
+            "q10": -12.303525332609812,
+            "q50": -5.948273518989826,
+            "q90": -0.43007629909849127,
+            "max": 28.70831229469993
+          }
+        },
+        "dancetrack0024": {
+          "rows": 4525,
+          "actions_link": 299,
+          "actions_new": 7,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 1818,
+            "positive_count": 300,
+            "positive_frac": 0.16501650165016502,
+            "mean": -4.963547833120871,
+            "std": 13.028429312086349,
+            "min": -14.979054392600547,
+            "q10": -13.32256971180439,
+            "q50": -10.901881574141406,
+            "q90": 23.8188376690238,
+            "max": 29.930207787490474
+          }
+        },
+        "dancetrack0033": {
+          "rows": 6069,
+          "actions_link": 405,
+          "actions_new": 22,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 3696,
+            "positive_count": 570,
+            "positive_frac": 0.15422077922077923,
+            "mean": -3.258429224192019,
+            "std": 7.556285126362572,
+            "min": -13.981521585408379,
+            "q10": -9.83148287213038,
+            "q50": -5.035408732573962,
+            "q90": 4.138976866470027,
+            "max": 26.73230777768528
+          }
+        },
+        "dancetrack0037": {
+          "rows": 8250,
+          "actions_link": 554,
+          "actions_new": 14,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 4095,
+            "positive_count": 591,
+            "positive_frac": 0.1443223443223443,
+            "mean": -4.543384398947836,
+            "std": 9.915217183613448,
+            "min": -15.187993072546446,
+            "q10": -11.63356092227239,
+            "q50": -7.985094388326009,
+            "q90": 16.494491989984358,
+            "max": 27.759976876333685
+          }
+        },
+        "dancetrack0044": {
+          "rows": 13749,
+          "actions_link": 983,
+          "actions_new": 83,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 17752,
+            "positive_count": 2742,
+            "positive_frac": 0.15446146913023884,
+            "mean": -2.747122329188163,
+            "std": 5.030488761627491,
+            "min": -15.301892384886742,
+            "q10": -8.756360858105696,
+            "q50": -2.2018561825936374,
+            "q90": 0.4733000010461614,
+            "max": 27.567819978879847
+          }
+        },
+        "dancetrack0053": {
+          "rows": 5961,
+          "actions_link": 396,
+          "actions_new": 11,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 2113,
+            "positive_count": 400,
+            "positive_frac": 0.18930430667297682,
+            "mean": -2.904181216777735,
+            "std": 11.578748298910158,
+            "min": -14.375569804922327,
+            "q10": -11.13227785017043,
+            "q50": -8.128693252801895,
+            "q90": 21.329710825861497,
+            "max": 27.116120624542233
+          }
+        },
+        "dancetrack0086": {
+          "rows": 9182,
+          "actions_link": 618,
+          "actions_new": 23,
+          "tie_events": 0,
+          "score_stats": {
+            "count": 10201,
+            "positive_count": 754,
+            "positive_frac": 0.07391432212528183,
+            "mean": -6.469324551434316,
+            "std": 7.18384343355993,
+            "min": -16.033892581860226,
+            "q10": -12.44222926242011,
+            "q50": -7.958925224708902,
+            "q90": -1.2392195578937433,
+            "max": 27.933826502741905
+          }
+        }
+      }
+    }
+  },
+  "trunc_trained": {
+    "seq": "dancetrack0012",
+    "seq_len": 1203,
+    "total_completed_blocks": 81,
+    "arms": {
+      "NEW": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "CONST": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "KEEP": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "EDGE": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "LENGTH": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "SIGN": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "VALUE": {
+        "checked_blocks": 81,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "elapsed_seconds": 211.7213
+  },
+  "oracle_stats": {
+    "actions_link": 5313,
+    "actions_new": 288,
+    "candidate_edges_total": 100363,
+    "positive_edges_total": 6216,
+    "positive_edge_frac": 0.06193517531361159
+  }
+}

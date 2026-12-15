@@ -1,10 +1,22 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 当前唯一交接 S42 Round 1 B 续跑 004（已授权，未运行）
+<!-- S42_004_RUNTIME_HANDOFF -->
+## 2026-12-15 · 当前唯一交接与最终结果：S42 Stage B 续跑 `attempt_004_stage_b_resume`（`COMPLETED` · 门控 `FAIL_CLOSE_S42_NO_RETUNE` · 纯 CPU `0.000 GPUh`）
 
-用户已批准一次额外兼容修复和续跑交接。[增补任务书](S42_STAGE_B_RESUME_004_TASK.md) · [v1.1 协议](../../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml) · [研究端复核](../research/s42_round1_return_review_20261215.md) · [原停机包](../../reports/feasibility/s42_association_value_v1_20261215/README.md)。A 已通过，原 B 计分前停机。仅宽高检查两行已修正，尚无新成绩。下方原回传中的待批复状态已由此条取代。
+- **状态声明**：服务器端按 [`S42_STAGE_B_RESUME_004_TASK.md`](S42_STAGE_B_RESUME_004_TASK.md) 与 [v1.1 协议](../../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml) 新建隔离恢复脚本 `scripts/s42_resume_004.py` 完成 **`attempt_004_stage_b_resume`（`R0 -> R1 -> R2 -> R3`）** 及双独立只读审阅后已停机。`OLD_RUN`/`OLD_REPORT` 100% 不可变，**`0` 新增优化器步数与训练暴露**，严格纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, `0.0 GPUh`, 续跑墙钟 `369.2981s`, 累计主动墙钟 `931.121s <= 21600s`, Stage B 累计 `471.856s <= 10800s`, 累计运行盘 `86,802,235` B `<= 5 GiB`, 峰值 RAM `1,114.266 MiB <= 16 GiB`, 零触碰 GPU / `val25` / `test35` / `SportsMOT` / `MOT17`, 未自动 `commit/push`）。
+- **R0–R2 工程、复用与前缀一致性（`100% PASS`）**：
+  - **`R0` 锁定与 `R1` 精度回归**：全部继承哈希精确匹配；真实 `float32` `256+2^-15..800` 双轴复现旧检查误差 `3.051758e-5`、新检查误差 `0.0` 且拒绝 `+1e-4` 扰动，归档 `dancetrack0012` 第 `855` 帧及全部 `78,549` `dev8 MIX` 行通过；
+  - **`R2` 推演与预封存**：`NEW..VALUE` 全部输出 `78,549` 行/唯一 ID，完成训练后权重 `dancetrack0012` `7×81` 块因果前缀截断检验，计分前锁死全量 `128` 份预测文件。
+- **官方 `motion_dev8`（`7,565` 帧）核心结果与八门判定（`1/8 PASS -> FAIL_CLOSE_S42_NO_RETUNE`）**：
+  - **九系统对照**（`C = MK3`）：**`MK3 = 63.527089 (82.151139 DetA / 49.275419 AssA / 62.956838 IDF1 / 904 IDSW)`**、`MK5 = 63.329375`、`DET = 63.172019`、`MK4 = 63.147366`、`MIX = 63.122654`、`K5 = 62.370634`、`K3 = 62.349308`、`K4 = 62.328631`、`M3 = 61.926651`；
+  - **七组同结构分块解码器**：**`L = KEEP = 63.122654`**（与 `MIX` 全指标一致）、`SIGN = 62.316579 (47.263792 AssA / 998 IDSW)`、`LENGTH = 62.232322 (47.111365 AssA / 1,007 IDSW)`、**`VALUE = 62.086964 (82.259083 DetA / 47.023714 AssA / 59.722640 IDF1 / 89.575704 MOTA / 1,030 IDSW)`**、`EDGE = 61.794734`、`CONST = 46.160647`、`NEW = 12.170406`；
+  - **八门联立结果（`C = MK3, L = KEEP, R = MK3`）**：仅 `VALUE - R DetA = +0.107944 >= -0.30` 过门；`VALUE - C = -1.440126 HOTA / -2.251706 AssA / -3.234198 IDF1`，`VALUE - L = -1.035690 HOTA / -1.484329 AssA`，`VALUE vs R` 严格胜出 **`2/8`** 序列（`0037 +2.527`, `0044 +0.492`）、`IDSW +126` → **按协议关闭 S42，不调参、不扩训**。
+  - **独立离线 `ORACLE` 与同状态反事实（`509` 块）**：GT `ORACLE = 80.247450 HOTA (77.863050 AssA / 87.327120 IDF1 / 1,052 IDSW)`（不可部署）；`pure` 层全为 `0` 变更块；`VALUE_vs_KEEP` 在 `345` 块相同、`164` 变更块净亏 `total_delta_U = -72.733121`（`mixed 141: -42.336`, `incomplete 23: -30.397`），而 `VALUE_vs_EDGE/LENGTH/SIGN` 同状态局部 `delta_U = +446.310 / +344.866 / +83.936`。
+- **双独立审阅与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`19/19` `artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00 < 1e-9`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md) 明确 `VALUE` 在最强系统 (`MK3`) 与简单等结构对照 (`KEEP`) 面前均已证伪，保留相对 `EDGE`/`LENGTH`/`SIGN` 有限局部 `IDF1`/$\Delta U$ 诊断观察与严格停机边界；
+  - **精确下一步**：审阅并确认是否提交推送本轮结果；严格保持 `FAIL_CLOSE_S42_NO_RETUNE`，不扩至 3 种子、`val25`、`test35`、`SportsMOT` 或 `MOT17`。
 
-> 服务器请确认已收到本次增补和修复，按 S42_STAGE_B_RESUME_004_TASK.md 与 v1.1 仅执行 attempt_004_stage_b_resume。先实现并锁定隔离恢复入口，核对原件、累计预算和精度回归。只读复用 A、4 组已有轨迹、3 个末轮权重与标准化参数，从 B 第 3 步 NEW 开始。禁止直接运行旧 --stage b/all、重训、覆盖原件或触碰 GPU。封存后一次计分，按原八门回传独立报告并停。异常保留，不再修复，不自动扩大范围。
+[S42 续跑完整报告](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [实验审计](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md)
 
 ### 以下为 004 前的历史回传
 

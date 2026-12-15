@@ -1,0 +1,29 @@
+[
+  {
+    "attempt_id": "attempt_004_score_11_arms",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/predictions --conditions DET,MK3,MK4,MK5,NEW,CONST,KEEP,EDGE,LENGTH,SIGN,VALUE --seqs dancetrack0012,dancetrack0020,dancetrack0024,dancetrack0033,dancetrack0037,dancetrack0044,dancetrack0053,dancetrack0086 --eval-dir /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/official_eval_11 --out-json /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/stage_b11_scores.json",
+    "started_at": "2026-12-15T20:37:55.858023+08:00",
+    "finished_at": "2026-12-15T20:39:23.110836+08:00",
+    "elapsed_seconds": 87.2526,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/attempts/attempt_004_score_11_arms.log"
+  },
+  {
+    "attempt_id": "attempt_004_export_dev8_gt",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py export-gt --seqs dancetrack0012,dancetrack0020,dancetrack0024,dancetrack0033,dancetrack0037,dancetrack0044,dancetrack0053,dancetrack0086 --out-npz /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/dev8_gt.npz --tmp-dir /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/_tmp_gt_dev8",
+    "started_at": "2026-12-15T20:39:23.114142+08:00",
+    "finished_at": "2026-12-15T20:39:27.134528+08:00",
+    "elapsed_seconds": 4.0202,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/attempts/attempt_004_export_dev8_gt.log"
+  },
+  {
+    "attempt_id": "attempt_004_score_oracle",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/oracle_predictions --conditions ORACLE --seqs dancetrack0012,dancetrack0020,dancetrack0024,dancetrack0033,dancetrack0037,dancetrack0044,dancetrack0053,dancetrack0086 --eval-dir /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/oracle_eval --out-json /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/oracle_scores.json",
+    "started_at": "2026-12-15T20:39:32.373686+08:00",
+    "finished_at": "2026-12-15T20:39:42.974069+08:00",
+    "elapsed_seconds": 10.6002,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/attempts/attempt_004_score_oracle.log"
+  }
+]

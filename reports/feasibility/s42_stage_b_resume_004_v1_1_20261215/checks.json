@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s42_stage_b_resume_004_v1_1_20261215",
+  "status": "COMPLETED",
+  "checks": [
+    {
+      "name": "r0_readonly_reuse_and_budget_lock",
+      "status": "PASS",
+      "command": "Verified SHA-256 of stopped bundle, stage_a_summary, training_curves, 40 anchor files, DET/MK3/MK4/MK5 (32 files), 4 models + scaler, zero new B scoring in OLD_RUN",
+      "evidence": [
+        "evidence/stage_r0_lock.json"
+      ],
+      "scope": "s42_resume_r0"
+    },
+    {
+      "name": "r1_float32_regression_and_78549_mix_rows",
+      "status": "PASS",
+      "command": "Synthetic 256+2^-15..800 both axes (old=2^-15, new=0.0, +1e-4 rejected) + archived dt0012 frame 855 + all 78549 MIX rows",
+      "evidence": [
+        "evidence/stage_r1_regression.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "r2_7_decoders_and_trained_prefix_truncation",
+      "status": "PASS",
+      "command": "78549 rows x 7 arms finite/key/box verified + trained dancetrack0012 7x81 block truncation parity + 128 prediction lock before scoring",
+      "evidence": [
+        "evidence/stage_r2_prediction_lock.json",
+        "evidence/block_and_oracle_stats.json"
+      ],
+      "scope": "motion_dev8+dancetrack0012"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "16 deployable x 8 seqs + 16 aggregates, max_abs_diff=0.000e+00 < 1e-9; separate ORACLE 1+8 exported",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "evidence/oracle_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "frozen_8_part_gate",
+      "status": "FAIL",
+      "command": "C=MK3, L=KEEP, R=MK3, decision=FAIL_CLOSE_S42_NO_RETUNE",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "findings.json"
+      ],
+      "scope": "motion_dev8"
+    }
+  ]
+}

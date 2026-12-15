@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s42_stage_b_resume_004_v1_1_20261215",
+  "attempt_id": "attempt_004_stage_b_resume",
+  "parent_attempt": "attempt_003_stage_b_initial",
+  "old_read_only_run": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215",
+  "new_exclusive_run": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215",
+  "status": "COMPLETED",
+  "decision": "FAIL_CLOSE_S42_NO_RETUNE",
+  "started_at": "2026-12-15T20:33:47.974223+08:00",
+  "finished_at": "2026-12-15T20:39:57.275674+08:00",
+  "resume_wall_seconds": 369.2981,
+  "cumulative_budget": {
+    "total_wall_limit_sec": 21600.0,
+    "prior_active_wall_sec_conservative": 561.823,
+    "remaining_total_wall_sec": 21038.177,
+    "stage_b_wall_limit_sec": 10800.0,
+    "prior_stage_b_sec_conservative": 102.558,
+    "remaining_stage_b_sec": 10697.442,
+    "total_disk_limit_bytes": 5368709120,
+    "prior_old_run_bytes": 37848171,
+    "remaining_total_disk_bytes": 5330860949,
+    "stage_b_disk_limit_bytes": 4294967296,
+    "prior_stage_b_bytes": 15931693,
+    "remaining_stage_b_bytes": 4279035603,
+    "new_optimizer_steps": 0,
+    "new_training_exposures": 0,
+    "note": "a1_sec_est=76s (task-2776), a2_sec=383.265s exact (stage_a_summary), a3_sec conservative upper bound from stage_a_summary mtime to task-2794.log mtime.",
+    "resume_wall_sec": 369.2981,
+    "cumulative_total_wall_sec": 931.121,
+    "cumulative_stage_b_sec": 471.856,
+    "new_run_bytes": 48954064,
+    "cumulative_total_disk_bytes": 86802235,
+    "cumulative_stage_b_disk_bytes": 64885757
+  },
+  "cpu_only": true,
+  "gpu_hours": 0.0,
+  "max_rss_mib": 1114.266,
+  "env": {
+    "python": "3.11.15",
+    "executable": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "cuda_visible_devices": "",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "PyYAML": "6.0.4",
+      "lap": "",
+      "Pillow": "13.0.0"
+    }
+  },
+  "git": {
+    "commit": "4b569a02a4c4e11ed03f6638b616ed5a68cf9c66",
+    "dirty": true,
+    "status_lines": [
+      "?? scripts/s42_resume_004.py"
+    ],
+    "dirty_diff_path": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/git_dirty.diff",
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "clamped_alpha": 0.9076528040395438,
+  "coverage": {
+    "expected_deployable_conditions": 16,
+    "completed_deployable_conditions": 16,
+    "expected_per_sequence_rows": 128,
+    "completed_per_sequence_rows": 128,
+    "oracle_separate_rows": 9,
+    "reused_stage_a_anchors": [
+      "M3",
+      "MIX",
+      "K3",
+      "K4",
+      "K5"
+    ],
+    "reused_stage_b_systems": [
+      "DET",
+      "MK3",
+      "MK4",
+      "MK5"
+    ],
+    "new_stage_b_block_arms": [
+      "NEW",
+      "CONST",
+      "KEEP",
+      "EDGE",
+      "LENGTH",
+      "SIGN",
+      "VALUE"
+    ]
+  },
+  "gate": {
+    "C": "MK3",
+    "L": "KEEP",
+    "R": "MK3",
+    "deltas": {
+      "VALUE_minus_C_HOTA": -1.4401257038116455,
+      "VALUE_minus_C_AssA": -2.251705527305603,
+      "VALUE_minus_C_IDF1": -3.2341978795748645,
+      "VALUE_minus_L_HOTA": -1.0356903076171875,
+      "VALUE_minus_L_AssA": -1.4843285083770752,
+      "VALUE_vs_R_HOTA_strict_wins": 2,
+      "VALUE_minus_R_DetA": 0.10794401168823242,
+      "VALUE_minus_R_IDSW": 126
+    },
+    "checks": {
+      "VALUE_minus_C_HOTA_ge_1_50": false,
+      "VALUE_minus_C_AssA_ge_2_50": false,
+      "VALUE_minus_C_IDF1_ge_1_00": false,
+      "VALUE_minus_L_HOTA_ge_0_50": false,
+      "VALUE_minus_L_AssA_ge_0_50": false,
+      "VALUE_vs_R_strict_wins_ge_5": false,
+      "VALUE_minus_R_DetA_ge_minus_0_30": true,
+      "VALUE_minus_R_IDSW_le_0": false
+    },
+    "passed": false,
+    "decision": "FAIL_CLOSE_S42_NO_RETUNE"
+  },
+  "independent_reproduction_claimed": false,
+  "limitations": [
+    "Development subset motion_dev8 (8 sequences, 7565 frames) only; YOLOX-X detector saw DanceTrack train.",
+    "Single seed (73); val25 and test35 untouched per Round 1 & v1.1 protocol.",
+    "System linkers K3-K5 and MK3-MK5 drop rare negative-lag overlap frames during deduplication, whereas block decoders preserve all 78549 MIX rows."
+  ]
+}

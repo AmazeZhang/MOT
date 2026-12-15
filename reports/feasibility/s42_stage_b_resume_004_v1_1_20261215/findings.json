@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s42_stage_b_resume_004_v1_1_20261215",
+  "attempt_id": "attempt_004_stage_b_resume",
+  "decision": "FAIL_CLOSE_S42_NO_RETUNE",
+  "strongest_system_C": "MK3",
+  "strongest_control_L": "KEEP",
+  "overall_reference_R": "MK3",
+  "headline": "VALUE achieved HOTA=62.086964, AssA=47.023714, IDF1=59.722640, IDSW=1030 vs C=MK3 (HOTA=63.527089, AssA=49.275419, IDF1=62.956838) and L=KEEP (HOTA=63.122654, AssA=48.508042). Gate=FAIL_CLOSE_S42_NO_RETUNE.",
+  "gate": {
+    "C": "MK3",
+    "L": "KEEP",
+    "R": "MK3",
+    "deltas": {
+      "VALUE_minus_C_HOTA": -1.4401257038116455,
+      "VALUE_minus_C_AssA": -2.251705527305603,
+      "VALUE_minus_C_IDF1": -3.2341978795748645,
+      "VALUE_minus_L_HOTA": -1.0356903076171875,
+      "VALUE_minus_L_AssA": -1.4843285083770752,
+      "VALUE_vs_R_HOTA_strict_wins": 2,
+      "VALUE_minus_R_DetA": 0.10794401168823242,
+      "VALUE_minus_R_IDSW": 126
+    },
+    "checks": {
+      "VALUE_minus_C_HOTA_ge_1_50": false,
+      "VALUE_minus_C_AssA_ge_2_50": false,
+      "VALUE_minus_C_IDF1_ge_1_00": false,
+      "VALUE_minus_L_HOTA_ge_0_50": false,
+      "VALUE_minus_L_AssA_ge_0_50": false,
+      "VALUE_vs_R_strict_wins_ge_5": false,
+      "VALUE_minus_R_DetA_ge_minus_0_30": true,
+      "VALUE_minus_R_IDSW_le_0": false
+    },
+    "passed": false,
+    "decision": "FAIL_CLOSE_S42_NO_RETUNE"
+  },
+  "oracle_reference_only": {
+    "HOTA": 80.24744987487793,
+    "DetA": 82.78495669364929,
+    "AssA": 77.86304950714111,
+    "IDF1": 87.32711966325917,
+    "IDSW": 1052
+  },
+  "questions": {
+    "q1_rule_and_equal_capacity_controls": {
+      "VALUE_minus_C": {
+        "HOTA": -1.4401257038116455,
+        "AssA": -2.251705527305603,
+        "IDF1": -3.2341978795748645
+      },
+      "VALUE_minus_L": {
+        "HOTA": -1.0356903076171875,
+        "AssA": -1.4843285083770752
+      }
+    },
+    "q2_counterfactual_strata_source": "evidence/counterfactual_strata.csv & evidence/counterfactual_cases.json",
+    "q3_closed_loop_metrics": {
+      "DetA_delta_vs_R": 0.10794401168823242,
+      "IDSW_delta_vs_R": 126,
+      "strict_wins_vs_R": 2
+    }
+  }
+}

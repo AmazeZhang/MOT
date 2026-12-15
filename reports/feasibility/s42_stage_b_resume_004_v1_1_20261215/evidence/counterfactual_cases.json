@@ -1,0 +1,3065 @@
+{
+  "VALUE_vs_NEW": {
+    "blocks_total": 509,
+    "blocks_identical": 8,
+    "blocks_changed": 501,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 439,
+        "pos_blocks": 434,
+        "neg_blocks": 5,
+        "zero_blocks": 0,
+        "delta_U": 64954.86673253026
+      },
+      "incomplete": {
+        "blocks_changed": 62,
+        "pos_blocks": 62,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 9787.187776696435
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[16,30]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 16,
+        "block_end": 30,
+        "min_changed_s0_tid": 1,
+        "stratum": "incomplete",
+        "delta_U": 160.22727272727272,
+        "num_nodes": 11,
+        "num_active_histories": 11,
+        "involved_gt_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:1",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              6
+            ],
+            "value_hist_gts": [
+              6
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 2,
+            "value_action": "uid:2",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              5
+            ],
+            "value_hist_gts": [
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:3",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              8
+            ],
+            "value_hist_gts": [
+              8
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 4,
+            "value_action": "uid:4",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              7
+            ],
+            "value_hist_gts": [
+              7
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 5,
+            "value_action": "uid:5",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              3
+            ],
+            "value_hist_gts": [
+              3
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 6,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              10
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 7,
+            "value_action": "uid:7",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 8,
+            "value_action": "uid:8",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 10.227273,
+            "U_ctrl": 0.0,
+            "delta_U": 10.227273,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "NEW",
+            "U_value": 15.0,
+            "U_ctrl": 0.0,
+            "delta_U": 15.0,
+            "node_gts": [
+              9
+            ],
+            "value_hist_gts": [
+              9
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[31,45]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 31,
+        "block_end": 45,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 192.46777097963448,
+        "num_nodes": 11,
+        "num_active_histories": 11,
+        "involved_gt_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:1",
+            "ctrl_action": "NEW",
+            "U_value": 16.515861,
+            "U_ctrl": 0.0,
+            "delta_U": 16.515861,
+            "node_gts": [
+              6,
+              9
+            ],
+            "value_hist_gts": [
+              6
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 2,
+            "value_action": "uid:2",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              5
+            ],
+            "value_hist_gts": [
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:3",
+            "ctrl_action": "NEW",
+            "U_value": 17.820374,
+            "U_ctrl": 0.0,
+            "delta_U": 17.820374,
+            "node_gts": [
+              4,
+              8
+            ],
+            "value_hist_gts": [
+              8
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 4,
+            "value_action": "uid:4",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              7
+            ],
+            "value_hist_gts": [
+              7
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 5,
+            "value_action": "uid:5",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              3
+            ],
+            "value_hist_gts": [
+              3
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 6,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              10
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 7,
+            "value_action": "uid:7",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 8,
+            "value_action": "uid:8",
+            "ctrl_action": "NEW",
+            "U_value": 14.32785,
+            "U_ctrl": 0.0,
+            "delta_U": 14.32785,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 8.082516,
+            "U_ctrl": 0.0,
+            "delta_U": 8.082516,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "NEW",
+            "U_value": 20.0,
+            "U_ctrl": 0.0,
+            "delta_U": 20.0,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "NEW",
+            "U_value": 15.72117,
+            "U_ctrl": 0.0,
+            "delta_U": 15.72117,
+            "node_gts": [
+              6,
+              9
+            ],
+            "value_hist_gts": [
+              9
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[46,60]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 46,
+        "block_end": 60,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 198.80708330743656,
+        "num_nodes": 10,
+        "num_active_histories": 11,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:1",
+            "ctrl_action": "NEW",
+            "U_value": 21.084831,
+            "U_ctrl": 0.0,
+            "delta_U": 21.084831,
+            "node_gts": [
+              6
+            ],
+            "value_hist_gts": [
+              6,
+              9
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 2,
+            "value_action": "uid:2",
+            "ctrl_action": "NEW",
+            "U_value": 20.082459,
+            "U_ctrl": 0.0,
+            "delta_U": 20.082459,
+            "node_gts": [
+              0,
+              5
+            ],
+            "value_hist_gts": [
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:3",
+            "ctrl_action": "NEW",
+            "U_value": 21.576612,
+            "U_ctrl": 0.0,
+            "delta_U": 21.576612,
+            "node_gts": [
+              8
+            ],
+            "value_hist_gts": [
+              4,
+              8
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 4,
+            "value_action": "uid:4",
+            "ctrl_action": "NEW",
+            "U_value": 17.427966,
+            "U_ctrl": 0.0,
+            "delta_U": 17.427966,
+            "node_gts": [
+              7
+            ],
+            "value_hist_gts": [
+              7
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 5,
+            "value_action": "uid:5",
+            "ctrl_action": "NEW",
+            "U_value": 22.5,
+            "U_ctrl": 0.0,
+            "delta_U": 22.5,
+            "node_gts": [
+              3
+            ],
+            "value_hist_gts": [
+              3
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 6,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": 22.5,
+            "U_ctrl": 0.0,
+            "delta_U": 22.5,
+            "node_gts": [
+              10
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 7,
+            "value_action": "uid:7",
+            "ctrl_action": "NEW",
+            "U_value": 22.5,
+            "U_ctrl": 0.0,
+            "delta_U": 22.5,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 10.124418,
+            "U_ctrl": 0.0,
+            "delta_U": 10.124418,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "NEW",
+            "U_value": 22.5,
+            "U_ctrl": 0.0,
+            "delta_U": 22.5,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "NEW",
+            "U_value": 18.510797,
+            "U_ctrl": 0.0,
+            "delta_U": 18.510797,
+            "node_gts": [
+              0,
+              9
+            ],
+            "value_hist_gts": [
+              6,
+              9
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[616,630]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 616,
+        "block_end": 630,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": -8.2693467173658,
+        "num_nodes": 7,
+        "num_active_histories": 19,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:23",
+            "ctrl_action": "NEW",
+            "U_value": -0.048926,
+            "U_ctrl": 0.0,
+            "delta_U": -0.048926,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              5,
+              9
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:31",
+            "ctrl_action": "NEW",
+            "U_value": -3.3e-05,
+            "U_ctrl": 0.0,
+            "delta_U": -3.3e-05,
+            "node_gts": [
+              8
+            ],
+            "value_hist_gts": [
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:18",
+            "ctrl_action": "NEW",
+            "U_value": 1.250166,
+            "U_ctrl": 0.0,
+            "delta_U": 1.250166,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 16,
+            "value_action": "uid:16",
+            "ctrl_action": "NEW",
+            "U_value": -7.137419,
+            "U_ctrl": 0.0,
+            "delta_U": -7.137419,
+            "node_gts": [
+              8
+            ],
+            "value_hist_gts": [
+              7,
+              8,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 18,
+            "value_action": "uid:22",
+            "ctrl_action": "NEW",
+            "U_value": -0.587954,
+            "U_ctrl": 0.0,
+            "delta_U": -0.587954,
+            "node_gts": [
+              0
+            ],
+            "value_hist_gts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 19,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": -4.262305,
+            "U_ctrl": 0.0,
+            "delta_U": -4.262305,
+            "node_gts": [
+              9
+            ],
+            "value_hist_gts": [
+              5,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 22,
+            "value_action": "uid:29",
+            "ctrl_action": "NEW",
+            "U_value": 2.517123,
+            "U_ctrl": 0.0,
+            "delta_U": 2.517123,
+            "node_gts": [
+              10
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[631,645]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 631,
+        "block_end": 645,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": -6.0973471229471725,
+        "num_nodes": 7,
+        "num_active_histories": 18,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:23",
+            "ctrl_action": "NEW",
+            "U_value": 0.093331,
+            "U_ctrl": 0.0,
+            "delta_U": 0.093331,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              5,
+              9
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:31",
+            "ctrl_action": "NEW",
+            "U_value": 0.012915,
+            "U_ctrl": 0.0,
+            "delta_U": 0.012915,
+            "node_gts": [
+              8
+            ],
+            "value_hist_gts": [
+              8,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:18",
+            "ctrl_action": "NEW",
+            "U_value": 1.851668,
+            "U_ctrl": 0.0,
+            "delta_U": 1.851668,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 16,
+            "value_action": "uid:16",
+            "ctrl_action": "NEW",
+            "U_value": -6.640381,
+            "U_ctrl": 0.0,
+            "delta_U": -6.640381,
+            "node_gts": [
+              6,
+              11
+            ],
+            "value_hist_gts": [
+              7,
+              8,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 18,
+            "value_action": "uid:22",
+            "ctrl_action": "NEW",
+            "U_value": -0.597224,
+            "U_ctrl": 0.0,
+            "delta_U": -0.597224,
+            "node_gts": [
+              0,
+              3
+            ],
+            "value_hist_gts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 19,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": -3.394837,
+            "U_ctrl": 0.0,
+            "delta_U": -3.394837,
+            "node_gts": [
+              9
+            ],
+            "value_hist_gts": [
+              5,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 22,
+            "value_action": "uid:29",
+            "ctrl_action": "NEW",
+            "U_value": 2.577181,
+            "U_ctrl": 0.0,
+            "delta_U": 2.577181,
+            "node_gts": [
+              10
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[646,660]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 646,
+        "block_end": 660,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": -7.351494480998888,
+        "num_nodes": 8,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:23",
+            "ctrl_action": "NEW",
+            "U_value": 0.002667,
+            "U_ctrl": 0.0,
+            "delta_U": 0.002667,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              5,
+              9
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 3,
+            "value_action": "uid:31",
+            "ctrl_action": "NEW",
+            "U_value": 0.031737,
+            "U_ctrl": 0.0,
+            "delta_U": 0.031737,
+            "node_gts": [
+              5,
+              8
+            ],
+            "value_hist_gts": [
+              8,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:18",
+            "ctrl_action": "NEW",
+            "U_value": 2.15868,
+            "U_ctrl": 0.0,
+            "delta_U": 2.15868,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 16,
+            "value_action": "uid:16",
+            "ctrl_action": "NEW",
+            "U_value": -6.040559,
+            "U_ctrl": 0.0,
+            "delta_U": -6.040559,
+            "node_gts": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              7,
+              8,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 18,
+            "value_action": "uid:22",
+            "ctrl_action": "NEW",
+            "U_value": -0.653524,
+            "U_ctrl": 0.0,
+            "delta_U": -0.653524,
+            "node_gts": [
+              3,
+              7
+            ],
+            "value_hist_gts": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 19,
+            "value_action": "uid:6",
+            "ctrl_action": "NEW",
+            "U_value": -2.767912,
+            "U_ctrl": 0.0,
+            "delta_U": -2.767912,
+            "node_gts": [
+              9
+            ],
+            "value_hist_gts": [
+              5,
+              6,
+              9,
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 22,
+            "value_action": "uid:29",
+            "ctrl_action": "NEW",
+            "U_value": -0.186168,
+            "U_ctrl": 0.0,
+            "delta_U": -0.186168,
+            "node_gts": [
+              3,
+              6
+            ],
+            "value_hist_gts": [
+              10
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 24,
+            "value_action": "uid:33",
+            "ctrl_action": "NEW",
+            "U_value": 0.103584,
+            "U_ctrl": 0.0,
+            "delta_U": 0.103584,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              0,
+              1,
+              3
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_CONST": {
+    "blocks_total": 509,
+    "blocks_identical": 178,
+    "blocks_changed": 331,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 308,
+        "pos_blocks": 295,
+        "neg_blocks": 13,
+        "zero_blocks": 0,
+        "delta_U": 36132.167337425846
+      },
+      "incomplete": {
+        "blocks_changed": 23,
+        "pos_blocks": 18,
+        "neg_blocks": 5,
+        "zero_blocks": 0,
+        "delta_U": 1104.1325135550746
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[46,60]:s0_9",
+        "seq": "dancetrack0012",
+        "block_start": 46,
+        "block_end": 60,
+        "min_changed_s0_tid": 9,
+        "stratum": "mixed",
+        "delta_U": 75.08552048876354,
+        "num_nodes": 10,
+        "num_active_histories": 11,
+        "involved_gt_ids": [
+          0,
+          1,
+          4,
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:8",
+            "U_value": 10.124418,
+            "U_ctrl": -10.512252,
+            "delta_U": 20.63667,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              11
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "uid:9",
+            "U_value": 22.5,
+            "U_ctrl": -5.303996,
+            "delta_U": 27.803996,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": [
+              4
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "uid:10",
+            "U_value": 18.510797,
+            "U_ctrl": -8.134058,
+            "delta_U": 26.644855,
+            "node_gts": [
+              0,
+              9
+            ],
+            "value_hist_gts": [
+              6,
+              9
+            ],
+            "ctrl_hist_gts": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[61,75]:s0_9",
+        "seq": "dancetrack0012",
+        "block_start": 61,
+        "block_end": 75,
+        "min_changed_s0_tid": 9,
+        "stratum": "mixed",
+        "delta_U": 68.92266019522017,
+        "num_nodes": 11,
+        "num_active_histories": 11,
+        "involved_gt_ids": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:8",
+            "U_value": 8.548785,
+            "U_ctrl": -3.63546,
+            "delta_U": 12.184245,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              11
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "uid:9",
+            "U_value": 24.0,
+            "U_ctrl": -6.099335,
+            "delta_U": 30.099335,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": [
+              4
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "uid:10",
+            "U_value": 11.089389,
+            "U_ctrl": -8.622078,
+            "delta_U": 19.711467,
+            "node_gts": [
+              7,
+              9,
+              11
+            ],
+            "value_hist_gts": [
+              0,
+              6,
+              9
+            ],
+            "ctrl_hist_gts": [
+              1
+            ]
+          },
+          {
+            "s0_tid": 12,
+            "value_action": "NEW",
+            "ctrl_action": "uid:11",
+            "U_value": 0.0,
+            "U_ctrl": -6.927613,
+            "delta_U": 6.927613,
+            "node_gts": [
+              0
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              0,
+              6,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[76,90]:s0_9",
+        "seq": "dancetrack0012",
+        "block_start": 76,
+        "block_end": 90,
+        "min_changed_s0_tid": 9,
+        "stratum": "mixed",
+        "delta_U": 87.58514889085725,
+        "num_nodes": 12,
+        "num_active_histories": 12,
+        "involved_gt_ids": [
+          0,
+          1,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:8",
+            "U_value": 11.445021,
+            "U_ctrl": -4.3971,
+            "delta_U": 15.842121,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              11
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:10",
+            "ctrl_action": "uid:9",
+            "U_value": 25.0,
+            "U_ctrl": -5.582909,
+            "delta_U": 30.582909,
+            "node_gts": [
+              1
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": [
+              4
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "uid:10",
+            "U_value": 20.294546,
+            "U_ctrl": -10.064935,
+            "delta_U": 30.359481,
+            "node_gts": [
+              9
+            ],
+            "value_hist_gts": [
+              0,
+              6,
+              7,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              1
+            ]
+          },
+          {
+            "s0_tid": 12,
+            "value_action": "uid:12",
+            "ctrl_action": "uid:11",
+            "U_value": 4.615385,
+            "U_ctrl": -5.060235,
+            "delta_U": 9.675619,
+            "node_gts": [
+              0
+            ],
+            "value_hist_gts": [
+              0
+            ],
+            "ctrl_hist_gts": [
+              0,
+              6,
+              7,
+              9,
+              11
+            ]
+          },
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:12",
+            "U_value": 0.0,
+            "U_ctrl": -1.125019,
+            "delta_U": 1.125019,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0037:[811,825]:s0_2",
+        "seq": "dancetrack0037",
+        "block_start": 811,
+        "block_end": 825,
+        "min_changed_s0_tid": 2,
+        "stratum": "mixed",
+        "delta_U": -13.658473939225662,
+        "num_nodes": 7,
+        "num_active_histories": 7,
+        "involved_gt_ids": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 2,
+            "value_action": "uid:12",
+            "ctrl_action": "uid:4",
+            "U_value": 6.102314,
+            "U_ctrl": 18.894695,
+            "delta_U": -12.79238,
+            "node_gts": [
+              6
+            ],
+            "value_hist_gts": [
+              6
+            ],
+            "ctrl_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:12",
+            "U_value": 1.753247,
+            "U_ctrl": -0.661581,
+            "delta_U": 2.414828,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": [
+              6
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:4",
+            "ctrl_action": "uid:13",
+            "U_value": -3.345551,
+            "U_ctrl": -0.064629,
+            "delta_U": -3.280921,
+            "node_gts": [
+              5
+            ],
+            "value_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "ctrl_hist_gts": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0037:[826,840]:s0_2",
+        "seq": "dancetrack0037",
+        "block_start": 826,
+        "block_end": 840,
+        "min_changed_s0_tid": 2,
+        "stratum": "mixed",
+        "delta_U": -9.755935982583992,
+        "num_nodes": 7,
+        "num_active_histories": 7,
+        "involved_gt_ids": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 2,
+            "value_action": "uid:12",
+            "ctrl_action": "uid:4",
+            "U_value": 6.5311,
+            "U_ctrl": 18.293122,
+            "delta_U": -11.762022,
+            "node_gts": [
+              6
+            ],
+            "value_hist_gts": [
+              6
+            ],
+            "ctrl_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:12",
+            "U_value": 2.292994,
+            "U_ctrl": -0.752336,
+            "delta_U": 3.04533,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": [
+              6
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:4",
+            "ctrl_action": "uid:13",
+            "U_value": -1.076941,
+            "U_ctrl": -0.037697,
+            "delta_U": -1.039244,
+            "node_gts": [
+              5
+            ],
+            "value_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "ctrl_hist_gts": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0037:[841,855]:s0_2",
+        "seq": "dancetrack0037",
+        "block_start": 841,
+        "block_end": 855,
+        "min_changed_s0_tid": 2,
+        "stratum": "mixed",
+        "delta_U": -9.539460708960172,
+        "num_nodes": 7,
+        "num_active_histories": 7,
+        "involved_gt_ids": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 2,
+            "value_action": "uid:12",
+            "ctrl_action": "uid:4",
+            "U_value": 6.944771,
+            "U_ctrl": 17.903,
+            "delta_U": -10.958229,
+            "node_gts": [
+              6
+            ],
+            "value_hist_gts": [
+              6
+            ],
+            "ctrl_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "s0_tid": 10,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:12",
+            "U_value": 2.8125,
+            "U_ctrl": -0.845481,
+            "delta_U": 3.657981,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              2
+            ],
+            "ctrl_hist_gts": [
+              6
+            ]
+          },
+          {
+            "s0_tid": 11,
+            "value_action": "uid:4",
+            "ctrl_action": "uid:13",
+            "U_value": -2.390231,
+            "U_ctrl": -0.151018,
+            "delta_U": -2.239212,
+            "node_gts": [
+              5
+            ],
+            "value_hist_gts": [
+              0,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "ctrl_hist_gts": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_KEEP": {
+    "blocks_total": 509,
+    "blocks_identical": 345,
+    "blocks_changed": 164,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 141,
+        "pos_blocks": 65,
+        "neg_blocks": 76,
+        "zero_blocks": 0,
+        "delta_U": -42.33639777184318
+      },
+      "incomplete": {
+        "blocks_changed": 23,
+        "pos_blocks": 9,
+        "neg_blocks": 14,
+        "zero_blocks": 0,
+        "delta_U": -30.396723293305783
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[136,150]:s0_15",
+        "seq": "dancetrack0012",
+        "block_start": 136,
+        "block_end": 150,
+        "min_changed_s0_tid": 15,
+        "stratum": "incomplete",
+        "delta_U": 1.8408443625397872,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 1.840844,
+            "U_ctrl": 0.0,
+            "delta_U": 1.840844,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[361,375]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 361,
+        "block_end": 375,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 14.49056504255151,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:10",
+            "ctrl_action": "uid:1",
+            "U_value": 5.901941,
+            "U_ctrl": -8.588624,
+            "delta_U": 14.490565,
+            "node_gts": [
+              1,
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              3,
+              4
+            ],
+            "ctrl_hist_gts": [
+              1,
+              2,
+              4,
+              6,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[376,390]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 376,
+        "block_end": 390,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 8.30700324037066,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          1,
+          2,
+          4,
+          6,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:21",
+            "ctrl_action": "uid:1",
+            "U_value": -0.004887,
+            "U_ctrl": -8.31189,
+            "delta_U": 8.307003,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": [
+              1,
+              2,
+              4,
+              6,
+              9
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[91,105]:s0_9",
+        "seq": "dancetrack0012",
+        "block_start": 91,
+        "block_end": 105,
+        "min_changed_s0_tid": 9,
+        "stratum": "incomplete",
+        "delta_U": -1.191308546595852,
+        "num_nodes": 12,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 9,
+            "value_action": "NEW",
+            "ctrl_action": "uid:9",
+            "U_value": 0.0,
+            "U_ctrl": 1.191309,
+            "delta_U": -1.191309,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[106,120]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 106,
+        "block_end": 120,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -3.3363258398859195,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:13",
+            "U_value": 0.0,
+            "U_ctrl": 3.336326,
+            "delta_U": -3.336326,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[121,135]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 121,
+        "block_end": 135,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -2.8613279794293507,
+        "num_nodes": 12,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "uid:15",
+            "ctrl_action": "uid:13",
+            "U_value": 1.295909,
+            "U_ctrl": 4.157237,
+            "delta_U": -2.861328,
+            "node_gts": [
+              9,
+              11
+            ],
+            "value_hist_gts": [
+              11
+            ],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_EDGE": {
+    "blocks_total": 509,
+    "blocks_identical": 316,
+    "blocks_changed": 193,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 175,
+        "pos_blocks": 92,
+        "neg_blocks": 83,
+        "zero_blocks": 0,
+        "delta_U": 379.24256141973217
+      },
+      "incomplete": {
+        "blocks_changed": 18,
+        "pos_blocks": 10,
+        "neg_blocks": 8,
+        "zero_blocks": 0,
+        "delta_U": 67.06702322287
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[136,150]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 136,
+        "block_end": 150,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": 3.3034131777851385,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          4,
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:15",
+            "U_value": 5.001872,
+            "U_ctrl": 3.539304,
+            "delta_U": 1.462569,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              9,
+              11
+            ]
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 1.840844,
+            "U_ctrl": 0.0,
+            "delta_U": 1.840844,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[316,330]:s0_12",
+        "seq": "dancetrack0012",
+        "block_start": 316,
+        "block_end": 330,
+        "min_changed_s0_tid": 12,
+        "stratum": "incomplete",
+        "delta_U": 24.83080219085029,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          0,
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 12,
+            "value_action": "uid:12",
+            "ctrl_action": "uid:20",
+            "U_value": 25.051915,
+            "U_ctrl": 0.21294,
+            "delta_U": 24.838975,
+            "node_gts": [
+              0
+            ],
+            "value_hist_gts": [
+              0
+            ],
+            "ctrl_hist_gts": [
+              0
+            ]
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:20",
+            "ctrl_action": "NEW",
+            "U_value": -0.008173,
+            "U_ctrl": 0.0,
+            "delta_U": -0.008173,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              0
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[361,375]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 361,
+        "block_end": 375,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 23.28396174205799,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:10",
+            "ctrl_action": "NEW",
+            "U_value": 5.901941,
+            "U_ctrl": 0.0,
+            "delta_U": 5.901941,
+            "node_gts": [
+              1,
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              3,
+              4
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:20",
+            "U_value": 18.831558,
+            "U_ctrl": 1.449538,
+            "delta_U": 17.38202,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              0,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[106,120]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 106,
+        "block_end": 120,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -3.3363258398859195,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:13",
+            "U_value": 0.0,
+            "U_ctrl": 3.336326,
+            "delta_U": -3.336326,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[151,165]:s0_11",
+        "seq": "dancetrack0012",
+        "block_start": 151,
+        "block_end": 165,
+        "min_changed_s0_tid": 11,
+        "stratum": "mixed",
+        "delta_U": -2.673709009787812,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "NEW",
+            "U_value": -3.004332,
+            "U_ctrl": 0.0,
+            "delta_U": -3.004332,
+            "node_gts": [
+              3,
+              7
+            ],
+            "value_hist_gts": [
+              0,
+              4,
+              6,
+              7,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "NEW",
+            "U_value": 1.990021,
+            "U_ctrl": 0.0,
+            "delta_U": 1.990021,
+            "node_gts": [
+              7,
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 14,
+            "value_action": "NEW",
+            "ctrl_action": "uid:16",
+            "U_value": 0.0,
+            "U_ctrl": 1.659398,
+            "delta_U": -1.659398,
+            "node_gts": [
+              9,
+              10
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[166,180]:s0_16",
+        "seq": "dancetrack0012",
+        "block_start": 166,
+        "block_end": 180,
+        "min_changed_s0_tid": 16,
+        "stratum": "incomplete",
+        "delta_U": -0.010148474190038337,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          7,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 16,
+            "value_action": "uid:16",
+            "ctrl_action": "NEW",
+            "U_value": -0.010148,
+            "U_ctrl": 0.0,
+            "delta_U": -0.010148,
+            "node_gts": [
+              7
+            ],
+            "value_hist_gts": [
+              9
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_LENGTH": {
+    "blocks_total": 509,
+    "blocks_identical": 319,
+    "blocks_changed": 190,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 172,
+        "pos_blocks": 88,
+        "neg_blocks": 84,
+        "zero_blocks": 0,
+        "delta_U": 302.6382436770192
+      },
+      "incomplete": {
+        "blocks_changed": 18,
+        "pos_blocks": 9,
+        "neg_blocks": 9,
+        "zero_blocks": 0,
+        "delta_U": 42.228048329150575
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[136,150]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 136,
+        "block_end": 150,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": 3.3034131777851385,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          4,
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:15",
+            "U_value": 5.001872,
+            "U_ctrl": 3.539304,
+            "delta_U": 1.462569,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              9,
+              11
+            ]
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 1.840844,
+            "U_ctrl": 0.0,
+            "delta_U": 1.840844,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[361,375]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 361,
+        "block_end": 375,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 23.28396174205799,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:10",
+            "ctrl_action": "NEW",
+            "U_value": 5.901941,
+            "U_ctrl": 0.0,
+            "delta_U": 5.901941,
+            "node_gts": [
+              1,
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              3,
+              4
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:20",
+            "U_value": 18.831558,
+            "U_ctrl": 1.449538,
+            "delta_U": 17.38202,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[376,390]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 376,
+        "block_end": 390,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 17.883258768602783,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:21",
+            "ctrl_action": "NEW",
+            "U_value": -0.004887,
+            "U_ctrl": 0.0,
+            "delta_U": -0.004887,
+            "node_gts": [
+              2
+            ],
+            "value_hist_gts": [
+              1
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:20",
+            "U_value": 19.278423,
+            "U_ctrl": 1.390277,
+            "delta_U": 17.888146,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              0,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[106,120]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 106,
+        "block_end": 120,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -3.3363258398859195,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:13",
+            "U_value": 0.0,
+            "U_ctrl": 3.336326,
+            "delta_U": -3.336326,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[151,165]:s0_11",
+        "seq": "dancetrack0012",
+        "block_start": 151,
+        "block_end": 165,
+        "min_changed_s0_tid": 11,
+        "stratum": "mixed",
+        "delta_U": -2.673709009787812,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "NEW",
+            "U_value": -3.004332,
+            "U_ctrl": 0.0,
+            "delta_U": -3.004332,
+            "node_gts": [
+              3,
+              7
+            ],
+            "value_hist_gts": [
+              0,
+              4,
+              6,
+              7,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "NEW",
+            "U_value": 1.990021,
+            "U_ctrl": 0.0,
+            "delta_U": 1.990021,
+            "node_gts": [
+              7,
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 14,
+            "value_action": "NEW",
+            "ctrl_action": "uid:16",
+            "U_value": 0.0,
+            "U_ctrl": 1.659398,
+            "delta_U": -1.659398,
+            "node_gts": [
+              9,
+              10
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[166,180]:s0_16",
+        "seq": "dancetrack0012",
+        "block_start": 166,
+        "block_end": 180,
+        "min_changed_s0_tid": 16,
+        "stratum": "incomplete",
+        "delta_U": -0.010148474190038337,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          7,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 16,
+            "value_action": "uid:16",
+            "ctrl_action": "NEW",
+            "U_value": -0.010148,
+            "U_ctrl": 0.0,
+            "delta_U": -0.010148,
+            "node_gts": [
+              7
+            ],
+            "value_hist_gts": [
+              9
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_SIGN": {
+    "blocks_total": 509,
+    "blocks_identical": 363,
+    "blocks_changed": 146,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 126,
+        "pos_blocks": 62,
+        "neg_blocks": 64,
+        "zero_blocks": 0,
+        "delta_U": 50.7422998654739
+      },
+      "incomplete": {
+        "blocks_changed": 20,
+        "pos_blocks": 10,
+        "neg_blocks": 10,
+        "zero_blocks": 0,
+        "delta_U": 33.19352260445743
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [
+      {
+        "locator": "dancetrack0012:[76,90]:s0_9",
+        "seq": "dancetrack0012",
+        "block_start": 76,
+        "block_end": 90,
+        "min_changed_s0_tid": 9,
+        "stratum": "incomplete",
+        "delta_U": 11.44502114138105,
+        "num_nodes": 12,
+        "num_active_histories": 12,
+        "involved_gt_ids": [
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 9,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 11.445021,
+            "U_ctrl": 0.0,
+            "delta_U": 11.445021,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[346,360]:s0_15",
+        "seq": "dancetrack0012",
+        "block_start": 346,
+        "block_end": 360,
+        "min_changed_s0_tid": 15,
+        "stratum": "mixed",
+        "delta_U": 5.904795750006604,
+        "num_nodes": 12,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          0,
+          4
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:20",
+            "U_value": 6.41222,
+            "U_ctrl": 0.507424,
+            "delta_U": 5.904796,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[361,375]:s0_1",
+        "seq": "dancetrack0012",
+        "block_start": 361,
+        "block_end": 375,
+        "min_changed_s0_tid": 1,
+        "stratum": "mixed",
+        "delta_U": 31.872585351380632,
+        "num_nodes": 11,
+        "num_active_histories": 14,
+        "involved_gt_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 1,
+            "value_action": "uid:10",
+            "ctrl_action": "uid:1",
+            "U_value": 5.901941,
+            "U_ctrl": -8.588624,
+            "delta_U": 14.490565,
+            "node_gts": [
+              1,
+              2
+            ],
+            "value_hist_gts": [
+              1,
+              3,
+              4
+            ],
+            "ctrl_hist_gts": [
+              1,
+              2,
+              4,
+              6,
+              9
+            ]
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "uid:20",
+            "U_value": 18.831558,
+            "U_ctrl": 1.449538,
+            "delta_U": 17.38202,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": [
+              0,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[106,120]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 106,
+        "block_end": 120,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -3.3363258398859195,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          6,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:13",
+            "U_value": 0.0,
+            "U_ctrl": 3.336326,
+            "delta_U": -3.336326,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[136,150]:s0_4",
+        "seq": "dancetrack0012",
+        "block_start": 136,
+        "block_end": 150,
+        "min_changed_s0_tid": 4,
+        "stratum": "mixed",
+        "delta_U": -5.530209835490255,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          4,
+          7,
+          9
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 4,
+            "value_action": "uid:4",
+            "ctrl_action": "NEW",
+            "U_value": -7.371054,
+            "U_ctrl": 0.0,
+            "delta_U": -7.371054,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              7,
+              9
+            ],
+            "ctrl_hist_gts": []
+          },
+          {
+            "s0_tid": 15,
+            "value_action": "uid:9",
+            "ctrl_action": "NEW",
+            "U_value": 1.840844,
+            "U_ctrl": 0.0,
+            "delta_U": 1.840844,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              4
+            ],
+            "ctrl_hist_gts": []
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[151,165]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 151,
+        "block_end": 165,
+        "min_changed_s0_tid": 13,
+        "stratum": "mixed",
+        "delta_U": -0.6548215939588726,
+        "num_nodes": 12,
+        "num_active_histories": 15,
+        "involved_gt_ids": [
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:15",
+            "U_value": 1.990021,
+            "U_ctrl": 0.985445,
+            "delta_U": 1.004576,
+            "node_gts": [
+              7,
+              11
+            ],
+            "value_hist_gts": [
+              6,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              9,
+              11
+            ]
+          },
+          {
+            "s0_tid": 14,
+            "value_action": "NEW",
+            "ctrl_action": "uid:16",
+            "U_value": 0.0,
+            "U_ctrl": 1.659398,
+            "delta_U": -1.659398,
+            "node_gts": [
+              9,
+              10
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              9
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  },
+  "VALUE_vs_ORACLE": {
+    "blocks_total": 509,
+    "blocks_identical": 204,
+    "blocks_changed": 305,
+    "by_stratum": {
+      "mixed": {
+        "blocks_changed": 283,
+        "pos_blocks": 0,
+        "neg_blocks": 283,
+        "zero_blocks": 0,
+        "delta_U": -10904.921494557657
+      },
+      "incomplete": {
+        "blocks_changed": 22,
+        "pos_blocks": 0,
+        "neg_blocks": 22,
+        "zero_blocks": 0,
+        "delta_U": -242.11009374400146
+      },
+      "pure": {
+        "blocks_changed": 0,
+        "pos_blocks": 0,
+        "neg_blocks": 0,
+        "zero_blocks": 0,
+        "delta_U": 0.0
+      }
+    },
+    "first3_pos": [],
+    "first3_neg": [
+      {
+        "locator": "dancetrack0012:[76,90]:s0_13",
+        "seq": "dancetrack0012",
+        "block_start": 76,
+        "block_end": 90,
+        "min_changed_s0_tid": 13,
+        "stratum": "incomplete",
+        "delta_U": -17.23208818126148,
+        "num_nodes": 12,
+        "num_active_histories": 12,
+        "involved_gt_ids": [
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:8",
+            "U_value": 0.0,
+            "U_ctrl": 17.232088,
+            "delta_U": -17.232088,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[91,105]:s0_11",
+        "seq": "dancetrack0012",
+        "block_start": 91,
+        "block_end": 105,
+        "min_changed_s0_tid": 11,
+        "stratum": "mixed",
+        "delta_U": -5.630275526696792,
+        "num_nodes": 12,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          0,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "uid:9",
+            "U_value": 3.381571,
+            "U_ctrl": 4.9337,
+            "delta_U": -1.552129,
+            "node_gts": [
+              4,
+              9
+            ],
+            "value_hist_gts": [
+              0,
+              6,
+              7,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              4
+            ]
+          },
+          {
+            "s0_tid": 13,
+            "value_action": "uid:13",
+            "ctrl_action": "uid:8",
+            "U_value": 3.003415,
+            "U_ctrl": 7.081562,
+            "delta_U": -4.078146,
+            "node_gts": [
+              6,
+              9,
+              11
+            ],
+            "value_hist_gts": [
+              11
+            ],
+            "ctrl_hist_gts": [
+              11
+            ]
+          }
+        ]
+      },
+      {
+        "locator": "dancetrack0012:[106,120]:s0_11",
+        "seq": "dancetrack0012",
+        "block_start": 106,
+        "block_end": 120,
+        "min_changed_s0_tid": 11,
+        "stratum": "mixed",
+        "delta_U": -25.23276211186381,
+        "num_nodes": 11,
+        "num_active_histories": 13,
+        "involved_gt_ids": [
+          0,
+          4,
+          6,
+          7,
+          9,
+          11
+        ],
+        "changed_nodes": [
+          {
+            "s0_tid": 11,
+            "value_action": "uid:11",
+            "ctrl_action": "uid:9",
+            "U_value": -6.401568,
+            "U_ctrl": 15.494868,
+            "delta_U": -21.896436,
+            "node_gts": [
+              4
+            ],
+            "value_hist_gts": [
+              0,
+              4,
+              6,
+              7,
+              9,
+              11
+            ],
+            "ctrl_hist_gts": [
+              4
+            ]
+          },
+          {
+            "s0_tid": 13,
+            "value_action": "NEW",
+            "ctrl_action": "uid:13",
+            "U_value": 0.0,
+            "U_ctrl": 3.336326,
+            "delta_U": -3.336326,
+            "node_gts": [
+              11
+            ],
+            "value_hist_gts": [],
+            "ctrl_hist_gts": [
+              6,
+              9,
+              11
+            ]
+          }
+        ]
+      }
+    ],
+    "first3_zero_changed": []
+  }
+}

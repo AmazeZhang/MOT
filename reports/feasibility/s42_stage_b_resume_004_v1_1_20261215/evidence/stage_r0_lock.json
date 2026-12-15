@@ -1,0 +1,531 @@
+{
+  "at": "2026-12-15T20:33:48.401733+08:00",
+  "resume_id": "s42_stage_b_resume_004_v1_1_20261215",
+  "attempt_id": "attempt_004_stage_b_resume",
+  "parent_attempt": "attempt_003_stage_b_initial",
+  "old_attempt_lineage": {
+    "attempt_001": {
+      "dir": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/attempts/attempt_001_failed_stage_a",
+      "status": "FAILED"
+    },
+    "attempt_002": {
+      "file": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/stage_a_summary.json",
+      "status": "PASS"
+    },
+    "attempt_003": {
+      "dir": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/attempts/attempt_002_failed_stage_b",
+      "status": "FAILED_STOPPED"
+    },
+    "attempt_004": {
+      "dir": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215",
+      "status": "IN_PROGRESS"
+    }
+  },
+  "env": {
+    "python": "3.11.15",
+    "executable": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "cuda_visible_devices": "",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "PyYAML": "6.0.4",
+      "lap": "",
+      "Pillow": "13.0.0"
+    }
+  },
+  "git": {
+    "commit": "4b569a02a4c4e11ed03f6638b616ed5a68cf9c66",
+    "dirty": true,
+    "status_lines": [
+      "?? scripts/s42_resume_004.py"
+    ],
+    "dirty_diff_path": "/media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215/git_dirty.diff",
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_hashes": {
+    "scripts/s42_resume_004.py": "185bb7e5660fe6ca3d023e95b3c8f97298e38cc8f2db516b0734e9dc96109c08",
+    "manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml": "ced7ec78d875b7203bb34a19c3e127cfeacad0c6e245e71a5baa74a882918bd3",
+    "docs/a2a/S42_STAGE_B_RESUME_004_TASK.md": "287e644bea19b58d2de2bca06a264578c1f98c50be665de9ad54f0715b337a30",
+    "scripts/s42_common.py": "0f2e1c56114dcd98bf12a5d9d4faaa818d8822312643f930f41106ee48d85328",
+    "scripts/s42_decoders.py": "1c7fd93791a2e21667bb4b689c79540b3a984a14b2e197465edbc09d684b6f4d",
+    "scripts/s42_features_and_targets.py": "415604bb2fdb31d5e850f9254390902d36dd9dcd9f5fbaedad24d4820f35015c",
+    "scripts/s42_run.py": "edd65545c284d15b73902c74f10946bc7b2513b7bc46044782e176b67444a555",
+    "scripts/s42_score_helper.py": "ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691"
+  },
+  "clamped_alpha": 0.9076528040395438,
+  "reused_anchor_hashes": {
+    "M3": {
+      "dancetrack0012": {
+        "bytes": 630570,
+        "sha256": "e9bcc983ba6100293c2a0535e0acb8187fb08c311c618f7be7a3ac0ea49b6cc4",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0012.txt"
+      },
+      "dancetrack0020": {
+        "bytes": 929298,
+        "sha256": "3d8c50661c4ced25cbb2049b1850172ceadebce83fcea2d2c3acda4560d66a2d",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0020.txt"
+      },
+      "dancetrack0024": {
+        "bytes": 224420,
+        "sha256": "020e236bc6a59f8975ef9c8c2a302c364c45cbd70fc75924f6b16f5c5d83f031",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0024.txt"
+      },
+      "dancetrack0033": {
+        "bytes": 306025,
+        "sha256": "61ade9bb090ed78bd46d234df5b9293eee6b20320f2f1bdcb7a98bdb1d101527",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0033.txt"
+      },
+      "dancetrack0037": {
+        "bytes": 416733,
+        "sha256": "ef6757df5dc57a9bef67bd69c9e93e2040ea7fe8a771b50cd9abd84aebbc1dfa",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0037.txt"
+      },
+      "dancetrack0044": {
+        "bytes": 700386,
+        "sha256": "9cbb4effb41b5f68e63c251fa2a04e0862e9e0fb365154f1ffda083cf4adad1e",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0044.txt"
+      },
+      "dancetrack0053": {
+        "bytes": 295908,
+        "sha256": "f7b4cd814d4f096e3c2d0a3dc41ef027d440a326ff25c180c3ad339f7cb60222",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0053.txt"
+      },
+      "dancetrack0086": {
+        "bytes": 464650,
+        "sha256": "3028bdac0ccddd95465e175f9bc27f61b1783be35a8928c4c3f45f39b55e87a1",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/M3/dancetrack0086.txt"
+      }
+    },
+    "MIX": {
+      "dancetrack0012": {
+        "bytes": 630681,
+        "sha256": "31329459eb31ff554a46a5fa81d130b6a0f78a65635714581bba65d8b64f851a",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0012.txt"
+      },
+      "dancetrack0020": {
+        "bytes": 929427,
+        "sha256": "2327ed6f182823bc298b4a38307ef1795cce98d7801423cd648965aafc3059be",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0020.txt"
+      },
+      "dancetrack0024": {
+        "bytes": 224413,
+        "sha256": "b96246e8f84db81b378e97e141183182a1e17de8120072ef494adb505a8edd08",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0024.txt"
+      },
+      "dancetrack0033": {
+        "bytes": 306022,
+        "sha256": "fd7eddc4f41bd0c424099119387d7c56582271b93e56bdc2413522ef9334651d",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0033.txt"
+      },
+      "dancetrack0037": {
+        "bytes": 416752,
+        "sha256": "d186b1d0a4f55599a0640ca88392ce9781a369d06c275c6a811df14d780b2147",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0037.txt"
+      },
+      "dancetrack0044": {
+        "bytes": 700518,
+        "sha256": "327ac6c44ca432179eba5dfacf2cbec1f4b5ca0e8a682107453bf6594b083128",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0044.txt"
+      },
+      "dancetrack0053": {
+        "bytes": 295961,
+        "sha256": "e7478c71508cca8e2a52275e2e217e12b30352fe69c1e18d7df0f3632a642b9b",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0053.txt"
+      },
+      "dancetrack0086": {
+        "bytes": 464774,
+        "sha256": "9386b5900444f963286aa14c57b5a8fca9314da117c5de7807494e315d5eb5cc",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/MIX/dancetrack0086.txt"
+      }
+    },
+    "K3": {
+      "dancetrack0012": {
+        "bytes": 630295,
+        "sha256": "1eda86b60eea3955221e6193e81bd70d121a31a68013946ad1f3f0cd11e1e61a",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0012.txt"
+      },
+      "dancetrack0020": {
+        "bytes": 928678,
+        "sha256": "eece919ee07cf3914617c56c7ae1a89ff858f795510932df991905f4fcb9ae44",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0020.txt"
+      },
+      "dancetrack0024": {
+        "bytes": 224420,
+        "sha256": "7262548fa2bcfbc474f528bc3568bf2f4ada33cb23468ad5bb21be8a802f4c88",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0024.txt"
+      },
+      "dancetrack0033": {
+        "bytes": 305169,
+        "sha256": "115f896fc78897c2cf93691aa36c2e1cea0f6a49fa224c5ca30ae4a50f5a1a61",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0033.txt"
+      },
+      "dancetrack0037": {
+        "bytes": 416295,
+        "sha256": "4ee11499e30d58de59364736b57c3bb47be16d658b1d05920ac2203485dd0ca7",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0037.txt"
+      },
+      "dancetrack0044": {
+        "bytes": 699113,
+        "sha256": "995a3ec506571f918fbdb10677e39c903a56585c942b0ce00af6c9cfbd4d1b90",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0044.txt"
+      },
+      "dancetrack0053": {
+        "bytes": 295908,
+        "sha256": "597f7e32eb9c8ff3bd910925752c0ac0ccc0958de9f82db56f36136f35fb5f98",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0053.txt"
+      },
+      "dancetrack0086": {
+        "bytes": 464650,
+        "sha256": "3028bdac0ccddd95465e175f9bc27f61b1783be35a8928c4c3f45f39b55e87a1",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K3/dancetrack0086.txt"
+      }
+    },
+    "K4": {
+      "dancetrack0012": {
+        "bytes": 628338,
+        "sha256": "d80f5f0d9921d8bfc4408b0a2b8f35e5cb0d5cd61aabd151c4b7914bdee6cd9d",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0012.txt"
+      },
+      "dancetrack0020": {
+        "bytes": 928471,
+        "sha256": "11848f9a1c4ff90b8ff6ca753cd41eac8b375ab81b10da5947282fa4eabc5796",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0020.txt"
+      },
+      "dancetrack0024": {
+        "bytes": 224420,
+        "sha256": "7262548fa2bcfbc474f528bc3568bf2f4ada33cb23468ad5bb21be8a802f4c88",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0024.txt"
+      },
+      "dancetrack0033": {
+        "bytes": 304519,
+        "sha256": "525fef571edc23f70115c2ab26a42314c8fd391d391ac3713abb2963218eec02",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0033.txt"
+      },
+      "dancetrack0037": {
+        "bytes": 416295,
+        "sha256": "4ee11499e30d58de59364736b57c3bb47be16d658b1d05920ac2203485dd0ca7",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0037.txt"
+      },
+      "dancetrack0044": {
+        "bytes": 698212,
+        "sha256": "e70cbd4bee951eeb6573a91e2a6ff0dfe4be157d6cfaec10fe815dcc71437c2d",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0044.txt"
+      },
+      "dancetrack0053": {
+        "bytes": 295908,
+        "sha256": "597f7e32eb9c8ff3bd910925752c0ac0ccc0958de9f82db56f36136f35fb5f98",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0053.txt"
+      },
+      "dancetrack0086": {
+        "bytes": 464475,
+        "sha256": "3070791ed268aac6f26214bb8d115e7338165181f216a5d273fbc21b18fb891f",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K4/dancetrack0086.txt"
+      }
+    },
+    "K5": {
+      "dancetrack0012": {
+        "bytes": 629341,
+        "sha256": "4a07a7050a2efaa8d3bccff1a265893c4d9910ae228e4128c45ea7dbe4c66d9b",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0012.txt"
+      },
+      "dancetrack0020": {
+        "bytes": 928471,
+        "sha256": "e3e3bb567690b9542e58231af844e6c12f369a143f275e2dd3f27a17c1470679",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0020.txt"
+      },
+      "dancetrack0024": {
+        "bytes": 224420,
+        "sha256": "7262548fa2bcfbc474f528bc3568bf2f4ada33cb23468ad5bb21be8a802f4c88",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0024.txt"
+      },
+      "dancetrack0033": {
+        "bytes": 304720,
+        "sha256": "54ca0d12cf8cb2fe8c741e8a44f91ec1be16ba09179017569af0a53fa3539557",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0033.txt"
+      },
+      "dancetrack0037": {
+        "bytes": 416295,
+        "sha256": "4ee11499e30d58de59364736b57c3bb47be16d658b1d05920ac2203485dd0ca7",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0037.txt"
+      },
+      "dancetrack0044": {
+        "bytes": 697939,
+        "sha256": "e5763824d6041db188615143c84bc30280558da8c49ecb1ac1b57ae535eb4eea",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0044.txt"
+      },
+      "dancetrack0053": {
+        "bytes": 295908,
+        "sha256": "597f7e32eb9c8ff3bd910925752c0ac0ccc0958de9f82db56f36136f35fb5f98",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0053.txt"
+      },
+      "dancetrack0086": {
+        "bytes": 464497,
+        "sha256": "ecff8d2e0182d826962e33e9963029f3844b6a23aa2f22b160e27e23a9ee8d80",
+        "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/anchor_predictions/K5/dancetrack0086.txt"
+      }
+    }
+  },
+  "reused_b4_hashes": {
+    "DET": {
+      "dancetrack0012": {
+        "src_bytes": 630761,
+        "copied_bytes": 630761,
+        "sha256": "23e57b9e4c29ddaa55010681d975e19f0f4adf7e4eb488bcfa53cd4632c5de90",
+        "rows": 12390
+      },
+      "dancetrack0020": {
+        "src_bytes": 929601,
+        "copied_bytes": 929601,
+        "sha256": "32b34decd921881f07f6582a97767a06e1c9687afa9f6fdbf19b42a309f27c3c",
+        "rows": 18423
+      },
+      "dancetrack0024": {
+        "src_bytes": 224424,
+        "copied_bytes": 224424,
+        "sha256": "68139b6445add5417c2ecad98be7c24aa7bdf2bd291ec7e2cde90f01cee40417",
+        "rows": 4525
+      },
+      "dancetrack0033": {
+        "src_bytes": 306012,
+        "copied_bytes": 306012,
+        "sha256": "c4c64d1664a2e0b59d071daa5ee04a54d7a6945b22358a1925d101ae3aeada00",
+        "rows": 6069
+      },
+      "dancetrack0037": {
+        "src_bytes": 416752,
+        "copied_bytes": 416752,
+        "sha256": "e8ce12f3b53bdb9e636ef9e8623f82848b291316c85eedfb0afeca2d7eda8e9e",
+        "rows": 8250
+      },
+      "dancetrack0044": {
+        "src_bytes": 700544,
+        "copied_bytes": 700544,
+        "sha256": "e8f303e02b6764ced5a1584f6abab8013fa42ab59f4f864b2fbb97c9854434e4",
+        "rows": 13749
+      },
+      "dancetrack0053": {
+        "src_bytes": 295987,
+        "copied_bytes": 295987,
+        "sha256": "4d03707af3235566cee657acbb4599347d09bb41aa7298242d094464f8842973",
+        "rows": 5961
+      },
+      "dancetrack0086": {
+        "src_bytes": 464784,
+        "copied_bytes": 464784,
+        "sha256": "dde51288989ad7d6567593b77a6cddaadfea66259fbae6379c6ee2ed2339402c",
+        "rows": 9182
+      }
+    },
+    "MK3": {
+      "dancetrack0012": {
+        "src_bytes": 630406,
+        "copied_bytes": 630406,
+        "sha256": "7d6578bfe3cc26f8f3242a23c7778a868785c0f1ca2a0a3ff814e6162871e977",
+        "rows": 12390
+      },
+      "dancetrack0020": {
+        "src_bytes": 928807,
+        "copied_bytes": 928807,
+        "sha256": "0453cabeccbd1903325f24b6e8bf27037e2845ff2ef997f3679f7ac42672cc0a",
+        "rows": 18419
+      },
+      "dancetrack0024": {
+        "src_bytes": 224413,
+        "copied_bytes": 224413,
+        "sha256": "7797df85e9434e19373e88fc50244591e46a8d8a85decda20378e5115d11adba",
+        "rows": 4525
+      },
+      "dancetrack0033": {
+        "src_bytes": 305166,
+        "copied_bytes": 305166,
+        "sha256": "a3616f56e1ee224acf209d62be22b2cec249d3a568b2a9881390b9cac154c5b2",
+        "rows": 6069
+      },
+      "dancetrack0037": {
+        "src_bytes": 416314,
+        "copied_bytes": 416314,
+        "sha256": "10507e163b8a8ce57fbadf7b25381c4249e9ce91c59b40e9dbff7ac5aa70b4b3",
+        "rows": 8250
+      },
+      "dancetrack0044": {
+        "src_bytes": 699358,
+        "copied_bytes": 699358,
+        "sha256": "3331b00f95eda2dc895e9d324ec94cb15a47f1e9d7b5526b696874a987fa40da",
+        "rows": 13735
+      },
+      "dancetrack0053": {
+        "src_bytes": 295961,
+        "copied_bytes": 295961,
+        "sha256": "2fb0eff962391154e5ca9df49a6dd1df13b76249ca9685cbdac65da7e7cfb4d5",
+        "rows": 5961
+      },
+      "dancetrack0086": {
+        "src_bytes": 464774,
+        "copied_bytes": 464774,
+        "sha256": "9386b5900444f963286aa14c57b5a8fca9314da117c5de7807494e315d5eb5cc",
+        "rows": 9182
+      }
+    },
+    "MK4": {
+      "dancetrack0012": {
+        "src_bytes": 628449,
+        "copied_bytes": 628449,
+        "sha256": "8ef34309954c83e84a6eb388b3494c221c6af4c6bf13041dca48cad0c7a0b258",
+        "rows": 12390
+      },
+      "dancetrack0020": {
+        "src_bytes": 928600,
+        "copied_bytes": 928600,
+        "sha256": "a81408acf4426923bb0823ee510bf09acb9450b5c5e95db9a0956f4c16092487",
+        "rows": 18418
+      },
+      "dancetrack0024": {
+        "src_bytes": 224413,
+        "copied_bytes": 224413,
+        "sha256": "7797df85e9434e19373e88fc50244591e46a8d8a85decda20378e5115d11adba",
+        "rows": 4525
+      },
+      "dancetrack0033": {
+        "src_bytes": 304516,
+        "copied_bytes": 304516,
+        "sha256": "97082b85949229838f44fde6bf1ec84c217d6b9e6094fa7a4998c73d96279d1c",
+        "rows": 6069
+      },
+      "dancetrack0037": {
+        "src_bytes": 416314,
+        "copied_bytes": 416314,
+        "sha256": "10507e163b8a8ce57fbadf7b25381c4249e9ce91c59b40e9dbff7ac5aa70b4b3",
+        "rows": 8250
+      },
+      "dancetrack0044": {
+        "src_bytes": 698231,
+        "copied_bytes": 698231,
+        "sha256": "57436582c97298548c971360b5a94f644846adfb5e2dad7aa550b1d8951e78a8",
+        "rows": 13731
+      },
+      "dancetrack0053": {
+        "src_bytes": 295961,
+        "copied_bytes": 295961,
+        "sha256": "2fb0eff962391154e5ca9df49a6dd1df13b76249ca9685cbdac65da7e7cfb4d5",
+        "rows": 5961
+      },
+      "dancetrack0086": {
+        "src_bytes": 464599,
+        "copied_bytes": 464599,
+        "sha256": "8f446618cffb892a78c0aa8f5647caebf51000dbdcc83d63045faae94d813630",
+        "rows": 9179
+      }
+    },
+    "MK5": {
+      "dancetrack0012": {
+        "src_bytes": 629452,
+        "copied_bytes": 629452,
+        "sha256": "7b39a88a2c8344e31f3e46b774f29cff6b47f11aff986dbefb23eca87cea2cc5",
+        "rows": 12390
+      },
+      "dancetrack0020": {
+        "src_bytes": 928600,
+        "copied_bytes": 928600,
+        "sha256": "4b9a5cc34094e9ada43c9f90c62ef3fa84639f6f27c941019dc9e62a8b849dd6",
+        "rows": 18418
+      },
+      "dancetrack0024": {
+        "src_bytes": 224413,
+        "copied_bytes": 224413,
+        "sha256": "7797df85e9434e19373e88fc50244591e46a8d8a85decda20378e5115d11adba",
+        "rows": 4525
+      },
+      "dancetrack0033": {
+        "src_bytes": 304671,
+        "copied_bytes": 304671,
+        "sha256": "74de1a9a0eb4e364ab40bc3b33304edc7972a4cdea1f46ad3324c343c4d336bb",
+        "rows": 6069
+      },
+      "dancetrack0037": {
+        "src_bytes": 416314,
+        "copied_bytes": 416314,
+        "sha256": "10507e163b8a8ce57fbadf7b25381c4249e9ce91c59b40e9dbff7ac5aa70b4b3",
+        "rows": 8250
+      },
+      "dancetrack0044": {
+        "src_bytes": 698522,
+        "copied_bytes": 698522,
+        "sha256": "90151a6ad9f71894cb05a564a02ed93143bae694467d47cc711bcea4b69b5a1d",
+        "rows": 13728
+      },
+      "dancetrack0053": {
+        "src_bytes": 295961,
+        "copied_bytes": 295961,
+        "sha256": "2fb0eff962391154e5ca9df49a6dd1df13b76249ca9685cbdac65da7e7cfb4d5",
+        "rows": 5961
+      },
+      "dancetrack0086": {
+        "src_bytes": 464621,
+        "copied_bytes": 464621,
+        "sha256": "d6ce46a40f922a327ae733d7ead5fd75a3829067f9a92036071de47fb8c800e1",
+        "rows": 9179
+      }
+    }
+  },
+  "reused_model_meta": {
+    "shared_init": {
+      "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_b/models/shared_init.pt",
+      "sha256": "009740dd387b6811253d17a70327cb1c428601df7772f098ddfbf5099a26e648",
+      "bytes": 17584
+    },
+    "scaler_stats": {
+      "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_b/models/scaler_stats.npz",
+      "sha256": "531df8529383d4609a2aad0cbf99944976ae149f17ac960df20f7615903f43b2",
+      "bytes": 786
+    },
+    "model_E": {
+      "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_b/models/model_E.pt",
+      "sha256": "874237f3e341b150ca8d4dd8ae1a69ebc68adb9f88f3cdeea82940112370d949",
+      "bytes": 17288,
+      "target_key": "y",
+      "updates": 4632,
+      "samples_exposed": 2368500
+    },
+    "model_S": {
+      "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_b/models/model_S.pt",
+      "sha256": "02fcea6a514383b2b771ed2c1405b18086f88f4883ae0426d8530d84b57915f7",
+      "bytes": 17288,
+      "target_key": "sign_U",
+      "updates": 4632,
+      "samples_exposed": 2368500
+    },
+    "model_V": {
+      "path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_b/models/model_V.pt",
+      "sha256": "1b1d3bf3a5c235c5271ec20d0235a91dc6cb3d875b77bf52eabe517410e1587a",
+      "bytes": 17288,
+      "target_key": "U_over_h",
+      "updates": 4632,
+      "samples_exposed": 2368500
+    }
+  },
+  "budget_ledger": {
+    "total_wall_limit_sec": 21600.0,
+    "prior_active_wall_sec_conservative": 561.823,
+    "remaining_total_wall_sec": 21038.177,
+    "stage_b_wall_limit_sec": 10800.0,
+    "prior_stage_b_sec_conservative": 102.558,
+    "remaining_stage_b_sec": 10697.442,
+    "total_disk_limit_bytes": 5368709120,
+    "prior_old_run_bytes": 37848171,
+    "remaining_total_disk_bytes": 5330860949,
+    "stage_b_disk_limit_bytes": 4294967296,
+    "prior_stage_b_bytes": 15931693,
+    "remaining_stage_b_bytes": 4279035603,
+    "new_optimizer_steps": 0,
+    "new_training_exposures": 0,
+    "note": "a1_sec_est=76s (task-2776), a2_sec=383.265s exact (stage_a_summary), a3_sec conservative upper bound from stage_a_summary mtime to task-2794.log mtime."
+  },
+  "resolved_command": "CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 PYTHONPATH=/home/imc/yzy/MOT/scripts /media/imc/data/mot-data/envs/sam2/bin/python /home/imc/yzy/MOT/scripts/s42_resume_004.py"
+}

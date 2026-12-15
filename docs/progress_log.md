@@ -2471,3 +2471,24 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 只快进 bb3c48e → bcf2e07。核对[原包](../reports/feasibility/s42_association_value_v1_20261215/README.md) 13 项哈希（10 直接，3 恢复 CRLF），5 个原始脚本、5 个锚点差异记录、7×81 块检查记录及 36 行训练曲线。汇总和逐段均空，尚无 VALUE 成绩或判门。实际耗时字段不自洽，须补核累计消耗。详见[复核报告](research/s42_round1_return_review_20261215.md)。
 - 用户批准一次额外兼容修复，保留旧尝试、权重、资源上限和全部科学条件。仅修改 s42_run.py 第 401–402 行，五个脚本语法编译通过。用标准库模拟 float32 并调用实际行生成函数和新旧断言，双轴均复现 2⁻¹⁵ 误差，修复后通过，下限通过，故意扰动 1e−4 被拒。未在本机读取服务器原件或复跑 TrackEval。
 - [增补任务](a2a/S42_STAGE_B_RESUME_004_TASK.md)与[v1.1 协议](../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml)已核验继承关系、SHA-256 和文档路径。交接包 local/S42_stage_B_resume_004.zip 保持在 Git 外。下一步服务器接收后实现隔离恢复入口并完成 R0/R1 核验，复用 4 组已有结果、3 份权重和标准化参数，仅续 B 第 3 步起剩余工作。未启动 004，未用 GPU，未提交或推送。
+
+## 2026-12-15：S42 Stage B 续跑 `attempt_004_stage_b_resume` 完成与闭环止损（`FAIL_CLOSE_S42_NO_RETUNE`）
+
+### 已完成
+
+- **R0–R2 隔离复用、精度回归与因果校验（`PASS` · 纯 CPU `0.0 GPUh` · 续跑 `369.298s`）**：
+  - 新建独立恢复脚本 [scripts/s42_resume_004.py](../scripts/s42_resume_004.py)，只读锁定并零修改复用 `OLD_RUN` / `OLD_REPORT`（继承 SHA-256 全匹配）、`40` 份 Stage A 锚点预测、`32` 份 `DET/MK3/MK4/MK5`、以及 `E/S/V` 末轮权重与标准化参数（`0` 新增优化器步数与训练暴露）。
+  - 累计资源严格在协议预算内：总主动时长 `931.121s <= 21600s`、Stage B 累计 `471.856s <= 10800s`、累计运行盘 `86,802,235` B（`<= 5 GiB`）、Stage B 累计 `64,885,757` B（`<= 4 GiB`）、最高 RAM `1,114.266 MiB`、零 GPU 探测。
+  - **R1**：合成真实 `float32` `256+2^-15..800` 双轴检查复现旧检查误差 `2^-15 = 3.051758e-5`、新检查误差 `0.0`、并拒绝 `+1e-4` 人工扰动；`dancetrack0012` 第 `855` 帧及全量 `78,549` 行 `MIX` 新检查误差均为 `0.0`。
+  - **R2**：独立滚动生成 `NEW / CONST / KEEP / EDGE / LENGTH / SIGN / VALUE` 全部 `78,549` 行预测，通过 `dancetrack0012` 训练后权重 `7×81` 块因果前缀截断校验，并在计分前锁死全量 `128` 份预测文件 SHA-256。
+- **R3 官方 `motion_dev8` TrackEval 评测、离线 `ORACLE` 与同状态反事实**：
+  - **16 个可部署条件（`16+128` 行，`max_abs_diff = 0.000e+00`）**：九系统 `C = MK3 = 63.527089 (49.275419 AssA / 62.956838 IDF1 / 904 IDSW)`（`MK5=63.329`, `DET=63.172`, `MK4=63.147`, `MIX=63.123`, `K5=62.371`, `K3=62.349`, `K4=62.329`, `M3=61.927`）；六同结构对照 `L = KEEP = 63.122654`（与 `MIX` 一致）、`SIGN=62.316579`、`LENGTH=62.232322`、`EDGE=61.794734`、`CONST=46.160647`、`NEW=12.170406`；**`VALUE = 62.086964 (82.259083 DetA / 47.023714 AssA / 59.722640 IDF1 / 89.575704 MOTA / 1,030 IDSW)`**。
+  - **8 项联合门控（`1/8 PASS -> FAIL_CLOSE_S42_NO_RETUNE`）**：仅 `VALUE - R DetA = +0.107944 >= -0.30` 通过；`VALUE - C = -1.440126 HOTA / -2.251706 AssA / -3.234198 IDF1`，`VALUE - L = -1.035690 HOTA / -1.484329 AssA`，对 `R = MK3` 仅 `2/8` 序列严格胜出且 `IDSW +126`。
+  - **独立离线 `ORACLE`（`1+8` 行，非可部署上界）**：`80.247450 HOTA (77.863050 AssA / 87.327120 IDF1 / 1,052 IDSW)`。
+  - **同状态反事实（`VALUE` 决策前 `509` 块）**：`pure` 变更全组为 `0`；`VALUE_vs_KEEP` 在 `345` 块一致、`164` 变更块净亏 `total_delta_U = -72.733121`（`mixed 141 块 -42.336`, `incomplete 23 块 -30.397`）；相对 `EDGE/LENGTH/SIGN` 则分别实现 `total_delta_U = +446.31 / +344.87 / +83.94` 但仍未能超过简单 `KEEP` 与 `MK3`。
+
+### 产物、局限与精确下一步
+
+- **权威报告与双审阅**：[S42 续跑完整报告](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [实验审计 (`PASS_WITH_CAVEATS`)](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md)（`19/19` `artifacts.json` SHA-256 精确通过；`independent_reproduction: NOT_RUN`）。
+- **局限**：仅基于 `motion_dev8`（`YOLOX-X train40` 内部开发集）与 `seed 73`；`val25/test35/SportsMOT/MOT17` 零触碰，未自动 `commit/push`。
+- **精确下一步**：严格遵守 `FAIL_CLOSE_S42_NO_RETUNE` 关闭 S42 路线（不做调参、多种子、验证或测试扩展），待用户审阅确认是否提交推送并归档毕业论文/研究线收官结论。

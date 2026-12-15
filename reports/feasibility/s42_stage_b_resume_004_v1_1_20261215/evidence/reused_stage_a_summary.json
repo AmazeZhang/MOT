@@ -1,0 +1,492 @@
+{
+  "at": "2026-12-15T19:50:54.054987+08:00",
+  "stage": "A",
+  "passed": true,
+  "elapsed_seconds": 383.265,
+  "clamped_alpha": 0.9076528040395438,
+  "mix_dev8_rows": 78549,
+  "max_parity_abs_diff": 0.0,
+  "parity_checks": {
+    "M3": {
+      "reference": "M3",
+      "float_abs_diffs": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "IDF1": 0.0,
+        "MOTA": 0.0
+      },
+      "int_diffs": {
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 0,
+        "Frag": 0
+      },
+      "per_seq_ok": true,
+      "passed": true
+    },
+    "MIX": {
+      "reference": "MIX",
+      "float_abs_diffs": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "IDF1": 0.0,
+        "MOTA": 0.0
+      },
+      "int_diffs": {
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 0,
+        "Frag": 0
+      },
+      "per_seq_ok": true,
+      "passed": true
+    },
+    "K3": {
+      "reference": "A3_kin_035",
+      "float_abs_diffs": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "IDF1": 0.0,
+        "MOTA": 0.0
+      },
+      "int_diffs": {
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 0,
+        "Frag": 0
+      },
+      "per_seq_ok": true,
+      "passed": true
+    },
+    "K4": {
+      "reference": "A4_link_040",
+      "float_abs_diffs": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "IDF1": 0.0,
+        "MOTA": 0.0
+      },
+      "int_diffs": {
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 0,
+        "Frag": 0
+      },
+      "per_seq_ok": true,
+      "passed": true
+    },
+    "K5": {
+      "reference": "A5_split_045",
+      "float_abs_diffs": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "IDF1": 0.0,
+        "MOTA": 0.0
+      },
+      "int_diffs": {
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 0,
+        "Frag": 0
+      },
+      "per_seq_ok": true,
+      "passed": true
+    }
+  },
+  "anchor_system_stats": {
+    "M3": {
+      "arm": "M3",
+      "elapsed_seconds": 5.448,
+      "input_rows_total": 78549,
+      "emitted_rows_total": 78549,
+      "dropped_overlaps_total": 0,
+      "links_committed_total": 0,
+      "splits_count_total": 0,
+      "per_sequence": {
+        "dancetrack0012": {
+          "input_rows": 12390,
+          "emitted_rows": 12390,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0020": {
+          "input_rows": 18423,
+          "emitted_rows": 18423,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0024": {
+          "input_rows": 4525,
+          "emitted_rows": 4525,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0033": {
+          "input_rows": 6069,
+          "emitted_rows": 6069,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0037": {
+          "input_rows": 8250,
+          "emitted_rows": 8250,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0044": {
+          "input_rows": 13749,
+          "emitted_rows": 13749,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0053": {
+          "input_rows": 5961,
+          "emitted_rows": 5961,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0086": {
+          "input_rows": 9182,
+          "emitted_rows": 9182,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        }
+      }
+    },
+    "MIX": {
+      "arm": "MIX",
+      "elapsed_seconds": 0.7218,
+      "input_rows_total": 78549,
+      "emitted_rows_total": 78549,
+      "dropped_overlaps_total": 0,
+      "links_committed_total": 0,
+      "splits_count_total": 0,
+      "per_sequence": {
+        "dancetrack0012": {
+          "input_rows": 12390,
+          "emitted_rows": 12390,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0020": {
+          "input_rows": 18423,
+          "emitted_rows": 18423,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0024": {
+          "input_rows": 4525,
+          "emitted_rows": 4525,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0033": {
+          "input_rows": 6069,
+          "emitted_rows": 6069,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0037": {
+          "input_rows": 8250,
+          "emitted_rows": 8250,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0044": {
+          "input_rows": 13749,
+          "emitted_rows": 13749,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0053": {
+          "input_rows": 5961,
+          "emitted_rows": 5961,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        },
+        "dancetrack0086": {
+          "input_rows": 9182,
+          "emitted_rows": 9182,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        }
+      }
+    },
+    "K3": {
+      "arm": "K3",
+      "elapsed_seconds": 0.8861,
+      "input_rows_total": 78549,
+      "emitted_rows_total": 78527,
+      "dropped_overlaps_total": 22,
+      "links_committed_total": 53,
+      "splits_count_total": 0,
+      "per_sequence": {
+        "dancetrack0012": {
+          "input_rows": 12390,
+          "emitted_rows": 12390,
+          "dropped_overlaps": 0,
+          "links_committed": 3,
+          "splits_count": 0
+        },
+        "dancetrack0020": {
+          "input_rows": 18423,
+          "emitted_rows": 18419,
+          "dropped_overlaps": 4,
+          "links_committed": 7,
+          "splits_count": 0
+        },
+        "dancetrack0024": {
+          "input_rows": 4525,
+          "emitted_rows": 4525,
+          "dropped_overlaps": 0,
+          "links_committed": 1,
+          "splits_count": 0
+        },
+        "dancetrack0033": {
+          "input_rows": 6069,
+          "emitted_rows": 6069,
+          "dropped_overlaps": 0,
+          "links_committed": 5,
+          "splits_count": 0
+        },
+        "dancetrack0037": {
+          "input_rows": 8250,
+          "emitted_rows": 8250,
+          "dropped_overlaps": 0,
+          "links_committed": 2,
+          "splits_count": 0
+        },
+        "dancetrack0044": {
+          "input_rows": 13749,
+          "emitted_rows": 13731,
+          "dropped_overlaps": 18,
+          "links_committed": 33,
+          "splits_count": 0
+        },
+        "dancetrack0053": {
+          "input_rows": 5961,
+          "emitted_rows": 5961,
+          "dropped_overlaps": 0,
+          "links_committed": 2,
+          "splits_count": 0
+        },
+        "dancetrack0086": {
+          "input_rows": 9182,
+          "emitted_rows": 9182,
+          "dropped_overlaps": 0,
+          "links_committed": 0,
+          "splits_count": 0
+        }
+      }
+    },
+    "K4": {
+      "arm": "K4",
+      "elapsed_seconds": 2.0015,
+      "input_rows_total": 78549,
+      "emitted_rows_total": 78525,
+      "dropped_overlaps_total": 24,
+      "links_committed_total": 94,
+      "splits_count_total": 0,
+      "per_sequence": {
+        "dancetrack0012": {
+          "input_rows": 12390,
+          "emitted_rows": 12390,
+          "dropped_overlaps": 0,
+          "links_committed": 9,
+          "splits_count": 0
+        },
+        "dancetrack0020": {
+          "input_rows": 18423,
+          "emitted_rows": 18418,
+          "dropped_overlaps": 5,
+          "links_committed": 16,
+          "splits_count": 0
+        },
+        "dancetrack0024": {
+          "input_rows": 4525,
+          "emitted_rows": 4525,
+          "dropped_overlaps": 0,
+          "links_committed": 1,
+          "splits_count": 0
+        },
+        "dancetrack0033": {
+          "input_rows": 6069,
+          "emitted_rows": 6069,
+          "dropped_overlaps": 0,
+          "links_committed": 6,
+          "splits_count": 0
+        },
+        "dancetrack0037": {
+          "input_rows": 8250,
+          "emitted_rows": 8250,
+          "dropped_overlaps": 0,
+          "links_committed": 2,
+          "splits_count": 0
+        },
+        "dancetrack0044": {
+          "input_rows": 13749,
+          "emitted_rows": 13733,
+          "dropped_overlaps": 16,
+          "links_committed": 53,
+          "splits_count": 0
+        },
+        "dancetrack0053": {
+          "input_rows": 5961,
+          "emitted_rows": 5961,
+          "dropped_overlaps": 0,
+          "links_committed": 2,
+          "splits_count": 0
+        },
+        "dancetrack0086": {
+          "input_rows": 9182,
+          "emitted_rows": 9179,
+          "dropped_overlaps": 3,
+          "links_committed": 5,
+          "splits_count": 0
+        }
+      }
+    },
+    "K5": {
+      "arm": "K5",
+      "elapsed_seconds": 2.9232,
+      "input_rows_total": 78549,
+      "emitted_rows_total": 78525,
+      "dropped_overlaps_total": 24,
+      "links_committed_total": 148,
+      "splits_count_total": 63,
+      "per_sequence": {
+        "dancetrack0012": {
+          "input_rows": 12390,
+          "emitted_rows": 12390,
+          "dropped_overlaps": 0,
+          "links_committed": 19,
+          "splits_count": 12
+        },
+        "dancetrack0020": {
+          "input_rows": 18423,
+          "emitted_rows": 18418,
+          "dropped_overlaps": 5,
+          "links_committed": 30,
+          "splits_count": 15
+        },
+        "dancetrack0024": {
+          "input_rows": 4525,
+          "emitted_rows": 4525,
+          "dropped_overlaps": 0,
+          "links_committed": 1,
+          "splits_count": 0
+        },
+        "dancetrack0033": {
+          "input_rows": 6069,
+          "emitted_rows": 6069,
+          "dropped_overlaps": 0,
+          "links_committed": 12,
+          "splits_count": 8
+        },
+        "dancetrack0037": {
+          "input_rows": 8250,
+          "emitted_rows": 8250,
+          "dropped_overlaps": 0,
+          "links_committed": 2,
+          "splits_count": 0
+        },
+        "dancetrack0044": {
+          "input_rows": 13749,
+          "emitted_rows": 13733,
+          "dropped_overlaps": 16,
+          "links_committed": 69,
+          "splits_count": 19
+        },
+        "dancetrack0053": {
+          "input_rows": 5961,
+          "emitted_rows": 5961,
+          "dropped_overlaps": 0,
+          "links_committed": 4,
+          "splits_count": 2
+        },
+        "dancetrack0086": {
+          "input_rows": 9182,
+          "emitted_rows": 9179,
+          "dropped_overlaps": 3,
+          "links_committed": 11,
+          "splits_count": 7
+        }
+      }
+    }
+  },
+  "unit_tests": {
+    "passed": true,
+    "pure_same_U_minus_h_abs": 8.881784197001252e-16,
+    "pure_diff_U_plus_h_abs": 8.881784197001252e-16,
+    "exhaustive_payoff_sum_max_diff": 6.661338147750939e-16,
+    "zero_unmatched_U": 0.0,
+    "synth_fv_21_24": [
+      0.4000000059604645,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "synth_gap_ratio_drift": 0.837837815284729,
+    "all_checks_passed": true
+  },
+  "prefix_truncation_stage_a": {
+    "seq": "dancetrack0012",
+    "seq_len": 1203,
+    "total_completed_blocks": 81,
+    "arms": {
+      "NEW": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "CONST": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "KEEP": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "EDGE": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "LENGTH": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "SIGN": {
+        "checked_blocks": 81,
+        "passed": true
+      },
+      "VALUE": {
+        "checked_blocks": 81,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "elapsed_seconds": 316.3119
+  },
+  "disk_bytes": 21901888,
+  "max_rss_mib": 1097.188
+}
