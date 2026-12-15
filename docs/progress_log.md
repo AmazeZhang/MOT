@@ -2528,3 +2528,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 盲态图与逐切点选环分解：从 `candidate_graphs.pt` 导出 `40` 段（`32 train32 + 8 dev8`）逐视频统计并与 `train32/dev8_graph_stats.json` 总和精确相等；逐行比对 `32` 组 `train32_predictions/{BASE,WITNESS}` 确认仅 ID 列变更、每块映射唯一双射、Block 0 恒等、持久共享 ID 按左出右入输出 ID 闭合分解无孤立弧，且 `100%` 匹配锁定候选图环并经 `propagate_ids_from_cut_cycles` 正向回放零行差还原，精确得到 **`44` 个切口共 `46` 环（`2: 43, 3: 3, 4: 0`）、`95` 移动顶点次**（`14` 个平局段全部为 `0` 选环 / `0` 改行）。
 - 补档报告与事后时间戳哈希已归档至 [reports/feasibility/s43_stage_a_evidence_addendum_v1/](../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)（`generated_post_hoc: true`，`missing_or_unavailable: []`，`artifacts.json` `8/8` SHA-256 精确通过），同步更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未执行 `git commit/push`。
 - 下一步：维持 `STOP_SUPPORT` 结论，等待研究端复核本补档并由用户指示是否提交推送。
+
+## 2026-12-15 · S43 补档研究端验收与结案
+
+- 快进至 `89bc012`，接收[只读补档](../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)。核对原包 18 项与补档 8 项、盲态图哈希、两次失败日志、40 段构图统计和 32 段动作表。按切点重建映射，确认 44 个切点、46 个环、95 个移动顶点次。14 段平局均无换号。
+- [复核报告第 5 节](research/s43_round1_review_20261215.md#s43-evidence-review)说明证据边界。594 个指标值与原件完全相符由服务器报告，研究端未读取原轨迹、候选图或计分 JSON，未重新评测。更新交接及报告索引，维持 `STOP_SUPPORT`。
+- 服务器无待办。下一步由研究端对照已有断轨重连案例与简单运动学链接结果，不启动新实验。
+
+## 2026-12-15 · S44 夜间首轮设计与交接，未执行
+
+- 对照 S06、S35、S36、S42 和 S43 的重连效果与失败案例，记录[研究判断](research/s44_icml_decision_20261215.md)。拟用反向跟踪产生另一套连接，在合法交换组合上比较整轨收益监督。方法使用全片，限离线。已更新创新台账、[最新交接](a2a/LATEST.md)和报告索引。
+- 交付[任务书](a2a/S44_EXCHANGE_CREDIT_TASK.md)、[v1 协议](../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)和[数学夹具](../manifests/fixtures/s44_exchange_credit_v1.json)。本地验证 YAML、23 项仓库依赖哈希、历史 MK3 九项指标、32/8 段与帧数、学习维数、20 个标定条件和 11 个开发条件及预算总和。独立枚举 8 个夹具共 53 个状态、61 个排列及随机 100 图共 330 个状态、211 个排列，核对组合可行性、代理量、分组求值与边际和守恒。
+- 单卡 ≤3.70 GPUh，总墙钟 ≤10.5 小时。未连接服务器、探测 GPU、实现服务器工作流或运行 S44，无新成绩。上游复现、环境和实际成本待服务器核实。交接副本为 Git 忽略的 `local/S44_research_handoff_v1.zip`。
+- 下一步由用户把 S44 v1 下发实验端，从 A 阶段锁定与冒烟开始。只在通过各阶段门槛后自动推进，首次失败或 D 完成后归档停止。

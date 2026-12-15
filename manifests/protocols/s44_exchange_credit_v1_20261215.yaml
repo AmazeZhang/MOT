@@ -1,0 +1,163 @@
+protocol_id: s44_exchange_credit_v1_20261215
+version: 1
+date: "2026-12-15"
+status: DESIGN_READY_NOT_RUN
+base_commit: 89bc0129ea9233fcf2e32b1cc93bb5eea5a1f82a
+task: docs/a2a/S44_EXCHANGE_CREDIT_TASK.md
+rationale: docs/research/s44_icml_decision_20261215.md
+dispatch: "Execute once only on user handoff to server. Lock this file, task, source and resolved runtime before use. Stop on conflict. Not external preregistration."
+round: 1
+max_rounds: 2
+claim: "In offline MOT with fixed forward rows and identical feasible exchanges, training on permutation-averaged whole-path marginal utility beats local, single-background, endpoint and random-half supervision."
+prior: "S01-S43 outcomes and historical dev/val/test scores already known. No S44 scores. S43 closed. No online or SOTA claim."
+paths:
+  root: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  report: reports/feasibility/s44_exchange_credit_v1_20261215
+  under_data:
+    out: runs/s44_exchange_credit_v1_20261215
+    train: datasets/dancetrack/train
+    det: runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train
+    forward: runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+    cache_lock: runs/s42_association_value_v1_20261215/stage_a/provenance_lock.json
+    mix_fit: runs/s40_m3_output_controls_v1_20261215/fit_summary.json
+    gt_train: runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz
+    sam: third_party/sam2
+    sam_weights: weights/sam2/sam2.1_hiera_large.pt
+    trackeval: third_party/MOTIP/TrackEval
+    worker_python: envs/sam2/bin/python
+    score_python: envs/s01-motip/bin/python
+locks:
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  manifests/fixtures/s44_exchange_credit_v1.json: d08e92d8a32d8371760407ebc0cc3ba408eb58ef3512681fe53cdecd4dd8adb8
+  reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/runtime_lock.json: a2475a2dac92ab3754d072c343c75f1a1a319e0e041991564b42a8e62b7e36d8
+  reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/hardware_preflight.json: 692bf370c6db2cf2c7d5df47a583e31dc602d064a08a282b5baf1e252a04a824
+  reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/evidence/stage_r2_prediction_lock.json: b0c3b4a2981783f9fa30213eb733685ff4bcf84888cd1506d1dec092405950d8
+  reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/aggregate_metrics.csv: 6f46c191ab70d3f574597f190b5bdfc0f67a8e0a259d5ce23c976e814bb48606
+  reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/per_sequence_metrics.csv: a1d062b755b6261d93fbc4ec0337387b4dbbe099b5a43c4948387cddcc2fe178
+  reports/feasibility/s43_stage_a_evidence_addendum_v1/source_hashes_post_hoc.json: 9eeb324042464d17d9e154cc348f64673b35de099acaa3012338ca5c3c89fcd1
+  reports/feasibility/s43_shared_view_cycles_v1_20261215/evidence/stage_a_lock.json: a8320501fd2ffed94a1b9b27a3baf0f82ac1ebff838b879047e2a58392014132
+  scripts/s36_engine.py: e3cf59ff1919fa08d8ca19bfe91baafb86911085690e9e34cc72867dd831f274
+  scripts/s36_worker.py: 40078b3c69a4965ffe3c060d2f3f49617cd2825214f18617835a60b180c8cb27
+  scripts/s36_common.py: 7ddb3803623a641e7c4442221a3abac19505dde924c8a1f311722176a806b884
+  scripts/s36_amodal.py: 6b2219a42ece12723883ab4823561d6e02fe6cc1593e1cfadc038a271d9207d8
+  scripts/s36_st_idc.py: 08aafcbdf7b03642d301b1d46ccf3cf6cd2435227f7d4f0f51c5243fc2a107ab
+  scripts/s40_controls.py: d9868286e6363db79084acd7d860d99cdf3c2ce42a7f216ad7f748867f288220
+  scripts/s42_decoders.py: 1c7fd93791a2e21667bb4b689c79540b3a984a14b2e197465edbc09d684b6f4d
+  scripts/s42_common.py: 0f2e1c56114dcd98bf12a5d9d4faaa818d8822312643f930f41106ee48d85328
+  scripts/s42_score_helper.py: ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691
+  scripts/s43_stage_a.py: 95e56ccad06a2f74b2fcf023559b621127386ea0bac3448481d3156be0a2dff0
+  scripts/s43_mk3.py: 4260c63f8d93870c345783d6371660cfbc7dd6dc5f8cf361263f01092ab6a4bb
+  scripts/s43_common.py: 3525eba42675b969592c67d5a94e926682384a3c619a67eee313aef97d48994c
+  scripts/export_s16_c.py: c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de
+  scripts/run_s15_motip.py: 978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706
+inputs:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  train: {key: motion_train, videos: 32, frames: 34231}
+  dev: {key: motion_dev, videos: 8, frames: 7565}
+  order: "Exact sequences in manifest order. Include frames 1..seqLength even when empty. No external split. OOF fold = zero-based motion_train index mod 4."
+  overlap: "YOLOX-X train40 includes dev8, MOT17/CrowdHuman lineage. MIX fitted on train32 before this study. OOF holds out selector labels only. SAM pretraining overlap unknown. Both splits repeatedly inspected."
+  detector_sha256: 72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2
+  sam_config: configs/sam2.1/sam2.1_hiera_l.yaml
+  sam_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  sam_bytes: 898083611
+  fit_sha256: 71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a
+  alpha: 0.9076528040395438
+  train_gt_npz_sha256: d0b92a12117164370ca2f180124acbb6a225181613bf09a9bbc7a5285a8b8433
+  trackeval_parent_commit: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  dev_F: {rows: 78531, HOTA: 63.5270893573761, DetA: 82.15113878250122, AssA: 49.2754191160202, IDF1: 62.956837687151534, MOTA: 89.71627270373249, IDSW: 904, FP: 2434, FN: 5002, Frag: 1305}
+  permissions: "Only train32 labels for education of selector, calibration and isolated diagnostics AFTER train graph + features locked. Dev8 GT only AFTER all 88 predictions locked. No GT in graph/features/inference. No val/test, online claims, external assets, base training or uploads."
+parents:
+  F: "Frozen S43 replay_mk3_with_source_keys, alpha above, 0.35 W60. Exact SHA per video vs S43 addendum train32 BASE and S42-004 MK3 dev8. Read text xywh and score as printed. Zero-based file row index."
+  R: "Full reverse S36 A0 fresh state per video, S0Config() defaults, model eval, BF16 autocast as in s36_engine, no rule or MLP. At internal t=1..T use image AND SeqDetections.get at T+1-t. All counters, prompts, memory and cache frame index follow t. Apply same MK3 in internal time, then map rows to physical time, sort by (frame,id). Native R separate control."
+  B: "Reverse evidence projected onto F rows via packets below. Never copy R geometry into B or hybrid. Offline complete videos."
+  match: "Per physical frame sort by increasing parent ID, SciPy linear_sum_assignment(-IoU) on F x R text boxes, float64 continuous xywh, then retain IoU >= 0.50. No rematch. Record versions, ties and unmatched. Each retained F row is an anchor with one R ID."
+  packet: "Within each F ID attach all other rows to nearest anchor by absolute frame distance, earlier wins. No anchor => one private packet, not B-linkable. Packet key = minimum F file index in it. Order its rows by frame. Each packet is an indivisible path with inclusive frame span."
+  F_edges: "Consecutive packets on each F ID."
+  B_edges: "For each R ID sort its anchored packets by anchor frame. For each consecutive pair link iff earlier packet last frame < later packet first frame. Otherwise omit and count, never skip over an intervening packet. Private packets have no links."
+  switches: "Packet has distinct out and in ports. Each directed link u->v joins out(u) to in(v). Keep common links. Connected components of symmetric difference on PORTS are switches. Do not join in(v) to out(v) during decomposition. Order switches by smallest (u,v) edge; each bit 0 takes all F-only edges there, 1 all B-only. Never truncate. Trace paths on packets after merging ports for output."
+  output: "Start each path at its first packet. Reuse F ID if it starts on that F ID's original first row. Other starts receive fresh IDs above max F ID in ascending packet key. Replace only column 2 without sorting. All-zero output must equal F bytes. Nonempty all-one bits reproduce B partition. Empty graph uses F."
+utility:
+  matching: "Use s43_stage_a._match_node_gt_counts exactly on immutable F, Hungarian by frame then IoU>=0.50, valid pedestrian GT. g is matched identity, unmatched has no vote. G_g counts all valid GT rows of g in this video."
+  Q: "Sum over output paths p and GT g with n_pg>0 of n_pg^2/(L_p+G_g-n_pg); L_p counts all rows incl unmatched, n_pg counts matched rows. Unnormalized fixed-match proxy. No TrackEval rematching inside labels."
+  game: "Switch i changes from F to B. d_i(S)=Q(S union {i})-Q(S) for S subset of other switches turned to B. For each independent weak component of the union graph on PACKETS compute locally with full-video G_g. Q additive over paths, other components are dummy players. No clipping before averaging."
+  labels:
+    EDGE: "Sum endpoint values of B-only edges minus F-only. On last row of source and first row of target: +1 equal valid GT, -1 distinct valid GT, 0 either unmatched."
+    SOLO: "d_i(empty)"
+    END: "(d_i(empty)+d_i(all others))/2"
+    HALF: "Mean d_i when every other bit independently chooses B with probability 1/2."
+    PHI: "Shapley value. Mean d_i on the prefix before i in a uniform permutation of the local switches."
+  small: "m<=8 switches in weak component: exact subset sums. HALF weight 2^(-(m-1)); PHI weight 1/(m*comb(m-1,|S|)). m=0 no targets."
+  large: "m>8: 16 pairs each. PHI order and reverse; HALF common fair mask and complement per pair excluding i. For each j sort by SHA256 of UTF8 '73|seq|w|PHI|p|j' (hex ascending, tie j), separately low bit of SHA256 integer of '73|seq|w|HALF|p|j'. Replace seq by full name, w by minimum packet key of weak component, p=0..15 and j by zero-based within-component switch rank. 32 marginals per target, float64. Save first/second 8-pair differences. No resampling."
+  checks: "Each permutation sum of gains and sum of PHI within a group equal Q(B)-Q(F) within 1e-8*max(1,total rows). Enumerate small examples against independent path rebuilds. END=PHI when m<=2. Report higher-order departures and sign changes."
+  efficiency: "Contract common consecutive edges, carry lengths and sparse GT counts. For a changed switch recompute only incident paths, caching untouched paths. Full and optimized must agree on tests. No approximating by cutting video or dropping switches."
+features:
+  source: "All rows/boxes/scores are F public text, plus matched anchor R public text. No numeric ID, sequence, absolute time, label, or dev-normalization feature. Double precision. Clip logged ratios via positive widths and heights >=1."
+  context: "Use common-edge chains only. For each exclusive edge u->v, x last F row of u, y first of v. Use up to 5 rows including x on its common chain ending there, and up to 5 from y starting there. vx,vy = center displacement of last minus first divided by physical frame difference within each sample (one row => zero). h=(hx+hy)/2, dt=ty-tx, D=center_y-center_x. IoU continuous boxes. ax,ay are packet anchors. Neighbor overlap = max IoU with any other F box at that frame, zero if none."
+  edge_vector_18:
+    - log(1+dt)
+    - IoU(x,y)
+    - norm(D)/h
+    - norm(D-dt*vx)/h
+    - norm(D-dt*vy)/h
+    - norm(vx-vy)/h
+    - abs(log(wy/wx))
+    - abs(log(hy/hx))
+    - min(Fscore_x,Fscore_y)
+    - max(neighbor_x,neighbor_y)
+    - log(1+rows_on_x_common_chain)
+    - log(1+rows_on_y_common_chain)
+    - IoU(ax,matched_R_ax)
+    - IoU(ay,matched_R_ay)
+    - min(Rscore_ax,Rscore_ay)
+    - log(1+abs(tx-t_ax)+abs(ty-t_ay))
+    - log(1+rows_on_F_parent_path_of_x)
+    - log(1+rows_on_B_projected_path_of_y)
+  aggregation: "For each side F then B concatenate count, 18 means, 18 maxima over its exclusive edges (all zeros if empty). 74 inputs. All exclusive edges have anchors by construction. log=natural, norm=L2."
+  smooth: "Edge reward 1 - (norm(D-dt*vx)+norm(D-dt*vy))/(2*h) - abs(log(hy/hx)); margin=sum B-only minus sum F-only."
+fit:
+  seed: 73
+  methods: [EDGE, SOLO, END, HALF, PHI]
+  primary: PHI
+  training: "One row per switch. For each fold use all switches from other 24 videos. Weight each nonempty fit video equally and each switch within it equally, total weight 1. No examples => INCONCLUSIVE. Refit on all train32 only after C passes."
+  design: "Float64, one CPU BLAS thread. Center 74 columns on fit set weighted mean, divide by max(weighted population sd,1e-6), clip [-5,5] to z. Shared W=NumPy Generator(PCG64(73)).standard_normal((74,512)) / sqrt(74) generated once. x=[1,z/sqrt(74),ReLU(z W)*sqrt(2/512)] in that order. No bias in W."
+  target: "Per method transform raw label l to sign(l)*log(1+abs(l)), divide by max(1e-8, weighted RMS of transformed fit labels). No centering. Zero stays zero."
+  solve: "Minimize sum weight*(x beta-target)^2 + 0.001*sum(beta[1:]^2). Solve normal equations once via numpy.linalg.solve. Bias unpenalized. Same 587 fitted coefficients and same exposures per head, 0 gradient steps. Report rank, effective df=trace((X'WX+penalty)^-1 X'WX), train/held-out losses. No iterative selection. Record W, scalers, beta hashes."
+  calibration: "Concatenate cross-fitted switch scores x beta across all 32 videos. Per method evaluate margins > threshold (strict, equal keeps F) for -0.10, 0, +0.10 and OFF=alias F. Select maximal train32 TrackEval COMBINED_SEQ HOTA, then fewer B switches, then OFF, +0.10, 0, -0.10. Exact unrounded ties. Freeze before dev. No choice among methods."
+  exposure: "One extractor seed 73, no upstream training. Each switch in three fold fits and one held-out score per method, plus one final fit if C passes. No seed inference. Calibration adaptive on train32."
+arms:
+  fixed: [F, R, B, JOIN, SMOOTH]
+  JOIN: "Take B only if it has strictly more exclusive links in this switch, ties F."
+  SMOOTH: "Take B iff smooth margin > 0."
+  WITNESS: "Training diagnostic only. Choose B iff raw PHI > 1e-9. Never used for threshold selection or deployment."
+  COUNT: "Dev-only. Within each video and ordered stratum (#F-only edges,#B-only edges), take as many switches as PHI takes to B, highest final END scores first (unthresholded even when END selects OFF), then smallest switch index. Match link counts too. Report unique feasible subset strata and changed rows separately."
+  calibration_thresholds: [-0.10, 0.0, 0.10]
+  calibration_arms: 20
+  calibration_sequence_rows: 640
+  separate_witness_rows: 32
+  dev_order: [F, R, B, JOIN, SMOOTH, EDGE, SOLO, END, HALF, COUNT, PHI]
+  dev_sequence_rows: 88
+  reference: "Highest HOTA among first ten dev_order conditions, ties earliest. Include native reverse even though geometry differs. Also report best fixed-row comparator excluding R."
+stages:
+  A: "CPU provenance, eight fixtures, randomized exact checks, forward MK3 parity for 40. Then one bounded train smoke. Auto B only on all checks and budget."
+  B: "Full reverse train32, blind F/B graph and features locked before train GT. Auto C if every fold has training data and some weak group has >=3 switches, else STOP_NO_SUPPORT. No GT witness performance veto."
+  C: "CPU train labels, WITNESS, 4-fold OOF and calibration. Auto refit and D iff selected PHI not OFF, HOTA >= F+0.20, AssA > F, and deployable decisions differ from selected END on >=2 videos. Else STOP_CAL. No alternate winner."
+  D: "Reverify GPU, reverse dev8, lock 88 predictions before dev GT, CPU evaluate once then report and stop. No rerank."
+promotion:
+  scope: motion_dev8
+  metric: "TrackEval COMBINED_SEQ, 0-100 points. IDSW integer. Paired strict video wins for HOTA. Gate all conjunctive. No rounding tolerance for decisions."
+  PHI_minus_F: {HOTA_min: 1.0, AssA_min: 1.5, IDF1_min: 1.0, DetA_min: -0.30, IDSW_max: 0, strict_HOTA_wins_min: 5}
+  PHI_minus_reference: {HOTA_min: 0.30, AssA_min: 0.30}
+  PHI_minus_END: {strict_HOTA_wins_min: 4}
+  on_pass: REVIEW_ONLY_FOR_SEPARATE_CONFIRMATION
+  on_fail: CLOSE_S44_NO_RETUNE
+  missing: INCONCLUSIVE_STOP
+resources:
+  A: {wall_h: 2.5, gpu_h: 0.20, new_GiB: 2}
+  B: {wall_h: 2.75, gpu_h: 2.50, new_GiB: 5}
+  C: {wall_h: 3.25, gpu_h: 0, new_GiB: 5}
+  D: {wall_h: 2.0, gpu_h: 1.0, new_GiB: 4}
+  total: {wall_h: 10.5, gpu_h: 3.70, new_GiB: 16, engineering_h_included: 4, ram_GiB: 32, cpu_threads: 12, max_cards: 1, vram_GiB: 18, repairs: 2}
+  gpu: "Only targeted UUID preflight using S33 states for physical 1,2,3,4,6,7 in order. First idle verified device, PCI+index+UUID must match. Recheck allocation before each attempt; forbid physical 0 and 5 including probes. PCI_BUS_ID, one UUID, logical cuda:0. CPU processes hide CUDA. Never interfere."
+  failure: "No safe preflight, mapping drift, no eligible idle card, Xid, PCIe loss, disappearance, OOM, nonfinite state, interruption or projected overrun => stop, save attempt. Two cumulative compatibility fixes only, no scientific changes."
+handoff: "Task controls operational checks, evidence and reporting. No background jobs or external publication. Deliver report including failed/omitted arms then stop at first failed gate or after D."

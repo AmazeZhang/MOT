@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · S43 研究端复核完成，维持 STOP_SUPPORT
+## 2026-12-15 · 当前唯一任务 S44 v1，夜间首轮，设计完成，未执行
+
+[服务器任务书](S44_EXCHANGE_CREDIT_TASK.md) · [冻结设计](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml) · [数学夹具](../../manifests/fixtures/s44_exchange_credit_v1.json) · [研究判断](../research/s44_icml_decision_20261215.md)
+
+仅在用户向实验端下发 S44 后执行。先核对四份文件和依赖锁，服务器实现独立入口，保存命令与运行快照。A 工程及 96 帧冒烟 → B 倒放 train32 → C 四折拟合与标定 → D 一次 dev8 评分。仅过门且预算足够时自动继续。C 要求 PHI 非 OFF、对 F 至少 +0.20 HOTA、AssA 严格提升且与 END 至少两段决策不同。首次失败或 D 结束即归档回传，不进入第二轮。
+
+单卡最多 3.70 GPUh，总墙钟上限 10.5 小时。按任务书只定向验证允许的 UUID，物理 0、5 禁止使用或探测。全片离线，禁止 val/test、上传或改写旧结果。预计报告目录为 `reports/feasibility/s44_exchange_credit_v1_20261215/`。尚无 S44 实验结果。
+
+## 历史记录 · 2026-12-15 · S43 研究端复核完成，维持 STOP_SUPPORT
+
+**S43 结案。** [研究端已验收补档 89bc012](../research/s43_round1_review_20261215.md#s43-evidence-review)。原机会门仍只过 1/3，S43 的 B/C/D 和第二轮均不启动。以下保留服务器回传记录。
 
 [权威回传 5ff5a15](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md) · [研究裁决及补档清单](../research/s43_round1_review_20261215.md)。A 的 GT 辅助 WITNESS 在 train32 相对 MK3 提升 1.211 HOTA、2.300 AssA，12 胜、14 平、6 负，IDSW 增加 36。机会门只过 1/3。SHARED 未评测，B/C/D 均未运行。
 
 **S43 A 阶段只读补档已完成并停机（维持 `STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）。** 按[复核报告第 4 节](../research/s43_round1_review_20261215.md)从来源尝试 `attempt_003_stage_a_pass_eng_stop_support` 只读核对并归档至 [`reports/feasibility/s43_stage_a_evidence_addendum_v1/`](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)（事后补算哈希时间戳明确标注 `generated_post_hoc: true`，原报告与原 `stage_a/` 预测/计分未改动，未重跑预测/评分/GT、未探卡、未开 GPU、未启动 B/C/D 或第二轮，未自动 `commit/push`）：
 - **计分 JSON 读回与失败修复记录（`PASS`）**：从 `train32_{base,witness}_scores.json` 读回 `2 + 64` 行（`594` 项指标）与落盘 `aggregate_metrics.csv`/`per_sequence_metrics.csv` 逐值比对 **`max_abs_float_diff = 0.0`**（`0` 浮点/整数偏差，`14/14` `dev8` 占位全空），`attempt_001/002` 原日志全文、SHA-256 与修复原因已留存 `repair_records.json`；
-- **盲态图与逐切点选环分解（`PASS`）**：从锁定 `candidate_graphs.pt` 导出全部 `40` 段（`32 train32 + 8 dev8`）构图与跳过分量计数（与 `train32/dev8_graph_stats.json` 汇总完全一致）；逐行对齐 `32` 组 `train32_predictions/{BASE,WITNESS}` 确认仅 ID 列变更、逐块映射唯一双射、Block 0 恒等、左出右入持久 ID 闭合分解且 100% 匹配候选环与正向回放，精确核对为 **`44` 个切口共 `46` 环（`2: 43, 3: 3, 4: 0`）、`95` 个移动顶点次**（`14` 个平局段均为 `0` 选环 / `0` 改行）；缺件 `missing_or_unavailable = []`、`artifacts.json` `8/8` 精确通过。等待研究端复核补档（是否提交推送由用户决定）。
+- **盲态图与逐切点选环分解（`PASS`）**：从锁定 `candidate_graphs.pt` 导出全部 `40` 段（`32 train32 + 8 dev8`）构图与跳过分量计数（与 `train32/dev8_graph_stats.json` 汇总完全一致）；逐行对齐 `32` 组 `train32_predictions/{BASE,WITNESS}` 确认仅 ID 列变更、逐块映射唯一双射、Block 0 恒等、左出右入持久 ID 闭合分解且 100% 匹配候选环与正向回放，精确核对为 **`44` 个切口共 `46` 环（`2: 43, 3: 3, 4: 0`）、`95` 个移动顶点次**（`14` 个平局段均为 `0` 选环 / `0` 改行）；缺件 `missing_or_unavailable = []`、`artifacts.json` `8/8` 精确通过。补档已于 `89bc012` 回传，研究端结论见页首。
 
 <!-- S43_STAGE_A_STOP_SUPPORT -->
 ### 2026-12-15 · S43 Round 1 Stage A 服务器停机记录（`STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）

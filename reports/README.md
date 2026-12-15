@@ -1,3 +1,7 @@
+> [S44 夜间任务](../docs/a2a/S44_EXCHANGE_CREDIT_TASK.md)与[协议 v1](../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)已准备，尚未执行。最新完成的证据仍为下列 S43 补档。
+
+> [S43 补档研究端验收](../docs/research/s43_round1_review_20261215.md#s43-evidence-review)已完成。44 个切点的 46 个环及 95 个移动顶点次核对一致。14 段平局均无改动。维持 `STOP_SUPPORT`，无待补材料或待跑实验。
+
 > **S43 A 阶段只读补档完成（`STOP_SUPPORT` 不变 · 纯 CPU `0.000 GPUh`）**：[`s43_stage_a_evidence_addendum_v1/`](feasibility/s43_stage_a_evidence_addendum_v1/README.md) 基于 `attempt_003_stage_a_pass_eng_stop_support` 只读核对：`train32_{base,witness}_scores.json` `2+64` 行与原落盘 CSV **`max_abs_float_diff = 0.0`**；`attempt_001/002` 原日志留存 `repair_records.json`；从锁定 `candidate_graphs.pt` 导出 `40` 段盲图统计并由 `train32_predictions/{BASE,WITNESS}` 唯一分解出 **`44` 切口、`46` 环（`2: 43, 3: 3, 4: 0`）、`95` 移动顶点次**（`100%` 命中候选图且正向回放零行差、`14` 平局段全 `0` 改动），`source_hashes_post_hoc.json`（`generated_post_hoc: true`）与 `artifacts.json` `8/8` 校验通过，缺件 `[]`。
 
 > [S43 研究端复核](../docs/research/s43_round1_review_20261215.md)已完成。A 阶段 train32 的 GT 辅助置换为 12 胜、14 平、6 负，IDSW 净增 36，机会门仅通过 1/3。维持 `STOP_SUPPORT`，无 SHARED 或 dev8 新成绩。下一步仅补原件核对与选环记录。

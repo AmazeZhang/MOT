@@ -2,6 +2,8 @@
 
 2026-12-15 · 研究设计 `62290e6` · 服务器回传 `5ff5a15` · [任务书](../a2a/S43_SHARED_VIEW_CYCLES_TASK.md) · [协议 v1](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml) · [权威回传](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md)
 
+> **补档已验收。** 服务器提交 `89bc012` 已补齐第 4 节所列材料。[第 5 节](#s43-evidence-review)更新逐段换号证据和下一步。原停机决定不变。
+
 **接受 `STOP_SUPPORT`，关闭 S43 v1。** A 阶段工程通过，机会门只过 1/3。保留这次负结果作为学位论文中筛选身份修复方案的依据。当前证据不足以支持共享视图方法的 ICML 主张或任何新 SOTA 成绩。不进入 B/C/D，不改窗口、分量上限或门槛，不补跑第二轮。
 
 ## 1. 用什么证据作决定
@@ -62,3 +64,19 @@ train32 有 24,025 个重叠候选环，WITNESS 只选了 46 个，共移动 95 
 2. 从已锁 `candidate_graphs.pt` 导出逐视频切点、跳过分量及分环长计数。对齐已有 `train32_predictions/{BASE,WITNESS}` 的同行，核对仅 ID 列可变。按块建立 BASE ID 到 WITNESS ID 的映射，对双侧持续 ID 按相同输出 ID 连接左右原 ID，分解为非平凡环。核对候选归属、切点、前后 ID、46 环和 95 顶点次。只交小表和哈希。若原件不可用或映射不唯一，标缺并停。
 
 补档不改变本轮裁决，不重建预测，不重新打分，不读新 GT，不启动 GPU 或下一轮。
+
+<a id="s43-evidence-review"></a>
+
+## 5. 2026-12-15 补档验收与结案
+
+[只读补档](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/README.md)来自 A 阶段第 3 次尝试。服务器[读回两份计分 JSON](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/score_verification.json)与落盘 CSV 核对 2 行汇总、64 行逐段，共 594 个指标值，差异为零。服务器还从原预测重建逐块映射，报告非 ID 列完全一致、所有选环都在候选图内、正向回放与 WITNESS 逐行相符。
+
+研究端独立核对了以下 Git 材料。
+
+- 原包 18 项和补档 8 项哈希均可核回。原包两份 CSV 及补档内两段失败日志文本在内存恢复 CRLF 后与相应原件记录一致。候选图的事后哈希与原盲态锁一致。预测哈希为事后补算。原始预测、候选图和计分 JSON 留在服务器，研究端未直接读取或重跑 TrackEval。
+- [40 段构图表](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/per_sequence_graph_stats.csv)的序列、帧数、切点、候选、跳过分量和分环长计数与原切分及两组统计相符。[逐切点选环](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/selected_cycles_witness_train32.csv)从恒等映射逐切点同时置换，核对了分量顶点归属、同切点互斥、前后输出 ID 和[逐段动作表](../../reports/feasibility/s43_stage_a_evidence_addendum_v1/per_sequence_witness_actions.csv)的计数及成绩。
+- train32 在 2,025 个有候选的切点中仅 44 个发生置换（2.17%）。43 个二环、3 个三环、0 个四环，共移动 95 顶点次。身份映射向后传播，累计 17,769 / 264,279 行 ID 有变化（6.72%）。改行数量不代表修复的错误数。
+- 14 段 HOTA 平局均为零选环、零改行，两组预测哈希也相等。另 18 段有动作，12 胜 6 负。仅 0055 同时提高 HOTA 并减少 IDSW。6 段中共出现 7 次同一对原 ID 在紧邻下一切点再次互换，涉及 0032、0045、0062、0075、0082、0087，其中 3 段胜、3 段负。仅凭整段分数无法判断单次换回是否有害。
+- dev8 有 154 个切点没有可用候选，其中 0012、0044、0086 分别占 56、59、24 个，合计 139 个（90.26%）。0020 虽跳过 37 个大分量，仍有 38/38 个切点保留其他候选。跳过分量与切点完全无候选要分开统计，两者均不能直接估算可恢复的 HOTA。
+
+**结案。** 证据核验通过，机会门仍只过 1/3。S43 v1 关闭，服务器无待办。研究端下一步仅对照已有的断轨重连案例与简单运动学链接结果，判断是否存在尚未被原对照解释的身份信息。未立新实验，未授权续跑。
