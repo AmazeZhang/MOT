@@ -1,0 +1,113 @@
+protocol_id: s45_native_path_cut_v1_20261216
+version: 1
+date: "2026-12-16"
+status: DESIGN_READY_NOT_RUN
+base_commit: e373025ab6a12826349d1a41075425d98d81b42e
+task: docs/a2a/S45_NATIVE_PATH_CUT_TASK.md
+rationale: docs/research/s44_review_and_s45_decision_20261216.md
+round: 1
+max_rounds: 2
+dispatch: "Only after user handoff to server. Independent new study. No S44 retry. Resolve commands and timestamp source, input, task and protocol locks before use. Stop on conflict."
+claim: "On two native offline path sets, joint maximization of predicted nonnegative track contributions improves association beyond both parents and splitting identical pair rewards into independent decisions."
+history: "S01-S44 and past dev, val and user test scores known. Train32 F and R and S44 failures seen. No S45 scores. Repeated development, no blind or online claim."
+paths:
+  root: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  report: reports/feasibility/s45_native_path_cut_v1_20261216
+  under_data:
+    out: runs/s45_native_path_cut_v1_20261216
+    F: runs/s44_exchange_credit_v1_20261215/predictions/F
+    R: runs/s44_exchange_credit_v1_20261215/predictions/R
+    train_gt: runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz
+    worker_python: envs/sam2/bin/python
+    score_python: envs/s01-motip/bin/python
+    evaluator: third_party/MOTIP/TrackEval
+locks:
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  manifests/fixtures/s45_native_path_cut_v1.json: a6291c4ed03d57eb8ba75a3fa3995c2c57eeba017bed97cc88f58314f092faba
+  manifests/protocols/s44_exchange_credit_v1_20261215.yaml: ff475993382e6429a4d00b5ef133a9be6b1c960d0d6f2d78a47a659dd1c1c07b
+  reports/feasibility/s44_exchange_credit_v1_20261215/evidence/per_sequence_graph_summary.csv: 4527bbbadcd0785a11f003ca6bafc01abc042fddf960a36f4c1f3b29b3a21775
+  reports/feasibility/s44_exchange_credit_v1_20261215/evidence/f_lock.json: 09934407340a86853104118af1d69669fd9e5cd021747b671ad6354e8b58a616
+  reports/feasibility/s44_exchange_credit_v1_20261215/evidence/stage_a_lock.json: b7eac67555b71c5e562af33a39dfe4a53cb9ec45b6bf15cd85844c66945d2c96
+  reports/feasibility/s44_exchange_credit_v1_20261215/evidence/source_hashes.json: 0fe084adc08f83f8d4b291f4d02e5861e7debda25c8d692b2403833ff2b7a9fb
+  reports/feasibility/s44_exchange_credit_v1_20261215/aggregate_metrics.csv: 863b1b36215ffab01be948f062e9d7fb9e62b3580203042960401f5c07c94fe3
+  reports/feasibility/s44_exchange_credit_v1_20261215/per_sequence_metrics.csv: 9f26d65b1aa4e5a972e8bb4973ef0a736af55712626d27d57fe1b2375919d4e2
+  scripts/s44_common.py: 484ee76db4995c77ea12a3a0339faffcebf16b1033bdc4274b2ee8d8a63b31a2
+  scripts/s44_graph.py: 475110b7cc0fa93200edb0429326aefafec278592c19cc4bd0208e455d6cc1f5
+  scripts/s44_utility.py: e75f7fad35bcd408c408088dec038683c988817a6cb9ac73af3d241e6998609c
+  scripts/s44_sam_reverse.py: f44e1509be9c646df0a57b6934d40a7cd811b73f403a147a47e4c4554f58558d
+  scripts/s44_mk3.py: 32af57e82484d68c94cfe99909776be67478278375743fd838c0411f22fa854c
+  scripts/s42_score_helper.py: ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691
+  scripts/run_s15_motip.py: 978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706
+  scripts/s36_engine.py: e3cf59ff1919fa08d8ca19bfe91baafb86911085690e9e34cc72867dd831f274
+  scripts/s36_common.py: 7ddb3803623a641e7c4442221a3abac19505dde924c8a1f311722176a806b884
+provenance:
+  upstream: "Read S44 YAML only for immutable input paths, locks, F/MK3/R recipes, licenses/history and hardware constraints. No S44 gates, fitting, switches or task execution. Recheck all 23 upstream repo hashes. Accept CSV CRLF only if HEAD blob and normalized LF bytes both match; record both. Never change files."
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  train: {key: motion_train, videos: 32, frames: 34231, F_rows: 264279, R_rows: 263399, anchors: 257910}
+  dev: {key: motion_dev, videos: 8, frames: 7565, F_rows: 78531}
+  frames: "Manifest order 1..seqLength incl empty frames. OOF fold = zero-based train video index mod 4. No other split, data, downloads or evaluation."
+  F: "S44 F exact 40 file SHA256 via f_lock.json. No forward inference."
+  R: "Train32 exact 32 R file hashes from per_sequence_graph_summary.csv. No regeneration. Dev8 only after B PASS, native reverse via s44_sam_reverse and s44_mk3 with S44 t->T+1-t image AND detection, internal clocks, BF16 S36 A0, alpha 0.9076528040395438, threshold 0.35 W60. New output dirs. Never invoke s44_stage_d."
+  gt: "S44 train_gt_npz_sha256 only after train partition and features locked. Dev GT only after locking all dev predictions, for TrackEval only. No GT inference. MOTIP ffc0e905ac196a603027eca8d18fb0dff48c8bcc."
+  overlap: "YOLOX-X fine-tuned on train40 incl dev8, MOT17/CrowdHuman lineage. MIX fit on train32. SAM pretraining overlap unknown. OOF isolates new head only."
+units:
+  anchor: "Reuse s44_graph.parse_mot_txt and _match_anchors. Per frame sorted ID Hungarian on -IoU then keep >=0.50. Text boxes, float64. An anchor is a paired F/R observation. All anchors with the same (F ID,R ID) across the video form ONE cell, sorted lexicographically."
+  extra: "Per parent track assign each unpaired row to nearest paired frame on that same track, tie earlier. All fully unpaired tracks on both sides of this video share ONE extra cell sorted last, possibly empty on one side. Omit extra cell if no such track. No splitting, dropping, additions or reordering within source block."
+  block: "Nonempty rows of one parent track T in one cell i are a block of length b_i. Each side in a cell owns its own rows. A bit 0 retains every F block in this cell, 1 retains every R block there. Never score a zero-length block."
+  render: "Per video uniform bit vector = corresponding original bytes. Mixed: retain chosen rows, F id unchanged, R id += 1+max({0} union F IDs), sort (physical frame,new ID), preserve every non-ID field exactly. Each anchor represented once, one row per (frame,new ID); multiple detections of one true person remain possible. Empty graph use F."
+  anchor_only: "Diagnostic only. For each of F,R,SPLIT,CUT restrict to anchors exactly once using F text geometry and score in F file order, IDs from selected native side with R offset even when uniform. Exclude every unmatched row. Same selected bits, no new fit."
+proxy:
+  labeling: "Per frame use one token per anchor with mean xywh of the pair, plus one token per unpaired row with its own xywh. Order anchors by F ID, then unmatched F by ID, then unmatched R by ID. Use ranks 1..N as temporary unique IDs, match once via s44_utility.match_f_rows_to_gt against valid train GT. Both paired rows share token label. G_g is total valid rows of g in video. Unmatched GT label -1 has no vote; counts include all row lengths."
+  definition: "For each parent track T length L, n_ig matched count of GT g in block i; n_g=sum_i n_ig. For retained blocks A, l=sum b_i in A, a_g=sum n_ig in A. Sum Q=a_g^2/(l+G_g-a_g) and LB=a_g^2/(L+G_g-n_g) over T,g ignoring zero numerators. No cross-parent ID merges."
+  terms: "Within T for all unordered block pairs i<=j including diagonal: mass M=(1 if i=j else 2)*b_i*b_j/L, exact reward r=(1 if i=j else 2)*sum_g n_ig*n_jg/(L+G_g-n_g), target y=r/M in [0,1]. A term pays iff all its cells choose T's side. Terms sum to LB. Keep zero targets."
+  oracle: "GT_CUT and GT_SPLIT train only, with exact r before quantization. Verify LB<=Q and equality at each parent. Exact rational bound guarantees concern the proxy; integer rounding incurs at most number_of_terms/1e6 loss versus best endpoint in unrounded LB. No GT gate."
+model:
+  seed: 73
+  data: "4-fold cross fitting on train32. One shared deterministic head both sides, no direction flag, no raw ID, time index or GT feature. Float64, BLAS 1 thread. Fit weights M normalized within each (video,side) to total 1/(2*Nfitvideos). Empty side in fit video => INCONCLUSIVE. No resampling."
+  block_vector: "In order: ln(1+L), b_i/L, L/(last_T-first_T+1), b_i/(last_i-first_i+1), number of anchors in block / b_i, mean paired IoU over its anchors (0 if none), mean native printed score, mean per-row max same-frame IoU with other native IDs of that side (empty=0), ln(1+number of blocks of T), ln(1+number of frames on T where frame gap from previous observation is >1)."
+  pair_vector: "Concatenate mean then absolute difference of two block vectors, indicator i=j, minimum absolute frame distance between their rows divided by video length, absolute difference of their mean frame divided by video length. 23 features. No dropped pairs."
+  solve: "z=(x-fit_weighted_mean)/max(fit_weighted_population_sd,1e-6) clipped to [-5,5]. Design [1,z,z_u*z_v for 0<=u<=v<23 in lex order], 300 coefficients. Solve weighted MSE + 0.001*sum(nonintercept beta^2) normal equations via numpy.linalg.solve once. Prediction clip to [0,1]. Estimated reward M*prediction. Shared by all learned decoders. 0 optimizer steps, no threshold search or checkpoint selection. Refit once on all train32 iff B passes."
+decoders:
+  canonical: "Nonnegative per-term reward converted separately to integer ticks via round-to-nearest-even(1e6*r). All decisions on integer sums. No duplicate rewards beyond listed terms. Use Python integers. Primary ties prefer fewest R cells, then lexicographic F first."
+  F: "All F"
+  R: "All R"
+  VIDEO: "Pick best uniform side by total predicted ticks per video."
+  GROUP: "Partition cells by sharing any native track (transitive closure regardless of weights). Pick best uniform side by predicted ticks per connected group."
+  SPLIT: "Independent. Allocate half each predicted off-diagonal term to each endpoint, diagonal wholly to its cell. Compare doubled sums to avoid rounding, ties F."
+  FLAT: "Same joint solver as CUT. Per track replace every predicted y with mass-weighted mean yhat on that track, keeping its total unrounded reward. Then quantize. Tests generic within-track cohesion."
+  CUT: "Maximize sum of predicted activated terms jointly. Exact binary s-t mincut via closure reduction defined in task. No new tunables."
+  GT_CUT: "CUT using r from train labels only."
+  GT_SPLIT: "SPLIT using r from train labels only."
+matrix:
+  native: [F, R, VIDEO, GROUP, SPLIT, FLAT, CUT]
+  diagnostic: [ANCHOR_F, ANCHOR_R, ANCHOR_SPLIT, ANCHOR_CUT]
+  train_only: [GT_SPLIT, GT_CUT]
+  coverage_train: {aggregate: 13, per_sequence: 416}
+  coverage_dev: {aggregate: 11, per_sequence: 88}
+  reference: "Highest HOTA of the six native controls, ties in listed order. Compare anchor-only arms only within their own row support."
+stages:
+  A: "CPU locks, fixtures, train graph and features, exact endpoint byte parity. Only on pass proceed B."
+  B: "CPU OOF and train-only diagnostics. All conditions locked before TrackEval. Reproduce F and R vs S44. Check b_gate. Failure STOP_TRAIN. Pass auto full fit then C."
+  C: "Reverify single GPU, bounded dev8 reverse smoke, then dev8 reverse once. CPU lock all outputs before GT. Score once. Dev F parity vs S42. Stop after report regardless."
+b_gate:
+  CUT_minus_best_parent_HOTA_min: 0.25
+  CUT_minus_best_parent_AssA_strict_min: 0.0
+  CUT_minus_SPLIT_HOTA_min: 0.15
+  CUT_minus_best_native_control_HOTA_strict_min: 0.0
+  mixed_anchor_videos_min: 4
+  definition: "Best parent by HOTA of F and R, ties F. Mixed means at least one anchored cell takes each side, excluding the extra cell."
+c_gate:
+  CUT_minus_F: {HOTA_min: 1.0, AssA_min: 1.5, IDF1_min: 1.0, DetA_min: -0.30, IDSW_max: 0, strict_HOTA_wins_min: 5}
+  CUT_minus_best_native_control: {HOTA_min: 0.30, AssA_min: 0.30}
+  ANCHOR_CUT_minus_ANCHOR_SPLIT: {AssA_strict_min: 0.0}
+  pass: STOP_REVIEW_ONLY
+  fail: CLOSE_S45_NO_RETUNE
+  missing: INCONCLUSIVE_STOP
+resources:
+  A: {wall_h: 2.0, gpu_h: 0, new_GiB: 2}
+  B: {wall_h: 1.75, gpu_h: 0, new_GiB: 3}
+  C: {wall_h: 1.75, gpu_h: 1.0, new_GiB: 4}
+  total: {wall_h: 5.5, gpu_h: 1.0, new_GiB: 9, engineering_h_included: 3, cpu_threads: 12, ram_GiB: 32, cards: 1, vram_GiB: 18, cumulative_repairs: 2}
+  safety: "No GPU probes in A/B. Only C, targeted approved UUIDs in physical order 1,2,3,4,6,7; before each attempt check index, PCI, UUID, processes, allocation. First idle only, physical 0/5 forbidden even for probes. PCI_BUS_ID, single UUID, cuda:0. Stop on drift, unsafe preflight, no idle card, hardware fault, nonfinite, OOM, interruption or projected overrun. No interference."
+handoff: "Full limits, tests, artifacts and repair policy in task. Stop on first failure or after C. No reroll, escalation, upload or automated commit/push."

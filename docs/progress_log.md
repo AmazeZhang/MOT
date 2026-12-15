@@ -2550,3 +2550,9 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **Stage C（`770.70 s` / 纯 CPU `0.0 GPUh`）**：隔离 TrackEval 评测 `21` 组唯一输出，`F = 81.272388 HOTA`（与 S43 BASE 差 `0.000e+00`）、原生反向 `R = 81.659102 HOTA (73.860854 AssA / 764 IDSW)`、`JOIN = 81.389856 HOTA`（`25` 开关）、全切 `B = 73.843586 HOTA`、`SMOOTH = 75.494957 HOTA`、`WITNESS (GT PHI>1e-9, 412 开关) = 80.679363 HOTA`；五组 4 折闭式岭回归（`EDGE / SOLO / END / HALF / PHI`）在所有活跃阈值上均劣于 `F`，全部选定 **`OFF (= F)`**，`PHI != END` 为 `0/32` 视频，Gate C `0/4` 通过，依协议触发 **`STOP_CAL`**，干净跳过 Stage D（零 `dev8` 反向推理与 GT 访问）。
 - 报告与双独立只读审阅归档至 [reports/feasibility/s44_exchange_credit_v1_20261215/](../reports/feasibility/s44_exchange_credit_v1_20261215/README.md)（`6,237` 落盘 CSV 单元反读差 `0.000e+00`），结论见 [EXPERIMENT_AUDIT.md](../reports/feasibility/s44_exchange_credit_v1_20261215/EXPERIMENT_AUDIT.md)（`PASS_WITH_CAVEATS`，`independent_reproduction: NOT_RUN`）与 [CLAIMS_FROM_RESULTS.md](../reports/feasibility/s44_exchange_credit_v1_20261215/CLAIMS_FROM_RESULTS.md)；同步更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未自动 `commit/push`。
 - 下一步：维持 `STOP_CAL`，等待研究端复核及用户指示是否提交推送。
+
+## 2026-12-16 · S44 研究端结案与 S45 首轮设计
+
+- 快进到 `e373025`。核对[原报告](../reports/feasibility/s44_exchange_credit_v1_20261215/README.md)的 25 项哈希、11 份脚本、上游依赖、训练侧 21 组及 dev8 占位、20 次拟合、1,350 个开关与 61 组边际和守恒。五个头全部选 OFF，C 门 0/4，维持 STOP_CAL。未独立访问服务器原始轨迹或运行 TrackEval。
+- [复核与研究推导](research/s44_review_and_s45_decision_20261216.md)记录 0057 精确组的组合损失及 R 的视频集中度。交付 [S45 任务书](a2a/S45_NATIVE_PATH_CUT_TASK.md)、[协议 v1](../manifests/protocols/s45_native_path_cut_v1_20261216.yaml)和[数学夹具](../manifests/fixtures/s45_native_path_cut_v1.json)。本地用 300 个随机整数网络对拍最小割与穷举，100 组随机轨迹枚举子集核对下界、端点取等和成对展开。同步 LATEST、报告索引及创新登记。
+- 尚未实现服务器执行入口，未探卡或启动 S45。下一步由用户下发后实验端仅从 CPU 核锁开始，过 B 的五门才允许进入 C。固定匹配代理不保证真实评分改善。

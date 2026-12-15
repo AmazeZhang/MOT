@@ -1,7 +1,15 @@
 # Latest Experiment Handoff
 
+## 2026-12-16 · 当前唯一任务 S45 v1，研究设计就绪，未执行
+
+[服务器任务书](S45_NATIVE_PATH_CUT_TASK.md) · [设计协议](../../manifests/protocols/s45_native_path_cut_v1_20261216.yaml) · [夹具](../../manifests/fixtures/s45_native_path_cut_v1.json) · [S44 复核与 S45 推导](../research/s44_review_and_s45_decision_20261216.md)
+
+用户下发 S45 后由实验端实现独立入口。A 在 CPU 核对 S44 原生正反向轨迹、分区和数学夹具。B 在 CPU 做四折交叉拟合和联合选择。仅当 CUT 对最佳原生方向 HOTA ≥+0.25 且 AssA 严格增加、对 SPLIT HOTA ≥+0.15、严格胜过所有全量对照的 HOTA 且至少四段实质混合，才自动重拟合并进入 C 的一次 dev8 评测。首次失败或 C 结束即归档停止。
+
+总墙钟 ≤5.5 小时，只有 C 可用单卡 ≤1 GPUh，按允许 UUID 定向核验，禁止访问物理 0、5。不可重跑 train32 正反向跟踪、恢复 S44、读 val/test 或自动进入确认轮。预计报告目录为 `reports/feasibility/s45_native_path_cut_v1_20261216/`。
+
 <!-- S44_RUNTIME_HANDOFF -->
-## 2026-12-16 · S44 Round 1 服务器执行完成并按门停机（`STOP_CAL` · Stage C 标定终止 · `1.0776 GPUh`）
+## 历史记录 · 2026-12-16 · S44 Round 1 已结案（`STOP_CAL` · Stage C 标定终止 · `1.0776 GPUh`）
 
 - **状态声明**：服务器端按 [`S44_EXCHANGE_CREDIT_TASK.md`](S44_EXCHANGE_CREDIT_TASK.md) 与 [`s44_exchange_credit_v1_20261215.yaml`](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)（`8926fc1`）新建隔离脚本 `scripts/s44_{common,mk3,graph,utility,fit,sam_reverse,stage_a,stage_b,stage_c,stage_d,export}.py` 执行 **S44 Round 1**：完成 **Stage A（`PASS`）→ Stage B（`PASS_TO_C`）→ Stage C（`STOP_CAL`）** 与双独立只读审阅后已按门停机，**Stage D 严格 `NOT_RUN`（零 `dev8` 反向推理、零 `dev8` GT 读取）**。总墙钟 `4,803.4 s`（`1.334 h <= 10.50 h`）、单卡 **`1.0776 GPUh <= 3.70 GPUh`**（仅定向预检并用物理 GPU `1` `RTX 4090 D`，物理 `0/5` 零探测零接触）、新增运行磁盘 `0.422 GiB <= 16 GiB`、峰值 RSS `1,171.3 MiB <= 32 GiB`，未自动 `commit/push` 或开启第二轮。
 - **Stage A & Stage B 工程与盲态结果（`PASS`）**：
@@ -16,7 +24,7 @@
     - **5 组 4 折学习头（`587` 闭式系数 / `0` 梯度步）OOF 标定**：`EDGE (73.73–74.50)`、`SOLO (80.33–81.13)`、`END (80.31–80.90)`、`HALF (75.85–79.01)`、`PHI (79.89–80.93)` 在 `-0.10 / 0 / +0.10` 上**全部严格低于 `F`**，五头一致选定 **`OFF`（`= F`）**，`PHI != END` 为 **`0/32`** 视频 → **Gate C `0/4` 通过，依协议触发 `STOP_CAL`（禁止调参或启动 Stage D）**。
 - **双独立只读审阅与精确下一步**：
   - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s44_exchange_credit_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s44_exchange_credit_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确 `train32` 上 `Q` 边际效用（含 `WITNESS` 与五头 `OFF`）证伪边界与 `dev8`/`val25`/`test35`/SOTA/在线禁宣称边界；
-  - **精确下一步**：维持 `STOP_CAL`，等待研究端复核回传包；是否 `git commit` 与 `git push` 由用户确认。
+  - [研究端复核](../research/s44_review_and_s45_decision_20261216.md)已完成，维持 `STOP_CAL`，不调整 S44 阈值，不启动其 D 阶段。
 
 [S44 报告总览](../../reports/feasibility/s44_exchange_credit_v1_20261215/README.md) · [实验审计](../../reports/feasibility/s44_exchange_credit_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s44_exchange_credit_v1_20261215/CLAIMS_FROM_RESULTS.md) · [任务书](S44_EXCHANGE_CREDIT_TASK.md) · [协议 v1](../../manifests/protocols/s44_exchange_credit_v1_20261215.yaml)
 
