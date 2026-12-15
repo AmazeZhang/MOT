@@ -15,4 +15,4 @@
 
 ## 不阻塞毕业论文的工作
 
-[S40 复核](06_thesis_and_icml_review_20261215.md)后停止 M3 机制路线。仅待核对服务器已有 score_summary.json 的 clear_overlap 分项，不追加实验。S39 开放词分支保持停止。
+[S41-A](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review) 已补齐 CLEAR 的分组统计。逐事件交叉表不可用。B 属独立评测研究，不阻塞毕业论文。S40 的 M3 机制与 S39 开放词分支保持停止。

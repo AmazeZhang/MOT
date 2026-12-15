@@ -1,4 +1,6 @@
-## 2026-12-15 · S41 待检验假设（DESIGN_ONLY_NOT_RUN）
+## 2026-12-15 · S41 待检验假设（A 已验收，B 未执行）
+
+[研究端复核](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review)确认 S41-A 既有材料完整，建议按原协议单独下发 B。A 无 HOTA 干预证据。
 
 [查新与推导](../research/s41_icml_evaluation_novelty_20261215.md) · [任务](../a2a/S41_HOTA_PREFIX_AUDIT_TASK.md) · [协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 

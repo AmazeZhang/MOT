@@ -1,5 +1,17 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · 研究端接受 S41-A，建议单独下发 S41-B v1（尚未执行）
+
+[复核与决定](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review) · [任务书 B 部分](S41_HOTA_PREFIX_AUDIT_TASK.md) · [原协议 v1](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml) · [A 回执](../../reports/engineering/s41a_s40_existing_evidence_20261215/artifacts.json)
+
+A 的提交为 `092e81a`，artifacts.json SHA-256 为 `3c837d042d90ecbaa6db42eec223d5d622c8d0ae3c3ca726f9c8418c2b287b9c`。本条完成研究端裁决，尚未向服务器发送命令。A 不重跑，原协议不变。
+
+**用户可单独下发的 B 指令**
+
+> 仅执行 S41-B v1，研究端已验收 092e81a 的 S41-A。按 docs/a2a/S41_HOTA_PREFIX_AUDIT_TASK.md 的 B 部分与 manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml 实现独立 CPU 入口。B0 先对照 A 回执核验源预测、锁实际命令和环境，按 B0→B4 执行，任何校验失败保留证据并停止。仅 dev8，固定中点，R0/X0 为主，R3/X3 为次。禁止 GPU、调参、重训、扩集或盲测。每步记录真实起止和退出状态，限 240 分钟运行、8 人时实现。完整导出后停止，不自动提交推送或进入下一轮。
+
+## 已完成的服务器交付
+
 <!-- S41A_RUNTIME_HANDOFF -->
 ## 2026-12-15 · 当前状态：S41-A 已有证据只读补交已完成并停机（`A_PASS_STOP_FOR_REVIEW` · 纯 CPU `0.000 GPUh` · **S41-B 尚未获批执行**）
 
@@ -8,7 +20,7 @@
   - **四份 S40 服务器源 JSON 与清单/切分哈希锁定**：`artifacts.json`（`4,711 B`, `25a800871aabd986ea256005d4ccf11c2c85924bc9b301f93fb6cdf9e848ac89`）、`score_summary.json`（`58,747 B`, `4a3284a280dfab1064c190e493b5eee8bb323fd8e5cb2454e814a73182432b66`）、`fit_summary.json`（`10,928 B`, `71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a`）、`lock_summary.json`（`6,615 B`, `03c622ef8f0e59810df1bbb03e892d80862a2c1d4ac963229e13eb538a0ede52`）、`reconciliation_id_maps.json`（`16,441 B`, `5f784d711f6d4ca696be21ace37b0f5e406c1d1641afcdad2b10c63ed280ad4a`）及切分 `dd0b7fef...` 100% 匹配协议与 `artifacts.json`；
   - **56 份预测文件与 CSV 复核**：`s41_extract_s40.py` 与 `s41a_verify_and_export.py` 实测 `aggregate_metrics.csv`（`7/7` 行, `diff=0.0`）、`per_sequence_metrics.csv`（`56/56` 行, `diff=0.0`）全过；`56/56` 预测 `.txt` SHA-256 与 `locked_prediction_sha256` 逐一吻合（`all_predictions_verified = true`），每臂 **`78,549` 行**、帧号严格在 `[1, seqLength]`、`0` 重复 `(frame, id)` 键，且全 `8/8` 序列在全部 `7` 臂间保持完全一致的 `(frame, id, score)` 顺序；
   - **既有 `clear_overlap` 分组汇总**：`A0`（`idsw=630, after_gap=504, consecutive=126, high_overlap_iou030=430`）、`A1`（`681 / 505 / 176 / 464`）、`SCALE`（`637 / 510 / 127 / 442`）、`MIX`（`925 / 484 / 441 / 667`）、`LIN22`（`943 / 552 / 391 / 715`）、`NO_CONTEXT`（`816 / 502 / 314 / 587`）、`M3`（`814 / 505 / 309 / 585`），精准确认 `A0/M3/MIX idsw = 630/814/925`、`A0/M3 after_gap = 504/505`（S38 参考口径）与 `consecutive = idsw - after_gap`。磁盘上**无**逐事件 CLEAR 表或 `after_gap × high_overlap_iou030` 交叉表（仅分组整型计数）。
-- **精确下一步**：呈报研究端与用户审阅 [`reports/engineering/s41a_s40_existing_evidence_20261215/README.md`](../../reports/engineering/s41a_s40_existing_evidence_20261215/README.md) 后确认是否 `git commit/push`。**S41-B 仍未获执行指令**——须经研究端复核 `A_PASS_STOP_FOR_REVIEW` 并由用户另行显式下发 B 后方可执行；硕士论文照常按 [研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md) 写作。
+- **后续状态**　A 已于提交 `092e81a` 回传并通过研究端复核。B 仅在用户明确下发后执行。
 
 [S41-A 工程补交报告](../../reports/engineering/s41a_s40_existing_evidence_20261215/README.md) · [提取 JSON](../../reports/engineering/s41a_s40_existing_evidence_20261215/evidence/s40_existing.json) · [预测与键序校验](../../reports/engineering/s41a_s40_existing_evidence_20261215/evidence/prediction_checks.json) · [S41 任务书](S41_HOTA_PREFIX_AUDIT_TASK.md) · [S41 冻结协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 
