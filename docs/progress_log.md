@@ -2434,3 +2434,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 执行 `python3 scripts/audit_icml_sota_decision.py`，S37 六份 CSV 在内存恢复 CRLF 后符合清单。核对 312+552 行 A2–A5 三种子覆盖、帧数、计数和种子均值。已知结果下按视频理想选择 A3/A4/A5 相对固定强臂的宏平均收益为 Dance +0.305042、Sports +0.219103，仅作事后描述。没有重跑 TrackEval、独立复现跟踪器或读取服务器原件。动态总榜与 SAMTrack 自报结果未独立核实。
 - Ruby 解析 YAML，确认切分及 S40 清单 SHA-256、32/8 序列互斥及帧数、9 个系统与 7 个分块条件和 1 个独立 GT 诊断。Python 有理数核对 3,000 种纯净同人/异人长度特例，检查两份新文档的本地链接，git diff --check 通过。尚无执行实现、运行锁、训练或实验指标。未探测 GPU、提交盲测、commit 或 push。
 - 下一步仅审议是否下发 S42 一轮 CPU 筛选。明确下发并更新入口前无待执行任务。通过后仍需研究端另行决定第二轮，失败不调参。
+
+## 2026-12-15：S42 Round 1 补全 4 维全历史纯净度特征（20→24 维）并获批冻结待下发（`DESIGN_READY_NOT_RUN`）
+
+### 已完成（仅执行前协议完善与授权记录，尚未在服务器运行）
+
+- 复核 [icml_sota_decision_20261215.md](research/icml_sota_decision_20261215.md) 与 S42 草案后，针对“原 20 维特征仅含历史末 8 行端点统计、难以识别长历史内部污染/混杂”的盲点，在执行前按用户批准向 [S42_ASSOCIATION_VALUE_TASK.md](a2a/S42_ASSOCIATION_VALUE_TASK.md) 与 [s42_association_value_v1_20261215.yaml](../manifests/protocols/s42_association_value_v1_20261215.yaml) 补入 4 维严格因果全历史纯净度/漂移特征（`21: hist_low_nu_frac`、`22: hist_ptr_early_late_cos`、`23: hist_ptr_dispersion`、`24: hist_gap_ratio`），三个等容量回归器 `[E, S, V]` 同步更新为 `Linear(24,64)->ReLU->Linear(64,32)->ReLU->Linear(32,1)`（各 `3,713` 可训练参数，零新增缓存字段、零未来/GT/ID 泄露）。
+- 更新 [LATEST.md](a2a/LATEST.md) 将 S42 Round 1（纯 CPU `0 GPUh`，Stage A 全通过后自动进入 Stage B 并强制停机）设为当前已获批待下发任务。
+
+### 限制与下一步
+
+- 尚未在服务器执行、尚未产生 S42 指标、未自动 `git commit/push`。
+- 下一步：待用户确认提交推送后，交由服务器端纯 CPU 执行 S42 Round 1 至停机回传。

@@ -1,10 +1,18 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 当前无执行任务，S42 仅供讨论
+<!-- S42_DESIGN_READY -->
+## 2026-12-15 · 当前任务：S42 Round 1（纯 CPU `0 GPUh` · 24 维含全历史纯净度特征 · `DESIGN_READY_NOT_RUN` 已获批下发）
 
-[ICML 冲榜研究判断](../research/icml_sota_decision_20261215.md) · [S42 任务草案](S42_ASSOCIATION_VALUE_TASK.md) · [v1 协议](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。S41-B 仍停止。S42 未授权、未实现、未运行。下一步仅审议是否下发一轮 CPU 开发筛选。未经明确下发及本入口更新，禁止据草案开跑。
+- **状态声明**：研究端在执行前将 S42 输入特征由 20 维局部端点扩展为 **24 维**（补入 4 维严格因果全历史纯净度/漂移特征：`hist_low_nu_frac`、`hist_ptr_early_late_cos`、`hist_ptr_dispersion`、`hist_gap_ratio`；`E / S / V` 等容量保持 `3,713` 参数、`Linear(24,64)->ReLU->Linear(64,32)->ReLU->Linear(32,1)`），经用户于 2026-12-15 正式批准下发 **S42 Round 1（Stage A 全通过后自动进入 Stage B，完成后强制停机）**。**尚未在服务器运行、未产生新成绩、未自动 `commit/push`。**
+- **核心约束**：纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, 严禁枚举/探测/触碰任何 GPU，物理 GPU `0/5` 零触碰）；严格复用 S36/S40 既有缓存与权重（严禁触碰 `val25` / `test35` / `SportsMOT` / `MOT17`）；硬顶 `<= 6h` 墙钟 / `<= 16 GiB` RAM / `<= 5 GiB` 新盘；完成后仅回传小型报告至 `reports/feasibility/s42_association_value_v1_20261215/` 并更新交接，**禁止自动扩至 Round 2、3 种子、`val25/test35` 或自动 `commit/push`**。
+- **可直接转发给服务器的指令**：
+  > 请先拉取 `origin/main`，核对 `docs/a2a/S42_ASSOCIATION_VALUE_TASK.md` 与 `manifests/protocols/s42_association_value_v1_20261215.yaml`（v1，已升级为 **24 维特征**、`3,713` 参数，已获批执行 Round 1）。严格在纯 CPU 模式（导入前 `CUDA_VISIBLE_DEVICES=""`，禁探测或使用任何 GPU，零触碰 `val25/test35/SportsMOT/MOT17`，保护历史产物不可变）下执行 **Stage A（5 项旧锚点复核 + 全量公式/前缀截断/24 维纯净度特征单测）**；仅当 Stage A 全项 `PASS` 后自动进入 **Stage B（`DET` 与 `MK3/4/5` 系统对照 + 7 臂同结构闭环 `NEW/CONST/KEEP/EDGE/LENGTH/SIGN/VALUE` + 离线 `ORACLE` 诊断）**，按冻结 8 项联合门控如实判门，交付完整报告包至 `reports/feasibility/s42_association_value_v1_20261215/`（含双独立只读审阅）并更新 `LATEST.md` / `reports/README.md` / `progress_log.md` 后强制停机。严禁自动扩训、多种子、上传或 `commit/push`。
 
-## 2026-12-15 · S41-B 研究端复核完成，停止，无待执行任务
+[S42 任务书](S42_ASSOCIATION_VALUE_TASK.md) · [S42 冻结协议](../../manifests/protocols/s42_association_value_v1_20261215.yaml) · [ICML 冲榜研究判断](../research/icml_sota_decision_20261215.md)
+
+---
+
+## 前序已完成 · S41-B 研究端复核完成，停止，无待执行任务
 
 [研究端核验与更正](../research/s41_icml_evaluation_novelty_20261215.md#s41b-review) · [回传报告](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md)。主比较 0/36,154，0/8 段，前段诊断 AssA −0.004668 点。三项均未通过。仅写入学位论文的边界分析，不重跑、不扩大实验。辅助阈值 0.65 的 0020 及汇总有 1 TP 不一致，逐段证书和案例序列名需按复核说明读取。
 

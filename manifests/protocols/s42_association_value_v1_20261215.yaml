@@ -1,12 +1,12 @@
 protocol_id: s42_association_value_v1_20261215
 date: "2026-12-15"
 version: 1
-status: PROPOSED_NOT_DISPATCHED_NOT_RUN
+status: DESIGN_READY_NOT_RUN
 task: docs/a2a/S42_ASSOCIATION_VALUE_TASK.md
-reference: baf446eb71c71aee1cea61fbacd5721808ae8273
+reference: 3a5ec50
 round: 1
 max_rounds: 2
-authorization: "None. Only an explicit future S42 dispatch enables A through B, then mandatory stop."
+authorization: "User-authorized on 2026-12-15 for S42 Round 1 (Stage A -> automatic Stage B on full PASS), then mandatory stop without escalation."
 question: "Does learned incremental association value on fixed block observations beat simple systems and equal-capacity identity or length rules?"
 prior: "S35-S41 including dev8, val and reported test inspected. New S42 scores unknown. No external registration."
 data:
@@ -31,7 +31,7 @@ engineering:
   inputs: "Use historical hashes and S41-A evidence. Resolve immutable artifacts, record all 40 cache hashes, versions, dirty diff, dependencies, GT hashes, commands, thread limits and timestamped design snapshot before work. Missing provenance -> BLOCKED, request existing evidence."
   anchors: [M3, MIX, K3, K4, K5]
   parity: "S40 M3/MIX aggregate and per-video, historical S36r2 dev8_internal_metrics.csv A3_kin_035 A4_link_040 A5_split_045 aggregate. All common metrics abs <=1e-5, integer counts exact. Also verify S40 MIX original keys and coordinates, 78549 rows."
-  checks: "Unit tests for pure same/different, mixed, unmatched, empty blocks, ties, delayed returns, UID uniqueness, payoff sum vs direct Phi under all small assignments, zero and harmonic controls. Require exact parity of decisions under prefix truncation at each completed block on first dev video for each block decoder."
+  checks: "Unit tests for pure same/different, mixed, unmatched, empty blocks, ties, delayed returns, UID uniqueness, payoff sum vs direct Phi under all small assignments, zero and harmonic controls, and boundedness/finiteness of the 4 full-history purity features (21-24). Require exact parity of decisions under prefix truncation at each completed block on first dev video for each block decoder."
   success: "Automatically continue B only on all PASS after explicit dispatch, never after a failure."
 geometry:
   common: "Apply scripts/s40_controls.py apply_mix_np on S36 S0 cache with exact fit_summary MIX clamped_alpha (never rounded). Float before common S36 write. Preserve frame, source row, score and geometry for all block arms. Source key (video,frame,S0_tid)."
@@ -51,7 +51,7 @@ decoder:
   state: "Use entire past output histories p with block start minus last frame in [1,60]. All p x current nodes b allowed. Retain unmatched histories until expiry. No GT or future reads."
   assignment: "Rows b sorted by S0 tid, columns p by creation index then one private new-ID dummy per b at 0. scipy linear_sum_assignment on negative score float64, forbid nonpositive real edges and foreign dummies at cost 1e12. Pin version and input order for ties. Assign once, append or create in b order. Empty blocks advance time."
   training_states: "Teacher prefix uses unedited S0 tid grouping up to previous block, same age filter. Use every candidate once per epoch. Never update teacher from model choices. Each deployable decoder rolls out independently at evaluation."
-  features: "20 scalars, definitions fixed by task section '20 维特征'. Standardize by training edge mean and population std floored at 1e-6. No raw identity indices, absolute frame, video names or GT."
+  features: "24 scalars (20 endpoint/window + 4 causal full-history purity/drift features), definitions fixed by task section '24 维特征'. Standardize by training edge mean and population std floored at 1e-6. No raw identity indices, absolute frame, video names or GT."
 targets:
   matches: "Per frame on MIX boxes before text rounding. Sort source tid and GT ID. Hungarian minimize 1-IoU, then retain >=0.50 on pedestrian GT from official preprocessing. No ID affinity. Fixed for all labels."
   counts: "At current block end G_g is full GT prefix count, n_pg accepted overlaps, a,b are total observed sizes including unmatched. phi(p)=sum_g n_pg^2/(a+G_g-n_pg) over positive n. U=phi(p union b)-phi(p)-phi(b). h=2ab/(a+b)."
@@ -69,7 +69,7 @@ block_arms:
 training:
   seed: 73
   fits: [E, S, V]
-  network: "float32 Linear(20,64), ReLU, Linear(64,32), ReLU, Linear(32,1), linear output. PyTorch CPU defaults, identical saved initialization. 3457 trainable parameters per fit."
+  network: "float32 Linear(24,64), ReLU, Linear(64,32), ReLU, Linear(32,1), linear output. PyTorch CPU defaults, identical saved initialization. 3713 trainable parameters per fit."
   optimizer: "Mean squared error, AdamW lr=0.001 betas=(0.9,0.999) eps=1e-8 weight_decay=0.01, no scheduler, no clipping. 12 epochs with a shared torch Generator seed 73 randperm per epoch, batch 512 incl final short batch. Last checkpoint only. Record 12*N edge exposures, 12*ceil(N/512) updates, curves, gradients and effective capacity."
   scoring: "One dev scoring per condition after locks, reuse A scores. No selection by dev. Log score scales, positive fractions, ties, missing features and action rates."
 assessment:
