@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s43_shared_view_cycles_v1_20261215",
+  "decision": "STOP_SUPPORT",
+  "stage_a_engineering_passed": true,
+  "stage_a_opportunity_gate_passed": false,
+  "train32_BASE": {
+    "HOTA": 81.27238750457764,
+    "DetA": 90.4015302658081,
+    "AssA": 73.09161424636841,
+    "IDF1": 83.24068331735918,
+    "MOTA": 95.81639167982794,
+    "IDSW": 1027,
+    "FP": 3313,
+    "FN": 6865,
+    "Frag": 1769
+  },
+  "train32_WITNESS": {
+    "HOTA": 82.48305320739746,
+    "DetA": 90.27137756347656,
+    "AssA": 75.39178729057312,
+    "IDF1": 84.92567326304712,
+    "MOTA": 95.80817754479504,
+    "IDSW": 1063,
+    "FP": 3306,
+    "FN": 6858,
+    "Frag": 1768
+  },
+  "opportunity_deltas": {
+    "HOTA": 1.2106657028198242,
+    "AssA": 2.300173044204712,
+    "strict_HOTA_wins_of_32": 12
+  },
+  "opportunity_checks": {
+    "WITNESS_minus_BASE_HOTA_ge_2_0": false,
+    "WITNESS_minus_BASE_AssA_ge_3_0": false,
+    "WITNESS_strict_wins_ge_8_of_32": true
+  },
+  "headline": "Stage A engineering checks PASS (CPU-only, 111.2s, 0.0 GPUh); blind MK3 15f graph on train32 gives 24,025 candidate cycles across 2,025 cuts (250 >8-vertex components skipped), but GT WITNESS improves BASE (81.272388 HOTA / 73.091614 AssA) by only +1.210666 HOTA and +2.300173 AssA (46 chosen cycles, 95 moved vertices, 12/32 sequence wins), failing >= +2.0 HOTA and >= +3.0 AssA -> STOP_SUPPORT without GPU Stage B/C/D."
+}

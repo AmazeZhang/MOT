@@ -1,0 +1,118 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s43_shared_view_cycles_v1_20261215",
+  "status": "STOPPED",
+  "stage": "STAGE_A_ONLY",
+  "created_at": "2026-12-15T22:16:25.450445+08:00",
+  "decision": "STOP_SUPPORT",
+  "decision_reason": "Stage A WITNESS-BASE achieved HOTA +1.210666 (< +2.00) and AssA +2.300173 (< +3.00) with 12/32 strict video wins.",
+  "protocol": {
+    "path": "manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml",
+    "sha256": "c802abd9e2d61e36628885a52979340f93c1e1e67d77527b84ecb1d9859482fc",
+    "frozen_at": "2026-12-15",
+    "deviations": []
+  },
+  "code": {
+    "commit": "62290e6394cc76e014d8536f1524e16ec34800f3",
+    "dirty": true,
+    "source_index_artifact_id": "source_hashes",
+    "dirty_patch_artifact_id": "git_dirty_diff",
+    "third_party_locks": [
+      "MOTIP_TrackEval:ffc0e905ac196a603027eca8d18fb0dff48c8bcc"
+    ],
+    "evaluator": "scripts/s42_score_helper.py (MOTIP/TrackEval)",
+    "exporter": "scripts/s43_export.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "gt_usage": "train32 GT exported inside isolated Stage A process ONLY after blind graph lock; dev8 GT NEVER accessed."
+  },
+  "attempts": [
+    {
+      "attempt_id": "attempt_001_failed_stage_a",
+      "stage": "A",
+      "status": "FAILED",
+      "reason": "Synthetic test bug in synth_big (s43_stage_a.py:115): left empty [16,30] between [1,15] and [31,45] so no adjacent >8-vertex cut existed.",
+      "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_001_failed_stage_a/task-2979.log"
+    },
+    {
+      "attempt_id": "attempt_002_failed_stage_a",
+      "stage": "A",
+      "status": "FAILED",
+      "reason": "NameError: DATA not imported in s43_stage_a.py:406 (replaced with TRACKEVAL_ROOT.parent).",
+      "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/attempt_002_failed_stage_a/task-2986.log"
+    },
+    {
+      "attempt_id": "attempt_003_stage_a_pass_eng_stop_support",
+      "stage": "A",
+      "status": "STOP_SUPPORT",
+      "elapsed_seconds": 111.205,
+      "subprocesses": [
+        {
+          "attempt_id": "stage_a_export_train32_gt",
+          "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py export-gt --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --out-npz /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz --tmp-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/_tmp_gt_train32",
+          "gpu_uuid": "CPU_ONLY",
+          "started_at": "2026-12-15T22:15:03.021196+08:00",
+          "finished_at": "2026-12-15T22:15:10.330977+08:00",
+          "elapsed_seconds": 7.3096,
+          "returncode": 0,
+          "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_export_train32_gt.log"
+        },
+        {
+          "attempt_id": "stage_a_score_train32_base",
+          "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions --conditions BASE --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/eval_train32_base --out-json /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_base_scores.json",
+          "gpu_uuid": "CPU_ONLY",
+          "started_at": "2026-12-15T22:15:14.324074+08:00",
+          "finished_at": "2026-12-15T22:15:49.934526+08:00",
+          "elapsed_seconds": 35.6103,
+          "returncode": 0,
+          "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_base.log"
+        },
+        {
+          "attempt_id": "stage_a_score_train32_witness",
+          "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions --conditions WITNESS --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/eval_train32_witness --out-json /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_witness_scores.json",
+          "gpu_uuid": "CPU_ONLY",
+          "started_at": "2026-12-15T22:15:49.934782+08:00",
+          "finished_at": "2026-12-15T22:16:25.449664+08:00",
+          "elapsed_seconds": 35.5146,
+          "returncode": 0,
+          "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_witness.log"
+        }
+      ]
+    }
+  ],
+  "training": {
+    "learned_network_parameters": 0,
+    "optimizer_steps": 0,
+    "training_exposures": 0,
+    "learning_curves_omitted_reason": "Zero trainable parameters in S43 protocol; frozen DINOv2 never invoked because Stage A stopped before Stage B."
+  },
+  "resources": {
+    "cpu_only": true,
+    "gpu_hours": 0.0,
+    "gpu_probed": false,
+    "stage_a_elapsed_seconds": 111.205,
+    "run_disk_bytes": 132637755,
+    "max_rss_mib": 1141.312
+  },
+  "omissions": [
+    {
+      "stage": "B",
+      "reason": "Skipped by frozen Stage A gate: WITNESS-BASE HOTA=+1.210666 (<+2.0) and AssA=+2.300173 (<+3.0) -> STOP_SUPPORT.",
+      "gpu_hours": 0.0
+    },
+    {
+      "stage": "C",
+      "planned_conditions": "BASE + 48 calibration arms (12 rules x 4 thresholds) on train32 (1,568 per-video rows)",
+      "reason": "Skipped after Stage A STOP_SUPPORT."
+    },
+    {
+      "stage": "D",
+      "planned_conditions": "14 dev8 arms (BASE, 12 calibrated rules, COUNT) x 8 seqs (112 per-video rows)",
+      "reason": "Skipped after Stage A STOP_SUPPORT; dev8 GT never read."
+    }
+  ],
+  "next_action": "STOP_SUPPORT: report Stage A opportunity findings cleanly, preserve artifacts, do NOT launch GPU Stages B/C/D or retune cuts/thresholds."
+}

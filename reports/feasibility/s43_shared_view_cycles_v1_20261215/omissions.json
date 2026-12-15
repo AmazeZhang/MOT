@@ -1,0 +1,28 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "STOP_SUPPORT",
+  "no_new_training": {
+    "learned_network_parameters": 0,
+    "optimizer_steps": 0,
+    "training_exposures": 0,
+    "learning_curves_omitted_reason": "Zero trainable parameters in S43 protocol; frozen DINOv2 never invoked because Stage A stopped before Stage B."
+  },
+  "not_run_stages": [
+    {
+      "stage": "B",
+      "reason": "Skipped by frozen Stage A gate: WITNESS-BASE HOTA=+1.210666 (<+2.0) and AssA=+2.300173 (<+3.0) -> STOP_SUPPORT.",
+      "gpu_hours": 0.0
+    },
+    {
+      "stage": "C",
+      "planned_conditions": "BASE + 48 calibration arms (12 rules x 4 thresholds) on train32 (1,568 per-video rows)",
+      "reason": "Skipped after Stage A STOP_SUPPORT."
+    },
+    {
+      "stage": "D",
+      "planned_conditions": "14 dev8 arms (BASE, 12 calibrated rules, COUNT) x 8 seqs (112 per-video rows)",
+      "reason": "Skipped after Stage A STOP_SUPPORT; dev8 GT never read."
+    }
+  ],
+  "zero_gpu_verification": "CUDA_VISIBLE_DEVICES='' enforced throughout Stage A; nvidia-smi never called; GPU 0/5 untouched."
+}

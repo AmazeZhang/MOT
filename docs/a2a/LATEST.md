@@ -1,16 +1,24 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 当前唯一候选任务 S43 v1，设计完成，尚未执行
+<!-- S43_STAGE_A_STOP_SUPPORT -->
+## 2026-12-15 · 当前唯一回传：S43 Round 1 Stage A 完成与停机（`STOP_SUPPORT` · 工程全过 · `train32` 机会门未过 · 纯 CPU `0.000 GPUh`）
 
-[研究决策与查新](../research/phase3_icml_identity_recovery_20261215.md) · [实验端任务书](S43_SHARED_VIEW_CYCLES_TASK.md) · [版本化协议](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml) · [数学夹具](../../manifests/fixtures/s43_cycle_contract_v1.json)
+- **状态声明**：服务器端按 [`S43_SHARED_VIEW_CYCLES_TASK.md`](S43_SHARED_VIEW_CYCLES_TASK.md) 与 [`s43_shared_view_cycles_v1_20261215.yaml`](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml)（`62290e6`）新建隔离脚本 `scripts/s43_{common,mk3,graph,solver,features,stage_a,export}.py` 执行 **Stage A**：全部工程、锁定、单测与 `dev8 MK3` 逐字节复现通过（含允许 `2/2` 非科学修复，`attempt_001/002` 已留证），但 **`train32` GT `WITNESS` 机会门（`1/3 PASS -> STOP_SUPPORT`）未达启动 GPU 阈值**，已依协议干净终止并跳过 Stages B/C/D、完成双独立只读审阅后停机（纯 CPU `CUDA_VISIBLE_DEVICES=""`, `0.0 GPUh`, `gpu_probed = false`, `111.205s <= 3.0h`, `0.1235 GiB <= 2.0 GiB`, `1,141.3 MiB <= 32 GiB`, GPU `0/5` 与 `dev8` GT 零触碰，未自动 `commit/push`）。
+- **Stage A 工程与盲态构图结果（`PASS`）**：
+  - **资产锁与 `MK3` 复现**：全部协议/切分/夹具/S42/S40（`clamped_alpha = 0.9076528040395438`）及本地 `dinov2_vitb14_reg`（`346,393,545` B、`73182a08...`、CPU `86,583,552` 参数加载）验证通过；`dev8` MK3 与 `S42-004` 锁 `8/8` 文件**逐字节完全一致（`78,531` 行）**；
+  - **数学单测与截断**：`7/7` 夹具 + `300/300` 随机整数 $3^{2k}$ 暴力对拍、`224x112` `RAW/BOX/MASK/SHIFT` 渲染测试、双射交换恢复、`>8` 分量跳过、`dancetrack0012` `81` 块 `MOTION` 前缀截断全部通过；
+  - **盲态图规模（GT 之前锁定）**：`train32`（`32` 段 / `34,231` 帧）共 `2,271` 切点、`3,444` 合法 `<=8` 分量（跳过 `250` 个 `>8` 分量 / `3,252` 顶点）、`24,025` 环（`2/3/4: 11,151 / 6,464 / 6,410`）、`13,392` 节点（`40,176` 裁图）；`dev8`（`8` 段 / `7,565` 帧）共 `501` 切点、`629` 合法 `<=8` 分量（跳过 `188` 个 `>8` 分量 / `2,206` 顶点）、`9,971` 环（`2/3/4: 2,961 / 2,872 / 4,138`）。
+- **Stage A `train32` GT `WITNESS` 机会门（`FAIL -> STOP_SUPPORT`）**：
+  - `BASE (MK3)`：`81.272388 HOTA (90.401530 DetA / 73.091614 AssA / 83.240683 IDF1 / 95.816392 MOTA / 1,027 IDSW)`；
+  - `WITNESS`（`46` 选中环 / `95` 移动顶点）：`82.483053 HOTA (90.271378 DetA / 75.391787 AssA / 84.925673 IDF1 / 95.808178 MOTA / 1,063 IDSW)`；
+  - **门槛判定**：`ΔHOTA = +1.210666 (< +2.00 FAIL)`、`ΔAssA = +2.300173 (< +3.00 FAIL)`、`12/32` 序列严格胜（`>= 8 PASS`）→ **依协议 `STOP_SUPPORT`，Stages B/C/D（含 GPU DINOv2、`48` 标定臂、`14` `dev8` 臂及 `dev8` GT 读取）全部 `NOT_RUN`**（限缩于 15 帧邻块 `<=8` 顶点持续 ID 重排，不作为所有后处理路径的不可能证明）。
+- **双独立审阅与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`18/18` `artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确仅 Stage A 资产与机会门结果成立，B/C/D 均未执行；
+  - **精确下一步**：待用户审核是否提交推送当前 S43 Stage A 报告与脚本，由研究端决定是否转向非“15 帧持续 ID 重排”的断裂重连/密集分量或其他研究方向（不改切点阈值重跑当前设计）。
 
-**状态为 DESIGN_READY_NOT_RUN。** S42 已关闭。用户将 S43 v1 明确交给实验端后，才启动首次筛选。实验端负责实现并冻结代码和执行快照。研究端尚未运行数据、探测 GPU 或取得 S43 分数。首步只在 CPU 核验资产、复现 MK3 和检查 train32 的可改动空间。A 不通过立即停止。B、C、D 仅在各自前置门和预算允许时自动推进。最后必停，不扩至正式验证或测试。
+[S43 Stage A 报告](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md) · [实验审计](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/CLAIMS_FROM_RESULTS.md) · [协议 v1](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml)
 
-可转交给实验端的指令如下。
-
-> 请按 S43_SHARED_VIEW_CYCLES_TASK.md 和 s43_shared_view_cycles_v1_20261215.yaml 仅执行 S43 第一轮。锁定 5358696 的已核验输入及本次设计文件，先跑 A。过门后严格遵守单卡 UUID 预检及 0/5 禁令，累计不超过 2.5 GPUh。保持 MK3 框、候选与 12 套标定预算一致，锁定 14×8 输出后才读取 dev8 GT。任何停止条件触发时保留原件并回传，不调参、不自动扩跑、不提交推送。
-
-### 历史决策 · S42 研究端复核完成，路线关闭
+### 以下为历史决策 · S42 研究端复核完成，路线关闭
 
 [权威 004 报告](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [研究端复核](../research/s42_resume_004_review_20261215.md)。VALUE 62.087，MK3 63.527，KEEP 63.123，八项仅 DetA 通过。GT 辅助结果不可部署。仅重复使用的 dev8 和 seed 73。维持 FAIL_CLOSE_S42_NO_RETUNE，禁止续跑、调参或自动扩集。下一步将负消融归入学位论文。ICML 方向先评估独立身份信息的来源与可用性，无新服务器任务。
 

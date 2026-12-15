@@ -1,0 +1,370 @@
+{
+  "at": "2026-12-15T22:15:02.459400+08:00",
+  "run_id": "s43_shared_view_cycles_v1_20261215",
+  "protocol_sha256": "c802abd9e2d61e36628885a52979340f93c1e1e67d77527b84ecb1d9859482fc",
+  "task_sha256": "6f3b8bb5406e9c5d5bd90b7b49045d6c5f74cf722fe6c5fd35eabf96864ad069",
+  "dino_repo_info": {
+    "exists": true,
+    "params_count": 86583552,
+    "weight_sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71"
+  },
+  "trackeval_repo": {
+    "repo": "/media/imc/data/mot-data/third_party/MOTIP",
+    "commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "dirty": true,
+    "status_lines": [
+      "?? TrackEval/trackeval/__pycache__/",
+      "?? TrackEval/trackeval/datasets/__pycache__/",
+      "?? TrackEval/trackeval/metrics/__pycache__/",
+      "?? __pycache__/",
+      "?? configs/__pycache__/",
+      "?? data/__pycache__/",
+      "?? log/__pycache__/",
+      "?? models/__pycache__/",
+      "?? models/deformable_detr/__pycache__/",
+      "?? models/motip/__pycache__/",
+      "?? models/ops/MultiScaleDeformableAttention.cpython-312-x86_64-linux-gnu.so",
+      "?? models/ops/build/",
+      "?? models/ops/functions/__pycache__/",
+      "?? models/ops/modules/__pycache__/",
+      "?? structures/__pycache__/",
+      "?? utils/__pycache__/"
+    ],
+    "dirty_diff_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/motip_dirty.diff",
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mot_repo": {
+    "repo": "/home/imc/yzy/MOT",
+    "commit": "62290e6394cc76e014d8536f1524e16ec34800f3",
+    "dirty": true,
+    "status_lines": [
+      "?? scripts/s43_common.py",
+      "?? scripts/s43_features.py",
+      "?? scripts/s43_graph.py",
+      "?? scripts/s43_mk3.py",
+      "?? scripts/s43_solver.py",
+      "?? scripts/s43_stage_a.py"
+    ],
+    "dirty_diff_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/mot_dirty.diff",
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "env": {
+    "python": "3.11.15",
+    "executable": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "cuda_visible_devices": "",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "torchvision": "0.20.1+cu121",
+      "opencv-python": "",
+      "PyYAML": "6.0.4",
+      "Pillow": "13.0.0",
+      "timm": ""
+    }
+  },
+  "clamped_alpha": 0.9076528040395438,
+  "dev8_mk3_byte_parity": {
+    "dancetrack0012": {
+      "rows": 12390,
+      "sha256": "7d6578bfe3cc26f8f3242a23c7778a868785c0f1ca2a0a3ff814e6162871e977",
+      "byte_identical": true
+    },
+    "dancetrack0020": {
+      "rows": 18419,
+      "sha256": "0453cabeccbd1903325f24b6e8bf27037e2845ff2ef997f3679f7ac42672cc0a",
+      "byte_identical": true
+    },
+    "dancetrack0024": {
+      "rows": 4525,
+      "sha256": "7797df85e9434e19373e88fc50244591e46a8d8a85decda20378e5115d11adba",
+      "byte_identical": true
+    },
+    "dancetrack0033": {
+      "rows": 6069,
+      "sha256": "a3616f56e1ee224acf209d62be22b2cec249d3a568b2a9881390b9cac154c5b2",
+      "byte_identical": true
+    },
+    "dancetrack0037": {
+      "rows": 8250,
+      "sha256": "10507e163b8a8ce57fbadf7b25381c4249e9ce91c59b40e9dbff7ac5aa70b4b3",
+      "byte_identical": true
+    },
+    "dancetrack0044": {
+      "rows": 13735,
+      "sha256": "3331b00f95eda2dc895e9d324ec94cb15a47f1e9d7b5526b696874a987fa40da",
+      "byte_identical": true
+    },
+    "dancetrack0053": {
+      "rows": 5961,
+      "sha256": "2fb0eff962391154e5ca9df49a6dd1df13b76249ca9685cbdac65da7e7cfb4d5",
+      "byte_identical": true
+    },
+    "dancetrack0086": {
+      "rows": 9182,
+      "sha256": "9386b5900444f963286aa14c57b5a8fca9314da117c5de7807494e315d5eb5cc",
+      "byte_identical": true
+    }
+  },
+  "frame_index": {
+    "dancetrack0001": {
+      "seq_len": 703,
+      "img1_count": 703,
+      "first": "00000001.jpg",
+      "last": "00000703.jpg"
+    },
+    "dancetrack0002": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0006": {
+      "seq_len": 1202,
+      "img1_count": 1202,
+      "first": "00000001.jpg",
+      "last": "00001202.jpg"
+    },
+    "dancetrack0008": {
+      "seq_len": 883,
+      "img1_count": 883,
+      "first": "00000001.jpg",
+      "last": "00000883.jpg"
+    },
+    "dancetrack0015": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0016": {
+      "seq_len": 2163,
+      "img1_count": 2163,
+      "first": "00000001.jpg",
+      "last": "00002163.jpg"
+    },
+    "dancetrack0023": {
+      "seq_len": 1483,
+      "img1_count": 1483,
+      "first": "00000001.jpg",
+      "last": "00001483.jpg"
+    },
+    "dancetrack0027": {
+      "seq_len": 403,
+      "img1_count": 403,
+      "first": "00000001.jpg",
+      "last": "00000403.jpg"
+    },
+    "dancetrack0029": {
+      "seq_len": 1263,
+      "img1_count": 1263,
+      "first": "00000001.jpg",
+      "last": "00001263.jpg"
+    },
+    "dancetrack0032": {
+      "seq_len": 604,
+      "img1_count": 604,
+      "first": "00000001.jpg",
+      "last": "00000604.jpg"
+    },
+    "dancetrack0039": {
+      "seq_len": 1242,
+      "img1_count": 1242,
+      "first": "00000001.jpg",
+      "last": "00001242.jpg"
+    },
+    "dancetrack0045": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0049": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0051": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0052": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0055": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0057": {
+      "seq_len": 622,
+      "img1_count": 622,
+      "first": "00000001.jpg",
+      "last": "00000622.jpg"
+    },
+    "dancetrack0061": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0062": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0066": {
+      "seq_len": 1202,
+      "img1_count": 1202,
+      "first": "00000001.jpg",
+      "last": "00001202.jpg"
+    },
+    "dancetrack0068": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0069": {
+      "seq_len": 1403,
+      "img1_count": 1403,
+      "first": "00000001.jpg",
+      "last": "00001403.jpg"
+    },
+    "dancetrack0072": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0074": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0075": {
+      "seq_len": 803,
+      "img1_count": 803,
+      "first": "00000001.jpg",
+      "last": "00000803.jpg"
+    },
+    "dancetrack0080": {
+      "seq_len": 1201,
+      "img1_count": 1201,
+      "first": "00000001.jpg",
+      "last": "00001201.jpg"
+    },
+    "dancetrack0082": {
+      "seq_len": 603,
+      "img1_count": 603,
+      "first": "00000001.jpg",
+      "last": "00000603.jpg"
+    },
+    "dancetrack0083": {
+      "seq_len": 603,
+      "img1_count": 603,
+      "first": "00000001.jpg",
+      "last": "00000603.jpg"
+    },
+    "dancetrack0087": {
+      "seq_len": 1003,
+      "img1_count": 1003,
+      "first": "00000001.jpg",
+      "last": "00001003.jpg"
+    },
+    "dancetrack0096": {
+      "seq_len": 603,
+      "img1_count": 603,
+      "first": "00000001.jpg",
+      "last": "00000603.jpg"
+    },
+    "dancetrack0098": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0099": {
+      "seq_len": 603,
+      "img1_count": 603,
+      "first": "00000001.jpg",
+      "last": "00000603.jpg"
+    },
+    "dancetrack0012": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0020": {
+      "seq_len": 583,
+      "img1_count": 583,
+      "first": "00000001.jpg",
+      "last": "00000583.jpg"
+    },
+    "dancetrack0024": {
+      "seq_len": 763,
+      "img1_count": 763,
+      "first": "00000001.jpg",
+      "last": "00000763.jpg"
+    },
+    "dancetrack0033": {
+      "seq_len": 803,
+      "img1_count": 803,
+      "first": "00000001.jpg",
+      "last": "00000803.jpg"
+    },
+    "dancetrack0037": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0044": {
+      "seq_len": 1203,
+      "img1_count": 1203,
+      "first": "00000001.jpg",
+      "last": "00001203.jpg"
+    },
+    "dancetrack0053": {
+      "seq_len": 1204,
+      "img1_count": 1204,
+      "first": "00000001.jpg",
+      "last": "00001204.jpg"
+    },
+    "dancetrack0086": {
+      "seq_len": 603,
+      "img1_count": 603,
+      "first": "00000001.jpg",
+      "last": "00000603.jpg"
+    }
+  },
+  "blind_graph_locks": {
+    "train32_crop_requests_sha256": "db530e6941bb42f7db58190a3330f3265cdeaba6e51435bd41e1cbe133d757d5",
+    "dev8_crop_requests_sha256": "3bd86f3fab308b6841c0988e13e8d25337565a598d206022afc8fcb870bcae9f",
+    "candidate_graphs_sha256": "e36c98b81a1a2f1be26b1fc542565b3509a0d5b08f5c6dfc1b1eb2db52fd5cd6"
+  },
+  "source_hashes": {
+    "scripts/s43_common.py": "3525eba42675b969592c67d5a94e926682384a3c619a67eee313aef97d48994c",
+    "scripts/s43_features.py": "cac2910f8881227dec7f0011bb90d750e5c4837cb7c2cf38a1eb4cbe0c87dbe2",
+    "scripts/s43_graph.py": "d5fbdb075dc4a4056b57e4c08f8f0ec67043f1a9fba7daa34ec2829fd7a08a23",
+    "scripts/s43_mk3.py": "4260c63f8d93870c345783d6371660cfbc7dd6dc5f8cf361263f01092ab6a4bb",
+    "scripts/s43_solver.py": "b25281f449dbb31007c3c8dc83deeb0ece8f5d748277d5b4a0a3e484686b2fae",
+    "scripts/s43_stage_a.py": "95e56ccad06a2f74b2fcf023559b621127386ea0bac3448481d3156be0a2dff0"
+  }
+}

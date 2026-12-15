@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s43_shared_view_cycles_v1_20261215",
+  "status": "STOPPED_AT_STAGE_A_STOP_SUPPORT",
+  "checks": [
+    {
+      "name": "provenance_and_asset_locks",
+      "status": "PASS",
+      "command": "Verified SHA-256 of split, fixture, S42 locks, S40 fit, DINOv2 weight (73182a08...) & CPU hub load, TrackEval repo lock",
+      "evidence": [
+        "evidence/stage_a_lock.json"
+      ],
+      "scope": "train40+assets"
+    },
+    {
+      "name": "dev8_mk3_byte_parity",
+      "status": "PASS",
+      "command": "Replayed MK3 on dev8 and verified 8/8 txt SHA-256 identical to S42-004 locked MK3 (78,531 rows)",
+      "evidence": [
+        "evidence/stage_a_lock.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "solver_7fixtures_300random_bf",
+      "status": "PASS",
+      "command": "7 fixtures + 300 random k=2,3,4 (seed 73) vs exhaustive 3^(2k), tie-breaking & COUNT knapsack DP",
+      "evidence": [
+        "evidence/stage_a_summary.json"
+      ],
+      "scope": "unit_tests"
+    },
+    {
+      "name": "render_mask_shift_and_graph_tests",
+      "status": "PASS",
+      "command": "224x112 grid_sample, MASK protection, SHIFT equal erasure, swap+restore bijection, >8 skip, 0012 81-block MOTION truncation",
+      "evidence": [
+        "evidence/stage_a_summary.json"
+      ],
+      "scope": "unit+dt0012"
+    },
+    {
+      "name": "train32_csv_export_matches_source",
+      "status": "PASS",
+      "command": "train32 BASE (1+32) & WITNESS (1+32) exported full precision, max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_train32"
+    },
+    {
+      "name": "stage_a_opportunity_gate",
+      "status": "FAIL",
+      "command": "WITNESS-BASE HOTA=1.210666 (<2.0), AssA=2.300173 (<3.0), wins=12/32 (>=8) -> STOP_SUPPORT",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "diagnostics.json"
+      ],
+      "scope": "motion_train32"
+    }
+  ]
+}

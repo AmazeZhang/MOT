@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-15T22:16:25.450445+08:00",
+  "started_at": "2026-12-15T22:14:34.245447+08:00",
+  "elapsed_seconds": 111.205,
+  "stage": "A",
+  "engineering_passed": true,
+  "opportunity_gate_passed": false,
+  "decision": "STOP_SUPPORT",
+  "passed": false,
+  "solver_tests": {
+    "fixtures_passed": 7,
+    "random_bf_passed": {
+      "2": 100,
+      "3": 100,
+      "4": 100
+    },
+    "random_total": 300,
+    "tie_and_count_checks_passed": true,
+    "passed": true
+  },
+  "render_tests": {
+    "n_inside_test": 17484,
+    "n_erased_test": 6256,
+    "shift_erased_equal": true,
+    "empty_mask_shift_identical": true,
+    "zero_vec_counted": true,
+    "motion_exact_zero_ticks": true,
+    "passed": true
+  },
+  "graph_tests": {
+    "bijective_swap_restore": true,
+    "oversized_gt8_skipped": true,
+    "k3_k4_orientations_canonical": true,
+    "dt0012_motion_truncation_blocks_checked": 81,
+    "passed": true
+  },
+  "train32_graph_stats": {
+    "total_blocks": 2303,
+    "total_cuts": 2271,
+    "cuts_with_candidates": 2025,
+    "eligible_components_le8": 3444,
+    "skipped_components_gt8": 250,
+    "skipped_vertices_gt8": 3252,
+    "cycles_by_k": {
+      "2": 11151,
+      "3": 6464,
+      "4": 6410
+    },
+    "unique_participating_nodes": 13392,
+    "unique_crop_rows": 40176
+  },
+  "dev8_graph_stats": {
+    "total_blocks": 509,
+    "total_cuts": 501,
+    "cuts_with_candidates": 347,
+    "eligible_components_le8": 629,
+    "skipped_components_gt8": 188,
+    "skipped_vertices_gt8": 2206,
+    "cycles_by_k": {
+      "2": 2961,
+      "3": 2872,
+      "4": 4138
+    },
+    "unique_participating_nodes": 2974,
+    "unique_crop_rows": 8922
+  },
+  "witness_actions": {
+    "chosen_cycles": 46,
+    "moved_vertices": 95
+  },
+  "train32_BASE": {
+    "HOTA": 81.27238750457764,
+    "DetA": 90.4015302658081,
+    "AssA": 73.09161424636841,
+    "IDF1": 83.24068331735918,
+    "MOTA": 95.81639167982794,
+    "IDSW": 1027,
+    "FP": 3313,
+    "FN": 6865,
+    "Frag": 1769
+  },
+  "train32_WITNESS": {
+    "HOTA": 82.48305320739746,
+    "DetA": 90.27137756347656,
+    "AssA": 75.39178729057312,
+    "IDF1": 84.92567326304712,
+    "MOTA": 95.80817754479504,
+    "IDSW": 1063,
+    "FP": 3306,
+    "FN": 6858,
+    "Frag": 1768
+  },
+  "opportunity_deltas": {
+    "HOTA": 1.2106657028198242,
+    "AssA": 2.300173044204712,
+    "strict_HOTA_wins_of_32": 12
+  },
+  "opportunity_checks": {
+    "WITNESS_minus_BASE_HOTA_ge_2_0": false,
+    "WITNESS_minus_BASE_AssA_ge_3_0": false,
+    "WITNESS_strict_wins_ge_8_of_32": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "stage_a_export_train32_gt",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py export-gt --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --out-npz /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz --tmp-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/_tmp_gt_train32",
+      "gpu_uuid": "CPU_ONLY",
+      "started_at": "2026-12-15T22:15:03.021196+08:00",
+      "finished_at": "2026-12-15T22:15:10.330977+08:00",
+      "elapsed_seconds": 7.3096,
+      "returncode": 0,
+      "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_export_train32_gt.log"
+    },
+    {
+      "attempt_id": "stage_a_score_train32_base",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions --conditions BASE --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/eval_train32_base --out-json /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_base_scores.json",
+      "gpu_uuid": "CPU_ONLY",
+      "started_at": "2026-12-15T22:15:14.324074+08:00",
+      "finished_at": "2026-12-15T22:15:49.934526+08:00",
+      "elapsed_seconds": 35.6103,
+      "returncode": 0,
+      "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_base.log"
+    },
+    {
+      "attempt_id": "stage_a_score_train32_witness",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_predictions --conditions WITNESS --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/eval_train32_witness --out-json /media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_witness_scores.json",
+      "gpu_uuid": "CPU_ONLY",
+      "started_at": "2026-12-15T22:15:49.934782+08:00",
+      "finished_at": "2026-12-15T22:16:25.449664+08:00",
+      "elapsed_seconds": 35.5146,
+      "returncode": 0,
+      "log_path": "/media/imc/data/mot-data/runs/s43_shared_view_cycles_v1_20261215/attempts/stage_a_score_train32_witness.log"
+    }
+  ],
+  "disk_bytes": 132609825,
+  "max_rss_mib": 1141.312
+}

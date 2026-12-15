@@ -1,0 +1,94 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "STAGE_A_ONLY_STOP_SUPPORT",
+  "top3_witness_improved_train32_sequences": [
+    {
+      "sequence": "dancetrack0049",
+      "frames": 1203,
+      "BASE_HOTA": 60.70278882980347,
+      "WITNESS_HOTA": 75.2972424030304,
+      "delta_HOTA": 14.594453573226929,
+      "BASE_AssA": 40.32309055328369,
+      "WITNESS_AssA": 62.03521490097046,
+      "delta_AssA": 21.712124347686768,
+      "BASE_IDF1": 62.72722454820075,
+      "WITNESS_IDF1": 77.85256240394297,
+      "delta_IDF1": 15.125337855742217,
+      "delta_IDSW": 3
+    },
+    {
+      "sequence": "dancetrack0068",
+      "frames": 1203,
+      "BASE_HOTA": 68.702232837677,
+      "WITNESS_HOTA": 78.3936619758606,
+      "delta_HOTA": 9.691429138183594,
+      "BASE_AssA": 52.0760178565979,
+      "WITNESS_AssA": 67.6853895187378,
+      "delta_AssA": 15.609371662139893,
+      "BASE_IDF1": 69.11222780569514,
+      "WITNESS_IDF1": 77.90619765494138,
+      "delta_IDF1": 8.793969849246238,
+      "delta_IDSW": 7
+    },
+    {
+      "sequence": "dancetrack0055",
+      "frames": 1203,
+      "BASE_HOTA": 74.25110936164856,
+      "WITNESS_HOTA": 81.30264282226562,
+      "delta_HOTA": 7.051533460617065,
+      "BASE_AssA": 59.93847846984863,
+      "WITNESS_AssA": 71.93534970283508,
+      "delta_AssA": 11.99687123298645,
+      "BASE_IDF1": 74.07596661556805,
+      "WITNESS_IDF1": 81.92812127405892,
+      "delta_IDF1": 7.852154658490875,
+      "delta_IDSW": -2
+    }
+  ],
+  "top3_witness_worsened_or_lowest_train32_sequences": [
+    {
+      "sequence": "dancetrack0006",
+      "frames": 1202,
+      "BASE_HOTA": 75.75157284736633,
+      "WITNESS_HOTA": 72.02091813087463,
+      "delta_HOTA": -3.730654716491699,
+      "BASE_AssA": 63.53514790534973,
+      "WITNESS_AssA": 59.66353416442871,
+      "delta_AssA": -3.8716137409210205,
+      "BASE_IDF1": 77.2276278579303,
+      "WITNESS_IDF1": 74.78310885299334,
+      "delta_IDF1": -2.4445190049369643,
+      "delta_IDSW": 5
+    },
+    {
+      "sequence": "dancetrack0032",
+      "frames": 604,
+      "BASE_HOTA": 72.80632853507996,
+      "WITNESS_HOTA": 70.35103440284729,
+      "delta_HOTA": -2.455294132232666,
+      "BASE_AssA": 61.46644949913025,
+      "WITNESS_AssA": 59.41641926765442,
+      "delta_AssA": -2.05003023147583,
+      "BASE_IDF1": 75.39015606242498,
+      "WITNESS_IDF1": 71.78871548619448,
+      "delta_IDF1": -3.6014405762305017,
+      "delta_IDSW": 1
+    },
+    {
+      "sequence": "dancetrack0098",
+      "frames": 1203,
+      "BASE_HOTA": 60.6864869594574,
+      "WITNESS_HOTA": 58.555370569229126,
+      "delta_HOTA": -2.1311163902282715,
+      "BASE_AssA": 42.693981528282166,
+      "WITNESS_AssA": 39.71211612224579,
+      "delta_AssA": -2.981865406036377,
+      "BASE_IDF1": 60.268852854301045,
+      "WITNESS_IDF1": 59.34052685514497,
+      "delta_IDF1": -0.9283259991560726,
+      "delta_IDSW": -2
+    }
+  ],
+  "dev8_same_graph_cases": [],
+  "note": "Stages B, C, and D were skipped cleanly upon Stage A STOP_SUPPORT; zero dev8 predictions or GT comparisons were executed."
+}
