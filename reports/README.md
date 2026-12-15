@@ -1,4 +1,7 @@
-> [ICML 冲榜决策备忘录](../docs/research/icml_sota_decision_20261215.md)复核 S37 既有结果。S42 仅为研究草案，尚无执行或实验报告。
+<!-- S42_RUNTIME_HANDOFF -->
+S42 Round 1 `STOPPED` / `STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED`（`2026-12-15` · 审计 `PASS_WITH_CAVEATS` · 纯 CPU `0.000 GPUh` / `383.265s` Stage A + 停前部分 Stage B / 最高 RAM `1.071 GiB` / `0.0352 GiB` 新盘 · **Stage B 在 `dev8` 计分前因修复预算耗尽停机**）：① **Stage A 全通过（`PASS`, 含 1 次允许合成测试修复）**：锁定 `40` 缓存、`40` GT、S40（`clamped_alpha = 0.9076528040395438`）与 S36/S36-rev2 权重；`S40 MIX` `78,549` 行完全一致；`M3/MIX/K3/K4/K5` 5 锚点 TrackEval 偏差 **`0.0`**（整数 `0` 差）；纯同/异人 $U = \pm h$（`8.88e-16`）、穷举 $\sum U = \Delta\Phi$（`6.66e-16`）、24 维纯净度/漂移特征及 `dancetrack0012` 81 块 × 7 臂因果前缀截断全过；② **Stage B 停前产出（零 `dev8` 计分与零 `dev8` GT 触碰）**：生成 `DET / MK3 / MK4 / MK5` 并完成 `train32`（`197,375` 候选边）`E / S / V`（各 `3,713` 参数，`12` 轮 / `4,632` 步）收敛拟合（`E: 0.1273 -> 0.0503`, `S: 0.1345 -> 0.0573`, `V: 0.0414 -> 0.0245`）；③ **停机点与下一步**：在 `NEW` 首段逐行校验 `scripts/s42_run.py:402` 因 `float32(y2-y1)` 与 `_rows_from_arrays` `float64(y2)-float64(y1)` 存在 `3.05e-5 > 1e-6` 精度差触发 `AssertionError`；因协议单次修复额度（`compatibility_retry_total=1`）已在 Stage A 用完，严格保留 `attempt_002_failed_stage_b` 并停机，零产生 `dev8` 新分 / `ORACLE` / 反事实结果。待用户批准 `s42_run.py:401-402` 修复后方可续跑 Stage B。[报告](feasibility/s42_association_value_v1_20261215/README.md) · [实验审计](feasibility/s42_association_value_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](feasibility/s42_association_value_v1_20261215/CLAIMS_FROM_RESULTS.md)
+
+> [ICML 冲榜决策备忘录](../docs/research/icml_sota_decision_20261215.md)复核 S37 既有结果。S42 Round 1 当前处于 Stage B 停机待复批状态（见上方交接）。
 
 > [S41-B 研究端复核](../docs/research/s41_icml_evaluation_novelty_20261215.md#s41b-review)已完成。主比较 0/3，停止。辅助阈值 0.65 计数、序列名和计分重试的限制见复核说明。
 

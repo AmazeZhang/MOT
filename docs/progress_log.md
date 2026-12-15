@@ -2446,3 +2446,22 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - 尚未在服务器执行、尚未产生 S42 指标、未自动 `git commit/push`。
 - 下一步：待用户确认提交推送后，交由服务器端纯 CPU 执行 S42 Round 1 至停机回传。
+
+## 2026-12-15：S42 Round 1 服务器执行（Stage A `PASS` · Stage B 因修复预算耗尽于计分前安全停机）
+
+### 已完成
+
+- **Stage A 工程锁定与全面校验（`PASS` · 纯 CPU `0.0 GPUh` · `383.265s`）**：
+  - 新建隔离脚本 `scripts/s42_{common,features_and_targets,decoders,score_helper,run}.py`（导入前硬锁 `CUDA_VISIBLE_DEVICES=""`，零 GPU 探测/使用，零触碰 `val25/test35/SportsMOT/MOT17`）。
+  - 完成 `train40` 缓存、`train40` GT、`seqinfo.ini`、S40（`fit_summary`/`artifacts`、`clamped_alpha = 0.9076528040395438`）及 S36/S36-rev2 权重的 SHA-256 锁定，仅导出 `train32` GT（`stage_a/train32_gt.npz`）。
+  - 完成 S40 `MIX` 全量 `78,549` 行键/框/分 Parity 与 `M3/MIX/K3/K4/K5` 五锚点 TrackEval Parity（`max_abs_diff = 0.0`，整数计数 `0` 差）。
+  - `attempt_001_stage_a_initial` 因合成零指针单测行数构造错误停机（保留于 `attempts/attempt_001_failed_stage_a/`）；使用协议单次允许修复（`compatibility_retry_total = 1`）完成 `attempt_002_stage_a_repair` 后，纯同/异人 $U=\pm h$（`8.88e-16`）、穷举 $\sum U=\Delta\Phi$（`6.66e-16`）、24 维全历史纯净度/漂移特征边界及 `dancetrack0012` 81 块 × 7 解码器前缀截断一致性全部 `PASS`。
+- **Stage B 停前产出与安全停机（`STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED`）**：
+  - 发出 `DET / MK3 / MK4 / MK5` 轨迹并构建 `train32` 教师集（`197,375` 候选边），完成 `E / S / V`（各 `3,713` 参数，`12` 轮 / `4,632` 步）收敛拟合（`E: 0.1273 -> 0.0503`, `S: 0.1345 -> 0.0573`, `V: 0.0414 -> 0.0245`），零 `dev8` 泄露。
+  - 在 `NEW` 解码器首段逐行断言 `scripts/s42_run.py:402` 因 `_rows_from_arrays` 的 `float64(y2)-float64(y1)` 与检查中的 `float32(y2-y1)` 存在 `3.051758e-5 > 1e-6` 误差触发 `AssertionError`（保留于 `attempts/attempt_002_failed_stage_b/`）。因协议唯一 1 次修复额度已在 Stage A 耗尽，严禁未经授权二次修复，立即在 `dev8` 预测锁、TrackEval 计分及 `dev8` GT 读取**之前**洁净停机并导出 `STOPPED` 报告包与双独立只读审阅。
+
+### 产物、局限与精确下一步
+
+- **报告包与审计**：[S42 报告](../reports/feasibility/s42_association_value_v1_20261215/README.md) · [实验审计 (`PASS_WITH_CAVEATS`)](../reports/feasibility/s42_association_value_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../reports/feasibility/s42_association_value_v1_20261215/CLAIMS_FROM_RESULTS.md)（`13/13` `artifacts.json` SHA-256 校验通过；`independent_reproduction: NOT_RUN`）。
+- **局限**：`0/16` 可部署条件与 `0/8` `ORACLE` 序列尚无 `dev8` TrackEval 评分及反事实 $\Delta U$ 结论；未自动 `commit/push`。
+- **精确下一步**：请用户审批修复 `scripts/s42_run.py:401-402` 的 `float64` 减法断言并批准新尝试额度以续跑 Stage B（全部科学输入与训练配置保持不变）。

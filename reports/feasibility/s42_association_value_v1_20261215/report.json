@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s42_association_value_v1_20261215",
+  "title": "S42 Round 1: Learning Block-Level Marginal AssA Value (U/h) with 24-dim Causal Purity/Drift Features",
+  "status": "STOPPED",
+  "decision": "STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED",
+  "started_at": "2026-12-15T19:50:54.054987+08:00",
+  "finished_at": "2026-12-15T19:52:38.349633+08:00",
+  "wall_seconds": 383.265,
+  "cpu_only": true,
+  "gpu_hours": 0.0,
+  "disk_bytes_run": 37848171,
+  "disk_bytes_report": 33730,
+  "data_disk_run_dir": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215",
+  "git": {
+    "commit": "bb3c48ed8ff18ebe6456771410a7cc29041f9264",
+    "dirty": true,
+    "status_lines": [
+      "?? scripts/s42_common.py",
+      "?? scripts/s42_decoders.py",
+      "?? scripts/s42_features_and_targets.py",
+      "?? scripts/s42_run.py",
+      "?? scripts/s42_score_helper.py"
+    ],
+    "dirty_diff_path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/stage_a/git_dirty.diff",
+    "dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "env": {
+    "python": "3.11.15",
+    "executable": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "cuda_visible_devices": "",
+    "threads": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "PyYAML": "6.0.4",
+      "lap": "",
+      "Pillow": "13.0.0"
+    }
+  },
+  "splits": {
+    "train32_count": 32,
+    "dev8_count": 8,
+    "dev8_frames": 7565,
+    "dev8_sequences": [
+      "dancetrack0012",
+      "dancetrack0020",
+      "dancetrack0024",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0044",
+      "dancetrack0053",
+      "dancetrack0086"
+    ]
+  },
+  "clamped_alpha": 0.9076528040395438,
+  "coverage": {
+    "expected_deployable_conditions": 16,
+    "completed_deployable_conditions": 0,
+    "expected_per_sequence_rows": 128,
+    "completed_per_sequence_rows": 0,
+    "oracle_separate_rows": 0,
+    "reused_stage_a_anchors": [
+      "M3",
+      "MIX",
+      "K3",
+      "K4",
+      "K5"
+    ]
+  },
+  "gate": null,
+  "independent_reproduction_claimed": false,
+  "limitations": [
+    "Development subset motion_dev8 (8 sequences, 7565 frames) only; YOLOX-X detector saw DanceTrack train.",
+    "Single seed (73); val25 and test35 untouched per Round 1 protocol.",
+    "System linkers K3-K5 and MK3-MK5 drop rare negative-lag overlap frames during deduplication, whereas block decoders preserve all 78549 MIX rows."
+  ],
+  "stop_reason": "AssertionError at s42_run.py:402 during NEW decoder row invariant check: _rows_from_arrays computed float64(y2)-float64(y1) while assertion checked float32(y2-y1) within 1e-6 (observed max diff 3.051758e-5 on dancetrack0012 frame 855). Stopped because protocol compatibility_retry_total=1 was already consumed by Stage A repair.",
+  "partial_stage_b_artifacts": {
+    "system_arms_emitted": [
+      "DET",
+      "MK3",
+      "MK4",
+      "MK5"
+    ],
+    "models_fitted_train32_only": [
+      "model_E.pt",
+      "model_S.pt",
+      "model_V.pt"
+    ],
+    "dev8_scoring_started": false,
+    "dev8_gt_accessed_in_stage_b": false
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "attempt_id": "attempt_001_stage_a_initial",
+    "stage": "A",
+    "status": "FAILED",
+    "reason": "Synthetic test bug in run_synthetic_unit_tests() (s42_features_and_targets.py:659): p_drift averaged 3 nonzero early pointers with 3 zeroed late rows so last8 norm > 1e-8.",
+    "log_path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/attempts/attempt_001_failed_stage_a/task-2776.log"
+  },
+  {
+    "attempt_id": "attempt_002_stage_a_repair",
+    "stage": "A",
+    "status": "PASS",
+    "elapsed_seconds": 383.265,
+    "log_path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/attempts/attempt_002_failed_stage_b/../../stage_a/stage_a_summary.json"
+  },
+  {
+    "attempt_id": "attempt_003_stage_b_initial",
+    "stage": "B",
+    "status": "FAILED_STOPPED",
+    "reason": "AssertionError at s42_run.py:402 during NEW decoder row invariant check: _rows_from_arrays computed float64(y2)-float64(y1) while assertion checked float32(y2-y1) within 1e-6 (observed max diff 3.051758e-5 on dancetrack0012 frame 855). Stopped because protocol compatibility_retry_total=1 was already consumed by Stage A repair.",
+    "log_path": "/media/imc/data/mot-data/runs/s42_association_value_v1_20261215/attempts/attempt_002_failed_stage_b/task-2794.log"
+  }
+]

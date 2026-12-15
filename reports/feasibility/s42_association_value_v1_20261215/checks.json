@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "s42_association_value_v1_20261215",
+  "status": "STOPPED",
+  "checks": [
+    {
+      "name": "provenance_and_40_cache_gt_locks",
+      "status": "PASS",
+      "command": "Stage A SHA-256 verification of S36 caches, S40 fit/artifacts, S36/S36r2 ckpts, DanceTrack train40 GT",
+      "evidence": [
+        "evidence/stage_a_summary.json"
+      ],
+      "scope": "train40"
+    },
+    {
+      "name": "stage_a_5_anchors_parity",
+      "status": "PASS",
+      "command": "M3, MIX, K3, K4, K5 official TrackEval parity max_abs_diff=0.000e+00 <= 1e-5, MIX 78549 rows exact",
+      "evidence": [
+        "evidence/stage_a_summary.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "unit_tests_and_prefix_truncation_parity",
+      "status": "PASS",
+      "command": "Stage A unit tests + dancetrack0012 81-block truncation parity PASS; Stage B trained-weight truncation NOT_RUN",
+      "evidence": [
+        "evidence/stage_a_summary.json"
+      ],
+      "scope": "synthetic+dancetrack0012"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "NOT_RUN",
+      "command": "NOT_RUN: Stage B stopped at s42_run.py:402 before prediction lock or dev8 TrackEval scoring",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "frozen_8_part_gate",
+      "status": "NOT_RUN",
+      "command": "NOT_RUN: Stage B stopped at s42_run.py:402 before prediction lock or dev8 TrackEval scoring",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "stage_b_row_box_invariant",
+      "status": "FAIL",
+      "command": "AssertionError at s42_run.py:402 on NEW/dancetrack0012 frame 855: float32(bx[3]-bx[1]) vs float64(bx[3])-float64(bx[1]) diff=3.05e-5 > 1e-6",
+      "evidence": [
+        "evidence/attempts.json"
+      ],
+      "scope": "motion_dev8_row_check"
+    }
+  ]
+}

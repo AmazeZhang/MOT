@@ -1,14 +1,21 @@
 # Latest Experiment Handoff
 
-<!-- S42_DESIGN_READY -->
-## 2026-12-15 · 当前任务：S42 Round 1（纯 CPU `0 GPUh` · 24 维含全历史纯净度特征 · `DESIGN_READY_NOT_RUN` 已获批下发）
+<!-- S42_RUNTIME_HANDOFF -->
+## 2026-12-15 · 当前任务与最新回传：S42 Round 1（`STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED` · Stage A `PASS` · Stage B 于计分前安全停机 · 纯 CPU `0.000 GPUh`）
 
-- **状态声明**：研究端在执行前将 S42 输入特征由 20 维局部端点扩展为 **24 维**（补入 4 维严格因果全历史纯净度/漂移特征：`hist_low_nu_frac`、`hist_ptr_early_late_cos`、`hist_ptr_dispersion`、`hist_gap_ratio`；`E / S / V` 等容量保持 `3,713` 参数、`Linear(24,64)->ReLU->Linear(64,32)->ReLU->Linear(32,1)`），经用户于 2026-12-15 正式批准下发 **S42 Round 1（Stage A 全通过后自动进入 Stage B，完成后强制停机）**。**尚未在服务器运行、未产生新成绩、未自动 `commit/push`。**
-- **核心约束**：纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, 严禁枚举/探测/触碰任何 GPU，物理 GPU `0/5` 零触碰）；严格复用 S36/S40 既有缓存与权重（严禁触碰 `val25` / `test35` / `SportsMOT` / `MOT17`）；硬顶 `<= 6h` 墙钟 / `<= 16 GiB` RAM / `<= 5 GiB` 新盘；完成后仅回传小型报告至 `reports/feasibility/s42_association_value_v1_20261215/` 并更新交接，**禁止自动扩至 Round 2、3 种子、`val25/test35` 或自动 `commit/push`**。
-- **可直接转发给服务器的指令**：
-  > 请先拉取 `origin/main`，核对 `docs/a2a/S42_ASSOCIATION_VALUE_TASK.md` 与 `manifests/protocols/s42_association_value_v1_20261215.yaml`（v1，已升级为 **24 维特征**、`3,713` 参数，已获批执行 Round 1）。严格在纯 CPU 模式（导入前 `CUDA_VISIBLE_DEVICES=""`，禁探测或使用任何 GPU，零触碰 `val25/test35/SportsMOT/MOT17`，保护历史产物不可变）下执行 **Stage A（5 项旧锚点复核 + 全量公式/前缀截断/24 维纯净度特征单测）**；仅当 Stage A 全项 `PASS` 后自动进入 **Stage B（`DET` 与 `MK3/4/5` 系统对照 + 7 臂同结构闭环 `NEW/CONST/KEEP/EDGE/LENGTH/SIGN/VALUE` + 离线 `ORACLE` 诊断）**，按冻结 8 项联合门控如实判门，交付完整报告包至 `reports/feasibility/s42_association_value_v1_20261215/`（含双独立只读审阅）并更新 `LATEST.md` / `reports/README.md` / `progress_log.md` 后强制停机。严禁自动扩训、多种子、上传或 `commit/push`。
+- **状态声明**：服务器端按 `S42_ASSOCIATION_VALUE_TASK.md` 与 `s42_association_value_v1_20261215.yaml`（v1，24 维特征，纯 CPU `CUDA_VISIBLE_DEVICES=""`）执行 Round 1：**Stage A 全部门控通过（`PASS`）**，Stage B 于生成 `DET/MK3/MK4/MK5` 及完成 `train32` `E/S/V` 训练后、**在 `dev8` 预测锁与官方 TrackEval 计分前**因 `scripts/s42_run.py:402` 行检验断言精确度写法差异触发停机；因协议 `compatibility_retry_total=1` 已在 Stage A 耗尽，严守不擅自二次修复纪律并保留失败尝试、导出 `STOPPED` 报告包及完成双独立只读审阅后停机等待指示（`0.0 GPUh`, `0.0352 GiB` 运行磁盘, `1.071 GiB` 峰值 RAM, 零触碰 GPU / `val25` / `test35` / `SportsMOT` / `MOT17`, 未自动 `commit/push`）。
+- **Stage A 已验证通过项目（`PASS`, `383.265s`）**：
+  - 锁定全部 `40` S36 缓存与 DanceTrack `train` GT、`seqinfo.ini`、S40（`clamped_alpha = 0.9076528040395438`）及 S36/S36-rev2 权重 SHA-256；
+  - `S40 MIX` `motion_dev8` 全量 `78,549` 行键/框/分对齐；`M3 / MIX / K3 / K4 / K5` 五锚点 TrackEval 复现 **`max_abs_diff = 0.0`**（整数计数 `0` 差）；
+  - 消耗 1/1 允许修复（`attempt_001_failed_stage_a` 合成零指针单测行数构造错误 -> `attempt_002_stage_a_repair` `PASS`）后，纯同/异人 $U=\pm h$（`8.88e-16`）、穷举 $\sum U=\Delta\Phi$（`6.66e-16`）、24 维纯净度特征边界及 `dancetrack0012` 81 块 × 7 解码器前缀截断一致性全部通过。
+- **Stage B 停前产出、精确停因与零泄露核验**：
+  - 停前已完成 `DET / MK3 / MK4 / MK5` 发射及 `train32`（`197,375` 候选边）`E / S / V`（各 `3,713` 参数，`12` 轮 / `4,632` 步）拟合（`E MSE 0.1273 -> 0.0503`, `S: 0.1345 -> 0.0573`, `V: 0.0414 -> 0.0245`）；
+  - 于 `NEW` 解码器首段逐行检查 `scripts/s42_run.py:402` 因 `_rows_from_arrays` 计算 `float(y2)-float(y1)`（float64）而断言检查 `float(bx[3]-bx[1])`（float32）产生最大 `3.051758e-5 > 1e-6` 精度差触发 `AssertionError`；`dev8` 预测锁、TrackEval 计分、`dev8` GT 导出、`ORACLE` 与反事实回放均为 `NOT_RUN`（`0` 条新 `dev8` 成绩，无任何门控结论）。
+- **双独立审阅与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s42_association_value_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`13/13` `artifacts.json` SHA-256 精确通过、`independent_reproduction: NOT_RUN`），[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s42_association_value_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确界定仅 Stage A 工程/数学检验与 `train32` 收敛有据可依，任何 `dev8` 闭环性能与 `VALUE vs C/L/R` 结论均未产生；
+  - **精确下一步**：请研究端/用户授权将 `scripts/s42_run.py:401-402` 修复为 `float(bx[2]) - float(bx[0])`、`float(bx[3]) - float(bx[1])` 并批准在保留 `attempt_001`–`attempt_003` 的前提下以新尝试 ID 续跑 Stage B（所有科学参数、分割与训练目标不变）。
 
-[S42 任务书](S42_ASSOCIATION_VALUE_TASK.md) · [S42 冻结协议](../../manifests/protocols/s42_association_value_v1_20261215.yaml) · [ICML 冲榜研究判断](../research/icml_sota_decision_20261215.md)
+[S42 报告](../../reports/feasibility/s42_association_value_v1_20261215/README.md) · [S42 任务书](S42_ASSOCIATION_VALUE_TASK.md) · [S42 冻结协议](../../manifests/protocols/s42_association_value_v1_20261215.yaml)
 
 ---
 
