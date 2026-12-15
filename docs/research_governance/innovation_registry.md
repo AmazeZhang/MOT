@@ -1,6 +1,10 @@
-## 2026-12-15 · S41 待检验假设（A 已验收，B 未执行）
+## 2026-12-15 · S42 边际关联收益候选，未下发
 
-[研究端复核](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review)确认 S41-A 既有材料完整，建议按原协议单独下发 B。A 无 HOTA 干预证据。
+[研究判断与查新](../research/icml_sota_decision_20261215.md) · [任务草案](../a2a/S42_ASSOCIATION_VALUE_TASK.md) · [v1](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。固定逐帧匹配下的合并收益可以从 AssA 计数导出。拟检验在历史不纯净时，学习该收益能否超过同结构多数身份、解析长度加权与收益符号对照。无实测，不声称首创或已达 SOTA。S40、S41 停止决定不变。
+
+## 2026-12-15 · S41-B 已完成，主门 0/3，STOP_PREFIX_CLAIM_NO_RETUNING
+
+[研究端复核](../research/s41_icml_evaluation_novelty_20261215.md#s41b-review)主比较严格换配 0/36,154，0/8 段，前段诊断 AssA −0.004668 点。按以下原方案停止，不进入第二轮。
 
 [查新与推导](../research/s41_icml_evaluation_novelty_20261215.md) · [任务](../a2a/S41_HOTA_PREFIX_AUDIT_TASK.md) · [协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 

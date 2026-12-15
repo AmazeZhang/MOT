@@ -1,0 +1,101 @@
+protocol_id: s42_association_value_v1_20261215
+date: "2026-12-15"
+version: 1
+status: PROPOSED_NOT_DISPATCHED_NOT_RUN
+task: docs/a2a/S42_ASSOCIATION_VALUE_TASK.md
+reference: baf446eb71c71aee1cea61fbacd5721808ae8273
+round: 1
+max_rounds: 2
+authorization: "None. Only an explicit future S42 dispatch enables A through B, then mandatory stop."
+question: "Does learned incremental association value on fixed block observations beat simple systems and equal-capacity identity or length rules?"
+prior: "S35-S41 including dev8, val and reported test inspected. New S42 scores unknown. No external registration."
+data:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  split_sha256: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  fit: {key: motion_train, videos: 32, frames: 34231}
+  evaluation: {key: motion_dev, videos: 8, frames: 7565}
+  frames: "1..seqLength inclusive, including empty frames. Manifest order."
+  history: "Repeated development. YOLOX-X fit train40 including dev8, MOT17/CrowdHuman initialization, SAM2.1 overlap unknown. M3/ST-IDC and MIX fit train32."
+  root: /media/imc/data/mot-data
+  under_root:
+    gt: datasets/dancetrack
+    cache: runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+    m3: runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt
+    st: runs/s36_rev2_st_idc_unlock_and_test35_20261213/models/st_idc/st_idc_train32.pt
+    s40: runs/s40_m3_output_controls_v1_20261215
+  s40_artifacts_sha256: 25a800871aabd986ea256005d4ccf11c2c85924bc9b301f93fb6cdf9e848ac89
+  s40_fit_sha256: 71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a
+  gt: "Train labels only. Dev GT restricted to isolated stage A historical parity, then evaluation and diagnostic replay after all B predictions and policies are locked. Never a model input."
+  prohibited: [val25, test35, SportsMOT, MOT17, train40_heads, upstream_inference, upload, GPU_probe, GPU_job]
+engineering:
+  inputs: "Use historical hashes and S41-A evidence. Resolve immutable artifacts, record all 40 cache hashes, versions, dirty diff, dependencies, GT hashes, commands, thread limits and timestamped design snapshot before work. Missing provenance -> BLOCKED, request existing evidence."
+  anchors: [M3, MIX, K3, K4, K5]
+  parity: "S40 M3/MIX aggregate and per-video, historical S36r2 dev8_internal_metrics.csv A3_kin_035 A4_link_040 A5_split_045 aggregate. All common metrics abs <=1e-5, integer counts exact. Also verify S40 MIX original keys and coordinates, 78549 rows."
+  checks: "Unit tests for pure same/different, mixed, unmatched, empty blocks, ties, delayed returns, UID uniqueness, payoff sum vs direct Phi under all small assignments, zero and harmonic controls. Require exact parity of decisions under prefix truncation at each completed block on first dev video for each block decoder."
+  success: "Automatically continue B only on all PASS after explicit dispatch, never after a failure."
+geometry:
+  common: "Apply scripts/s40_controls.py apply_mix_np on S36 S0 cache with exact fit_summary MIX clamped_alpha (never rounded). Float before common S36 write. Preserve frame, source row, score and geometry for all block arms. Source key (video,frame,S0_tid)."
+  legacy: "Use loaded train32 weights only. Build M3 tracklets as scripts/s36r2_stage_b.py, CPU inference. K3 kinematic 0.35, K4 st_idc 0.40, K5 default severe split then st_idc 0.45, W=60. Repeat three linkers replacing pre-link tracklet boxes with MIX, all else identical. Log dropped overlaps, counts and observed latency separately."
+systems:
+  M3: S40_M3
+  MIX: S40_MIX
+  DET: "Same MIX code with alpha 1, fallback modal when has_det is false."
+  K3: A3_M3
+  K4: A4_M3
+  K5: A5_M3
+  MK3: A3_MIX
+  MK4: A4_MIX
+  MK5: A5_MIX
+decoder:
+  blocks: "Contiguous [1,15],[16,30],... clipped at T. Group observed rows by original S0 tid within block, one node per nonempty group, tolerate gaps. Delay <=14 frames. Never revise emitted blocks."
+  state: "Use entire past output histories p with block start minus last frame in [1,60]. All p x current nodes b allowed. Retain unmatched histories until expiry. No GT or future reads."
+  assignment: "Rows b sorted by S0 tid, columns p by creation index then one private new-ID dummy per b at 0. scipy linear_sum_assignment on negative score float64, forbid nonpositive real edges and foreign dummies at cost 1e12. Pin version and input order for ties. Assign once, append or create in b order. Empty blocks advance time."
+  training_states: "Teacher prefix uses unedited S0 tid grouping up to previous block, same age filter. Use every candidate once per epoch. Never update teacher from model choices. Each deployable decoder rolls out independently at evaluation."
+  features: "20 scalars, definitions fixed by task section '20 维特征'. Standardize by training edge mean and population std floored at 1e-6. No raw identity indices, absolute frame, video names or GT."
+targets:
+  matches: "Per frame on MIX boxes before text rounding. Sort source tid and GT ID. Hungarian minimize 1-IoU, then retain >=0.50 on pedestrian GT from official preprocessing. No ID affinity. Fixed for all labels."
+  counts: "At current block end G_g is full GT prefix count, n_pg accepted overlaps, a,b are total observed sizes including unmatched. phi(p)=sum_g n_pg^2/(a+G_g-n_pg) over positive n. U=phi(p union b)-phi(p)-phi(b). h=2ab/(a+b)."
+  identity: "Each node's plurality matched GT by count with smallest GT ID breaking ties. y=1 for same nonempty plurality, -1 otherwise."
+  controls: "No-link, constant and retained S0 plus learned EDGE, LENGTH, SIGN, VALUE. U/h has no clipping. No threshold calibration."
+block_arms:
+  NEW: "all scores 0"
+  CONST: "all scores 1"
+  KEEP: "1 iff last source tid on p equals source tid on b, else 0"
+  EDGE: "model E fitted to y, direct score E"
+  LENGTH: "reuse E, score h*E"
+  SIGN: "model S fitted to sign(U) in {-1,0,1}, score h*S"
+  VALUE: "primary model V fitted to U/h, score h*V"
+  ORACLE: "offline diagnostic after B lock, true U recomputed on own histories, score U. GT-only greedy reference, neither upper bound nor deployment arm. Never used for selection."
+training:
+  seed: 73
+  fits: [E, S, V]
+  network: "float32 Linear(20,64), ReLU, Linear(64,32), ReLU, Linear(32,1), linear output. PyTorch CPU defaults, identical saved initialization. 3457 trainable parameters per fit."
+  optimizer: "Mean squared error, AdamW lr=0.001 betas=(0.9,0.999) eps=1e-8 weight_decay=0.01, no scheduler, no clipping. 12 epochs with a shared torch Generator seed 73 randperm per epoch, batch 512 incl final short batch. Last checkpoint only. Record 12*N edge exposures, 12*ceil(N/512) updates, curves, gradients and effective capacity."
+  scoring: "One dev scoring per condition after locks, reuse A scores. No selection by dev. Log score scales, positive fractions, ties, missing features and action rates."
+assessment:
+  official: "Same pinned TrackEval and preprocessing as S40, 19 thresholds. COMBINED_SEQ HOTA points primary. Export DetA AssA IDF1 MOTA IDSW FP FN Frag, per sequence too. Use paired sequences, descriptive only."
+  baseline_pool: [M3, MIX, DET, K3, K4, K5, MK3, MK4, MK5]
+  control_pool: [NEW, CONST, KEEP, EDGE, LENGTH, SIGN]
+  reference: "C highest official aggregate HOTA in baseline_pool. L highest in control_pool. Break exact ties by listed order. R better HOTA of C,L, C first in tie."
+  all_required:
+    VALUE_minus_C: {HOTA_min: 1.50, AssA_min: 2.50, IDF1_min: 1.00}
+    VALUE_minus_L: {HOTA_min: 0.50, AssA_min: 0.50}
+    VALUE_minus_R: {HOTA_video_strict_wins_min: 5, DetA_min: -0.30, IDSW_max_increase: 0}
+  coverage: "16 deployable conditions x 8 sequences plus 16 aggregates. ORACLE 8+1 separate. Five parity anchors reused. All success required. No seed replication of fixed conditions."
+  decision: "PASS -> stop and review for a separately authorized three-seed confirmation. FAIL -> close S42 without retuning. Missing or invalid -> inconclusive stop. No automatic escalation."
+limits:
+  CPU_only: true
+  CUDA_VISIBLE_DEVICES: ""
+  gpu_hours: 0
+  total_wall_hours: 6
+  total_engineering_hours_included: 3
+  stage_A_max_hours: 3
+  stage_B_max_hours: 3
+  cpu_threads_max: 8
+  scratch_GiB_total: 5
+  scratch_GiB_A: 1
+  scratch_GiB_B: 4
+  RAM_GiB: 16
+  compatibility_retry_total: 1
+  stop: "Preserve every attempt. One paths/format/API repair within total budget. OOM, interrupted run, nonfinite, provenance, scientific or parity failure stops. No silent substitution."
+report: reports/feasibility/s42_association_value_v1_20261215

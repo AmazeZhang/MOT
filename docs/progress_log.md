@@ -2420,3 +2420,17 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - `certificates.csv` 第 2–9、11–18 行与 `cases.jsonl` 的 `"sequence"` 字段因 `stage_b3` 传参写入 `pair_id`（不影响数值、`case_id`、`source_locators` 或 `SEQS` 顺序映射）；`dev8` 与 `train40` 重叠且共享上游 SAM 2.1 ID。
 - **精确下一步**：审阅工作树与 S41-B 结论后决定是否提交推送；严格执行 `STOP_PREFIX_CLAIM_NO_RETUNING`，停止 S41-B 实证扩跑，按 `06_thesis_and_icml_review_20261215.md` 继续完成硕士毕业论文写作。
+
+## 2026-12-15 · S41-B 回传研究端复核（STOP_PREFIX_CLAIM_NO_RETUNING）
+
+- 快进至 `baf446e`。对[完整 B 包](../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md)复核 16 项 Git 文件、6 项源文件与锁、4+32 行指标、18 行 S40 锚点、684 个阈值对齐单元、342 行前段统计、16 行留一、18 行证书、6 条案例定位和对照状态。本地未读取服务器预测与阶段 JSON，未重跑训练或评测。
+- 主阈值 0.50，R0/X0 严格换配 0/36,154，0/8 段，前段诊断 AssA −0.004668 点。次比较 0012 第 338 帧，同一预测 ID 11 在两组分别配给 GT 9 和 GT 6，按 GT 分区计一退一进，不能替换预定主判据。
+- [研究报告](research/s41_icml_evaluation_novelty_20261215.md#s41b-review)披露 0.65 下 0020 与汇总的分区、TP 差 1，证书与案例序列名错标，B2 重评及运行库版本差异。0.50 的分区全部自洽。保留原始包，更新交接、台账和论文索引。
+- 决定停止，不调切点或阈值，不扩至完整验证或测试。下一步将有限负结果和案例放入学位论文第 4 章。无新执行指令，未提交推送。
+
+## 2026-12-15 · ICML 冲榜方向评估与 S42 草案（未下发）
+
+- 以 `baf446e` 为本地依据，保存[查新与研究判断](research/icml_sota_decision_20261215.md)、[任务草案](a2a/S42_ASSOCIATION_VALUE_TASK.md)、[版本化协议](../manifests/protocols/s42_association_value_v1_20261215.yaml)和[复算脚本](../scripts/audit_icml_sota_decision.py)。更新 LATEST、报告索引和创新台账。维持 S41-B 停止。
+- 执行 `python3 scripts/audit_icml_sota_decision.py`，S37 六份 CSV 在内存恢复 CRLF 后符合清单。核对 312+552 行 A2–A5 三种子覆盖、帧数、计数和种子均值。已知结果下按视频理想选择 A3/A4/A5 相对固定强臂的宏平均收益为 Dance +0.305042、Sports +0.219103，仅作事后描述。没有重跑 TrackEval、独立复现跟踪器或读取服务器原件。动态总榜与 SAMTrack 自报结果未独立核实。
+- Ruby 解析 YAML，确认切分及 S40 清单 SHA-256、32/8 序列互斥及帧数、9 个系统与 7 个分块条件和 1 个独立 GT 诊断。Python 有理数核对 3,000 种纯净同人/异人长度特例，检查两份新文档的本地链接，git diff --check 通过。尚无执行实现、运行锁、训练或实验指标。未探测 GPU、提交盲测、commit 或 push。
+- 下一步仅审议是否下发 S42 一轮 CPU 筛选。明确下发并更新入口前无待执行任务。通过后仍需研究端另行决定第二轮，失败不调参。

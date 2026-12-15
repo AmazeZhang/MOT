@@ -1,5 +1,13 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · 当前无执行任务，S42 仅供讨论
+
+[ICML 冲榜研究判断](../research/icml_sota_decision_20261215.md) · [S42 任务草案](S42_ASSOCIATION_VALUE_TASK.md) · [v1 协议](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。S41-B 仍停止。S42 未授权、未实现、未运行。下一步仅审议是否下发一轮 CPU 开发筛选。未经明确下发及本入口更新，禁止据草案开跑。
+
+## 2026-12-15 · S41-B 研究端复核完成，停止，无待执行任务
+
+[研究端核验与更正](../research/s41_icml_evaluation_novelty_20261215.md#s41b-review) · [回传报告](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md)。主比较 0/36,154，0/8 段，前段诊断 AssA −0.004668 点。三项均未通过。仅写入学位论文的边界分析，不重跑、不扩大实验。辅助阈值 0.65 的 0020 及汇总有 1 TP 不一致，逐段证书和案例序列名需按复核说明读取。
+
 <!-- S41B_RUNTIME_HANDOFF -->
 ## 2026-12-15 · 当前主决策与最新完成任务：S41-B（`COMPLETED` · 门控 `STOP_PREFIX_CLAIM_NO_RETUNING` · 纯 CPU `0.000 GPUh`）
 
@@ -16,7 +24,7 @@
 - **冻结 3 项联立门控判定（`0 / 3` 通过 → `STOP_PREFIX_CLAIM_NO_RETUNING`）**，全 `8` 轮留一序列复核均为 `0 / 3`。
 - **双独立审阅与精确下一步**：
   - [`EXPERIMENT_AUDIT.md`](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`20/20` `artifacts.json` SHA-256 零误差、`0.000e+00` 偏差、`independent_reproduction: NOT_RUN`；披露 `certificates.csv` 逐段行与 `cases.jsonl` 的 `sequence` 字符串列因传参写为 `pair_id`，不影响数值或定位，并与 `motion_dev8` 复用/同轨迹 ID 边界一并公开）；[`CLAIMS_FROM_RESULTS.md`](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确终止固定 `S0` 下前段换配实证路线，同时保留 2 帧数学见证存在性与不外推至独立多跟踪器的边界；
-  - **精确下一步**：呈报研究端与用户审阅后决定是否 `git commit/push`；依 `STOP_PREFIX_CLAIM_NO_RETUNING` 停止 S41-B（不扩跑 Round 2、调阈值/切点、`val25`、`test35` 或 GPU），继续按 [研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md) 推进硕士论文写作。
+  - **精确下一步**　回传已同步到 `baf446e`，保持停止。按[审查报告](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md)完成学位论文第 4 章边界分析。
 
 [S41-B 权威诊断报告](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md) · [实验审计](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/CLAIMS_FROM_RESULTS.md) · [S41 任务书](S41_HOTA_PREFIX_AUDIT_TASK.md) · [S41 冻结协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 

@@ -15,4 +15,4 @@
 
 ## 不阻塞毕业论文的工作
 
-[S41-A](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review) 已补齐 CLEAR 的分组统计。逐事件交叉表不可用。B 属独立评测研究，不阻塞毕业论文。S40 的 M3 机制与 S39 开放词分支保持停止。
+[S41-A](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review) 已补齐 CLEAR 的分组统计。逐事件交叉表不可用。[S41-B](../research/s41_icml_evaluation_novelty_20261215.md#s41b-review) 已停止，无待补跑项目。S40 的 M3 机制与 S39 开放词分支保持停止。
