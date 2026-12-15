@@ -1,0 +1,54 @@
+protocol_id: s42_stage_b_resume_004_v1_1_20261215
+version: "1.1"
+date: "2026-12-15"
+task: docs/a2a/S42_STAGE_B_RESUME_004_TASK.md
+status: AUTHORIZED_HANDOFF_NOT_RUN
+round: 1
+attempt_id: attempt_004_stage_b_resume
+parent_attempt: attempt_003_stage_b_initial
+prior_commit: bcf2e07483674698fc09bac1774b4ed38978cdfe
+authorization: "User approved one additional B compatibility fix and handoff on 2026-12-15. No scientific or other resource change. Never re-enter A, refit, retune or escalate."
+prior_access: "A results, 36 training rows, B stoppage and artifact inventory seen. No new B dev scores available. This addendum follows a failed attempt."
+inherits:
+  protocol: manifests/protocols/s42_association_value_v1_20261215.yaml
+  sha256: 627e2ef65053a392ae4bbcb6cb41e935c750a604c27d46bfebcf9a70b9fd5d2b
+  task: docs/a2a/S42_ASSOCIATION_VALUE_TASK.md
+  task_sha256: 0dd087009704ad6a884c743695360b21a5e9b0223f9dcd1b6ca6c4697a203efa
+  scope: "All scientific choices, data, 24 inputs, score scales, decoder, evaluation, controls, tie rules, eight gates, safety and original cumulative limits. This file supersedes only attempt authorization, restart point, check arithmetic, and paths for new artifacts."
+  stopped_report: reports/feasibility/s42_association_value_v1_20261215
+  artifacts_sha256: ccac232662c007dad7d117139906402d834ac90997769485d9f63483a9fabab5
+repair:
+  budget_consumed_A: 1
+  authorized_extra_B: 1
+  further_retries: 0
+  path: scripts/s42_run.py
+  before_sha256: 71e76d9ea9df1027b0d33e7402555aaf5a3e1707218e8565c6e6c907d9da518e
+  after_sha256: edd65545c284d15b73902c74f10946bc7b2513b7bc46044782e176b67444a555
+  change: "Lines 401-402 only. Cast each endpoint to Python float before subtracting. Preserve max(1.0, dimension), tolerance 1e-6 and all row generation."
+  isolation: "Server implements and locks one separate resume adapter for immutable input reuse, attempt-local outputs and reporting before execution. No scientific code changes. No --stage b/all."
+paths:
+  old_read_only: /media/imc/data/mot-data/runs/s42_association_value_v1_20261215
+  new_exclusive: /media/imc/data/mot-data/runs/s42_stage_b_resume_004_v1_1_20261215
+  report_exclusive: reports/feasibility/s42_stage_b_resume_004_v1_1_20261215
+require:
+  stage_a_summary_sha256: 12efa624c020e45860d878d1b2ffa5e0262a6c1f52039842e96afa3d1571db43
+  original_training_csv_sha256: c60c1ae516cc0936dc08df6dab3435ff2864a6b0f113541f889aca54c87117fd
+  anchor_files: 40
+  baseline_rows: {DET: 78549, MK3: 78531, MK4: 78523, MK5: 78520}
+  model_targets: {E: y, S: sign_U, V: U_over_h}
+  per_model: {seed: 73, epochs: 12, trainable_params: 3713, updates: 4632, samples_exposed: 2368500}
+  new_optimizer_steps: 0
+  new_training_exposures: 0
+  scaler: "stage_b/models/scaler_stats.npz mean/std shape (24,), finite and positive std, reuse exact values."
+  preflight: "Validate original provenance, no previous scoring of new conditions, source and input hashes, remaining cumulative budgets and isolated output paths. Missing, changed or previously scored -> BLOCKED."
+  regression: "Use real NumPy float32 for x and y, 256+2^-15 to 800. Require old error 2^-15, new zero, deliberate dimension perturbation 1e-4 rejected. Also verify archived 0012 frame 855 and all 78549 MIX rows."
+execution_order:
+  - "Lock adapter, dependency versions, inputs, hashes, commands, timestamps, original attempt lineage and remaining budgets. Use no GPU APIs."
+  - "Resume at v1 B step 3 only. Roll out NEW CONST KEEP EDGE LENGTH SIGN VALUE independently. Row invariants and trained 0012 prefix parity must pass."
+  - "Lock 128 predictions (40+32+56) before new scoring. Score 11 new conditions once, merge with five reused anchors. Only then export dev GT for ORACLE and same-state diagnostics."
+  - "Apply unchanged eight gates. Report full precision 16+128 and separate 1+8, audit, stop on every outcome."
+limits:
+  budget_basis: "Cumulative active time for A/B including failed work and engineering, original limits minus verified use. Exclude documented idle approval wait only. Do not reset budgets."
+  CUDA_VISIBLE_DEVICES: ""
+  gpu_hours: 0
+  stop: "Any failed preflight, exception, mismatch, missing evidence, budget exhaustion, nonfinite state or interruption: preserve, report and stop. No other repair. No validation, test, submission, commit or push."

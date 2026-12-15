@@ -1,6 +1,6 @@
-## 2026-12-15 · S42 边际关联收益候选，未下发
+## 2026-12-15 · S42 边际关联收益候选，A 通过、B 计分前停机
 
-[研究判断与查新](../research/icml_sota_decision_20261215.md) · [任务草案](../a2a/S42_ASSOCIATION_VALUE_TASK.md) · [v1](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。固定逐帧匹配下的合并收益可以从 AssA 计数导出。拟检验在历史不纯净时，学习该收益能否超过同结构多数身份、解析长度加权与收益符号对照。无实测，不声称首创或已达 SOTA。S40、S41 停止决定不变。
+[研究判断与查新](../research/icml_sota_decision_20261215.md) · [原任务](../a2a/S42_ASSOCIATION_VALUE_TASK.md) · [v1](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。固定逐帧匹配下的合并收益可以从 AssA 计数导出。拟检验在历史不纯净时，学习该收益能否超过同结构多数身份、解析长度加权与收益符号对照。[回传复核](../research/s42_round1_return_review_20261215.md)确认 24 维三头已拟合，尚无闭环比较。[续跑 004](../a2a/S42_STAGE_B_RESUME_004_TASK.md)已获批，未运行。不声称首创或已达 SOTA。S40、S41 停止决定不变。
 
 ## 2026-12-15 · S41-B 已完成，主门 0/3，STOP_PREFIX_CLAIM_NO_RETUNING
 

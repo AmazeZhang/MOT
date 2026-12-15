@@ -2465,3 +2465,9 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **报告包与审计**：[S42 报告](../reports/feasibility/s42_association_value_v1_20261215/README.md) · [实验审计 (`PASS_WITH_CAVEATS`)](../reports/feasibility/s42_association_value_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../reports/feasibility/s42_association_value_v1_20261215/CLAIMS_FROM_RESULTS.md)（`13/13` `artifacts.json` SHA-256 校验通过；`independent_reproduction: NOT_RUN`）。
 - **局限**：`0/16` 可部署条件与 `0/8` `ORACLE` 序列尚无 `dev8` TrackEval 评分及反事实 $\Delta U$ 结论；未自动 `commit/push`。
 - **精确下一步**：请用户审批修复 `scripts/s42_run.py:401-402` 的 `float64` 减法断言并批准新尝试额度以续跑 Stage B（全部科学输入与训练配置保持不变）。
+
+## 2026-12-15 · S42 停机回传复核与 004 恢复交接
+
+- 只快进 bb3c48e → bcf2e07。核对[原包](../reports/feasibility/s42_association_value_v1_20261215/README.md) 13 项哈希（10 直接，3 恢复 CRLF），5 个原始脚本、5 个锚点差异记录、7×81 块检查记录及 36 行训练曲线。汇总和逐段均空，尚无 VALUE 成绩或判门。实际耗时字段不自洽，须补核累计消耗。详见[复核报告](research/s42_round1_return_review_20261215.md)。
+- 用户批准一次额外兼容修复，保留旧尝试、权重、资源上限和全部科学条件。仅修改 s42_run.py 第 401–402 行，五个脚本语法编译通过。用标准库模拟 float32 并调用实际行生成函数和新旧断言，双轴均复现 2⁻¹⁵ 误差，修复后通过，下限通过，故意扰动 1e−4 被拒。未在本机读取服务器原件或复跑 TrackEval。
+- [增补任务](a2a/S42_STAGE_B_RESUME_004_TASK.md)与[v1.1 协议](../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml)已核验继承关系、SHA-256 和文档路径。交接包 local/S42_stage_B_resume_004.zip 保持在 Git 外。下一步服务器接收后实现隔离恢复入口并完成 R0/R1 核验，复用 4 组已有结果、3 份权重和标准化参数，仅续 B 第 3 步起剩余工作。未启动 004，未用 GPU，未提交或推送。

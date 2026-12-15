@@ -1,7 +1,16 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · 当前唯一交接 S42 Round 1 B 续跑 004（已授权，未运行）
+
+用户已批准一次额外兼容修复和续跑交接。[增补任务书](S42_STAGE_B_RESUME_004_TASK.md) · [v1.1 协议](../../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml) · [研究端复核](../research/s42_round1_return_review_20261215.md) · [原停机包](../../reports/feasibility/s42_association_value_v1_20261215/README.md)。A 已通过，原 B 计分前停机。仅宽高检查两行已修正，尚无新成绩。下方原回传中的待批复状态已由此条取代。
+
+> 服务器请确认已收到本次增补和修复，按 S42_STAGE_B_RESUME_004_TASK.md 与 v1.1 仅执行 attempt_004_stage_b_resume。先实现并锁定隔离恢复入口，核对原件、累计预算和精度回归。只读复用 A、4 组已有轨迹、3 个末轮权重与标准化参数，从 B 第 3 步 NEW 开始。禁止直接运行旧 --stage b/all、重训、覆盖原件或触碰 GPU。封存后一次计分，按原八门回传独立报告并停。异常保留，不再修复，不自动扩大范围。
+
+### 以下为 004 前的历史回传
+
+
 <!-- S42_RUNTIME_HANDOFF -->
-## 2026-12-15 · 当前任务与最新回传：S42 Round 1（`STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED` · Stage A `PASS` · Stage B 于计分前安全停机 · 纯 CPU `0.000 GPUh`）
+## 2026-12-15 · S42 Round 1 原回传（`STOPPED_STAGE_B_REPAIR_BUDGET_EXHAUSTED` · Stage A `PASS` · Stage B 于计分前安全停机 · 纯 CPU `0.000 GPUh`）
 
 - **状态声明**：服务器端按 `S42_ASSOCIATION_VALUE_TASK.md` 与 `s42_association_value_v1_20261215.yaml`（v1，24 维特征，纯 CPU `CUDA_VISIBLE_DEVICES=""`）执行 Round 1：**Stage A 全部门控通过（`PASS`）**，Stage B 于生成 `DET/MK3/MK4/MK5` 及完成 `train32` `E/S/V` 训练后、**在 `dev8` 预测锁与官方 TrackEval 计分前**因 `scripts/s42_run.py:402` 行检验断言精确度写法差异触发停机；因协议 `compatibility_retry_total=1` 已在 Stage A 耗尽，严守不擅自二次修复纪律并保留失败尝试、导出 `STOPPED` 报告包及完成双独立只读审阅后停机等待指示（`0.0 GPUh`, `0.0352 GiB` 运行磁盘, `1.071 GiB` 峰值 RAM, 零触碰 GPU / `val25` / `test35` / `SportsMOT` / `MOT17`, 未自动 `commit/push`）。
 - **Stage A 已验证通过项目（`PASS`, `383.265s`）**：

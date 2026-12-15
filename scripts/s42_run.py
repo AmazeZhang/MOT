@@ -398,8 +398,8 @@ def run_stage_b(attempts: list[dict], stage_a_summary: dict) -> dict:
                 assert abs(r[6] - float(sd["scores"][idx_r])) <= 1e-6
                 bx = sd["mix_boxes"][idx_r]
                 assert abs(r[2] - float(bx[0])) <= 1e-6 and abs(r[3] - float(bx[1])) <= 1e-6
-                assert abs(r[4] - max(1.0, float(bx[2] - bx[0]))) <= 1e-6
-                assert abs(r[5] - max(1.0, float(bx[3] - bx[1]))) <= 1e-6
+                assert abs(r[4] - max(1.0, float(bx[2]) - float(bx[0]))) <= 1e-6
+                assert abs(r[5] - max(1.0, float(bx[3]) - float(bx[1]))) <= 1e-6
 
             write_mot_txt(rows, arm_dir / f"{seq}.txt")
             tot_rows += len(rows)
