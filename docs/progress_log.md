@@ -2351,3 +2351,17 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - `motion_dev8` 与 `YOLOX-X` `train40` 微调重叠且在 `S35–S39` 多次审视；单种子 `73`；`NO_CONTEXT` 联合消融 `roll_wh` 与 `nbr_box`；`--export-only` 进程仅记录子进程 `ru_maxrss = 0.021 GiB`。
 - **精确下一步**：审阅工作树与 S40 诊断结论后决定是否提交推送；严格执行 `STOP_MECHANISM_ROUTE_NO_RETUNING`，不自动扩跑 Round 2、3 种子、`val25`、`test35` 或 GPU 任务。
+
+## 2026-12-15 · S40 研究端回传复核
+
+- 本地快进至 `a5f44bc`，对照原协议和源代码复核 [S40](../reports/diagnostics/s40_m3_output_controls_v1_20261215/README.md)。7/7 组、56/56 段记录齐全，9 项 M3 指标与 S36-rev2 一致，A0、M3 各 9 项与 S38 参照一致。逐段复算两组比较的 144 个指标差值，核对 CLEAR 分母、匹配、切换计数、训练步数和暴露。五项门槛均未过，M3 − MIX 为 −1.196003 HOTA，0/8 胜。维持停止。
+- 清单 12 个 Git 文件中 9 个直接匹配，3 个按 CRLF 还原后匹配。4 个脚本、协议与切分哈希一致。服务器 5 项原件未访问，未重跑训练、TrackEval 或逐帧匹配。首次导出失败并重试，累计阶段 319.402 秒，首尾 399.281 秒，内存峰值仅记录导出子进程。
+- 更新[审查报告](thesis_paper_pack/06_thesis_and_icml_review_20261215.md#review-s40)、[表 13](thesis_paper_pack/02_master_metrics_and_tables.md#s40)、写作清单与交接索引。修正上文及服务器主张文件关于 IDSW 的过强归因。两方法在 GT 11 上同一换号的计数时点相差一帧，无法由当前案例说明全部 +111 的成因。原始包和协议不改。
+- 下一步只取服务器现有 `score_summary.json#clear_overlap` 字段，缺失则标未知。停止 M3 机制路线，不启动第二轮。
+
+## 2026-12-15 · S41 评测研究查新与服务器任务设计（未执行）
+
+- 对照 HOTA/Online HOTA、TrackEval 12c8791b、Local Metrics、TETA、CAST、TAO-Amodal 和指派灵敏度文献。广义现象已有直接先例。候选问题为只改后段坐标时未改前段的换配与逐边稳定保证。见[查新报告](research/s41_icml_evaluation_novelty_20261215.md)。聚合索引响应异常、等待过久后停止，以论文原文、公开片段和代码定向核读，不能保证首创。分步记录在忽略目录 local/review_s41_20261215/。
+- 写入[创新台账](research_governance/innovation_registry.md)、[任务书](a2a/S41_HOTA_PREFIX_AUDIT_TASK.md)、[协议](../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)及 [LATEST](a2a/LATEST.md)。A 只核对既有文件，B 需独立授权。未发令、未建结果包、未访问服务器原始输入、未运行新的 TrackEval 或 GPU，未提交推送。
+- [提取器](../scripts/s41_extract_s40.py)和[测试](../tests/test_s41_evidence.py)经本地 unittest 四项通过，覆盖模拟源表、预测缺失、计数越界、源哈希异常及两帧有理数构造。核对 YAML、来源与切分哈希、8 段 7,565 帧、56 行历史覆盖、预算、停止条件、文档链接及 git diff --check。数学构造不代表真实换配率，B 实现归服务器。
+- 下一步仅下发 S41-A v1。回传 clear_overlap、逐段键与哈希核验后停止。A 缺证标不确定，B 不自动启动，S40 不重开。

@@ -1,3 +1,9 @@
+## 2026-12-15 · S41 待检验假设（DESIGN_ONLY_NOT_RUN）
+
+[查新与推导](../research/s41_icml_evaluation_novelty_20261215.md) · [任务](../a2a/S41_HOTA_PREFIX_AUDIT_TASK.md) · [协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
+
+固定前半段输出和全部预测 ID，后半段改框是否会引起有实质影响的前段 HOTA 换配？已知 HOTA 全局依赖，候选差异是前段匹配审计和后段几何变化下的逐边稳定条件。未验证真实频率和覆盖率，不能声称已改变排名。A 只补交旧材料。另行下发的 B 须同时达到主比较 ≥1‰ 严格换配、≥4 段出现、前段诊断 AssA 绝对差 ≥0.10 点，方可复核是否值得设计第 2 轮。任一未过停止。禁止据此扩展 S40 或认定跟踪方法晋级。
+
 ## 2026-12-12 · S33 执行收口（`COMPLETED_NEGATIVE_PRIMARY_GATES_NOT_MET / CLOSE_S33_POST_HOC_VG_FSCA_ROUTE` · 审计 `WARN` · 主张 `PARTIALLY_SUPPORTED_PRIMARY_GATES_FAILED / NO_PROMOTION`）
 
 - [权威报告](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/README.md) · [实验审计](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/CLAIMS_FROM_RESULTS.md) · [任务书](../a2a/S33_VG_FSCA_FAST_SLOW_AND_FDTA_SOTA_TASK.md) · [协议](../../manifests/protocols/s33_vg_fsca_fast_slow_and_fdta_sota_20261211.yaml)。
