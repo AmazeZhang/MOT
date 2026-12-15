@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-15T11:46:25.834449+08:00",
+  "cuda_visible_devices": "",
+  "cpu_only_enforced": true,
+  "max_cpu_threads_total": 8,
+  "sam2_env": {
+    "python_path": "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "python_version": "Python 3.11.15",
+    "package_count": 38,
+    "key_packages": {
+      "PyYAML": "6.0.4",
+      "scipy": "1.17.1",
+      "torch": "2.5.1+cu121",
+      "numpy": "1.26.4"
+    }
+  },
+  "scorer_env": {
+    "python_path": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "python_version": "Python 3.12.2",
+    "package_count": 67,
+    "key_packages": {
+      "scipy": "1.14.1",
+      "PyYAML": "6.0.1",
+      "numpy": "1.26.4",
+      "torch": "2.2.2"
+    }
+  }
+}

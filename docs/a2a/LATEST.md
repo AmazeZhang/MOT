@@ -1,12 +1,32 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 当前决策与候选任务 S40
+<!-- S40_RUNTIME_HANDOFF -->
+## 2026-12-15 · 当前主决策与最新完成任务：S40（`COMPLETED` · 门控 `STOP_MECHANISM_ROUTE_NO_RETUNING` · 纯 CPU `0.000 GPUh`）
 
-**DESIGN_ONLY_NOT_RUN。** 硕士论文按[研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md)进入写作。主结果以 [S37](../../reports/feasibility/s37_dfine_universal_amodal_sam_and_sportsmot_20261213/README.md) 和[单种子测试回报](../milestones/dancetrack_test35_s36_rev2_codabench_20261213.md)为准。A2 改坐标并保留 ID，A5 使用最多 60 帧前视，A3 无盲测。S39-rev2 已停，不再续跑。
+- **状态声明**：服务器端已拉取 `origin/main`（`HEAD = a905de4`），新建隔离 CPU 入口 `scripts/s40_{common,controls,score,run}.py` 并按冻结协议 [`s40_m3_output_controls_v1_20261215.yaml`](../../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)（`version: 1`, `Round 1`, `LOCK -> FIT -> SCORE -> EXPORT`）完成全部 7 臂 × 8 序列（`7,565` 帧）评测与双独立只读审阅后停机。**纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, `0.0 GPUh`, `0.3549 CPUh`, `319.402s` 累计阶段耗时 / `6.65m` 跨度 `<= 240m`, `0.0262 GiB <= 5.0 GiB` 新增磁盘）**，含 1 次允许的非科学导出重试（`s40_export_r1` 因 `uv` `sam2` 环境无 `pip` 模块报错，原失败记录与已有 `LOCK/FIT/SCORE` 产物均完整保留，由 `s40_export_r2 --export-only` 修复导出）；**`S21–S39`、`s36_amodal.py`、`m3_train32.pt` 100% 不可变**，物理 GPU `0/5` 零触碰，零触碰 `val25` / `test35` / `SportsMOT` / `MOT17`，未自动 `commit/push`，**严守协议不扩展至 Round 2 / 3 种子 / `val25` / `test35` / GPU**。
+- **Stage LOCK & 合成单测（`PASS`）**：锁定 `train32`（32 段 / `34,231` 帧 / `259,811` 对 / `16,385` 非干净代理样本）与 `dev8`（8 段 / `7,565` 帧 / `81,099` GT 框-帧），通过后备解、裁剪上下界、零残差与 `M3` 锚点精确复核（`HOTA = 61.926651`, `IDSW = 814`, 全指标偏差 `0.0`）；7 臂 `dev8` 预测文件（每臂 `78,549` 行）完全锁死相同的 `(frame, tid, score)` 键序。
+- **Stage FIT & SCORE（`motion_dev8`, `COMBINED_SEQ`, `seed=73`）**：
+  - `A0`：`56.827003 HOTA` (`71.098536 DetA / 45.848048 AssA / 59.430748 IDF1 / 78.783955 MOTA / 630 IDSW / 7013 FP / 9563 FN / 2085 Frag`)；
+  - `SCALE`（2 标量：`w=1.027957, h=1.002385`）：`57.234681 HOTA` (`46.067926 AssA / 637 IDSW`)；
+  - `A1`：`57.514518 HOTA` (`46.008769 AssA / 681 IDSW`)；
+  - `LIN22`（`92` 参数，`8,128` 步）：`60.792071 HOTA` (`77.796882 DetA / 47.801259 AssA / 60.893967 IDF1 / 943 IDSW`)；
+  - `M3`（`12,292` 冻结参数）：`61.926651 HOTA` (`79.838884 DetA / 48.253384 AssA / 61.140760 IDF1 / 87.952996 MOTA / 814 IDSW / 3203 FP / 5753 FN / 1538 Frag`)；
+  - `NO_CONTEXT`（置零 `roll_wh=(0,0)` 与 `nbr_box=None`，`11,812` 实际梯度参数）：`61.987484 HOTA` (`79.963434 DetA / 48.264560 AssA / 61.140760 IDF1 / 816 IDSW / 3191 FP / 5741 FN`)；
+  - **最强简单对照 `C = MIX`**（1 标量 `alpha=0.907653`，有检测时 `modal + alpha*(det-modal)`）：**`63.122654 HOTA` (`82.406479 DetA / 48.508042 AssA / 61.422630 IDF1 / 89.705175 MOTA / 925 IDSW / 2437 FP / 4987 FN / 1300 Frag`)**，`8/8` 序列全胜 `M3`。
+- **冻结 5 项联立门控判定（`0/5` 通过 -> `STOP_MECHANISM_ROUTE_NO_RETUNING`）**：
+  - `M3 - MIX`：`HOTA = -1.196003 (< +0.50 FAIL)`、`AssA = -0.254658 (< 0.0 FAIL)`、`IDF1 = -0.281870 (< 0.0 FAIL)`、`strict_seq_wins = 0/8 (< 6/8 FAIL)`；
+  - `M3 - NO_CONTEXT`：`HOTA = -0.060833 (< +0.20 FAIL)`；
+  - **逐 GT 逐帧 CLEAR 对账（`81,099` 帧）**：`M3 vs MIX` 净 `new_idsw - removed_idsw = 120 - 231 = -111` 精确等于官方 `ΔIDSW = -111`（`M3 vs A0` 为 `390 - 206 = +184`），`MIX` 多出 `1,042` 帧仅基线匹配（`M3` 仅 `276` 帧），说明 `MIX` 高原始 `IDSW` 来自匹配更多上游已发生 ID 切换的轨迹而非关联恶化（见 `cases.jsonl` 6 例实证）。
+- **审阅结论与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`17/17` `artifacts.json` SHA-256 零误差、`0.000e+00` CSV 偏差、仅标明 `dev8`/`train40` 重叠、单种子 `73`、`--export-only` 下 `ru_maxrss` 范围限制与 `independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确撤回固定 `S0` 下 `M3` 相对 `MIX` 与显式上下文净增益的必要性主张，同时保留“仅否证固定 `S0` 特定后处理头”的范围边界；
+  - **精确下一步**：由研究端与用户审阅 S40 结论并决定是否 `git commit/push`；依 `STOP_MECHANISM_ROUTE_NO_RETUNING` 终止 ICML 对固定 `S0 M3` 后处理路线的进一步调参或扩训，硕士学位论文按 [研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md) 推进写作。
 
-ICML 支线的唯一候选为 [S40 任务书](S40_M3_OUTPUT_CONTROLS_TASK.md)与 [v1 协议](../../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)。下一步在用户下发后由服务器实现 CPU 入口，先锁定 S36 缓存、train32 权重与切分。未下发、未锁运行环境、无结果。获执行指令后限 LOCK → FIT → SCORE → EXPORT，失败直接导出，最后停止。不得自动扩到三种子、验证集、盲测或 GPU。
+[S40 权威诊断报告](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/README.md) · [实验审计](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/diagnostics/s40_m3_output_controls_v1_20261215/CLAIMS_FROM_RESULTS.md) · [S40 任务书](S40_M3_OUTPUT_CONTROLS_TASK.md) · [S40 冻结协议](../../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)
 
 ## 历史任务归档
+
+<!-- S40_DESIGN_ONLY_ARCHIVE -->
+- **S40 前置立项记录**：[S40 任务书](S40_M3_OUTPUT_CONTROLS_TASK.md) 与 [`s40_m3_output_controls_v1_20261215.yaml`](../../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml) 原于 2026-12-15 立项为 `DESIGN_ONLY_NOT_RUN` 候选任务，现已按 `Round 1` 完整执行并以 `STOP_MECHANISM_ROUTE_NO_RETUNING` 归档。
 
 <!-- S39_REV2_RUNTIME_HANDOFF -->
 ## 已结束 · S39-rev2（`Round 2 / 2`，`STOPPED_AT_STAGE_A1_DIAGNOSTIC`，`dev8` 精度门 `31.993 < 57.827`，`Stage B/C/D SKIPPED`）

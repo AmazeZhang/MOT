@@ -1,0 +1,141 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "artifact_id": "CLAIMS_FROM_RESULTS",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 15721,
+      "sha256": "4e0b88640510561cc9e5e02b1c27df256ebc5e481402d30dde15cd54e006dce9",
+      "role": "independent_audit"
+    },
+    {
+      "artifact_id": "EXPERIMENT_AUDIT",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 13074,
+      "sha256": "e04a83097c90815a59a394c755ddc4d1b911fbc35b31bd0607177f21b8c743d6",
+      "role": "independent_audit"
+    },
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 4868,
+      "sha256": "a08a57ed235eec83a269dd938a3d04f12340a36c5c095e48d50a060ef852b505",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 1819,
+      "sha256": "97953cdb866e54a6eeb8ccd4a92d50443946b9cb7f06c1bfbb8d5b26ee45e330",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 7927,
+      "sha256": "e5bf50f1f342e37ac02eaaa95f05597f91c1b37400cf31905daffb96152ed492",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1476,
+      "sha256": "eafe23b4f99d79f37976debae275181b9c4a392e88f98bb537b2178a60bc822c",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 25842,
+      "sha256": "c255c80adf12d40ec50dfffa608d5073436f845df5fea415c1f98421a29f630c",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "dirty_source_record",
+      "location": "git",
+      "path": "dirty_source_record.json",
+      "bytes": 933,
+      "sha256": "716253ff3dd6c616a7b9eecdba1c0de6b108e120464471f53e401f7da2a1dd11",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "environment_summary",
+      "location": "git",
+      "path": "environment_summary.json",
+      "bytes": 708,
+      "sha256": "c1f110659cefd857c84092ffc8d4e54ae61f437c332e1e51edb7a1f4500750a0",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "learning_curves",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "bytes": 23432,
+      "sha256": "c01a1d2ca9bbe43a75c421f16ad238e86406ec6724cc880f5fde8f34b8c47d15",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 14184,
+      "sha256": "af6009173ce4a2180bab08225970af26df137b3111dffbca5b60a7260f6eb814",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 17996,
+      "sha256": "3dd04f86d1fd35ab6c8b45be809636063c169025a454dfb2bf126156f5f88f18",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "lock_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/lock_summary.json",
+      "bytes": 6615,
+      "sha256": "03c622ef8f0e59810df1bbb03e892d80862a2c1d4ac963229e13eb538a0ede52",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "fit_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/fit_summary.json",
+      "bytes": 10928,
+      "sha256": "71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "score_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/score_summary.json",
+      "bytes": 58747,
+      "sha256": "4a3284a280dfab1064c190e493b5eee8bb323fd8e5cb2454e814a73182432b66",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "reconciliation_id_maps",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/reconciliation_id_maps.json",
+      "bytes": 16441,
+      "sha256": "5f784d711f6d4ca696be21ace37b0f5e406c1d1641afcdad2b10c63ed280ad4a",
+      "role": "id_remapping_table"
+    },
+    {
+      "artifact_id": "m3_train32_ckpt",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt",
+      "bytes": 53538,
+      "sha256": "a6aa813b4b09bae8a928f4af89a12b8576708f07f1afb930e940c92bfa3a0623",
+      "role": "frozen_reference_checkpoint"
+    }
+  ]
+}

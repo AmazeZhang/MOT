@@ -2320,3 +2320,34 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - [S40 任务书](a2a/S40_M3_OUTPUT_CONTROLS_TASK.md)与 [v1 协议](../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)只供后续下发。ICML 第一轮限定复用已存 S0，CPU 七臂、单种子、开发集筛选，末步导出后停止。未实现服务器入口、未下发、无新成绩。
 - 本地核验 YAML 解析、切分 SHA-256、32/8 段互斥及帧数、历史训练样本数与开发锚点、7/56 行计划、预算、论文表格列数和相对链接。复算 S37 整体与分层共 34 行六指标均值和 IDSW 增段数。未重新运行 TrackEval、核查服务器缓存实物或登录盲测平台。历史实验包、模型和原图未改。未提交或推送。
 - 下一步为毕业论文按修订后的表 3、8、9 写第 3、4 章。ICML 如进入执行，先按 S40 LOCK 验收 40 份缓存和 train32 权重，缺失先查既存资产，禁止自动重提特征或扩大计算。
+
+
+<!-- S40_RUNTIME_HANDOFF -->
+## 2026-12-15 · S40 固定 `S0` 轨迹下 `M3` 与简单坐标对照诊断收官（`COMPLETED` · 门控 `STOP_MECHANISM_ROUTE_NO_RETUNING` · 审计 `PASS_WITH_CAVEATS`）
+
+### 已完成
+
+- **隔离 CPU 执行与资源合规**：按冻结协议 [`manifests/protocols/s40_m3_output_controls_v1_20261215.yaml`](../manifests/protocols/s40_m3_output_controls_v1_20261215.yaml)（`HEAD = a905de4`, `version: 1`）新建独立 CPU 脚本 `scripts/s40_{common,controls,score,run}.py` 并顺序完成 `LOCK -> FIT -> SCORE -> EXPORT`（`CUDA_VISIBLE_DEVICES=""`、`0.0 GPUh`、`0.3549 CPUh`、`319.402s` 阶段总耗时 / `6.65m <= 240m`、`0.0262 GiB <= 5.0 GiB` 新增磁盘）。期间仅用尽 1 次非科学工程重试（`s40_export_r1` 因 `uv` 配置的 `sam2` 环境无 `pip` 模块失败，保留失败记录与既有 `LOCK/FIT/SCORE` 产物，由 `s40_export_r2 --export-only` 改用 `importlib.metadata` 成功导出）；物理 GPU `0/5` 零触碰、`S21–S39` 与 `s36_amodal.py` / `m3_train32.pt` 100% 不可变，未触碰 `val25`、`test35`、`SportsMOT` 或 `MOT17`。
+- **LOCK & 合成边界验收（`PASS`）**：只读锁定 `S36` 原生缓存（`motion_train32` 32 段 / `34,231` 帧 / `259,811` 对；`motion_dev8` 8 段 / `7,565` 帧 / `81,099` GT 框-帧），合成单元测试全过；所有 7 臂（`A0, A1, SCALE, MIX, LIN22, NO_CONTEXT, M3`）在 `dev8`（每臂 `78,549` 行）冻结完全一致的 `(frame, original_tid, score)` 键序，`M3` 与 `S36-rev2 dev8` 锚点精确对齐（`HOTA = 61.92665100097656`, `IDSW = 814`, `0.0` 差）。
+- **`motion_dev8`（`COMBINED_SEQ`, `7,565` 帧, `seed=73`）官方 TrackEval + CLEAR 实测**：
+  - `A0 = 56.827003` (`71.098536 DetA / 45.848048 AssA / 59.430748 IDF1 / 78.783955 MOTA / 630 IDSW`)
+  - `SCALE`（2 标量 `w=1.027957, h=1.002385`）= `57.234681` (`46.067926 AssA / 637 IDSW`)
+  - `A1 = 57.514518` (`46.008769 AssA / 681 IDSW`)
+  - `LIN22`（92 参数 / `8,128` 步）= `60.792071` (`77.796882 DetA / 47.801259 AssA / 60.893967 IDF1 / 943 IDSW`)
+  - `M3`（12,292 冻结参数）= `61.926651` (`79.838884 DetA / 48.253384 AssA / 61.140760 IDF1 / 87.952996 MOTA / 814 IDSW / 3203 FP / 5753 FN / 1538 Frag`)
+  - `NO_CONTEXT`（置零 `roll_wh=(0,0)` 与 `nbr_box=None`，11,812 实际梯度参数 / `8,128` 步）= `61.987484` (`79.963434 DetA / 48.264560 AssA / 61.140760 IDF1 / 816 IDSW`)
+  - **最强简单对照 `C = MIX`**（1 标量 `alpha = 0.907653`，`has_det` 样本对 `258,786`）= **`63.122654`** (`82.406479 DetA / 48.508042 AssA / 61.422630 IDF1 / 89.705175 MOTA / 925 IDSW / 2437 FP / 4987 FN / 1300 Frag`)
+- **门控与逐 GT 帧 CLEAR 对账（`0/5` 过门 -> `STOP_MECHANISM_ROUTE_NO_RETUNING`）**：
+  - `M3 - MIX`：`HOTA = -1.196003` (`< +0.50`)、`AssA = -0.254658` (`< 0.0`)、`IDF1 = -0.281870` (`< 0.0`)、`strict_seq_wins = 0/8` (`< 6/8`)、`M3 - NO_CONTEXT = -0.060833` (`< +0.20`)。
+  - 全 `81,099` GT 帧 `M3 vs MIX` 对账：`both_matched=75,070`, `baseline_only_matched=1,042`, `m3_only_matched=276`, `both_unmatched=4,711`, `new_idsw=120`, `removed_idsw=231`, `shared_idsw=694` (`120 - 231 = -111 == ΔIDSW`)；`M3 vs A0`：`new_idsw=390`, `removed_idsw=206` (`net +184 == ΔIDSW`)。
+
+### 验收、双独立审阅与产物
+
+- 报告包：[`reports/diagnostics/s40_m3_output_controls_v1_20261215/`](../reports/diagnostics/s40_m3_output_controls_v1_20261215/README.md)（`17/17` `artifacts.json` SHA-256 零误差、`0.000e+00` CSV 偏差、`6/6` `cases.jsonl` 对账样本、`independent_reproduction: NOT_RUN`）。
+- 双独立只读审阅：[`EXPERIMENT_AUDIT.md`](../reports/diagnostics/s40_m3_output_controls_v1_20261215/EXPERIMENT_AUDIT.md)（**`PASS_WITH_CAVEATS`**）、[`CLAIMS_FROM_RESULTS.md`](../reports/diagnostics/s40_m3_output_controls_v1_20261215/CLAIMS_FROM_RESULTS.md)。
+- 同步更新 `reports/README.md` 与 `docs/a2a/LATEST.md`；保留工作树未自动 `commit/push`。
+
+### 限制与下一步
+
+- `motion_dev8` 与 `YOLOX-X` `train40` 微调重叠且在 `S35–S39` 多次审视；单种子 `73`；`NO_CONTEXT` 联合消融 `roll_wh` 与 `nbr_box`；`--export-only` 进程仅记录子进程 `ru_maxrss = 0.021 GiB`。
+- **精确下一步**：审阅工作树与 S40 诊断结论后决定是否提交推送；严格执行 `STOP_MECHANISM_ROUTE_NO_RETUNING`，不自动扩跑 Round 2、3 种子、`val25`、`test35` 或 GPU 任务。

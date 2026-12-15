@@ -1,0 +1,57 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-15T11:46:26.063869+08:00",
+  "reviewer_or_process": "scripts/s40_run.py",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": "identical (frame, tid, score) ordering across 7 arms on dev8",
+      "evidence": [
+        "fit_summary.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "command": "agg=7/7 pseq=56/56",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": "max_abs_diff=0.000e+00 < 1e-9",
+      "evidence": [
+        "score_summary.json",
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "paired_comparison_compatibility",
+      "status": "PASS",
+      "command": "M3 anchor parity=True",
+      "evidence": [
+        "score_summary.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "PASS",
+      "command": "CPU-only CUDA_VISIBLE_DEVICES='', disk=0.0262 GiB <= 5.0, wall=319.40s <= 14400s",
+      "evidence": [
+        "lock_summary.json",
+        "run_manifest.json"
+      ],
+      "scope": "all_stages"
+    }
+  ]
+}

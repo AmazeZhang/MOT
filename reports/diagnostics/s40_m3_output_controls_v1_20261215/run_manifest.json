@@ -1,0 +1,547 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s40_m3_output_controls_v1_20261215",
+  "status": "COMPLETED",
+  "stage": "EXPORT",
+  "created_at": "2026-12-15T11:46:26.064561+08:00",
+  "decision": "STOP_MECHANISM_ROUTE_NO_RETUNING",
+  "decision_reason": "Strongest simple control C=MIX (63.122654); M3=61.926651; NO_CONTEXT=61.987484; gate_checks={'M3_minus_C_HOTA_ge_050': False, 'M3_minus_C_AssA_ge_000': False, 'M3_minus_C_IDF1_ge_000': False, 'M3_strict_seq_wins_vs_C_ge_6': False, 'M3_minus_NO_CONTEXT_HOTA_ge_020': False}",
+  "protocol": {
+    "path": "manifests/protocols/s40_m3_output_controls_v1_20261215.yaml",
+    "sha256": "faa95ac73c24826390af274e64f2515c92df7f02fe42f0f2fa936664553bdb7a",
+    "frozen_at": "2026-12-15",
+    "known_results_at_freeze": [
+      "S36",
+      "S36-rev2",
+      "S37",
+      "S38",
+      "S39"
+    ],
+    "deviations": []
+  },
+  "code": {
+    "commit": "a905de4256a19be2a0874786db6f15fe03ee1498",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "dirty_patch_artifact_id": null,
+    "untracked_source_artifact_ids": [
+      "s40_common",
+      "s40_controls",
+      "s40_run",
+      "s40_score"
+    ],
+    "third_party_locks": [
+      "S36_TrackEval_12c8791b"
+    ],
+    "evaluator": "scripts/s40_score.py (TrackEval MotChallenge2DBox + clear_event_trace)",
+    "exporter": "scripts/s40_run.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "dataset_revision": "a0ba42ac690c41e9850a20e76a0b9450a6fb6a47",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "detection_index_artifact_id": "s36_train40_npz_cache",
+    "feature_index_artifact_id": "s36_train40_npz_cache",
+    "weights": [
+      {
+        "name": "m3_train32.pt",
+        "source_url": "local_s36_run",
+        "sha256": "a6aa813b4b09bae8a928f4af89a12b8576708f07f1afb930e940c92bfa3a0623",
+        "training_data": "motion_train32 (32 seqs, 34,231 frames)",
+        "overlap_audit": "YOLOX-X fine-tuned on train40 (includes dev8); SAM 2.1-L pretrain unknown",
+        "artifact_id": "m3_train32_ckpt"
+      }
+    ],
+    "preprocessing_artifact_id": "lock_summary",
+    "gt_usage": "train32 GT used only in LOCK/FIT for Hungarian pairing; dev8 GT used strictly after locking all 7 predictions in SCORE/CLEAR diagnostics"
+  },
+  "scopes": [
+    {
+      "scope_id": "motion_train32",
+      "dataset_split": "train_subset_32",
+      "sequences": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0023",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0039",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "frame_ranges": "1..seqLength",
+      "purpose": "fit analytic & learned controls",
+      "previous_use": "S35-S39",
+      "weight_overlap_status": "in_yolox_train40",
+      "evaluator_config_artifact_id": null
+    },
+    {
+      "scope_id": "motion_dev8",
+      "dataset_split": "train_subset_8",
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frame_ranges": "1..seqLength",
+      "purpose": "development control comparison & CLEAR reconciliation",
+      "previous_use": "S35-S39 repeated dev set",
+      "weight_overlap_status": "in_yolox_train40_no_fresh_holdout_claim",
+      "evaluator_config_artifact_id": "score_summary"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "A0",
+      "description": "A0_S0_PERSISTENT_SAM2",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "A0"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "A1",
+      "description": "A1_S0_RULE_CTRL",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "A1"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "SCALE",
+      "description": "componentwise median GT/modal width and height ratios on paired train32, clamp each to [1, 2], unchanged center",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "SCALE"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "MIX",
+      "description": "train32 rows with has_det. X=(det-modal)/[W,H,W,H], Y=(GT-modal)/[W,H,W,H]. alpha=clip(sum(X*Y)/sum(X*X),0,1), zero denominator => 0. output modal+alpha*(det-modal), no detection => modal.",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "MIX"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "LIN22",
+      "description": "Linear(22,4) zero weight and bias, same bounded decoder",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "LIN22"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "NO_CONTEXT",
+      "description": "S36 architecture, 22 inputs. Replace roll_wh with (0,0) and nbr_box with None before feature construction on fit and eval. Retain nu,ell,miou and decoder gates.",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "NO_CONTEXT"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    },
+    {
+      "condition": "M3",
+      "description": "A2_S0_M3_ONLINE",
+      "config_artifact_id": "fit_summary",
+      "baseline_condition": "A0",
+      "changed_factors": [
+        "M3"
+      ],
+      "fixed_factors": [
+        "upstream_S0_track_ids",
+        "scores",
+        "row_order"
+      ]
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "A0",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "A1",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "SCALE",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "MIX",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "LIN22",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "NO_CONTEXT",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "condition": "M3",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "attempt_id": "s40_lock_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T11:39:46.791640+08:00",
+      "ended_at": "2026-12-15T11:40:43.111943+08:00",
+      "command": "/media/imc/data/mot-data/envs/sam2/bin/python /home/imc/yzy/MOT/scripts/s40_controls.py --stage LOCK",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 56.32,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "attempt_id": "s40_fit_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T11:40:43.113166+08:00",
+      "ended_at": "2026-12-15T11:42:28.179527+08:00",
+      "command": "/media/imc/data/mot-data/envs/sam2/bin/python /home/imc/yzy/MOT/scripts/s40_controls.py --stage FIT",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 105.066,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "attempt_id": "s40_score_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T11:42:28.180141+08:00",
+      "ended_at": "2026-12-15T11:45:05.836637+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s40_score.py",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 157.656,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "attempt_id": "s40_export_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T11:45:05.836637+08:00",
+      "ended_at": "2026-12-15T11:45:05.836637+08:00",
+      "command": "/media/imc/data/mot-data/envs/sam2/bin/python scripts/s40_run.py",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 1,
+      "elapsed_seconds": 0.1,
+      "failure_reason": "subprocess.CalledProcessError: /media/imc/data/mot-data/envs/sam2/bin/python -m pip list --format=json failed (No module named pip; sam2 env provisioned with uv)",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": [
+        "lock_summary.json",
+        "fit_summary.json",
+        "score_summary.json"
+      ]
+    },
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "attempt_id": "s40_export_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T11:46:25.797161+08:00",
+      "ended_at": "2026-12-15T11:46:26.073138+08:00",
+      "command": "/media/imc/data/mot-data/envs/sam2/bin/python /home/imc/yzy/MOT/scripts/s40_run.py --export-only",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.277,
+      "failure_reason": null,
+      "parent_attempt_id": "s40_export_r1",
+      "supersedes": "s40_export_r1",
+      "reused_artifacts": [
+        "lock_summary.json",
+        "fit_summary.json",
+        "score_summary.json",
+        "reconciliation_id_maps.json"
+      ]
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "eval_id": "s40_dev8_official_7arms",
+      "scope_id": "motion_dev8",
+      "status": "COMPLETED",
+      "output_artifact_id": "score_summary"
+    }
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": 0.0,
+    "precision_limitations": "single seed (73) on dev8"
+  },
+  "training": {
+    "LIN22": {
+      "arm": "LIN22",
+      "nominal_trainable_params": 92,
+      "active_grad_params": 92,
+      "constant_input_columns": [],
+      "active_input_columns_count": 22,
+      "sample_count": 259811,
+      "occluded_sample_count": 16385,
+      "epochs": 16,
+      "batch_size": 512,
+      "optimizer_steps": 8128,
+      "samples_exposed": 4156976,
+      "step0_giou_loss": 0.11995355039834976,
+      "final_giou_loss": 0.07619526982307434,
+      "occ_step0_giou_loss": 0.22278280556201935,
+      "occ_final_giou_loss": 0.22838805615901947,
+      "elapsed_seconds": 19.82,
+      "ckpt_path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/models/lin22_train32.pt",
+      "ckpt_sha256": "ac19174543f0b494de2a1ce7c5c7693423e8e6724c8692bf77b50e265d90dc33",
+      "curve_csv": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/models/lin22_train32_curve.csv"
+    },
+    "NO_CONTEXT": {
+      "arm": "NO_CONTEXT",
+      "nominal_trainable_params": 12292,
+      "active_grad_params": 11812,
+      "constant_input_columns": [
+        {
+          "index": 15,
+          "name": "mw_over_rw",
+          "constant_value": 1.0
+        },
+        {
+          "index": 16,
+          "name": "mh_over_rh",
+          "constant_value": 1.0
+        },
+        {
+          "index": 17,
+          "name": "has_nbr",
+          "constant_value": 0.0
+        },
+        {
+          "index": 18,
+          "name": "nbr_dx_rw",
+          "constant_value": 0.0
+        },
+        {
+          "index": 19,
+          "name": "nbr_dy_rh",
+          "constant_value": 0.0
+        },
+        {
+          "index": 20,
+          "name": "nbr_w_rw",
+          "constant_value": 0.0
+        },
+        {
+          "index": 21,
+          "name": "nbr_h_rh",
+          "constant_value": 0.0
+        }
+      ],
+      "active_input_columns_count": 15,
+      "sample_count": 259811,
+      "occluded_sample_count": 16385,
+      "epochs": 16,
+      "batch_size": 512,
+      "optimizer_steps": 8128,
+      "samples_exposed": 4156976,
+      "step0_giou_loss": 0.11995355039834976,
+      "final_giou_loss": 0.06473110616207123,
+      "occ_step0_giou_loss": 0.22278280556201935,
+      "occ_final_giou_loss": 0.13718517124652863,
+      "elapsed_seconds": 30.453,
+      "ckpt_path": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/models/no_context_train32.pt",
+      "ckpt_sha256": "58ccd9ec28afccc7606e48b01c023668f985792766817ff2188d382695012901",
+      "curve_csv": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/models/no_context_train32_curve.csv"
+    },
+    "M3_historical_reference": {
+      "ckpt_path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt",
+      "ckpt_sha256": "a6aa813b4b09bae8a928f4af89a12b8576708f07f1afb930e940c92bfa3a0623",
+      "curve_csv": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32_curve.csv",
+      "record": {
+        "at": "2026-12-13T11:28:59.950565+08:00",
+        "seed": 73,
+        "trainable_params": 12292,
+        "train_seqs_count": 32,
+        "train_seqs": [
+          "dancetrack0001",
+          "dancetrack0002",
+          "dancetrack0006",
+          "dancetrack0008",
+          "dancetrack0015",
+          "dancetrack0016",
+          "dancetrack0023",
+          "dancetrack0027",
+          "dancetrack0029",
+          "dancetrack0032",
+          "dancetrack0039",
+          "dancetrack0045",
+          "dancetrack0049",
+          "dancetrack0051",
+          "dancetrack0052",
+          "dancetrack0055",
+          "dancetrack0057",
+          "dancetrack0061",
+          "dancetrack0062",
+          "dancetrack0066",
+          "dancetrack0068",
+          "dancetrack0069",
+          "dancetrack0072",
+          "dancetrack0074",
+          "dancetrack0075",
+          "dancetrack0080",
+          "dancetrack0082",
+          "dancetrack0083",
+          "dancetrack0087",
+          "dancetrack0096",
+          "dancetrack0098",
+          "dancetrack0099"
+        ],
+        "sample_count": 259811,
+        "occluded_sample_count": 16385,
+        "step0_giou_loss": 0.11995355784893036,
+        "final_giou_loss": 0.06522070616483688,
+        "occ_step0_giou_loss": 0.22278280556201935,
+        "occ_final_giou_loss": 0.14022859930992126,
+        "ckpt_path": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32.pt",
+        "curve_csv": "/media/imc/data/mot-data/runs/s36_amodal_sam2_st_idc_mot_20261213/models/m3/m3_train32_curve.csv"
+      },
+      "nominal_trainable_params": 12292,
+      "active_grad_params_note": "Historical S36 weights frozen; S40 did not retrain M3."
+    }
+  },
+  "environment_artifact_id": "environment_summary",
+  "resources": [
+    {
+      "run_id": "s40_m3_output_controls_v1_20261215",
+      "machine_alias": "local_server",
+      "gpu_model": "NONE_CPU_ONLY",
+      "physical_gpu_ids": [],
+      "CUDA_VISIBLE_DEVICES": "",
+      "logical_to_physical": "not_applicable_cpu_only",
+      "wall_seconds": 319.402,
+      "cpu_core_hours": 0.3549,
+      "gpu_device_hours": 0.0,
+      "peak_ram_gib_children_maxrss": 0.021,
+      "peak_ram_note": "export_process_children_only (separate --export-only invocation)",
+      "extra_disk_gib": 0.0262,
+      "measurement_method": "stage_attempt_elapsed_sum_plus_export",
+      "phase": "LOCK_FIT_SCORE_EXPORT"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "case_template.json",
+      "reason": "Template helper replaced by populated cases.jsonl"
+    },
+    {
+      "file_or_field": "Round 2 / 3 seeds / val25 / test35",
+      "reason": "Out of scope for S40 v1 (strictly stops after EXPORT)"
+    }
+  ],
+  "limitations": [
+    "dev8 overlapped YOLOX-X train40 fine-tuning and was repeatedly inspected across S35-S39.",
+    "Single seed (73) descriptive screen only."
+  ],
+  "next_action": "Stop cleanly and present STOP_MECHANISM_ROUTE_NO_RETUNING + CLEAR reconciliation to user/research side without Round 2 or GPU expansion."
+}
