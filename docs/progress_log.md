@@ -2281,3 +2281,17 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - 机理对照：稀疏 `dancetrack0024`（6 人）达 `86.769 -> 91.420 HOTA`，而拥挤重遮挡 `dt0044/53/20` 因开放词 `"person"` + `recondition_every_nth_frame=16` 大量新生重复/半遮挡碎框，分别跌至 `21.259 / 18.465 / 23.526 HOTA`。因 `31.993 < 57.827`（较 `S36_A0_dev8 = 56.827` 低 **`-24.834`**），严格执行 `on_fail: STOP_AFTER_A1_AND_EXPORT_DIAGNOSTIC_REPORT` 跳过 `Stage B/C/D`，`val25` 与 `test35` 零触碰、零 ZIP 生成或自动上传。
 - **报告、双独立审阅与交接**：导出 [`reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/README.md)（`25/25` `artifacts.json` SHA-256 零误差、`0.000e+00` CSV 偏差），通过双独立只读审阅（[`EXPERIMENT_AUDIT.md`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/EXPERIMENT_AUDIT.md) = **`PASS_WITH_DISCLOSURES`**，[`CLAIMS_FROM_RESULTS.md`](../reports/feasibility/s39_rev2_sam31_multiplex_amodal_m3_val25_test35_20261214/CLAIMS_FROM_RESULTS.md)，`independent_reproduction: NOT_RUN`）；未自动 `commit/push`。
 - **精确下一步**：由用户审阅本次报告与 `git status` 并决定是否提交推送；研究侧按 `Round 2 of 2` 收官边界停止开放词 `"person"` `SAM 3.1` 扩训，保持 Phase 1（`61.80`）+ Phase 2A（Apache 2.0 `SAM 2.1 + 12K M3 + ST-IDC`, DanceTrack `test35 = 73.5`, SportsMOT `val45 = 78.63`）为论文主力贡献，并将 S39/S39-rev2 作为“基础模型尺度扩展与 `12K M3` 零样本跨代泛化边界”实证材料收归论文。
+
+## 2026-12-15：S39-rev2 审阅收口与 `docs/thesis_paper_pack/` 全课题（S21–S39-rev2）统一归档
+
+### 已完成
+
+- 拉取并核验服务器端 **S39-rev2** 完整归档（commit `6bf68d7`，`STOPPED_AT_STAGE_A1_DIAGNOSTIC`，审计 `PASS_WITH_DISCLOSURES`）：
+  - 密集压测 `dancetrack0020`（40 人并发、`max_obj=68`）经无损旧帧 CPU 卸载后峰值显存 **`12.285 GiB`**（`motion_dev8` 最高 `14.101 GiB`），`293,173/293,173`（100%）真实 256 维 `obj_ptr` 提取，`0` 非有限事件；
+  - `motion_dev8` 开放词 `text_prompt="person"` 三阈值校准胜出 `th=0.70`（`M31_A0 = 31.993` vs 锚点 `S36_A0_dev8 = 56.827` / 门控 `57.827`），触发 `Stage A1` 止损并干净跳过 Stage B/C/D（零 `val25/test35` 泄露）；揭示稀疏（`dt0024 86.77 -> 91.42`）vs 密集（`43K–54K FP`）的结构性边界，同时验证冻结 `SAM 2.1` `12K M3` 跨基础模型零样本迁移 **`24/24`（100%）全正增益**（`+3.069 ~ +3.525 HOTA`）。
+- 将 S39 / S39-rev2 作为 **Phase 2B 基础模型扩展与迁移边界** 同步合入 `docs/thesis_paper_pack/README.md` 与 `docs/thesis_paper_pack/02_master_metrics_and_tables.md`（新增 **表 12**，透明披露 Meta 许可、`hotstart_delay=15` 及仅测开放词提示的范围边界），保持 Phase 1（`B2_PAFPN_RT`）与 Phase 2A（100% Apache 2.0 `SAM 2.1`）主线 100% 封板不可变。
+
+### 限制与下一步
+
+- 按 `Round 2 of 2` 边界正式终止开放词 `SAM 3.1` 扩展，不再执行额外调参或 GPU 任务；当前工作树保留待用户审阅，未自动 `git commit/push`。
+- 下一步：待用户确认后提交推送本地论文包更新，正式进入硕士学位论文与小论文成稿阶段。
