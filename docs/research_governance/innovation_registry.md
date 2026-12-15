@@ -1,6 +1,6 @@
-## 2026-12-15 · S42 边际关联收益候选，A 通过、B 计分前停机
+## 2026-12-15 · S42 边际关联收益回归，004 完成，FAIL_CLOSE_S42_NO_RETUNE
 
-[研究判断与查新](../research/icml_sota_decision_20261215.md) · [原任务](../a2a/S42_ASSOCIATION_VALUE_TASK.md) · [v1](../../manifests/protocols/s42_association_value_v1_20261215.yaml)。固定逐帧匹配下的合并收益可以从 AssA 计数导出。拟检验在历史不纯净时，学习该收益能否超过同结构多数身份、解析长度加权与收益符号对照。[回传复核](../research/s42_round1_return_review_20261215.md)确认 24 维三头已拟合，尚无闭环比较。[续跑 004](../a2a/S42_STAGE_B_RESUME_004_TASK.md)已获批，未运行。不声称首创或已达 SOTA。S40、S41 停止决定不变。
+[原研究判断](../research/icml_sota_decision_20261215.md) · [首次停机](../research/s42_round1_return_review_20261215.md) · [004 交接](../a2a/S42_STAGE_B_RESUME_004_TASK.md) · [最终复核](../research/s42_resume_004_review_20261215.md)。24 维 VALUE 在 dev8 seed 73 的 HOTA 为 62.087，低于 MK3 63.527 和 KEEP 63.123，八项门槛只通过 DetA。GT 代理在相同状态下对 KEEP 的 164 个变更块为 74 正、90 负。保留解析特例和负消融，关闭现有实现，不扩跑，不主张边际收益学习有效或已达 SOTA。
 
 ## 2026-12-15 · S41-B 已完成，主门 0/3，STOP_PREFIX_CLAIM_NO_RETUNING
 

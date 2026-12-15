@@ -2492,3 +2492,9 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **权威报告与双审阅**：[S42 续跑完整报告](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [实验审计 (`PASS_WITH_CAVEATS`)](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md)（`19/19` `artifacts.json` SHA-256 精确通过；`independent_reproduction: NOT_RUN`）。
 - **局限**：仅基于 `motion_dev8`（`YOLOX-X train40` 内部开发集）与 `seed 73`；`val25/test35/SportsMOT/MOT17` 零触碰，未自动 `commit/push`。
 - **精确下一步**：严格遵守 `FAIL_CLOSE_S42_NO_RETUNE` 关闭 S42 路线（不做调参、多种子、验证或测试扩展），待用户审阅确认是否提交推送并归档毕业论文/研究线收官结论。
+
+## 2026-12-15 · S42 续跑 004 研究端复核并关闭
+
+- 本地从 4b569a0 快进至 1c08f88。[权威回传](../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md)与[研究端复核](research/s42_resume_004_review_20261215.md)已关联，旧失败包及新回传原件不变。
+- 19 项文件哈希中 14 项直接、5 项在内存恢复 CRLF 后匹配，8 份源码与设计文件一致。核对 R1 的 78,549 行汇总、128 个预测锁记录及 72 个复用条目、16+128 行指标及独立 1+8 行 ORACLE、旧锚点、21 行反事实分层和 39 个案例，重新计算 C/L/R 与八个门槛。仅有 Git 小型证据，未在本机独立重跑 TrackEval。前期用时部分为估算，续跑 369.3 秒，无新增训练。
+- VALUE 对 MK3 为 −1.440 HOTA、−2.252 AssA、−3.234 IDF1、+126 IDSW，对 KEEP 为 −1.036 HOTA、+105 IDSW。仅 DetA 过门。单种子 dev8 与检测器训练有重叠。下一步将 S42 归入学位论文负消融，维持停止，不扩集。未派发新实验，未提交或推送。

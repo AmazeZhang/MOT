@@ -1,7 +1,11 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · S42 研究端复核完成，路线关闭，当前无执行任务
+
+[权威 004 报告](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [研究端复核](../research/s42_resume_004_review_20261215.md)。VALUE 62.087，MK3 63.527，KEEP 63.123，八项仅 DetA 通过。GT 辅助结果不可部署。仅重复使用的 dev8 和 seed 73。维持 FAIL_CLOSE_S42_NO_RETUNE，禁止续跑、调参或自动扩集。下一步将负消融归入学位论文。ICML 方向先评估独立身份信息的来源与可用性，无新服务器任务。
+
 <!-- S42_004_RUNTIME_HANDOFF -->
-## 2026-12-15 · 当前唯一交接与最终结果：S42 Stage B 续跑 `attempt_004_stage_b_resume`（`COMPLETED` · 门控 `FAIL_CLOSE_S42_NO_RETUNE` · 纯 CPU `0.000 GPUh`）
+## 2026-12-15 · 已完成的服务器回传：S42 Stage B 续跑 `attempt_004_stage_b_resume`（`COMPLETED` · 门控 `FAIL_CLOSE_S42_NO_RETUNE` · 纯 CPU `0.000 GPUh`）
 
 - **状态声明**：服务器端按 [`S42_STAGE_B_RESUME_004_TASK.md`](S42_STAGE_B_RESUME_004_TASK.md) 与 [v1.1 协议](../../manifests/protocols/s42_stage_b_resume_004_v1_1_20261215.yaml) 新建隔离恢复脚本 `scripts/s42_resume_004.py` 完成 **`attempt_004_stage_b_resume`（`R0 -> R1 -> R2 -> R3`）** 及双独立只读审阅后已停机。`OLD_RUN`/`OLD_REPORT` 100% 不可变，**`0` 新增优化器步数与训练暴露**，严格纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, `0.0 GPUh`, 续跑墙钟 `369.2981s`, 累计主动墙钟 `931.121s <= 21600s`, Stage B 累计 `471.856s <= 10800s`, 累计运行盘 `86,802,235` B `<= 5 GiB`, 峰值 RAM `1,114.266 MiB <= 16 GiB`, 零触碰 GPU / `val25` / `test35` / `SportsMOT` / `MOT17`, 未自动 `commit/push`）。
 - **R0–R2 工程、复用与前缀一致性（`100% PASS`）**：
@@ -14,7 +18,7 @@
   - **独立离线 `ORACLE` 与同状态反事实（`509` 块）**：GT `ORACLE = 80.247450 HOTA (77.863050 AssA / 87.327120 IDF1 / 1,052 IDSW)`（不可部署）；`pure` 层全为 `0` 变更块；`VALUE_vs_KEEP` 在 `345` 块相同、`164` 变更块净亏 `total_delta_U = -72.733121`（`mixed 141: -42.336`, `incomplete 23: -30.397`），而 `VALUE_vs_EDGE/LENGTH/SIGN` 同状态局部 `delta_U = +446.310 / +344.866 / +83.936`。
 - **双独立审阅与精确下一步**：
   - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`19/19` `artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00 < 1e-9`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md) 明确 `VALUE` 在最强系统 (`MK3`) 与简单等结构对照 (`KEEP`) 面前均已证伪，保留相对 `EDGE`/`LENGTH`/`SIGN` 有限局部 `IDF1`/$\Delta U$ 诊断观察与严格停机边界；
-  - **精确下一步**：审阅并确认是否提交推送本轮结果；严格保持 `FAIL_CLOSE_S42_NO_RETUNE`，不扩至 3 种子、`val25`、`test35`、`SportsMOT` 或 `MOT17`。
+  - **精确下一步**：本轮服务器结果已同步至 1c08f88。严格保持 `FAIL_CLOSE_S42_NO_RETUNE`，不扩至 3 种子、`val25`、`test35`、`SportsMOT` 或 `MOT17`。
 
 [S42 续跑完整报告](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/README.md) · [实验审计](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/CLAIMS_FROM_RESULTS.md)
 
