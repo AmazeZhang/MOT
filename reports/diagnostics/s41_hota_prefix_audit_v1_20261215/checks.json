@@ -1,0 +1,67 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "PASS",
+  "executed_at": "2026-12-15T16:00:23.111455+08:00",
+  "reviewer_or_process": "scripts/s41b_run.py",
+  "checks": [
+    {
+      "name": "b0_source_hashes_and_prefix_preproc_parity",
+      "status": "PASS",
+      "command": "Verify S41-A receipt, 24 S40 files, lock 32 files, verify ID remap/GT/prefix similarity parity",
+      "evidence": [
+        "run_manifest.json"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "b1_unit_and_two_frame_positive_witness",
+      "status": "PASS",
+      "command": "Empty frame, tie, 2x3/3x2, duplicate ID error, 1x1 +inf exclusion, 2-frame strict witness",
+      "evidence": [
+        "controls.json"
+      ],
+      "scope": "synthetic_fixtures"
+    },
+    {
+      "name": "b2_s40_parity_and_684_threshold_parity",
+      "status": "PASS",
+      "command": "S40 max_diff=0.0, 684-row max_diff=0.0",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv",
+        "threshold_parity.csv"
+      ],
+      "scope": "motion_dev8_19_alphas"
+    },
+    {
+      "name": "b3_negative_controls_and_zero_cert_violations",
+      "status": "PASS",
+      "command": "identity_copy, prefix_only, frozen_global_alignment, clear_prefix, 0 certificate violations",
+      "evidence": [
+        "controls.json",
+        "certificates.csv"
+      ],
+      "scope": "motion_dev8_prefix"
+    },
+    {
+      "name": "csv_export_matches_source",
+      "status": "PASS",
+      "command": "agg=4/4 pseq=32/32 max_abs_diff=0.000e+00",
+      "evidence": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "scope": "motion_dev8"
+    },
+    {
+      "name": "cpu_only_resource_bounds",
+      "status": "PASS",
+      "command": "wall=210.249s <= 14400s, max_peak_ram=1.0529 GiB <= 16.0, new_disk=0.0155 GiB <= 3.0",
+      "evidence": [
+        "environment_summary.json",
+        "run_manifest.json"
+      ],
+      "scope": "all_stages"
+    }
+  ]
+}

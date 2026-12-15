@@ -1,16 +1,26 @@
 # Latest Experiment Handoff
 
-## 2026-12-15 · 研究端接受 S41-A，建议单独下发 S41-B v1（尚未执行）
+<!-- S41B_RUNTIME_HANDOFF -->
+## 2026-12-15 · 当前主决策与最新完成任务：S41-B（`COMPLETED` · 门控 `STOP_PREFIX_CLAIM_NO_RETUNING` · 纯 CPU `0.000 GPUh`）
 
-[复核与决定](../research/s41_icml_evaluation_novelty_20261215.md#s41a-review) · [任务书 B 部分](S41_HOTA_PREFIX_AUDIT_TASK.md) · [原协议 v1](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml) · [A 回执](../../reports/engineering/s41a_s40_existing_evidence_20261215/artifacts.json)
+- **状态声明**：服务器端已拉取 `origin/main`（`HEAD = 3f4cce5`），新建隔离 CPU 入口 `scripts/s41b_{common,matcher,stages,run}.py` 并严格按 [`S41_HOTA_PREFIX_AUDIT_TASK.md`](S41_HOTA_PREFIX_AUDIT_TASK.md) B 部分与 [`s41_hota_prefix_audit_v1_20261215.yaml`](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)（`version: 1`, `Round 1`, `B0 -> B1 -> B2 -> B3 -> B4`）执行完成全部 4 组 × 8 序列（`7,565` 帧）离线前段配对稳定性审计与双独立只读审阅后停机。**纯 CPU 执行（`CUDA_VISIBLE_DEVICES=""`, `gpu_probed = false`, `0.0 GPUh`, 阶段累计耗时 `210.249s` / 端到端跨度 `359.161s = 5.99m <= 240m`, 最高进程峰值 RAM `1.0529 GiB <= 16.0 GiB`, 新增磁盘 `0.0155 GiB <= 3.0 GiB`）**，含 1 次允许的非科学代码修复重试（`s41b_b2_r1` 因 `s41b_matcher.py` 将 `float32` 相似度矩阵提前转 `float64` 致 `dt0020 α=0.65` 差 `1 TP` 而按门停机并保留失败日志与 `r1` 导出；保持 `similarity` 原生 `float32` 后 `B1_r2 -> B2_r2 -> B3_r1 -> B4_r2` 全部通过）。`S21–S40` 及 `S41-A`（`3c837d04...`）100% 未改动，零触碰 GPU、`val25`、`test35`、`SportsMOT` 或 `MOT17`，未自动 `commit/push`。
+- **工程锁、正负对照与公式一致性（`100% PASS`）**：
+  - **`B0` 锁定与前置一致**：锁定 S41-A 回执与 S40 24 份源预测，生成并锁死 `32` 份 `{R0, X0, R3, X3}`（每组 `78,549` 行，前段 `1..floor(T/2)` 逐字节不变、后段仅替换第 3–6 列）；确认 TrackEval（`MOTIP/TrackEval ffc0e905` 与 S40 一致）ID 映射、GT 及前段逐元素 `similarity_scores` 100% 相等；
+  - **`B1` 与 `B3` 对照**：空帧、平分（`gap=0.0`）、矩形 `2×3 / 3×2`、重复 ID 报错、`1×1` 不可行（`+inf`）及 2 帧无平分严格正对照（`witness_2f`: 第 1 帧严格由 `ID 1` 换为 `ID 2`）全过；4 项负对照（`identity_copy`, `prefix_only`, `frozen_global_alignment`, `clear_prefix`）全部 **`0` 变化**（`0 / 40,734`）；
+  - **`B2` 双重对齐**：官方 TrackEval `R0 == S40 A0` 与 `R3 == S40 M3`（`2 + 16` 组）**偏差 `0.0`**；独立匹配器与官方 TrackEval 在 `4 × 9 × 19 = 684` 个阈值单元上 **`TP/FN/FP` 差 `0`、`DetA/AssA/HOTA` 差 `0.0`**。
+- **核心实际结果（`motion_dev8`, `α = 0.50`, 前段 `40,734` GT 目标帧）**：
+  - **官方全片参照**：`R0 = 56.827003`, `X0 = 59.767801 (+2.940798)`, `R3 = 61.926651`, `X3 = 62.482983 (+0.556332)`；
+  - **主比较 `R0 vs X0`（`α = 0.50`）**：严格换配 **`0 / 36,154`（`0.000000 / 1000`）**、非严格平分 `0`、存在严格换配序列数 **`0 / 8`**、仅退出 `1` 次与进入 `4` 次，前段诊断 `AssA` 由 `67.195605 -> 67.190937`（`Δ = -0.004668` 百分点，`|Δ| < 0.10`）；且全 `19` 阈值 `0.05..0.95` 上 `R0 vs X0` 均保持 **`0` 异 ID 换配**（`diff_id = 0`）；
+  - **次比较 `R3 vs X3`（`α = 0.50`）**：严格换配 **`0 / 37,897`（`0.000000 / 1000`）**、`0 / 8` 序列、退出 `2` 次与进入 `4` 次，前段诊断 `AssA` `68.606872 -> 68.600778`（`Δ = -0.006094`）；仅在低阈值 `0.05..0.40` 的 `dt0044` 出现 `1–2` 次（`<= 0.0516 / 1000`），`>= 0.45` 全为 `0`；
+  - **前段稳定性证书（`α = 0.50`, 后段仅用共现计数 `K`）**：`R0_vs_X0` 已认证 **`20,825 / 36,155`（`57.60%`）**（`cand>=2` 为 `970 / 2,915 = 33.28%`）、`R3_vs_X3` 已认证 **`21,468 / 37,899`（`56.65%`）**（`cand>=2` 为 `1,228 / 3,768 = 32.59%`），两侧均为 **`0` 证书违反**。
+- **冻结 3 项联立门控判定（`0 / 3` 通过 → `STOP_PREFIX_CLAIM_NO_RETUNING`）**，全 `8` 轮留一序列复核均为 `0 / 3`。
+- **双独立审阅与精确下一步**：
+  - [`EXPERIMENT_AUDIT.md`](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`20/20` `artifacts.json` SHA-256 零误差、`0.000e+00` 偏差、`independent_reproduction: NOT_RUN`；披露 `certificates.csv` 逐段行与 `cases.jsonl` 的 `sequence` 字符串列因传参写为 `pair_id`，不影响数值或定位，并与 `motion_dev8` 复用/同轨迹 ID 边界一并公开）；[`CLAIMS_FROM_RESULTS.md`](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确终止固定 `S0` 下前段换配实证路线，同时保留 2 帧数学见证存在性与不外推至独立多跟踪器的边界；
+  - **精确下一步**：呈报研究端与用户审阅后决定是否 `git commit/push`；依 `STOP_PREFIX_CLAIM_NO_RETUNING` 停止 S41-B（不扩跑 Round 2、调阈值/切点、`val25`、`test35` 或 GPU），继续按 [研究审查与双线行动计划](../thesis_paper_pack/06_thesis_and_icml_review_20261215.md) 推进硕士论文写作。
 
-A 的提交为 `092e81a`，artifacts.json SHA-256 为 `3c837d042d90ecbaa6db42eec223d5d622c8d0ae3c3ca726f9c8418c2b287b9c`。本条完成研究端裁决，尚未向服务器发送命令。A 不重跑，原协议不变。
+[S41-B 权威诊断报告](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md) · [实验审计](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/CLAIMS_FROM_RESULTS.md) · [S41 任务书](S41_HOTA_PREFIX_AUDIT_TASK.md) · [S41 冻结协议](../../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml)
 
-**用户可单独下发的 B 指令**
-
-> 仅执行 S41-B v1，研究端已验收 092e81a 的 S41-A。按 docs/a2a/S41_HOTA_PREFIX_AUDIT_TASK.md 的 B 部分与 manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml 实现独立 CPU 入口。B0 先对照 A 回执核验源预测、锁实际命令和环境，按 B0→B4 执行，任何校验失败保留证据并停止。仅 dev8，固定中点，R0/X0 为主，R3/X3 为次。禁止 GPU、调参、重训、扩集或盲测。每步记录真实起止和退出状态，限 240 分钟运行、8 人时实现。完整导出后停止，不自动提交推送或进入下一轮。
-
-## 已完成的服务器交付
+## 历史执行记录
 
 <!-- S41A_RUNTIME_HANDOFF -->
 ## 2026-12-15 · 当前状态：S41-A 已有证据只读补交已完成并停机（`A_PASS_STOP_FOR_REVIEW` · 纯 CPU `0.000 GPUh` · **S41-B 尚未获批执行**）

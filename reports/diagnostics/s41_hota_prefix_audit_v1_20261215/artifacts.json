@@ -1,0 +1,165 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "artifact_id": "CLAIMS_FROM_RESULTS",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 14289,
+      "sha256": "83bc2c01db744c3f15a3329e3e6a04fc84ba819393c8e11a6c2e78744aeae2a2",
+      "role": "independent_audit"
+    },
+    {
+      "artifact_id": "EXPERIMENT_AUDIT",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 18492,
+      "sha256": "9b2b9d7058404a520ed89304967a181a06559fe371bec8a0b976198b6a12ffbd",
+      "role": "independent_audit"
+    },
+    {
+      "artifact_id": "README",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 4782,
+      "sha256": "06b54da75cc0b30f91447b1486459398a641b97473b16b785b467a383e0342d6",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "aggregate_metrics",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 1075,
+      "sha256": "a84ecb5942b5e7f054b13b604b72a5a5ec6f180ef673714eb21637bc26498eed",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "cases",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 6923,
+      "sha256": "5af7b6ad94fa152bdffa5f2a7fa8f014ceb77b425779c41d6866e4ead2db086e",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "certificates",
+      "location": "git",
+      "path": "certificates.csv",
+      "bytes": 1995,
+      "sha256": "827eeb9418835803bdc803c350bf30f1a013a6305dba3054de5bb7eede37ead9",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "checks",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 1991,
+      "sha256": "ca03a9bacca4442d667918b136768bc63f7e6cf2e1f0749ff1301c77afb3459b",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "controls",
+      "location": "git",
+      "path": "controls.json",
+      "bytes": 2718,
+      "sha256": "661ddc0411ca66de880ad7831f373d648c5e2ad365f8f9671386279fd18e9d15",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "diagnostics",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 14143,
+      "sha256": "ff2574796ae483c7b1403c8232ffe848a826bc26c32104ed51dcd033030000ad",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "dirty_source_record",
+      "location": "git",
+      "path": "dirty_source_record.json",
+      "bytes": 1295,
+      "sha256": "a0235cec269cd502e5e5d766c5e7d3bcb118ddd3f759a0f2081c042ed35a6b02",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "environment_summary",
+      "location": "git",
+      "path": "environment_summary.json",
+      "bytes": 441,
+      "sha256": "481dacf66579724e9be71641bfe572ea2d7c7277f3fcf2827736d43222fa91b1",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "leave_one_out",
+      "location": "git",
+      "path": "leave_one_out.csv",
+      "bytes": 1997,
+      "sha256": "5ff36766156e29c9e8ff259643f6b2acb662f3bfdfcadcce246fb2b39247e080",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "per_sequence_metrics",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 8001,
+      "sha256": "9949722945a1b6f92cbc0a6a2b6756ec220240e3d9e44a583e1190af2f06d46d",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "prefix_pairs",
+      "location": "git",
+      "path": "prefix_pairs.csv",
+      "bytes": 44075,
+      "sha256": "1b02e3e2c2496ac9fbd0b0712ed134b62adecad35aa4a7b737f4cff9392fc676",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "run_manifest",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 16487,
+      "sha256": "307004452445c2f3d9c5bd82b818c77e6b2e8c60fc265ee6400a9a97e79faa01",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "threshold_parity",
+      "location": "git",
+      "path": "threshold_parity.csv",
+      "bytes": 124748,
+      "sha256": "978c71df0eae528be071c6c6cb289c99566815ac4773972ece1e4ea411de0edf",
+      "role": "report_bundle_file"
+    },
+    {
+      "artifact_id": "b0_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s41_hota_prefix_audit_v1_20261215/b0_summary.json",
+      "bytes": 13796,
+      "sha256": "f06b6c00dc6d66f2ce936bdcdfbdb1696568a43c3a46c8e923eaa2a7ce8d7c2f",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "b1_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s41_hota_prefix_audit_v1_20261215/b1_summary.json",
+      "bytes": 1864,
+      "sha256": "a62431ef04c7ba89822c19752daa5ea90906c801ec9699bc60dc7df9408e2158",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "b2_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s41_hota_prefix_audit_v1_20261215/b2_summary.json",
+      "bytes": 14365,
+      "sha256": "9e07555c15ec8168ede1d846cff21a5263b53fa59432533b287412f293c40765",
+      "role": "stage_summary"
+    },
+    {
+      "artifact_id": "b3_summary",
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s41_hota_prefix_audit_v1_20261215/b3_summary.json",
+      "bytes": 3786,
+      "sha256": "6179eb4ff4156a0807a35c77d0aa1075774084a6a55775003b100ed2ed116936",
+      "role": "stage_summary"
+    }
+  ]
+}

@@ -2394,3 +2394,29 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - MIX 比 M3 净增 111 次切换，连续帧 +132、间隔后 −21。MIX 比 A0 的连续帧切换 8/8 段增加，高重叠且连续帧切换的总数至少多 86。计算与边界见[研究端决定](research/s41_icml_evaluation_novelty_20261215.md#s41a-review)。同步论文清单、研究台账与交接入口。
 - 本地无服务器原始预测和四份源 JSON，未重新跑 TrackEval。无事件交叉表，不能作个体归因。导出器中单测、提取起止时间是占位数据，1.398 秒不代表 A 全程。上述限制不影响 B 输入验收。
 - 下一步仅为用户单独下发 [S41-B v1](a2a/LATEST.md)。保持原门槛及 CPU 预算，B 未启动，未提交或推送。
+
+
+<!-- S41B_RUNTIME_HANDOFF -->
+## 2026-12-15 · S41-B 固定前半段下后半段改框 HOTA 配对审计收官（`COMPLETED` · 门控 `STOP_PREFIX_CLAIM_NO_RETUNING` · 审计 `PASS_WITH_CAVEATS`）
+
+### 已完成
+
+- **纯 CPU 隔离运行与重试谱系**：同步 `origin/main`（`HEAD = 3f4cce5`），新建独立脚本 `scripts/s41b_{common,matcher,stages,run}.py` 并按 [`s41_hota_prefix_audit_v1_20261215.yaml`](../manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml) 完成 `B0 -> B1 -> B2 -> B3 -> B4`（`CUDA_VISIBLE_DEVICES=""`、`gpu_probed = false`、`0.0 GPUh`、阶段累计 `210.249s` / 端到端跨度 `359.161s = 5.99m <= 240m`、峰值进程 RAM `1.0529 GiB <= 16.0`、新盘 `0.0155 GiB <= 3.0`）。初轮 `s41b_b2_r1` 在 684 阈值校验捕获 `dt0020 α=0.65` 相差 `1 TP`（源于 `s41b_matcher.py` 将 TrackEval 原生 `float32` `similarity_scores` 提前转 `float64`）；保留失败日志并以唯一允许重试修复后完成 `s41b_b1_r2 -> s41b_b2_r2 -> s41b_b3_r1 -> s41b_b4_export_r2`。
+- **`B0` / `B1` / `B2` 验证全过（`100%` 对齐）**：锁定 S41-A（`3c837d04...`）、S40 24 份预测与 `MOTIP/TrackEval (ffc0e905)`，生成 `32` 份 `{R0, X0, R3, X3}`（每组 `78,549` 行，前段 `1..floor(T/2)` 逐字节不变，后段仅换第 3–6 列）；通过全部 6 项单元测试与 2 帧严格翻转正对照；官方 TrackEval `R0 == S40 A0` 与 `R3 == S40 M3`（`0.0` 差），`684/684` 阈值校验 **`0` 计数差 / `0.0` 比值差**；4 项负对照（`identity_copy`, `prefix_only`, `frozen_global_alignment`, `clear_prefix`）均 **`0` 变化**。
+- **`B3` 实测结果（`motion_dev8`, `α = 0.50`, `40,734` 前段 GT 目标帧）与 `0/3` 门控**：
+  - 官方全片：`R0 = 56.827003 -> X0 = 59.767801 (+2.940798)`；`R3 = 61.926651 -> X3 = 62.482983 (+0.556332)`。
+  - 主比较 `R0_vs_X0`（`α = 0.50`）：严格换配 **`0 / 36,154 (0.000000 / 1000)`**、`0 / 8` 序列、退出 `1` 次与进入 `4` 次，前段诊断 `AssA = 67.195605 -> 67.190937 (Δ = -0.004668)`；全 19 阈值 `0.05..0.95` 上均为 `0` 异 ID 换配。
+  - 次比较 `R3_vs_X3`（`α = 0.50`）：严格换配 **`0 / 37,897 (0.000000 / 1000)`**、`0 / 8` 序列、退出 `2` 次与进入 `4` 次，前段诊断 `AssA = 68.606872 -> 68.600778 (Δ = -0.006094)`；仅低阈值 `0.05..0.40` 在 `dancetrack0044` 出现 `1–2` 次严格换配（`<= 0.0516 / 1000`），`>= 0.45` 全为 `0`。
+  - 稳定性证书（`α = 0.50`, `[P, P+K]` 区间）：`R0_vs_X0` 认证 **`20,825 / 36,155 (57.60%)`**（`cand>=2`: `970/2,915 = 33.28%`），`R3_vs_X3` 认证 **`21,468 / 37,899 (56.65%)`**（`cand>=2`: `1,228/3,768 = 32.59%`），双方均 **`0` 违反**。
+  - **门控判定**：`0/3` 通过（且 `8/8` 留一子集均 `0/3`）→ **`STOP_PREFIX_CLAIM_NO_RETUNING`**。
+
+### 验收、双独立审阅与交接
+
+- 报告包：[`reports/diagnostics/s41_hota_prefix_audit_v1_20261215/`](../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/README.md)（`20/20` `artifacts.json` SHA-256 零误差、`independent_reproduction: NOT_RUN`）。
+- 双独立只读审阅：[`EXPERIMENT_AUDIT.md`](../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/EXPERIMENT_AUDIT.md)（**`PASS_WITH_CAVEATS`**）、[`CLAIMS_FROM_RESULTS.md`](../reports/diagnostics/s41_hota_prefix_audit_v1_20261215/CLAIMS_FROM_RESULTS.md)。
+- 同步更新 `docs/a2a/LATEST.md` 与 `reports/README.md`；保留可审阅工作树，未自动 `commit/push`。
+
+### 限制与下一步
+
+- `certificates.csv` 第 2–9、11–18 行与 `cases.jsonl` 的 `"sequence"` 字段因 `stage_b3` 传参写入 `pair_id`（不影响数值、`case_id`、`source_locators` 或 `SEQS` 顺序映射）；`dev8` 与 `train40` 重叠且共享上游 SAM 2.1 ID。
+- **精确下一步**：审阅工作树与 S41-B 结论后决定是否提交推送；严格执行 `STOP_PREFIX_CLAIM_NO_RETUNING`，停止 S41-B 实证扩跑，按 `06_thesis_and_icml_review_20261215.md` 继续完成硕士毕业论文写作。

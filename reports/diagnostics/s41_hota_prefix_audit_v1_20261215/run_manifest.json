@@ -1,0 +1,449 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s41_hota_prefix_audit_v1_20261215",
+  "status": "COMPLETED",
+  "stage": "B4_EXPORT_STOP",
+  "created_at": "2026-12-15T16:00:23.111902+08:00",
+  "decision": "STOP_PREFIX_CLAIM_NO_RETUNING",
+  "decision_reason": "R0_vs_X0 prefix strict switch rate=0.0000/1000 (0/36154), seqs_with_strict_change=0/8, |delta_prefix_AssA|=0.0047, gates={'min_rate_per_1000_ge_1_0': False, 'min_sequences_with_strict_change_ge_4': False, 'abs_delta_prefix_AssA_ge_0_10': False}, integrity_ok=True.",
+  "protocol": {
+    "path": "manifests/protocols/s41_hota_prefix_audit_v1_20261215.yaml",
+    "sha256": "3ddeaed286b573de8b2b141473da4152795469af9561f1eda3e8f9e1660b72fa",
+    "frozen_at": "2026-12-15",
+    "known_results_at_freeze": [
+      "S35",
+      "S36",
+      "S36-rev2",
+      "S37",
+      "S38",
+      "S39",
+      "S40",
+      "S41-A"
+    ],
+    "deviations": []
+  },
+  "code": {
+    "commit": "3f4cce5e3745d6b65464514f9dbf7eb7a461e053",
+    "dirty": true,
+    "source_index_artifact_id": "dirty_source_record",
+    "dirty_patch_artifact_id": null,
+    "untracked_source_artifact_ids": [
+      "s41b_common",
+      "s41b_matcher",
+      "s41b_stages",
+      "s41b_run"
+    ],
+    "third_party_locks": [
+      {
+        "runtime_used_by_s40": "/media/imc/data/mot-data/third_party/MOTIP/TrackEval",
+        "motip_git": {
+          "head_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+          "dirty": true,
+          "status_lines": [
+            "?? TrackEval/trackeval/__pycache__/",
+            "?? TrackEval/trackeval/datasets/__pycache__/",
+            "?? TrackEval/trackeval/metrics/__pycache__/",
+            "?? __pycache__/",
+            "?? configs/__pycache__/",
+            "?? data/__pycache__/",
+            "?? log/__pycache__/",
+            "?? models/__pycache__/",
+            "?? models/deformable_detr/__pycache__/",
+            "?? models/motip/__pycache__/",
+            "?? models/ops/MultiScaleDeformableAttention.cpython-312-x86_64-linux-gnu.so",
+            "?? models/ops/build/",
+            "?? models/ops/functions/__pycache__/",
+            "?? models/ops/modules/__pycache__/",
+            "?? structures/__pycache__/",
+            "?? utils/__pycache__/"
+          ]
+        },
+        "ref_trackeval_12c8791b_git": {
+          "head_commit": "12c8791b303e0a0b50f753af204249e622d0281a",
+          "dirty": true,
+          "status_lines": [
+            " M scripts/run_mot_challenge.py",
+            " M trackeval/datasets/mot_challenge_2d_box.py",
+            " M trackeval/metrics/hota.py",
+            " M trackeval/metrics/identity.py"
+          ]
+        },
+        "file_hashes": {
+          "s40_runtime_trackeval": {
+            "eval.py": {
+              "bytes": 11072,
+              "sha256": "559fe9dbc6c0fff7f8d81ad16f03bc2900f9e8e53f4f49cd4bdf0c24dd34eab5"
+            },
+            "datasets/mot_challenge_2d_box.py": {
+              "bytes": 23987,
+              "sha256": "625129937f555ed00e74d9ba1c17b95362150f5215fd980e6229041d2d12a780"
+            },
+            "metrics/hota.py": {
+              "bytes": 10516,
+              "sha256": "5e3c7a73b63fecd1b1486920c3a2e351e5e2177c24915f17062cd9a850ca908b"
+            },
+            "metrics/clear.py": {
+              "bytes": 9166,
+              "sha256": "ab3963eac401073fe1b2957c734af1e531368f42fca49627c14422350b2744f0"
+            },
+            "metrics/identity.py": {
+              "bytes": 6220,
+              "sha256": "1c03dcc408163b60d75fead91e8c48283df56842056417a5dad722b3b5251553"
+            }
+          },
+          "third_party_ref_trackeval": {
+            "eval.py": {
+              "bytes": 12591,
+              "sha256": "7190887a1ab116e302da5b6b57bbc36a7c38c4267984c1518f44a25f025680fe"
+            },
+            "datasets/mot_challenge_2d_box.py": {
+              "bytes": 23964,
+              "sha256": "706b182257a92fcbbc9a41127abffe31508a9496fe0d39a990204eda36c98ee0"
+            },
+            "metrics/hota.py": {
+              "bytes": 10489,
+              "sha256": "bf85a9e4f2270fb3a52f94b05382250f4b8804a39a897ea9dfbf97ff85bf331e"
+            },
+            "metrics/clear.py": {
+              "bytes": 9166,
+              "sha256": "ab3963eac401073fe1b2957c734af1e531368f42fca49627c14422350b2744f0"
+            },
+            "metrics/identity.py": {
+              "bytes": 6205,
+              "sha256": "33b4ef7e11a24c47c6060eb2464cb92167aea42e8c0e6f652b10ca317872028c"
+            }
+          }
+        },
+        "note": "S40 used MOTIP/TrackEval (commit ffc0e905) which matches third_party/TrackEval (12c8791b) HOTA algorithm cleanly and uses np.float32 box inputs in MotChallenge2DBox."
+      }
+    ],
+    "evaluator": "/media/imc/data/mot-data/third_party/MOTIP/TrackEval (MOTIP TrackEval MotChallenge2DBox + HOTA/CLEAR/Identity)",
+    "independent_auditor": "scripts/s41b_matcher.py"
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "dataset_revision": "a0ba42ac690c41e9850a20e76a0b9450a6fb6a47",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "split_sha256": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "s41a_receipt_sha256": "3c837d042d90ecbaa6db42eec223d5d622c8d0ae3c3ca726f9c8418c2b287b9c",
+    "s40_source_dir": "/media/imc/data/mot-data/runs/s40_m3_output_controls_v1_20261215/predictions",
+    "weights": [],
+    "gt_usage": "GT accessed offline strictly after locking all 32 condition files for B0 preprocessing check, B2 official TrackEval, and B3 prefix audit."
+  },
+  "scopes": [
+    {
+      "scope_id": "motion_dev8",
+      "dataset_split": "train_subset_8",
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frame_ranges": "1..seqLength (prefix 1..floor(T/2), suffix floor(T/2)+1..T)",
+      "purpose": "offline fixed-prefix suffix-geometry HOTA alignment audit",
+      "previous_use": "S35-S40 repeated dev set",
+      "weight_overlap_status": "in_yolox_train40_no_fresh_holdout_claim",
+      "evaluator_config_artifact_id": "b0_summary"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "R0",
+      "description": "prefix=A0 (1..floor(T/2)), suffix=A0 (floor(T/2)+1..T)",
+      "config_artifact_id": "b0_summary",
+      "baseline_condition": "R0",
+      "changed_factors": [
+        "none_full_video_ref"
+      ],
+      "fixed_factors": [
+        "prefix_xyxy",
+        "all_tracker_ids",
+        "all_scores",
+        "all_row_order"
+      ]
+    },
+    {
+      "condition": "X0",
+      "description": "prefix=A0 (1..floor(T/2)), suffix=MIX (floor(T/2)+1..T)",
+      "config_artifact_id": "b0_summary",
+      "baseline_condition": "R0",
+      "changed_factors": [
+        "suffix_xyxy_only"
+      ],
+      "fixed_factors": [
+        "prefix_xyxy",
+        "all_tracker_ids",
+        "all_scores",
+        "all_row_order"
+      ]
+    },
+    {
+      "condition": "R3",
+      "description": "prefix=M3 (1..floor(T/2)), suffix=M3 (floor(T/2)+1..T)",
+      "config_artifact_id": "b0_summary",
+      "baseline_condition": "R3",
+      "changed_factors": [
+        "none_full_video_ref"
+      ],
+      "fixed_factors": [
+        "prefix_xyxy",
+        "all_tracker_ids",
+        "all_scores",
+        "all_row_order"
+      ]
+    },
+    {
+      "condition": "X3",
+      "description": "prefix=M3 (1..floor(T/2)), suffix=MIX (floor(T/2)+1..T)",
+      "config_artifact_id": "b0_summary",
+      "baseline_condition": "R3",
+      "changed_factors": [
+        "suffix_xyxy_only"
+      ],
+      "fixed_factors": [
+        "prefix_xyxy",
+        "all_tracker_ids",
+        "all_scores",
+        "all_row_order"
+      ]
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "condition": "R0",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "condition": "X0",
+      "seed": "NA",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "condition": "R3",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "condition": "X3",
+      "seed": "73",
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b0_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:54:23.950761+08:00",
+      "ended_at": "2026-12-15T15:54:45.928106+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B0",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 21.977,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b1_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:54:45.928524+08:00",
+      "ended_at": "2026-12-15T15:54:46.231015+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B1",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.302,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b2_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-15T15:54:46.231849+08:00",
+      "ended_at": "2026-12-15T15:55:40.202605+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B2",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 1,
+      "elapsed_seconds": 53.971,
+      "failure_reason": "\nEvaluating 4 tracker(s) on 8 sequence(s) for 1 class(es) on MotChallenge2DBox dataset using the following metrics: HOTA, CLEAR, Identity, Count\n\n\nEvaluating R0\n\n\nEvaluating X0\n\n\nEvaluating R3\n\n\nEvaluating X3\n\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s41b_stages.py\", line 852, in <module>\n    main()\n  File \"/home/imc/yzy/MOT/scripts/s41b_stages.py\", line 846, in main\n    stage_b2()\n  File \"/home/imc/yzy/MOT/scripts/s41b_stages.py\", line 513, in stage_b2\n    assert all_th_ok, f\"19-threshold parity failed! max_tp_fp_fn={max_tp_fp_fn_diff}, max_ratio={max_th_ratio_diff}\"\nAssertionError: 19-threshold parity failed! max_tp_fp_fn=1, max_ratio=0.014197826385498047\n",
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": []
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b4_export_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:55:40.203551+08:00",
+      "ended_at": "2026-12-15T15:55:40.348801+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_run.py",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.145,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": [
+        "b0_summary",
+        "b1_summary",
+        "b2_summary",
+        "b3_summary"
+      ]
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b1_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:58:09.256489+08:00",
+      "ended_at": "2026-12-15T15:58:09.560983+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B1",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.304,
+      "failure_reason": null,
+      "parent_attempt_id": "s41b_b1_r1",
+      "supersedes": "s41b_b1_r1",
+      "reused_artifacts": [
+        "b0_summary"
+      ]
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b2_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:58:09.561334+08:00",
+      "ended_at": "2026-12-15T15:59:03.845852+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B2",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 54.284,
+      "failure_reason": null,
+      "parent_attempt_id": "s41b_b2_r1",
+      "supersedes": "s41b_b2_r1",
+      "reused_artifacts": [
+        "b0_summary"
+      ]
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b3_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T15:59:03.846549+08:00",
+      "ended_at": "2026-12-15T16:00:22.963998+08:00",
+      "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s41b_stages.py --stage B3",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 79.117,
+      "failure_reason": null,
+      "parent_attempt_id": null,
+      "supersedes": null,
+      "reused_artifacts": [
+        "b0_summary",
+        "b2_summary"
+      ]
+    },
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "attempt_id": "s41b_b4_export_r2",
+      "status": "COMPLETED",
+      "started_at": "2026-12-15T16:00:22.964855+08:00",
+      "ended_at": "2026-12-15T16:00:23.111728+08:00",
+      "command": "/home/imc/yzy/MOT/scripts/s41b_run.py --retry-from-b1",
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "elapsed_seconds": 0.147,
+      "failure_reason": null,
+      "parent_attempt_id": "s41b_b4_export_r1",
+      "supersedes": "s41b_b4_export_r1",
+      "reused_artifacts": [
+        "b0_summary",
+        "b1_summary",
+        "b2_summary",
+        "b3_summary"
+      ]
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "eval_id": "s41b_dev8_official_4conds",
+      "scope_id": "motion_dev8",
+      "status": "COMPLETED",
+      "output_artifact_id": "b2_summary"
+    }
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_percentage_points",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ_for_official_tables_and_TP_weighted_pooled_for_prefix_AssA",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": 0.0,
+    "precision_limitations": "single dev8 split overlapping YOLOX-X train40; descriptive round 1 only"
+  },
+  "training": null,
+  "environment_artifact_id": "environment_summary",
+  "resources": [
+    {
+      "run_id": "s41_hota_prefix_audit_v1_20261215",
+      "machine_alias": "local_server",
+      "gpu_model": "NONE_CPU_ONLY_NO_PROBE",
+      "physical_gpu_ids": [],
+      "CUDA_VISIBLE_DEVICES": "",
+      "logical_to_physical": "not_applicable_cpu_only",
+      "wall_seconds": 210.249,
+      "cpu_core_hours": 0.23361,
+      "gpu_device_hours": 0.0,
+      "peak_vram_mib": 0.0,
+      "peak_ram_gib_per_stage": {
+        "B0": 0.1448,
+        "B1": 0.0886,
+        "B2": 0.1235,
+        "B3": 0.2323,
+        "B4": 1.0529
+      },
+      "peak_ram_gib_max": 1.0529,
+      "extra_disk_gib": 0.0155,
+      "measurement_method": "per_stage_rusage_self_and_orchestrator_perf_counter",
+      "phase": "B0_B1_B2_B3_B4"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "learning_curves.csv / training",
+      "reason": "S41-B performs zero model training or fitting."
+    },
+    {
+      "file_or_field": "case_template.json",
+      "reason": "Template helper replaced by populated cases.jsonl."
+    },
+    {
+      "file_or_field": "Round 2 / val25 / test35 / SportsMOT / MOT17",
+      "reason": "Strictly out of scope; protocol mandates unconditional stop after B4 export."
+    }
+  ],
+  "limitations": [
+    "dev8 overlapped YOLOX-X train40 fine-tuning and was inspected across S35-S40.",
+    "A0/M3/MIX share identical upstream SAM 2.1 tracking IDs rather than independent trackers."
+  ],
+  "next_action": "Stop cleanly at STOP_PREFIX_CLAIM_NO_RETUNING; submit report bundle for independent audit and research review without running Round 2, val25, test35, or GPU."
+}

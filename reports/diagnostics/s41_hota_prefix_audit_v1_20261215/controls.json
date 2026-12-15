@@ -1,0 +1,115 @@
+{
+  "schema_version": "mot-report-v1",
+  "positive_witness_and_unit_controls_b1": {
+    "empty_frame": {
+      "passed": true
+    },
+    "exact_tie": {
+      "passed": true,
+      "gap": 0.0,
+      "strict_flagged": false
+    },
+    "rectangular_2x3_3x2": {
+      "passed": true,
+      "gap_23": 0.7,
+      "gap_32": 0.7
+    },
+    "duplicate_id_error": {
+      "passed": true
+    },
+    "infeasible_1x1_exclusion": {
+      "passed": true,
+      "infeasible": true,
+      "gap": "+inf"
+    },
+    "positive_witness_2frame": {
+      "passed": true,
+      "before_frame1_col": 0,
+      "after_frame1_col": 1,
+      "strict_diff_id_at_050": 1,
+      "case": {
+        "sequence": "witness_2f",
+        "frame": 1,
+        "original_gt_id": 1,
+        "gt_box_xywh": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "ref": {
+          "matched_accepted": true,
+          "assigned_tracker_id": 1,
+          "accepted_tracker_id": 1,
+          "assigned_pred_box_xywh": [
+            0.0,
+            0.0,
+            0.75,
+            1.0
+          ],
+          "local_iou": 0.75,
+          "global_G": 0.36857008022652193,
+          "weighted_GS": 0.27642756016989145,
+          "exclusion_gap": 0.0665216883635266,
+          "infeasible_exclusion": false
+        },
+        "intv": {
+          "matched_accepted": true,
+          "assigned_tracker_id": 2,
+          "accepted_tracker_id": 2,
+          "assigned_pred_box_xywh": [
+            0.0,
+            0.0,
+            0.7,
+            1.0
+          ],
+          "local_iou": 0.7,
+          "global_G": 0.3537563822027717,
+          "weighted_GS": 0.24762946754194018,
+          "exclusion_gap": 0.012491463295655703,
+          "infeasible_exclusion": false
+        }
+      }
+    }
+  },
+  "negative_controls_b3": {
+    "R0_vs_X0": {
+      "identity_copy": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "prefix_only": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "frozen_global_alignment": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "clear_prefix": {
+        "mismatched_gt_frames": 0,
+        "checked_gt_frames": 40734,
+        "passed": true
+      }
+    },
+    "R3_vs_X3": {
+      "identity_copy": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "prefix_only": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "frozen_global_alignment": {
+        "max_diff_matches_all_alphas": 0,
+        "passed": true
+      },
+      "clear_prefix": {
+        "mismatched_gt_frames": 0,
+        "checked_gt_frames": 40734,
+        "passed": true
+      }
+    }
+  }
+}
