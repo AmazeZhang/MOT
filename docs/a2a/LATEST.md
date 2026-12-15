@@ -1,7 +1,15 @@
 # Latest Experiment Handoff
 
+## 2026-12-15 · S43 研究端复核完成，维持 STOP_SUPPORT
+
+[权威回传 5ff5a15](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md) · [研究裁决及补档清单](../research/s43_round1_review_20261215.md)。A 的 GT 辅助 WITNESS 在 train32 相对 MK3 提升 1.211 HOTA、2.300 AssA，12 胜、14 平、6 负，IDSW 增加 36。机会门只过 1/3。SHARED 未评测，B/C/D 均未运行。
+
+**当前服务器任务仅为 S43 A 阶段只读补档。** 按[复核报告第 4 节](../research/s43_round1_review_20261215.md)从原 Stage A 计分 JSON、锁定候选图和两组原预测核对 CSV 与逐切点选环记录。缺件即登记，不重算预测或评分，不开 GPU，不修改原包，不启动第二轮。
+
+请将核对结果、逐视频统计、选环明细、原件哈希和缺件说明单独保存到 `reports/feasibility/s43_stage_a_evidence_addendum_v1/`，注明来源尝试 `attempt_003_stage_a_pass_eng_stop_support`。更新交接入口、报告索引和进度日志后停止，等待研究端复核。
+
 <!-- S43_STAGE_A_STOP_SUPPORT -->
-## 2026-12-15 · 当前唯一回传：S43 Round 1 Stage A 完成与停机（`STOP_SUPPORT` · 工程全过 · `train32` 机会门未过 · 纯 CPU `0.000 GPUh`）
+### 2026-12-15 · S43 Round 1 Stage A 服务器停机记录（`STOP_SUPPORT` · 纯 CPU `0.000 GPUh`）
 
 - **状态声明**：服务器端按 [`S43_SHARED_VIEW_CYCLES_TASK.md`](S43_SHARED_VIEW_CYCLES_TASK.md) 与 [`s43_shared_view_cycles_v1_20261215.yaml`](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml)（`62290e6`）新建隔离脚本 `scripts/s43_{common,mk3,graph,solver,features,stage_a,export}.py` 执行 **Stage A**：全部工程、锁定、单测与 `dev8 MK3` 逐字节复现通过（含允许 `2/2` 非科学修复，`attempt_001/002` 已留证），但 **`train32` GT `WITNESS` 机会门（`1/3 PASS -> STOP_SUPPORT`）未达启动 GPU 阈值**，已依协议干净终止并跳过 Stages B/C/D、完成双独立只读审阅后停机（纯 CPU `CUDA_VISIBLE_DEVICES=""`, `0.0 GPUh`, `gpu_probed = false`, `111.205s <= 3.0h`, `0.1235 GiB <= 2.0 GiB`, `1,141.3 MiB <= 32 GiB`, GPU `0/5` 与 `dev8` GT 零触碰，未自动 `commit/push`）。
 - **Stage A 工程与盲态构图结果（`PASS`）**：
@@ -14,7 +22,7 @@
   - **门槛判定**：`ΔHOTA = +1.210666 (< +2.00 FAIL)`、`ΔAssA = +2.300173 (< +3.00 FAIL)`、`12/32` 序列严格胜（`>= 8 PASS`）→ **依协议 `STOP_SUPPORT`，Stages B/C/D（含 GPU DINOv2、`48` 标定臂、`14` `dev8` 臂及 `dev8` GT 读取）全部 `NOT_RUN`**（限缩于 15 帧邻块 `<=8` 顶点持续 ID 重排，不作为所有后处理路径的不可能证明）。
 - **双独立审阅与精确下一步**：
   - [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/EXPERIMENT_AUDIT.md) = **`PASS_WITH_CAVEATS`**（`18/18` `artifacts.json` SHA-256 精确通过、`max_abs_diff = 0.000e+00`、`independent_reproduction: NOT_RUN`）；[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/CLAIMS_FROM_RESULTS.md) 明确仅 Stage A 资产与机会门结果成立，B/C/D 均未执行；
-  - **精确下一步**：待用户审核是否提交推送当前 S43 Stage A 报告与脚本，由研究端决定是否转向非“15 帧持续 ID 重排”的断裂重连/密集分量或其他研究方向（不改切点阈值重跑当前设计）。
+  - 服务器回传已由研究端在 `5ff5a15` 接收，后续决定见页首。
 
 [S43 Stage A 报告](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md) · [实验审计](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s43_shared_view_cycles_v1_20261215/CLAIMS_FROM_RESULTS.md) · [协议 v1](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml)
 

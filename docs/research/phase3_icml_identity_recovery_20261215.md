@@ -1,6 +1,8 @@
 # Phase 3｜ICML 2027 研究决策：何时有足够证据改变身份分配？
 
-2026-12-15 · 依据研究端 `5358696` 和服务器回传 `1c08f88`。[S43 任务书](../a2a/S43_SHARED_VIEW_CYCLES_TASK.md) · [协议 v1](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml) · [七组数学夹具](../../manifests/fixtures/s43_cycle_contract_v1.json)。本页是研究计划，尚无 S43 实验成绩。
+> 2026-12-15 [S43 首轮复核](s43_round1_review_20261215.md)确认 A 阶段机会门未过，维持 `STOP_SUPPORT`。共享视图未评测。以下保留实验前计划。
+
+2026-12-15 · 依据研究端 `5358696` 和服务器回传 `1c08f88`。[S43 任务书](../a2a/S43_SHARED_VIEW_CYCLES_TASK.md) · [协议 v1](../../manifests/protocols/s43_shared_view_cycles_v1_20261215.yaml) · [七组数学夹具](../../manifests/fixtures/s43_cycle_contract_v1.json)。
 
 ## 先做一个可以被推翻的选择
 

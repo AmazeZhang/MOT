@@ -2513,3 +2513,10 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 隔离 `train32`（`34,231` 帧）官方 TrackEval 机会门结果为 `BASE = 81.272388 HOTA (90.401530 DetA / 73.091614 AssA / 83.240683 IDF1 / 95.816392 MOTA / 1,027 IDSW)` 对比 `WITNESS`（`tau=0` 下仅选中 `46` 个环 / `95` 个移动顶点）`= 82.483053 HOTA (90.271378 DetA / 75.391787 AssA / 84.925673 IDF1 / 95.808178 MOTA / 1,063 IDSW)`：增量 `HOTA +1.210666`（未达 `+2.00`）、`AssA +2.300173`（未达 `+3.00`）、序列胜场 `12/32`（达到 `>= 8`），`1/3 PASS -> STOP_SUPPORT`。按协议停止条件自动终止，Stage B（单卡 DINOv2 特征提取）、Stage C（48 组 `train32` 标定）与 Stage D（14 组 `dev8` 对比与 `dev8` GT 读取）均严格未运行（`NOT_RUN`）。
 - 报告包与双独立只读审阅已归档至 [reports/feasibility/s43_shared_view_cycles_v1_20261215/](../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md)（`artifacts.json` `18/18` 校验精确通过、`max_csv_diff = 0.000e+00`），审阅结论见 [EXPERIMENT_AUDIT.md](../reports/feasibility/s43_shared_view_cycles_v1_20261215/EXPERIMENT_AUDIT.md)（`PASS_WITH_CAVEATS`，`independent_reproduction: NOT_RUN`）与 [CLAIMS_FROM_RESULTS.md](../reports/feasibility/s43_shared_view_cycles_v1_20261215/CLAIMS_FROM_RESULTS.md)；已同步更新 [reports/README.md](../reports/README.md) 与 [docs/a2a/LATEST.md](a2a/LATEST.md)。未执行 `git commit/push`。
 - 下一步：维持 `STOP_SUPPORT` 结论，不重调切口/阈值或运行 Stages B/C/D；等待研究端复核 Stage A 证据及用户决定是否提交当前工作区。
+
+## 2026-12-15 · S43 A 阶段研究端复核，关闭本轮
+
+- 快进至 `5ff5a15`。对照[原报告](../reports/feasibility/s43_shared_view_cycles_v1_20261215/README.md)与冻结协议，保存[复核与补档清单](research/s43_round1_review_20261215.md)，同步交接入口、报告索引、原研究计划及创新登记。
+- 核对 18 项归档（16 项直接匹配、2 项 CSV 在内存恢复 CRLF）、7 份脚本、9 份协议依赖、任务与协议、8 项 MK3 哈希记录、40 段帧数、2+64 行成绩和 14 个未跑占位。CPU 求解器通过 7 个夹具、300 组矩阵和另 300 个随机图的枚举及冲突选择对拍。
+- train32 的 WITNESS 对 BASE 提升 1.210666 HOTA、2.300173 AssA，12 胜、14 平、6 负，IDSW 增加 36，机会门只过 1/3。维持 `STOP_SUPPORT`。未独立复跑 TrackEval，未评测 SHARED 或 dev8，未启动 GPU。
+- 下一步仅在下次同步时从 Stage A 原计分文件、候选图和既有预测核对落盘 CSV 并补选环明细。缺件标缺，不重跑。
