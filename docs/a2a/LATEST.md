@@ -1,6 +1,20 @@
 # Latest Experiment Handoff
 
-## 2026-12-16 · S46 v1 执行完成并按门停机（`STOP_CURRENT_METHOD` · `0.4863 GPUh` · 零 `dev8`/tracker rollout）
+## 当前 · 2026-12-16 · S47 v1 在线身份管理，设计已冻结，未下发、未实现、未运行
+
+[服务器任务书](S47_ONLINE_LIFECYCLE_TASK.md) · [科学协议](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml) · [合成夹具](../../manifests/fixtures/s47_lifecycle_v1.json) · [错误画像字段](../../manifests/fixtures/s47_residual_schema_v1.json)。协议 SHA256 为 `5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b`。S47 尚无报告。最近一次实际回传为下方 S46，结论不变。
+
+**下一步** 仅在用户下发 S47 v1 后，由服务器实现隔离入口并从 A0 开始。先核验 28 项仓库文件锁、历史缓存、环境及真实命令，再在已核实的物理 1 上做 A1 多锚对齐与 0020 冒烟。严禁物理 0/5 探测和使用。通过才自动进入 B 无 GT 推理，锁定后进入 C 评分回传，C 后必停。总计最多 10 小时、6 GPUh、一次兼容修复。拉取本身不启动实验。
+
+限定重复使用的 motion_dev8。11 臂各自独立传播，MIX 唯一选 W。相对 S0_MIX、S0_DET、REF_MK3 分别要求 HOTA ≥+1.50、AssA ≥+2.50、IDF1 ≥+1.00、DetA ≥−0.30 点、IDSW 不增、HOTA 至少胜 5/8 段。全过也只交研究端裁决一次独立确认。完整失败停止 v1，证据不足单列。不得自动训练、扩库、提交榜单或声称复现与创新。
+
+## 历史 · 2026-12-16 · S46 研究端验收，STOP_CURRENT_METHOD
+
+[回传 9ef736e](../../reports/diagnostics/s46_memory_interaction_v1_20261216/README.md) · [研究复核及门槛勘误](../research/s46_round1_review_20261216.md) · [逐段差异](../research/s46_full_vs_direct_20261216.csv) · [双人事件](../research/s46_shared_pair_transitions_20261216.csv)。C 通过 4/6，损失下降 0.002836 < 0.010，有真身时准确率仅提高 0.123 个百分点，未达 2 个百分点。整表净多判对 6 条。未运行任何闭环或 dev8。
+
+S46 不再执行实验。首次失败的既有审计补录独立于 S47，不阻塞新任务。补录时单独放在 reports/diagnostics/s46_round1_evidence_addendum_v1/。附首次 B 失败尝试 JSON、脱敏日志、已有预检、s46_stage_b.py 修复差异和 r0 → r1 → C 关系，说明失败资源计入情况。无法恢复的材料逐项写明缺失。保留原包，不重跑、不启用 GPU、不启动第二轮。强在线参照规格见上方 S47。
+
+## 历史 · 2026-12-16 · S46 v1 执行完成并按门停机（`STOP_CURRENT_METHOD` · `0.4863 GPUh` · 零 `dev8`/tracker rollout）
 
 [权威报告](../../reports/diagnostics/s46_memory_interaction_v1_20261216/README.md) · [实验审计](../../reports/diagnostics/s46_memory_interaction_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/diagnostics/s46_memory_interaction_v1_20261216/CLAIMS_FROM_RESULTS.md) · [任务书](S46_MEMORY_INTERACTION_TASK.md) · [协议 v1](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)
 

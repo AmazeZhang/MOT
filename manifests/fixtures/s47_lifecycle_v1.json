@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic contract tests only. Never use as research evidence.",
+  "birth": {
+    "columns": ["det_score", "area", "occ_fraction", "max_box_iou", "dup_fraction", "S0", "CTI_RELAX_ONLY", "CTI_NO_NEGATIVE", "S1"],
+    "codes": {"R": "pre-reject", "P": "accepted box only", "N": "accepted box with negative point", "D": "post-reject duplicate"},
+    "assumptions": "One candidate after association. Nonempty prompt mask. At least one valid component when occ>0.35. Fractions are operands for comparisons.",
+    "rows": [
+      [0.5,400,0.30,0.2,0.00,"R","P","P","P"],
+      [0.7,500,0.35,0.2,0.03,"R","P","P","P"],
+      [0.7,500,0.55,0.2,0.03,"R","P","P","N"],
+      [0.7,500,0.56,0.2,0.00,"R","R","R","R"],
+      [0.7,500,0.40,0.46,0.00,"R","R","R","R"],
+      [0.7,500,0.40,0.2,0.04,"R","P","D","D"],
+      [0.7,399,0.10,0.1,0.00,"R","R","R","R"]
+    ],
+    "same_frame": {"initial_tracks":0,"ordered_disjoint_indices":[0,1],"boxes_xyxy":[[50,50,100,100],[50,50,100,100]],"nonempty_masks_fill_boxes":true,"expected_accepted":{"S0":2,"CTI_RELAX_ONLY":2,"CTI_DYNAMIC_ONLY":1,"CTI_NO_NEGATIVE":1,"S1":1}}
+  },
+  "memory": [
+    {"t":101,"birth":1,"eligible_promotions":[10,20,30,40,50,60,70,80,90,100],"fifo_times":[86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],"read_cond":[1,40,50,60,70,80],"read_spatial":[95,96,97,98,99,100],"recent_ptr_count":15,"total_ptr_count_before_split":21},
+    {"t":106,"birth":1,"eligible_promotions":[10,20,30,40,50,60,70,80,90],"fifo_times":[90,91,92,93,94,95,96,97,98,99],"read_cond":[1,50,60,70,80,90],"read_spatial":[],"recent_ptr_count":9,"total_ptr_count_before_split":15},
+    {"t":116,"birth":1,"eligible_promotions":[10,20,30,40,50,60,70,80,90,100],"fifo_times":[90,91,92,93,94,95,96,97,98,99,100],"read_cond":[1,60,70,80,90,100],"read_spatial":[],"recent_ptr_count":0,"total_ptr_count_before_split":6}
+  ],
+  "overlap_columns":["area_i","area_j","intersection","IoMin","IoU","motion_trigger"],
+  "overlap":[[100,40,36,0.9,0.34615384615384615,false],[100,80,80,1.0,0.8,false],[100,100,90,0.9,0.8181818181818182,true],[0,0,0,0,0,false]],
+  "arbitration_columns":["i_birth","j_birth","i_score","j_score","i_previous_mean","j_previous_mean","distance_sq","loser"],
+  "arbitration":[[1,9,1,7,4,7,1,"i"],[1,9,3,9,9,9,6,"j"],[1,9,3,9,9,9,7,"i"],[1,9,4,7,9,9,7,"j"],[1,1,7,7,7,7,0,"j"]],
+  "arbitration_assumptions":"Triggered, i ID 1, j ID 2, both histories available.",
+  "factorial_synthetic_hota_by_S0_to_S7":[60,61,62,63,63,64,67,68],
+  "factorial_expected":{"CTI":1,"ACM":3,"MGG":4,"CTI_ACM":0,"CTI_MGG":0,"ACM_MGG":2,"CTI_ACM_MGG":0}
+}

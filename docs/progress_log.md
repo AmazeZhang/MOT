@@ -2586,3 +2586,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **Stage C（`16.32 s` / 纯 CPU `0.0000 GPUh` / `s46_recompute_from_table.py` 误差 `0.0` `PASS`）：** `train32_gt.npz` 标注得 `n_cls0 = 2,845`、`n_cls1 = 6,439`、`n_cls2 = 2,518`（`n_pos12 = 8,957`）；`28` 折评估 / `24` 次 L-BFGS-B 拟合全部收敛（`max_grad_inf = 6.616e-07 <= 1e-5`）。Pooled OOF NLL：`PRIOR = 1.007018`，`BASE = 0.227536`，`B* = DIRECT = 0.210544`，`ADD = 0.210867`，`SHAM = 0.210988`，`PRODUCT = 0.211189`，**`FULL = 0.207709`**。Gate C `4/6` 通过（每折类支持 `>= 25`、`4/4` 折与 `21/32` 视频胜 `B*`、类 0 错认率差 `+0.001757 <= +0.005`），**总体 NLL 降幅 `+0.002836 < 0.010` 与 `pos12` 准确率差 `+0.001228 < +0.020` 未过** → **`STOP_CURRENT_METHOD`**。`BASE -> FULL` 降幅的 `85.7%` 来自无交叉网格的 `DIRECT`（`SINGLE + CHAIN`）。
 - 报告与双独立只读审阅归档至 [reports/diagnostics/s46_memory_interaction_v1_20261216/](../reports/diagnostics/s46_memory_interaction_v1_20261216/README.md)，结论见 [EXPERIMENT_AUDIT.md](../reports/diagnostics/s46_memory_interaction_v1_20261216/EXPERIMENT_AUDIT.md)（`PASS_WITH_CAVEATS`，`independent_reproduction: NOT_RUN`）与 [CLAIMS_FROM_RESULTS.md](../reports/diagnostics/s46_memory_interaction_v1_20261216/CLAIMS_FROM_RESULTS.md)；同步更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未自动 `commit/push`。
 - 下一步：维持 `STOP_CURRENT_METHOD`，等待用户确认何时提交推送，由研究端决定是否转向不依赖弱四格交互的新方案或强基线系统复核。
+
+## 2026-12-16 · S46 Round 1 研究端复核
+
+- 从 99eeb69 快进至 9ef736e。[复核及判门勘误](research/s46_round1_review_20261216.md)核对 30 个清单文件、9 份源码、6 个协议锁及训练侧 32 段历史记录。按导出系数、标准化参数和盲表独立重算 82,614 组概率及损失，最大误差 5.33×10⁻¹⁵，核对 7/28/224 行总体、分折、分视频主要指标。未从原图、GT 匹配或拟合独立重跑。
+- [逐视频结果](research/s46_full_vs_direct_20261216.csv)与[事后双人核查](research/s46_shared_pair_transitions_20261216.csv)。FULL 相对 DIRECT 改对 62、改错 56。2,645 个共享两候选且真身在内的事件中，双方互换均为 18 次。维持 C 门 4/6 和 STOP_CURRENT_METHOD，无 dev8 或闭环。
+- 已同步 LATEST、报告索引和创新台账。下一次服务器交接只补既有首次失败与重试关系材料，原包只读，不启动新实验。研究端后续核对强在线参照的配置。
+
+## 2026-12-16 · S47 v1 在线身份管理研究设计冻结
+
+- 在 9ef736e 的 S46 回传及工作区结案复核基础上完成[任务书](a2a/S47_ONLINE_LIFECYCLE_TASK.md)、[协议](../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml)、[合成夹具](../manifests/fixtures/s47_lifecycle_v1.json)和[残余错误字段](../manifests/fixtures/s47_residual_schema_v1.json)。冻结时间 21:45:48 +08:00，协议 SHA256 为 `5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b`。已同步任务入口、创新台账及报告索引。S46 保持关闭，旧失败补录独立处理。
+- 本地只读核验 28 项文件哈希、任务书 28 个本地链接、S44 对应八段 7,565 帧、S42 的 24 个历史预测哈希条目、S40/S42 共 4 个总体和 32 个逐段历史锚点记录，四类计数逐段求和一致。核对 11 组矩阵、88 个任务、83,215 帧次、34/272 行预期覆盖、18 项判门数量及阶段预算。复算合成出生、记忆、IoU、仲裁和七项效应，修正 t=116 样例漏列第 100 帧写入后全部通过。仅检查 Git 内的记录与设计算术，未重建历史预测、未调用 SAM 或 TrackEval。
+- 工程实现、实际环境和数据锁、GPU 数值与成本、GT 评测均未执行。预设门槛用于分配后续验证资源，不能从重复使用的 dev8 外推到 test35。下一步由用户将 S47 v1 交给服务器后实施 A0，通过后按 A1 → B → C 逐门推进并停机。未提交或推送。

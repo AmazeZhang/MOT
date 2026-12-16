@@ -1,0 +1,45 @@
+{
+  "schema_id": "s47_residual_v1",
+  "kind": "column contract, not measured data",
+  "view": "MIX",
+  "unit": "One record per key; use null plus missing_reason for undefined ratios. Counts are integers. Rates in [0,1]. Frame and detector indices follow the protocol.",
+  "files": {
+    "evidence/coverage.csv": {
+      "key": ["arm","sequence"],
+      "coverage": "11 x 8",
+      "fields": ["frames","det_hi","det_lo","matched_hi","matched_lo","recoveries","birth_candidates","birth_accepted","birth_reject_area","birth_reject_box","birth_reject_occ","birth_reject_empty","birth_reject_dup","negative_boxes","negative_points","same_frame_rechecks","emitted_rows","emitted_without_det","acm_promotions","acm_extra_reads","no_recent_spatial_reads","no_recent_ptr_reads","motion_edges","motion_suppressions","motion_retirements","active_object_steps","missing_reason"]
+    },
+    "evidence/common_detection.csv": {
+      "key": ["arm","sequence"],
+      "coverage": "11 x 8 with S0 as comparator",
+      "fields": ["s0_det_rows","arm_det_rows","intersection","s0_only","arm_only","gt_matched_common","eligible_pairs","correct_s0","correct_arm","corrected","harmed","both_wrong","both_correct","missing_reason"]
+    },
+    "evidence/residual_counts.csv": {
+      "key": ["arm","sequence","event_type"],
+      "coverage": "unique(S0,S7,W) x 8 x all event_types incl zeros",
+      "fields": ["numerator","denominator","rate","unit","gt_role","source_locator","missing_reason"]
+    },
+    "evidence/idsw_flags.csv.gz": {
+      "key": ["arm","sequence","frame","gt_id"],
+      "coverage": "all MIX CLEAR switches in unique(S0,S7,W)",
+      "fields": ["previous_frame","previous_tid","current_tid","gap","gap_bin","candidate_available","birth_rejected","duplicate_birth","raw_collision","reciprocal_swap","prior_write_disagreement","unclassified","trace_key"]
+    },
+    "evidence/pair_cases.jsonl": {
+      "key": ["case_id"],
+      "coverage": "case sampling specified in task, may be shared with cases.jsonl by explicit locator",
+      "fields": ["arm","sequence","frames","det_keys","gt_ids","local_tids","comparison","selection","before","after","other_identity_effect","trace_key"]
+    }
+  },
+  "event_types": {
+    "detector_miss": "GT-frame / eligible pedestrian GT-frames",
+    "rejected_true_birth": "rejected candidate / high matched-to-GT birth candidates without existing same-GT emitted owner",
+    "duplicate_birth": "birth / accepted births",
+    "long_gap_new_id": "changed ID / CLEAR reacquisitions with >=16 intervening unmatched frames",
+    "raw_collision": "trigger edge / unordered active pairs before suppression",
+    "reciprocal_swap": "participating switch / CLEAR IDSW",
+    "prior_write_disagreement": "flagged switch / CLEAR IDSW",
+    "unclassified": "unclassified switch / CLEAR IDSW"
+  },
+  "gap_bins": ["0","1-6","7-15","16-25","26+"],
+  "notes": "Flags may overlap. Neither a causal decomposition of AssA nor independent samples. Null rate if denominator zero. No withheld split data."
+}
