@@ -1,6 +1,14 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-16 · S47 v1 Round 1 于 Stage A1 依规停机（`STOPPED` / **`INCONCLUSIVE`** · `0.101760 GPUh` · 零 Stage B/C）
+## 当前 · 2026-12-16 · S47 v1.1 一次工程纠偏获准，待下发，未运行
+
+[续跑任务书](S47_ONLINE_LIFECYCLE_RESUME_V1_1.md) · [增补协议](../../manifests/protocols/s47_online_lifecycle_v1_1_20261216.yaml) · [合成验收用例](../../manifests/fixtures/s47_resume_v1_1.json) · [研究复核](../research/s47_a1_review_20261216.md) · [最近的权威回传 350d750](../../reports/feasibility/s47_online_lifecycle_v1_20261216/README.md)。增补协议 SHA256 为 `16c17994064cb52ddeec27bc2aac7aacd94f49b20c33905d81c7bfc16d811aa1`。
+
+v1 在 A1 因 S0 历史不一致停止，结论 INCONCLUSIVE，无闭环成绩。用户同意单次工程纠偏和沿用原累计上限。**下一步为用户下发 v1.1 后，服务器从新版 A0 开始。** 拉取不启动。原包只读，先补现存证据，使用新入口恢复所有组共享的活动轨迹重提示，核验长期参考存储、实际分支与完整导出。通过后 A1 只用已核实空闲的物理 1。所有阶段禁止探测或使用 0、5。
+
+最高剩余 A1 1,793 单卡秒，B 5.40 GPUh，含工程的新增墙钟总计最多 29,580 秒。逐门通过自动进入 B 和 C。保持 11 组、三视图、MIX 唯一选 W 和 18 项晋级门，预测及盲态证据锁定后才在 C 读 GT。任何硬门失败或预计超限就停，禁止再修再跑。C 回传后必停。尚无 v1.1 结果。
+
+## 历史 · 2026-12-16 · S47 v1 Round 1 于 Stage A1 依规停机（`STOPPED` / **`INCONCLUSIVE`** · `0.101760 GPUh` · 零 Stage B/C）
 
 [权威报告](../../reports/feasibility/s47_online_lifecycle_v1_20261216/README.md) · [实验审计](../../reports/feasibility/s47_online_lifecycle_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s47_online_lifecycle_v1_20261216/CLAIMS_FROM_RESULTS.md) · [任务书](S47_ONLINE_LIFECYCLE_TASK.md) · [协议 v1](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml)
 

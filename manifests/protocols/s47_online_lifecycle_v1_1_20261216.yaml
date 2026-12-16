@@ -1,0 +1,75 @@
+protocol_id: s47_online_lifecycle_v1_1_20261216
+version: "1.1"
+design_frozen_at: "2026-12-16T23:27:00+08:00"
+status: APPROVED_DESIGN_NOT_DISPATCHED_NOT_IMPLEMENTED_NOT_RUN
+base_commit: 350d750f9a95035336700bb18f2876786146439c
+task: docs/a2a/S47_ONLINE_LIFECYCLE_RESUME_V1_1.md
+fixture: manifests/fixtures/s47_resume_v1_1.json
+authorization: "2026-12-16 user approved one engineering correction and a v1.1 handoff. No execution until user dispatch to server. No new scientific round or extra retry."
+inherits:
+  protocol: manifests/protocols/s47_online_lifecycle_v1_20261216.yaml
+  task: docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md
+  prior_report: reports/feasibility/s47_online_lifecycle_v1_20261216
+  prior_decision: INCONCLUSIVE
+  knowledge: "A0 records and failed A1 r0/r1 including dancetrack0020 f96 tid38 inspected. No S47 dev GT, TrackEval results, winner, B run, S7 smoke, measured projection or numeric parity table."
+  resolution: |
+    This is a delta to the pinned v1 design, not a standalone v1 configuration. Validate all parent hashes before resolving it. Parent base_commit identifies the original design base, not the current server HEAD. Resolve paths, commands, version/status, engineering checks, remaining caps and repair authority according to this amendment. Retain parent data, research question, controls, all 11 trajectories per video, seed, GT policy, intervention definitions, execution order, tiebreaks, views, effects, diagnostic schema and gates exactly. Carry forward all 28 parent locks. Save the resolved scientific configuration and machine-readable diff against the parent before GPU use. Never mutate either input. Unresolved conflict stops execution.
+  immutable_sections: [research, data, factorial, controls, execution, birth, acm, motion, render, evaluation]
+  locks_normalization: "Exact SHA256 on Git blobs. For text checkout only also record disk hash and allow a verified CRLF to LF match to Git as in v1. Binary inputs always exact."
+paths_override:
+  under_data_output: runs/s47_online_lifecycle_v1_1_20261216
+  report: reports/feasibility/s47_online_lifecycle_v1_1_20261216
+  script_prefix: scripts/s47r_
+  policy: "New isolated run and immutable attempts only. Parent scripts, reports and run are read-only. Historical cache solely for comparison and REF_MK3. No smoke reuse for B."
+execution_addendum:
+  responsibility: "Server implements new isolated entrypoints, resolved commands, fixtures, logs and report per task. No current executable resume command. Implement and validate one coherent correction before releasing A1. No retries on failed acceptance."
+  A0:
+    device: CPU_ONLY
+    requirements:
+      - "Request only existing r0 preflight, pre-export tooling, old smoke cache audit and cost evidence. Record unavailable items, no reconstruction of missing telemetry by rerun."
+      - "Parent A0 plus byte-level ordered image and seqinfo content digests for all eight videos. No GT. Verify all parent controls, source and input locks. Lock new sources, dependencies, configs, full commands and N/A omissions."
+      - "Shared active high-confidence box re-prompt in all 11 arms per s36_engine.py lines 778-834. Never recover, suppress or birth twice. Track reprompted_tids separately. Preserve FIFO logic and pre-update motion history. No new long-term reference on that frame."
+      - "Bound stored mature extra references at five and pending at two without changing any selected frame or tensor. No extra high-resolution masks. Prove equivalence through t=1216 and release on retirement."
+      - "Run both synthetic fixtures, exercise production branches and both report paths including incomplete, full pass, one fail and tie, and reject corrupted mock files before scoring. No synthetic table in research reports."
+    on_pass: A1
+  A1:
+    device: "Verified physical 1 UUID only"
+    order: [s36_297, fp32_24, bf16_24, edge_tests, S0_full583, S0_prefix200, verify_S0, S7_full583, S7_prefix200, verify_S7, projection]
+    telemetry: "Persist outputs, failures and resources immediately by substep, including the complete 48 case records, 0020 f96 tid38 trace and 3-view hashes. Retain all original precision and prefix gates. S0 must reproduce 18423 historical rows and all 3 hashes. No partial pass. Stop immediately on infeasible projections."
+    projection: "Use unrounded seconds. 1.5 * max(full_worker_s) * 83215 / 583 + all omitted B worker initialization seconds <= 19440 GPU seconds. Include warmup and rendering. Also apply v1 disk, VRAM, wall and remaining-total projections before B. Recheck using actual verified dispatch plan."
+    on_pass: B
+  B:
+    required: "Fresh original 88 jobs. No GT. Verify S0 views at each sequence completion, M-off and M-on logging, reprompt and attempted writes, true read ages, recovery cross-tabs, detection ownership and all original blind ledgers. All original 272 predictions, 88 ledgers and 88 caches hash locked. Fail closed on any actual or projected cap breach."
+    on_pass: C
+  C:
+    device: CPU_ONLY
+    required: "Rehash all locked B files before first GT access. One official evaluation and original parity gates. Restore post-preprocessing identity mapping and genuine collateral effects. Full/partial report and Git-only gate/effect replay per task. No further execution."
+    on_finish: STOP_AND_RETURN
+  on_failure: INCONCLUSIVE_STOP_AND_RETURN
+  scientific_gate: "Unchanged parent evaluation, one W on MIX, all 18 checks. Complete verified failure STOP_LIFECYCLE_V1. Pass ELIGIBLE_FOR_SEPARATE_CONFIRMATION only."
+budget:
+  units: "seconds for actual occupied single-GPU time summed across devices and wall time. GiB for storage and memory."
+  prior_measured: {A0_worker_s: 5.648, A1_r0_gpu_s: 38.6394, A1_r1_gpu_s: 327.6973, attempt_span_s: 424.37494, disk_GiB_reported: 0.010540}
+  prior_reserved: {A0_wall_s: 6000, A1_wall_s: 420, engineering_s: 6000, A1_gpu_s: 367, A0_disk_GiB: 0.01, A1_disk_GiB: 0.02}
+  reserve_rule: "Conservative prior debit, not measured labor. Charge the larger of prior reservation and higher documented cost against each original limit; never refund reserve. Engineering is included in wall time. Include failed attempts and initialization. Stop if infeasible."
+  remaining_max:
+    A0: {wall_s: 8400, gpu_s: 0, disk_GiB: 0.99}
+    A1: {wall_s: 3180, gpu_s: 1793, disk_GiB: 1.98}
+    B: {wall_s: 10800, gpu_s: 19440, disk_GiB: 18}
+    C: {wall_s: 7200, gpu_s: 0, disk_GiB: 4}
+    total: {wall_s: 29580, engineering_s_included: 12000, gpu_s: 21233, disk_GiB: 24.97}
+  parent_cap: {wall_s: 36000, engineering_s_included: 18000, gpu_s: 21600, disk_GiB: 25}
+  original_compatibility_repairs_left: 0
+  approved_engineering_corrections: 1
+  additional_retries: 0
+  safety: "Inherit parent allowlist, UUID preflight, CPU/RAM/VRAM caps, stop and monitoring rules. Store a separate preflight per attempt. No probing or use of physical 0 or 5. No process interference."
+locks_sha256:
+  docs/a2a/S47_ONLINE_LIFECYCLE_RESUME_V1_1.md: "27c9ac170a1d6f48827455b7b6ca7b853b825014685cba10186465b257e15842"
+  manifests/fixtures/s47_resume_v1_1.json: "2a77ea91490eb5c311558127b7a795ec67ff99c60f963619ad51843df4fa8db4"
+  manifests/protocols/s47_online_lifecycle_v1_20261216.yaml: "5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b"
+  docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md: "09c6890c50dd960e182be8b0a05049e07f3d2d53712572259495fb3a3f4989cf"
+  reports/feasibility/s47_online_lifecycle_v1_20261216/artifacts.json: "12e4cc663f391943cb58ac0f711075d66c21ead51f2b96c00b35d0c30bc0c961"
+  reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/source_hashes.json: "2be748d9f7b1e218414828272c2d7f909dd6cd48ad10c660a42c9562ca8f6ec3"
+  reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/attempts.json: "63d69171f092f6e721a174a78113d9f8bac20e46296a123b18dbe6c1d4e54b03"
+  reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/runtime_lock.json: "cd016697de403270d6d09f214f63a753e38682875e00ea23af14aefa468a5332"
+  reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/stage_a1_s0_0020_divergence.json: "5fcf36d5e627350dddb4e750e400241f4dabc2f6c074030f8674acc0df874f7d"

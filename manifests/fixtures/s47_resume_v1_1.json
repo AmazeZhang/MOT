@@ -1,0 +1,41 @@
+{
+  "scope": "Synthetic engineering checks only. No real GT, images, predictions or decision evidence.",
+  "reprompt": {
+    "columns": ["case","incoming","recovered","suppressed","matched_conf","has_modal_box","raw_logit","expected_box_calls"],
+    "rows": [
+      ["f96_like",true,false,false,0.6109739542007446,true,-0.392578125,1],
+      ["zero_logit",true,false,false,0.50,true,0,1],
+      ["no_modal",true,false,false,0.75,false,3,1],
+      ["valid",true,false,false,0.50,true,2,0],
+      ["low",true,false,false,0.49,false,-1,0],
+      ["unmatched",true,false,false,null,true,-1,0],
+      ["recovered",true,true,false,0.90,true,-2,0],
+      ["suppressed",true,false,true,0.90,false,-2,0],
+      ["newborn",false,false,false,0.90,false,-2,0]
+    ],
+    "scope_of_count": "Only the shared active-track box re-prompt branch; omit calls in birth and LOST recovery.",
+    "mock": "For each triggering row simulate successful re-prompt at t=100 with logit=19.625 and a nonempty mask, no neighbor. Check normal FIFO write, zero long-term promotion, one detection owner, no new ID. Also test empty re-prompt mask with logit=-0.5: matched-box fallback, no FIFO write and no promotion."
+  },
+  "bounded_acm": {
+    "birth": 1, "first_promotion": 10, "last_promotion": 1200, "step": 10,
+    "expected_at_read": [
+      {"t":25,"cond":[1]},
+      {"t":26,"cond":[1,10]},
+      {"t":101,"cond":[1,40,50,60,70,80]},
+      {"t":1216,"cond":[1,1160,1170,1180,1190,1200]}
+    ],
+    "max_mature_extras":5, "max_pending":2, "after_retirement":0
+  },
+  "export": {
+    "defaults": {"HOTA":60,"DetA":80,"AssA":45,"IDF1":60,"MOTA":85,"IDSW":80,"FP":160,"FN":240,"Frag":40},
+    "counts_per_video_divisor":8,
+    "rules":"Fill all 34 aggregates and 272 video rows. Divide only counts by 8 for each video. Apply overrides to both scopes before division. Use synthetic anchor references matching the test arms. Only the test harness may inject synthetic values.",
+    "overrides":{"S7_MIX":{"HOTA":62,"AssA":48,"IDF1":62},"S1_RAW":{"HOTA":70},"S3_DET":{"HOTA":72}},
+    "cases":[
+      {"id":"pass","W":"S7","passed":18,"decision":"ELIGIBLE_FOR_SEPARATE_CONFIRMATION"},
+      {"id":"miss_one","change":{"REF_MK3":{"HOTA":60.75}},"W":"S7","passed":17,"decision":"STOP_LIFECYCLE_V1"},
+      {"id":"missing","omit":["S7_MIX","dancetrack0020"],"W":null,"passed":null,"decision":"INCONCLUSIVE"},
+      {"id":"tie","change":{"S1_MIX":{"HOTA":62,"AssA":48,"IDF1":62}},"W":"S1","passed":18,"decision":"ELIGIBLE_FOR_SEPARATE_CONFIRMATION"}
+    ]
+  }
+}
