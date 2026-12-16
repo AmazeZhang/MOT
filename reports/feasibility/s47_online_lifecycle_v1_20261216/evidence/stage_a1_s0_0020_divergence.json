@@ -1,0 +1,31 @@
+{
+  "s47_s0_0020_rows": 18476,
+  "s36_s0_0020_rows": 18423,
+  "prefix200_exact_match_within_s47": true,
+  "divergence": {
+    "first_divergent_frame": 96,
+    "exact_parity_frames": "1..95",
+    "diffs_at_first_frame": [
+      {
+        "tid": 38,
+        "s47_modal_box": [
+          963.7163696289062,
+          457.083740234375,
+          1026.614501953125,
+          658.2241821289062
+        ],
+        "s36_modal_box": [
+          967.5,
+          464.0625,
+          1020.0,
+          645.46875
+        ],
+        "s47_ell": -0.392578125,
+        "s36_ell": 19.625,
+        "s47_has_det": 1,
+        "s36_has_det": 1
+      }
+    ]
+  },
+  "root_cause_in_source": "scripts/s47_engine.py omitted s36_engine.py:782-808 active high-conf re-prompt when not has_mask (cur_ell <= 0.0)."
+}

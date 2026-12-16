@@ -1,0 +1,706 @@
+{
+  "schema_version": "mot-report-v1",
+  "run_id": "s47_online_lifecycle_v1_20261216",
+  "status": "STOPPED",
+  "final_stage": "A1",
+  "decision": "INCONCLUSIVE",
+  "generated_at": "2026-12-16T22:20:47.951125+08:00",
+  "code_commit": "09da7602f33ac681ae5e305d5cafd37b2a542e58",
+  "protocol": {
+    "protocol_id": "s47_online_lifecycle_v1_20261216",
+    "version": 1,
+    "protocol_sha256": "5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b",
+    "deviations": []
+  },
+  "training": null,
+  "repairs": [
+    {
+      "repair_id": "repair_001_api_hook_and_sdpa_ctx",
+      "reason": "PyTorch 2.5 register_forward_hook(..., with_kwargs=True) passes 4 args (module, args, kwargs, result); also switched deprecated sdp_kernel reuse to per-call sdpa_kernel(SDPBackend.MATH).",
+      "failed_attempt": {
+        "attempt_id": "stage_a1_parity_smoke",
+        "status": "FAILED",
+        "started_at": "2026-12-16T22:12:09.196893+08:00",
+        "ended_at": "2026-12-16T22:12:47.836278+08:00",
+        "wall_seconds": 38.6394,
+        "command": [
+          "/media/imc/data/mot-data/envs/sam2/bin/python",
+          "/home/imc/yzy/MOT/scripts/s47_stage_a1.py",
+          "--worker",
+          "--expected-uuid",
+          "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "--expected-phys",
+          "1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "exit_code": 1,
+        "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/attempts/stage_a1_parity_smoke.log",
+        "log_sha256": "1ffa9c6e711f71e7484c21020906d1db7ece472dc8426027e924693bdb3dceb7"
+      },
+      "failed_gpu_hours": 0.010733,
+      "pre_hashes": {
+        "s47_parity.py": "8c92f7de5481df38b877fcfc8358791d134e5707238baf6af9c53f50d62cce1c",
+        "s47_stage_a1.py": "a70a95c9a76e52fd08339f1f1b046ce590fa0732e27606ef3d4376d28cdcb5c7"
+      },
+      "post_hashes": {
+        "s47_parity.py": "36384a5c828ca9992f2e9d62fb1029c24c0dccd35c54211d81e0014045d23214",
+        "s47_stage_a1.py": "a9ec828c7e6add39b5b1c87d3bad24d9d678bee207f88cbb6a14319e82ac7372"
+      },
+      "patch_sha256": "9152c25e9b9e6adbb32d442aacfcdfb730c9025fb522276a8e4780bc0963f79d"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "learning_curves / checkpoint_selection",
+      "reason": "NOT_APPLICABLE_ZERO_TRAINABLE_PARAMS_FROZEN_SAM21"
+    },
+    {
+      "file_or_field": "stage_b / stage_c / 88_rollouts / 272_predictions / TrackEval_scores / residual_diagnostics",
+      "reason": "NOT_RUN_STOPPED_AT_STAGE_A1_S0_0020_PARITY_FAILURE_AND_1_REPAIR_EXHAUSTED"
+    },
+    {
+      "file_or_field": "parity_fp32_bf16.json / parity.csv / smoke.json / projection.json",
+      "reason": "NOT_WRITTEN_WORKER_EXITED_AT_LINE_348_BEFORE_SUMMARY_EXPORT_ONLY_LOGS_AND_S0_0020_NPZ_PRESERVED"
+    }
+  ],
+  "scopes": [
+    {
+      "scope_id": "motion_dev8",
+      "dataset_split": "DanceTrack motion_dev",
+      "sequences": [
+        "dancetrack0012",
+        "dancetrack0020",
+        "dancetrack0024",
+        "dancetrack0033",
+        "dancetrack0037",
+        "dancetrack0044",
+        "dancetrack0053",
+        "dancetrack0086"
+      ],
+      "frame_ranges": "1..seqLength (7,565 frames)",
+      "purpose": "Stage A0-C online C/A/M lifecycle ablation",
+      "previous_use": "Repeatedly inspected dev8",
+      "weight_overlap_status": "detector_trained_on_train40",
+      "evaluator_config_artifact_id": "runtime_lock"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "S0_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S0_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S0_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S7_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S7_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S7_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S1_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S1_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S1_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S2_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S2_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S2_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S3_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S3_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S3_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S4_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S4_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S4_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S5_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S5_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S5_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S6_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S6_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "S6_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_RELAX_ONLY_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_RELAX_ONLY_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_RELAX_ONLY_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_DYNAMIC_ONLY_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_DYNAMIC_ONLY_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_DYNAMIC_ONLY_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_NO_NEGATIVE_RAW",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_NO_NEGATIVE_MIX",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "CTI_NO_NEGATIVE_DET",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    },
+    {
+      "condition": "REF_MK3",
+      "description": "S47 11x3 rollout or REF_MK3",
+      "config_artifact_id": "runtime_lock",
+      "baseline_condition": "S0_MIX",
+      "changed_factors": "C/A/M",
+      "fixed_factors": "S26 YOLOX-X, CleanSamModels"
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S0_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S0_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S0_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S7_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S7_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S7_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S1_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S1_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S1_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S2_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S2_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S2_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S3_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S3_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S3_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S4_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S4_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S4_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S5_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S5_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S5_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S6_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S6_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "S6_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_RELAX_ONLY_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_RELAX_ONLY_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_RELAX_ONLY_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_DYNAMIC_ONLY_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_DYNAMIC_ONLY_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_DYNAMIC_ONLY_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_NO_NEGATIVE_RAW",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_NO_NEGATIVE_MIX",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "CTI_NO_NEGATIVE_DET",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    },
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "condition": "REF_MK3",
+      "seed": 73,
+      "scope_id": "motion_dev8",
+      "expected_sequences": 8
+    }
+  ],
+  "attempts": [
+    {
+      "stage": "A0",
+      "attempt_id": "stage_a0",
+      "status": "COMPLETED",
+      "started_at": "2026-12-16T22:11:50.590818+08:00",
+      "ended_at": "2026-12-16T22:11:56.238846+08:00",
+      "wall_seconds": 5.648,
+      "exit_code": 0,
+      "parent_attempt_id": "",
+      "supersedes": ""
+    },
+    {
+      "stage": "A1",
+      "attempt_id": "stage_a1_parity_smoke",
+      "status": "FAILED",
+      "started_at": "2026-12-16T22:12:09.196893+08:00",
+      "ended_at": "2026-12-16T22:12:47.836278+08:00",
+      "wall_seconds": 38.6394,
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "/home/imc/yzy/MOT/scripts/s47_stage_a1.py",
+        "--worker",
+        "--expected-uuid",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "--expected-phys",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "exit_code": 1,
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/attempts/stage_a1_parity_smoke.log",
+      "log_sha256": "1ffa9c6e711f71e7484c21020906d1db7ece472dc8426027e924693bdb3dceb7",
+      "failure_reason": "PYTORCH25_FORWARD_HOOK_4ARG_SIGNATURE",
+      "parent_attempt_id": "stage_a0",
+      "supersedes": ""
+    },
+    {
+      "stage": "A1",
+      "attempt_id": "stage_a1_parity_smoke_r1",
+      "status": "FAILED",
+      "started_at": "2026-12-16T22:13:27.268387+08:00",
+      "ended_at": "2026-12-16T22:18:54.965758+08:00",
+      "wall_seconds": 327.6973,
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "/home/imc/yzy/MOT/scripts/s47_stage_a1.py",
+        "--worker",
+        "--expected-uuid",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "--expected-phys",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "exit_code": 1,
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/attempts/stage_a1_parity_smoke_r1.log",
+      "log_sha256": "9c9d3018f4e05a8fb5b16191655b7ebf53bbdaf5e48c35952720d63ac1e59760",
+      "supersedes": "stage_a1_parity_smoke",
+      "failure_reason": "S0_0020_SMOKE_RAW_PARITY_DIVERGENCE_AT_FRAME_96",
+      "parent_attempt_id": "stage_a0"
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "run_id": "s47_online_lifecycle_v1_20261216",
+      "eval_id": "trackeval_dev8_34",
+      "scope_id": "motion_dev8",
+      "status": "NOT_RUN",
+      "output_artifact_id": ""
+    }
+  ],
+  "resources": [
+    {
+      "stage": "A0",
+      "wall_seconds": 5.648,
+      "gpu_hours": 0.0,
+      "peak_vram_gib": 0.0,
+      "new_disk_gib": 5.6e-05,
+      "max_rss_mib": 1191.27,
+      "devices": "CPU_ONLY"
+    },
+    {
+      "stage": "A1",
+      "wall_seconds": 366.3367,
+      "gpu_hours": 0.10176,
+      "peak_vram_gib": "NOT_RECORDED_FAILED_BEFORE_SUMMARY",
+      "new_disk_gib": 0.010484,
+      "max_rss_mib": "NOT_RECORDED_FAILED_BEFORE_SUMMARY",
+      "devices": "phys:1(GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e)"
+    }
+  ],
+  "inputs": {
+    "weights": [
+      {
+        "name": "sam2.1_hiera_large.pt",
+        "source_url": "Apache-2.0 local weight",
+        "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+        "training_data": "SA-V",
+        "overlap_audit": "Unknown",
+        "artifact_id": "runtime_lock"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+--- /media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/repairs/s47_parity_r0.py	2026-12-16 22:13:17.001277869 +0800
++++ /home/imc/yzy/MOT/scripts/s47_parity.py	2026-12-16 22:13:17.053279785 +0800
+@@ -126,7 +126,7 @@
+     # Hook memory_attention to compare exact packed memory & pos tensors + num_obj_ptr_tokens
+     captured: list[dict] = []
+ 
+-    def _hook(_mod, args, kwargs):
++    def _hook(_mod, args, kwargs, result):
+         captured.append(
+             {
+                 "memory": kwargs["memory"].detach().clone(),
+@@ -136,7 +136,11 @@
+         )
+ 
+     handle = sam.memory_attention.register_forward_hook(_hook, with_kwargs=True)
+-    math_ctx = torch.backends.cuda.sdp_kernel(enable_flash=False, enable_mem_efficient=False, enable_math=True) if precision == "fp32" else nullcontext()
++
++    def _math_ctx():
++        if precision == "fp32":
++            return torch.nn.attention.sdpa_kernel(torch.nn.attention.SDPBackend.MATH)
++        return nullcontext()
+ 
+     cases_log = []
+     max_diffs = {
+@@ -170,7 +174,7 @@
+ 
+                 captured.clear()
+                 ctx = torch.autocast("cuda", dtype=torch.bfloat16) if precision == "bf16" else nullcontext()
+-                with torch.inference_mode(), math_ctx, ctx:
++                with torch.inference_mode(), _math_ctx(), ctx:
+                     batched, rmeta = _batched_propagate_tracks_s47(
+                         sam=sam,
+                         tracks=tracks,
+@@ -190,7 +194,7 @@
+                     cond_dict = {cf: ce for cf, ce in tr.active_cond_entries(cur_t, acm_enabled=True)}
+                     non_cond_dict = dict(tr.fifo_slots)
+                     captured.clear()
+-                    with torch.inference_mode(), math_ctx, ctx:
++                    with torch.inference_mode(), _math_ctx(), ctx:
+                         ref = sam.track_step(
+                             frame_idx=cur_t,
+                             is_init_cond_frame=False,
+
+--- /media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/repairs/s47_stage_a1_r0.py	2026-12-16 22:13:17.005278017 +0800
++++ /home/imc/yzy/MOT/scripts/s47_stage_a1.py	2026-12-16 22:13:17.097281406 +0800
+@@ -161,8 +161,16 @@
+         "MKL_NUM_THREADS": "4",
+         "PYTHONNOUSERSITE": "1",
+     }
++    att_id = "stage_a1_parity_smoke"
++    supersedes_id = ""
++    if (RUN / "attempts" / f"{att_id}.log").exists():
++        supersedes_id = att_id
++        idx_r = 1
++        while (RUN / "attempts" / f"stage_a1_parity_smoke_r{idx_r}.log").exists():
++            idx_r += 1
++        att_id = f"stage_a1_parity_smoke_r{idx_r}"
+     att = run_subproc(
+-        "stage_a1_parity_smoke",
++        att_id,
+         [
+             str(SAM_PY),
+             str(ROOT / "scripts/s47_stage_a1.py"),
+@@ -175,6 +183,7 @@
+         RUN / "attempts",
+         extra_env=env_gpu,
+     )
++    att["supersedes"] = supersedes_id
+     write_json(st_a1 / "attempt_stage_a1.json", att)
+     if att["exit_code"] != 0:
+         raise RuntimeError(f"Stage A1 failed (exit={att['exit_code']}): see {att['log_path']}")

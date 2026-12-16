@@ -1,0 +1,97 @@
+{
+  "schema_version": "mot-report-v1",
+  "stage_a0": {
+    "at": "2026-12-16T22:11:56.238846+08:00",
+    "started_at": "2026-12-16T22:11:50.590818+08:00",
+    "stage": "A0",
+    "decision": "PASS_TO_A1",
+    "passed": true,
+    "gpu_probed": false,
+    "gpu_hours": 0.0,
+    "gt_read": false,
+    "wall_seconds": 5.648,
+    "new_disk_gib": 5.6e-05,
+    "max_rss_mib": 1191.27,
+    "repo_locks_verified": 28,
+    "total_dev8_frames": 7565,
+    "fixtures": {
+      "passed": true,
+      "birth_rows_checked": 7,
+      "same_frame_checked": 5,
+      "memory_cases_checked": 3,
+      "overlap_cases_checked": 4,
+      "arbitration_cases_checked": 5,
+      "factorial_checked": true
+    },
+    "historical_24_hashes_verified": 24,
+    "planned_rollouts": 88
+  },
+  "stage_a1_s0_0020_divergence": {
+    "s47_s0_0020_rows": 18476,
+    "s36_s0_0020_rows": 18423,
+    "prefix200_exact_match_within_s47": true,
+    "divergence": {
+      "first_divergent_frame": 96,
+      "exact_parity_frames": "1..95",
+      "diffs_at_first_frame": [
+        {
+          "tid": 38,
+          "s47_modal_box": [
+            963.7163696289062,
+            457.083740234375,
+            1026.614501953125,
+            658.2241821289062
+          ],
+          "s36_modal_box": [
+            967.5,
+            464.0625,
+            1020.0,
+            645.46875
+          ],
+          "s47_ell": -0.392578125,
+          "s36_ell": 19.625,
+          "s47_has_det": 1,
+          "s36_has_det": 1
+        }
+      ]
+    },
+    "root_cause_in_source": "scripts/s47_engine.py omitted s36_engine.py:782-808 active high-conf re-prompt when not has_mask (cur_ell <= 0.0)."
+  },
+  "repairs": [
+    {
+      "repair_id": "repair_001_api_hook_and_sdpa_ctx",
+      "reason": "PyTorch 2.5 register_forward_hook(..., with_kwargs=True) passes 4 args (module, args, kwargs, result); also switched deprecated sdp_kernel reuse to per-call sdpa_kernel(SDPBackend.MATH).",
+      "failed_attempt": {
+        "attempt_id": "stage_a1_parity_smoke",
+        "status": "FAILED",
+        "started_at": "2026-12-16T22:12:09.196893+08:00",
+        "ended_at": "2026-12-16T22:12:47.836278+08:00",
+        "wall_seconds": 38.6394,
+        "command": [
+          "/media/imc/data/mot-data/envs/sam2/bin/python",
+          "/home/imc/yzy/MOT/scripts/s47_stage_a1.py",
+          "--worker",
+          "--expected-uuid",
+          "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "--expected-phys",
+          "1"
+        ],
+        "cwd": "/home/imc/yzy/MOT",
+        "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "exit_code": 1,
+        "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_20261216/attempts/stage_a1_parity_smoke.log",
+        "log_sha256": "1ffa9c6e711f71e7484c21020906d1db7ece472dc8426027e924693bdb3dceb7"
+      },
+      "failed_gpu_hours": 0.010733,
+      "pre_hashes": {
+        "s47_parity.py": "8c92f7de5481df38b877fcfc8358791d134e5707238baf6af9c53f50d62cce1c",
+        "s47_stage_a1.py": "a70a95c9a76e52fd08339f1f1b046ce590fa0732e27606ef3d4376d28cdcb5c7"
+      },
+      "post_hashes": {
+        "s47_parity.py": "36384a5c828ca9992f2e9d62fb1029c24c0dccd35c54211d81e0014045d23214",
+        "s47_stage_a1.py": "a9ec828c7e6add39b5b1c87d3bad24d9d678bee207f88cbb6a14319e82ac7372"
+      },
+      "patch_sha256": "9152c25e9b9e6adbb32d442aacfcdfb730c9025fb522276a8e4780bc0963f79d"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "mot-report-v1",
+  "omissions": [
+    {
+      "file_or_field": "learning_curves / checkpoint_selection",
+      "reason": "NOT_APPLICABLE_ZERO_TRAINABLE_PARAMS_FROZEN_SAM21"
+    },
+    {
+      "file_or_field": "stage_b / stage_c / 88_rollouts / 272_predictions / TrackEval_scores / residual_diagnostics",
+      "reason": "NOT_RUN_STOPPED_AT_STAGE_A1_S0_0020_PARITY_FAILURE_AND_1_REPAIR_EXHAUSTED"
+    },
+    {
+      "file_or_field": "parity_fp32_bf16.json / parity.csv / smoke.json / projection.json",
+      "reason": "NOT_WRITTEN_WORKER_EXITED_AT_LINE_348_BEFORE_SUMMARY_EXPORT_ONLY_LOGS_AND_S0_0020_NPZ_PRESERVED"
+    }
+  ]
+}

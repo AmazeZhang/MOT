@@ -1,12 +1,23 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-16 · S47 v1 在线身份管理，设计已冻结，未下发、未实现、未运行
+## 当前 · 2026-12-16 · S47 v1 Round 1 于 Stage A1 依规停机（`STOPPED` / **`INCONCLUSIVE`** · `0.101760 GPUh` · 零 Stage B/C）
 
-[服务器任务书](S47_ONLINE_LIFECYCLE_TASK.md) · [科学协议](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml) · [合成夹具](../../manifests/fixtures/s47_lifecycle_v1.json) · [错误画像字段](../../manifests/fixtures/s47_residual_schema_v1.json)。协议 SHA256 为 `5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b`。S47 尚无报告。最近一次实际回传为下方 S46，结论不变。
+[权威报告](../../reports/feasibility/s47_online_lifecycle_v1_20261216/README.md) · [实验审计](../../reports/feasibility/s47_online_lifecycle_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s47_online_lifecycle_v1_20261216/CLAIMS_FROM_RESULTS.md) · [任务书](S47_ONLINE_LIFECYCLE_TASK.md) · [协议 v1](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml)
 
-**下一步** 仅在用户下发 S47 v1 后，由服务器实现隔离入口并从 A0 开始。先核验 28 项仓库文件锁、历史缓存、环境及真实命令，再在已核实的物理 1 上做 A1 多锚对齐与 0020 冒烟。严禁物理 0/5 探测和使用。通过才自动进入 B 无 GT 推理，锁定后进入 C 评分回传，C 后必停。总计最多 10 小时、6 GPUh、一次兼容修复。拉取本身不启动实验。
+1. **执行摘要与硬预算合规（`STOPPED` at `A1` -> **`INCONCLUSIVE`**）：** 自 `09da760` 按 [S47 任务书](S47_ONLINE_LIFECYCLE_TASK.md) 与 [协议 v1](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml)（SHA256 `5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b`）实现隔离脚本 `scripts/s47_*.py`（`11` 个文件，`scripts/s47_recompute_from_table.py` 只读校验 `PASS`）。总墙钟 `371.9847 s`（`0.1033 h <= 10.0 h`）、物理 GPU 1 `0.101760 GPUh <= 6.00 GPUh`、新增磁盘 `0.010540 GiB <= 25.0 GiB`；定向预检仅探测 `{1,2,3,4,6,7}` 并选中物理卡 `1`（`GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e`），物理 GPU `0/5` 零探测零触碰。
+2. **Stage A0（`PASS_TO_A1`，纯 CPU `5.648 s`，`gt_read = false`）：** 通过全部 `28/28` 仓库文件锁（`4/28` S40/S42 CSV 按 LF/`git HEAD` 校验）、SAM 2.1-L / `final.pth` / S40 mix（`alpha=0.9076528040395438`）/ TrackEval（`ffc0e905ac196a603027eca8d18fb0dff48c8bcc`）、`8/8` `motion_dev8` 序列（`7,565` 帧）S26/S36/`img1`、`s47_lifecycle_v1.json` 全部离线夹具及 `24/24` 历史 `S42-004` `MIX/DET/MK3` 哈希。
+3. **Stage A1（`STOPPED` / **`INCONCLUSIVE`**，`0.101760 GPUh`，唯一允许兼容修复已耗尽）：**
+   - `r0`（`38.6394 s`, `0.010733 GPUh`）因 PyTorch 2.5 `register_forward_hook(..., with_kwargs=True)` 4 参签名触发 `TypeError`，耗尽协议唯一允许的 `1` 次兼容修复（`repair_001`：4 参 hook + `sdpa_kernel(SDPBackend.MATH)` + `_r1` 覆盖标记，补丁哈希 `9152c25e...`）。
+   - `r1`（`327.6973 s`, `0.091027 GPUh`）在控制流上越过 `run_s0_parity_suite`、`K={1,2,4,6}` FP32/BF16 多锚点与 `run_a1_edge_tests`（因提前退出未落盘 `parity_fp32_bf16.json`/`parity.csv`/`smoke.json`/`projection.json`），于 `scripts/s47_parity.py:348` 因 `S0 0020 smoke RAW sha mismatch` 退出（`62e6a77a...` vs `f2a9dc76...`）。
+   - **纯 CPU 根因定位（`evidence/stage_a1_s0_0020_divergence.json`）：** `S0_0020_full.npz`（`18,476` 行）与 `S36 dancetrack0020.npz`（`18,423` 行）在 `1..95` 帧完全一致（且 `prefix200` 自洽），首次分叉发生在 **`frame = 96, tid = 38`**（`S47 ell = -0.392578125` vs `S36 ell = 19.625`），原因为 `scripts/s47_engine.py` 漏搬 `scripts/s36_engine.py:782-808`（当活跃已匹配高置信轨迹 `not has_mask` 即 `cur_ell <= 0.0` 时的 SAM 重提示逻辑）。因 `compatibility_repairs: 1` 已耗尽且修复属于跟踪逻辑而非兼容层，按协议就地停机，严禁第二次重跑。
+4. **Stage B & C（严格 `NOT_RUN` · 没有工程证据的分支不作科学否定）：** `88` 次 rollout、`272` 条 `per_sequence_metrics` 与 `34` 条 `aggregate_metrics` 全标 `NOT_RUN`（`NOT_RUN_STOPPED_AT_STAGE_A1_INCONCLUSIVE`），`dev8_gt_read = false`。`C`、`A`、`M` 及所有对照均无工程证据支持或否定。
+5. **双独立只读审阅与下一步：** 审计判定 `PASS_WITH_CAVEATS`（`independent_reproduction: NOT_RUN`），未自动 `commit/push`。**下一步：** 确认是否先提交推送 Round 1 `INCONCLUSIVE` 档案；由研究端决定是否在未来新版协议（如 `S47 v2`）中补回 `s36_engine.py:782-808` 重提示并在 `run_a1_edge_tests()` 后立即落盘 `parity_fp32_bf16.json` 后再从 `A0 -> A1` 重新下发。
 
-限定重复使用的 motion_dev8。11 臂各自独立传播，MIX 唯一选 W。相对 S0_MIX、S0_DET、REF_MK3 分别要求 HOTA ≥+1.50、AssA ≥+2.50、IDF1 ≥+1.00、DetA ≥−0.30 点、IDSW 不增、HOTA 至少胜 5/8 段。全过也只交研究端裁决一次独立确认。完整失败停止 v1，证据不足单列。不得自动训练、扩库、提交榜单或声称复现与创新。
+## 历史 · 2026-12-16 · S47 v1 在线身份管理，设计冻结（已被上方 Round 1 `INCONCLUSIVE` 归档取代）
+
+[服务器任务书](S47_ONLINE_LIFECYCLE_TASK.md) · [科学协议](../../manifests/protocols/s47_online_lifecycle_v1_20261216.yaml) · [合成夹具](../../manifests/fixtures/s47_lifecycle_v1.json) · [错误画像字段](../../manifests/fixtures/s47_residual_schema_v1.json)。协议 SHA256 为 `5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b`。
+
+**原设计要点：** 限定重复使用的 `motion_dev8`，11 臂各自独立传播、MIX 唯一选 W，总计最多 10 小时、6 GPUh、1 次兼容修复。Round 1 已完成 A0 并于 A1 `r1` 依规停机，见上方正式回传。
 
 ## 历史 · 2026-12-16 · S46 研究端验收，STOP_CURRENT_METHOD
 

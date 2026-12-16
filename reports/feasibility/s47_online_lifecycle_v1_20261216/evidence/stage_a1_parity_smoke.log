@@ -1,0 +1,28 @@
+/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 185, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 142, in main
+    return _worker_main(args.expected_uuid, args.expected_phys)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 70, in _worker_main
+    fp32_parity = run_multi_anchor_parity(device, precision="fp32")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_parity.py", line 174, in run_multi_anchor_parity
+    batched, rmeta = _batched_propagate_tracks_s47(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_engine.py", line 233, in _batched_propagate_tracks_s47
+    pix_feat_with_mem = sam.memory_attention(
+                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/media/imc/data/mot-data/envs/sam2/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/imc/data/mot-data/envs/sam2/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1844, in _call_impl
+    return inner()
+           ^^^^^^^
+  File "/media/imc/data/mot-data/envs/sam2/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1801, in inner
+    hook_result = hook(self, args, kwargs, result)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_multi_anchor_parity.<locals>._hook() takes 3 positional arguments but 4 were given

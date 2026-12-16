@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 194, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 142, in main
+    return _worker_main(args.expected_uuid, args.expected_phys)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_stage_a1.py", line 77, in _worker_main
+    smoke_proj = run_a1_smoke_and_projection(device, hist_0020_map)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47_parity.py", line 348, in run_a1_smoke_and_projection
+    assert sh_got == sh_exp, f"S0 0020 smoke {v} sha mismatch: {sh_got} vs {sh_exp}"
+           ^^^^^^^^^^^^^^^^
+AssertionError: S0 0020 smoke RAW sha mismatch: 62e6a77a70b3abb26e608104819c53e4db96ca3c089fbfdb4a3c00d25e1742d8 vs f2a9dc76a1234f6439edc467f06be3f7be03b7842595df2b74829152452e20cb
