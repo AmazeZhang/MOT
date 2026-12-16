@@ -1,0 +1,132 @@
+[
+  {
+    "attempt_id": "stage_b_score_F",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions F --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u00_F --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/F.json",
+    "started_at": "2026-12-16T01:28:33.818951+08:00",
+    "finished_at": "2026-12-16T01:29:10.113409+08:00",
+    "elapsed_seconds": 36.29445294314064,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_F.log",
+    "log_sha256": "74ada71c672193f316116785c33ce43486c2e10473f8896e92a3313a04ef6e21"
+  },
+  {
+    "attempt_id": "stage_b_score_R",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions R --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u01_R --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/R.json",
+    "started_at": "2026-12-16T01:29:10.114144+08:00",
+    "finished_at": "2026-12-16T01:29:46.156383+08:00",
+    "elapsed_seconds": 36.04223576397635,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_R.log",
+    "log_sha256": "a728145323811707cb53414680dedb00664ebc842644a50cdbea65789fadd972"
+  },
+  {
+    "attempt_id": "stage_b_score_VIDEO",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions VIDEO --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u02_VIDEO --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/VIDEO.json",
+    "started_at": "2026-12-16T01:29:46.157425+08:00",
+    "finished_at": "2026-12-16T01:30:24.198152+08:00",
+    "elapsed_seconds": 38.040722734993324,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_VIDEO.log",
+    "log_sha256": "4e2e9c58c6c2f048af881a2c3f9a9a2317edb00527599aff46b170ca01561e48"
+  },
+  {
+    "attempt_id": "stage_b_score_GROUP",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions GROUP --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u03_GROUP --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/GROUP.json",
+    "started_at": "2026-12-16T01:30:24.199856+08:00",
+    "finished_at": "2026-12-16T01:31:00.809074+08:00",
+    "elapsed_seconds": 36.60921703185886,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_GROUP.log",
+    "log_sha256": "77f6a7728365ec2d9cccb28dea9792280bae629d86058c49a309a6cfe0377067"
+  },
+  {
+    "attempt_id": "stage_b_score_SPLIT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions SPLIT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u04_SPLIT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/SPLIT.json",
+    "started_at": "2026-12-16T01:31:00.810841+08:00",
+    "finished_at": "2026-12-16T01:31:38.693753+08:00",
+    "elapsed_seconds": 37.88290839199908,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_SPLIT.log",
+    "log_sha256": "b1093b084c076500c38b4f45f3117062ddd4da338bb32ad5142939affee4b970"
+  },
+  {
+    "attempt_id": "stage_b_score_FLAT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions FLAT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u05_FLAT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/FLAT.json",
+    "started_at": "2026-12-16T01:31:38.695413+08:00",
+    "finished_at": "2026-12-16T01:32:15.823426+08:00",
+    "elapsed_seconds": 37.1280100021977,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_FLAT.log",
+    "log_sha256": "6517edad4fec40a7a482040eba78bc0970a41b15fa67d5a4a25aafeb5266690c"
+  },
+  {
+    "attempt_id": "stage_b_score_CUT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions CUT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u06_CUT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/CUT.json",
+    "started_at": "2026-12-16T01:32:15.825103+08:00",
+    "finished_at": "2026-12-16T01:32:52.242621+08:00",
+    "elapsed_seconds": 36.4175146559719,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_CUT.log",
+    "log_sha256": "3d4ef1e6401410d3ff2c9ea15baf5b9c9329b1a1725e8a1cf92ca28248f1a36b"
+  },
+  {
+    "attempt_id": "stage_b_score_ANCHOR_F",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions ANCHOR_F --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u07_ANCHOR_F --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/ANCHOR_F.json",
+    "started_at": "2026-12-16T01:32:52.244328+08:00",
+    "finished_at": "2026-12-16T01:33:28.520738+08:00",
+    "elapsed_seconds": 36.27640756010078,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_ANCHOR_F.log",
+    "log_sha256": "1fbbd56ee6a454a68545230e8ef83f3ca9a75f60e8ac1c368ae573cedfb947d5"
+  },
+  {
+    "attempt_id": "stage_b_score_ANCHOR_R",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions ANCHOR_R --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u08_ANCHOR_R --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/ANCHOR_R.json",
+    "started_at": "2026-12-16T01:33:28.522388+08:00",
+    "finished_at": "2026-12-16T01:34:04.744130+08:00",
+    "elapsed_seconds": 36.22174095804803,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_ANCHOR_R.log",
+    "log_sha256": "f8efe800af00f40b819c132f0c219151dfe2b3c03e3d5a8b40590b5ef9efb4f7"
+  },
+  {
+    "attempt_id": "stage_b_score_ANCHOR_SPLIT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions ANCHOR_SPLIT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u09_ANCHOR_SPLIT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/ANCHOR_SPLIT.json",
+    "started_at": "2026-12-16T01:34:04.745767+08:00",
+    "finished_at": "2026-12-16T01:34:41.036524+08:00",
+    "elapsed_seconds": 36.29075674479827,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_ANCHOR_SPLIT.log",
+    "log_sha256": "282811763410388d071565b554acde42d73f4391dca90ba9e82489af2398ba58"
+  },
+  {
+    "attempt_id": "stage_b_score_ANCHOR_CUT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions ANCHOR_CUT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u10_ANCHOR_CUT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/ANCHOR_CUT.json",
+    "started_at": "2026-12-16T01:34:41.037244+08:00",
+    "finished_at": "2026-12-16T01:35:17.639485+08:00",
+    "elapsed_seconds": 36.60223589511588,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_ANCHOR_CUT.log",
+    "log_sha256": "19145e91a7a8cd509261e41835866f187a66cf22945573357f734baaa9e96815"
+  },
+  {
+    "attempt_id": "stage_b_score_GT_SPLIT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions GT_SPLIT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u11_GT_SPLIT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/GT_SPLIT.json",
+    "started_at": "2026-12-16T01:35:17.641134+08:00",
+    "finished_at": "2026-12-16T01:35:53.447452+08:00",
+    "elapsed_seconds": 35.806317121954635,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_GT_SPLIT.log",
+    "log_sha256": "d22ecc8c48a6e32f17051575cdfa2864b6adbef17b295024ec79f9b47d029403"
+  },
+  {
+    "attempt_id": "stage_b_score_GT_CUT",
+    "command": "/media/imc/data/mot-data/envs/s01-motip/bin/python /home/imc/yzy/MOT/scripts/s42_score_helper.py score --tracker-root /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/predictions --conditions GT_CUT --seqs dancetrack0001,dancetrack0002,dancetrack0006,dancetrack0008,dancetrack0015,dancetrack0016,dancetrack0023,dancetrack0027,dancetrack0029,dancetrack0032,dancetrack0039,dancetrack0045,dancetrack0049,dancetrack0051,dancetrack0052,dancetrack0055,dancetrack0057,dancetrack0061,dancetrack0062,dancetrack0066,dancetrack0068,dancetrack0069,dancetrack0072,dancetrack0074,dancetrack0075,dancetrack0080,dancetrack0082,dancetrack0083,dancetrack0087,dancetrack0096,dancetrack0098,dancetrack0099 --eval-dir /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/eval_u12_GT_CUT --out-json /media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/stage_b/scores/GT_CUT.json",
+    "started_at": "2026-12-16T01:35:53.449118+08:00",
+    "finished_at": "2026-12-16T01:36:30.010439+08:00",
+    "elapsed_seconds": 36.56131868204102,
+    "returncode": 0,
+    "log_path": "/media/imc/data/mot-data/runs/s45_native_path_cut_v1_20261216/attempts/stage_b_score_GT_CUT.log",
+    "log_sha256": "a6f9cc011c9974c59dc72656d48ad3a2fbdd04ddea9447541fda5f6f5ae4cb66"
+  }
+]

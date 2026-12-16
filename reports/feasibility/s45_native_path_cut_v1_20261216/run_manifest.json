@@ -1,0 +1,23 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s45_native_path_cut_v1_20261216",
+  "status": "STOPPED",
+  "stage": "B",
+  "created_at": "2026-12-16T01:36:38.811285+08:00",
+  "decision": "STOP_TRAIN",
+  "protocol": {
+    "path": "manifests/protocols/s45_native_path_cut_v1_20261216.yaml",
+    "sha256": "bb0f731c37ae48d1047977c78b26cc92545679025e96c67a2031610a8ed336f8"
+  },
+  "code": {
+    "commit": "5a95a86fff424e5d0cd4fd3e2e83dbe1a4a3e0a7",
+    "dirty": true
+  },
+  "sunk_vs_new_cost": {
+    "s44_upstream_sunk_gpu_h": 1.0734476038999856,
+    "s45_new_wall_seconds": 725.0556493082549,
+    "s45_new_gpu_hours": 0.0,
+    "s45_new_disk_gib": 0.17814407870173454
+  },
+  "next_action": "Await research review & user decision; NO auto Round 2 or commit/push."
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "mot-report-v1",
+  "run_id": "s45_native_path_cut_v1_20261216",
+  "train32_cut_vs_split_strata": {
+    "cut_gt_split_changed": {
+      "total_count": 18,
+      "top3_by_sha256": [
+        {
+          "sort_sha256": "3b75b1f81f5d94fc86b1ed236d4c8a5af69d9e2263f342f1baa63fdb0d11f8a6",
+          "seq": "dancetrack0057",
+          "cut_hota": 92.20324158668518,
+          "split_hota": 92.1317458152771,
+          "delta_hota_cut_minus_split": 0.07149577140808105,
+          "cut_idsw": 1,
+          "split_idsw": 5,
+          "n_diff_cells": 2,
+          "first_unit_idx": 4,
+          "first_unit_fid": 4,
+          "first_unit_rid": 1,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        },
+        {
+          "sort_sha256": "3bcd979be3a13e85fd599f676d4552b5b1a2cbbb148142824c2deba0d57c00f0",
+          "seq": "dancetrack0008",
+          "cut_hota": 80.18746972084045,
+          "split_hota": 80.08352518081665,
+          "delta_hota_cut_minus_split": 0.10394454002380371,
+          "cut_idsw": 55,
+          "split_idsw": 66,
+          "n_diff_cells": 8,
+          "first_unit_idx": 0,
+          "first_unit_fid": 1,
+          "first_unit_rid": 5,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        },
+        {
+          "sort_sha256": "4e296b5a6141a0cc873586edbe5b102f8d158c92484fea25c500e2243e886ba8",
+          "seq": "dancetrack0039",
+          "cut_hota": 95.34458518028259,
+          "split_hota": 95.3364610671997,
+          "delta_hota_cut_minus_split": 0.008124113082885742,
+          "cut_idsw": 10,
+          "split_idsw": 12,
+          "n_diff_cells": 3,
+          "first_unit_idx": 1,
+          "first_unit_fid": 1,
+          "first_unit_rid": 3,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        }
+      ]
+    },
+    "cut_lt_split_changed": {
+      "total_count": 13,
+      "top3_by_sha256": [
+        {
+          "sort_sha256": "05b64b109fdcadebae4011f6d4952fd72e7362af81dc3af04c2c0f0a878ffa73",
+          "seq": "dancetrack0087",
+          "cut_hota": 70.09366750717163,
+          "split_hota": 74.41940903663635,
+          "delta_hota_cut_minus_split": -4.325741529464722,
+          "cut_idsw": 45,
+          "split_idsw": 44,
+          "n_diff_cells": 19,
+          "first_unit_idx": 0,
+          "first_unit_fid": 1,
+          "first_unit_rid": 6,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        },
+        {
+          "sort_sha256": "1d47022f3928db130841ddcd93fdda2e596438c13df2da2e3c63c1cf05f4d93a",
+          "seq": "dancetrack0002",
+          "cut_hota": 80.04264235496521,
+          "split_hota": 80.4585874080658,
+          "delta_hota_cut_minus_split": -0.41594505310058594,
+          "cut_idsw": 23,
+          "split_idsw": 21,
+          "n_diff_cells": 10,
+          "first_unit_idx": 0,
+          "first_unit_fid": 1,
+          "first_unit_rid": 2,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        },
+        {
+          "sort_sha256": "1d47f9a6d555e38b6dcd6af15ff3b5b034129ea9007f62645420c5059f22c3b0",
+          "seq": "dancetrack0006",
+          "cut_hota": 71.19946479797363,
+          "split_hota": 75.07466673851013,
+          "delta_hota_cut_minus_split": -3.875201940536499,
+          "cut_idsw": 44,
+          "split_idsw": 73,
+          "n_diff_cells": 20,
+          "first_unit_idx": 0,
+          "first_unit_fid": 1,
+          "first_unit_rid": 3,
+          "first_unit_cut_bit": 0,
+          "first_unit_split_bit": 1
+        }
+      ]
+    },
+    "cut_eq_split_changed": {
+      "total_count": 0,
+      "top3_by_sha256": []
+    },
+    "identical_decisions": {
+      "total_count": 1,
+      "top3_by_sha256": [
+        {
+          "sort_sha256": "f9efb902ab52ed629682806be987ee049c1766326cad25ff294bfe3050d00cb2",
+          "seq": "dancetrack0015",
+          "cut_hota": 95.2083170413971,
+          "split_hota": 95.2083170413971,
+          "delta_hota_cut_minus_split": 0.0,
+          "cut_idsw": 0,
+          "split_idsw": 0,
+          "n_diff_cells": 0,
+          "first_unit_idx": 0,
+          "first_unit_fid": 1,
+          "first_unit_rid": 9,
+          "first_unit_cut_bit": 1,
+          "first_unit_split_bit": 1
+        }
+      ]
+    }
+  }
+}

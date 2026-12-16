@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-16T01:27:24.398307+08:00",
+  "stage": "A",
+  "decision": "PASS_TO_B",
+  "passed": true,
+  "gt_read": false,
+  "gpu_probed": false,
+  "gpu_hours": 0.0,
+  "wall_seconds": 222.78928496618755,
+  "run_disk_gib": 0.013705621473491192,
+  "max_rss_mib": 1171.87109375,
+  "unit_tests": {
+    "cut_and_fixtures": {
+      "integer_cut_fixtures": 6,
+      "one_track_fixtures": 3,
+      "one_track_max_abs_err": 2.220446049250313e-16,
+      "random_seed73_cases": 300,
+      "huge_int_non_overflow": true,
+      "passed": true
+    },
+    "extra_edge_cases": {
+      "empty_side_fail_guard": true,
+      "extra_cell_empty_r": true,
+      "equidistant_earlier_tie": true,
+      "duplicate_term_additivity": true,
+      "uniform_byte_and_anchor_offset": true,
+      "fold_gt_and_scaler_isolation": true,
+      "passed": true
+    }
+  },
+  "train32_totals": {
+    "f_rows": 264279,
+    "r_rows": 263399,
+    "anchors": 257910,
+    "cells": 1158,
+    "anchored_cells": 1155,
+    "total_terms": 5706
+  },
+  "blind_bundle_sha256": "d8b35e4054e1c664e21d5a83d39e7ce87e9fdae208740fdd2e724d2dc816e8b6"
+}

@@ -1,6 +1,20 @@
 # Latest Experiment Handoff
 
-## 2026-12-16 · 当前唯一任务 S45 v1，研究设计就绪，未执行
+## 2026-12-16 · S45 v1 执行至 Stage B 按门停机（`STOP_TRAIN` · 纯 CPU `0.0000 GPUh` · Stage C `NOT_RUN`）
+
+[权威报告](../../reports/feasibility/s45_native_path_cut_v1_20261216/README.md) · [实验审计](../../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md) · [服务器任务书](S45_NATIVE_PATH_CUT_TASK.md) · [设计协议](../../manifests/protocols/s45_native_path_cut_v1_20261216.yaml)
+
+1. **执行与资源收口（严格 CPU-only，零 GPU 使用，零 `dev8` 读取）：** 服务器落地独立脚本 `scripts/s45_{common,partition,features,cut,fit,stage_a,stage_b,stage_c,export,recompute_from_table}.py`，依次完成 **Stage A（`PASS_TO_B`, `222.79s`）** 与 **Stage B（`STOP_TRAIN`, `502.27s`）**，累计新墙钟 **`725.06s`（`0.201h` <= `5.5h`）**、新增 GPU **`0.0000 GPUh`**（`gpu_probed = false`，物理 GPU `0` 与 `5` 零探测零触碰，仅只读复用 S44 `train32` 原生反向缓存 `1.073448 GPUh`）、新增磁盘 `0.1781 GiB`、峰值 RSS `1174.87 MiB`。Stage C（`dev8` 反向推理与评测）**未执行（`NOT_RUN`）**，`11/11` `motion_dev8` 汇总行与 `88/88` 分序列行均标注 `NOT_RUN_STOPPED_AT_STAGE_B_STOP_TRAIN`。
+2. **Stage A 与 Stage B 核心结果（`motion_train32`, 32 段 / 34,231 帧）：**
+   - Stage A 通过 `18/18` S45 锁与 `23/23` S44 锁（`2/23` S42-004 CRLF CSV 按协议经 LF/`git HEAD` 匹配）、`40` F + `32` R 原生轨迹复现、`6` 整数割 + `3` 单轨夹具（`max_abs_err = 2.220446e-16`）、`300` 组 `Random(73)` 暴力对拍与 `6` 项边缘检查，并于读取 GT 前锁死 `train32_blind_bundle.pkl`（`257,910` 锚点、`1,158` 决策单元、`5,706` 对偶项）。
+   - Stage B 事前 `32/32` 序列通过 `LB <= Q`（最小差 `0.0`）与 `Q(GT_CUT) >= max(Q(F), Q(R)) - quant_bound` 检查；4 折 OOF 300 系数二次岭回归（`299` 非截距系数、`0` 优化器步、`rank=201`、`df=195.66..196.52`、`train_mse=0.032006..0.039892`、`ho_mse=0.045515..0.071990`）于 TrackEval 前锁死 13 组 `train32` 预测（`F/R` 与 S44 `max_abs_diff = 0.000e+00`，`3,861` 落盘 CSV 单元反读差 `0.000e+00`，`scripts/s45_recompute_from_table.py` 复算 `PASS`）。
+   - **官方 `motion_train32` TrackEval：** `VIDEO = 81.678116` > `R = 81.659102` (`73.860854 AssA / 764 IDSW`) > `GROUP = 81.615293` > `FLAT = 81.448185` > `F = 81.272388` > **`CUT = 81.166792`** (`72.797441 AssA / 1,253 IDSW`) > `SPLIT = 80.841070` (`72.051686 AssA / 1,637 IDSW`)；固定框 `ANCHOR_R (81.484848) > ANCHOR_F (81.011468) > ANCHOR_CUT (80.930495) > ANCHOR_SPLIT (80.660051)`；GT 上界代理 `GT_CUT = 85.818630` > `GT_SPLIT = 85.726780`。
+   - **Gate B 仅 `2/5` 通过 → `STOP_TRAIN`：** `g3`（`CUT - SPLIT = +0.325722 >= +0.15`）与 `g5`（`30/32 >= 4` 混合序列）通过；`g1`（`CUT - R = -0.492311 < +0.25`）、`g2`（`CUT - R AssA = -1.063412 <= 0`）与 `g4`（`CUT - VIDEO = -0.511324 <= 0`）失败。机理拆解显示：`CUT` 相对 `SPLIT` 确有结构优势（`+0.325722` HOTA / `-384` IDSW，固定框锚点态仍保持 `+0.270444` HOTA / `-377` IDSW），但 300 系数二次岭回归在轨迹内部引入噪声与方向误判，导致同一最小割解算器在把轨迹内权重拉平为均值的 `FLAT`（`81.448185`）下即反超 `CUT` `+0.281394` HOTA（`+0.503004` AssA）。
+3. **双独立只读审阅与下一步：** [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md) verdict 为 **`PASS_WITH_CAVEATS`**（`independent_reproduction: NOT_RUN`），[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md) 界定了严格主张边界。未自动 `commit/push`。**当前精确下一步：** 服务器待机不启动 Stage C 或任何新轮；请研究端复核 `STOP_TRAIN` 归档与“为什么混合粒度越细反而单调下降（`VIDEO > GROUP > FLAT > CUT > SPLIT`）及 `FLAT > CUT` / `GT_CUT = 85.82`”，再由用户决定后续研究方向及何时提交推送。
+
+---
+
+## 历史记录：S45 v1 研究设计交接（已完成执行，见上）
 
 [服务器任务书](S45_NATIVE_PATH_CUT_TASK.md) · [设计协议](../../manifests/protocols/s45_native_path_cut_v1_20261216.yaml) · [夹具](../../manifests/fixtures/s45_native_path_cut_v1.json) · [S44 复核与 S45 推导](../research/s44_review_and_s45_decision_20261216.md)
 
