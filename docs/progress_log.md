@@ -2564,3 +2564,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - **Stage B（`502.27s` / 纯 CPU `0.0000 GPUh`）：** 事前 `32/32` 序列通过 `LB <= Q`（最小差 `0.0`）与 `Q(GT_CUT) >= max(Q(F), Q(R)) - quant_bound`（最小余量 `+1.990094`）；4 折 OOF 300 系数二次加权岭回归（`299` 非截距系数、`0` 优化器步、`rank=201`、`df=195.66..196.52`、`train_mse=0.032006..0.039892`、`ho_mse=0.045515..0.071990`）于 TrackEval 前锁定 `13` 组 `train32` 预测（`F/R` 差 `0.000e+00`，`3,861` 落盘 CSV 单元反读差 `0.000e+00`，`scripts/s45_recompute_from_table.py` 复算 `PASS`）。官方 `motion_train32` TrackEval：`VIDEO = 81.678116` > `R = 81.659102 (73.860854 AssA / 764 IDSW)` > `GROUP = 81.615293` > `FLAT = 81.448185` > `F = 81.272388` > **`CUT = 81.166792 (72.797441 AssA / 1,253 IDSW)`** > `SPLIT = 80.841070 (72.051686 AssA / 1,637 IDSW)`；固定框锚点 `ANCHOR_R (81.484848) > ANCHOR_F (81.011468) > ANCHOR_CUT (80.930495) > ANCHOR_SPLIT (80.660051)`；GT 代理 `GT_CUT = 85.818630` > `GT_SPLIT = 85.726780`。Gate B 仅 `2/5` 通过（`g3=+0.325722 >= +0.15`, `g5=30/32 >= 4`；`g1=-0.492311`, `g2=-1.063412`, `g4=-0.511324`），依协议触发 **`STOP_TRAIN`** 并干净跳过 Stage C（零 GPU 访问、零 `dev8` 反向推理与 GT 读取）。
 - 报告与双独立只读审阅归档至 [reports/feasibility/s45_native_path_cut_v1_20261216/](../reports/feasibility/s45_native_path_cut_v1_20261216/README.md)，结论见 [EXPERIMENT_AUDIT.md](../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md)（`PASS_WITH_CAVEATS`，`independent_reproduction: NOT_RUN`）与 [CLAIMS_FROM_RESULTS.md](../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md)；同步更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未自动 `commit/push`。
 - 下一步：维持 `STOP_TRAIN`，等待研究端复核 `FLAT > CUT`、混合粒度单调退化与 `GT_CUT = 85.82` 差距，并由用户指示是否提交推送或开启下一研究方向。
+
+## 2026-12-16 · S45 研究端验收与结案
+
+- 快进至 `e2e91de`。核对[回传包](../reports/feasibility/s45_native_path_cut_v1_20261216/README.md)的 22 项哈希、10 份源码、依赖锁、四折样本、13+416 条完成记录及 11+88 条未运行记录。独立复算 5,706 项收益对应的 8,106 个选择，全部一致。未重新训练或复跑 TrackEval。
+- [结案报告](research/s45_round1_review_20261216.md)与[逐段对照](research/s45_cut_vs_flat_20261216.csv)记录 CUT 相对 SPLIT 提升 0.325722 HOTA、相对 VIDEO 下降 0.511324。B 门 2/5，维持 STOP_TRAIN，C 未运行。更新 LATEST、报告索引和创新登记。
+- 关闭双向轨迹后处理路线，服务器无待办。下一步仅由研究端盘点上游身份观测与已有对照。
+
+## 2026-12-16 · Phase 4 冲榜参照复核与 S46 研究候选
+
+- 对照 e2e91de 和 S45 结案，撰写[研究复盘](research/phase4_icml_sota_reset_20261216.md)。定向核对五篇论文原文。LiAM-SAM 表 1 的 76.5 和 79.6 属于不同检测配置，正文和表 9 的检测训练配方冲突。未核实实时榜首，未复现外部系统。宽检索脚本不支持 JSON 参数，部分来源限流或解析失败，原始记录和研究端复算程序保留在忽略目录 local/phase4。
+- 复算 S37 两库 A3/A4/A5 的 18 条全库汇总及 630 条逐视频数据。A4 相对 A3 三种子平均 HOTA 在 DanceTrack val25 为 −0.154，在 SportsMOT val45 为 +0.560。核对 S36-rev2 六组各 25 段的 CLEAR 计数与汇总。没有重跑跟踪或 TrackEval。
+- 准备 [S46 任务](a2a/S46_MEMORY_INTERACTION_TASK.md)与[协议 v1](../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)。核对 YAML、6 份仓库锁、32 段 34,231 帧的历史记录、权重和 GT 历史哈希字段、文档本地链接、阶段预算加和及 1,000 组四格重构。未访问服务器资产或 GPU，仍未实现或执行。更新 LATEST、报告索引与创新台账。
+- 服务器无待办。仅用户明确下发后从 A 的 CPU 盲态清单开始。最多 3 GPUh，首个失败或 C 的七臂四折局部检验后停止。无 dev8 或外部提交。S45 保持 STOP_TRAIN。

@@ -1,0 +1,88 @@
+protocol_id: s46_memory_interaction_v1_20261216
+version: 1
+date: "2026-12-16"
+status: PROPOSED_NOT_DISPATCHED_NOT_RUN
+base_commit: e2e91de
+task: docs/a2a/S46_MEMORY_INTERACTION_TASK.md
+rationale: docs/research/phase4_icml_sota_reset_20261216.md
+authorization: "User handoff to server required. No run from a pull. Lock full commit, actual source and runtime first. Stop after C or first failed gate. No external registration claimed."
+kind: "Round 1 of at most 2. Same-state identity observation feasibility only, no tracker rollout. Can the non-additive part of crossed historical prompts improve prediction of a candidate's older owner?"
+paths:
+  root: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  report: reports/diagnostics/s46_memory_interaction_v1_20261216
+  under_data:
+    out: runs/s46_memory_interaction_v1_20261216
+    train: datasets/dancetrack/train
+    detections: runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train
+    forward: runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40
+    gt: runs/s43_shared_view_cycles_v1_20261215/stage_a/train32_gt.npz
+    sam: third_party/sam2
+    weights: weights/sam2/sam2.1_hiera_large.pt
+    worker: envs/sam2/bin/python
+    cpu: envs/s01-motip/bin/python
+locks:
+  reports/feasibility/s44_exchange_credit_v1_20261215/evidence/stage_a_lock.json: b7eac67555b71c5e562af33a39dfe4a53cb9ec45b6bf15cd85844c66945d2c96
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/runtime_lock.json: a2475a2dac92ab3754d072c343c75f1a1a319e0e041991564b42a8e62b7e36d8
+  reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/hardware_preflight.json: 692bf370c6db2cf2c7d5df47a583e31dc602d064a08a282b5baf1e252a04a824
+  scripts/s36_engine.py: e3cf59ff1919fa08d8ca19bfe91baafb86911085690e9e34cc72867dd831f274
+  scripts/s36_common.py: 7ddb3803623a641e7c4442221a3abac19505dde924c8a1f311722176a806b884
+data:
+  split: "Locked split manifest above, motion_train.sequences in manifest order, all 32 videos, frames 1..seqLength (34231 total). Fold = zero based video index mod 4."
+  history: "Repeatedly used, S26 YOLOX-X trained on all train40 including dev8 from MOT17/CrowdHuman lineage. SAM pretraining overlap unknown. OOF isolates only this probe. No other split allowed."
+  detector_sha256: 72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2
+  sam_config: configs/sam2.1/sam2.1_hiera_l.yaml
+  weights_sha256: 2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318
+  gt_sha256: d0b92a12117164370ca2f180124acbb6a225181613bf09a9bbc7a5285a8b8433
+  boundary: "GT bytes for hashing only before C. No GT in event, prompt, ordering, exclusion or feature logic. No post-t observation. No learned tracker or external assets."
+A:
+  blind_events: |
+    Continuous xyxy IoU, no +1, float64. Per frame use S36 SeqDetections.get order after clipping. Retain score >=0.50, area >=400 px^2. Stable ID = returned index before these two filters.
+    Enumerate t=31,36,41,...<=T. s=t-30, r=t-1. Require >=2 retained detections in each of s,r,t. At t take the pair of distinct detections with largest IoU (lexicographically smallest sorted index pair on tie), require IoU >=0.10. One event per such t. Both current boxes d are queries, not just one.
+    For each d separately at each of s and r take two nearest retained detections, sorted by squared center distance to d then index. Call them a1,a2 and b1,b2. No oracle or track agreement restriction.
+  controls: |
+    G: confidence and width/W,height/H for each box in [d,a1,a2,b1,b2]. For each unordered pair i<j in this order add IoU, (cx_i-cx_j)/W,(cy_i-cy_j)/H.
+    Link each retained detection to S36 A0 modal boxes via framewise scipy linear_sum_assignment(-IoU), rows ascending detector index, columns ascending cached tid, discard IoU<0.5 after solve, no rematch. For each earlier box a1,a2,b1,b2 add both-linked indicator, same-linked-tid indicator (0 if missing), cosine of linked cached obj_ptrs to d (0 if missing or zero norm). G has 57 columns. Auxiliary S0 is post-decision through t, not a predecision feature claim.
+  pass: "32 complete, frames and artifacts match, offline fixtures pass, blind index locked, >=512 distinct events across >=20 videos and >=64 events in each fold. Else stop without GPU."
+B:
+  worker: |
+    Frozen CleanSamModels without M3, eval, inference_mode, S36 BF16 autocast, preprocess_bgr, forward_image once per distinct event frame as needed. Use t frame number conventions of s36_engine.py, num_frames=max(current+1,sam.max_obj_ptrs_in_encoder). One prompt or read per batch. Cache reuse only for bit-identical inputs and state.
+    P(box) is independent S36 birth on its own frame using _box_to_point_inputs, is_init_cond_frame=True, empty memory, no previous logits, run_mem_encoder=False, then _encode_new_memory(is_mask_from_pts=True) and _pack_mem_entry. Never suppress other masks, filter failures or write to S0.
+    Read is S36 _batched_propagate_tracks with a fresh track, one cond_anchor and at most one fifo_slots entry as specified, no other history, no prompt at read. No pruning or carryover. No time reversal.
+    SINGLE has four reads at t with one P(a_i) at s or P(b_j) at r as anchor, empty FIFO.
+    CHAIN for each a_i: anchor P(a_i) at s, propagate to r without prompt, encode that prediction at r as S36 with is_mask_from_pts=False even if empty, put in FIFO, read at t with original anchor. Two outputs at t.
+    GRID has four reads at t, row i uses anchor P(a_i) at s, column j uses FIFO[r]=P(b_j) independently prompted at r. Never reuse CHAIN memory here. All four combinations, including conflicts.
+  z: |
+    Three values per read cast to float64: object_score_logits scalar, mean sigmoid(pred_masks) over d, soft IoU of sigmoid(pred_masks) with d (sum inside / (sum all + count inside - sum inside)). Use 256x256 grid centers mapped to original pixels and half-open bounds. If d covers no center use one grid cell containing its center. Retain absent-object outputs.
+    For each channel of GRID separately define mean m, row difference R=mean(row1)-mean(row2), column difference C=mean(col1)-mean(col2), interaction I=z11-z12-z21+z22. ADD reconstruction m +/- R/2 +/- C/2 (plus for first). FULL adds checkerboard [+,-,-,+]*I/4. ADD retains all row and column means.
+  pass: "All planned queries finite, immutable events and features, input hashes and fixtures pass, no missing reads. Freeze CSV before labels. Otherwise stop."
+C:
+  labels: |
+    Use S43 GT in original pixel xyxy (convert only per verified source schema). For s and t independently associate ALL retained detections to GT via same Hungarian rule as A with columns sorted by GT id, IoU>=0.50 after solve. Label d class 1 or 2 if its matched GT equals matched a1 or a2 respectively, else 0 (includes missing). No row removal. Separately flag unmatched d and matched d outside pair.
+  arms:
+    PRIOR: "Laplace frequencies (n_class+1)/(n_train+3), no fitted head"
+    BASE: "G"
+    DIRECT: "G + SINGLE and CHAIN z values (75)"
+    ADD: "DIRECT + m,R,C per channel (84)"
+    PRODUCT: "ADD + channelwise R*C using original unstandardized contrasts before final training fold scaling (87). Simple multiplicative fusion control."
+    SHAM: "ADD + I per channel multiplied by one common sign per query, +1 if first byte of SHA256(UTF8(seq+'|'+str(t)+'|'+str(d_index)+'|73')) <128 else -1 (87)"
+    FULL: "ADD + I per channel (87)"
+  fit: |
+    Four held-out folds, train on all other videos once per arm. Seed 73, deterministic CPU float64. Per feature subtract training mean and divide by population SD (if SD<1e-10 set whole column to 0). Softmax reference class 0 logit 0, classes 1/2 linear with separate intercepts. Minimize mean unweighted 3-class natural log loss + 0.001*sum(nonintercept weights squared)/2. Zero init SciPy L-BFGS-B analytical gradient, maxiter=1000, ftol=1e-12, gtol=1e-8, maxls=50. Require success and gradient infinity norm <=1e-5. No search, early model selection or refit. Lock all OOF probabilities and weights before comparisons.
+  score: "Pooled OOF natural log loss per query from log-softmax. Argmax tie smallest class. Best B* = smallest pooled loss among PRIOR, BASE, DIRECT, ADD, PRODUCT, SHAM, tie in listed order. Fix it for all comparisons. Paired unit video. Also show equal-video and fold results. Do not treat queries as iid."
+  gate_all:
+    - "Each fold has >=25 of EACH true class in held-out data and every training set has all classes."
+    - "loss(B*) - loss(FULL) >= 0.010 nat per query."
+    - "FULL strictly lower loss than B* in >=3/4 folds and strictly better in > half of videos with events."
+    - "On labels 1,2 pooled top-1 accuracy FULL minus B* >=0.02 absolute, including rejection as error."
+    - "On label 0 pooled false owner rate FULL minus B* <=0.005 absolute."
+  stop: "Insufficient support or engineering failure => INCONCLUSIVE and stop. Any predictive gate fails => STOP_CURRENT_METHOD. All pass => research review only. No dev, benchmark, second attempt at science, tracker change or upload."
+future_only: "At most one separately specified closed-loop round after pass. For promotion require dev8 HOTA +1.50, AssA +2.50, IDF1 +1, DetA >=-0.30, IDSW nonincreasing, HOTA wins >=5/8 vs both MK3 and strongest full comparator, plus HOTA +0.50 vs strongest matched no-interaction. No auto-escalation."
+budget:
+  A: {wall_h: 2.0, gpu_h: 0, new_GiB: 1}
+  B: {wall_h: 4.5, gpu_h: 3.0, new_GiB: 4}
+  C: {wall_h: 1.5, gpu_h: 0, new_GiB: 1}
+  total: {wall_h: 8, gpu_h: 3, new_GiB: 6, engineering_h_included: 4, ram_GiB: 32, cpu_threads: 8, max_cards: 1, vram_GiB: 18, compatibility_repairs: 1}
+  hardware: "Before each attempt target only S33 allowed UUIDs in physical order 1,2,3,4,6,7. Verify physical index, PCI, UUID, and allocation. Use first verified idle UUID alone with PCI_BUS_ID, log CVD and logical cuda:0. Never touch or probe 0/5, never interfere. Hide CUDA on CPU."
+  failure: "Stop on unsafe allocation, mismatch, Xid, PCIe fault, disappearance, OOM, nonfinite, interruption or projected overrun. Preserve immutable attempts. No science or precision changes."

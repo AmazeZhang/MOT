@@ -1,4 +1,10 @@
-## 2026-12-16 · S45 原生轨迹子集的联合选择，尚未运行
+## 2026-12-16 · S46 历史观测的交互，候选未执行
+
+[研究依据与重叠风险](../research/phase4_icml_sota_reset_20261216.md) · [候选任务](../a2a/S46_MEMORY_INTERACTION_TASK.md) · [协议](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)。固定当前检测，交叉两时刻的两名候选。检验四格交互能否提供独立于行列均值、简单乘积、正常传播及已有指针的身份信息。高重合风险，尚无新颖性或提分结论。首轮仅 train32 局部检验，通过后最多另议一轮闭环。S45 不重新启动。
+
+## 2026-12-16 · S45 原生轨迹子集的联合选择，STOP_TRAIN
+
+[研究端结案](../research/s45_round1_review_20261216.md)。联合求解相对同权重独立选择高 0.326 HOTA，落后整段选择 0.511，B 门 2/5，未进入 C。保留对照结论，关闭双向轨迹后处理路线。以下为原方案。
 
 [研究依据](../research/s44_review_and_s45_decision_20261216.md) · [任务书](../a2a/S45_NATIVE_PATH_CUT_TASK.md) · [协议](../../manifests/protocols/s45_native_path_cut_v1_20261216.yaml)。固定匹配下用母轨迹分母构造非负成对贡献，学习后用最小割联合选择。主对照 SPLIT 分摊同一收益，FLAT 保留各轨总权重。图割已有先例，固定匹配的数学界不能代替真实 HOTA 证据。先过 CPU 五门再做一次 dev8 九门。未通过即关，全过仅另议一次确认。
 

@@ -1,5 +1,13 @@
 # Latest Experiment Handoff
 
+## 2026-12-16 · S46 研究候选，未下发，服务器无待办
+
+[选题复盘](../research/phase4_icml_sota_reset_20261216.md) · [S46 任务书](S46_MEMORY_INTERACTION_TASK.md) · [协议 v1](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)。仅用户明确交付服务器后实施。A 先核查 train32 盲态样本，过门自动 B 做单卡四格读取，锁表后自动 C 做七臂四折身份预测。第一次失败或 C 完成后回传即停。无 dev8、榜单评估或自动提交。S45 仍是最近一次实际执行。
+
+## 历史 · 2026-12-16 · S45 研究端已复核
+
+[权威回传 e2e91de](../../reports/feasibility/s45_native_path_cut_v1_20261216/README.md) · [研究端结案](../research/s45_round1_review_20261216.md) · [逐段证据](../research/s45_cut_vs_flat_20261216.csv)。B 仅通过 2/5，维持 STOP_TRAIN，C 未运行。8,106 个选择复算一致。CUT 对 SPLIT 提升 0.326 HOTA，仍落后 VIDEO 0.511。关闭该路线，不续跑。上游观测盘点已写入页首复盘。
+
 ## 2026-12-16 · S45 v1 执行至 Stage B 按门停机（`STOP_TRAIN` · 纯 CPU `0.0000 GPUh` · Stage C `NOT_RUN`）
 
 [权威报告](../../reports/feasibility/s45_native_path_cut_v1_20261216/README.md) · [实验审计](../../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md) · [服务器任务书](S45_NATIVE_PATH_CUT_TASK.md) · [设计协议](../../manifests/protocols/s45_native_path_cut_v1_20261216.yaml)
@@ -10,7 +18,7 @@
    - Stage B 事前 `32/32` 序列通过 `LB <= Q`（最小差 `0.0`）与 `Q(GT_CUT) >= max(Q(F), Q(R)) - quant_bound` 检查；4 折 OOF 300 系数二次岭回归（`299` 非截距系数、`0` 优化器步、`rank=201`、`df=195.66..196.52`、`train_mse=0.032006..0.039892`、`ho_mse=0.045515..0.071990`）于 TrackEval 前锁死 13 组 `train32` 预测（`F/R` 与 S44 `max_abs_diff = 0.000e+00`，`3,861` 落盘 CSV 单元反读差 `0.000e+00`，`scripts/s45_recompute_from_table.py` 复算 `PASS`）。
    - **官方 `motion_train32` TrackEval：** `VIDEO = 81.678116` > `R = 81.659102` (`73.860854 AssA / 764 IDSW`) > `GROUP = 81.615293` > `FLAT = 81.448185` > `F = 81.272388` > **`CUT = 81.166792`** (`72.797441 AssA / 1,253 IDSW`) > `SPLIT = 80.841070` (`72.051686 AssA / 1,637 IDSW`)；固定框 `ANCHOR_R (81.484848) > ANCHOR_F (81.011468) > ANCHOR_CUT (80.930495) > ANCHOR_SPLIT (80.660051)`；GT 上界代理 `GT_CUT = 85.818630` > `GT_SPLIT = 85.726780`。
    - **Gate B 仅 `2/5` 通过 → `STOP_TRAIN`：** `g3`（`CUT - SPLIT = +0.325722 >= +0.15`）与 `g5`（`30/32 >= 4` 混合序列）通过；`g1`（`CUT - R = -0.492311 < +0.25`）、`g2`（`CUT - R AssA = -1.063412 <= 0`）与 `g4`（`CUT - VIDEO = -0.511324 <= 0`）失败。机理拆解显示：`CUT` 相对 `SPLIT` 确有结构优势（`+0.325722` HOTA / `-384` IDSW，固定框锚点态仍保持 `+0.270444` HOTA / `-377` IDSW），但 300 系数二次岭回归在轨迹内部引入噪声与方向误判，导致同一最小割解算器在把轨迹内权重拉平为均值的 `FLAT`（`81.448185`）下即反超 `CUT` `+0.281394` HOTA（`+0.503004` AssA）。
-3. **双独立只读审阅与下一步：** [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md) verdict 为 **`PASS_WITH_CAVEATS`**（`independent_reproduction: NOT_RUN`），[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md) 界定了严格主张边界。未自动 `commit/push`。**当前精确下一步：** 服务器待机不启动 Stage C 或任何新轮；请研究端复核 `STOP_TRAIN` 归档与“为什么混合粒度越细反而单调下降（`VIDEO > GROUP > FLAT > CUT > SPLIT`）及 `FLAT > CUT` / `GT_CUT = 85.82`”，再由用户决定后续研究方向及何时提交推送。
+3. **双独立只读审阅与下一步：** [`EXPERIMENT_AUDIT.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/EXPERIMENT_AUDIT.md) verdict 为 **`PASS_WITH_CAVEATS`**（`independent_reproduction: NOT_RUN`），[`CLAIMS_FROM_RESULTS.md`](../../reports/feasibility/s45_native_path_cut_v1_20261216/CLAIMS_FROM_RESULTS.md) 界定了严格主张边界。研究端已接收并复核，裁决见页首。
 
 ---
 
