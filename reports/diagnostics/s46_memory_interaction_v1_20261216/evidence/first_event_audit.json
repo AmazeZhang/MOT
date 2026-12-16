@@ -1,0 +1,169 @@
+{
+  "seq": "dancetrack0001",
+  "t": 31,
+  "s": 1,
+  "r": 30,
+  "verified_clean_s0_unmodified": true,
+  "verified_grid_no_chain_reuse": true,
+  "verified_bit_exact_prompt_parity": true,
+  "trace": [
+    {
+      "op": "prompt_birth",
+      "tag": "P(a1)",
+      "frame": 1,
+      "det_index": 2,
+      "is_init_cond_frame": true,
+      "is_mask_from_pts": true,
+      "empty_memory": true,
+      "seconds": 0.135325
+    },
+    {
+      "op": "prompt_birth",
+      "tag": "P(a2)",
+      "frame": 1,
+      "det_index": 6,
+      "is_init_cond_frame": true,
+      "is_mask_from_pts": true,
+      "empty_memory": true,
+      "seconds": 0.009591
+    },
+    {
+      "op": "prompt_birth",
+      "tag": "P(b1)",
+      "frame": 30,
+      "det_index": 2,
+      "is_init_cond_frame": true,
+      "is_mask_from_pts": true,
+      "empty_memory": true,
+      "seconds": 0.008967
+    },
+    {
+      "op": "prompt_birth",
+      "tag": "P(b2)",
+      "frame": 30,
+      "det_index": 6,
+      "is_init_cond_frame": true,
+      "is_mask_from_pts": true,
+      "empty_memory": true,
+      "seconds": 0.008816
+    },
+    {
+      "op": "read_single_s",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 2,
+      "fifo_frames": [],
+      "seconds": 0.018184
+    },
+    {
+      "op": "read_single_s",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 6,
+      "fifo_frames": [],
+      "seconds": 0.011898
+    },
+    {
+      "op": "read_single_r",
+      "read_frame": 31,
+      "anchor_frame": 30,
+      "anchor_det": 2,
+      "fifo_frames": [],
+      "seconds": 0.011842
+    },
+    {
+      "op": "read_single_r",
+      "read_frame": 31,
+      "anchor_frame": 30,
+      "anchor_det": 6,
+      "fifo_frames": [],
+      "seconds": 0.011777
+    },
+    {
+      "op": "chain_propagate_and_encode_at_r",
+      "a_index": 2,
+      "anchor_frame": 1,
+      "read_encode_frame": 30,
+      "is_mask_from_pts": false,
+      "seconds": 0.014365
+    },
+    {
+      "op": "read_chain",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 2,
+      "fifo_source": "CHAIN_PROP_IS_MASK_FROM_PTS_FALSE",
+      "fifo_frames": [
+        30
+      ],
+      "seconds": 0.012103
+    },
+    {
+      "op": "chain_propagate_and_encode_at_r",
+      "a_index": 6,
+      "anchor_frame": 1,
+      "read_encode_frame": 30,
+      "is_mask_from_pts": false,
+      "seconds": 0.014346
+    },
+    {
+      "op": "read_chain",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 6,
+      "fifo_source": "CHAIN_PROP_IS_MASK_FROM_PTS_FALSE",
+      "fifo_frames": [
+        30
+      ],
+      "seconds": 0.01196
+    },
+    {
+      "op": "read_grid_11",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 2,
+      "fifo_frames": [
+        30
+      ],
+      "fifo_det": 2,
+      "fifo_source": "INDEPENDENT_PROMPT_AT_R_IS_MASK_FROM_PTS_TRUE",
+      "seconds": 0.011892
+    },
+    {
+      "op": "read_grid_12",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 2,
+      "fifo_frames": [
+        30
+      ],
+      "fifo_det": 6,
+      "fifo_source": "INDEPENDENT_PROMPT_AT_R_IS_MASK_FROM_PTS_TRUE",
+      "seconds": 0.011872
+    },
+    {
+      "op": "read_grid_21",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 6,
+      "fifo_frames": [
+        30
+      ],
+      "fifo_det": 2,
+      "fifo_source": "INDEPENDENT_PROMPT_AT_R_IS_MASK_FROM_PTS_TRUE",
+      "seconds": 0.011884
+    },
+    {
+      "op": "read_grid_22",
+      "read_frame": 31,
+      "anchor_frame": 1,
+      "anchor_det": 6,
+      "fifo_frames": [
+        30
+      ],
+      "fifo_det": 6,
+      "fifo_source": "INDEPENDENT_PROMPT_AT_R_IS_MASK_FROM_PTS_TRUE",
+      "seconds": 0.011897
+    }
+  ]
+}

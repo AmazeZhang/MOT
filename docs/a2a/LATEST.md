@@ -1,8 +1,23 @@
 # Latest Experiment Handoff
 
-## 2026-12-16 · S46 研究候选，未下发，服务器无待办
+## 2026-12-16 · S46 v1 执行完成并按门停机（`STOP_CURRENT_METHOD` · `0.4863 GPUh` · 零 `dev8`/tracker rollout）
 
-[选题复盘](../research/phase4_icml_sota_reset_20261216.md) · [S46 任务书](S46_MEMORY_INTERACTION_TASK.md) · [协议 v1](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)。仅用户明确交付服务器后实施。A 先核查 train32 盲态样本，过门自动 B 做单卡四格读取，锁表后自动 C 做七臂四折身份预测。第一次失败或 C 完成后回传即停。无 dev8、榜单评估或自动提交。S45 仍是最近一次实际执行。
+[权威报告](../../reports/diagnostics/s46_memory_interaction_v1_20261216/README.md) · [实验审计](../../reports/diagnostics/s46_memory_interaction_v1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/diagnostics/s46_memory_interaction_v1_20261216/CLAIMS_FROM_RESULTS.md) · [任务书](S46_MEMORY_INTERACTION_TASK.md) · [协议 v1](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)
+
+1. **执行与资源合规（`motion_train32` 同状态信号筛选，零 `dev8`/`val25`/`test35`/tracker）：** 经用户下发后实施独立脚本 `scripts/s46_{common,events,sam,fit,stage_a,stage_b,stage_c,export,recompute_from_table}.py`，依次完成 **Stage A（`PASS_TO_B`, 纯 CPU `9.33 s`）** → **Stage B（`PASS_TO_C`, 允许卡 1 `GPU-767ac2de...` / RTX 4090 D `1,750.68 s` = `0.4863 GPUh <= 3.00` / 峰值显存 `2.1421 GiB <= 18.0 GiB`）** → **Stage C（`STOP_CURRENT_METHOD`, 纯 CPU `16.32 s`）**。累计墙钟 `1,776.33 s`（`0.4934 h <= 8 h`），物理 GPU `0/5` 零探测零触碰（首试 `stage_b_sam_reads` 在离线夹具 `c1 == 0.0` 笔误处退出 1 并保留原日志，`r1` 修正后一次通过）。
+2. **Stage A & B 盲态锁定（`gt_read = false`）：** `6/6` 仓库锁、SAM 2.1-L 权重、`final.pth`、`train32_gt.npz`（仅哈希）与 `32/32` 序列 S26/S36/`img1`（`34,231` 帧）全部核对一致；Stage A 于 GT 前锁死 `5,901` 个重叠对事件 / `11,802` 条查询（覆盖 `32/32` 视频，四折事件 `1,451 / 1,632 / 1,553 / 1,265`）；Stage B 完成 `12,403` 帧骨干前向、`25,716` 次出生提示、`13,376` 次链式编码与 `66,635` 次记忆读取（首事件审计确认零 `S0` 写回且 `GRID` 绝不复用 `CHAIN` 记忆），并于 GT 前锁死 `11,802 × 120` 盲态特征表。
+3. **Stage C 核心结果（7 臂 × 4 折 L-BFGS-B，`28` 折评估 / `24` 次拟合全部收敛 `max_grad_inf <= 6.616e-07`）：**
+   - 样本类别：`n_cls0 = 2,845`（`2,684` `matched_outside_pair` + `161` `unmatched`），`n_cls1 = 6,439`，`n_cls2 = 2,518`（`n_pos12 = 8,957`）。
+   - **Pooled OOF NLL（`nat/query`）：** `PRIOR = 1.007018`，`BASE = 0.227536`，`B* = DIRECT = 0.210544`，`ADD = 0.210867`，`SHAM = 0.210988`，`PRODUCT = 0.211189`，**`FULL = 0.207709`**；等视频均值 `DIRECT = 0.215245` vs `FULL = 0.212970`。
+   - **Gate C `4/6` 通过 → `STOP_CURRENT_METHOD`：** 每折每类 `>= 25` 通过（最小 `550`）；`FULL` 在 `4/4` 折与 `21/32` 非空视频上严格胜出 `B*`；类 `0` 错认率差 `+0.001757 <= +0.005`（`0.103691 -> 0.105448`）；**但两项幅度硬门未过：** `loss(B*) - loss(FULL) = +0.002836 < 0.010` nat/查询，`pos12` Top-1 准确率仅 `+0.001228 < +0.020`（`0.945629 -> 0.946857`）。
+   - **机理要点：** `BASE -> FULL` 总损失改善（`+0.019828`）的 **`85.7%`** 来自无交叉网格的 `BASE -> DIRECT`（`SINGLE + CHAIN`，`+0.016992`），`ADD`/`PRODUCT`/`SHAM` 相对 `DIRECT` OOF 均略退化；`FULL` 的未打乱 `I`（主要 `g2x2_ell_I` 秩 `#10/87`）虽捕获了稳定跨折弱信号并将同事件冲突从 `77 -> 62`（`/5,901`），但远不足以推动阈值或下游部署收益。
+4. **双独立只读审阅与下一步：** `scripts/s46_recompute_from_table.py` 全概率/损失复算差 **`0.0`（`PASS`）**，[`EXPERIMENT_AUDIT.md`](../../reports/diagnostics/s46_memory_interaction_v1_20261216/EXPERIMENT_AUDIT.md) verdict 为 **`PASS_WITH_CAVEATS`**（`independent_reproduction: NOT_RUN`），[`CLAIMS_FROM_RESULTS.md`](../../reports/diagnostics/s46_memory_interaction_v1_20261216/CLAIMS_FROM_RESULTS.md) 已锁死主张边界。未自动 `commit/push`。**当前精确下一步：** 服务器待机不启动第二轮或 `dev8`；等待用户决定何时提交推送，由研究端据此推进不依赖该弱交互特征的后继方案（例如核查 `LiAM-SAM` 出生/长期锚/运动仲裁强对照与检测规格）。
+
+---
+
+## 历史 · 2026-12-16 · S46 研究候选（已完成首轮执行，见上）
+
+[选题复盘](../research/phase4_icml_sota_reset_20261216.md) · [S46 任务书](S46_MEMORY_INTERACTION_TASK.md) · [协议 v1](../../manifests/protocols/s46_memory_interaction_v1_20261216.yaml)。
 
 ## 历史 · 2026-12-16 · S45 研究端已复核
 

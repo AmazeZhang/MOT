@@ -1,0 +1,321 @@
+{
+  "schema_version": "mot-report-v1",
+  "run_id": "s46_memory_interaction_v1_20261216",
+  "status": "COMPLETED",
+  "final_stage": "C",
+  "decision": "STOP_CURRENT_METHOD",
+  "generated_at": "2026-12-16T13:19:54.809422+08:00",
+  "code_commit": "99eeb690d48e54d5e06908cd70e42b32ced63120",
+  "protocol": {
+    "protocol_id": "s46_memory_interaction_v1_20261216",
+    "version": 1,
+    "protocol_sha256": "edf551bbe46e6c658752cefbb6d50a7d5145dcd57da7b49e9dac772e3a5d0894",
+    "deviations": []
+  },
+  "scopes": [
+    {
+      "scope_id": "motion_train32_oof_probe",
+      "dataset_split": "DanceTrack motion_train32",
+      "sequences": [
+        "dancetrack0001",
+        "dancetrack0002",
+        "dancetrack0006",
+        "dancetrack0008",
+        "dancetrack0015",
+        "dancetrack0016",
+        "dancetrack0023",
+        "dancetrack0027",
+        "dancetrack0029",
+        "dancetrack0032",
+        "dancetrack0039",
+        "dancetrack0045",
+        "dancetrack0049",
+        "dancetrack0051",
+        "dancetrack0052",
+        "dancetrack0055",
+        "dancetrack0057",
+        "dancetrack0061",
+        "dancetrack0062",
+        "dancetrack0066",
+        "dancetrack0068",
+        "dancetrack0069",
+        "dancetrack0072",
+        "dancetrack0074",
+        "dancetrack0075",
+        "dancetrack0080",
+        "dancetrack0082",
+        "dancetrack0083",
+        "dancetrack0087",
+        "dancetrack0096",
+        "dancetrack0098",
+        "dancetrack0099"
+      ],
+      "frame_ranges": "1..seqLength (34,231 frames total)",
+      "purpose": "Stage A-C same-state 2x2 memory interaction identity observation signal screening",
+      "previous_use": "S26 YOLOX-X trained on train40; S36/S43/S44/S45 previously inspected train32",
+      "weight_overlap_status": "detector_trained_on_train40; 4-fold video OOF isolates only logistic probe",
+      "evaluator_config_artifact_id": "stage_c_summary"
+    }
+  ],
+  "conditions": [
+    {
+      "condition": "PRIOR",
+      "description": "Laplace frequencies (n_class+1)/(n_train+3), no fitted head",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "BASE",
+      "description": "G",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "DIRECT",
+      "description": "G + SINGLE and CHAIN z values (75)",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "ADD",
+      "description": "DIRECT + m,R,C per channel (84)",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "PRODUCT",
+      "description": "ADD + channelwise R*C using original unstandardized contrasts before final training fold scaling (87). Simple multiplicative fusion control.",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "SHAM",
+      "description": "ADD + I per channel multiplied by one common sign per query, +1 if first byte of SHA256(UTF8(seq+'|'+str(t)+'|'+str(d_index)+'|73')) <128 else -1 (87)",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    },
+    {
+      "condition": "FULL",
+      "description": "ADD + I per channel (87)",
+      "config_artifact_id": "stage_c_summary",
+      "baseline_condition": "BASE",
+      "changed_factors": "2x2 interaction/probe feature set",
+      "fixed_factors": "identical images, S26 boxes, CleanSamModels reads, 4-fold splits, L-BFGS-B"
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "PRIOR",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "BASE",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "DIRECT",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "ADD",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "PRODUCT",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "SHAM",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "condition": "FULL",
+      "seed": 73,
+      "scope_id": "motion_train32_oof_probe",
+      "expected_sequences": 32
+    }
+  ],
+  "attempts": [
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "attempt_id": "stage_a",
+      "status": "COMPLETED",
+      "started_at": "2026-12-16T12:49:24.453265+08:00",
+      "ended_at": "2026-12-16T12:49:33.783362+08:00",
+      "command": [
+        "s01-motip/python",
+        "scripts/s46_stage_a.py"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "failure_reason": "",
+      "parent_attempt_id": "",
+      "supersedes": "",
+      "reused_artifacts": [
+        "s26_detector_features",
+        "s36_cache_train40"
+      ]
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "attempt_id": "stage_b_sam_reads_r1",
+      "status": "COMPLETED",
+      "started_at": "2026-12-16T12:50:13.184040+08:00",
+      "ended_at": "2026-12-16T13:19:26.154521+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "/home/imc/yzy/MOT/scripts/s46_stage_b.py",
+        "--worker",
+        "--expected-uuid",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "--expected-phys",
+        "1"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "failure_reason": "",
+      "parent_attempt_id": "stage_a",
+      "supersedes": "",
+      "reused_artifacts": [
+        "train32_blind_events.pkl"
+      ]
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "attempt_id": "stage_c",
+      "status": "COMPLETED",
+      "started_at": "2026-12-16T13:19:38.131396+08:00",
+      "ended_at": "2026-12-16T13:19:54.455101+08:00",
+      "command": [
+        "s01-motip/python",
+        "scripts/s46_stage_c.py"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "exit_code": 0,
+      "failure_reason": "",
+      "parent_attempt_id": "stage_b_sam_reads",
+      "supersedes": "",
+      "reused_artifacts": [
+        "train32_blind_features.csv.gz",
+        "train32_gt.npz"
+      ]
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "eval_id": "stage_c_4fold_oof_probes",
+      "scope_id": "motion_train32_oof_probe",
+      "status": "COMPLETED",
+      "output_artifact_id": "stage_c_summary"
+    }
+  ],
+  "resources": [
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "machine_alias": "imc-NF5468M6",
+      "gpu_model": "NONE_CPU_ONLY",
+      "physical_gpu_ids": [],
+      "CUDA_VISIBLE_DEVICES": "",
+      "logical_to_physical": {},
+      "wall_seconds": 9.3298,
+      "cpu_core_hours": 0.002592,
+      "gpu_device_hours": 0.0,
+      "peak_vram_mib": 0.0,
+      "measurement_method": "stage_a_rusage_cpu",
+      "phase": "Stage_A"
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "machine_alias": "imc-NF5468M6",
+      "gpu_model": "NVIDIA GeForce RTX 4090 D",
+      "physical_gpu_ids": [
+        1
+      ],
+      "CUDA_VISIBLE_DEVICES": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "logical_to_physical": {
+        "cuda:0": 1
+      },
+      "wall_seconds": 1750.6813,
+      "cpu_core_hours": 0.4863,
+      "gpu_device_hours": 0.4863,
+      "peak_vram_mib": 2193.51,
+      "measurement_method": "torch.cuda.max_memory_allocated_cuda0_uuid",
+      "phase": "Stage_B"
+    },
+    {
+      "run_id": "s46_memory_interaction_v1_20261216",
+      "machine_alias": "imc-NF5468M6",
+      "gpu_model": "NONE_CPU_ONLY",
+      "physical_gpu_ids": [],
+      "CUDA_VISIBLE_DEVICES": "",
+      "logical_to_physical": {},
+      "wall_seconds": 16.3237,
+      "cpu_core_hours": 0.004534,
+      "gpu_device_hours": 0.0,
+      "peak_vram_mib": 0.0,
+      "measurement_method": "stage_c_rusage_cpu",
+      "phase": "Stage_C"
+    }
+  ],
+  "inputs": {
+    "weights": [
+      {
+        "name": "sam2.1_hiera_large.pt",
+        "source_url": "Apache-2.0 local weight verified in S36",
+        "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+        "training_data": "SA-V / SAM2 pretrain",
+        "overlap_audit": "DanceTrack overlap unknown; frozen inference only",
+        "artifact_id": "stage_a_lock"
+      }
+    ]
+  },
+  "training": {
+    "method": "SciPy deterministic float64 3-class L-BFGS-B logistic regression (4-fold video OOF)",
+    "seed": 73,
+    "regularization": "0.001 * 0.5 * sum(w^2) on non-intercept weights",
+    "learned_fits": 24,
+    "fold_evals": 28
+  },
+  "omissions": [
+    {
+      "file_or_field": "motion_dev8 / val25 / test35 / TrackEval HOTA",
+      "reason": "OUT_OF_SCOPE_ROUND1_SAME_STATE_SIGNAL_SCREENING_ONLY"
+    },
+    {
+      "file_or_field": "tracker_rollout",
+      "reason": "PROHIBITED_IN_ROUND1_S46_V1"
+    }
+  ]
+}

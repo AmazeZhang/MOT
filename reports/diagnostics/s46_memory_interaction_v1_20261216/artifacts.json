@@ -1,0 +1,248 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "generated_at": "2026-12-16T13:23:56.215825+08:00",
+  "files": [
+    {
+      "artifact_id": "CLAIMS_FROM_RESULTS_md",
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 15455,
+      "sha256": "f4ca59bf8c7ebec42a88e1181445d153d4b586b836d4945c33434172901d2553",
+      "role": "audit"
+    },
+    {
+      "artifact_id": "EXPERIMENT_AUDIT_md",
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 12621,
+      "sha256": "3d37f2aea6b95d794038c328c5d1485e6568597aa2ec08988db475a2c1d450a0",
+      "role": "audit"
+    },
+    {
+      "artifact_id": "README_md",
+      "location": "git",
+      "path": "README.md",
+      "bytes": 834,
+      "sha256": "ddb4a12d4163002696ad2897a2155b6a720dd061344af37f52bc0a31155f55aa",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "aggregate_metrics_csv",
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "bytes": 2115,
+      "sha256": "335b7bcbe16b3a798ccb636800db477b3cbf5415b81ff139dd225f4f1fc4b468",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "cases_jsonl",
+      "location": "git",
+      "path": "cases.jsonl",
+      "bytes": 31008,
+      "sha256": "08a345b7a1ebc9d0e91bfc7f8b5f5a2622ac96acf6ed65f811b27fcaa2486a4f",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "checks_json",
+      "location": "git",
+      "path": "checks.json",
+      "bytes": 517,
+      "sha256": "3b246734fd924088f0da9c6bfc05d1a6012182c68255cf4c33e7598305756095",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "diagnostics_json",
+      "location": "git",
+      "path": "diagnostics.json",
+      "bytes": 9483,
+      "sha256": "03b76e2f269ff4e418aca7ec59b046b3f8d7f2094f1d1c1ef22b6e921938baf8",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "evidence_attempt_stage_b_json",
+      "location": "git",
+      "path": "evidence/attempt_stage_b.json",
+      "bytes": 756,
+      "sha256": "f27bb647369e453a468a04ab9f20f4c78b6c082ef33d33e215eeab40a68c85da",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_blind_events_index_json",
+      "location": "git",
+      "path": "evidence/blind_events_index.json",
+      "bytes": 1276816,
+      "sha256": "bb077ff6aef4e599c36907e8787e3e690cda1134f6f4e4705a3c9461b38faed0",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_first_event_audit_json",
+      "location": "git",
+      "path": "evidence/first_event_audit.json",
+      "bytes": 3716,
+      "sha256": "cda18f2473ba985f0c1cba807053a4ad9d40026193b202694c3335a9836b565d",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_fold_fits_and_scalers_json_gz",
+      "location": "git",
+      "path": "evidence/fold_fits_and_scalers.json.gz",
+      "bytes": 163238,
+      "sha256": "6371018cea01b065b6982c543793fceb7a49dbcbf462e5df9bc82aefdb0ea6ed",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_git_dirty_diff",
+      "location": "git",
+      "path": "evidence/git_dirty.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_hardware_preflight_json",
+      "location": "git",
+      "path": "evidence/hardware_preflight.json",
+      "bytes": 2156,
+      "sha256": "16faf0364a602732f34fa017892deefa6b94993b2794d1e9f2e231abbaa7c31c",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_oof_predictions_lock_json",
+      "location": "git",
+      "path": "evidence/oof_predictions_lock.json",
+      "bytes": 514,
+      "sha256": "d73225ca544b3f6d84156b50b6ecf303ae25dde8bcd520537a9c6e825c1aa999",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_per_sequence_event_summary_csv",
+      "location": "git",
+      "path": "evidence/per_sequence_event_summary.csv",
+      "bytes": 2050,
+      "sha256": "4fac4d4185ee6bef3a5a439a921f0c2fe3fe2a2ffe9540a57eb2a7e3e97d3eef",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_source_hashes_json",
+      "location": "git",
+      "path": "evidence/source_hashes.json",
+      "bytes": 869,
+      "sha256": "7d4b45c1ba3bec297ebe2527aa9628d4392130cb68f6c4626e837a06da11c462",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_source_images_manifest_json",
+      "location": "git",
+      "path": "evidence/source_images_manifest.json",
+      "bytes": 18212,
+      "sha256": "0620970a4bd0178c93eb09b6b9c21063490984ccdf710fa4f83326f20882a686",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_stage_a_lock_json",
+      "location": "git",
+      "path": "evidence/stage_a_lock.json",
+      "bytes": 23215,
+      "sha256": "028bb510d9f0648c946317acb6949926661210de900328335eb6248f64917648",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_stage_a_summary_json",
+      "location": "git",
+      "path": "evidence/stage_a_summary.json",
+      "bytes": 1425,
+      "sha256": "7dbebc796dbc35c32fd1f811ae6dd0c1f6046fd27ec5ef5ae14e6bedd81bee8f",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_stage_b_blind_feature_lock_json",
+      "location": "git",
+      "path": "evidence/stage_b_blind_feature_lock.json",
+      "bytes": 853,
+      "sha256": "89155bbabdf8554dfccd72c4e3ad71486c3cdec7e46eb3e2cd739b8b268b91cc",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_stage_b_summary_json",
+      "location": "git",
+      "path": "evidence/stage_b_summary.json",
+      "bytes": 6468,
+      "sha256": "0905a812b74cb9afd066149e0577b5ab3009cd890ecca75d15272d98cb0544d1",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_stage_c_summary_json",
+      "location": "git",
+      "path": "evidence/stage_c_summary.json",
+      "bytes": 252718,
+      "sha256": "faaf296af53eacf8760260fddc90a5aa62f3a47a2fd7f4dee86696341c7a459d",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_train32_blind_features_csv_gz",
+      "location": "git",
+      "path": "evidence/train32_blind_features.csv.gz",
+      "bytes": 8016570,
+      "sha256": "c079a1f914c531529704d8c90d9fc77779454d460c2a6542756da7ea37bb2211",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "evidence_train32_queries_predictions_csv_gz",
+      "location": "git",
+      "path": "evidence/train32_queries_predictions.csv.gz",
+      "bytes": 2894495,
+      "sha256": "105e36a6c68695678d4b40b0ee413d41a51f4a13c68815c9d932d2b0cc846b2b",
+      "role": "evidence"
+    },
+    {
+      "artifact_id": "findings_json",
+      "location": "git",
+      "path": "findings.json",
+      "bytes": 273401,
+      "sha256": "736b6069f9c4f69d45ed3b61e329d3206d123216a2076374ace895d01324aaa9",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "learning_curves_csv",
+      "location": "git",
+      "path": "learning_curves.csv",
+      "bytes": 269047,
+      "sha256": "a3604bb6e2c0ca8c0208732babb95cbac93495bbd574c62521100e61efbbb852",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "omissions_json",
+      "location": "git",
+      "path": "omissions.json",
+      "bytes": 318,
+      "sha256": "6ae3b020a34847b0325bfceb602ca20b7bbf3f28dc9db015a4379a0fd0e3d9ce",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "per_fold_metrics_csv",
+      "location": "git",
+      "path": "per_fold_metrics.csv",
+      "bytes": 5000,
+      "sha256": "9e36543792cc53de3b5225f89160c107becb92e7b32dc1bbc980705a378cd954",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "per_sequence_metrics_csv",
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "bytes": 40044,
+      "sha256": "3d8954347affb3d7f0234dd3e4c860b9efd1b2dfbbe7c2563bc751afd1c1025e",
+      "role": "report_table"
+    },
+    {
+      "artifact_id": "run_manifest_json",
+      "location": "git",
+      "path": "run_manifest.json",
+      "bytes": 10492,
+      "sha256": "fc2e7089b9c292bb36adc4972bbafb3f818aed142f436e1a8504d9864034edc5",
+      "role": "report_table"
+    }
+  ],
+  "missing_artifacts": []
+}

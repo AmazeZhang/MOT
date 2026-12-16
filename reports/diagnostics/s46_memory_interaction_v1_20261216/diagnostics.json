@@ -1,0 +1,352 @@
+{
+  "schema_version": "mot-report-v1",
+  "statistics": [
+    {
+      "name": "stage_a_distinct_events",
+      "definition": "Unique (seq, t) events passing >=2 retained dets at s,r,t and max_iou >= 0.10",
+      "value": 5901,
+      "unit": "events",
+      "numerator": 5901,
+      "denominator": 6668,
+      "scope": "motion_train32",
+      "gt_role": "NONE_BLIND",
+      "source": "stage_a_summary#distinct_events"
+    },
+    {
+      "name": "stage_a_accepted_queries",
+      "definition": "2 queries per accepted event across motion_train32",
+      "value": 11802,
+      "unit": "queries",
+      "numerator": 11802,
+      "denominator": 11802,
+      "scope": "motion_train32",
+      "gt_role": "NONE_BLIND",
+      "source": "stage_a_summary#total_queries"
+    },
+    {
+      "name": "stage_a_diff_candidate_events",
+      "definition": "Events where left/right queries select different (a1,a2,b1,b2) quadruples",
+      "value": 5700,
+      "unit": "events",
+      "numerator": 5700,
+      "denominator": 5901,
+      "scope": "motion_train32",
+      "gt_role": "NONE_BLIND",
+      "source": "stage_a_summary#diff_candidate_events"
+    },
+    {
+      "name": "pooled_nll_reduction_bstar_minus_full",
+      "definition": "Mean OOF log-loss(DIRECT) - mean OOF log-loss(FULL)",
+      "value": 0.0028357164770390353,
+      "unit": "nat_per_query",
+      "numerator": null,
+      "denominator": 11802,
+      "scope": "motion_train32_oof_probe",
+      "gt_role": "EVALUATION_TARGET_OOF",
+      "source": "stage_c_summary#full_vs_bstar.nll_reduction_bstar_minus_full"
+    },
+    {
+      "name": "pos12_top1_acc_gain_full_minus_bstar",
+      "definition": "Accuracy(FULL) - Accuracy(DIRECT) on true labels {1,2} (0 predictions count wrong)",
+      "value": 0.0012280897621971265,
+      "unit": "accuracy_proportion",
+      "numerator": null,
+      "denominator": 8957,
+      "scope": "motion_train32_oof_probe",
+      "gt_role": "EVALUATION_TARGET_OOF",
+      "source": "stage_c_summary#full_vs_bstar.pos12_acc_delta"
+    },
+    {
+      "name": "cls0_false_owner_rate_delta_full_minus_bstar",
+      "definition": "P(pred!=0 | y=0)(FULL) - P(pred!=0 | y=0)(DIRECT)",
+      "value": 0.0017574692442882262,
+      "unit": "rate_proportion",
+      "numerator": null,
+      "denominator": 2845,
+      "scope": "motion_train32_oof_probe",
+      "gt_role": "EVALUATION_TARGET_OOF",
+      "source": "stage_c_summary#full_vs_bstar.cls0_for_delta"
+    }
+  ],
+  "stage_b": {
+    "at": "2026-12-16T13:19:25.523870+08:00",
+    "started_at": "2026-12-16T12:50:14.809834+08:00",
+    "stage": "B",
+    "decision": "PASS_TO_C",
+    "passed": true,
+    "gt_read": false,
+    "wall_seconds": 1750.6813,
+    "gpu_hours": 0.4863,
+    "peak_vram_gib": 2.1421,
+    "max_rss_mib": 2493.97,
+    "new_disk_gib": 0.007474,
+    "physical_gpu": 1,
+    "gpu_uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "gpu_name": "NVIDIA GeForce RTX 4090 D",
+    "timing_breakdown": {
+      "model_load_seconds": 2.8541,
+      "backbone_seconds": 498.129,
+      "prompt_birth_seconds": 224.7462,
+      "chain_prop_encode_seconds": 190.2945,
+      "read_seconds": 785.0566
+    },
+    "counts": {
+      "total_queries": 11802,
+      "total_backbone_frames": 12403,
+      "total_prompts": 25716,
+      "total_chain_propagations": 13376,
+      "total_reads": 66635,
+      "small_box_fallback_reads": 0,
+      "absent_object_reads_ell_le_0": 502
+    },
+    "fixtures": {
+      "stage_a": {
+        "passed": true,
+        "checks": [
+          "continuous_xyxy_iou_no_plus1",
+          "stable_id_before_filter_and_empty_frame",
+          "max_iou_lexicographic_tie_break",
+          "equidistant_nearest_two_tie_break",
+          "hungarian_before_threshold_no_rematch",
+          "empty_s36_cache_zero_ptr_norm_and_g57"
+        ]
+      },
+      "stage_b": {
+        "passed": true,
+        "matrix_8743_I": 0.0,
+        "matrix_8347_I": 8.0,
+        "max_add_marginal_err": 1.7763568394002505e-15,
+        "max_full_recon_err": 7.105427357601002e-15,
+        "small_box_fallback_verified": true,
+        "empty_mask_verified": true
+      }
+    },
+    "per_seq_stats": [
+      {
+        "seq": "dancetrack0001",
+        "queries": 226,
+        "events": 113,
+        "backbone_frames": 243,
+        "elapsed_seconds": 32.5333
+      },
+      {
+        "seq": "dancetrack0002",
+        "queries": 408,
+        "events": 204,
+        "backbone_frames": 425,
+        "elapsed_seconds": 59.5281
+      },
+      {
+        "seq": "dancetrack0006",
+        "queries": 446,
+        "events": 223,
+        "backbone_frames": 463,
+        "elapsed_seconds": 66.1281
+      },
+      {
+        "seq": "dancetrack0008",
+        "queries": 334,
+        "events": 167,
+        "backbone_frames": 344,
+        "elapsed_seconds": 48.598
+      },
+      {
+        "seq": "dancetrack0015",
+        "queries": 466,
+        "events": 233,
+        "backbone_frames": 474,
+        "elapsed_seconds": 65.9424
+      },
+      {
+        "seq": "dancetrack0016",
+        "queries": 766,
+        "events": 383,
+        "backbone_frames": 797,
+        "elapsed_seconds": 113.7351
+      },
+      {
+        "seq": "dancetrack0023",
+        "queries": 578,
+        "events": 289,
+        "backbone_frames": 586,
+        "elapsed_seconds": 82.6932
+      },
+      {
+        "seq": "dancetrack0027",
+        "queries": 150,
+        "events": 75,
+        "backbone_frames": 156,
+        "elapsed_seconds": 22.3329
+      },
+      {
+        "seq": "dancetrack0029",
+        "queries": 494,
+        "events": 247,
+        "backbone_frames": 500,
+        "elapsed_seconds": 72.6143
+      },
+      {
+        "seq": "dancetrack0032",
+        "queries": 190,
+        "events": 95,
+        "backbone_frames": 208,
+        "elapsed_seconds": 28.3158
+      },
+      {
+        "seq": "dancetrack0039",
+        "queries": 410,
+        "events": 205,
+        "backbone_frames": 439,
+        "elapsed_seconds": 63.2499
+      },
+      {
+        "seq": "dancetrack0045",
+        "queries": 470,
+        "events": 235,
+        "backbone_frames": 476,
+        "elapsed_seconds": 66.6099
+      },
+      {
+        "seq": "dancetrack0049",
+        "queries": 464,
+        "events": 232,
+        "backbone_frames": 473,
+        "elapsed_seconds": 68.0615
+      },
+      {
+        "seq": "dancetrack0051",
+        "queries": 466,
+        "events": 233,
+        "backbone_frames": 473,
+        "elapsed_seconds": 69.9432
+      },
+      {
+        "seq": "dancetrack0052",
+        "queries": 342,
+        "events": 171,
+        "backbone_frames": 376,
+        "elapsed_seconds": 52.7867
+      },
+      {
+        "seq": "dancetrack0055",
+        "queries": 300,
+        "events": 150,
+        "backbone_frames": 345,
+        "elapsed_seconds": 43.4452
+      },
+      {
+        "seq": "dancetrack0057",
+        "queries": 148,
+        "events": 74,
+        "backbone_frames": 169,
+        "elapsed_seconds": 22.8712
+      },
+      {
+        "seq": "dancetrack0061",
+        "queries": 346,
+        "events": 173,
+        "backbone_frames": 384,
+        "elapsed_seconds": 54.0005
+      },
+      {
+        "seq": "dancetrack0062",
+        "queries": 314,
+        "events": 157,
+        "backbone_frames": 356,
+        "elapsed_seconds": 46.0072
+      },
+      {
+        "seq": "dancetrack0066",
+        "queries": 362,
+        "events": 181,
+        "backbone_frames": 403,
+        "elapsed_seconds": 54.3257
+      },
+      {
+        "seq": "dancetrack0068",
+        "queries": 416,
+        "events": 208,
+        "backbone_frames": 440,
+        "elapsed_seconds": 62.6065
+      },
+      {
+        "seq": "dancetrack0069",
+        "queries": 500,
+        "events": 250,
+        "backbone_frames": 526,
+        "elapsed_seconds": 71.5292
+      },
+      {
+        "seq": "dancetrack0072",
+        "queries": 330,
+        "events": 165,
+        "backbone_frames": 370,
+        "elapsed_seconds": 48.6701
+      },
+      {
+        "seq": "dancetrack0074",
+        "queries": 454,
+        "events": 227,
+        "backbone_frames": 467,
+        "elapsed_seconds": 68.5712
+      },
+      {
+        "seq": "dancetrack0075",
+        "queries": 298,
+        "events": 149,
+        "backbone_frames": 309,
+        "elapsed_seconds": 44.2064
+      },
+      {
+        "seq": "dancetrack0080",
+        "queries": 366,
+        "events": 183,
+        "backbone_frames": 397,
+        "elapsed_seconds": 53.8084
+      },
+      {
+        "seq": "dancetrack0082",
+        "queries": 230,
+        "events": 115,
+        "backbone_frames": 236,
+        "elapsed_seconds": 33.3683
+      },
+      {
+        "seq": "dancetrack0083",
+        "queries": 230,
+        "events": 115,
+        "backbone_frames": 236,
+        "elapsed_seconds": 34.8669
+      },
+      {
+        "seq": "dancetrack0087",
+        "queries": 390,
+        "events": 195,
+        "backbone_frames": 396,
+        "elapsed_seconds": 55.5876
+      },
+      {
+        "seq": "dancetrack0096",
+        "queries": 222,
+        "events": 111,
+        "backbone_frames": 232,
+        "elapsed_seconds": 33.1493
+      },
+      {
+        "seq": "dancetrack0098",
+        "queries": 456,
+        "events": 228,
+        "backbone_frames": 468,
+        "elapsed_seconds": 66.0539
+      },
+      {
+        "seq": "dancetrack0099",
+        "queries": 230,
+        "events": 115,
+        "backbone_frames": 236,
+        "elapsed_seconds": 36.0234
+      }
+    ],
+    "blind_features_csv_gz_sha256": "c079a1f914c531529704d8c90d9fc77779454d460c2a6542756da7ea37bb2211"
+  }
+}

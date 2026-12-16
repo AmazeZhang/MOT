@@ -1,0 +1,21 @@
+{
+  "attempt_id": "stage_b_sam_reads_r1",
+  "status": "COMPLETED",
+  "started_at": "2026-12-16T12:50:13.184040+08:00",
+  "ended_at": "2026-12-16T13:19:26.154521+08:00",
+  "wall_seconds": 1752.9704,
+  "command": [
+    "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "/home/imc/yzy/MOT/scripts/s46_stage_b.py",
+    "--worker",
+    "--expected-uuid",
+    "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "--expected-phys",
+    "1"
+  ],
+  "cwd": "/home/imc/yzy/MOT",
+  "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+  "exit_code": 0,
+  "log_path": "/media/imc/data/mot-data/runs/s46_memory_interaction_v1_20261216/attempts/stage_b_sam_reads_r1.log",
+  "log_sha256": "3f3c1047e87f57122c33f46a63e5ac6423809d623a74c9483c76ba0cc14a9d5a"
+}

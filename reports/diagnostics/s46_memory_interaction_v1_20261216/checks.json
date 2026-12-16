@@ -1,0 +1,27 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "executed_at": "2026-12-16T13:19:54.809962+08:00",
+  "checks": [
+    {
+      "name": "stage_a_locks_and_fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "stage_b_offline_fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "stage_b_blind_features_finite",
+      "status": "PASS"
+    },
+    {
+      "name": "stage_c_fixtures",
+      "status": "PASS"
+    },
+    {
+      "name": "stage_c_gate_all",
+      "status": "FAIL"
+    }
+  ]
+}
