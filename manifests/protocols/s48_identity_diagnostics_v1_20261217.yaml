@@ -1,0 +1,124 @@
+protocol_id: s48_identity_diagnostics_v1_20261217
+version: "1.0"
+status: DESIGN_FROZEN_NOT_DISPATCHED_RUNTIME_NOT_LOCKED_NOT_RUN
+base_commit: 5e45974e05820f42f29c3be4e036e153c6936338
+task: docs/a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md
+dispatch: "Only by user handoff. The hashed task supplies binding implementation details. On contradiction stop before affected work."
+lineage:
+  parent: s47_online_lifecycle_v2_20261217
+  prior: "Scores and review already inspected. 88 rollouts scored once, 11/18 numerical gates for S4, no formal winner. Original C diagnostics failed. Preserve PARTIAL / INCONCLUSIVE."
+  parent_rules: "Reuse the parent data, paths for inputs, tracker, rendering, numerical settings and diagnostic definitions only. No resumption, new official scoring, leaderboard submission or modifications to parent."
+  parent_report: reports/feasibility/s47_online_lifecycle_v2_20261217
+  repo: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  parent_run: runs/s47_online_lifecycle_v2_20261217
+  run: runs/s48_identity_diagnostics_v1_20261217
+  report: reports/diagnostics/s48_identity_diagnostics_v1_20261217
+  snapshot: "Fresh attempt directories. Resolve server code, commands, dependencies, inputs, git and dirty sources, resources, hashes and timestamp before each dependent stage. Preserve failed and superseded attempts."
+research:
+  objective: "Recover identity evidence. On fixed S2 states, can ownership conflicts identify when dropping extra conditioning anchors beats both constant assignment policies?"
+  claim: "Post-hoc development diagnostics and one-step assignment utility only. No closed-loop gain, causal explanation of AssA, independent validation or SOTA claim."
+  rounds: 1
+  training: false
+  confirmation: false
+  next_method_gate_only:
+    mix_controls: [S4_MIX, S0_MIX, S0_DET, REF_MK3]
+    require_against_each: {HOTA_min_delta: 1.50, AssA_min_delta: 2.50, IDF1_min_delta: 1.00, DetA_min_delta: -0.30, IDSW_max_delta: 0, strictly_better_HOTA_videos_min: 5}
+    future_seeds: [13, 37, 73]
+    action: "Separate design and approval required even if all thresholds pass. No val or test in S48."
+data:
+  manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  scope: motion_dev
+  frame_counts: {dancetrack0012: 1203, dancetrack0020: 583, dancetrack0024: 763, dancetrack0033: 803, dancetrack0037: 1203, dancetrack0044: 1203, dancetrack0053: 1204, dancetrack0086: 603}
+  frames: "1 through seqLength inclusive, all 7565 frames. Empty frames included."
+  history: "Reused train subset. YOLOX-X fine-tuned on train40 including these eight, MIX fitted on train32, SAM overlap unknown. S47 seed 73 label only."
+  gt: "A verifies all old B locks before GT. B offline only. G fresh process, deny GT, labelled files and any B diagnostics or trajectory inputs. D offline only after complete G lock. No other split."
+stages:
+  A:
+    pre_gt_files: {predictions: 272, caches: 88, ledgers: 88}
+    expected: {manifest_files: 99, aggregate: 34, per_video: 272, values: 2754, pedestrian_frames: 81099}
+    inputs: "Verify manifest, repaired sources, score mirror and CSV, detector identities, trackeval environment and GT NPZ against S42. Direct per_sequence adapter. No scoring command."
+    next: "B on CPU integrity pass, else R. Missing GPU-only dependencies skip G only."
+  B:
+    arms: [S0, S7, S1, S2, S3, S4, S5, S6, CTI_RELAX_ONLY, CTI_DYNAMIC_ONLY, CTI_NO_NEGATIVE]
+    view: MIX
+    profiles: [S0, S7, S4]
+    official_idsw: {S0: 925, S7: 813, S4: 847}
+    schema: manifests/fixtures/s47_residual_schema_v1.json
+    counts: {coverage: 88, common_detection: 88, k_age_and_recovery_crosstab: 88, residual_counts: 192, idsw_flags: 2585, acm_pairs: 32}
+    mapping: "Parent task section 6, filtered original det IDs, float64 global assignment then IoU >=0.50. Shared consecutive same-GT hits 1..30 frames apart, compare tid within arm only."
+    acm_on_minus_off: [[S2,S0],[S4,S1],[S6,S3],[S7,S5]]
+    extras: "K and age frequencies, true joint pair denominators and net continuity, CLEAR consecutive same-ID duration after switches including right censoring, per-GT matched counts and longest runs. No causal assertion."
+    cases: "Original section 6 sampling for S7 and S4 vs S0, including two worst videos. Include detection scores and collateral continuity."
+    next: "Persist and hash B before G. Pass plus hardware and remaining budget -> G0 regardless of results, else R."
+  G:
+    arm: S2
+    factors: [0,1,0]
+    seed: 73
+    repeats: 1
+    primary_path: "Frozen S2 always reads ACM. Seed each fresh video. Use original groups and cuts, BF16, max batch 16. No PASS if main path differs from old data."
+    shadow: "Same pre-update state and image features. K>=2: recompute each original group without extra conditioning entries and associated pointers. Birth, short memory and motion unchanged. K<=1 reuse. No RNG or state writes."
+    assignment: "All pre-update non-LOST tracks, original rel_hi, con_hi, rem_lo before recovery, births, reprompts. Emit original detector indices or -1. Blind flag iff a shared nonnegative detection changes owner between branches. Switch the entire frame to OFF iff flagged."
+    G0: {sequence: dancetrack0020, prefix: 200, only_if_no_exposure_extend_to: 583, cards: 1}
+    G0_acceptance: "Exposure, exposure-frame no-op replay matches signs, K and decisions. Primary matches historical keys and pass decisions. No shadow mutation. Check uniqueness and finiteness."
+    G1: {videos: 8, frames: 7565, from_scratch: true}
+    G1_acceptance: "Check active IDs, K, condition frames, assignments, emissions and every cached S2 array against parent. Lock all paired blind rows and hashes before D."
+    next: "G0 pass and projection within remaining caps -> G1. G1 pass -> D. Otherwise R with B intact."
+  D:
+    unit: [sequence, frame, active_tid]
+    eligible: "t>=2. Same tid emitted a detection at t-1 mapped to a GT with reference detection at t. Include K<=1. All exclusions reported."
+    target: "Current reference detection ID. One per correct assignment, zero for unmatched or other. No GT in blind flag."
+    baselines: [always_on, always_off]
+    policy: "Use OFF on conflict, ON otherwise"
+    probe_counts_rows: 16
+    primary: "min(sum(switch)-sum(on),sum(switch)-sum(off)) across eligible track-frames"
+    insufficient_if_any_video_empty: true
+    minimum_on_only_plus_off_only: 30
+    minimum_net_vs_each: 10
+    minimum_strict_wins_vs_each: 4
+    outcomes: [INSUFFICIENT, STOP, REVIEW_ONLY]
+    cases: "First 3 SHA256(73|S2|sequence|frame|tid) per flag x four correctness strata, include all smaller strata and empty reasons."
+    next: R
+  R:
+    action: "Deliver Git-readable diagnostic bundle, including failed/missing coverage, costs, independent B status and D counts, reproducible checks, hashes, limitations. Update indices and stop. No auto commit, push, retries or other work after R."
+resources:
+  accounting: "Elapsed from earliest implementation or preflight through R, including waits and retries. Sum occupied card seconds across workers, including smoke, initialization and failures."
+  total: {wall_s: 14400, gpu_s: 21600, disk_GiB: 12, max_active_gpus: 6, vram_per_card_GiB: 18, total_host_rss_GiB: 64, total_cpu_threads: 16}
+  deadlines_from_start_s: {A_B_G_end: 11700, D_end: 13200, R_end: 14400}
+  stage_limits_s: {A_B_combined_wall: 11700, G0_wall: 1200, G0_gpu: 1200, G_including_G0_wall: 7200, D_wall: 1500, R_min_reserve: 1200}
+  physical_allowlist: [1,2,3,4,6,7]
+  forbidden_including_probes: [0,5]
+  mapping: "G only. UUID-targeted S33 index/PCI/UUID/allocation checks each attempt and dispatch, never enumerate all. Verified idle subset, physical order, one UUID per worker, PCI_BUS_ID, record logical mapping and live UUID. CPU hides CUDA."
+  schedule: "First idle allowed card for G0. G1 sort descending frames then manifest order, assign least loaded by frames then lowest physical index. Estimate each worker using measured G0 seconds/frame plus initialization and I/O. Recheck wall max and GPU sum before dispatch."
+  repairs_total: 2
+  repairs: "Only documented non-scientific path/API/serialization/export fixes. New attempt IDs. After lock only re-export. No silent fixes, changes of inputs, results, precision, thresholds or budget."
+  stop: "Stop own jobs on integrity/numeric failure, allocation drift, hardware faults, Xid, link loss, missing GPU, OOM, nonfinite, budget or interruption. Preserve evidence, no subset selection."
+design_frozen_at: "2026-12-17T13:18:12+08:00"
+locks:
+  docs/a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md: "63d055788b6a5c6a248408724591dfcd05296b2caafd5b94ccb483b8be322228"
+  docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md: "09c6890c50dd960e182be8b0a05049e07f3d2d53712572259495fb3a3f4989cf"
+  docs/research/s47_v2_review_20261217.md: "812d1492346c37464723ab602a501ff52fbc5f9dcb56dc4040bc7397925441b6"
+  docs/research/s47_v2_paired_20261217.csv: "5095124cf4dc4e516fad0799e34ed0e9e32676b661f3de60c08aa0c3b3eef5a3"
+  manifests/protocols/s47_online_lifecycle_v2_20261217.yaml: "c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0"
+  manifests/fixtures/s47_residual_schema_v1.json: "595cdfb42b989afeaf5fac414e677e6cc9d8061c64237d27d1543e52cc51d346"
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff"
+  scripts/s48_identity_contract.py: "c17a0b4405dbe9a152a0bc5f2214122d992bdd483c2221d4910ef27e537e836e"
+  tests/test_s48_identity_contract.py: "7254b5cdac6bb2d543ba73f849d12e90dfffb73fb4a2ba714741526d1aaa38f4"
+  scripts/s47r_common.py: "60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418"
+  scripts/s47r_engine.py: "981708783d9182f5e11ffc600ea480da25a8b1c3461622ec04bef1338eacaa3c"
+  scripts/s47r_residuals.py: "a4862f0f989e362263004cecd1fbfc82a0cc9eb90fcc22ef3f57f7e978231402"
+  scripts/s47v2_stage_c.py: "000b9b3d98b6dee30d1ac4fc2a5efbcb6d948c4ec64ac129a82630ee642eaf9e"
+  scripts/s47v2_worker.py: "61434decc625937568fdf5c9c817db108724e9c272615ce7c705d6442f9acd5e"
+  scripts/s47v2_report.py: "961b66fe7321c4ef0bc67696d926d5068083c0574e6f544ecddbe1ae0bee6494"
+  scripts/s47v2_runtime.py: "32aa6bce781bc6b3b71682813a1c354fe69878a05f6610dc16aeef3b101b71f6"
+  scripts/s47r_export.py: "96815bdf45c3a275efdc7ac97c5445e0450e358048d968319529e7935cc4a5bb"
+  scripts/run_s16_b1.py: "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f"
+  scripts/export_s16_c.py: "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de"
+  scripts/s42_score_helper.py: "ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/artifacts.json: "5dcfef588d33710197b1329af690895788e78e26a69ca7d12acc786e3f2d86f9"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/aggregate_metrics.csv: "ceda19629f5ee318306b4fba4426a1daed6897647dcf54d5f1496c2e4f9e4835"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/per_sequence_metrics.csv: "a99142c6a628f248e4e2d39c50425d3cbe098220466e8721336662d7132d2460"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/scores_all_34_compact.json: "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/runtime_lock.json: "3a7c4a5d48fd462b6a9b6805a42ecd09f7b4968621b79b245ab7f5b55d3fda21"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/repair_lock.json: "678f150e0caa7d22a7e00abda4779101e4cd46e8fc5ce79680e4c461cbcbd63b"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/prediction_lock.json: "99344a9bd0f67c895db94a13532a2ad3f009461286425e77d01d3b9c67a0d9ad"

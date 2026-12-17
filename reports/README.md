@@ -1,3 +1,5 @@
+> [S48 v1 任务书](../docs/a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md)与[冻结设计](../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml)已准备，尚未执行。历史身份诊断补证和 S2 同状态检验将分开验收。当前权威成绩仍见下方 S47 v2 回传。
+
 > [S47 v2 正式回传](feasibility/s47_online_lifecycle_v2_20261217/README.md) · **`PARTIAL / INCONCLUSIVE`**。88/88 正式闭环和 34/34 总体、272/272 逐段评分完成，四锚点核对精确一致。C 残余诊断因分数索引错误依规停止。[研究复核](../docs/research/s47_v2_review_20261217.md)确认 `S4_MIX` 通过 11/18 项数值门，归档不晋级。[逐段配对表](../docs/research/s47_v2_paired_20261217.csv)记录长期记忆在不同视频上的收益和损失。
 
 > [S47 v1.1 研究端复核](../docs/research/s47_v1_1_review_20261217.md)维持 INCONCLUSIVE。S0 在 0020 恢复历史输出，资源门提前触发，S7 与 B/C 均未运行。[八段工作量表](../docs/research/s47_v1_1_dev8_workload_20261217.csv)仅列历史输出量和唯一实测的 S0 冒烟，未补造耗时或成绩。

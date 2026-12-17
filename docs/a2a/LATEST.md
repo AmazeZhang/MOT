@@ -1,6 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S47 v2 已复核归档，维持 `PARTIAL / INCONCLUSIVE`，无待执行任务
+## 当前 · 2026-12-17 · S48 v1 身份诊断补证与长期锚点配对检验
+
+**用户下发后从 A 开始，设计已冻结，尚未运行。** [服务器任务书](S48_IDENTITY_DIAGNOSTICS_TASK.md) · [版本协议](../../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml) · [本地已测的算术接口](../../scripts/s48_identity_contract.py) · [前置权威回传](../../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md)
+
+服务器负责实现独立入口并锁定运行配置。总墙钟 4 小时含实现和回传。A 核验只读输入，B 优先补齐 S47 的共同检测、2,585 条切换、残余画像、案例和四组 A 配对。B 单独封存后，验收和预算允许即自动执行 G 的 S2 同状态 GPU 检验，先冒烟再八段，D 离线判门。失败或无余量直接进 R，保留 B。只读历史输入，不运行旧调度器，不重评，不改原判。R 回传至 `reports/diagnostics/s48_identity_diagnostics_v1_20261217/` 后停止。
+
+## 历史 · 2026-12-17 · S47 v2 已复核归档，维持 `PARTIAL / INCONCLUSIVE`
 
 [权威回传](../../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md) · [任务书](S47_ONLINE_LIFECYCLE_V2_TASK.md) · [冻结协议](../../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml) · [完整性审计](../../reports/feasibility/s47_online_lifecycle_v2_20261217/EXPERIMENT_AUDIT.md)
 
@@ -8,7 +14,7 @@ A0 和 A1 通过，B 完成 88/88 个新闭环，C 完成一次正式 TrackEval�
 
 [研究复核](../research/s47_v2_review_20261217.md) · [配对表](../research/s47_v2_paired_20261217.csv) · [判门表](../../reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/score_only_gates.csv)。`S4_MIX` 以 63.7104 HOTA 在 11 个 MIX 中数值第一，通过 11/18 项。三个对照的 HOTA、AssA 增量和 MK3 的 IDF1 增量均未达标。相对 MK3，HOTA +0.1833、AssA −0.0619、IDF1 −0.2360 点。长期记忆在 0037 与 0020、0086 的配对方向相反，仅为重复开发集上的探索性观察。
 
-下一步保留已锁定的预测、缓存与盲态账本。停止本轮，不启动多种子、val、test 或再次评分。若后续获单独授权，仅用既有输入补导出原 C 缺失诊断。当前不自动执行。
+原任务停止，不启动多种子、val、test 或再次评分。保留已锁定的预测、缓存与盲态账本供独立的 S48 补证使用。
 
 ## 历史 · 2026-12-17 · S47 v1.1 研究复核完成，INCONCLUSIVE，单独补录安排已由 v2 取代
 
