@@ -1,12 +1,18 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S48 v1 B 补齐 `B_ACCEPTED`
+## 当前 · 2026-12-17 · S49 v1 设计已冻结，待用户下发，尚未运行
+
+[研究论证](../research/s49_direction_20261217.md) · [服务器任务书](S49_OWNERSHIP_TASK.md) · [协议](../../manifests/protocols/s49_ownership_v1_20261217.yaml) · [CPU 判定参考](../../scripts/s49_ownership.py)
+
+下发后服务器从 A0 落实运行快照，A1 验证 S4 前缀与影子读取。B 在八段独立运行 ROBUST、JOINT、SELF、MATCH 四臂，C 只评新臂一次，R 回传后停止。设计上限 4 小时、6 GPUh。只测写回后续记忆的整段效果。未完成真实引擎接入或 GPU 测试，不能宣称提分。S47 v2 官方分数、S48 B 身份补证为既有证据，原 G/D 保持暂停。
+
+## 历史 · 2026-12-17 · S48 B 补证已复核
 
 [权威回传](../../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md) · [续跑任务](S48_B_COMPLETION_TASK.md) · [增补协议](../../manifests/protocols/s48_identity_diagnostics_b_completion_20261217.yaml) · [原轮停机档案](../../reports/diagnostics/s48_identity_diagnostics_v1_20261217/README.md)
 
 用户授权 45 分钟 CPU 补证后，`b_completion_r0` 复用 88 行覆盖和 88 行锚龄/恢复表，补齐 88 行共同检测、32 行 A 配对、192 行残余画像、2,585 条 CLEAR 切换及持有时长，共 28 个案例。CLEAR 逐段计数与原评分一致。S47 分数和原轮停机记录保留。G/D 未启动，本次实用 0 GPUh。
 
-四组 A 配对的共同检测连续性净变化依次为 −91、+9、−51、+36。下一步由研究端用逐段配对表和连带身份案例审阅长期记忆的收益和损伤。 [配对表](../../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/acm_pairs.csv)
+四组 A 配对的共同检测连续性净变化依次为 −91、+9、−51、+36。[研究复核](../research/s48_b_review_20261217.md)与[32 行配对复算](../research/s48_b_paired_20261217.csv)已完成。连续性净数与 IDF1 变化有 13 行反向、1 行局部持平。G/D 未执行，没有判门结果。原时间窗已结束，增补仅覆盖 B。写回问题已转入独立的 S49 设计。 [配对表](../../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/acm_pairs.csv)
 
 ## 历史 · 2026-12-17 · S48 v1 `PARTIAL / INCONCLUSIVE`
 

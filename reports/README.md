@@ -1,3 +1,7 @@
+> [S49 v1 设计](../docs/research/s49_direction_20261217.md)和[任务书](../docs/a2a/S49_OWNERSHIP_TASK.md)已准备，只有 CPU 合成测试，尚无跟踪实验回传。
+
+> [S48 B 研究复核](../docs/research/s48_b_review_20261217.md) · [逐视频配对](../docs/research/s48_b_paired_20261217.csv)。接受 B 补证。共同检测连续性与 IDF1 在 32 行中有 13 行反向，原单步 G/D 未运行，建议暂不续跑。
+
 > [S48 v1 B 补齐回传](diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md) · **`B_ACCEPTED`**。共同检测 88 行、四组 A 配对 32 行、残余画像 192 行，2,585 条 CLEAR 切换逐段吻合，28 个抽样案例。0 GPUh，本增补止于 B。
 
 > [S48 v1 回传](diagnostics/s48_identity_diagnostics_v1_20261217/README.md) · **`PARTIAL / INCONCLUSIVE`**。A 通过。B 达累计墙钟截止，保留 88/88 行覆盖和 88/88 行锚龄/恢复表，均已与原账本复核。共同检测、CLEAR 与同状态检验缺失。官方跟踪分数仍引用 S47 v2。

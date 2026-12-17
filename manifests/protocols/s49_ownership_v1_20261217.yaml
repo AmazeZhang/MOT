@@ -1,0 +1,95 @@
+protocol_id: s49_ownership_v1_20261217
+version: "1.0"
+status: DESIGN_FROZEN_NOT_DISPATCHED_RUNTIME_NOT_LOCKED_NOT_RUN
+base_commit: 9b39d3f2b472aef8348f892cf3b134160378b234
+task: docs/a2a/S49_OWNERSHIP_TASK.md
+dispatch: "Explicit user handoff only. Hashed task is binding. Stop on conflict. Server owns GPU implementation, source/dependency/runtime locks and commands."
+prior: "S47 scores, S48 B diagnostics and paired differences inspected. Preserve prior inconclusive statuses, do not resume S48 G/D. Post-hoc hypothesis, one new dev round."
+research:
+  question: "Can independent changes of rivals' long-term reads identify unreliable spatial writes and improve subsequent closed-loop identity association?"
+  rounds: 1
+  primary: ROBUST_MIX
+  metric: TrackEval.pedestrian.COMBINED_SEQ.HOTA
+  units: "HOTA DetA AssA IDF1 MOTA in points, IDSW FP FN Frag in counts"
+  claim: "Development only. Exact finite-choice ownership under frozen writer set and fixed logit maps. No identity correctness, ranking or generalization guarantee."
+paths:
+  repo: /home/imc/yzy/MOT
+  data: /media/imc/data/mot-data
+  output: runs/s49_ownership_v1_20261217
+  report: reports/feasibility/s49_ownership_v1_20261217
+  parent: manifests/protocols/s47_online_lifecycle_v2_20261217.yaml
+  parent_report: reports/feasibility/s47_online_lifecycle_v2_20261217
+data:
+  manifest: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  scope: motion_dev
+  frame_counts: {dancetrack0012: 1203, dancetrack0020: 583, dancetrack0024: 763, dancetrack0033: 803, dancetrack0037: 1203, dancetrack0044: 1203, dancetrack0053: 1204, dancetrack0086: 603}
+  frames: "1..seqLength inclusive, all 7565 frames, no exclusions"
+  overlap: "Repeated development. YOLOX-X fine-tuned on train40 including dev8, MIX fitted on train32. SAM overlap unknown."
+  gt: "Offline C only after all predictions, ledgers, and caches verified and locked. Workers deny GT, label files, previous scores and future frames. Never access other splits."
+  model: "S47 v2 S4 C=1 A=1 M=0. Same S26, SAM2.1-L, BF16, batch limit 16, motion, birth, FIFO, maturity, detector assignment, rendering and evaluation settings. No training, no checkpoint selection."
+  seed: 73
+  repeats: 1
+  reset: "Fresh state, seed Python NumPy Torch and bound GPU per sequence. Historical 73 only a label."
+methods:
+  order: [ROBUST, JOINT, SELF, MATCH]
+  variant: "All arms compute both logit maps before memory exclusivity. In each independent rollout only the selected deletion set changes the encoder input."
+  input: "Actual ON writer list in original order, not all live tracks. Compute extra-anchor-disabled alternative for each original K>=2 group, preserving group membership and chunking. Reuse ON for K<=1, reprompted and recovered writers. No shadow state update."
+  logits: "Pre-exclusivity high-res mask logits, finite float32 comparisons. First maximum in writer order if >0 else background."
+  ROBUST: "Delete ON winner if it loses when set to min(on,off) with each other writer taking max(on,off), including loss to background."
+  JOINT: "Delete ON winner if it loses when all writers take off."
+  SELF: "Delete ON winner if it loses when only winner takes off."
+  MATCH: "JOINT plus smallest ON margins among remaining foreground for each ON writer until that writer's ROBUST deletion count on this state. Include background score 0, ties by flattened row-major index."
+  write: "After unchanged standard exclusivity, clamp only selected positive winner logits to -10 on a copy. Keep all original slots, even if empty, record empties. No changes to prompts, current-frame outputs, pointers, assignment or eligibility. Use modified encoded spatial memory downstream."
+stages:
+  A0: "CPU validate protocol, sources, inputs, 32 reference prediction hashes, 36 historical metric rows, fixtures and implementation. Freeze resolved commands before execution."
+  A1: {sequence: dancetrack0020, prefix: 200, cards: 1, no_op: true, compare_reference: true}
+  B: {rollouts: 32, frame_visits: 30260, view: MIX, independent: true, pre_gt_lock: true}
+  C: {new_evaluations: 1, aggregate_rows: 4, per_sequence_rows: 32, reuse_historical_without_scoring: true}
+  R: "Report full source precision, coverage incl failures, matched cases, costs, checks, decisions and omissions, update indices then stop. No automatic push."
+  flow: "Pass advances A0 -> A1 -> B -> C -> R. Integrity, hardware, numeric or budget failure -> R INCONCLUSIVE. Preserve attempts and first differing frame; no substitution."
+decision:
+  historical_each: [S4_MIX, S0_MIX, S0_DET, REF_MK3]
+  historical_gates: {HOTA_min_delta: 1.50, AssA_min_delta: 2.50, IDF1_min_delta: 1.00, DetA_min_delta: -0.30, IDSW_max_delta: 0, strictly_better_HOTA_videos_min: 5}
+  mechanism_each: [JOINT_MIX, SELF_MIX, MATCH_MIX]
+  mechanism_gates: {HOTA_min_delta: 0.20, AssA_min_delta: 0.30, IDF1_min_delta: 0}
+  exposure: "At least 4/8 ROBUST videos contain a frame where its set differs from each of JOINT, SELF and MATCH on the same state and at least one edited spatial slot of that frame is later read."
+  action: "All gates including exposure -> REVIEW_ONLY. Any scientific failure -> STOP. No retune or branch selection. No 13/37/73 confirmation, val, test or external upload without new protocol."
+  cases: "Each new arm vs S4, frozen S47 task section 6 four strata, lowest 3 SHA256(73|arm|sequence|gt_id|frame1|frame2) each, earliest harm for two worst videos per arm, record collateral outcomes."
+resources:
+  total: {wall_s: 14400, gpu_s: 21600, disk_GiB: 16, max_active_gpus: 6, vram_per_card_GiB: 18, total_host_rss_GiB: 64, total_cpu_threads: 16}
+  A1_gpu_s: 1200
+  deadlines_from_start_s: {B_end: 11700, C_end: 13200, R_end: 14400}
+  accounting: "Include implementation or preflight whichever starts first, waits, retries, report. Sum GPU worker seconds including failures. A1 forecast and dispatch check. No subset."
+  physical_allowlist: [1,2,3,4,6,7]
+  forbidden_including_probes: [0,5]
+  safety: "UUID-targeted physical index/PCI/UUID/allocation before each attempt and dispatch, idle in physical order, no enumeration. One UUID per worker, CUDA_DEVICE_ORDER=PCI_BUS_ID, record logical mapping and live UUID. CPU hides CUDA. Stop own jobs on Xid, link loss, disappearance, allocation drift, OOM or nonfinite."
+  compatibility_repairs: 2
+  repairs: "Independent attempts, path/API/logging/serialization/export only. After scoring only re-export from locked raw scores. No precision, batch, inputs or budget changes."
+design_frozen_at: "2026-12-17T17:52:41+08:00"
+locks:
+  docs/a2a/S49_OWNERSHIP_TASK.md: "fbaec6c4236c547a3cdbcd2c9a8bb94524b09cecc6a63984fe08f673de92a357"
+  docs/research/s49_direction_20261217.md: "0a52c7329ba48d5caf7757b3b6ec326f0b0fb21ec9f35817b51f7c1f2070e4eb"
+  docs/research/s48_b_paired_20261217.csv: "15e0406dd732ae83d789e2c6d9ec3586e51ea76c2a9c4239cfd9f94783b7c53e"
+  docs/research/s48_b_review_20261217.md: "4d1fd1388c51dcd424b0525e25a4c51675c27946e1c8ba93a22166da9548e726"
+  docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md: "09c6890c50dd960e182be8b0a05049e07f3d2d53712572259495fb3a3f4989cf"
+  docs/a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md: "63d055788b6a5c6a248408724591dfcd05296b2caafd5b94ccb483b8be322228"
+  manifests/protocols/s47_online_lifecycle_v2_20261217.yaml: "c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0"
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff"
+  scripts/s49_ownership.py: "265c23a62fc27e7daae99ff09f28d7421955f4cf6f8dca3eb4016740435d0908"
+  tests/test_s49_ownership.py: "d8fe4063d1d86e9b21af8a3d9dd6787d285c4cd32d50fe97cb9bf23a9b92ea03"
+  scripts/s47r_engine.py: "981708783d9182f5e11ffc600ea480da25a8b1c3461622ec04bef1338eacaa3c"
+  scripts/s47r_common.py: "60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418"
+  scripts/s47r_residuals.py: "a4862f0f989e362263004cecd1fbfc82a0cc9eb90fcc22ef3f57f7e978231402"
+  scripts/s47v2_worker.py: "61434decc625937568fdf5c9c817db108724e9c272615ce7c705d6442f9acd5e"
+  scripts/s36_engine.py: "e3cf59ff1919fa08d8ca19bfe91baafb86911085690e9e34cc72867dd831f274"
+  scripts/s42_score_helper.py: "ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691"
+  reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/artifacts.json: "e06df7d0cd45a962f0c955e3ba9a9a91f3e7d657caa1c23aeab749b6e9649915"
+  reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/coverage.csv: "e9fa4579c5ac347dd2775b058124e54371e9cccabd66a9e8f3e6447e7c462afb"
+  reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/acm_pairs.csv: "e0b069b17d4af091f2e6fbeba89bfe40b37ad7ee83b89b706407b3387f56e667"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/artifacts.json: "5dcfef588d33710197b1329af690895788e78e26a69ca7d12acc786e3f2d86f9"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/aggregate_metrics.csv: "ceda19629f5ee318306b4fba4426a1daed6897647dcf54d5f1496c2e4f9e4835"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/per_sequence_metrics.csv: "a99142c6a628f248e4e2d39c50425d3cbe098220466e8721336662d7132d2460"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/scores_all_34_compact.json: "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/prediction_lock.json: "99344a9bd0f67c895db94a13532a2ad3f009461286425e77d01d3b9c67a0d9ad"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/runtime_lock.json: "3a7c4a5d48fd462b6a9b6805a42ecd09f7b4968621b79b245ab7f5b55d3fda21"
+  reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/repair_lock.json: "678f150e0caa7d22a7e00abda4779101e4cd46e8fc5ce79680e4c461cbcbd63b"

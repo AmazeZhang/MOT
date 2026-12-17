@@ -2673,3 +2673,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 2026-12-17T16:42:13+08:00 · S48 `R` `INCONCLUSIVE`。核对 88 个旧账本哈希与逐项计数，Git-only 回放验证 23 项文件和两张表的覆盖及锚龄边际。无新评分或 CUDA。下一步归档已有证据，如需未完成诊断，由研究端另行下发有新截止的只读补证任务。 [权威回传](../reports/diagnostics/s48_identity_diagnostics_v1_20261217/README.md)。
 
 - 2026-12-17T17:04:23+08:00 · S48 `B_COMPLETION` `B_ACCEPTED`。用户批准 45 分钟 CPU 增补。`b_completion_r0` 保留两张 88 行旧表，完成 88 行共同检测、32 行 A 配对、192 行残余画像、2,585 条切换及持有记录、28 个案例。0 GPUh，CPU 尝试约 75 秒。复查旧锁、独立逐段计数、原 ID 映射和报告清单。下一步研究端审阅既有诊断并决定是否需要另行下发 G/D。 [权威回传](../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md)。
+
+## 2026-12-17 · S48 B 研究端复核完成
+
+- 快进到 `9b39d3f`。[B 补证](../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md)已接受，原轮停机记录保留。新增[复核报告](research/s48_b_review_20261217.md)及[逐段配对表](research/s48_b_paired_20261217.csv)。本地核验两包 58 份文件、11 份 B 锁、88 行共同检测、32 行配对、192 行画像、24 组 CLEAR 计数和映射、2,585 条切换与持有记录、321 行逐 GT 范围和 28 个抽样案例键。未从原始 GT 独立重放或启动 GPU。
+- 连续性净数与 IDF1 在 32 行中 18 同向、13 反向、1 局部持平。同一开发集重复使用，相关行不独立。原轮计时已结束，增补只到 B，G/D 未执行。建议暂停原单步方案。下一步由研究端评估是否另立能测量真实写回后整段身份质量的闭环方案，当前无服务器任务。
+
+## 2026-12-17 · S49 v1 研究设计与服务器交接准备，未执行
+
+- 在 `9b39d3f` 上整理 [S49 研究论证](research/s49_direction_20261217.md)、[公开论文检索记录](../allinone.md)、[服务器任务书](a2a/S49_OWNERSHIP_TASK.md)、[版本协议](../manifests/protocols/s49_ownership_v1_20261217.yaml)及[CPU 参考判定](../scripts/s49_ownership.py)。DBLP 解析失败，OpenAlex 与 Semantic Scholar 限流，Track-OPD 原站需浏览器验证。已另查原文和摘要，未声称首创。
+- 已看过 S47/S48 旧结果。固定 S4 的检测分配流程，考察其他写入者独立移除额外锚点时，空间写入归属能否保持。四臂八段，预算沿用前次约四小时的偏好，拟设总墙钟 14,400 秒、累计 6 GPUh。原 G/D 仍停。只允许一轮筛选，不以局部连续性代替正式主指标。
+- 本地执行 `python3 -B -m unittest discover -s tests -p 'test_s4[89]*.py' -v` 共 9 项通过。S49 五个测试含 7,381 组穷举、等量控制、平分、空目标和混合反例。另核对 26 项文件锁、历史四参照与 32 个预测键、帧数、门槛、本地链接和 GPU 限制。未运行真实分割、GPU、GT 或 TrackEval，未核实线上耗时。
+- 下一步待用户下发后由服务器从 A0 实现矢量化写入与运行锁，A1 通过才开始 B 的 32 个独立闭环。C 只评新臂，R 交回后停止。本次 Git 交接仅发布设计与复核材料，服务器尚未启动。
