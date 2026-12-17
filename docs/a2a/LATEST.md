@@ -1,12 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S49 时间尺度补充核验 v1 · 待服务器执行
+## 当前 · 2026-12-17 · S49 时间尺度补充核验 v1 · `COMPLETED / ARCHIVE_STOP`
 
-[服务器任务书](S49_TEMPORAL_AUDIT_DESIGN.md) · [冻结协议](../../manifests/protocols/s49_temporal_audit_v1_20261217.yaml) · [研究依据](../research/s49_temporal_decision_20261217.md) · [原始回传](../../reports/feasibility/s49_ownership_v1_20261217/README.md)
+[权威回传](../../reports/diagnostics/s49_temporal_audit_v1_20261217/README.md) · [服务器任务书](S49_TEMPORAL_AUDIT_DESIGN.md) · [冻结协议](../../manifests/protocols/s49_temporal_audit_v1_20261217.yaml)
 
-用户已同意本轮补充核验。服务器收到任务后从 A 开始，锁定运行环境和输入，验收通过后自动进入 B，最后到 R 回传并停止。仅 CPU，4 线程，90 分钟，0 GPUh。只读 5 组 × 8 段已有预测，禁止重跑跟踪、更新官方分数或启动 S50。当前尚无真实分窗结果。服务器负责实现读入、求解和报告，参考脚本主入口仅导出计数界。
+A → B → R 已完成。`r0` 的测试模块导入路径问题通过唯一一次兼容重试解决。`r1` 核验 40/40 组、37,825 帧次和 6,800 行相位及全段记录。40 组整段 IDTP、FP、FN、IDSW 与旧评分对齐，S4 的 847 条切换保持与 S48 逐键一致。用量为 0 GPUh。 [运行清单](../../reports/diagnostics/s49_temporal_audit_v1_20261217/run_manifest.json)
 
-主尺度为 32 帧，SELF 分别对 S4 和 MATCH 判门。两组都通过也只返回研究端审阅。失败或证据缺失直接转 R。回传至 `reports/diagnostics/s49_temporal_audit_v1_20261217/`。原 S49 主实验维持 STOP。
+32 帧主尺度下，SELF 相对 S4 的跨窗收益为 +1,649.8125 行人帧，正向 5/8 段。相对 MATCH 为 +327.0625，正向 3/8 段，低于四段门槛。冻结六门通过五项，裁决 `ARCHIVE_STOP`。完整性审阅 `WARN`，范围为单种子复用开发集的事后诊断。研究端下一步复核并归档本轮，原 S49 主实验维持 `STOP`。 [全量判门](../../reports/diagnostics/s49_temporal_audit_v1_20261217/gates.csv) · [完整性审阅](../../reports/diagnostics/s49_temporal_audit_v1_20261217/EXPERIMENT_AUDIT.md)
 
 ## 历史 · 2026-12-17 · S49 v1 已复核归档 · `COMPLETED / STOP`
 

@@ -1,0 +1,709 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s49_temporal_audit_v1_20261217",
+  "status": "COMPLETED",
+  "stage": "R",
+  "created_at": "2026-12-17T23:51:36.924121+08:00",
+  "decision": "ARCHIVE_STOP",
+  "decision_reason": "Frozen paired checks",
+  "protocol": {
+    "path": "manifests/protocols/s49_temporal_audit_v1_20261217.yaml",
+    "sha256": "6235fdfe52152542455fa3f5c8d097224fc5afc4fe86981e88f2f69516571ac5",
+    "task": "docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md",
+    "task_sha256": "4dc3c77d83a60d3dd2ecc5be53f71f390d0edd881e8a458667e72f9fc1aa9b37",
+    "frozen_design": {
+      "protocol_id": "s49_temporal_audit_v1_20261217",
+      "version": "1.0",
+      "status": "DESIGN_FROZEN_READY_FOR_SERVER_NOT_RUN",
+      "task": "docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md",
+      "parent": "0a30998",
+      "scope": "Post-hoc diagnostics on existing files only. S49 stays STOP. No GPU, new predictions, official rescoring, S50 or automatic escalation.",
+      "known": "S49 scores, cases, S48 holds, IDTP, leave-one and relaxed bounds already seen. No empirical window counts seen.",
+      "question": "Does reduced loss from enforcing one identity assignment across 32-frame blocks account for a material and distributed part of SELF's IDTP gain over S4 and MATCH?",
+      "locks": {
+        "reports/feasibility/s49_ownership_v1_20261217/evidence/prediction_lock.json": "e10c49ce71f2fdb69f018887fb67a1cdd853b0872181ba77c4abd3c3faf4a1e8",
+        "reports/feasibility/s49_ownership_v1_20261217/evidence/historical_input_locks.json": "6fa15acc9aa373e46cde1dd3e9c371be9dd2f84f1abca1afb97bfe9ff4b2cb9e",
+        "reports/feasibility/s49_ownership_v1_20261217/evidence/scores.json": "b00e6180d2d96c343caefbde44eb6891dac7b97847515bf78dd0bade8997c9a9",
+        "reports/feasibility/s49_ownership_v1_20261217/evidence/reference_scores.json": "b46a098e843ce8778952a9b58a453998558730c0e37282320c241477dec8f651",
+        "reports/diagnostics/s48_identity_diagnostics_v1_20261217/evidence/a_summary.json": "a16fd2a25c652abcf610f19c23f3c4ac6f9d365c2b67c627f90ce36e13ed1612",
+        "scripts/s49_temporal.py": "e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86"
+      },
+      "data": {
+        "conditions": [
+          "S4_MIX",
+          "SELF_MIX",
+          "MATCH_MIX",
+          "JOINT_MIX",
+          "ROBUST_MIX"
+        ],
+        "frames": {
+          "dancetrack0012": 1203,
+          "dancetrack0020": 583,
+          "dancetrack0024": 763,
+          "dancetrack0033": 803,
+          "dancetrack0037": 1203,
+          "dancetrack0044": 1203,
+          "dancetrack0053": 1204,
+          "dancetrack0086": 603
+        },
+        "scope": "motion_dev8, frames 1..N inclusive. Five existing independent outputs per video. S49 seed 73, S4 historical label 73. One deterministic read, no fitting or selection.",
+        "trackeval_parent": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+        "gt": "Offline only after validating all 40 prediction hashes. Check 8 raw GT hashes against a_summary.gt.gt_sha256. Preprocess pedestrian once per full video and arm as in S49."
+      },
+      "analysis": {
+        "widths": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "full": "One block for entire video, no offset averaging. Match Identity IDTP exactly.",
+        "grid": "For width w average all w offsets 0..w-1. Intersect each disjoint block [-offset+k*w,-offset+(k+1)*w) with [0,N), k>=0. Retain tails and empty frames.",
+        "edges": "Per frame include all GT-pred pairs at similarity >=0.5 on preprocessed arrays. Weight = eligible frame count in block. Maximum weight one-to-one partial matching, no CLEAR preassignment.",
+        "primary": "L32 = B32 - Bfull. Per-video benefit A = L32(reference) - L32(SELF). Positive favors SELF. Report exact sums in person-frames.",
+        "paired_references": [
+          "S4_MIX",
+          "MATCH_MIX"
+        ],
+        "secondary": "B1, B8, B128, B1-B32, all additive components, CLEAR IDSW/hold and S4 vs each arm. No alternative decision endpoint.",
+        "checks": "40/40 counts. B1>=B8>=B32>=B128>=Bfull. Integer window totals. IDTP, FP, FN and IDSW match source per video. Pooled IDF1 error <=1e-10 points. Exact decomposition."
+      },
+      "decision": {
+        "rule": "For BOTH references require 2*sum(A)>=known_delta_IDTP, A>0 on >=4/8 videos, and sum(A)-A_v>0 for every v. No rounding.",
+        "known_delta_IDTP": {
+          "S4_MIX": 1692,
+          "MATCH_MIX": 274
+        },
+        "pass": "REVIEW_ONLY",
+        "fail": "ARCHIVE_STOP",
+        "missing": "INCONCLUSIVE_STOP",
+        "promotion": "None. Even a pass cannot promote a method. Future independent method requires a new protocol and the closed-loop gates in the design."
+      },
+      "execution": {
+        "start": "User approved CPU audit only. Begin A on user handoff to server. Runtime lock pending.",
+        "order": "After handoff, advance automatically from A to B on acceptance, then R. Failed checks go to R directly. Stop after R.",
+        "total_wall_minutes": 90,
+        "stages_minutes": {
+          "A": 25,
+          "B": 45,
+          "R": 20
+        },
+        "cpu_threads": 4,
+        "gpu_hours": 0,
+        "scratch_GiB": 2,
+        "engineering_person_minutes": 90,
+        "rounds": 1,
+        "compatibility_repairs": 1,
+        "output": "reports/diagnostics/s49_temporal_audit_v1_20261217"
+      }
+    },
+    "runtime_snapshot": "evidence/resolved_commands.json",
+    "known_results_at_freeze": [
+      "S49 scores, cases, S48 holds, IDTP, leave-one and relaxed bounds already seen. No empirical window counts seen."
+    ],
+    "deviations": [
+      {
+        "at": "2026-12-17T23:51:05.632145+08:00",
+        "parent": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r0",
+        "prior_failure": {
+          "stage": "A",
+          "error_type": "ModuleNotFoundError",
+          "message": "No module named 'scripts'",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 408, in main\n    stage_a(attempt, spec, [sys.executable, *sys.orig_argv[1:]])\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 210, in stage_a\n    write_json(attempt / 'fixtures.json', fixtures())\n                                          ^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 91, in fixtures\n    tests = runpy.run_path(str(ROOT / 'tests/test_s49_temporal.py'))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/imc/yzy/MOT/tests/test_s49_temporal.py\", line 6, in <module>\n    from scripts.s49_temporal import decomposition, gap_bounds, temporal_counts\nModuleNotFoundError: No module named 'scripts'\n",
+          "at": "2026-12-17T23:49:42.695857+08:00"
+        },
+        "prior_report": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r1/prior_report_r0",
+        "prior_attempt": {
+          "id": "r0",
+          "start": {
+            "at": "2026-12-17T23:43:37+08:00",
+            "supervisor_started_at": "2026-12-17T23:49:40.863855+08:00",
+            "monotonic": 1320782.724033333,
+            "attempt": "r0"
+          },
+          "stages": {
+            "A": {
+              "status": "FAIL",
+              "wall_s": 365.6489284459967
+            }
+          },
+          "failure": {
+            "stage": "A",
+            "error_type": "ModuleNotFoundError",
+            "message": "No module named 'scripts'",
+            "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 408, in main\n    stage_a(attempt, spec, [sys.executable, *sys.orig_argv[1:]])\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 210, in stage_a\n    write_json(attempt / 'fixtures.json', fixtures())\n                                          ^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 91, in fixtures\n    tests = runpy.run_path(str(ROOT / 'tests/test_s49_temporal.py'))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/imc/yzy/MOT/tests/test_s49_temporal.py\", line 6, in <module>\n    from scripts.s49_temporal import decomposition, gap_bounds, temporal_counts\nModuleNotFoundError: No module named 'scripts'\n",
+            "at": "2026-12-17T23:49:42.695857+08:00"
+          }
+        },
+        "prior_report_sha256": "b7fafe0385afb7071bab81ea45c265b97d6208e3b1b1bbe36c5e0313e9ca394a",
+        "prior_export_wall_s": 0.00478558405302465,
+        "change": "Set PYTHONPATH to the repository root for importing the frozen synthetic test module.",
+        "checkpoint": "A restarted before any empirical window results existed.",
+        "scientific_inputs_changed": false
+      }
+    ]
+  },
+  "code": {
+    "commit": "297120d09bbf6402e553675697b997aaf14ca35b",
+    "dirty": true,
+    "source_index_artifact_id": "evidence/resolved_commands.json",
+    "dirty_patch_artifact_id": "evidence/tracked_source.diff",
+    "repair_diff_artifact_id": "evidence/repair_source.diff",
+    "runtime_source_sha256": {
+      "scripts/s49_temporal_audit_run.py": "9f3ade061244651169f78635c4ef52cbb7478fa59b03db193f8f06d487b6030f",
+      "scripts/s49_temporal_audit_export.py": "d63fef15089dd20e9d1187a7d2ae3521a84ef180a641424289df748227ca9009",
+      "scripts/s49_temporal.py": "e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86",
+      "scripts/s49_video_sensitivity.py": "b0789d7382bb8d820cec5d942119ac90bb8945d03a4519e1577d4eab7e37d6e7",
+      "scripts/s47r_common.py": "60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418",
+      "scripts/s47r_residuals.py": "a4862f0f989e362263004cecd1fbfc82a0cc9eb90fcc22ef3f57f7e978231402",
+      "scripts/s48_stage_b.py": "34cb23fed29c95ecc4679b64075dad086b324506363db6431f5e9ca6a209bb23",
+      "tests/test_s49_temporal.py": "7148841a65cda921e1efab5682b08d09bb935965cb0b167d3c3714ad3122ec5c",
+      "manifests/protocols/s49_temporal_audit_v1_20261217.yaml": "6235fdfe52152542455fa3f5c8d097224fc5afc4fe86981e88f2f69516571ac5",
+      "docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md": "4dc3c77d83a60d3dd2ecc5be53f71f390d0edd881e8a458667e72f9fc1aa9b37"
+    },
+    "third_party_locks": {
+      "python": "3.12.2",
+      "packages": {
+        "torch": "2.2.2",
+        "torchvision": "0.17.2",
+        "numpy": "1.26.4",
+        "scipy": "1.14.1",
+        "cv2": "4.10.0",
+        "yaml": "6.0.1"
+      },
+      "python_executable": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "trackeval_parent": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+      "trackeval_tracked_status": "clean",
+      "untracked_python_cache_files": 58,
+      "bytecode_write_disabled": true
+    },
+    "evaluator": "pinned TrackEval pedestrian preprocessing, no evaluation invocation",
+    "exporter": "scripts/s49_temporal_audit_export.py"
+  },
+  "inputs": {
+    "prediction_locks": "evidence/prediction_input_lock.json",
+    "gt_locks": "evidence/locks.json",
+    "scope": "motion_dev8, frames 1..N inclusive. Five existing independent outputs per video. S49 seed 73, S4 historical label 73. One deterministic read, no fitting or selection.",
+    "gt_usage": "Offline only after validating all 40 prediction hashes. Check 8 raw GT hashes against a_summary.gt.gt_sha256. Preprocess pedestrian once per full video and arm as in S49."
+  },
+  "scopes": [
+    {
+      "id": "motion_dev8",
+      "frames": {
+        "dancetrack0012": 1203,
+        "dancetrack0020": 583,
+        "dancetrack0024": 763,
+        "dancetrack0033": 803,
+        "dancetrack0037": 1203,
+        "dancetrack0044": 1203,
+        "dancetrack0053": 1204,
+        "dancetrack0086": 603
+      }
+    }
+  ],
+  "conditions": [
+    "S4_MIX",
+    "SELF_MIX",
+    "MATCH_MIX",
+    "JOINT_MIX",
+    "ROBUST_MIX"
+  ],
+  "planned_runs": [
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0012",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "5077282ee7379331b9ac3a2319bfb9f97c1edf72db3d7374a558aa7e1661027b",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0020",
+      "frames": "583",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "2ab4e3caec820daa6e9782631f787c9b73d5f6599dc6f55607006d0639f4c4aa",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0024",
+      "frames": "763",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "84a8c1fbb569efe04d3b7c35a43af22a1216af41e8ebd2b647fb2df298215232",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0033",
+      "frames": "803",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "6a229d5c67a28ca3b5843b6cfb609de9a4cd478a959f98351fa59a1030a2a4fa",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0037",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "b728c8b697900632b71cba3d6c634385aae264ccccc4bc00d734dd9e8b02e6be",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0044",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "3dc1a0b4b65b32932b0a5a96b6113df5721f70707524f53f6d3291c54ea83ea1",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0053",
+      "frames": "1204",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "dc481e403e978cedbe428f19c76e4478ca54d0dccefe3d8d788a593000ceffd0",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "S4_MIX",
+      "sequence": "dancetrack0086",
+      "frames": "603",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "788a44ab6b707d8ac60c8e5a5f5258138afd38c6de5de0e90046e72c6550f4f7",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0012",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "e7856ca41801c5b4311149a873d15412627ce9175e713ddedc6eac1b7c488e6d",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0020",
+      "frames": "583",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "58774c3718b6c479cdd59287f3af339b80fc29911840c305637f95ffa2fb9747",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0024",
+      "frames": "763",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "ac1e34f37faa4332acf38bcd67d78f1a0bfb6402d05b315ce947c74b60bff74e",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0033",
+      "frames": "803",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "9040955f59efdbc02c32121456391d7193da9e5de26925cfc4db410e76df8db2",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0037",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "215ceeb07cf9eeb55306cbbe6277f7c4d7454838014bdc12158a8c28a8ec2a59",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0044",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "fdad79311cdf82aceadaf58278f0a4903a9528cbe95ae35ecc763a2508e58a8c",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0053",
+      "frames": "1204",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "88677e8f4b01f5c9e9220ac5568f1e4802fd29793497b8f880a018862c74169d",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "SELF_MIX",
+      "sequence": "dancetrack0086",
+      "frames": "603",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "699a81d1001e303b3321dc3d8d2fe5735a4165a23b745865fd53390a4b59dbe2",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0012",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "88cfe7ff30436cdc9b708ffcc964b2d9748126d5b61db6ef5deb6e7e96c51e69",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0020",
+      "frames": "583",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "f53bef794edc7a34a67b669279a9a2b739aadba0c4113a85240095cecca3b65f",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0024",
+      "frames": "763",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "6522b587ee43b056da82ff0e463c4876036eca424cb14a16bcd8de0132746570",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0033",
+      "frames": "803",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "8f4d47b6d831b3a17648c0fbbce2b77e1e1c9edaebb7b3f4bb5902b1dc91b6ea",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0037",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "a117ada3d3e2e62faac1a1c921772e4e645d838465d6a2a400880c63cc063441",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0044",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "0ffa523bbad14d4a637b3095b1f650ae375d4a67629ebeb50ed39fb2425c485a",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0053",
+      "frames": "1204",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "2a11244d6a9a4ac2c3a6f849d544264874a2d868e364d5c3264117fdbdd24e96",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "MATCH_MIX",
+      "sequence": "dancetrack0086",
+      "frames": "603",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "b291a2a5356a8f25baa7e615f550881046fedcb670ee8281eed22741b51def56",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0012",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "844ba298c8e33b70f775ca95b8c898eede2761b64f3ba535ed7cb0c8f2420299",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0020",
+      "frames": "583",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "07aa20d352cd7fab073e464bc0031569c14c2f388fc5b91697acc641af0fc686",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0024",
+      "frames": "763",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "bfd582f3c709b05f01cdde0908261e9373a64eff648bc2f1249f4505f31a1690",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0033",
+      "frames": "803",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "2500d5cedd63e00f6fdffbe1722a3d168e2b030f1ae0578b12d86e439770f53a",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0037",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "0a8e3547ccbebf34ddf1ac2d313f5454815a202aa71e4e5f247a0cba1ede90a0",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0044",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "b0b9ea52592103c29415266d8271b006fbcb9b777d893e8bc73d7ed6f10d49b4",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0053",
+      "frames": "1204",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "9c769cb8a30c877793b342969d5de0aea77b9435d3c7ae2b731fc5b36cd97221",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "JOINT_MIX",
+      "sequence": "dancetrack0086",
+      "frames": "603",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "38ca1463a976289d7fadcca7fcbc5a9bef9953fc15a9d94c64d1ff9a90f3e214",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0012",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "ead2b1e56cc5cb7b692f17281c280397e55d48bed216d233862fa416b7c1ec6e",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0020",
+      "frames": "583",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "3d90b6a498a18ef9a05a7ec652f16152030bc7b0b3fc86153d0f799f1d60b253",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0024",
+      "frames": "763",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "831ba067905628864832f59e95d9a0c28df2781d9c9c0ae826c223811fe44b5b",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0033",
+      "frames": "803",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "c95998bb9ff90ddc419f1c2f6ea40dbc1d7fd226fa67f2ff5a0247a22fb443c9",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0037",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "3e110ef76d7036e7dced0c883c1491d103ab0c884836fa048a003811880b829f",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0044",
+      "frames": "1203",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "b59068872d4bb97319561db6a59b15b12cf80cbb7c30d0769a378b0494e8808f",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0053",
+      "frames": "1204",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "1db2a48425bc2712167d6f1bf35596888813c4bf87ed0d1b7421a4d4b082f57e",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    },
+    {
+      "condition": "ROBUST_MIX",
+      "sequence": "dancetrack0086",
+      "frames": "603",
+      "status": "COMPLETED",
+      "attempt": "r1",
+      "prediction_sha256": "9594c280e0f3043e3acb46f01258b3eae4a7af4b97bc0ace3a2bd5187c399023",
+      "prediction_locked": "True",
+      "missing_reason": ""
+    }
+  ],
+  "attempts": [
+    {
+      "id": "r0",
+      "start": {
+        "at": "2026-12-17T23:43:37+08:00",
+        "supervisor_started_at": "2026-12-17T23:49:40.863855+08:00",
+        "monotonic": 1320782.724033333,
+        "attempt": "r0"
+      },
+      "stages": {
+        "A": {
+          "status": "FAIL",
+          "wall_s": 365.6489284459967
+        }
+      },
+      "failure": {
+        "stage": "A",
+        "error_type": "ModuleNotFoundError",
+        "message": "No module named 'scripts'",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 408, in main\n    stage_a(attempt, spec, [sys.executable, *sys.orig_argv[1:]])\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 210, in stage_a\n    write_json(attempt / 'fixtures.json', fixtures())\n                                          ^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 91, in fixtures\n    tests = runpy.run_path(str(ROOT / 'tests/test_s49_temporal.py'))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/imc/yzy/MOT/tests/test_s49_temporal.py\", line 6, in <module>\n    from scripts.s49_temporal import decomposition, gap_bounds, temporal_counts\nModuleNotFoundError: No module named 'scripts'\n",
+        "at": "2026-12-17T23:49:42.695857+08:00"
+      }
+    },
+    {
+      "id": "r1",
+      "start": {
+        "at": "2026-12-17T23:43:37+08:00",
+        "supervisor_started_at": "2026-12-17T23:51:05.616922+08:00",
+        "monotonic": 1320782.724033333,
+        "attempt": "r1"
+      },
+      "stages": {
+        "A": {
+          "status": "PASS",
+          "wall_s": 450.81603264901787
+        },
+        "B": {
+          "status": "PASS",
+          "wall_s": 29.01368387392722
+        },
+        "R": {
+          "status": "PASS",
+          "aggregate_wall_s": 672.4417127140332,
+          "finished_at": "2026-12-18T00:02:49.313955+08:00"
+        }
+      },
+      "failure": null
+    }
+  ],
+  "authoritative_evaluations": [],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null
+  },
+  "training": null,
+  "environment_artifact_id": "evidence/environment.json",
+  "resources": {
+    "wall_through_B_s": 479.829886210151,
+    "CPU_user_s": 30.923496,
+    "CPU_system_s": 0.41204599999999997,
+    "peak_rss_KiB": 495012,
+    "GPUh": 0,
+    "gpu_probes": 0,
+    "thread_cap": 4,
+    "wall_through_report_s": 479.8788034222089,
+    "wall_through_verified_handoff_s": 1152.2668133401312,
+    "aggregate_R_wall_s": 672.4417127140332,
+    "scratch_bytes": 2497218
+  },
+  "omissions": [
+    {
+      "item": "training_curves_and_checkpoints",
+      "reason": "No training or selection"
+    },
+    {
+      "item": "new_official_metrics",
+      "reason": "Frozen diagnosis reuses official scores"
+    }
+  ],
+  "limitations": [
+    "post-hoc repeated development data",
+    "single historical seed and known detector training overlap",
+    "A1 gap from the original round retained"
+  ],
+  "next_action": "Research-side review and archive; end at R",
+  "attempt_status": "COMPLETED",
+  "completed_cells": 40,
+  "planned_cells": 40,
+  "phase_rows": 6800,
+  "integrity_audit": "WARN",
+  "handoff_at": "2026-12-18T00:02:49.313955+08:00"
+}

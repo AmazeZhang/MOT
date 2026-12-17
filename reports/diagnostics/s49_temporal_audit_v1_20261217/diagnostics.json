@@ -1,0 +1,38 @@
+{
+  "comparison_type": "same prediction across temporal scopes, independent rollouts across arms",
+  "gt_role": "offline postprocessing and CLEAR event replay",
+  "decision": "ARCHIVE_STOP",
+  "scope": "motion_dev8, frames 1..N inclusive. Five existing independent outputs per video. S49 seed 73, S4 historical label 73. One deterministic read, no fitting or selection.",
+  "statistics": [
+    {
+      "name": "phase mean maximum identity matches",
+      "definition": "For width w average all w offsets 0..w-1. Intersect each disjoint block [-offset+k*w,-offset+(k+1)*w) with [0,N), k>=0. Retain tails and empty frames.",
+      "value": "per-video B_w numerator divided by denominator",
+      "unit": "person-frames",
+      "numerator": "sum of per-phase block optima",
+      "denominator": "number of phases",
+      "source": "counts.csv"
+    },
+    {
+      "name": "CLEAR new-id hold",
+      "definition": "consecutive matches to new tracker ID by same GT, stopping at first missing match",
+      "value": "count per bucket",
+      "unit": "switch events",
+      "numerator": "count",
+      "denominator": "IDSW_denominator",
+      "source": "hold_distribution.csv"
+    }
+  ],
+  "B_acceptance": {
+    "at": "2026-12-17T23:51:36.870277+08:00",
+    "status": "PASS",
+    "cells": 40,
+    "decision": "ARCHIVE_STOP",
+    "frozen_gates_passed": 5,
+    "frozen_gates": 6,
+    "case_count": 20,
+    "s4_hold_rows_equal": 847,
+    "all_hold_rows": 4464,
+    "official_rescoring_calls": 0
+  }
+}

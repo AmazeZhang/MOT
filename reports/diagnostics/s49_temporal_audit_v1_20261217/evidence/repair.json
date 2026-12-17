@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-17T23:51:05.632145+08:00",
+  "parent": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r0",
+  "prior_failure": {
+    "stage": "A",
+    "error_type": "ModuleNotFoundError",
+    "message": "No module named 'scripts'",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 408, in main\n    stage_a(attempt, spec, [sys.executable, *sys.orig_argv[1:]])\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 210, in stage_a\n    write_json(attempt / 'fixtures.json', fixtures())\n                                          ^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 91, in fixtures\n    tests = runpy.run_path(str(ROOT / 'tests/test_s49_temporal.py'))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/imc/yzy/MOT/tests/test_s49_temporal.py\", line 6, in <module>\n    from scripts.s49_temporal import decomposition, gap_bounds, temporal_counts\nModuleNotFoundError: No module named 'scripts'\n",
+    "at": "2026-12-17T23:49:42.695857+08:00"
+  },
+  "prior_report": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r1/prior_report_r0",
+  "prior_attempt": {
+    "id": "r0",
+    "start": {
+      "at": "2026-12-17T23:43:37+08:00",
+      "supervisor_started_at": "2026-12-17T23:49:40.863855+08:00",
+      "monotonic": 1320782.724033333,
+      "attempt": "r0"
+    },
+    "stages": {
+      "A": {
+        "status": "FAIL",
+        "wall_s": 365.6489284459967
+      }
+    },
+    "failure": {
+      "stage": "A",
+      "error_type": "ModuleNotFoundError",
+      "message": "No module named 'scripts'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 408, in main\n    stage_a(attempt, spec, [sys.executable, *sys.orig_argv[1:]])\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 210, in stage_a\n    write_json(attempt / 'fixtures.json', fixtures())\n                                          ^^^^^^^^^^\n  File \"/home/imc/yzy/MOT/scripts/s49_temporal_audit_run.py\", line 91, in fixtures\n    tests = runpy.run_path(str(ROOT / 'tests/test_s49_temporal.py'))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/imc/yzy/MOT/tests/test_s49_temporal.py\", line 6, in <module>\n    from scripts.s49_temporal import decomposition, gap_bounds, temporal_counts\nModuleNotFoundError: No module named 'scripts'\n",
+      "at": "2026-12-17T23:49:42.695857+08:00"
+    }
+  },
+  "prior_report_sha256": "b7fafe0385afb7071bab81ea45c265b97d6208e3b1b1bbe36c5e0313e9ca394a",
+  "prior_export_wall_s": 0.00478558405302465,
+  "change": "Set PYTHONPATH to the repository root for importing the frozen synthetic test module.",
+  "checkpoint": "A restarted before any empirical window results existed.",
+  "scientific_inputs_changed": false
+}

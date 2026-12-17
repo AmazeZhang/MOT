@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-17T23:51:05.679175+08:00",
+  "frozen_files": {
+    "reports/feasibility/s49_ownership_v1_20261217/evidence/prediction_lock.json": "e10c49ce71f2fdb69f018887fb67a1cdd853b0872181ba77c4abd3c3faf4a1e8",
+    "reports/feasibility/s49_ownership_v1_20261217/evidence/historical_input_locks.json": "6fa15acc9aa373e46cde1dd3e9c371be9dd2f84f1abca1afb97bfe9ff4b2cb9e",
+    "reports/feasibility/s49_ownership_v1_20261217/evidence/scores.json": "b00e6180d2d96c343caefbde44eb6891dac7b97847515bf78dd0bade8997c9a9",
+    "reports/feasibility/s49_ownership_v1_20261217/evidence/reference_scores.json": "b46a098e843ce8778952a9b58a453998558730c0e37282320c241477dec8f651",
+    "reports/diagnostics/s48_identity_diagnostics_v1_20261217/evidence/a_summary.json": "a16fd2a25c652abcf610f19c23f3c4ac6f9d365c2b67c627f90ce36e13ed1612",
+    "scripts/s49_temporal.py": "e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86"
+  },
+  "sequence_inputs": {
+    "dancetrack0012": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0012/gt/gt.txt",
+      "gt_sha256": "b8f0e4e45424449161b04113b636e4b8f0dd81ce5c46df3843034e11e88405a6",
+      "frames": 1203,
+      "gt_person_frames": 13032,
+      "seqinfo_sha256": "30ce92f6852a81e3948b69f54f684d56f277c01c6f38de48e73bf4b423fb2c1b"
+    },
+    "dancetrack0020": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0020/gt/gt.txt",
+      "gt_sha256": "c0a33bc598c91f87c86d78464d68af92eba5799e6f54d0e434e7adfc72eee19f",
+      "frames": 583,
+      "gt_person_frames": 20174,
+      "seqinfo_sha256": "8f036eeff85028a66b31c3c1c84187c2ea87aed3aa724eb8758e65e4fc581b2d"
+    },
+    "dancetrack0024": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0024/gt/gt.txt",
+      "gt_sha256": "879c7fe5f9af4717edc6fed89d04bf65270740d2271bdf9a78a16d9fa6ef7e74",
+      "frames": 763,
+      "gt_person_frames": 4512,
+      "seqinfo_sha256": "290891fa9b40d00ba2a22a995fdc48f3ee0cb3ea898389d43a616dca550d965d"
+    },
+    "dancetrack0033": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0033/gt/gt.txt",
+      "gt_sha256": "1c640d70c5c64eac046276bdb2dc27a9ab15317fd616467133e92634a0923114",
+      "frames": 803,
+      "gt_person_frames": 6237,
+      "seqinfo_sha256": "de1cca7a298f108bf3e18bbca3cd096e4610a8e9c3a6834a130aacbacdad3c88"
+    },
+    "dancetrack0037": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0037/gt/gt.txt",
+      "gt_sha256": "f3bb39a3ba9a8692c6f107f579b16b89b2b1621d7c5093e540f2b3355471d607",
+      "frames": 1203,
+      "gt_person_frames": 8305,
+      "seqinfo_sha256": "e264952fdfb164eaca8ebd1fa691c0fefd602adbe571926d1c29f3ff2870bfee"
+    },
+    "dancetrack0044": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0044/gt/gt.txt",
+      "gt_sha256": "9f7eb4db67ed1c469e6afef589db12c74e1d083e144475cb0ba15c0ccee1589f",
+      "frames": 1203,
+      "gt_person_frames": 13389,
+      "seqinfo_sha256": "22f5e2e25b460545799a5e59596cdf8efe888ae1b861da70142a9b53b45a1265"
+    },
+    "dancetrack0053": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0053/gt/gt.txt",
+      "gt_sha256": "0f79ce4d07c40af19290d32631d152cdaf2d10c3ab7ddfb4c36ccf0547d45e08",
+      "frames": 1204,
+      "gt_person_frames": 5954,
+      "seqinfo_sha256": "a60adb0a27968c3f71deb123315614262d86be85af50977a880b15ee96a2d62c"
+    },
+    "dancetrack0086": {
+      "gt_path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0086/gt/gt.txt",
+      "gt_sha256": "9f52ec7225974e80916fd22856fbbb656b2810594aede1f9a69302b6b45da0b7",
+      "frames": 603,
+      "gt_person_frames": 9496,
+      "seqinfo_sha256": "5e38e11ca5ae20faa7dbc53b4ad5e4c88649c58ece3cf8f350781e2a7ae32d25"
+    }
+  },
+  "prediction_lock_sha256": "81504cd20411ae7a08808a2ee07a01d10304d08a1dbb324f7af9ec988640a723",
+  "s48_holds": {
+    "path": "/home/imc/yzy/MOT/reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/clear_new_tid_holds.csv",
+    "sha256": "e7e2214010d97056908f4bb531a16c6df70ee10a101d7517c23abac45cdaf872"
+  }
+}

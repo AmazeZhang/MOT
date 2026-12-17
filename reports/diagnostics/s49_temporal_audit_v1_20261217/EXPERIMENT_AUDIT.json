@@ -1,0 +1,60 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "exploratory_post_hoc_scope",
+  "agent_id": "/root/s49_temporal_integrity",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-17_run04/",
+  "generated_at": "2026-12-18T00:02:49.313955+08:00",
+  "checks": {
+    "gt_provenance": "PASS",
+    "score_normalization": "PASS",
+    "result_existence": "PASS",
+    "execution_and_CLEAR_provenance": "PASS",
+    "scope": "WARN",
+    "evaluation_type": "real_gt_local_diagnostic"
+  },
+  "reviewer_checks": {
+    "packaged_hashes_at_review": 28,
+    "immutable_server_hashes": 208,
+    "full_assignments": 40,
+    "individual_window_phases": 6760,
+    "monotonic_chains": 40,
+    "clear_holds": 4464,
+    "cases": 20
+  },
+  "executor_raw_replay": {
+    "at": "2026-12-17T23:53:06.287753+08:00",
+    "prediction_hashes": 40,
+    "gt_hashes": 8,
+    "server_file_hashes": 208,
+    "independent_full_assignment_checks": 40,
+    "independent_phase_subset_checks": 400,
+    "phase_sampling": "phase 0, w//2 and w-1 for every width/cell, deduplicated",
+    "clear_holds_independently_reconstructed": 4464,
+    "case_window_checks": 20,
+    "clear_outside_identity_edges": 0,
+    "frame_visits": 37825,
+    "official_rescoring_calls": 0,
+    "wall_seconds": 2.4231839280109853
+  },
+  "audited_input_hashes": {
+    "coverage.csv": "104f416da5e917b5b95dc3c83d384b6466e10e410593236a77432df3a3baee2b",
+    "counts.csv": "54054d5b98e4692c36f08c7949d8a39adfeac836f80dd3d22609e4a8945985d9",
+    "phases.csv": "90bd18dfa63b6b01cbd4717d2e420379d1b1518e2a13c2cfe779c78e42ecf903",
+    "gates.csv": "f7d9085fd78b51b7341cbce7024081d2d7e14c9e5fe5b174b97df492a9041983",
+    "contrasts.csv": "1a72d02071d658cfe7242711fc423d1148bea5ca8b6ca3cf31eb7665f400cd44",
+    "hold_distribution.csv": "2facf30676680988b73e68b2991d6c1c220448c84978f63571c750d009a79993",
+    "cases.jsonl": "4ede32a586930f046440dd060201ecee3534e38f65139244af495d351795d9a5",
+    "evidence/gt_boundary.json": "b164b37f19dc5e8af9b1a9e9482b4be38ad193c8e52aeaf43442b792297ad156",
+    "evidence/prediction_input_lock.json": "81504cd20411ae7a08808a2ee07a01d10304d08a1dbb324f7af9ec988640a723",
+    "evidence/locks.json": "f618c78b3d74d184889511ddce5f595d3436bc659a022f20b2acb00ea6cb99b8"
+  },
+  "scientific_decision": "ARCHIVE_STOP",
+  "independent_inference_reproduction": "NOT_RUN",
+  "new_official_rescoring": "NOT_RUN"
+}

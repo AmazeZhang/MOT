@@ -1,0 +1,156 @@
+--- r0/s49_temporal_audit_run.py
++++ r1/s49_temporal_audit_run.py
+@@ -3,6 +3,7 @@
+ 
+ import argparse
+ from collections import Counter, defaultdict
++from difflib import unified_diff
+ from fractions import Fraction
+ import gzip
+ from itertools import product
+@@ -11,6 +12,7 @@
+ from pathlib import Path
+ import resource
+ import runpy
++import shutil
+ import subprocess
+ import sys
+ import time
+@@ -145,6 +147,7 @@
+         'seed': 73, 'method': spec['analysis'], 'conditions': spec['data']['conditions'],
+         'frames': spec['data']['frames'], 'execution': spec['execution'], 'sources': source_records,
+         'CUDA_VISIBLE_DEVICES': '', 'thread_environment': {k: os.environ[k] for k in THREAD_VARS},
++        'PYTHONPATH': os.environ.get('PYTHONPATH'),
+         'effective_cpu_affinity': sorted(os.sched_getaffinity(0)),
+         'preprocess': {'dataset': 'MotChallenge2DBox', 'BENCHMARK': 'MOT17', 'SPLIT_TO_EVAL': 'train',
+                        'SKIP_SPLIT_FOL': True, 'DO_PREPROC': True, 'CLASSES_TO_EVAL': ['pedestrian'],
+@@ -375,21 +378,52 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--started-at', required=True)
+     parser.add_argument('--start-mono', type=float, required=True)
++    parser.add_argument('--attempt', choices=('r0', 'r1'), default='r0')
+     args = parser.parse_args()
+     spec = yaml.safe_load(PROTOCOL.read_text())
+     caps = spec['execution']
+     assert sha256_file(PROTOCOL) == SPEC_SHA and sha256_file(TASK) == TASK_SHA
+-    assert RUN.parent.is_dir() and not RUN.exists() and not REPORT.exists()
++    assert RUN.parent.is_dir()
+     assert 0 <= time.monotonic() - args.start_mono < caps['stages_minutes']['A'] * 60
+-    attempt = RUN / 'attempts/r0'
++    attempt = RUN / 'attempts' / args.attempt
++    if args.attempt == 'r0':
++        assert not RUN.exists() and not REPORT.exists()
++    else:
++        old = RUN / 'attempts/r0'
++        original = read_json(old / 'start.json')
++        failed = read_json(old / 'failure.json')
++        assert original['monotonic'] == args.start_mono and original['at'] == args.started_at
++        assert failed['stage'] == 'A' and failed['error_type'] == 'ModuleNotFoundError' and failed['message'] == "No module named 'scripts'"
++        assert caps['compatibility_repairs'] == 1 and REPORT.is_dir()
+     attempt.mkdir(parents=True)
+-    start_record = {'at': args.started_at, 'supervisor_started_at': now(), 'monotonic': args.start_mono, 'attempt': 'r0'}
++    start_record = {'at': args.started_at, 'supervisor_started_at': now(), 'monotonic': args.start_mono, 'attempt': args.attempt}
++    if args.attempt == 'r1':
++        from s49_temporal_audit_export import replay
++        prior = attempt / 'prior_report_r0'
++        checked = replay(REPORT)
++        shutil.copytree(REPORT, prior)
++        assert replay(prior) == checked and checked['completed_cells'] == 0
++        manifest = read_json(prior / 'run_manifest.json')
++        diffs = []
++        for name in ('s49_temporal_audit_run.py', 's49_temporal_audit_export.py'):
++            before = (old / 'source_snapshot' / name).read_text().splitlines(keepends=True)
++            after = (ROOT / 'scripts' / name).read_text().splitlines(keepends=True)
++            diffs.extend(unified_diff(before, after, f'r0/{name}', f'r1/{name}'))
++        (attempt / 'repair_source.diff').write_text(''.join(diffs))
++        write_json(attempt / 'repair.json', {'at': now(), 'parent': str(old), 'prior_failure': failed,
++            'prior_report': str(prior), 'prior_attempt': manifest['attempts'][0],
++            'prior_report_sha256': sha256_file(prior / 'artifacts.json'),
++            'prior_export_wall_s': manifest['resources']['wall_through_report_s'] - manifest['resources']['wall_through_B_s'],
++            'change': 'Set PYTHONPATH to the repository root for importing the frozen synthetic test module.',
++            'checkpoint': 'A restarted before any empirical window results existed.', 'scientific_inputs_changed': False})
+     write_json(attempt / 'start.json', start_record)
+     stage_start = {'A': args.start_mono}
+     stages = {}
+ 
+     def budget(stage):
+         elapsed = time.monotonic() - stage_start[stage]
++        if stage == 'R' and args.attempt == 'r1':
++            elapsed += read_json(attempt / 'repair.json')['prior_export_wall_s']
+         assert elapsed < caps['stages_minutes'][stage] * 60, (stage, 'stage deadline', elapsed)
+         assert time.monotonic() - args.start_mono < caps['total_wall_minutes'] * 60, 'total deadline'
+         scratch = sum(p.stat().st_size for p in attempt.rglob('*') if p.is_file() and not p.is_symlink())
+@@ -429,7 +463,8 @@
+ 
+     stage = 'R'
+     stage_start[stage] = time.monotonic()
+-    signal.setitimer(signal.ITIMER_REAL, caps['stages_minutes'][stage] * 60)
++    prior_r = read_json(attempt / 'repair.json')['prior_export_wall_s'] if args.attempt == 'r1' else 0
++    signal.setitimer(signal.ITIMER_REAL, caps['stages_minutes'][stage] * 60 - prior_r)
+     from s49_temporal_audit_export import export_report
+     use = resource.getrusage(resource.RUSAGE_SELF)
+     resources = {'wall_through_B_s': time.monotonic() - args.start_mono, 'CPU_user_s': use.ru_utime,
+--- r0/s49_temporal_audit_export.py
++++ r1/s49_temporal_audit_export.py
+@@ -210,7 +210,7 @@
+             item = locked.get(key, {})
+             done = key in cells
+             status = 'COMPLETED' if done else 'NOT_RUN'
+-            coverage.append({'condition': arm, 'sequence': seq, 'frames': frames, 'status': status, 'attempt': 'r0',
++            coverage.append({'condition': arm, 'sequence': seq, 'frames': frames, 'status': status, 'attempt': attempt.name,
+                              'prediction_sha256': item.get('sha256', ''), 'prediction_locked': bool(item),
+                              'missing_reason': '' if done else (failure or {}).get('message', 'Unavailable')})
+             counts.append({**{'condition': arm, 'sequence': seq, 'frames': frames}, **cells.get(key, {}),
+@@ -316,7 +316,7 @@
+         evidence.mkdir()
+         for name in ('resolved_commands.json', 'tracked_source.diff', 'environment.json', 'prediction_input_lock.json',
+                      'locks.json', 'gt_boundary.json', 'fixtures.json', 'stage_A.json', 'stage_B.json', 'start.json',
+-                     'failure.json', 'acceptance_B.json', 'comparisons.json', 'case_plan.json'):
++                     'failure.json', 'acceptance_B.json', 'comparisons.json', 'case_plan.json', 'repair.json', 'repair_source.diff'):
+             source = attempt / name
+             if source.exists():
+                 shutil.copyfile(source, evidence / name)
+@@ -332,6 +332,9 @@
+                      {'item': 'new_official_metrics', 'reason': 'Frozen diagnosis reuses official scores'}]
+         if failure:
+             omissions.append({'item': 'downstream_frozen_evidence', 'reason': failure['message']})
++        repair = read_json(attempt / 'repair.json') if (attempt / 'repair.json').is_file() else None
++        attempts = [repair['prior_attempt']] if repair else []
++        attempts.append({'id': attempt.name, 'start': start, 'stages': stages, 'failure': failure})
+         manifest = read_json(ROOT / 'docs/templates/report_bundle/run_manifest.json')
+         manifest.update(experiment_id=ID, stage='R', created_at=now(), status='COMPLETED' if completed else 'PARTIAL',
+                         attempt_status='COMPLETED' if completed else 'FAILED', decision=decision,
+@@ -340,10 +343,10 @@
+                         protocol={'path': str(PROTOCOL.relative_to(ROOT)), 'sha256': sha256_file(PROTOCOL),
+                                   'task': str(TASK.relative_to(ROOT)), 'task_sha256': sha256_file(TASK),
+                                   'frozen_design': spec, 'runtime_snapshot': 'evidence/resolved_commands.json',
+-                                  'known_results_at_freeze': [spec['known']], 'deviations': []},
++                                  'known_results_at_freeze': [spec['known']], 'deviations': [repair] if repair else []},
+                         scopes=[{'id': 'motion_dev8', 'frames': spec['data']['frames']}],
+                         conditions=spec['data']['conditions'], planned_runs=csv_rows(temp / 'coverage.csv'),
+-                        attempts=[{'id': 'r0', 'start': start, 'stages': stages, 'failure': failure}],
++                        attempts=attempts,
+                         environment_artifact_id='evidence/environment.json',
+                         inputs={'prediction_locks': 'evidence/prediction_input_lock.json', 'gt_locks': 'evidence/locks.json',
+                                 'scope': spec['data']['scope'], 'gt_usage': spec['data']['gt']},
+@@ -380,8 +383,18 @@
+         index_bundle(temp, attempt)
+         final = replay(temp)
+         budget('R')
+-        assert not report.exists()
+-        temp.rename(report)
++        if repair:
++            assert replay(report) == replay(attempt / 'prior_report_r0')
++            preliminary = temp.parent / 'preliminary'
++            report.rename(preliminary)
++            try:
++                temp.rename(report)
++            except BaseException:
++                preliminary.rename(report)
++                raise
++        else:
++            assert not report.exists()
++            temp.rename(report)
+     return final
+ 
+ 

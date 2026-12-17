@@ -2718,3 +2718,10 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 用户同意由服务器执行一轮旧预测核验。已同步[当前入口](a2a/LATEST.md)、[任务书](a2a/S49_TEMPORAL_AUDIT_DESIGN.md)与[协议](../manifests/protocols/s49_temporal_audit_v1_20261217.yaml)。研究设计冻结，科学条件未变，运行环境尚待服务器锁定。
 - 本地核对 6 项锁、40 个预测键、8 个 GT 键、两组判门基数及链接，13 项 S49 测试通过，3 份 CSV 逐字节复算一致。未接触服务器原文件，未执行真实分窗核验。
 - 用户交付后服务器从 A 开始，验收通过后进入 B，最后 R 回传并停止。CPU 最多 4 线程、90 分钟、0 GPUh。主实验维持 STOP，不启动 S50。
+
+## 2026-12-17 · S49 时间尺度补充核验 v1 服务器执行
+
+- 同步 `297120d` 后启动冻结任务。`r0` 在 A 的合成测试导入处因 Python 包路径退出，B 未启动。按唯一兼容修复额度修正 `PYTHONPATH` 并保留 `r0` 现场和报告。`r1` 在 `23:51:07+08:00` 通过 A，核对 40 份预测、8 份 GT、8 个序列帧数和 6 项协议锁，穷举对齐 259 个合成序列及 81 个二对二图。继续 B。 [环境与输入锁](../reports/diagnostics/s49_temporal_audit_v1_20261217/evidence/locks.json)
+- `23:51:36+08:00` `r1` 通过 B。40/40 组、37,825 帧次、6,800 行分窗与全段记录。五个总体 IDF1 与原值最大误差 7.11e−15 点。S4 的 847 条切换保持与 S48 逐键一致。下一步在 R 复核导出与冻结裁决。 [B 验收](../reports/diagnostics/s49_temporal_audit_v1_20261217/evidence/acceptance_B.json)
+
+- `2026-12-18T00:02:49.313955+08:00` R 完成。冻结六门通过五项，SELF 相对 MATCH 的 32 帧跨窗收益仅 3/8 段为正，裁决 `ARCHIVE_STOP`。核对 30 份报告文件与 208 份服务器证据。只读审阅 `WARN`，警告针对事后开发集范围。含工程、兼容修复、等待和回传墙钟 1152.3 秒，0 GPUh。研究端下一步复核并归档。 [裁决](../reports/diagnostics/s49_temporal_audit_v1_20261217/gates.csv) · [审阅](../reports/diagnostics/s49_temporal_audit_v1_20261217/EXPERIMENT_AUDIT.md)

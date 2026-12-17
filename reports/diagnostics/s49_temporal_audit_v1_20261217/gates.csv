@@ -1,0 +1,8 @@
+reference,gate,numerator,denominator,threshold,operator,passed,decision
+S4_MIX,cross_window_at_least_half_IDTP_gain,52794,32,846,>=,True,
+S4_MIX,positive_videos,5,1,4,>=,True,
+S4_MIX,minimum_leave_one_positive,18224,32,0,>,True,
+MATCH_MIX,cross_window_at_least_half_IDTP_gain,10466,32,137,>=,True,
+MATCH_MIX,positive_videos,3,1,4,>=,False,
+MATCH_MIX,minimum_leave_one_positive,632,32,0,>,True,
+BOTH,overall,5,1,6,==,False,ARCHIVE_STOP

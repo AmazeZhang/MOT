@@ -1,0 +1,1675 @@
+{
+  "schema_version": "mot-report-v1",
+  "self_hash_excluded": true,
+  "server_root": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r1",
+  "files": [
+    {
+      "path": "EXPERIMENT_AUDIT.json",
+      "location": "git",
+      "bytes": 2560,
+      "sha256": "e9a0178df74b55003376c9f558bf27161463a22171fab3f52703053395f6200a",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "EXPERIMENT_AUDIT.md",
+      "location": "git",
+      "bytes": 2048,
+      "sha256": "3610eea87b934688708c68fbc4ea2f61733782b2bc935289d7a3722c93080421",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "README.md",
+      "location": "git",
+      "bytes": 2810,
+      "sha256": "dace881b115364cc832612082d8acaaa522e45b7188b0a3081caf5a050de779b",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "cases.jsonl",
+      "location": "git",
+      "bytes": 98013,
+      "sha256": "4ede32a586930f046440dd060201ecee3534e38f65139244af495d351795d9a5",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "checks.json",
+      "location": "git",
+      "bytes": 1638,
+      "sha256": "a6e262ac4195081a086d005bd6ac06a43a6cc04f2a9167219a9b33b1eb92a963",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "contrasts.csv",
+      "location": "git",
+      "bytes": 3786,
+      "sha256": "1a72d02071d658cfe7242711fc423d1148bea5ca8b6ca3cf31eb7665f400cd44",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "counts.csv",
+      "location": "git",
+      "bytes": 11829,
+      "sha256": "54054d5b98e4692c36f08c7949d8a39adfeac836f80dd3d22609e4a8945985d9",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "coverage.csv",
+      "location": "git",
+      "bytes": 4608,
+      "sha256": "104f416da5e917b5b95dc3c83d384b6466e10e410593236a77432df3a3baee2b",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "diagnostics.json",
+      "location": "git",
+      "bytes": 1490,
+      "sha256": "dfac5ce36c630cf1493f05f50aa50db50d0a7b122baa2621eadd54900bcdbd36",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/acceptance_B.json",
+      "location": "git",
+      "bytes": 268,
+      "sha256": "db0242fc243af8b0fab5639f7277fb5755a64bb88cadc4b3f9b72a5072997d7f",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/case_plan.json",
+      "location": "git",
+      "bytes": 3535,
+      "sha256": "0823252121bef31c6b796d6073d743ff3aee9cb178f7110658927fe513830a60",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/comparisons.json",
+      "location": "git",
+      "bytes": 2122,
+      "sha256": "afb3ab9a94cad7b0d680a6a169e5c7383804cef4cdbc756d6ae82562202e5924",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/environment.json",
+      "location": "git",
+      "bytes": 439,
+      "sha256": "cfd16018b1f9a06aa4aca8a9d1fcc54c3a40c057fe956daedcafd3ca0f5aa43e",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/fixtures.json",
+      "location": "git",
+      "bytes": 866,
+      "sha256": "214c7ce65300e5569e4eb83607fc7c7135e0bf34c6ba59295f288abb050e5333",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/gt_boundary.json",
+      "location": "git",
+      "bytes": 209,
+      "sha256": "b164b37f19dc5e8af9b1a9e9482b4be38ad193c8e52aeaf43442b792297ad156",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/locks.json",
+      "location": "git",
+      "bytes": 4159,
+      "sha256": "f618c78b3d74d184889511ddce5f595d3436bc659a022f20b2acb00ea6cb99b8",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/prediction_input_lock.json",
+      "location": "git",
+      "bytes": 13320,
+      "sha256": "81504cd20411ae7a08808a2ee07a01d10304d08a1dbb324f7af9ec988640a723",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/raw_replay.json",
+      "location": "git",
+      "bytes": 499,
+      "sha256": "08e84832c59d4a7eaa2105500b7b74d87040fd0c633c5648894a759159a2f559",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/repair.json",
+      "location": "git",
+      "bytes": 3274,
+      "sha256": "0102b39f6e087c46aaff9ab9395de6dcf96692287f0a99dab2f5b77a3f708ad2",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/repair_source.diff",
+      "location": "git",
+      "bytes": 9302,
+      "sha256": "627ddb8ec16c299b8bff73b2a58b65bc9c3cdee50822649922ec08f7a4c93924",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/resolved_commands.json",
+      "location": "git",
+      "bytes": 4498,
+      "sha256": "6073ea3823d2cd790c49c187ab7f3c9b1a5d7b58be842b52090c406a2c9fac61",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/stage_A.json",
+      "location": "git",
+      "bytes": 165,
+      "sha256": "8ae8e6c36b83d4fc2b75e56461fac8e9839e609c6e0625af7ce0770501347eae",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/stage_B.json",
+      "location": "git",
+      "bytes": 202,
+      "sha256": "f03a707520b26c5291b8e87c3a87df462bec613b8c5f96b24f20f08891e7e905",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/start.json",
+      "location": "git",
+      "bytes": 156,
+      "sha256": "aa12fd78efd5fccfe17442f93a537d05213c86461ac61d9566d74f89d5dac9f0",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "evidence/tracked_source.diff",
+      "location": "git",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "gates.csv",
+      "location": "git",
+      "bytes": 435,
+      "sha256": "f7d9085fd78b51b7341cbce7024081d2d7e14c9e5fe5b174b97df492a9041983",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "hold_distribution.csv",
+      "location": "git",
+      "bytes": 6853,
+      "sha256": "2facf30676680988b73e68b2991d6c1c220448c84978f63571c750d009a79993",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "phases.csv",
+      "location": "git",
+      "bytes": 278683,
+      "sha256": "90bd18dfa63b6b01cbd4717d2e420379d1b1518e2a13c2cfe779c78e42ecf903",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "pooled_idf1.csv",
+      "location": "git",
+      "bytes": 450,
+      "sha256": "e066cad75f533c4710acec305a97db5ac85fbbad18b53d6778d5381327075645",
+      "role": "temporal diagnostic report artifact"
+    },
+    {
+      "path": "run_manifest.json",
+      "location": "git",
+      "bytes": 28431,
+      "sha256": "a92b2d2e5feffa4eac533ee0526b07f36931e3db5f3b8c2a00ac40f3bb1bc9c6",
+      "role": "temporal diagnostic report artifact"
+    }
+  ],
+  "server_only": [
+    {
+      "path": "acceptance_B.json",
+      "location": "server",
+      "bytes": 268,
+      "sha256": "db0242fc243af8b0fab5639f7277fb5755a64bb88cadc4b3f9b72a5072997d7f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "all_clear_holds.csv",
+      "location": "server",
+      "bytes": 241271,
+      "sha256": "fde661343e7fa7637a9822a13bd37711399d185ef76e29633edb737b584edbb8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "case_plan.json",
+      "location": "server",
+      "bytes": 3535,
+      "sha256": "0823252121bef31c6b796d6073d743ff3aee9cb178f7110658927fe513830a60",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cases.jsonl",
+      "location": "server",
+      "bytes": 98013,
+      "sha256": "4ede32a586930f046440dd060201ecee3534e38f65139244af495d351795d9a5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0012/cell.json",
+      "location": "server",
+      "bytes": 1020,
+      "sha256": "115d4a0970bae3679c1f6f662e0f343efa234f68ec6af7ee3d3c45b92544b902",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0012/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 8417,
+      "sha256": "caef1942e7a791164beb657a23cee94a5530e8089d718dc78ae90806ce490843",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0012/holds.json",
+      "location": "server",
+      "bytes": 32010,
+      "sha256": "04b699b5aef05e6a9ca868aa7750a8a409cc7a9425373f1e163b5bd0b2003ce0",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0012/phases.csv",
+      "location": "server",
+      "bytes": 7321,
+      "sha256": "68b81146b3f50ffe9855d0feeb3418ad22a2fc684987e5e5db08f27f80972ab4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0020/cell.json",
+      "location": "server",
+      "bytes": 1025,
+      "sha256": "12e79f249929e4c728d0235a95ac8a32f67356741ab9fcd0bf2988a9abb28883",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0020/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 9611,
+      "sha256": "51eced5549babd8ff4af8b7dbf61438cdd35814cb9d3837c18034a4d9f997c18",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0020/holds.json",
+      "location": "server",
+      "bytes": 80378,
+      "sha256": "18153a65f10365b6b06bd2aef96c9930f6903b66040cd62a0ef43c7d2a7be49e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0020/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "29b8e26ea8cb73e02540eb2f9eb3e7087a21df3f1e04b96b05b845845631145b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0024/cell.json",
+      "location": "server",
+      "bytes": 986,
+      "sha256": "d29a4c2880d1ea5fd61cf5de61b3da7468410f4144fd81dedaf1bda5f2d26a99",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0024/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 2819,
+      "sha256": "6a278d63b15ff747f004206fa2fe3d196f0635d768dd5d1747b8d701e6f2bebb",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0024/holds.json",
+      "location": "server",
+      "bytes": 1048,
+      "sha256": "65cbe6797ec7f189ed7c78b319cb6343e5ff6f12cdc5ebb3778005d0c6c29fe2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0024/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "e6402273df40d4b677eb6c97a1dff541ed2813bd459fba7d67633082962b135d",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0033/cell.json",
+      "location": "server",
+      "bytes": 994,
+      "sha256": "a535c82faeb2c3b69063d3f2f179f25886ba2f6f068a3f86bc493892b9052e03",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0033/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4382,
+      "sha256": "0586b234e4c6891d79c97068d3e8fcd1cbf02784acf3f4a763e2d2107d63f162",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0033/holds.json",
+      "location": "server",
+      "bytes": 14864,
+      "sha256": "76677eb0c76be4e901029ac6ce5c4d3e9745742a76ed3c27f67808a489c595ac",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0033/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "f575d5bfb7f0dc2717bbd5e97bfe43ccf14d9ba2659690b8ef93fcc5b7ddc577",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0037/cell.json",
+      "location": "server",
+      "bytes": 993,
+      "sha256": "a4b186a1562254c99779b5e0c44b22f9759c32aa6922b425c3e2446a97a0fc9a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0037/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4933,
+      "sha256": "5c6e13af8a29c34e55e58d645f30a99a1b6fc3cced907540cc72022a0dd9ed78",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0037/holds.json",
+      "location": "server",
+      "bytes": 7342,
+      "sha256": "9977066fbd1c2f93ccdddb4c42e00b5bacf329996fe7f55fea93fae905603392",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0037/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "d1b024ae3ec521dc4a34b72008daba75c80dc74bce81efbb97271c5147d07c60",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0044/cell.json",
+      "location": "server",
+      "bytes": 1005,
+      "sha256": "8a60f70be2b8d7ad1993ee1a2da9e6340f1cd2bc1f1b48f1373a6392ec5e9a76",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0044/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 10378,
+      "sha256": "9a908eab5681a8cffc59d745fde28a9575ad37167d40d33ca039b6a3f6af300a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0044/holds.json",
+      "location": "server",
+      "bytes": 66696,
+      "sha256": "d4f2abd68dd7c80712d814fd450274498210017221e757998eafb6183f94b3d4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0044/phases.csv",
+      "location": "server",
+      "bytes": 7321,
+      "sha256": "9b3947c1daa787207dfcd5b35e1b0ce33151d7581750bc6e489b07ddcb3b7e21",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0053/cell.json",
+      "location": "server",
+      "bytes": 991,
+      "sha256": "53396550ff4f2ceb3382d5b979002aaa667353aaaddddfd69d554ca6b61561f6",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0053/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4299,
+      "sha256": "74b931127ae4c6c6ee6f1b454fd3ebafe8f9e15e0f766a4fcf2ff5008d9aeed7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0053/holds.json",
+      "location": "server",
+      "bytes": 2887,
+      "sha256": "7643b2c5628748994602815de804aaec71d5a97d6517f16ba5d98c6091fcbeff",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0053/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "4320e7c71c0a2025db4916902d363302db6adf36dc378320dbd0d8de1e68fbb5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0086/cell.json",
+      "location": "server",
+      "bytes": 996,
+      "sha256": "5d19e8a748e39c28a891bca3278704434156db979b1c483c92fc6814157af6a2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0086/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4794,
+      "sha256": "f6fe9fcf6e46a78ec5cd825e45810306665abb70d4522f805a334fda241a0988",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0086/holds.json",
+      "location": "server",
+      "bytes": 25167,
+      "sha256": "9afa6d7f8b9f14e62f73570e91fa8ee057efe5220dd871a098c5e9f4f6f8f962",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/JOINT_MIX/dancetrack0086/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "efdfb0665d65afcd08a3432daaea9e796698a130d584c3de4b748efb0566c197",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0012/cell.json",
+      "location": "server",
+      "bytes": 1002,
+      "sha256": "ed1ab73e2819f342b774cad7312259a961e8a94aa758f24ac9f17d4b99157ef5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0012/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 8485,
+      "sha256": "927ea5bb681afff4569753a2e74ff06ab6b9323a1459b91fca0c4c03a1f8f8c2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0012/holds.json",
+      "location": "server",
+      "bytes": 32978,
+      "sha256": "2cb4351f93a5069dc69d1308dcfb21112cb8f98c581720b2b60f181863c91bdb",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0012/phases.csv",
+      "location": "server",
+      "bytes": 7321,
+      "sha256": "a33909826ffcd143dd66b9d13134ad81ce045d3d2cc9d61eb34a219886b27a5c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0020/cell.json",
+      "location": "server",
+      "bytes": 1024,
+      "sha256": "d76f1afe4f73e30ecb585481fe6488c7eb2c821554dd4a092d5f7412d1c70008",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0020/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 9706,
+      "sha256": "07769670312e0bcce0a880477331b702c66ad850c192e907c5a716729bb32fd3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0020/holds.json",
+      "location": "server",
+      "bytes": 87680,
+      "sha256": "90c0fb0d72f988e6b2dac1c7325c4ede59386161fdd65727da18c90e9755fa38",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0020/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "d78addcdc34622bb7972162c1a84bc0b45d030ff2c66282a508b2ddb9d4988e7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0024/cell.json",
+      "location": "server",
+      "bytes": 986,
+      "sha256": "299b354a045d3b8267a1e2e9ba11bcd38afe452bb752a4999c43996b3d6f4db9",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0024/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 2819,
+      "sha256": "4a0faf5bac0f34ac76437b42f8ea3b64405358d7d3e6bef0d9eeac102119ac48",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0024/holds.json",
+      "location": "server",
+      "bytes": 1048,
+      "sha256": "d4079d6712c595829bc3331bd359252af36f25d737cac7a9285aa11d83728d52",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0024/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "3d9361bc59b655b8d67fe364725bf8f3c85af370a5538f06f6edc1f1de12aaaf",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0033/cell.json",
+      "location": "server",
+      "bytes": 994,
+      "sha256": "ffb882728ae09f81adfe53a534cc529828bfe69db61d89576ccc26d5f6119d8a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0033/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4352,
+      "sha256": "6d8d18a85d98147750040b8565fea59a0e25dbf6532d0b572de54b738fe5fde4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0033/holds.json",
+      "location": "server",
+      "bytes": 11492,
+      "sha256": "19ae0425c37a80b70a90bf8ec0c5aab539283a9672296d36fd98a785dd0b6504",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0033/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "ba683e3acf4b0e89127a3df31f7f3f23475237f05cf4f31d98431afd3494d442",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0037/cell.json",
+      "location": "server",
+      "bytes": 995,
+      "sha256": "77562567cb5bab03c89581fef8d599791f5a673b058fff8f6c83469566aab75c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0037/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4961,
+      "sha256": "f6d23fec0b32c6fc55bb4f48a78c6d9627c60d69e3f253dca3bd1cac5477d543",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0037/holds.json",
+      "location": "server",
+      "bytes": 7607,
+      "sha256": "50981fe4e4c402ea1eb86427038f6a08e7e20e367dee30bb8705061e1233e5e4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0037/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "20fb5648675d475f7fa7769423c607690e30f4ad276c60d6d422ebb16f5a80ae",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0044/cell.json",
+      "location": "server",
+      "bytes": 1003,
+      "sha256": "1016ffd7884ec132f44bc75352936c725171510cefc227f1dc08e93fd930135f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0044/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 10315,
+      "sha256": "047499af6de623ee1feb00c00abb90069adbdf4209ae55d4df3b3c822eebdc7f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0044/holds.json",
+      "location": "server",
+      "bytes": 69797,
+      "sha256": "9c10891645d4e7f89844a5aef36df03a989e4bcaea5c4dce5652620a277d318e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0044/phases.csv",
+      "location": "server",
+      "bytes": 7321,
+      "sha256": "feff8a082cb07816f3eee99935ababeae5801785ca3e1f30ed2d769fda1ce7b8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0053/cell.json",
+      "location": "server",
+      "bytes": 1009,
+      "sha256": "8564a9fa934e2740658d68694f70d51085d08284f1b44a5d9472014a4ab9da3d",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0053/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4321,
+      "sha256": "108637a7a299d1037be6456b81daed54535c23899547e7a0a5e7cfaf07a63aa4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0053/holds.json",
+      "location": "server",
+      "bytes": 1843,
+      "sha256": "605b580fc37a11c642d3c47c5a94f789914bc91390d29780d2a6f34f5f8337ee",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0053/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "3ffbdc64bb5aff6cfa0281015e296fdf85a50ba7898b58f4b783486221939591",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0086/cell.json",
+      "location": "server",
+      "bytes": 996,
+      "sha256": "693ffb77508c3a7531ff61123ca73adb5832099f40ae3a782ffec77baaad7f91",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0086/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4819,
+      "sha256": "2ad89e0789ebe710b7ac5630a8af2b776ef1bd422edaa37f1e5722ca5dbed38b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0086/holds.json",
+      "location": "server",
+      "bytes": 24087,
+      "sha256": "c2f2fafbc379194d89d38b8555f6f192a23fb20e5a5fa2a3c5a555ec20098320",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/MATCH_MIX/dancetrack0086/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "fecf981f62432e032e6dad5927b40f96f109f40569a956c65767139859326868",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0012/cell.json",
+      "location": "server",
+      "bytes": 1005,
+      "sha256": "848f6cbdf5e81d9466a37497dc0a83dbb72778bf7c4c1b941d3fa50dc26a54cf",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0012/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 8558,
+      "sha256": "3e667e8c05b3097282709aaed49869d3748566a4ae9a5757200fbee53ba04761",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0012/holds.json",
+      "location": "server",
+      "bytes": 39430,
+      "sha256": "56f27ce7f07cbbe54a4ad27d00ce9a002af3fb40f602e83c9da53f4929416b83",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0012/phases.csv",
+      "location": "server",
+      "bytes": 7491,
+      "sha256": "706fbd3b32e29e64dfde72c90b9a6b98fbba9be6fdeaf593603fc91a66ac452c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0020/cell.json",
+      "location": "server",
+      "bytes": 1007,
+      "sha256": "97e6c5d8cfce9e2f1eb94144f22c94dac4b166225320c998460deb4aeddb9387",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0020/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 9608,
+      "sha256": "a43150bb63e07244cad03fc34c2d89fd78c9cb20ab6981e88609dba7b45a21d1",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0020/holds.json",
+      "location": "server",
+      "bytes": 86452,
+      "sha256": "36e5fb4e848f867fac034726626576cc09cded9c6b8e289b3a168f979e54b4da",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0020/phases.csv",
+      "location": "server",
+      "bytes": 7322,
+      "sha256": "b3ae661218a88c6b651029c374523897012881833311fcdbc8b709c82cd5efc8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0024/cell.json",
+      "location": "server",
+      "bytes": 987,
+      "sha256": "9cca7a3e824ab3628eac3f25d278870e5f31e86035e68d7ce15fdf3708794807",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0024/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 2819,
+      "sha256": "66e7282031d79dd98523cfc0b68a843cf95ea37b4ca68a1451027a136b1ab079",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0024/holds.json",
+      "location": "server",
+      "bytes": 1052,
+      "sha256": "0040dff6e56f7d98494123f891e275bab5e62207139366fab75c8b542a0c1f93",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0024/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "f22250f714c91bf45f69668e4ff6b78a4e1778919d0f31e8bcdca83be4874995",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0033/cell.json",
+      "location": "server",
+      "bytes": 1014,
+      "sha256": "83f6369c35c693096bb1119f5cc84feb3e58da9a750d317ab6573625b1ac7602",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0033/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4389,
+      "sha256": "5ae8a685d61fe1be650fe219a98731cf4ea2d98fbf5ab6bbdd2b494fc04ead6f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0033/holds.json",
+      "location": "server",
+      "bytes": 12314,
+      "sha256": "f0b82bd58ec3420b423f0dce029c1c2fc184694611ba99a1c9d2d2e786d75be7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0033/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "9dd7824f96e58db8d904626470633c55f8ef7e30614a4d613a1704d96d799877",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0037/cell.json",
+      "location": "server",
+      "bytes": 1014,
+      "sha256": "9c555f9aabda42252403a1ba659faba85ca665ce0511ec4201e07b0265ecb955",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0037/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4950,
+      "sha256": "3b1e4d67fa77763f1ea6554cd626ad509e2cd9a57a885148bbbd06884b062afb",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0037/holds.json",
+      "location": "server",
+      "bytes": 7638,
+      "sha256": "46ac89fb34f23420d741cad38dbb57e11268b9dd036507d360d988448f451900",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0037/phases.csv",
+      "location": "server",
+      "bytes": 7322,
+      "sha256": "9340ed082749417020a7a2bf917255afa968f66541e1d9d28867c03ca47f5df8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0044/cell.json",
+      "location": "server",
+      "bytes": 1006,
+      "sha256": "f293d1a1d79c50d5c6a3a0e885d350b4891e642af5ca45e42c8629affcf57ddd",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0044/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 10379,
+      "sha256": "82c913c42b6b34049db707b09e121d2d05fa23b94258f93ccfa226f883a5acf0",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0044/holds.json",
+      "location": "server",
+      "bytes": 73022,
+      "sha256": "e77838b70c0f22bf1d45c59fc3b30a1a8981cbe3b41b68e4b06b048b158cfd84",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0044/phases.csv",
+      "location": "server",
+      "bytes": 7491,
+      "sha256": "e11ccf76ecb1b2b203e6130282a2a2bf156ac897d67fbad35ac7eeb3fe563628",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0053/cell.json",
+      "location": "server",
+      "bytes": 992,
+      "sha256": "ecbf6a8e7cd67ba22568e87bb91da0d36dd9efffe6baa92531eb9e1c981c4b4d",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0053/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4299,
+      "sha256": "18510c689eee6b0b67bc038c3dec75d8c776770fc48675f074b658d2f08212ad",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0053/holds.json",
+      "location": "server",
+      "bytes": 2898,
+      "sha256": "99c1961800f96d5ad7fa1adcb9d1a1c176afafa945284679c8d3e39e53363b31",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0053/phases.csv",
+      "location": "server",
+      "bytes": 7322,
+      "sha256": "be7cf4afe4684036fc9f0430b9cde25792982597af9d55e71f777923e24de50a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0086/cell.json",
+      "location": "server",
+      "bytes": 997,
+      "sha256": "35ea39bd4556aff97178a1d480963d16a03eee0ea5bff9c7d52539b0ad21435b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0086/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4753,
+      "sha256": "95422ea4666178653258b6494ca428dde00a549d61962cf2d7f59de985c1ffc7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0086/holds.json",
+      "location": "server",
+      "bytes": 20265,
+      "sha256": "fbfde3a986485cb868151503ffd17ddff6b984bc90b024a707343edbb01892e8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/ROBUST_MIX/dancetrack0086/phases.csv",
+      "location": "server",
+      "bytes": 7152,
+      "sha256": "7473594487cb70729d401c49aa2c9bf47c4ef017f3e68757fdfb57270cd232be",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0012/cell.json",
+      "location": "server",
+      "bytes": 1019,
+      "sha256": "067004924bf3af9b976db5967359a6d8fcfd084a35a5afcf644792186af59ec3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0012/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 8356,
+      "sha256": "320613a525d94a140cc8e4cab169741431abdf1136a1d7e0fcc011402748819c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0012/holds.json",
+      "location": "server",
+      "bytes": 33429,
+      "sha256": "b9a50d96aa7cda46ddff54e6014d53d40d3fd51210ced99403e8643c11ba6f39",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0012/phases.csv",
+      "location": "server",
+      "bytes": 6811,
+      "sha256": "f269423c92d2cf10a81bf75d920639b642d1a5bde7871f239957d5243c28ce8b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0020/cell.json",
+      "location": "server",
+      "bytes": 1003,
+      "sha256": "f7e3ddea6c58b13827a78964845ed3063ef6745b801be9cdbbe55d241685ba8f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0020/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 9230,
+      "sha256": "3533586fd29afed503c48e2d347b570c9733d3d95b3881c4fbcaa539c909afd8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0020/holds.json",
+      "location": "server",
+      "bytes": 67303,
+      "sha256": "d08e57c116c13b08b79e26088338550b415c824e335f971e546406f6df41bf09",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0020/phases.csv",
+      "location": "server",
+      "bytes": 6642,
+      "sha256": "c3be2938373f040ed4095bfa6e2918de9d6d4003455e8ea4e936c11b67da9227",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0024/cell.json",
+      "location": "server",
+      "bytes": 1004,
+      "sha256": "d25e9cfd6b93878c44336322dada85e86be0c228dd66253251da6b02e3d255eb",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0024/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 2825,
+      "sha256": "2182c8e1a621f9cc6103aa23c424e8dd39a1bfcc8d834217308988a78e375e3c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0024/holds.json",
+      "location": "server",
+      "bytes": 1036,
+      "sha256": "4e8b410fbcdf3312a28ab1b5674bdb0546132e8e6834adef39fa63e56fc97f2f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0024/phases.csv",
+      "location": "server",
+      "bytes": 6472,
+      "sha256": "1d978f545ee575b4955690dee3555f3212ce17a8b905c30931dc4cd89617fdf5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0033/cell.json",
+      "location": "server",
+      "bytes": 1010,
+      "sha256": "d7a273045e9b342e115d449afc6e6f444c4e8a85c25063e4b361a499bd886d53",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0033/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4348,
+      "sha256": "db676c96a56d6848a750eb69e80d997c927ac2f7c09ae60286e2da4b555154de",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0033/holds.json",
+      "location": "server",
+      "bytes": 10828,
+      "sha256": "da6353e01625c8204d1ba8230460f7b66ec965f1d42ab9a4446f2409d5199a96",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0033/phases.csv",
+      "location": "server",
+      "bytes": 6472,
+      "sha256": "4cd90c36a5c0ddf27292c23eee93f738227f1e74b9fe91896bc186b1afc40ee3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0037/cell.json",
+      "location": "server",
+      "bytes": 1008,
+      "sha256": "7caecc2c71c1b4057c5c4818bd0d7044f97e450cfe940ecebd21f9be73744d69",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0037/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4985,
+      "sha256": "6b7adbf7d3a2363e36be032f7b7d2d4bae5f8fcc3473af51d42f666700f78093",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0037/holds.json",
+      "location": "server",
+      "bytes": 8563,
+      "sha256": "b383685f5e297eb53bfa3aba960de097b2d0dd2e9508f07256260620ff71d8cd",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0037/phases.csv",
+      "location": "server",
+      "bytes": 6642,
+      "sha256": "cca2755b3ab5517291fc02699b16376d1d953f3e348a51e6d708a4818c5789b2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0044/cell.json",
+      "location": "server",
+      "bytes": 1000,
+      "sha256": "f3b1127933b14851de459fa15e1bc00a658a52c707d6226b702bb13bd6b329e4",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0044/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 10440,
+      "sha256": "6019e3fd7084ac592e70ba95839b7d699c8e315e67ecf4cbd99acaf199f41134",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0044/holds.json",
+      "location": "server",
+      "bytes": 68951,
+      "sha256": "1e0f4fcdc1872b7284ae8f324afd1ce79b0df6c6c49240716ab85dee13f78bb3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0044/phases.csv",
+      "location": "server",
+      "bytes": 6811,
+      "sha256": "5b8553bcafa2c30a4fe7b41df6db8990ecb72ad98b465e3ca2d3d5557b6b6891",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0053/cell.json",
+      "location": "server",
+      "bytes": 988,
+      "sha256": "fa8b4e0b9b6646f5262d999fd21724ece8e1a5c682f975fcb043bccbd0dbe6ca",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0053/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4333,
+      "sha256": "f50bf80b2968517bfbfd11bbb260763d0999bfdd0e5cfacfab10bf231c5b3792",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0053/holds.json",
+      "location": "server",
+      "bytes": 3368,
+      "sha256": "be83e9ffe6f2674d8b437b77af21453b1754261a93bd3bcaa06420be65cbc6b7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0053/phases.csv",
+      "location": "server",
+      "bytes": 6642,
+      "sha256": "7927614d00550f25e56b0eac62fca3ac1a83bf7f393481d632ce1165ffc2793d",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0086/cell.json",
+      "location": "server",
+      "bytes": 995,
+      "sha256": "4cdddb5293af29dce3cc12589de15c6707da8558673478344622efc18c22e3ac",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0086/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4865,
+      "sha256": "63b6161ea77d8e18db115a43703b0e0a16e0256396f72d4aaa6670a84e2b75c9",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0086/holds.json",
+      "location": "server",
+      "bytes": 26423,
+      "sha256": "2b0899284f52fc8665cab3d8d8e85029ce57dc975da5c7cd1ad9a25f296d2d3f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/S4_MIX/dancetrack0086/phases.csv",
+      "location": "server",
+      "bytes": 6472,
+      "sha256": "065d60be6e99bf42ae9445039d84734c4da247115afad3a31d28bba4aada054f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0012/cell.json",
+      "location": "server",
+      "bytes": 1020,
+      "sha256": "bd49aa3fcf48301d2d502205de09f095f38996578d63457c294fa97ab6ba1477",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0012/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 8539,
+      "sha256": "682128c0094defb2fce8268018df8d439eb785654252886d78618083dab9a3c5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0012/holds.json",
+      "location": "server",
+      "bytes": 38133,
+      "sha256": "63a6383dc258dafd2ae4796d7b3c94a41b057099ebb3c51940e37dfd4419cc86",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0012/phases.csv",
+      "location": "server",
+      "bytes": 7151,
+      "sha256": "362266e17305c98b445caa597e04245e2faf4d7a965d5dd2feb3023e3633ee90",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0020/cell.json",
+      "location": "server",
+      "bytes": 1023,
+      "sha256": "889b2f93113b3f9f1ac8f34da5f32c4bd195c774648c3c7b92ef20030399e68b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0020/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 9483,
+      "sha256": "a31fb3c3bee46e121affd5e88cee78391b56b98ed9d6cc1e9410c9ee45f4c212",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0020/holds.json",
+      "location": "server",
+      "bytes": 83717,
+      "sha256": "cd8089fb046662f9484b41cf213d2adadbebf4e7670c8b75914672f6bbbad139",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0020/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "ee83e79ef2e7caef38ef1c0b8dd7732071e66f8ed8112b4951841b19f8035ad6",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0024/cell.json",
+      "location": "server",
+      "bytes": 987,
+      "sha256": "4e91c2fa1f3df54d1adf4f5e5d2e36b0bd2c6f4886f1c067d5c4fead94446536",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0024/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 2820,
+      "sha256": "37c066e47b54b5563df2725c854a31f726117455dd1bb9a38f30670c2547c78c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0024/holds.json",
+      "location": "server",
+      "bytes": 1044,
+      "sha256": "9d1c8ae45ea8f74baf3aa74952c575bd2c9a78d4168eac7d2e216eb369378aad",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0024/phases.csv",
+      "location": "server",
+      "bytes": 6812,
+      "sha256": "bf4e1e91383de6fc2743752fea9fd45e575a29b05928089605c35b6e67a83c8d",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0033/cell.json",
+      "location": "server",
+      "bytes": 989,
+      "sha256": "5b8f7796ddbbf46b437edcec5defb8197ac95dc28e84be6c248fb479f446e577",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0033/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4477,
+      "sha256": "e1ad8df3b5e03e9fba81a73df93802cf068aaf89261219da0b73c00b0ea3515b",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0033/holds.json",
+      "location": "server",
+      "bytes": 16129,
+      "sha256": "ac42787159f1eb1c7ec6c9792fd6e5ceccaadcd10808dfcff022cae84d23dd15",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0033/phases.csv",
+      "location": "server",
+      "bytes": 6812,
+      "sha256": "ee7c4e384a00d01be66a3fa920d380c9a41d53912ae9958818f81cd69b96d9f2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0037/cell.json",
+      "location": "server",
+      "bytes": 992,
+      "sha256": "fd8bd59ed75e7edf5cda6cea9f87801f3f10ee64e7ad0e060a934867cf8875e1",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0037/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4978,
+      "sha256": "40e99c46c87be01ee31bb0bd96f57dfa77269a5e11ed80de6898b0766648ebff",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0037/holds.json",
+      "location": "server",
+      "bytes": 9155,
+      "sha256": "eb453cda69fd473c2890f7c0b6e51f85b264bd787c8fa26077ca85637287152a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0037/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "83a1dadd856ee3442e6fee1798d133a7658ecf474bdf5ac596208c70f5a04ee6",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0044/cell.json",
+      "location": "server",
+      "bytes": 1002,
+      "sha256": "97e7854013165fbe32e918b919074e749b8b387364b1e5b1cec72df9fc7756c3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0044/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 10312,
+      "sha256": "0bb3d9c40e481cc64452be841185ab3440418714da4afc1b6fdc0caf7124c462",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0044/holds.json",
+      "location": "server",
+      "bytes": 67967,
+      "sha256": "19900643389a9f04cdeff00a20eae6e2381285be1798ca4c2912254502cea805",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0044/phases.csv",
+      "location": "server",
+      "bytes": 7151,
+      "sha256": "605517600630ae47cee31869352bc1126346b12d79d4491bddc7021ec5bfecba",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0053/cell.json",
+      "location": "server",
+      "bytes": 1008,
+      "sha256": "ab1f05a40b5ae8e4166582a8c10a4b4a411fd73c8936af1db19695db8567bd2e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0053/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4321,
+      "sha256": "c91d5f4283e565cac9575a62d096a2c73e4a70ee86c3afd6fb46a1bf1c3d9c3c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0053/holds.json",
+      "location": "server",
+      "bytes": 1836,
+      "sha256": "b1a3a92b0c3f7db2a12f9c552984c2de5fadeae1f7ce86b19080ee509abc9b5a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0053/phases.csv",
+      "location": "server",
+      "bytes": 6982,
+      "sha256": "6986903ee49d2e42dbcc2013e10c29570be6971a6b5df90117c152d1bd92adb9",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0086/cell.json",
+      "location": "server",
+      "bytes": 1015,
+      "sha256": "60368fee37ef854ac27245f6792e60dfb51c186f81629fc6df798a29c1767b3e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0086/frames.jsonl.gz",
+      "location": "server",
+      "bytes": 4769,
+      "sha256": "2c974599ff6e817d2bed9dcdcf5cb6cf5a1a73eb5773ce5ee002aa763a247f28",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0086/holds.json",
+      "location": "server",
+      "bytes": 21920,
+      "sha256": "b49574585058f2540bf4965e9c5f36233c6faf216b98cba63fba875ee62655a7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "cells/SELF_MIX/dancetrack0086/phases.csv",
+      "location": "server",
+      "bytes": 6812,
+      "sha256": "29b871212c6e56947b6e68e05f63c61a1b8136da5a74b7327ff775f991676853",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "comparisons.json",
+      "location": "server",
+      "bytes": 2122,
+      "sha256": "afb3ab9a94cad7b0d680a6a169e5c7383804cef4cdbc756d6ae82562202e5924",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "contrasts.csv",
+      "location": "server",
+      "bytes": 3786,
+      "sha256": "1a72d02071d658cfe7242711fc423d1148bea5ca8b6ca3cf31eb7665f400cd44",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "environment.json",
+      "location": "server",
+      "bytes": 439,
+      "sha256": "cfd16018b1f9a06aa4aca8a9d1fcc54c3a40c057fe956daedcafd3ca0f5aa43e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "fixtures.json",
+      "location": "server",
+      "bytes": 866,
+      "sha256": "214c7ce65300e5569e4eb83607fc7c7135e0bf34c6ba59295f288abb050e5333",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "gates.csv",
+      "location": "server",
+      "bytes": 435,
+      "sha256": "f7d9085fd78b51b7341cbce7024081d2d7e14c9e5fe5b174b97df492a9041983",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "gt_boundary.json",
+      "location": "server",
+      "bytes": 209,
+      "sha256": "b164b37f19dc5e8af9b1a9e9482b4be38ad193c8e52aeaf43442b792297ad156",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "hold_distribution.csv",
+      "location": "server",
+      "bytes": 6853,
+      "sha256": "2facf30676680988b73e68b2991d6c1c220448c84978f63571c750d009a79993",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "locks.json",
+      "location": "server",
+      "bytes": 4159,
+      "sha256": "f618c78b3d74d184889511ddce5f595d3436bc659a022f20b2acb00ea6cb99b8",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "pooled_idf1.csv",
+      "location": "server",
+      "bytes": 450,
+      "sha256": "e066cad75f533c4710acec305a97db5ac85fbbad18b53d6778d5381327075645",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prediction_input_lock.json",
+      "location": "server",
+      "bytes": 13320,
+      "sha256": "81504cd20411ae7a08808a2ee07a01d10304d08a1dbb324f7af9ec988640a723",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/README.md",
+      "location": "server",
+      "bytes": 778,
+      "sha256": "f23153115b3c7770ac8e9d8bc5d447f80b218f6af1aa4d7ea97b79feb6fa2b8f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/artifacts.json",
+      "location": "server",
+      "bytes": 8041,
+      "sha256": "b7fafe0385afb7071bab81ea45c265b97d6208e3b1b1bbe36c5e0313e9ca394a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/checks.json",
+      "location": "server",
+      "bytes": 956,
+      "sha256": "e2c7b17b0b7bc714f5622eaf34c79d7e14c4d1241eaddaaa3ec67febbb3f3b0a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/counts.csv",
+      "location": "server",
+      "bytes": 1509,
+      "sha256": "45bc7f1924483f5e3f22363f509c1c48fe3eebe64b307de870e06040cb96933e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/coverage.csv",
+      "location": "server",
+      "bytes": 5528,
+      "sha256": "3f6a68abfa62bf3dff5635ef0d27d7bedde6fbd6bce3eb9b454a296d7f7ee5df",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/diagnostics.json",
+      "location": "server",
+      "bytes": 1208,
+      "sha256": "513d1cdfa6741f533f194268152d1680607a5c8d4619c410c66955926fd78880",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/environment.json",
+      "location": "server",
+      "bytes": 439,
+      "sha256": "cfd16018b1f9a06aa4aca8a9d1fcc54c3a40c057fe956daedcafd3ca0f5aa43e",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/failure.json",
+      "location": "server",
+      "bytes": 1133,
+      "sha256": "957e2500fa3904c48b5ada38c216c69799c1874e64a3cbe9d2fa1a84ed6720e3",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/gt_boundary.json",
+      "location": "server",
+      "bytes": 209,
+      "sha256": "4d6738e1312616656dd171f82092bb9c879589cef6b3894de2360e6c6cec65f5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/locks.json",
+      "location": "server",
+      "bytes": 4159,
+      "sha256": "495f5498c4c50d620d740ba5f983f04d6ade1454f8d57b914937f07ed7451e4a",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/prediction_input_lock.json",
+      "location": "server",
+      "bytes": 13320,
+      "sha256": "7bf972656913fc7cba65aa72aa5853381d804c6acefe9edaf14681166d579a89",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/resolved_commands.json",
+      "location": "server",
+      "bytes": 4434,
+      "sha256": "79fc0dad871a45faca732febd8101409dd3dbffff45ebdac13afefee38429fa1",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/start.json",
+      "location": "server",
+      "bytes": 156,
+      "sha256": "66991cc87955d6d4d08384f8870ba124bda3181ddac99a5eceb6f47982e319f7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/evidence/tracked_source.diff",
+      "location": "server",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/phases.csv",
+      "location": "server",
+      "bytes": 63,
+      "sha256": "edd504cd97d306825e8bdf054cc823c0abc1c6d43614ab8fb9e33f0ac12c5a6c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "prior_report_r0/run_manifest.json",
+      "location": "server",
+      "bytes": 24376,
+      "sha256": "16359fc23bae50d7bce6420f08ca75666045928eb2b30fd0f3c11fcec2037739",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "repair.json",
+      "location": "server",
+      "bytes": 3274,
+      "sha256": "0102b39f6e087c46aaff9ab9395de6dcf96692287f0a99dab2f5b77a3f708ad2",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "repair_source.diff",
+      "location": "server",
+      "bytes": 9302,
+      "sha256": "627ddb8ec16c299b8bff73b2a58b65bc9c3cdee50822649922ec08f7a4c93924",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "resolved_commands.json",
+      "location": "server",
+      "bytes": 4498,
+      "sha256": "6073ea3823d2cd790c49c187ab7f3c9b1a5d7b58be842b52090c406a2c9fac61",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "seqmap.txt",
+      "location": "server",
+      "bytes": 125,
+      "sha256": "f094c13f5a9bd0ec9bf28ebe3d56bea64a88d70eed9cf3c19e1de1f2ec9f8031",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/S49_TEMPORAL_AUDIT_DESIGN.md",
+      "location": "server",
+      "bytes": 7413,
+      "sha256": "4dc3c77d83a60d3dd2ecc5be53f71f390d0edd881e8a458667e72f9fc1aa9b37",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s47r_common.py",
+      "location": "server",
+      "bytes": 21285,
+      "sha256": "60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s47r_residuals.py",
+      "location": "server",
+      "bytes": 32187,
+      "sha256": "a4862f0f989e362263004cecd1fbfc82a0cc9eb90fcc22ef3f57f7e978231402",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s48_stage_b.py",
+      "location": "server",
+      "bytes": 13984,
+      "sha256": "34cb23fed29c95ecc4679b64075dad086b324506363db6431f5e9ca6a209bb23",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s49_temporal.py",
+      "location": "server",
+      "bytes": 2875,
+      "sha256": "e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s49_temporal_audit_export.py",
+      "location": "server",
+      "bytes": 25645,
+      "sha256": "d63fef15089dd20e9d1187a7d2ae3521a84ef180a641424289df748227ca9009",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s49_temporal_audit_run.py",
+      "location": "server",
+      "bytes": 25924,
+      "sha256": "9f3ade061244651169f78635c4ef52cbb7478fa59b03db193f8f06d487b6030f",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s49_temporal_audit_v1_20261217.yaml",
+      "location": "server",
+      "bytes": 3971,
+      "sha256": "6235fdfe52152542455fa3f5c8d097224fc5afc4fe86981e88f2f69516571ac5",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/s49_video_sensitivity.py",
+      "location": "server",
+      "bytes": 3215,
+      "sha256": "b0789d7382bb8d820cec5d942119ac90bb8945d03a4519e1577d4eab7e37d6e7",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "source_snapshot/test_s49_temporal.py",
+      "location": "server",
+      "bytes": 2130,
+      "sha256": "7148841a65cda921e1efab5682b08d09bb935965cb0b167d3c3714ad3122ec5c",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "stage_A.json",
+      "location": "server",
+      "bytes": 165,
+      "sha256": "8ae8e6c36b83d4fc2b75e56461fac8e9839e609c6e0625af7ce0770501347eae",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "stage_B.json",
+      "location": "server",
+      "bytes": 202,
+      "sha256": "f03a707520b26c5291b8e87c3a87df462bec613b8c5f96b24f20f08891e7e905",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "start.json",
+      "location": "server",
+      "bytes": 156,
+      "sha256": "aa12fd78efd5fccfe17442f93a537d05213c86461ac61d9566d74f89d5dac9f0",
+      "role": "sealed execution or cell evidence"
+    },
+    {
+      "path": "tracked_source.diff",
+      "location": "server",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "sealed execution or cell evidence"
+    }
+  ]
+}

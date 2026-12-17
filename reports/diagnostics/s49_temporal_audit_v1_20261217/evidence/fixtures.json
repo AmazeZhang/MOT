@@ -1,0 +1,17 @@
+{
+  "reference_command": [
+    "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_s49_temporal.py",
+    "-v"
+  ],
+  "reference_tests": "test_bounds_and_idtp_above_clear (test_s49_temporal.TemporalTests.test_bounds_and_idtp_above_clear) ... ok\ntest_empty_frames_one_to_one_and_clipping (test_s49_temporal.TemporalTests.test_empty_frames_one_to_one_and_clipping) ... ok\ntest_nested_and_identity (test_s49_temporal.TemporalTests.test_nested_and_identity) ... ok\ntest_same_global_and_switches_different_scales (test_s49_temporal.TemporalTests.test_same_global_and_switches_different_scales) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.108s\n\nOK\n",
+  "compared_sequences": 259,
+  "two_by_two_weight_graphs": 81
+}

@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-17T23:51:05.642956+08:00",
+  "git_head": "297120d09bbf6402e553675697b997aaf14ca35b",
+  "argv": [
+    "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "-B",
+    "scripts/s49_temporal_audit_run.py",
+    "--started-at",
+    "2026-12-17T23:43:37+08:00",
+    "--start-mono",
+    "1320782.724033333",
+    "--attempt",
+    "r1"
+  ],
+  "cwd": "/home/imc/yzy/MOT",
+  "commands": {
+    "A": "stage_a",
+    "B": "stage_b",
+    "R": "export_report"
+  },
+  "seed": 73,
+  "method": {
+    "widths": [
+      1,
+      8,
+      32,
+      128
+    ],
+    "full": "One block for entire video, no offset averaging. Match Identity IDTP exactly.",
+    "grid": "For width w average all w offsets 0..w-1. Intersect each disjoint block [-offset+k*w,-offset+(k+1)*w) with [0,N), k>=0. Retain tails and empty frames.",
+    "edges": "Per frame include all GT-pred pairs at similarity >=0.5 on preprocessed arrays. Weight = eligible frame count in block. Maximum weight one-to-one partial matching, no CLEAR preassignment.",
+    "primary": "L32 = B32 - Bfull. Per-video benefit A = L32(reference) - L32(SELF). Positive favors SELF. Report exact sums in person-frames.",
+    "paired_references": [
+      "S4_MIX",
+      "MATCH_MIX"
+    ],
+    "secondary": "B1, B8, B128, B1-B32, all additive components, CLEAR IDSW/hold and S4 vs each arm. No alternative decision endpoint.",
+    "checks": "40/40 counts. B1>=B8>=B32>=B128>=Bfull. Integer window totals. IDTP, FP, FN and IDSW match source per video. Pooled IDF1 error <=1e-10 points. Exact decomposition."
+  },
+  "conditions": [
+    "S4_MIX",
+    "SELF_MIX",
+    "MATCH_MIX",
+    "JOINT_MIX",
+    "ROBUST_MIX"
+  ],
+  "frames": {
+    "dancetrack0012": 1203,
+    "dancetrack0020": 583,
+    "dancetrack0024": 763,
+    "dancetrack0033": 803,
+    "dancetrack0037": 1203,
+    "dancetrack0044": 1203,
+    "dancetrack0053": 1204,
+    "dancetrack0086": 603
+  },
+  "execution": {
+    "start": "User approved CPU audit only. Begin A on user handoff to server. Runtime lock pending.",
+    "order": "After handoff, advance automatically from A to B on acceptance, then R. Failed checks go to R directly. Stop after R.",
+    "total_wall_minutes": 90,
+    "stages_minutes": {
+      "A": 25,
+      "B": 45,
+      "R": 20
+    },
+    "cpu_threads": 4,
+    "gpu_hours": 0,
+    "scratch_GiB": 2,
+    "engineering_person_minutes": 90,
+    "rounds": 1,
+    "compatibility_repairs": 1,
+    "output": "reports/diagnostics/s49_temporal_audit_v1_20261217"
+  },
+  "sources": {
+    "scripts/s49_temporal_audit_run.py": "9f3ade061244651169f78635c4ef52cbb7478fa59b03db193f8f06d487b6030f",
+    "scripts/s49_temporal_audit_export.py": "d63fef15089dd20e9d1187a7d2ae3521a84ef180a641424289df748227ca9009",
+    "scripts/s49_temporal.py": "e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86",
+    "scripts/s49_video_sensitivity.py": "b0789d7382bb8d820cec5d942119ac90bb8945d03a4519e1577d4eab7e37d6e7",
+    "scripts/s47r_common.py": "60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418",
+    "scripts/s47r_residuals.py": "a4862f0f989e362263004cecd1fbfc82a0cc9eb90fcc22ef3f57f7e978231402",
+    "scripts/s48_stage_b.py": "34cb23fed29c95ecc4679b64075dad086b324506363db6431f5e9ca6a209bb23",
+    "tests/test_s49_temporal.py": "7148841a65cda921e1efab5682b08d09bb935965cb0b167d3c3714ad3122ec5c",
+    "manifests/protocols/s49_temporal_audit_v1_20261217.yaml": "6235fdfe52152542455fa3f5c8d097224fc5afc4fe86981e88f2f69516571ac5",
+    "docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md": "4dc3c77d83a60d3dd2ecc5be53f71f390d0edd881e8a458667e72f9fc1aa9b37"
+  },
+  "CUDA_VISIBLE_DEVICES": "",
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "PYTHONPATH": "/home/imc/yzy/MOT",
+  "effective_cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "preprocess": {
+    "dataset": "MotChallenge2DBox",
+    "BENCHMARK": "MOT17",
+    "SPLIT_TO_EVAL": "train",
+    "SKIP_SPLIT_FOL": true,
+    "DO_PREPROC": true,
+    "CLASSES_TO_EVAL": [
+      "pedestrian"
+    ],
+    "TRACKER_SUB_FOLDER": "",
+    "GT_LOC_FORMAT": "{gt_folder}/{seq}/gt/gt.txt",
+    "seqmap_file": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r1/seqmap.txt",
+    "GT_FOLDER": "/media/imc/data/mot-data/datasets/dancetrack/train",
+    "TRACKERS_FOLDER": "/media/imc/data/mot-data/runs/s49_temporal_audit_v1_20261217/attempts/r1/inputs"
+  }
+}

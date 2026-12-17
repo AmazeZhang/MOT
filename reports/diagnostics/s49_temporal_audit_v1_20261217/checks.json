@@ -1,0 +1,77 @@
+{
+  "schema_version": "mot-report-v1",
+  "executed_at": "2026-12-17T23:51:36.925420+08:00",
+  "checks": [
+    {
+      "name": "sealed_inputs_and_runtime",
+      "status": "PASS",
+      "evidence": [
+        "evidence/locks.json",
+        "evidence/environment.json"
+      ]
+    },
+    {
+      "name": "coverage_and_integer_phases",
+      "status": "PASS",
+      "evidence": [
+        "coverage.csv",
+        "counts.csv",
+        "phases.csv"
+      ]
+    },
+    {
+      "name": "metric_source_counts",
+      "status": "PASS",
+      "evidence": [
+        "counts.csv",
+        "pooled_idf1.csv"
+      ]
+    },
+    {
+      "name": "decomposition_and_frozen_gates",
+      "status": "PASS",
+      "evidence": [
+        "contrasts.csv",
+        "gates.csv"
+      ]
+    },
+    {
+      "name": "S4_switch_hold_events",
+      "status": "PASS",
+      "evidence": [
+        "evidence/acceptance_B.json"
+      ]
+    },
+    {
+      "name": "independent_official_rescoring",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "name": "raw_ledger_and_parent_lock_replay",
+      "status": "PASS",
+      "evidence": [
+        "evidence/raw_replay.json",
+        "evidence/locks.json"
+      ]
+    },
+    {
+      "name": "report_bundle_artifact_and_gate_replay",
+      "status": "PASS",
+      "evidence": [
+        "artifacts.json",
+        "gates.csv"
+      ]
+    }
+  ],
+  "execution_decision": "ARCHIVE_STOP",
+  "integrity_audit": {
+    "status": "WARN",
+    "scope": "post-hoc local diagnostics",
+    "evidence": [
+      "EXPERIMENT_AUDIT.md",
+      "EXPERIMENT_AUDIT.json"
+    ]
+  },
+  "independent_inference_reproduction": "NOT_RUN"
+}
