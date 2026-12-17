@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S49 v1 `COMPLETED / STOP`
+## 当前 · 2026-12-17 · S49 时间尺度补充核验 v1 · 待服务器执行
+
+[服务器任务书](S49_TEMPORAL_AUDIT_DESIGN.md) · [冻结协议](../../manifests/protocols/s49_temporal_audit_v1_20261217.yaml) · [研究依据](../research/s49_temporal_decision_20261217.md) · [原始回传](../../reports/feasibility/s49_ownership_v1_20261217/README.md)
+
+用户已同意本轮补充核验。服务器收到任务后从 A 开始，锁定运行环境和输入，验收通过后自动进入 B，最后到 R 回传并停止。仅 CPU，4 线程，90 分钟，0 GPUh。只读 5 组 × 8 段已有预测，禁止重跑跟踪、更新官方分数或启动 S50。当前尚无真实分窗结果。服务器负责实现读入、求解和报告，参考脚本主入口仅导出计数界。
+
+主尺度为 32 帧，SELF 分别对 S4 和 MATCH 判门。两组都通过也只返回研究端审阅。失败或证据缺失直接转 R。回传至 `reports/diagnostics/s49_temporal_audit_v1_20261217/`。原 S49 主实验维持 STOP。
+
+## 历史 · 2026-12-17 · S49 v1 已复核归档 · `COMPLETED / STOP`
 
 [权威回传](../../reports/feasibility/s49_ownership_v1_20261217/README.md) · [服务器任务书](S49_OWNERSHIP_TASK.md) · [冻结协议](../../manifests/protocols/s49_ownership_v1_20261217.yaml)
 
-A0、A1 通过，B 完成 32/32 个闭环、30,260 帧次。C 复验全部 160 项盲态文件后评分一次，回传 4 个总体、32 个逐视频分数和 56 个病例。ROBUST 通过 12/34 项冻结判门，8/8 段达成写后实际读取门。相对 S4，ROBUST 的 HOTA +0.057、AssA −0.026、IDSW +75，逐段 HOTA 胜 3/8。相对 JOINT、SELF、MATCH 的 HOTA、AssA、IDF1 增量九门均未通过。实验消耗 2.374 GPUh。 [判门](../../reports/feasibility/s49_ownership_v1_20261217/evidence/gates.csv)
+A0 通过，A1 运行时标记通过但严格验收不完整。B 完成 32/32 个闭环、30,260 帧次。C 复验全部 160 项盲态文件后评分一次，回传 4 个总体、32 个逐视频分数和 56 个病例。ROBUST 通过 12/34 项冻结判门，8/8 段达成写后实际读取门。相对 S4，ROBUST 的 HOTA +0.057、AssA −0.026、IDSW +75，逐段 HOTA 胜 3/8。相对 JOINT、SELF、MATCH 的 HOTA、AssA、IDF1 增量九门均未通过。实验消耗 2.374 GPUh。 [判门](../../reports/feasibility/s49_ownership_v1_20261217/evidence/gates.csv)
 
-结论限于复用的 `motion_dev8` 单种子开发实验。只读审阅为 `WARN`，A1 单独无额外锚同组复读未执行，严格工程验收标为 `INCOMPLETE`。下一步由研究端复核并归档冻结裁决和病例，S49 v1 执行到 R 停止。 [主张边界](../../reports/feasibility/s49_ownership_v1_20261217/CLAIMS_FROM_RESULTS.md) · [完整性审阅](../../reports/feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
+结论限于复用的 `motion_dev8` 单种子开发实验。只读审阅为 `WARN`，A1 单独无额外锚同组复读未执行，严格工程验收标为 `INCOMPLETE`。[研究复核](../research/s49_review_20261217.md)及[逐段敏感性表](../research/s49_video_sensitivity_20261217.csv)已完成。SELF 相对 S4 提高 2.0547 点 HOTA，IDSW 多 70 次，仅保留开发参照。下一步归入论文闭环消融，不改主臂、不补跑、不升级。 [主张边界](../../reports/feasibility/s49_ownership_v1_20261217/CLAIMS_FROM_RESULTS.md) · [完整性审阅](../../reports/feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
+
+[SELF 补充分析](../research/s49_self_audit_20261217.md)已完成。相对 S4 的 IDTP 增加 1,692，IDSW 增加 70。按 SELF 的状态，MATCH 候选至少覆盖 97.55% 的 SELF 清除位置。仅以两套 SELF/S4 既有整段输出保留五胜时至少多 9 次切换。四臂全表和 0053、0020 正负例可写入论文系统消融。
 
 ## 历史 · 2026-12-17 · S48 B 补证已复核
 

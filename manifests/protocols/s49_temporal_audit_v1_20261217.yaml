@@ -1,0 +1,49 @@
+protocol_id: s49_temporal_audit_v1_20261217
+version: '1.0'
+status: DESIGN_FROZEN_READY_FOR_SERVER_NOT_RUN
+task: docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md
+parent: 0a30998
+scope: "Post-hoc diagnostics on existing files only. S49 stays STOP. No GPU, new predictions, official rescoring, S50 or automatic escalation."
+known: "S49 scores, cases, S48 holds, IDTP, leave-one and relaxed bounds already seen. No empirical window counts seen."
+question: "Does reduced loss from enforcing one identity assignment across 32-frame blocks account for a material and distributed part of SELF's IDTP gain over S4 and MATCH?"
+locks:
+  reports/feasibility/s49_ownership_v1_20261217/evidence/prediction_lock.json: e10c49ce71f2fdb69f018887fb67a1cdd853b0872181ba77c4abd3c3faf4a1e8
+  reports/feasibility/s49_ownership_v1_20261217/evidence/historical_input_locks.json: 6fa15acc9aa373e46cde1dd3e9c371be9dd2f84f1abca1afb97bfe9ff4b2cb9e
+  reports/feasibility/s49_ownership_v1_20261217/evidence/scores.json: b00e6180d2d96c343caefbde44eb6891dac7b97847515bf78dd0bade8997c9a9
+  reports/feasibility/s49_ownership_v1_20261217/evidence/reference_scores.json: b46a098e843ce8778952a9b58a453998558730c0e37282320c241477dec8f651
+  reports/diagnostics/s48_identity_diagnostics_v1_20261217/evidence/a_summary.json: a16fd2a25c652abcf610f19c23f3c4ac6f9d365c2b67c627f90ce36e13ed1612
+  scripts/s49_temporal.py: e23ace9613426fbe1576bd2f55912c40dcb9b677aeed22413d700d9f423f9b86
+data:
+  conditions: [S4_MIX, SELF_MIX, MATCH_MIX, JOINT_MIX, ROBUST_MIX]
+  frames: {dancetrack0012: 1203, dancetrack0020: 583, dancetrack0024: 763, dancetrack0033: 803, dancetrack0037: 1203, dancetrack0044: 1203, dancetrack0053: 1204, dancetrack0086: 603}
+  scope: "motion_dev8, frames 1..N inclusive. Five existing independent outputs per video. S49 seed 73, S4 historical label 73. One deterministic read, no fitting or selection."
+  trackeval_parent: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+  gt: "Offline only after validating all 40 prediction hashes. Check 8 raw GT hashes against a_summary.gt.gt_sha256. Preprocess pedestrian once per full video and arm as in S49."
+analysis:
+  widths: [1, 8, 32, 128]
+  full: "One block for entire video, no offset averaging. Match Identity IDTP exactly."
+  grid: "For width w average all w offsets 0..w-1. Intersect each disjoint block [-offset+k*w,-offset+(k+1)*w) with [0,N), k>=0. Retain tails and empty frames."
+  edges: "Per frame include all GT-pred pairs at similarity >=0.5 on preprocessed arrays. Weight = eligible frame count in block. Maximum weight one-to-one partial matching, no CLEAR preassignment."
+  primary: "L32 = B32 - Bfull. Per-video benefit A = L32(reference) - L32(SELF). Positive favors SELF. Report exact sums in person-frames."
+  paired_references: [S4_MIX, MATCH_MIX]
+  secondary: "B1, B8, B128, B1-B32, all additive components, CLEAR IDSW/hold and S4 vs each arm. No alternative decision endpoint."
+  checks: "40/40 counts. B1>=B8>=B32>=B128>=Bfull. Integer window totals. IDTP, FP, FN and IDSW match source per video. Pooled IDF1 error <=1e-10 points. Exact decomposition."
+decision:
+  rule: "For BOTH references require 2*sum(A)>=known_delta_IDTP, A>0 on >=4/8 videos, and sum(A)-A_v>0 for every v. No rounding."
+  known_delta_IDTP: {S4_MIX: 1692, MATCH_MIX: 274}
+  pass: REVIEW_ONLY
+  fail: ARCHIVE_STOP
+  missing: INCONCLUSIVE_STOP
+  promotion: "None. Even a pass cannot promote a method. Future independent method requires a new protocol and the closed-loop gates in the design."
+execution:
+  start: "User approved CPU audit only. Begin A on user handoff to server. Runtime lock pending."
+  order: "After handoff, advance automatically from A to B on acceptance, then R. Failed checks go to R directly. Stop after R."
+  total_wall_minutes: 90
+  stages_minutes: {A: 25, B: 45, R: 20}
+  cpu_threads: 4
+  gpu_hours: 0
+  scratch_GiB: 2
+  engineering_person_minutes: 90
+  rounds: 1
+  compatibility_repairs: 1
+  output: reports/diagnostics/s49_temporal_audit_v1_20261217

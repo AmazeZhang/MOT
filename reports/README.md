@@ -1,3 +1,9 @@
+> [S49 研究复核](../docs/research/s49_review_20261217.md) · [逐段及 IDF1 留一分析](../docs/research/s49_video_sensitivity_20261217.csv)。维持 STOP，严格工程验收 INCOMPLETE。ROBUST 的历史门 11/24、机制性能门 0/9、曝光门 1/1。SELF 为开发集对照，不替换主方法。
+
+> [SELF 补充分析](../docs/research/s49_self_audit_20261217.md) · [32 行分解](../docs/research/s49_self_audit_20261217.csv)。仅复算已有结果。对 S4 的 IDTP +1,692、IDSW +70。同状态候选覆盖下界及整段回退限制均不改变 S49 裁决。
+
+> [S49 时间尺度分析](../docs/research/s49_temporal_decision_20261217.md) · [40 行匹配界](../docs/research/s49_temporal_bounds_20261217.csv)。由旧计数推导，未对真实预测分窗。[CPU 补充核验](../docs/a2a/S49_TEMPORAL_AUDIT_DESIGN.md)待服务器执行，S49 主实验维持 STOP。
+
 > [S49 v1 权威回传](feasibility/s49_ownership_v1_20261217/README.md) · **`COMPLETED / STOP`**。32/32 闭环，TrackEval 总体 4/4、逐段 32/32，56 个病例。ROBUST 通过 12/34 项预设门，8/8 段满足写后实际读取门。相对 S4 HOTA +0.057、AssA −0.026、IDSW +75。范围为复用单种子开发集。审阅 `WARN`，A1 一项复读校验缺执行。 [完整判门](feasibility/s49_ownership_v1_20261217/evidence/gates.csv) · [完整性审阅](feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
 
 > [S48 B 研究复核](../docs/research/s48_b_review_20261217.md) · [逐视频配对](../docs/research/s48_b_paired_20261217.csv)。接受 B 补证。共同检测连续性与 IDF1 在 32 行中有 13 行反向，原单步 G/D 未运行，建议暂不续跑。

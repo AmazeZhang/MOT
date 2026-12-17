@@ -2694,3 +2694,27 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - `19:28:57+08:00` C 完成一次官方评分，输出四个总体、32 个逐视频结果和 56 个病例。ROBUST 通过 12/34 项判门。实际读取门为 8/8 段，ROBUST 相对 S4 的 HOTA +0.057、AssA −0.026、IDSW +75。相对三个新对照的九项性能门均未通过，执行裁决 `STOP`。A1+B 共 8,547.563 卡秒。下一步复验并回传 Git 报告。 [权威回传](../reports/feasibility/s49_ownership_v1_20261217/README.md)
 
 - `2026-12-17T21:47:06.873887+08:00` R 完成。复验 91 个 Git 报告文件和 160 个盲态产物，逐项复算 324 个正式指标、34 道门和 56 个病例键。只读审阅为 `WARN`，A1 单独无额外锚同组复读缺执行，严格工程验收 `INCOMPLETE`。执行全覆盖，冻结数值裁决 `STOP`。含实验、等待和回传累计墙钟 11166.4 秒。研究端下一步复核并归档现有结果。 [复算](../reports/feasibility/s49_ownership_v1_20261217/evidence/deterministic_replay.json) · [审阅](../reports/feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
+
+## 2026-12-17 · S49 v1 研究复核归档
+
+- 快进至 `0a30998`。核对[权威回传](../reports/feasibility/s49_ownership_v1_20261217/README.md)的 91 个文件、26 项协议锁、10 份执行源码、32 个闭环及 30,260 帧次、324 个新指标、36 行历史分数、90 行差值、34 项门和 56 个案例键。保留 A1 无额外锚同组复读缺失的 WARN。未重跑 GPU、GT 或正式评分。
+- [研究报告](research/s49_review_20261217.md)维持 STOP。ROBUST 12/34，机制性能门 0/9。SELF 相对 S4 的 HOTA +2.0547、IDSW +70。新增[逐段敏感性表](research/s49_video_sensitivity_20261217.csv)及[复算脚本](../scripts/s49_video_sensitivity.py)。用 IDTP 和分母还原全部八组 IDF1，误差小于 1e−10，CSV 复算一致。5 项 CPU 参考测试通过。
+- 下一步将 S49 归档为论文系统消融。SELF 仅为重复开发集的探索性参照，不改判，不启动后续实验。
+
+## 2026-12-17 · S49 SELF 只读补充分析
+
+- 复用回传 `0a30998`，完成[补充报告](research/s49_self_audit_20261217.md)、[32 行逐段分解](research/s49_self_audit_20261217.csv)、[脚本](../scripts/s49_self_audit.py)及[边界测试](../tests/test_s49_self_audit.py)。SELF 对 S4 的 IDTP +1,692，预测行数 +119，IDF1 +2.0649 点，IDSW +70。按 SELF 状态，MATCH 至少覆盖 97.55% 的 SELF 清除位置。两臂 SELF/S4 的 256 种整段选择中，维持五胜至少多 9 次切换。
+- 核对 S49 清单 91 个文件与 S48 分母表哈希。四臂 IDF1 分解回合计误差均小于 1e−10 点。两份 CSV 逐字节复算，S49 标准库测试 9 项通过。单种子开发集，A1 仍不完整。候选交集为界，未独立运行推理或 TrackEval，未归因单次写入。
+- 维持 STOP，下一步将四臂全表、0053 与 0020 的正负例及切换代价写入硕士论文系统消融。没有新增服务器任务。
+
+## 2026-12-17 · S49 时间尺度研究判断与备用设计
+
+- 复用 0a30998 的摘要，完成[研究判断](research/s49_temporal_decision_20261217.md)、[五组共 40 行计数界](research/s49_temporal_bounds_20261217.csv)、[参考实现](../scripts/s49_temporal.py)及[合成测试](../tests/test_s49_temporal.py)。SELF 相对 MATCH 在 0033、0037 的宽松逐帧与严格全段匹配差额至少缩小 135、218 个行人帧，0086 至少扩大 238。未对真实视频测量窗内或跨窗分量。
+- [备用任务书](a2a/S49_TEMPORAL_AUDIT_DESIGN.md)与[v1 协议](../manifests/protocols/s49_temporal_audit_v1_20261217.yaml)仅设计。已知总体分数后选定 32 帧为主尺度，8、128 作敏感性分析。查阅 Local Metrics、HOTA、TrackEval 与记忆控制近邻，未作首创认定。核对 6 项文件锁及 40 份预测键、8 份 GT 键，复算 CSV，13 项 S49 单元测试通过。未读服务器原始文件，未独立执行 TrackEval，未运行 GPU。
+- 维持 STOP。当前无执行任务。下一步若另行下发，仅对 40 份旧预测做一次 CPU 分窗核验，最多 90 分钟，结束于 R，不能自动立项 S50。
+
+## 2026-12-17 · S49 时间尺度补充核验 v1 交接
+
+- 用户同意由服务器执行一轮旧预测核验。已同步[当前入口](a2a/LATEST.md)、[任务书](a2a/S49_TEMPORAL_AUDIT_DESIGN.md)与[协议](../manifests/protocols/s49_temporal_audit_v1_20261217.yaml)。研究设计冻结，科学条件未变，运行环境尚待服务器锁定。
+- 本地核对 6 项锁、40 个预测键、8 个 GT 键、两组判门基数及链接，13 项 S49 测试通过，3 份 CSV 逐字节复算一致。未接触服务器原文件，未执行真实分窗核验。
+- 用户交付后服务器从 A 开始，验收通过后进入 B，最后 R 回传并停止。CPU 最多 4 线程、90 分钟、0 GPUh。主实验维持 STOP，不启动 S50。
