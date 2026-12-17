@@ -1,0 +1,451 @@
+{
+  "protocol_id": "s47_online_lifecycle_v1_1_20261216",
+  "version": "1.1",
+  "design_frozen_at": "2026-12-16T23:27:00+08:00",
+  "status": "APPROVED_DESIGN_NOT_DISPATCHED_NOT_IMPLEMENTED_NOT_RUN",
+  "base_commit": "350d750f9a95035336700bb18f2876786146439c",
+  "parent_protocol_id": "s47_online_lifecycle_v1_20261216",
+  "parent_design_frozen_at": "2026-12-16T21:45:48+08:00",
+  "task": "docs/a2a/S47_ONLINE_LIFECYCLE_RESUME_V1_1.md",
+  "parent_task": "docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md",
+  "fixture": "manifests/fixtures/s47_resume_v1_1.json",
+  "parent_fixtures": "manifests/fixtures/s47_lifecycle_v1.json",
+  "diagnostic_schema": "manifests/fixtures/s47_residual_schema_v1.json",
+  "paths_parent": {
+    "root": "/home/imc/yzy/MOT",
+    "data": "/media/imc/data/mot-data",
+    "report": "reports/feasibility/s47_online_lifecycle_v1_20261216",
+    "under_data": {
+      "output": "runs/s47_online_lifecycle_v1_20261216",
+      "images": "datasets/dancetrack/train",
+      "detections": "runs/s26_yolox_train40_realtime_and_motip_20261209/detector_features/train",
+      "s0_cache": "runs/s36_amodal_sam2_st_idc_mot_20261213/cache/train40",
+      "mix": "runs/s40_m3_output_controls_v1_20261215/fit_summary.json",
+      "sam": "third_party/sam2",
+      "weights": "weights/sam2/sam2.1_hiera_large.pt",
+      "trackeval": "third_party/MOTIP/TrackEval",
+      "gpu_python": "envs/sam2/bin/python",
+      "score_python": "envs/s01-motip/bin/python"
+    }
+  },
+  "paths_override": {
+    "under_data_output": "runs/s47_online_lifecycle_v1_1_20261216",
+    "report": "reports/feasibility/s47_online_lifecycle_v1_1_20261216",
+    "script_prefix": "scripts/s47r_",
+    "policy": "New isolated run and immutable attempts only. Parent scripts, reports and run are read-only. Historical cache solely for comparison and REF_MK3. No smoke reuse for B."
+  },
+  "budget_v1_1": {
+    "units": "seconds for actual occupied single-GPU time summed across devices and wall time. GiB for storage and memory.",
+    "prior_measured": {
+      "A0_worker_s": 5.648,
+      "A1_r0_gpu_s": 38.6394,
+      "A1_r1_gpu_s": 327.6973,
+      "attempt_span_s": 424.37494,
+      "disk_GiB_reported": 0.01054
+    },
+    "prior_reserved": {
+      "A0_wall_s": 6000,
+      "A1_wall_s": 420,
+      "engineering_s": 6000,
+      "A1_gpu_s": 367,
+      "A0_disk_GiB": 0.01,
+      "A1_disk_GiB": 0.02
+    },
+    "reserve_rule": "Conservative prior debit, not measured labor. Charge the larger of prior reservation and higher documented cost against each original limit; never refund reserve. Engineering is included in wall time. Include failed attempts and initialization. Stop if infeasible.",
+    "remaining_max": {
+      "A0": {
+        "wall_s": 8400,
+        "gpu_s": 0,
+        "disk_GiB": 0.99
+      },
+      "A1": {
+        "wall_s": 3180,
+        "gpu_s": 1793,
+        "disk_GiB": 1.98
+      },
+      "B": {
+        "wall_s": 10800,
+        "gpu_s": 19440,
+        "disk_GiB": 18
+      },
+      "C": {
+        "wall_s": 7200,
+        "gpu_s": 0,
+        "disk_GiB": 4
+      },
+      "total": {
+        "wall_s": 29580,
+        "engineering_s_included": 12000,
+        "gpu_s": 21233,
+        "disk_GiB": 24.97
+      }
+    },
+    "parent_cap": {
+      "wall_s": 36000,
+      "engineering_s_included": 18000,
+      "gpu_s": 21600,
+      "disk_GiB": 25
+    },
+    "original_compatibility_repairs_left": 0,
+    "approved_engineering_corrections": 1,
+    "additional_retries": 0,
+    "safety": "Inherit parent allowlist, UUID preflight, CPU/RAM/VRAM caps, stop and monitoring rules. Store a separate preflight per attempt. No probing or use of physical 0 or 5. No process interference."
+  },
+  "execution_addendum": {
+    "responsibility": "Server implements new isolated entrypoints, resolved commands, fixtures, logs and report per task. No current executable resume command. Implement and validate one coherent correction before releasing A1. No retries on failed acceptance.",
+    "A0": {
+      "device": "CPU_ONLY",
+      "requirements": [
+        "Request only existing r0 preflight, pre-export tooling, old smoke cache audit and cost evidence. Record unavailable items, no reconstruction of missing telemetry by rerun.",
+        "Parent A0 plus byte-level ordered image and seqinfo content digests for all eight videos. No GT. Verify all parent controls, source and input locks. Lock new sources, dependencies, configs, full commands and N/A omissions.",
+        "Shared active high-confidence box re-prompt in all 11 arms per s36_engine.py lines 778-834. Never recover, suppress or birth twice. Track reprompted_tids separately. Preserve FIFO logic and pre-update motion history. No new long-term reference on that frame.",
+        "Bound stored mature extra references at five and pending at two without changing any selected frame or tensor. No extra high-resolution masks. Prove equivalence through t=1216 and release on retirement.",
+        "Run both synthetic fixtures, exercise production branches and both report paths including incomplete, full pass, one fail and tie, and reject corrupted mock files before scoring. No synthetic table in research reports."
+      ],
+      "on_pass": "A1"
+    },
+    "A1": {
+      "device": "Verified physical 1 UUID only",
+      "order": [
+        "s36_297",
+        "fp32_24",
+        "bf16_24",
+        "edge_tests",
+        "S0_full583",
+        "S0_prefix200",
+        "verify_S0",
+        "S7_full583",
+        "S7_prefix200",
+        "verify_S7",
+        "projection"
+      ],
+      "telemetry": "Persist outputs, failures and resources immediately by substep, including the complete 48 case records, 0020 f96 tid38 trace and 3-view hashes. Retain all original precision and prefix gates. S0 must reproduce 18423 historical rows and all 3 hashes. No partial pass. Stop immediately on infeasible projections.",
+      "projection": "Use unrounded seconds. 1.5 * max(full_worker_s) * 83215 / 583 + all omitted B worker initialization seconds <= 19440 GPU seconds. Include warmup and rendering. Also apply v1 disk, VRAM, wall and remaining-total projections before B. Recheck using actual verified dispatch plan.",
+      "on_pass": "B"
+    },
+    "B": {
+      "required": "Fresh original 88 jobs. No GT. Verify S0 views at each sequence completion, M-off and M-on logging, reprompt and attempted writes, true read ages, recovery cross-tabs, detection ownership and all original blind ledgers. All original 272 predictions, 88 ledgers and 88 caches hash locked. Fail closed on any actual or projected cap breach.",
+      "on_pass": "C"
+    },
+    "C": {
+      "device": "CPU_ONLY",
+      "required": "Rehash all locked B files before first GT access. One official evaluation and original parity gates. Restore post-preprocessing identity mapping and genuine collateral effects. Full/partial report and Git-only gate/effect replay per task. No further execution.",
+      "on_finish": "STOP_AND_RETURN"
+    },
+    "on_failure": "INCONCLUSIVE_STOP_AND_RETURN",
+    "scientific_gate": "Unchanged parent evaluation, one W on MIX, all 18 checks. Complete verified failure STOP_LIFECYCLE_V1. Pass ELIGIBLE_FOR_SEPARATE_CONFIRMATION only."
+  },
+  "research": {
+    "question": "With frozen YOLOX and SAM 2.1, do causal birth control, extra long-term references or collision arbitration improve closed-loop identity and HOTA beyond calibrated comparators?",
+    "claim": "Development-only system ablation of LiAM-SAM-inspired adaptations. No faithful reproduction, learned innovation, identity-causal attribution, test, ranking or speed claim.",
+    "previous": "S38 negative, S40/S42 anchors known, S43-S46 stopped, including S46 FULL vs DIRECT +0.122809 percentage points conditional accuracy. Prior dev, validation and test results known. No S47 results.",
+    "round": 1,
+    "max_scientific_rounds": 1,
+    "max_separate_confirmations_if_pass": 1
+  },
+  "data": {
+    "manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "scope": "motion_dev",
+    "frame_counts": {
+      "dancetrack0012": 1203,
+      "dancetrack0020": 583,
+      "dancetrack0024": 763,
+      "dancetrack0033": 803,
+      "dancetrack0037": 1203,
+      "dancetrack0044": 1203,
+      "dancetrack0053": 1204,
+      "dancetrack0086": 603
+    },
+    "frames": "1..seqLength inclusive, including empty frames, in split order. 8 videos, 7565 frames.",
+    "gt": "Dev GT only in C after all predictions, choices of renderer and blind ledgers are locked. No GT in A/B, no online GT, no other split access, no fitting. Disable GT access for workers. Historical hashes are allowed.",
+    "history": "Repeated development. YOLOX-X fine-tuned on train40 incl dev8, MOT17/CrowdHuman lineage. SAM overlap unknown. S40 global alpha previously fit on train32. No independent generalization.",
+    "cache_reference": "Match S44 stage_a_lock.sequences_40 for the 8 entries, S26 summary/index/boxes and S36 npz digests, require s26_gt_read=false (summary.gt_read=false). Hash ordered image contents and seqinfo, verify frame inventory.",
+    "detector_sha256": "72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2",
+    "sam_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "sam_bytes": 898083611,
+    "sam_cfg": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "mix_fit_sha256": "71a3abb16f711c4c1409f35ee25ee148a0aa1b056ba541cfac7eefcb8950fe0a",
+    "trackeval_parent": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+    "seed": 73,
+    "repetitions": 1,
+    "trainable_parameters": 0,
+    "optimizer_steps": 0,
+    "checkpoint": "Fixed SAM eval, no updates or selection. Seed is for determinism only."
+  },
+  "factorial": {
+    "S0": [
+      0,
+      0,
+      0
+    ],
+    "S1": [
+      1,
+      0,
+      0
+    ],
+    "S2": [
+      0,
+      1,
+      0
+    ],
+    "S3": [
+      0,
+      0,
+      1
+    ],
+    "S4": [
+      1,
+      1,
+      0
+    ],
+    "S5": [
+      1,
+      0,
+      1
+    ],
+    "S6": [
+      0,
+      1,
+      1
+    ],
+    "S7": [
+      1,
+      1,
+      1
+    ]
+  },
+  "controls": {
+    "CTI_RELAX_ONLY": {
+      "birth": "RELAX",
+      "ACM": false,
+      "MGG": false
+    },
+    "CTI_DYNAMIC_ONLY": {
+      "birth": "DYNAMIC",
+      "ACM": false,
+      "MGG": false
+    },
+    "CTI_NO_NEGATIVE": {
+      "birth": "NO_NEGATIVE",
+      "ACM": false,
+      "MGG": false
+    }
+  },
+  "execution": {
+    "order": [
+      "S0",
+      "S7",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "CTI_RELAX_ONLY",
+      "CTI_DYNAMIC_ONLY",
+      "CTI_NO_NEGATIVE"
+    ],
+    "decision_tiebreak": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "CTI_RELAX_ONLY",
+      "CTI_DYNAMIC_ONLY",
+      "CTI_NO_NEGATIVE"
+    ],
+    "base": "S36 run_s0_sequence, S0Config() defaults, CleanSamModels without M3 or DINO, eval/inference_mode BF16 autocast as S36, stable tid order, max 16 tracks per propagation batch. Preserve original S0 path for K=1. No reverse, depth, training, re-linking, score tuning, motion fitting, shared mutable state or later frames in 11 arms.",
+    "frame_order": "Propagate all live tracks incl LOST using previous state. Resolve M on incoming active raw masks. Process remaining tracks with S36 matching, LOST recovery, birth C, S36 emission and memory writes. Enqueue A reference candidates after regular writes. Commit suppression and retirement exactly once. Reset all per video/arm.",
+    "detector": "Original S36 SeqDetections.get after clip/filter/sort. Stable det ID=(seq,t,zero-based returned index before high/low split), carry through every subset, both match passes, low, recovery and birth. S0 score high>=0.50/low>=0.20, gate 0.22, recovery 0.28, min birth area 400, t_lost 25. No score or sim threshold sweep. Audit score and association scale incl rejections. No val/computed_sim_threshold head."
+  },
+  "birth": {
+    "columns": [
+      "coverage",
+      "dynamic",
+      "negative",
+      "postcheck"
+    ],
+    "modes": {
+      "S0": [
+        "strict",
+        false,
+        false,
+        false
+      ],
+      "RELAX": [
+        "relaxed",
+        false,
+        false,
+        false
+      ],
+      "DYNAMIC": [
+        "strict",
+        true,
+        false,
+        false
+      ],
+      "NO_NEGATIVE": [
+        "relaxed",
+        true,
+        false,
+        true
+      ],
+      "FULL": [
+        "relaxed",
+        true,
+        true,
+        true
+      ]
+    },
+    "rule": "C=0 uses S0 except named controls, C=1 uses FULL. Start with identical S36 valid_occ plus recovered masks and same active box list as S0, after M exclusion. Iterate unmatched high in original order skipping recovered. Same area and max box IoU >=0.45 rejection in ALL arms using the unchanged S36 NumPy expression and runtime. S0 coverage statistic via _occ_box_fraction (256 grid). Strict rejects >=0.30, relaxed rejects >0.55. Preserve original float32 boundary comparison semantics for strict S0. Relaxed cutoffs cast to operand dtype. Dynamic recomputes union coverage AND box max after every accepted birth with that mask and modal box, no update on rejects. Static freezes both arrays at loop entry.\nFor FULL with coverage >0.35 and <=0.55 after pre-gates, intersect each contributing track's >0 raw mask with box raster from S36 coverage. In ascending tid take largest 8-connected component per nonempty intersection (tie first row-major pixel). Use pixel nearest arithmetic centroid within that component (row-major tie), center (x+.5,y+.5)*4 on SAM 1024 grid. Append all as label 0 after original two box points labels 2,3 in one S36 birth call. Empty set means box alone. No external prompts.\nPostcheck only for FULL and NO_NEGATIVE: on 256 grid reject empty positive-logit mask or intersection with current occupied union divided by proposal mask area >0.03. Do this BEFORE committing tid, memory, state or occupied union. For accepted masks preserve S36 birth handling and fallback. Log one rejection reason in order recovered, area, box, coverage, empty, duplicate, accepted, plus all predicates. No repeat attempts.\n",
+    "contrasts": "RELAX_ONLY-S0 isolates coverage rule, DYNAMIC_ONLY-S0 isolates same-frame refresh, S1-NO_NEGATIVE isolates adding negatives conditional on postcheck. NO_NEGATIVE-RELAX_ONLY bundles refresh+postcheck. No isolated postcheck effect."
+  },
+  "acm": {
+    "enabled_only_if_A": true,
+    "max_cond_including_birth": 6,
+    "cadence": 10,
+    "min_read_age": 16,
+    "promote": "Keep immutable birth. At end of frame f divisible by 10, only if S36 actually wrote this tid's non-conditioning slot f, matched detection >=0.50, raw mask nonempty, emitted and RELIABLE, not born, recovered, re-prompted or suppressed this frame, and maximum box IoU to OTHER emitted raw modal boxes <0.50 (empty max=0), retain immutable copy of that exact post-constraint entry with f. No second encoder. No GT or crop. No changes to original FIFO, write gates, lifetime or birth anchor by A.\nAt read t use birth plus newest <=5 promotion entries with f<=t-16, ascending frame. Keep pending entries separately until eligible. Expire oldest mature extra first. Drop all on retirement. No duplicated time among active cond and recent reads. If stale slots remain, omit those older than t-15 from the read view only. Delay is deliberate to avoid double counting recent pointers. K denotes total active cond count, 1..6 including birth.\n",
+    "read": "Implement actual multi-anchor _batched_propagate_tracks, not just a helper dictionary. Group by K and exact available spatial and pointer lags, using per-object cond ages and encoded positions. Official reference uses ordered multi-entry cond_frame_outputs, non_cond_frame_outputs restricted to original recent view, forward track_step with num_frames=max(t+1,16), no prompts, no previous logits, run_mem_encoder=False. Require num_maskmem=7, eval stride=1, all K selected, max_obj_ptrs_in_encoder=16 and object pointers enabled.\nCond spatial t_pos=0 for each, position table index 6. Recent spatial lags 6..1 when available, position index lag-1. Cond pointers first, then available FIFO lags 1..15, true age normalized by 15 per installed official code, identical projection, token splitting and RoPE exclusions. Do not truncate combined pointers to 16. Verify installed source, selected frame IDs, actual token counts and per-tensor parity. Wrong runtime semantics block A.\n"
+  },
+  "motion": {
+    "enabled_only_if_M": true,
+    "overlap": "Before exclusivity, matching or writes, active (incoming non-LOST) raw pred_masks[:,0]>0 at 256. Count in integers, ratio float64, empty union=0. Trigger iff intersection/union >0.80. Never use S36 IoMin as IoU. No depth or forced prompt.",
+    "arbitration": "Snapshot every candidate using pre-update state. For motion geometry use centers and widths/heights of clipped predict_at xyxy boxes in original pixels, float64 arithmetic. Sort triggered edges by descending IoU then ascending (min_tid,max_tid). Skip if either endpoint already suppressed on this frame. At each edge if exactly one current raw object_score_logit <2, suppress it. Else compare last up to 8 shared time indices within [t-8,t-1] having unsuppressed matched emissions for both. Use S36 motion.predict_at at each historical frame BEFORE its update (store on forward pass only, no historical reconstruction from current state). No prediction at birth.\nFor each shared frame use squared center separation normalized per coordinate by (0.20 * mean predicted size on that axis)^2, sum axes then average frames. Close if at least 2 shared frames and mean <=6. This is a fixed diagonal scale proxy, not a Kalman covariance. Close: suppress younger. Distinct or insufficient motion: compare drop=mean previous raw logits over available unsuppressed active propagations within [t-8,t-1] minus current. If lower current trails by >=4 and its drop >=4, suppress lower. If either history empty, or no decisive score, suppress younger. Younger = later birth, tie larger tid. Never use GT. Freeze scores and distances for entire sweep. Log all edges and winners incl skipped edges.\n",
+    "effect": "Suppressed tid does not claim a detection, block birth, emit, update motion, re-prompt, write FIFO/ACM or participate in any other S36 operation this frame. Recompute survivor exclusivity/overlap after removal. Keep prior track state and history except suppression ledger, no same-frame recovery. Restore for next propagation; terminate AFTER second consecutive frame suppressed by same winning tid. Reset streak on any intervening non-suppression, different winner starts at one. No synthetic no-object write. Preserve LOST recovery and normal S36 lifetime everywhere else.\n"
+  },
+  "render": {
+    "views": [
+      "RAW",
+      "MIX",
+      "DET"
+    ],
+    "primary": "MIX",
+    "alpha": 0.9076528040395438,
+    "definition": "Render from each arm's one immutable S36-format emission cache. RAW via emit_arm_from_cache(A0_S0_PERSISTENT_SAM2). MIX via S40 apply_mix_np with frozen alpha, DET via same function at alpha=1 including clipping and no-detection fallback. S42 _rows_from_arrays and S36 write_mot_txt. Same time, tid, row count, order and score within arm. Do not feed rendered boxes back. No equality assumption across arms.",
+    "reference": "Separate REF_MK3 from locked S36 dev cache, S42 build_mix_tracklets_from_cache and S36 kinematic link_tracklets_bounded at 0.35 W60, same serialization. Verify all eight MK3 text hashes from S42-004. Not a 12th rollout or zero-latency entry.",
+    "totals": {
+      "rollouts": 88,
+      "inference_frame_steps": 83215,
+      "online_conditions": 33,
+      "reference_conditions": 1,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272,
+      "prediction_files": 272
+    }
+  },
+  "evaluation": {
+    "metric": "TrackEval MotChallenge2DBox pedestrian using exact S42 score_conditions settings. Primary official COMBINED_SEQ HOTA on MIX in points, no rounding. HOTA DetA AssA IDF1 MOTA in 0..100 convention (MOTA may be negative); IDSW FP FN Frag counts. Include frames and rows.",
+    "parity": "S0 RAW vs S40 A0, S0 MIX/DET and REF_MK3 vs S42-004 MIX/DET/MK3. Check aggregate plus each video, abs diff <=1e-5 points per metric and exact integer counts. No substituting historical scores for failed S0.",
+    "choose": "W = highest COMBINED_SEQ MIX HOTA of all eleven, ties higher AssA, higher IDF1, lower IDSW, then decision_tiebreak. Fixed W for every analysis. Cannot switch winner to pass a gate. Secondary views never select.",
+    "comparators": [
+      "S0_MIX",
+      "S0_DET",
+      "REF_MK3"
+    ],
+    "gate_all_against_each": {
+      "HOTA_min_delta": 1.5,
+      "AssA_min_delta": 2.5,
+      "IDF1_min_delta": 1.0,
+      "DetA_min_delta": -0.3,
+      "IDSW_max_delta": 0,
+      "strictly_better_HOTA_videos_min": 5
+    },
+    "decision": "Complete and verified plus W_MIX passes all six checks vs EACH comparator => ELIGIBLE_FOR_SEPARATE_CONFIRMATION only. Otherwise STOP_LIFECYCLE_V1. No-effect arm must have identical decisions if mechanism never applied, report exposure. Missing integrity, essential evidence, or budget => INCONCLUSIVE. Criteria are allocation thresholds, not significance. Superiority to an offline/lagged control does not imply equal latency.",
+    "effects": "For each metric and view report 12 C/A/M simple cube edges and 3 means (each 4 edges), 3 pairwise interactions (mean of difference-in-differences over remaining bit), and the triple interaction (difference of C:A when M=1 minus M=0). Use signed on-minus-off. Report 3 birth contrasts and bundled contrast, paired per-video deltas and median, wins/ties/losses. Never substitute average video HOTA for official HOTA. No significance claim on eight reused videos.",
+    "residual": "Diagnose MIX only on unique(S0,S7,W) under task schema, including comparison to S0. Also publish common detection coverage and ownership for every MIX arm vs S0. No residual selection by labels. Do not allocate AssA loss by cause."
+  },
+  "resources": {
+    "A0": {
+      "wall_h": 4.0,
+      "gpu_h": 0,
+      "disk_GiB": 1
+    },
+    "A1": {
+      "wall_h": 1.0,
+      "gpu_h": 0.6,
+      "disk_GiB": 2
+    },
+    "B": {
+      "wall_h": 3.0,
+      "gpu_h": 5.4,
+      "disk_GiB": 18
+    },
+    "C": {
+      "wall_h": 2.0,
+      "gpu_h": 0,
+      "disk_GiB": 4
+    },
+    "total": {
+      "wall_h": 10,
+      "gpu_h": 6,
+      "disk_GiB": 25,
+      "engineering_h_included": 5,
+      "max_active_gpus": 6,
+      "vram_per_card_GiB": 18,
+      "total_host_rss_GiB": 64,
+      "total_cpu_threads": 16,
+      "compatibility_repairs": 1
+    },
+    "physical_allowlist": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_including_probes": [
+      0,
+      5
+    ],
+    "safety": "S33 UUID-targeted checks only, verify physical index, PCI, UUID and current allocation before EVERY attempt. Never enumerate all devices. A1 needs idle physical 1. B uses verified idle subset in physical order. Set CUDA_DEVICE_ORDER=PCI_BUS_ID and CVD to worker's single verified UUID, log logical cuda:0 mapping, evidence and allocation. CPU jobs hide CUDA. Never disrupt unrelated processes.",
+    "fail": "Stop and preserve on mapping drift, unsafe allocation, no feasible schedule, Xid, PCIe link loss, disappearance, nonfinite, OOM, interruption or actual/projected budget breach. Include failed jobs in all budgets. No device/batch/precision/scientific fallback.",
+    "repairs": "One cumulative non-scientific compatibility repair for API/path/instrumentation/export only. Preserve old ID, snapshots, patch, timestamps, counters, supersedes and post-fix test evidence. No changes to science, inputs, precision, thresholds, evaluation policy or caps. No reselecting after scores."
+  },
+  "locks_parent": {
+    "docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md": "09c6890c50dd960e182be8b0a05049e07f3d2d53712572259495fb3a3f4989cf",
+    "manifests/fixtures/s47_lifecycle_v1.json": "929c53204f37e3f47b409ca50c2e8500c92d354e90a440aa40e09a8f5f54c689",
+    "manifests/fixtures/s47_residual_schema_v1.json": "595cdfb42b989afeaf5fac414e677e6cc9d8061c64237d27d1543e52cc51d346",
+    "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml": "dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff",
+    "reports/feasibility/s33_vg_fsca_fast_slow_and_fdta_sota_20261211/hardware_preflight.json": "692bf370c6db2cf2c7d5df47a583e31dc602d064a08a282b5baf1e252a04a824",
+    "reports/feasibility/s36_amodal_sam2_st_idc_mot_20261213/runtime_lock.json": "a2475a2dac92ab3754d072c343c75f1a1a319e0e041991564b42a8e62b7e36d8",
+    "reports/feasibility/s44_exchange_credit_v1_20261215/evidence/stage_a_lock.json": "b7eac67555b71c5e562af33a39dfe4a53cb9ec45b6bf15cd85844c66945d2c96",
+    "reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/evidence/stage_r2_prediction_lock.json": "b0c3b4a2981783f9fa30213eb733685ff4bcf84888cd1506d1dec092405950d8",
+    "reports/diagnostics/s40_m3_output_controls_v1_20261215/diagnostics.json": "c255c80adf12d40ec50dfffa608d5073436f845df5fea415c1f98421a29f630c",
+    "reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/aggregate_metrics.csv": "6f46c191ab70d3f574597f190b5bdfc0f67a8e0a259d5ce23c976e814bb48606",
+    "reports/feasibility/s42_stage_b_resume_004_v1_1_20261215/per_sequence_metrics.csv": "a1d062b755b6261d93fbc4ec0337387b4dbbe099b5a43c4948387cddcc2fe178",
+    "reports/diagnostics/s40_m3_output_controls_v1_20261215/aggregate_metrics.csv": "b05123ea60c555abfffbf889c379e3a8d906d2b347068d075a9be79684d65a3c",
+    "reports/diagnostics/s40_m3_output_controls_v1_20261215/per_sequence_metrics.csv": "45d60b3e5237a8cb70c08b384b22d206a7d6c2c9adc89643196aef962e3f7723",
+    "scripts/s36_engine.py": "e3cf59ff1919fa08d8ca19bfe91baafb86911085690e9e34cc72867dd831f274",
+    "scripts/s36_common.py": "7ddb3803623a641e7c4442221a3abac19505dde924c8a1f311722176a806b884",
+    "scripts/s36_parity_test.py": "36227e5f7d07cc7a3f790d2f2162c9358c6fce7fa9a632bb44a2d9c7acfd810f",
+    "scripts/s36_st_idc.py": "08aafcbdf7b03642d301b1d46ccf3cf6cd2435227f7d4f0f51c5243fc2a107ab",
+    "scripts/s36_amodal.py": "6b2219a42ece12723883ab4823561d6e02fe6cc1593e1cfadc038a271d9207d8",
+    "scripts/s36_score.py": "867a1d7c06c337abcb835d7f4083376929d60940a951c349aa3c4ff32e632e9f",
+    "scripts/s40_controls.py": "d9868286e6363db79084acd7d860d99cdf3c2ce42a7f216ad7f748867f288220",
+    "scripts/s40_score.py": "e29feff869dce1e19fca59e0c263f27e59956b370206a59633e8e2def0df83fb",
+    "scripts/s42_common.py": "0f2e1c56114dcd98bf12a5d9d4faaa818d8822312643f930f41106ee48d85328",
+    "scripts/s42_decoders.py": "1c7fd93791a2e21667bb4b689c79540b3a984a14b2e197465edbc09d684b6f4d",
+    "scripts/s42_features_and_targets.py": "415604bb2fdb31d5e850f9254390902d36dd9dcd9f5fbaedad24d4820f35015c",
+    "scripts/s42_score_helper.py": "ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691",
+    "scripts/run_s15_motip.py": "978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706",
+    "scripts/run_s16_b1.py": "9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f",
+    "scripts/export_s16_c.py": "c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de"
+  },
+  "locks_v1_1": {
+    "docs/a2a/S47_ONLINE_LIFECYCLE_RESUME_V1_1.md": "27c9ac170a1d6f48827455b7b6ca7b853b825014685cba10186465b257e15842",
+    "manifests/fixtures/s47_resume_v1_1.json": "2a77ea91490eb5c311558127b7a795ec67ff99c60f963619ad51843df4fa8db4",
+    "manifests/protocols/s47_online_lifecycle_v1_20261216.yaml": "5e5a59d2abbaa629d173558f6ae008d4d667d411955e2cf7f0ff5982c70e5e4b",
+    "docs/a2a/S47_ONLINE_LIFECYCLE_TASK.md": "09c6890c50dd960e182be8b0a05049e07f3d2d53712572259495fb3a3f4989cf",
+    "reports/feasibility/s47_online_lifecycle_v1_20261216/artifacts.json": "12e4cc663f391943cb58ac0f711075d66c21ead51f2b96c00b35d0c30bc0c961",
+    "reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/source_hashes.json": "2be748d9f7b1e218414828272c2d7f909dd6cd48ad10c660a42c9562ca8f6ec3",
+    "reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/attempts.json": "63d69171f092f6e721a174a78113d9f8bac20e46296a123b18dbe6c1d4e54b03",
+    "reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/runtime_lock.json": "cd016697de403270d6d09f214f63a753e38682875e00ea23af14aefa468a5332",
+    "reports/feasibility/s47_online_lifecycle_v1_20261216/evidence/stage_a1_s0_0020_divergence.json": "5fcf36d5e627350dddb4e750e400241f4dabc2f6c074030f8674acc0df874f7d"
+  }
+}

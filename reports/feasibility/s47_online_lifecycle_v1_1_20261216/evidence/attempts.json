@@ -1,0 +1,39 @@
+[
+  {
+    "stage": "A0",
+    "attempt_id": "stage_a0",
+    "status": "COMPLETED",
+    "started_at": "2026-12-17T00:02:44.152630+08:00",
+    "ended_at": "2026-12-17T00:02:56.719046+08:00",
+    "wall_seconds": 12.5662,
+    "exit_code": 0,
+    "parent_attempt_id": "",
+    "supersedes": ""
+  },
+  {
+    "stage": "A1",
+    "attempt_id": "stage_a1_parity_smoke",
+    "status": "FAILED",
+    "started_at": "2026-12-17T00:03:04.833738+08:00",
+    "ended_at": "2026-12-17T00:08:26.261213+08:00",
+    "wall_seconds": 321.4274,
+    "raw_wall_seconds": 321.42740610288456,
+    "command": [
+      "/media/imc/data/mot-data/envs/sam2/bin/python",
+      "/home/imc/yzy/MOT/scripts/s47r_stage_a1.py",
+      "--worker",
+      "--expected-uuid",
+      "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "--expected-phys",
+      "1"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "exit_code": 1,
+    "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_1_20261216/attempts/stage_a1_parity_smoke.log",
+    "log_sha256": "5dd9b8b2ea866c18c31f144b849a09ca5e48b39606f649a09cb7fbd243eb64a2",
+    "preflight_file": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v1_1_20261216/stage_a1/preflight_stage_a1_parity_smoke.json",
+    "parent_attempt_id": "stage_a0",
+    "supersedes": ""
+  }
+]

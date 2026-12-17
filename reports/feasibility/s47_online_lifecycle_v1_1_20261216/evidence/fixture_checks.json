@@ -1,0 +1,26 @@
+{
+  "v1_lifecycle_fixtures": {
+    "passed": true,
+    "birth_rows_checked": 7,
+    "same_frame_checked": 5,
+    "memory_cases_checked": 3,
+    "overlap_cases_checked": 4,
+    "arbitration_cases_checked": 5,
+    "factorial_checked": true
+  },
+  "v1_1_resume_fixtures": {
+    "passed": true,
+    "reprompt_rows_checked": 9,
+    "empty_mask_fallback_checked": true,
+    "bounded_acm_t1216_checked": true,
+    "numpy_float32_boundary_checked": true,
+    "synthetic_export_cases_checked": [
+      "pass",
+      "miss_one",
+      "missing",
+      "tie"
+    ],
+    "tamper_1byte_rejected_before_scoring": true,
+    "stopped_bundle_export_checked": true
+  }
+}

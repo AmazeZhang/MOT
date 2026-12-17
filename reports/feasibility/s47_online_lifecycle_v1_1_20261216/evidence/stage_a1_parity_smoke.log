@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s47r_stage_a1.py", line 265, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47r_stage_a1.py", line 218, in main
+    return _worker_main(args.expected_uuid, args.expected_phys)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47r_stage_a1.py", line 168, in _worker_main
+    "smoke": {
+             ^
+  File "/home/imc/yzy/MOT/scripts/s47r_stage_a1.py", line 170, in <dictcomp>
+    "full_worker_seconds": smoke_proj["smoke"][arm]["full_worker_seconds"],
+                           ~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'S7'

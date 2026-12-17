@@ -1,0 +1,947 @@
+{
+  "r0_preflight_audit": {
+    "r0_window": [
+      "2026-12-16T22:12:09.196893+08:00",
+      "2026-12-16T22:12:47.836278+08:00"
+    ],
+    "r0_cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "r0_log_sha256": "1ffa9c6e711f71e7484c21020906d1db7ece472dc8426027e924693bdb3dceb7",
+    "existing_hardware_preflight_at": "2026-12-16T22:13:27.266531+08:00",
+    "existing_hardware_preflight_sha256": "adf3fc02b37d285611309a5bfa1df0bbabdb6291f599ef97ef58f081afc6b17f",
+    "r0_separate_preflight_on_disk": false,
+    "status": "MISSING_UNRECOVERABLE_ON_DISK_OVERWRITTEN_BY_R1"
+  },
+  "a0_to_final_source_audit": {
+    "scripts/s47_common.py": {
+      "a0_sha256": "b3c10dbc7a5e866932976ca4b675bb16f585c901dc29d8d0d9baf6cd8b34d478",
+      "final_sha256": "b3c10dbc7a5e866932976ca4b675bb16f585c901dc29d8d0d9baf6cd8b34d478",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_engine.py": {
+      "a0_sha256": "5e74bc201dd4ecf03e59f8a842087f0c6fa69695ae4562e2688cac08f26d1f15",
+      "final_sha256": "5e74bc201dd4ecf03e59f8a842087f0c6fa69695ae4562e2688cac08f26d1f15",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_export.py": {
+      "a0_sha256": "4d59c4eb4e7c1ee919877e02ce16668a9e1c09cafbf0ba6348031400b7bd250e",
+      "final_sha256": "6dce1c7694079bef5736b82e577866d1574012964571b95b8e3cd465a02c245d",
+      "status": "MODIFIED_OUTSIDE_REPAIR_001_PRE_FINAL_SOURCE_MISSING_UNRECOVERABLE"
+    },
+    "scripts/s47_fixtures.py": {
+      "a0_sha256": "df122295b253e598019676bd6030e972758174b110106e2cd6a7da9aa6b28866",
+      "final_sha256": "df122295b253e598019676bd6030e972758174b110106e2cd6a7da9aa6b28866",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_parity.py": {
+      "a0_sha256": "8c92f7de5481df38b877fcfc8358791d134e5707238baf6af9c53f50d62cce1c",
+      "final_sha256": "36384a5c828ca9992f2e9d62fb1029c24c0dccd35c54211d81e0014045d23214",
+      "status": "MODIFIED_OUTSIDE_REPAIR_001_PRE_FINAL_SOURCE_MISSING_UNRECOVERABLE"
+    },
+    "scripts/s47_recompute_from_table.py": {
+      "a0_sha256": "45c3cfa6259c1e2348a273e2d4cf806bc7fa51b04f542812dbca05cf7dca8a55",
+      "final_sha256": "d1dd003b48e6f40986303fc020a060ec3cf0a1008f2e5828e576a850df81684d",
+      "status": "MODIFIED_OUTSIDE_REPAIR_001_PRE_FINAL_SOURCE_MISSING_UNRECOVERABLE"
+    },
+    "scripts/s47_residuals.py": {
+      "a0_sha256": "fe62289e2240d15c9a157bf3aecfabe7083147274285390be1959a91adf13b4c",
+      "final_sha256": "fe62289e2240d15c9a157bf3aecfabe7083147274285390be1959a91adf13b4c",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_stage_a0.py": {
+      "a0_sha256": "5e1771b80d4ced8ade044bb8809c6e61468b4897110c0bc45b19f675957afbf0",
+      "final_sha256": "5e1771b80d4ced8ade044bb8809c6e61468b4897110c0bc45b19f675957afbf0",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_stage_a1.py": {
+      "a0_sha256": "a70a95c9a76e52fd08339f1f1b046ce590fa0732e27606ef3d4376d28cdcb5c7",
+      "final_sha256": "a9ec828c7e6add39b5b1c87d3bad24d9d678bee207f88cbb6a14319e82ac7372",
+      "status": "MODIFIED_OUTSIDE_REPAIR_001_PRE_FINAL_SOURCE_MISSING_UNRECOVERABLE"
+    },
+    "scripts/s47_stage_b.py": {
+      "a0_sha256": "7fd3101a2c5205af687fa116229b38eadc6dc2e56dd1e3ccb83b8b1f428d91b8",
+      "final_sha256": "7fd3101a2c5205af687fa116229b38eadc6dc2e56dd1e3ccb83b8b1f428d91b8",
+      "status": "UNCHANGED_FROM_A0"
+    },
+    "scripts/s47_stage_c.py": {
+      "a0_sha256": "715037cde10dd419ad4f8fba270fa75325fbdb3ffd01bd8c09662f19b3718e96",
+      "final_sha256": "715037cde10dd419ad4f8fba270fa75325fbdb3ffd01bd8c09662f19b3718e96",
+      "status": "UNCHANGED_FROM_A0"
+    }
+  },
+  "smoke_0020_forensics": {
+    "files": {
+      "S0_0020_full.npz": {
+        "bytes": 8092237,
+        "sha256": "56dc2a762532be1e239eb9a333072b533b69f01ea0c05dc56090dcdd3cbf08c3",
+        "rows": 18476
+      },
+      "S0_0020_prefix200.npz": {
+        "bytes": 2823477,
+        "sha256": "52faa710cd075420872a8ee9ba5199f5ea00679ecf11787e0e4eb38805d10de6",
+        "rows": 6451
+      },
+      "S0_0020_full_ledger.json.gz": {
+        "bytes": 304839,
+        "sha256": "d04eb23c1e445d9a862565821346c85b6371929a609ff024c1858faee850441b"
+      },
+      "s36_dancetrack0020.npz": {
+        "bytes": 8051965,
+        "sha256": "aefa973c8a8fa0693997f7001c22c28b4e9ff4e7bf1bbdf0a0660ae2de0ff3d2",
+        "rows": 18423
+      }
+    },
+    "cmp_full_1_95_vs_s36": {
+      "all_15_keys_exact_byte_equal": true,
+      "keys": {
+        "frames": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "tids": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "modal_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "det_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_det": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "det_conf": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "scores": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nu": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "ell": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "miou": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "roll_wh": {
+          "shape_a": [
+            3166,
+            2
+          ],
+          "shape_b": [
+            3166,
+            2
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nbr_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_nbr": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "obj_ptrs": {
+          "shape_a": [
+            3166,
+            256
+          ],
+          "shape_b": [
+            3166,
+            256
+          ],
+          "dtype_a": "float16",
+          "dtype_b": "float16",
+          "exact_byte_equal": true
+        },
+        "img_wh": {
+          "shape_a": [
+            2
+          ],
+          "shape_b": [
+            2
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        }
+      }
+    },
+    "cmp_prefix200_vs_full_1_200": {
+      "all_15_keys_exact_byte_equal": true,
+      "keys": {
+        "frames": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "tids": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "modal_boxes": {
+          "shape_a": [
+            6451,
+            4
+          ],
+          "shape_b": [
+            6451,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "det_boxes": {
+          "shape_a": [
+            6451,
+            4
+          ],
+          "shape_b": [
+            6451,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_det": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "det_conf": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "scores": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nu": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "ell": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "miou": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "roll_wh": {
+          "shape_a": [
+            6451,
+            2
+          ],
+          "shape_b": [
+            6451,
+            2
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nbr_boxes": {
+          "shape_a": [
+            6451,
+            4
+          ],
+          "shape_b": [
+            6451,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_nbr": {
+          "shape_a": [
+            6451
+          ],
+          "shape_b": [
+            6451
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "obj_ptrs": {
+          "shape_a": [
+            6451,
+            256
+          ],
+          "shape_b": [
+            6451,
+            256
+          ],
+          "dtype_a": "float16",
+          "dtype_b": "float16",
+          "exact_byte_equal": true
+        },
+        "img_wh": {
+          "shape_a": [
+            2
+          ],
+          "shape_b": [
+            2
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        }
+      }
+    },
+    "cmp_prefix200_1_95_vs_s36": {
+      "all_15_keys_exact_byte_equal": true,
+      "keys": {
+        "frames": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "tids": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        },
+        "modal_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "det_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_det": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "det_conf": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "scores": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nu": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "ell": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "miou": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "roll_wh": {
+          "shape_a": [
+            3166,
+            2
+          ],
+          "shape_b": [
+            3166,
+            2
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "nbr_boxes": {
+          "shape_a": [
+            3166,
+            4
+          ],
+          "shape_b": [
+            3166,
+            4
+          ],
+          "dtype_a": "float32",
+          "dtype_b": "float32",
+          "exact_byte_equal": true
+        },
+        "has_nbr": {
+          "shape_a": [
+            3166
+          ],
+          "shape_b": [
+            3166
+          ],
+          "dtype_a": "uint8",
+          "dtype_b": "uint8",
+          "exact_byte_equal": true
+        },
+        "obj_ptrs": {
+          "shape_a": [
+            3166,
+            256
+          ],
+          "shape_b": [
+            3166,
+            256
+          ],
+          "dtype_a": "float16",
+          "dtype_b": "float16",
+          "exact_byte_equal": true
+        },
+        "img_wh": {
+          "shape_a": [
+            2
+          ],
+          "shape_b": [
+            2
+          ],
+          "dtype_a": "int32",
+          "dtype_b": "int32",
+          "exact_byte_equal": true
+        }
+      }
+    },
+    "frame96_tid38_s47_full": {
+      "found_count": 1,
+      "row_index": 3196,
+      "score": 0.6109739542007446,
+      "has_det": 1,
+      "det_conf": 0.6109739542007446,
+      "ell": -0.392578125,
+      "nu": 0.0,
+      "miou": 0.0,
+      "modal_box": [
+        963.7163696289062,
+        457.083740234375,
+        1026.614501953125,
+        658.2241821289062
+      ],
+      "det_box": [
+        963.7163696289062,
+        457.083740234375,
+        1026.614501953125,
+        658.2241821289062
+      ],
+      "roll_wh": [
+        56.11211395263672,
+        224.2930450439453
+      ],
+      "det_id": 29
+    },
+    "frame96_tid38_s47_prefix200": {
+      "found_count": 1,
+      "row_index": 3196,
+      "score": 0.6109739542007446,
+      "has_det": 1,
+      "det_conf": 0.6109739542007446,
+      "ell": -0.392578125,
+      "nu": 0.0,
+      "miou": 0.0,
+      "modal_box": [
+        963.7163696289062,
+        457.083740234375,
+        1026.614501953125,
+        658.2241821289062
+      ],
+      "det_box": [
+        963.7163696289062,
+        457.083740234375,
+        1026.614501953125,
+        658.2241821289062
+      ],
+      "roll_wh": [
+        56.11211395263672,
+        224.2930450439453
+      ],
+      "det_id": 29
+    },
+    "frame96_tid38_s36": {
+      "found_count": 1,
+      "row_index": 3196,
+      "score": 0.6109739542007446,
+      "has_det": 1,
+      "det_conf": 0.6109739542007446,
+      "ell": 19.625,
+      "nu": 1.0,
+      "miou": 0.0,
+      "modal_box": [
+        967.5,
+        464.0625,
+        1020.0,
+        645.46875
+      ],
+      "det_box": [
+        963.7163696289062,
+        457.083740234375,
+        1026.614501953125,
+        658.2241821289062
+      ],
+      "roll_wh": [
+        55.57029724121094,
+        217.8600311279297
+      ]
+    },
+    "frame96_ledger_emitted_tids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "tid38_write_events_upto_f100": [
+      [
+        38,
+        38,
+        25,
+        1
+      ],
+      [
+        39,
+        38,
+        20,
+        0
+      ],
+      [
+        40,
+        38,
+        22,
+        0
+      ],
+      [
+        41,
+        38,
+        21,
+        0
+      ],
+      [
+        42,
+        38,
+        22,
+        0
+      ],
+      [
+        43,
+        38,
+        25,
+        0
+      ],
+      [
+        44,
+        38,
+        22,
+        0
+      ],
+      [
+        45,
+        38,
+        27,
+        0
+      ],
+      [
+        46,
+        38,
+        23,
+        0
+      ],
+      [
+        47,
+        38,
+        23,
+        0
+      ],
+      [
+        48,
+        38,
+        26,
+        0
+      ],
+      [
+        49,
+        38,
+        15,
+        0
+      ],
+      [
+        50,
+        38,
+        11,
+        0
+      ],
+      [
+        51,
+        38,
+        18,
+        0
+      ],
+      [
+        52,
+        38,
+        24,
+        0
+      ],
+      [
+        53,
+        38,
+        25,
+        0
+      ],
+      [
+        54,
+        38,
+        23,
+        0
+      ],
+      [
+        55,
+        38,
+        25,
+        0
+      ],
+      [
+        56,
+        38,
+        22,
+        0
+      ],
+      [
+        57,
+        38,
+        25,
+        0
+      ],
+      [
+        58,
+        38,
+        33,
+        0
+      ],
+      [
+        59,
+        38,
+        33,
+        0
+      ],
+      [
+        60,
+        38,
+        34,
+        0
+      ],
+      [
+        61,
+        38,
+        31,
+        0
+      ],
+      [
+        62,
+        38,
+        30,
+        0
+      ],
+      [
+        89,
+        38,
+        31,
+        0
+      ],
+      [
+        90,
+        38,
+        28,
+        0
+      ],
+      [
+        93,
+        38,
+        31,
+        0
+      ],
+      [
+        94,
+        38,
+        31,
+        0
+      ],
+      [
+        95,
+        38,
+        31,
+        0
+      ]
+    ]
+  },
+  "unpersisted_v1_items": [
+    {
+      "item": "parity_fp32_bf16.json",
+      "status": "MISSING_UNRECOVERABLE_ON_DISK_EXITED_AT_LINE_348"
+    },
+    {
+      "item": "smoke_and_projection.json",
+      "status": "MISSING_UNRECOVERABLE_ON_DISK_EXITED_AT_LINE_348"
+    },
+    {
+      "item": "stage_a1_summary.json",
+      "status": "MISSING_UNRECOVERABLE_ON_DISK_EXITED_AT_LINE_348"
+    },
+    {
+      "item": "S7_0020_full.npz / S7_0020_prefix200.npz",
+      "status": "MISSING_NOT_EXECUTED_BEFORE_LINE_348_EXIT"
+    }
+  ]
+}

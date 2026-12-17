@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-17T00:08:25.667282+08:00",
+  "started_at": "2026-12-17T00:03:06.558863+08:00",
+  "stage": "A1",
+  "decision": "INCONCLUSIVE",
+  "passed": false,
+  "error_type": "KeyError",
+  "error_message": "'S7'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s47r_stage_a1.py\", line 168, in _worker_main\n    \"smoke\": {\n             ^\n  File \"/home/imc/yzy/MOT/scripts/s47r_stage_a1.py\", line 170, in <dictcomp>\n    \"full_worker_seconds\": smoke_proj[\"smoke\"][arm][\"full_worker_seconds\"],\n                           ~~~~~~~~~~~~~~~~~~~^^^^^\nKeyError: 'S7'\n",
+  "completed_substeps": [
+    "s36_297",
+    "fp32_24",
+    "bf16_24",
+    "edge_tests",
+    "S0_smoke",
+    "S7_smoke",
+    "projection"
+  ],
+  "wall_seconds": 319.1084,
+  "raw_wall_seconds": 319.10842046584,
+  "max_rss_mib": 3369.56,
+  "peak_vram_gib": 4.3359,
+  "peak_reserved_gib": 6.3633
+}

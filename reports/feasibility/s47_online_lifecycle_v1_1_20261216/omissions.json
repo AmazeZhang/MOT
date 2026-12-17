@@ -1,0 +1,13 @@
+{
+  "schema_version": "mot-report-v1",
+  "omissions": [
+    {
+      "file_or_field": "learning_curves / checkpoint_selection",
+      "reason": "NOT_APPLICABLE_ZERO_TRAINABLE_PARAMS_FROZEN_SAM21"
+    },
+    {
+      "file_or_field": "downstream_stages",
+      "reason": "NOT_RUN_STOPPED_AT_STAGE_A1_INCONCLUSIVE"
+    }
+  ]
+}

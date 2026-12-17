@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-17T00:02:56.719046+08:00",
+  "started_at": "2026-12-17T00:02:44.152630+08:00",
+  "stage": "A0",
+  "decision": "PASS_TO_A1",
+  "passed": true,
+  "gpu_probed": false,
+  "gpu_hours": 0.0,
+  "gt_read": false,
+  "wall_seconds": 12.5662,
+  "new_disk_gib": 0.000966,
+  "max_rss_mib": 1210.2,
+  "v1_1_locks_verified": 9,
+  "parent_locks_verified": 28,
+  "v1_scripts_verified": 11,
+  "total_dev8_frames": 7565,
+  "ordered_images_hashed": 7565,
+  "fixtures": {
+    "v1_lifecycle_fixtures": {
+      "passed": true,
+      "birth_rows_checked": 7,
+      "same_frame_checked": 5,
+      "memory_cases_checked": 3,
+      "overlap_cases_checked": 4,
+      "arbitration_cases_checked": 5,
+      "factorial_checked": true
+    },
+    "v1_1_resume_fixtures": {
+      "passed": true,
+      "reprompt_rows_checked": 9,
+      "empty_mask_fallback_checked": true,
+      "bounded_acm_t1216_checked": true,
+      "numpy_float32_boundary_checked": true,
+      "synthetic_export_cases_checked": [
+        "pass",
+        "miss_one",
+        "missing",
+        "tie"
+      ],
+      "tamper_1byte_rejected_before_scoring": true,
+      "stopped_bundle_export_checked": true
+    }
+  },
+  "historical_24_hashes_verified": 24,
+  "planned_rollouts": 88
+}

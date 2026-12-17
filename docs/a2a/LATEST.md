@@ -1,12 +1,20 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-16 · S47 v1.1 一次工程纠偏获准，待下发，未运行
+## 当前 · 2026-12-17 · S47 v1.1 于 Stage A1 依资源门停机（`STOPPED` / **`INCONCLUSIVE`** · `S0` 历史 100% 恢复 · `0.089285 GPUh` · 零 Stage B/C）
 
-[续跑任务书](S47_ONLINE_LIFECYCLE_RESUME_V1_1.md) · [增补协议](../../manifests/protocols/s47_online_lifecycle_v1_1_20261216.yaml) · [合成验收用例](../../manifests/fixtures/s47_resume_v1_1.json) · [研究复核](../research/s47_a1_review_20261216.md) · [最近的权威回传 350d750](../../reports/feasibility/s47_online_lifecycle_v1_20261216/README.md)。增补协议 SHA256 为 `16c17994064cb52ddeec27bc2aac7aacd94f49b20c33905d81c7bfc16d811aa1`。
+[权威报告](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md) · [实验审计](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/CLAIMS_FROM_RESULTS.md) · [续跑任务书](S47_ONLINE_LIFECYCLE_RESUME_V1_1.md) · [增补协议 v1.1](../../manifests/protocols/s47_online_lifecycle_v1_1_20261216.yaml)
 
-v1 在 A1 因 S0 历史不一致停止，结论 INCONCLUSIVE，无闭环成绩。用户同意单次工程纠偏和沿用原累计上限。**下一步为用户下发 v1.1 后，服务器从新版 A0 开始。** 拉取不启动。原包只读，先补现存证据，使用新入口恢复所有组共享的活动轨迹重提示，核验长期参考存储、实际分支与完整导出。通过后 A1 只用已核实空闲的物理 1。所有阶段禁止探测或使用 0、5。
+1. **执行摘要与安全/预算合规（`STOPPED` at `A1` -> **`INCONCLUSIVE`**）：** 经用户下发后，按 `9d2a84d` 实现独立隔离脚本 `scripts/s47r_*.py`（`12` 个文件，Stage A0 锁定后零修改；`s47r_recompute_from_table.py` 只读校验 `PASS`）。原 v1 源码、报告与运行目录完全只读未改。新增墙钟 `333.9936 s`（A0 `12.5662 s` + A1 `321.4274 s <= 29,580 s`）、允许物理卡 1 `0.089285 GPUh <= 1,793 s`、新增磁盘 `0.012643 GiB`；定向预检仅探测 `{1,2,3,4,6,7}`，物理 `0/5` 零探测零触碰；**零 Stage B rollout 与零 `dev8` GT 读取**。
+2. **Stage A0（`PASS_TO_A1`，纯 CPU `12.5662 s`）：** 完成 v1 现存材料只读补录审计（登记 `r0` 独立预检被覆写及两处未保留前置导出工具源码缺失，逐字节核对旧 `S0_0020` NPZ `1..95` 帧与 `f96/tid38` 现场）；通过 `9/9` v1.1 锁、`28/28` 父锁、`8/8` `motion_dev8` `seqinfo.ini` + 全部 `7,565` 张有序 JPG 逐图 SHA-256（`ordered_images_manifest.csv`）及 `24/24` 历史哈希；全部通过 `s47_lifecycle_v1.json` 与 `s47_resume_v1_1.json` 验收（共享重提示 9 行真实路径、empty mask `logit=-0.5`、有界 ACM `t=1..1216` 等价性与 `<=5`/`<=2`/`0` 上界、NumPy `float32` 边界、`4` 组隔离合成导出、**评分前 1 字节篡改拒检**及 `STOPPED` 导出）。
+3. **Stage A1（分步留证、`S0` 历史完全恢复、资源门提前停机）：**
+   - `substep_01..04` 全过：`S36` 297 步（`0.0` mask diff）、`FP32` 24 组（全有限，最大差 `2.193e-05 < 1e-4`）、`BF16` 24 组（全有限，48 行写入 `parity.csv`）与 8 项运行时边界全部通过。
+   - `substep_05`（`S0 dancetrack0020` 583 帧）：`f96/tid38`（`det_id=29`, `det_conf=0.610974`, `pre_ell=-0.392578125`）经共享重提示恢复为 `post_ell=19.625`、`post_box=[967.5, 464.0625, 1020.0, 645.46875]`；全段重现 **`18,423` 行**、`prefix200`（`6,399` 行）三视图完全一致，且 **`RAW`/`MIX`/`DET` 历史 SHA-256 三项 100% 精确吻合**。
+   - **Stage B 预算超限依规停机：** `S0 0020` 端到端单卡耗时 **`206.0928 s`**（推理循环 `202.0050 s` = `2.886 fps`），远超 `90.7971 s` 红线（最低需求 `~6.42 fps`）；按未舍入公式 `1.5 * 206.0928387970198 * 83215 / 583 = 44,125.25 s`（**`12.2570 GPUh` > `5.40 GPUh` / `19,440 s` 上限**，且未计多卡初始化），依协议在 `S7` 前触发资源停机（`s47r_stage_a1.py:170` 随即便汇总 dict 时触发 `KeyError: 'S7'` 退出，前置证据与 `failure_record.json` 峰值显存 `4.3359`/`4.4027 GiB` 均已完整落盘，`additional_retries: 0` 未重试）。
+4. **Stage B & C（严格 `NOT_RUN` · 没有工程证据的分支不作科学否定）：** 未运行 `S7` 冒烟，未启动 Stage B/C（`34` 总体与 `272` 逐段全 `NOT_RUN`），`dev8_gt_read = false`。**下一步：** 确认是否提交推送 v1.1 `INCONCLUSIVE` 档案；由研究端决定是否在可能的新版冻结协议（如 `S47 v2`）中先分析 `S0 0020` `202.0050 s` 耗时构成（同步点/账本开销 vs SAM2 前向）并据此决定零语义工程优化或重设 Stage B 算力预算。
 
-最高剩余 A1 1,793 单卡秒，B 5.40 GPUh，含工程的新增墙钟总计最多 29,580 秒。逐门通过自动进入 B 和 C。保持 11 组、三视图、MIX 唯一选 W 和 18 项晋级门，预测及盲态证据锁定后才在 C 读 GT。任何硬门失败或预计超限就停，禁止再修再跑。C 回传后必停。尚无 v1.1 结果。
+## 历史 · 2026-12-16 · S47 v1.1 一次工程纠偏获准，待下发（已被上方 v1.1 Round 1 `INCONCLUSIVE` 归档取代）
+
+[续跑任务书](S47_ONLINE_LIFECYCLE_RESUME_V1_1.md) · [增补协议](../../manifests/protocols/s47_online_lifecycle_v1_1_20261216.yaml) · [合成验收用例](../../manifests/fixtures/s47_resume_v1_1.json) · [研究复核](../research/s47_a1_review_20261216.md)。增补协议 SHA256 为 `16c17994064cb52ddeec27bc2aac7aacd94f49b20c33905d81c7bfc16d811aa1`。
 
 ## 历史 · 2026-12-16 · S47 v1 Round 1 于 Stage A1 依规停机（`STOPPED` / **`INCONCLUSIVE`** · `0.101760 GPUh` · 零 Stage B/C）
 

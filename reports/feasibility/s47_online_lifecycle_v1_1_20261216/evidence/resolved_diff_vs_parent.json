@@ -1,0 +1,123 @@
+{
+  "parent_protocol_id": "s47_online_lifecycle_v1_20261216",
+  "v1_1_protocol_id": "s47_online_lifecycle_v1_1_20261216",
+  "immutable_sections_verified_unchanged": [
+    "research",
+    "data",
+    "factorial",
+    "controls",
+    "execution",
+    "birth",
+    "acm",
+    "motion",
+    "render",
+    "evaluation"
+  ],
+  "paths_override": {
+    "under_data_output": "runs/s47_online_lifecycle_v1_1_20261216",
+    "report": "reports/feasibility/s47_online_lifecycle_v1_1_20261216",
+    "script_prefix": "scripts/s47r_",
+    "policy": "New isolated run and immutable attempts only. Parent scripts, reports and run are read-only. Historical cache solely for comparison and REF_MK3. No smoke reuse for B."
+  },
+  "budget_override": {
+    "units": "seconds for actual occupied single-GPU time summed across devices and wall time. GiB for storage and memory.",
+    "prior_measured": {
+      "A0_worker_s": 5.648,
+      "A1_r0_gpu_s": 38.6394,
+      "A1_r1_gpu_s": 327.6973,
+      "attempt_span_s": 424.37494,
+      "disk_GiB_reported": 0.01054
+    },
+    "prior_reserved": {
+      "A0_wall_s": 6000,
+      "A1_wall_s": 420,
+      "engineering_s": 6000,
+      "A1_gpu_s": 367,
+      "A0_disk_GiB": 0.01,
+      "A1_disk_GiB": 0.02
+    },
+    "reserve_rule": "Conservative prior debit, not measured labor. Charge the larger of prior reservation and higher documented cost against each original limit; never refund reserve. Engineering is included in wall time. Include failed attempts and initialization. Stop if infeasible.",
+    "remaining_max": {
+      "A0": {
+        "wall_s": 8400,
+        "gpu_s": 0,
+        "disk_GiB": 0.99
+      },
+      "A1": {
+        "wall_s": 3180,
+        "gpu_s": 1793,
+        "disk_GiB": 1.98
+      },
+      "B": {
+        "wall_s": 10800,
+        "gpu_s": 19440,
+        "disk_GiB": 18
+      },
+      "C": {
+        "wall_s": 7200,
+        "gpu_s": 0,
+        "disk_GiB": 4
+      },
+      "total": {
+        "wall_s": 29580,
+        "engineering_s_included": 12000,
+        "gpu_s": 21233,
+        "disk_GiB": 24.97
+      }
+    },
+    "parent_cap": {
+      "wall_s": 36000,
+      "engineering_s_included": 18000,
+      "gpu_s": 21600,
+      "disk_GiB": 25
+    },
+    "original_compatibility_repairs_left": 0,
+    "approved_engineering_corrections": 1,
+    "additional_retries": 0,
+    "safety": "Inherit parent allowlist, UUID preflight, CPU/RAM/VRAM caps, stop and monitoring rules. Store a separate preflight per attempt. No probing or use of physical 0 or 5. No process interference."
+  },
+  "execution_addendum": {
+    "responsibility": "Server implements new isolated entrypoints, resolved commands, fixtures, logs and report per task. No current executable resume command. Implement and validate one coherent correction before releasing A1. No retries on failed acceptance.",
+    "A0": {
+      "device": "CPU_ONLY",
+      "requirements": [
+        "Request only existing r0 preflight, pre-export tooling, old smoke cache audit and cost evidence. Record unavailable items, no reconstruction of missing telemetry by rerun.",
+        "Parent A0 plus byte-level ordered image and seqinfo content digests for all eight videos. No GT. Verify all parent controls, source and input locks. Lock new sources, dependencies, configs, full commands and N/A omissions.",
+        "Shared active high-confidence box re-prompt in all 11 arms per s36_engine.py lines 778-834. Never recover, suppress or birth twice. Track reprompted_tids separately. Preserve FIFO logic and pre-update motion history. No new long-term reference on that frame.",
+        "Bound stored mature extra references at five and pending at two without changing any selected frame or tensor. No extra high-resolution masks. Prove equivalence through t=1216 and release on retirement.",
+        "Run both synthetic fixtures, exercise production branches and both report paths including incomplete, full pass, one fail and tie, and reject corrupted mock files before scoring. No synthetic table in research reports."
+      ],
+      "on_pass": "A1"
+    },
+    "A1": {
+      "device": "Verified physical 1 UUID only",
+      "order": [
+        "s36_297",
+        "fp32_24",
+        "bf16_24",
+        "edge_tests",
+        "S0_full583",
+        "S0_prefix200",
+        "verify_S0",
+        "S7_full583",
+        "S7_prefix200",
+        "verify_S7",
+        "projection"
+      ],
+      "telemetry": "Persist outputs, failures and resources immediately by substep, including the complete 48 case records, 0020 f96 tid38 trace and 3-view hashes. Retain all original precision and prefix gates. S0 must reproduce 18423 historical rows and all 3 hashes. No partial pass. Stop immediately on infeasible projections.",
+      "projection": "Use unrounded seconds. 1.5 * max(full_worker_s) * 83215 / 583 + all omitted B worker initialization seconds <= 19440 GPU seconds. Include warmup and rendering. Also apply v1 disk, VRAM, wall and remaining-total projections before B. Recheck using actual verified dispatch plan.",
+      "on_pass": "B"
+    },
+    "B": {
+      "required": "Fresh original 88 jobs. No GT. Verify S0 views at each sequence completion, M-off and M-on logging, reprompt and attempted writes, true read ages, recovery cross-tabs, detection ownership and all original blind ledgers. All original 272 predictions, 88 ledgers and 88 caches hash locked. Fail closed on any actual or projected cap breach.",
+      "on_pass": "C"
+    },
+    "C": {
+      "device": "CPU_ONLY",
+      "required": "Rehash all locked B files before first GT access. One official evaluation and original parity gates. Restore post-preprocessing identity mapping and genuine collateral effects. Full/partial report and Git-only gate/effect replay per task. No further execution.",
+      "on_finish": "STOP_AND_RETURN"
+    },
+    "on_failure": "INCONCLUSIVE_STOP_AND_RETURN",
+    "scientific_gate": "Unchanged parent evaluation, one W on MIX, all 18 checks. Complete verified failure STOP_LIFECYCLE_V1. Pass ELIGIBLE_FOR_SEPARATE_CONFIRMATION only."
+  }
+}
