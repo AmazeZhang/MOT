@@ -1,0 +1,105 @@
+{
+  "kind": "post-hoc observational identity diagnostics",
+  "data": "reused motion_dev8",
+  "definition": "Paired within-arm tid continuity on shared GT-mapped consecutive detections; CLEAR uses original ID mapping",
+  "summary": {
+    "coverage_rows": 88,
+    "anchor_age_rows": 88,
+    "acm_pairs": {
+      "S2-S0": {
+        "eligible": 74392,
+        "corrected": 601,
+        "harmed": 692,
+        "both_correct": 72467,
+        "both_wrong": 632,
+        "sequence_positive": 4,
+        "sequence_negative": 4,
+        "net": -91,
+        "net_rate": -0.0012232498118077213
+      },
+      "S4-S1": {
+        "eligible": 74846,
+        "corrected": 552,
+        "harmed": 543,
+        "both_correct": 73131,
+        "both_wrong": 620,
+        "sequence_positive": 4,
+        "sequence_negative": 3,
+        "net": 9,
+        "net_rate": 0.00012024690698233707
+      },
+      "S6-S3": {
+        "eligible": 73833,
+        "corrected": 508,
+        "harmed": 559,
+        "both_correct": 72176,
+        "both_wrong": 590,
+        "sequence_positive": 0,
+        "sequence_negative": 8,
+        "net": -51,
+        "net_rate": -0.000690748039494535
+      },
+      "S7-S5": {
+        "eligible": 74372,
+        "corrected": 509,
+        "harmed": 473,
+        "both_correct": 72769,
+        "both_wrong": 621,
+        "sequence_positive": 3,
+        "sequence_negative": 5,
+        "net": 36,
+        "net_rate": 0.0004840531382778465
+      }
+    },
+    "idsw_totals": {
+      "S0": 925,
+      "S7": 813,
+      "S4": 847
+    },
+    "residual_rows": 192,
+    "clear_gt_rows": 321,
+    "hold_rows": 2585,
+    "flag_totals": {
+      "S0": {
+        "raw_collision": 56,
+        "reciprocal_swap": 108,
+        "prior_write_disagreement": 643,
+        "unclassified": 202,
+        "no_candidate": 3,
+        "gap_ge_16": 153
+      },
+      "S7": {
+        "raw_collision": 59,
+        "reciprocal_swap": 44,
+        "prior_write_disagreement": 547,
+        "unclassified": 186,
+        "no_candidate": 8,
+        "gap_ge_16": 133
+      },
+      "S4": {
+        "raw_collision": 76,
+        "reciprocal_swap": 70,
+        "prior_write_disagreement": 596,
+        "unclassified": 177,
+        "no_candidate": 5,
+        "gap_ge_16": 125
+      }
+    },
+    "hold_by_arm": {
+      "S0": {
+        "median": 4,
+        "max": 568
+      },
+      "S7": {
+        "median": 5,
+        "max": 580
+      },
+      "S4": {
+        "median": 5,
+        "max": 540
+      }
+    },
+    "pair_cases": 28
+  },
+  "id_map_coverage": 24
+}

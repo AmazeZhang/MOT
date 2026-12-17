@@ -2666,3 +2666,10 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 用户授权整理并推送交接，服务器由用户下发。基于 S47 v2 `5e45974` 及[研究复核](research/s47_v2_review_20261217.md)，完成[服务器任务书](a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md)、[冻结设计](../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml)与[分数接口和配对判门](../scripts/s48_identity_contract.py)。原 S47 已归档。本次另建任务，先补证，再在预算允许时做 S2 同状态读取检验。总墙钟 14,400 秒，GPU 累计 ≤6 卡时。
 - 本地执行 `python3 -B -m unittest discover -s tests -p 'test_s48_identity_contract.py' -v` 通过 4 项测试，覆盖 272 个已有逐段索引、合成切换事件、盲态冲突与双基线判门。核对 27 项设计锁、原包 99 项文件哈希、八段帧数、四组配对、预算及链接。2,585 为既有 IDSW 总数，逐事件验收使用合成输入，尚未取得真实事件回放。
 - 未启动 GPU、重新评分或访问服务器数据。下一步由服务器按 [LATEST](a2a/LATEST.md) 从 A 核对输入并落实运行快照，B 单独落盘，G、D 按门自动推进，R 回传后停止。服务器实现与实际运行结果待验。
+
+- 2026-12-17T13:27:00.205349+08:00 · S48 `A` `PASS`。校验来源与 GT，证据 `/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0/summary.json`。下一步CPU 补齐 B 身份诊断。
+
+- 2026-12-17T16:42:13+08:00 · S48 `B` `PARTIAL`。首次派发被自动审批额度拦截。恢复后 `b_r0` 运行 28.27 秒，截止时以 SIGTERM 停止。已落盘 88 条覆盖、88 条锚龄与恢复表。共同检测、四组 A 配对、CLEAR 和案例未产生，G0/G1/D 未启动。
+- 2026-12-17T16:42:13+08:00 · S48 `R` `INCONCLUSIVE`。核对 88 个旧账本哈希与逐项计数，Git-only 回放验证 23 项文件和两张表的覆盖及锚龄边际。无新评分或 CUDA。下一步归档已有证据，如需未完成诊断，由研究端另行下发有新截止的只读补证任务。 [权威回传](../reports/diagnostics/s48_identity_diagnostics_v1_20261217/README.md)。
+
+- 2026-12-17T17:04:23+08:00 · S48 `B_COMPLETION` `B_ACCEPTED`。用户批准 45 分钟 CPU 增补。`b_completion_r0` 保留两张 88 行旧表，完成 88 行共同检测、32 行 A 配对、192 行残余画像、2,585 条切换及持有记录、28 个案例。0 GPUh，CPU 尝试约 75 秒。复查旧锁、独立逐段计数、原 ID 映射和报告清单。下一步研究端审阅既有诊断并决定是否需要另行下发 G/D。 [权威回传](../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md)。

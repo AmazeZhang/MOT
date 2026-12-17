@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-17T17:10:49.580604+08:00",
+  "timing": "retrospective report/replay source snapshot; excluded from the pre-execution B worker source lock",
+  "sources": {
+    "scripts/s48_b_completion_report.py": {
+      "snapshot": "evidence/reporting_source_snapshot/s48_b_completion_report.py",
+      "sha256": "b86b256d4491d9d9fdfac254a7e15aa580010eab4e7ecbd8e2beaf770f0eac9d"
+    },
+    "scripts/s48_b_replay.py": {
+      "snapshot": "evidence/reporting_source_snapshot/s48_b_replay.py",
+      "sha256": "3ad01639f067eb7c05774d135d8e28fec2b1a5bdc2138af1c3b8bb775c36be68"
+    }
+  },
+  "note": "The replay verifier received additional map and hold-distribution checks after the initial report publication."
+}

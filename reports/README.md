@@ -1,4 +1,6 @@
-> [S48 v1 任务书](../docs/a2a/S48_IDENTITY_DIAGNOSTICS_TASK.md)与[冻结设计](../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml)已准备，尚未执行。历史身份诊断补证和 S2 同状态检验将分开验收。当前权威成绩仍见下方 S47 v2 回传。
+> [S48 v1 B 补齐回传](diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md) · **`B_ACCEPTED`**。共同检测 88 行、四组 A 配对 32 行、残余画像 192 行，2,585 条 CLEAR 切换逐段吻合，28 个抽样案例。0 GPUh，本增补止于 B。
+
+> [S48 v1 回传](diagnostics/s48_identity_diagnostics_v1_20261217/README.md) · **`PARTIAL / INCONCLUSIVE`**。A 通过。B 达累计墙钟截止，保留 88/88 行覆盖和 88/88 行锚龄/恢复表，均已与原账本复核。共同检测、CLEAR 与同状态检验缺失。官方跟踪分数仍引用 S47 v2。
 
 > [S47 v2 正式回传](feasibility/s47_online_lifecycle_v2_20261217/README.md) · **`PARTIAL / INCONCLUSIVE`**。88/88 正式闭环和 34/34 总体、272/272 逐段评分完成，四锚点核对精确一致。C 残余诊断因分数索引错误依规停止。[研究复核](../docs/research/s47_v2_review_20261217.md)确认 `S4_MIX` 通过 11/18 项数值门，归档不晋级。[逐段配对表](../docs/research/s47_v2_paired_20261217.csv)记录长期记忆在不同视频上的收益和损失。
 

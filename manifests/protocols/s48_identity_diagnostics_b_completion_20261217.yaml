@@ -1,0 +1,17 @@
+protocol_id: s48_identity_diagnostics_b_completion_20261217
+version: "1.0"
+parent_protocol: manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml
+parent_protocol_sha256: 3ee41fb8b4fdf38f245fba65c003cf9841cc67b5d5b5c189ec63129a3c87adf2
+task: docs/a2a/S48_B_COMPLETION_TASK.md
+authorization: "2026-12-17 user confirms proposed 45-minute CPU-only B completion. Original attempt stopped before common detection. Already verified two partial tables and all historical S47 score results were inspected; missing diagnostics were not inspected."
+inherit: "All original S48 v1 Stage B scientific inputs, estimands, profiles, tests, output schema, pairing and sample rules. A passed and both stage B history tables are verified. Retain original decision and historical artifacts."
+run_parent: /media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217
+attempts: [b_completion_r0, b_completion_r1, b_completion_r2]
+parent_attempt: b_r0
+parent_report: reports/diagnostics/s48_identity_diagnostics_v1_20261217
+parent_report_manifest_sha256: 843ad1c1e5d4d5418ad8abe054c556200fa146005667433f809e6c224f6192b5
+report: reports/diagnostics/s48_identity_diagnostics_b_completion_20261217
+resources: {wall_s: 2700, gpu_s: 0, cpu_threads: 16, host_rss_gib: 64, new_disk_gib: 12, compatibility_repairs: 2}
+required_rows: {coverage: 88, k_age_and_recovery_crosstab: 88, common_detection: 88, acm_pairs: 32, residual_counts: 192, idsw_flags: 2585, clear_new_tid_holds: 2585}
+scoped_actions: [VERIFY_PARENT, COMPLETE_B_OFFLINE, REPORT_STOP]
+forbidden: [new_tracking, official_scoring, G0, G1, D, overwrite_prior_attempt]

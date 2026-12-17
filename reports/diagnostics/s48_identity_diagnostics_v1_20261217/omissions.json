@@ -1,0 +1,44 @@
+[
+  {
+    "group": "B",
+    "files": [
+      "common_detection.csv",
+      "acm_pairs.csv",
+      "residual_counts.csv",
+      "idsw_flags.csv.gz",
+      "clear_gt_duration.csv",
+      "clear_new_tid_holds.csv",
+      "pair_cases.jsonl",
+      "pair_case_sampling.json"
+    ],
+    "reason": "Wall deadline before publication",
+    "status": "NOT_COMPLETED"
+  },
+  {
+    "group": "G0/G1/D",
+    "files": [
+      "paired blind frames",
+      "same-state counts",
+      "probe cases"
+    ],
+    "reason": "B incomplete and cumulative deadline elapsed",
+    "status": "NOT_RUN"
+  },
+  {
+    "group": "tracking metrics",
+    "files": [
+      "aggregate_metrics.csv",
+      "per_sequence_metrics.csv"
+    ],
+    "reason": "Reference the already scored S47 v2 official tables; no new scoring",
+    "status": "REUSED_BY_REFERENCE"
+  },
+  {
+    "group": "training and checkpoint selection",
+    "files": [
+      "learning_curves.csv"
+    ],
+    "reason": "Frozen offline diagnostics",
+    "status": "NOT_APPLICABLE"
+  }
+]

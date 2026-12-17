@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "A",
+    "attempt_id": "a_r0",
+    "started_at": "2026-12-17T13:26:27.516320+08:00",
+    "command": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s48_stage_a.py",
+      "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0"
+    ],
+    "status": "COMPLETED",
+    "cuda_visible_devices": "",
+    "cuda_device_order": null,
+    "logical_cuda0": null,
+    "cwd": "/home/imc/yzy/MOT",
+    "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0",
+    "pid": 2551162,
+    "exit_code": 0,
+    "ended_at": "2026-12-17T13:27:00.130363+08:00",
+    "wall_s": 32.614040543092415,
+    "gpu_s": 0.0,
+    "peak_process_mib": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "stage": "B",
+    "attempt_id": "b_r0",
+    "started_at": "2026-12-17T16:38:40.629155+08:00",
+    "command": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s48_stage_b.py",
+      "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0"
+    ],
+    "status": "FAILED",
+    "cuda_visible_devices": "",
+    "cuda_device_order": null,
+    "logical_cuda0": null,
+    "cwd": "/home/imc/yzy/MOT",
+    "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0",
+    "pid": 2653297,
+    "exit_code": -15,
+    "ended_at": "2026-12-17T16:39:08.899731+08:00",
+    "wall_s": 28.270571772009134,
+    "gpu_s": 0.0,
+    "peak_process_mib": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "deterministic_verification": {
+    "ledgers_and_age_histograms": 88,
+    "coverage_values": 2464,
+    "full_precision_parent_tracking_metrics": "2754 compared in A",
+    "independent_rollout_reproduction": "NOT_RUN"
+  },
+  "A": "PASS",
+  "B": "PARTIAL",
+  "sha_matches": true,
+  "report_replay": "scripts/s48_replay.py",
+  "expected_vs_completed": {
+    "coverage": [
+      88,
+      88
+    ],
+    "k_age": [
+      88,
+      88
+    ],
+    "common_detection": [
+      88,
+      0
+    ],
+    "acm_pairs": [
+      32,
+      0
+    ],
+    "residual_counts": [
+      192,
+      0
+    ],
+    "idsw_flags": [
+      2585,
+      0
+    ],
+    "G0": [
+      1,
+      0
+    ],
+    "G1": [
+      8,
+      0
+    ],
+    "D": [
+      16,
+      0
+    ]
+  }
+}

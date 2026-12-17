@@ -1,0 +1,27 @@
+[
+  {
+    "status": "OUTSIDE_AUTHORIZED_SCOPE",
+    "stages": [
+      "G0",
+      "G1",
+      "D"
+    ],
+    "reason": "User approved the bounded CPU B completion"
+  },
+  {
+    "status": "REUSED_BY_REFERENCE",
+    "files": [
+      "aggregate_metrics.csv",
+      "per_sequence_metrics.csv",
+      "evidence/scores_all_34_compact.json"
+    ],
+    "reason": "Original S47 v2 official scores. No new scoring"
+  },
+  {
+    "status": "NOT_APPLICABLE",
+    "files": [
+      "learning_curves.csv"
+    ],
+    "reason": "Zero training"
+  }
+]

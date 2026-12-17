@@ -1,0 +1,142 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": [
+    {
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "bytes": 178,
+      "sha256": "bf673bf35eccea233da93a417d720a0c3b997dc2f6450e9f4ba3a0c9423d4408"
+    },
+    {
+      "path": "EXPERIMENT_AUDIT.md",
+      "bytes": 699,
+      "sha256": "bd3bb8bc8a09a0c8024abdae132a8d4a4a7c370fcd256c90f357ea07a4e34c97"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2638,
+      "sha256": "2eb21e15bc28c11c46e9a2f0dde7bc4fb558017e7132700b68156a3b0c7fd28c"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 746,
+      "sha256": "951a61a6bee8b2454fb72b6eaf2754cf24dbd8e422219b17996f3464c3c659b1"
+    },
+    {
+      "path": "diagnostics.json",
+      "bytes": 3334,
+      "sha256": "2970ee68caf3dd8001d53ee5aa1f88638d0e76294729c74226dcde83982df6d5"
+    },
+    {
+      "path": "evidence/a_gt_access.json",
+      "bytes": 137,
+      "sha256": "48e435adc5602b8dcb23d02a82d8c5de8b9837f7b1bb56c28f47d91e858a83be"
+    },
+    {
+      "path": "evidence/a_pre_gt_verification.json",
+      "bytes": 103,
+      "sha256": "6a21f74f03384ae32f65933a624870e4aae868236247768f6bdf08403124eb20"
+    },
+    {
+      "path": "evidence/a_repo_locks.json",
+      "bytes": 6187,
+      "sha256": "c576438709ca7032eb9dce16846b75a3ace2da19523b310a85bab4b91e47ffbb"
+    },
+    {
+      "path": "evidence/a_source_lock.json",
+      "bytes": 1318,
+      "sha256": "003859e46663350c35785d0e21fb00f4bf414fa188a0b378505120f8817aee67"
+    },
+    {
+      "path": "evidence/a_summary.json",
+      "bytes": 2530,
+      "sha256": "a16fd2a25c652abcf610f19c23f3c4ac6f9d365c2b67c627f90ce36e13ed1612"
+    },
+    {
+      "path": "evidence/attempts.json",
+      "bytes": 1656,
+      "sha256": "c6bb3d5ce1df68151cebe2f6e25cd80df1b182329a75c2a772accd691a045bdb"
+    },
+    {
+      "path": "evidence/b_fixtures.json",
+      "bytes": 206,
+      "sha256": "3d9db3e5eb5e4329c464b53ff6e3b9e101b17374775bd156d91d07e0a5f85c94"
+    },
+    {
+      "path": "evidence/b_source_lock.json",
+      "bytes": 1319,
+      "sha256": "f6ac7e909a51a422034f6267e0ea327b78e902ef5dae26bbe14ff10114354865"
+    },
+    {
+      "path": "evidence/coverage.csv",
+      "bytes": 10368,
+      "sha256": "e9fa4579c5ac347dd2775b058124e54371e9cccabd66a9e8f3e6447e7c462afb"
+    },
+    {
+      "path": "evidence/k_age_and_recovery_crosstab.csv",
+      "bytes": 1015872,
+      "sha256": "f034412823c69efe9c0daed42aaabb60291c81700269ab855d9d74274e56666e"
+    },
+    {
+      "path": "evidence/partial_table_summary.json",
+      "bytes": 1978,
+      "sha256": "74860f99a6fffc217d514151097ea84b889e97509fb7eb60898af3cba0dc0de4"
+    },
+    {
+      "path": "evidence/stage_a_pass.json",
+      "bytes": 203,
+      "sha256": "82c71d68a9211e53c3a29bb0e8a8476c006ed5752c69b1f54d61b3ac6741984c"
+    },
+    {
+      "path": "evidence/stage_stop.json",
+      "bytes": 557,
+      "sha256": "0217086b51011592c522ad4a13dd614d33b328b1513bf414fa5d5148aceaa7da"
+    },
+    {
+      "path": "evidence/start.json",
+      "bytes": 262,
+      "sha256": "f889e6d865043b4cee3c4e24b84330b4307d797ea2af2adb6ff3d7d95f0978c5"
+    },
+    {
+      "path": "findings.json",
+      "bytes": 2302,
+      "sha256": "649c2e96130d83bc49b43e8748be7edea48f4a3aa555629bde67c8ccef95bc3d"
+    },
+    {
+      "path": "omissions.json",
+      "bytes": 1013,
+      "sha256": "d526df548f1940fa77ec35f8dcd7f739c3af9f55ef8e395a7c63b2f3e76fe69a"
+    },
+    {
+      "path": "report.json",
+      "bytes": 5011,
+      "sha256": "bf624f8ef9fc7b2c6fba088370d62a3c6da0691ff44898288dc8b842ba3f4011"
+    },
+    {
+      "path": "run_manifest.json",
+      "bytes": 4976,
+      "sha256": "b2a5afe8198ae681eefb5c74b614ee282e1546f3d46630c32884177444b87e9f"
+    }
+  ],
+  "data_disk_inputs": [
+    {
+      "path": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0/summary.json",
+      "bytes": 2530,
+      "sha256": "a16fd2a25c652abcf610f19c23f3c4ac6f9d365c2b67c627f90ce36e13ed1612"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0/coverage.csv",
+      "bytes": 10368,
+      "sha256": "e9fa4579c5ac347dd2775b058124e54371e9cccabd66a9e8f3e6447e7c462afb"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0/k_age_and_recovery_crosstab.csv",
+      "bytes": 1015872,
+      "sha256": "f034412823c69efe9c0daed42aaabb60291c81700269ab855d9d74274e56666e"
+    },
+    {
+      "path": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0/attempt.json",
+      "bytes": 777,
+      "sha256": "f19ac199c6b4632cf749f921a725d213a113af2275df4627aea846824184b37b"
+    }
+  ]
+}

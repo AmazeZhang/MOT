@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-17T16:38:40.609394+08:00",
+  "git_head": "c297fc0a4d7e36a37ae25919c8460dab9b2713b7",
+  "protocol_sha256": "3ee41fb8b4fdf38f245fba65c003cf9841cc67b5d5b5c189ec63129a3c87adf2",
+  "sources": {
+    "scripts/s48_stage_b.py": {
+      "bytes": 13984,
+      "sha256": "34cb23fed29c95ecc4679b64075dad086b324506363db6431f5e9ca6a209bb23"
+    },
+    "scripts/s48_runtime.py": {
+      "bytes": 4065,
+      "sha256": "a76db8102db537d9407656991540dfd6231e6f66f60569aa8ea6b5b01b0ef32f"
+    },
+    "scripts/s48_run.py": {
+      "bytes": 5148,
+      "sha256": "d95b6c75742d7958dc155504ecf53f98abae30f51b1869674c44a9ba9514df9f"
+    },
+    "scripts/s48_identity_contract.py": {
+      "bytes": 5088,
+      "sha256": "c17a0b4405dbe9a152a0bc5f2214122d992bdd483c2221d4910ef27e537e836e"
+    }
+  },
+  "commands": {
+    "B": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s48_stage_b.py",
+      "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0"
+    ]
+  },
+  "tracked_source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "known_results": "Scores and review already inspected. 88 rollouts scored once, 11/18 numerical gates for S4, no formal winner. Original C diagnostics failed. Preserve PARTIAL / INCONCLUSIVE."
+}

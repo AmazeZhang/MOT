@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-17T17:00:42.250511+08:00",
+  "historical_artifacts": {
+    "passed": true,
+    "predictions_verified": 272,
+    "caches_verified": 88,
+    "ledgers_verified": 88
+  },
+  "gt_source_sha256": "dd7314832c1bfe1f8e3325379491f391e7a222898c49282bdd83affeaeacee20",
+  "reused_tables": {
+    "coverage.csv": {
+      "bytes": 10368,
+      "sha256": "e9fa4579c5ac347dd2775b058124e54371e9cccabd66a9e8f3e6447e7c462afb"
+    },
+    "k_age_and_recovery_crosstab.csv": {
+      "bytes": 1015872,
+      "sha256": "f034412823c69efe9c0daed42aaabb60291c81700269ab855d9d74274e56666e"
+    }
+  },
+  "parent_report_sha256": "843ad1c1e5d4d5418ad8abe054c556200fa146005667433f809e6c224f6192b5",
+  "fixtures": [
+    "gap_30_31",
+    "independent_tid_renaming",
+    "empty_denominator",
+    "duplicate_detection",
+    "different_active_sets"
+  ]
+}

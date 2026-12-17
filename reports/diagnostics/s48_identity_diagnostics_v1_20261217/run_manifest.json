@@ -1,0 +1,149 @@
+{
+  "schema_version": "mot-report-v1",
+  "run_id": "s48_identity_diagnostics_v1_20261217",
+  "parent_run": "s47_online_lifecycle_v2_20261217",
+  "status": "PARTIAL",
+  "decision": "INCONCLUSIVE",
+  "stages": {
+    "A": "PASS",
+    "B": "PARTIAL",
+    "G0": "NOT_RUN",
+    "G1": "NOT_RUN",
+    "D": "NOT_RUN",
+    "R": "COMPLETE"
+  },
+  "data_scope": {
+    "split": "motion_dev8",
+    "frames": {
+      "dancetrack0012": 1203,
+      "dancetrack0020": 583,
+      "dancetrack0024": 763,
+      "dancetrack0033": 803,
+      "dancetrack0037": 1203,
+      "dancetrack0044": 1203,
+      "dancetrack0053": 1204,
+      "dancetrack0086": 603
+    }
+  },
+  "protocol": {
+    "path": "manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml",
+    "sha256": "3ee41fb8b4fdf38f245fba65c003cf9841cc67b5d5b5c189ec63129a3c87adf2"
+  },
+  "attempts": [
+    {
+      "stage": "A",
+      "attempt_id": "a_r0",
+      "started_at": "2026-12-17T13:26:27.516320+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s48_stage_a.py",
+        "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0"
+      ],
+      "status": "COMPLETED",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_cuda0": null,
+      "cwd": "/home/imc/yzy/MOT",
+      "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/a_r0",
+      "pid": 2551162,
+      "exit_code": 0,
+      "ended_at": "2026-12-17T13:27:00.130363+08:00",
+      "wall_s": 32.614040543092415,
+      "gpu_s": 0.0,
+      "peak_process_mib": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "b_r0",
+      "started_at": "2026-12-17T16:38:40.629155+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s48_stage_b.py",
+        "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0"
+      ],
+      "status": "FAILED",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_cuda0": null,
+      "cwd": "/home/imc/yzy/MOT",
+      "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_r0",
+      "pid": 2653297,
+      "exit_code": -15,
+      "ended_at": "2026-12-17T16:39:08.899731+08:00",
+      "wall_s": 28.270571772009134,
+      "gpu_s": 0.0,
+      "peak_process_mib": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "omissions": [
+    {
+      "group": "B",
+      "files": [
+        "common_detection.csv",
+        "acm_pairs.csv",
+        "residual_counts.csv",
+        "idsw_flags.csv.gz",
+        "clear_gt_duration.csv",
+        "clear_new_tid_holds.csv",
+        "pair_cases.jsonl",
+        "pair_case_sampling.json"
+      ],
+      "reason": "Wall deadline before publication",
+      "status": "NOT_COMPLETED"
+    },
+    {
+      "group": "G0/G1/D",
+      "files": [
+        "paired blind frames",
+        "same-state counts",
+        "probe cases"
+      ],
+      "reason": "B incomplete and cumulative deadline elapsed",
+      "status": "NOT_RUN"
+    },
+    {
+      "group": "tracking metrics",
+      "files": [
+        "aggregate_metrics.csv",
+        "per_sequence_metrics.csv"
+      ],
+      "reason": "Reference the already scored S47 v2 official tables; no new scoring",
+      "status": "REUSED_BY_REFERENCE"
+    },
+    {
+      "group": "training and checkpoint selection",
+      "files": [
+        "learning_curves.csv"
+      ],
+      "reason": "Frozen offline diagnostics",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "prior_official_scores": {
+    "aggregate_metrics.csv": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/aggregate_metrics.csv",
+      "sha256": "ceda19629f5ee318306b4fba4426a1daed6897647dcf54d5f1496c2e4f9e4835"
+    },
+    "per_sequence_metrics.csv": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/per_sequence_metrics.csv",
+      "sha256": "a99142c6a628f248e4e2d39c50425d3cbe098220466e8721336662d7132d2460"
+    },
+    "evidence/scores_all_34_compact.json": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/scores_all_34_compact.json",
+      "sha256": "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c"
+    }
+  },
+  "new_official_trackeval_runs": 0,
+  "new_online_rollouts": 0,
+  "gpu_s": 0.0,
+  "known_old_results": "Scores and review already inspected. 88 rollouts scored once, 11/18 numerical gates for S4, no formal winner. Original C diagnostics failed. Preserve PARTIAL / INCONCLUSIVE.",
+  "next_action": "Archive verified tables. Any recovery of missing diagnostics requires a new bounded handoff.",
+  "report_validation_measured_wall_s": 11858.76475180895,
+  "stage_budget_s": 11700,
+  "total_budget_s": 14400,
+  "report_checked_at": "2026-12-17T16:41:47.055081+08:00"
+}

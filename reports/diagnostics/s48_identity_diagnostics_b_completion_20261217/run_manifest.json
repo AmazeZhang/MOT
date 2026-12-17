@@ -1,0 +1,65 @@
+{
+  "run_id": "b_completion_r0",
+  "parent_attempt": "b_r0",
+  "status": "COMPLETED",
+  "decision": "B_ACCEPTED",
+  "stage_completed": "B",
+  "protocol": "manifests/protocols/s48_identity_diagnostics_b_completion_20261217.yaml",
+  "protocol_sha256": "fc05b398f77323d5463c6ae86f7d786fa1fe471679e1b6dd35eb9e8d8194ccf1",
+  "parent_original_outcome": "S48 v1 PARTIAL / INCONCLUSIVE retained",
+  "scope": "Stage B retrospective CPU diagnostics on the original motion_dev8 runs",
+  "resources": {
+    "gpu_s": 0.0,
+    "b_worker_wall_s": 77.76564219291322,
+    "wall_through_handoff_s": 271.8104030888062,
+    "host_rss_gib_peak_worker_tree": 1.4538192749023438,
+    "wall_through_final_validation_s": 697.9467820657883
+  },
+  "attempts": [
+    {
+      "stage": "B_completion",
+      "attempt_id": "b_completion_r0",
+      "started_at": "2026-12-17T17:00:37.537650+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s48_b_completion.py",
+        "worker",
+        "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_completion_r0"
+      ],
+      "status": "COMPLETED",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_cuda0": null,
+      "cwd": "/home/imc/yzy/MOT",
+      "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_completion_r0",
+      "pid": 2665673,
+      "exit_code": 0,
+      "ended_at": "2026-12-17T17:01:55.303297+08:00",
+      "wall_s": 77.76564219291322,
+      "gpu_s": 0.0,
+      "peak_process_mib": 0,
+      "log_sha256": "bad378c5ade5a444828623e561c73c88b3f57150927c1ff079199c370d025892"
+    }
+  ],
+  "inherited_scores": {
+    "aggregate_metrics.csv": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/aggregate_metrics.csv",
+      "sha256": "ceda19629f5ee318306b4fba4426a1daed6897647dcf54d5f1496c2e4f9e4835"
+    },
+    "per_sequence_metrics.csv": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/per_sequence_metrics.csv",
+      "sha256": "a99142c6a628f248e4e2d39c50425d3cbe098220466e8721336662d7132d2460"
+    },
+    "evidence/scores_all_34_compact.json": {
+      "path": "reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/scores_all_34_compact.json",
+      "sha256": "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c"
+    }
+  },
+  "score_runs": 0,
+  "tracking_runs": 0,
+  "checkpoints": 0,
+  "next_action": "Research-side review of B evidence, stop after publication",
+  "final_validation_at": "2026-12-17T17:10:49.581136+08:00",
+  "audit": "WARN_SAME_FAMILY_PROVISIONAL"
+}

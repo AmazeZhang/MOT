@@ -1,0 +1,25 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-17_run02/",
+  "checks": {
+    "gt_provenance": "PASS",
+    "comparisons_and_denominators": "PASS",
+    "clear_residuals": "PASS",
+    "coverage": "PASS",
+    "execution_boundary": "PASS",
+    "report_source_provenance": "WARN"
+  },
+  "warning": "Reporting and replay source were outside the pre-run B source lock, now snapshotted retrospectively.",
+  "deterministic_checks": {
+    "switches": 2585,
+    "arm_video_switch_strata": 24,
+    "locked_worker_files": 11,
+    "new_trackeval_runs": 0,
+    "official_score_reproduction": "NOT_RUN"
+  }
+}

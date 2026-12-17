@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "at": "2026-12-17T13:26:58.758219+08:00",
+  "wall_seconds": 31.08680209494196,
+  "manifest_files": 99,
+  "investigated_old_ledgers": 88,
+  "metric_values_equal": 2754,
+  "parent_scores_sha256": "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c",
+  "predictions_caches_ledgers": {
+    "passed": true,
+    "predictions_verified": 272,
+    "caches_verified": 88,
+    "ledgers_verified": 88
+  },
+  "gt": {
+    "source": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_c/dev8_gt.npz",
+    "source_sha256": "dd7314832c1bfe1f8e3325379491f391e7a222898c49282bdd83affeaeacee20",
+    "gt_sha256": {
+      "dancetrack0012": "b8f0e4e45424449161b04113b636e4b8f0dd81ce5c46df3843034e11e88405a6",
+      "dancetrack0020": "c0a33bc598c91f87c86d78464d68af92eba5799e6f54d0e434e7adfc72eee19f",
+      "dancetrack0024": "879c7fe5f9af4717edc6fed89d04bf65270740d2271bdf9a78a16d9fa6ef7e74",
+      "dancetrack0033": "1c640d70c5c64eac046276bdb2dc27a9ab15317fd616467133e92634a0923114",
+      "dancetrack0037": "f3bb39a3ba9a8692c6f107f579b16b89b2b1621d7c5093e540f2b3355471d607",
+      "dancetrack0044": "9f7eb4db67ed1c469e6afef589db12c74e1d083e144475cb0ba15c0ccee1589f",
+      "dancetrack0053": "0f79ce4d07c40af19290d32631d152cdaf2d10c3ab7ddfb4c36ccf0547d45e08",
+      "dancetrack0086": "9f52ec7225974e80916fd22856fbbb656b2810594aede1f9a69302b6b45da0b7"
+    },
+    "reexported_array_count": 24,
+    "pedestrian_frames_by_sequence": {
+      "dancetrack0012": 13032,
+      "dancetrack0020": 20174,
+      "dancetrack0024": 4512,
+      "dancetrack0033": 6237,
+      "dancetrack0037": 8305,
+      "dancetrack0044": 13389,
+      "dancetrack0053": 5954,
+      "dancetrack0086": 9496
+    },
+    "pedestrian_frames": 81099
+  },
+  "score_env": {
+    "python": "3.12.2",
+    "packages": {
+      "torch": "2.2.2",
+      "torchvision": "0.17.2",
+      "numpy": "1.26.4",
+      "scipy": "1.14.1",
+      "cv2": "4.10.0",
+      "yaml": "6.0.1"
+    }
+  },
+  "trackeval_commit": "ffc0e905ac196a603027eca8d18fb0dff48c8bcc",
+  "detector_ckpt_sha256": "72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2",
+  "gpu_inputs": {
+    "eligible": true,
+    "sam_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "images_verified": 7565,
+    "env": {
+      "python": "3.11.15",
+      "packages": {
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "numpy": "1.26.4",
+        "scipy": "1.17.1",
+        "cv2": "4.11.0",
+        "yaml": "6.0.4"
+      }
+    }
+  },
+  "next": "B"
+}

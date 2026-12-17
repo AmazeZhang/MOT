@@ -1,0 +1,25 @@
+{
+  "stage": "B_completion",
+  "attempt_id": "b_completion_r0",
+  "started_at": "2026-12-17T17:00:37.537650+08:00",
+  "command": [
+    "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "-B",
+    "scripts/s48_b_completion.py",
+    "worker",
+    "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_completion_r0"
+  ],
+  "status": "COMPLETED",
+  "cuda_visible_devices": "",
+  "cuda_device_order": null,
+  "logical_cuda0": null,
+  "cwd": "/home/imc/yzy/MOT",
+  "output": "/media/imc/data/mot-data/runs/s48_identity_diagnostics_v1_20261217/attempts/b_completion_r0",
+  "pid": 2665673,
+  "exit_code": 0,
+  "ended_at": "2026-12-17T17:01:55.303297+08:00",
+  "wall_s": 77.76564219291322,
+  "gpu_s": 0.0,
+  "peak_process_mib": 0,
+  "log_sha256": "bad378c5ade5a444828623e561c73c88b3f57150927c1ff079199c370d025892"
+}

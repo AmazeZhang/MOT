@@ -1,10 +1,20 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S48 v1 身份诊断补证与长期锚点配对检验
+## 当前 · 2026-12-17 · S48 v1 B 补齐 `B_ACCEPTED`
 
-**用户下发后从 A 开始，设计已冻结，尚未运行。** [服务器任务书](S48_IDENTITY_DIAGNOSTICS_TASK.md) · [版本协议](../../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml) · [本地已测的算术接口](../../scripts/s48_identity_contract.py) · [前置权威回传](../../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md)
+[权威回传](../../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/README.md) · [续跑任务](S48_B_COMPLETION_TASK.md) · [增补协议](../../manifests/protocols/s48_identity_diagnostics_b_completion_20261217.yaml) · [原轮停机档案](../../reports/diagnostics/s48_identity_diagnostics_v1_20261217/README.md)
 
-服务器负责实现独立入口并锁定运行配置。总墙钟 4 小时含实现和回传。A 核验只读输入，B 优先补齐 S47 的共同检测、2,585 条切换、残余画像、案例和四组 A 配对。B 单独封存后，验收和预算允许即自动执行 G 的 S2 同状态 GPU 检验，先冒烟再八段，D 离线判门。失败或无余量直接进 R，保留 B。只读历史输入，不运行旧调度器，不重评，不改原判。R 回传至 `reports/diagnostics/s48_identity_diagnostics_v1_20261217/` 后停止。
+用户授权 45 分钟 CPU 补证后，`b_completion_r0` 复用 88 行覆盖和 88 行锚龄/恢复表，补齐 88 行共同检测、32 行 A 配对、192 行残余画像、2,585 条 CLEAR 切换及持有时长，共 28 个案例。CLEAR 逐段计数与原评分一致。S47 分数和原轮停机记录保留。G/D 未启动，本次实用 0 GPUh。
+
+四组 A 配对的共同检测连续性净变化依次为 −91、+9、−51、+36。下一步由研究端用逐段配对表和连带身份案例审阅长期记忆的收益和损伤。 [配对表](../../reports/diagnostics/s48_identity_diagnostics_b_completion_20261217/evidence/acm_pairs.csv)
+
+## 历史 · 2026-12-17 · S48 v1 `PARTIAL / INCONCLUSIVE`
+
+[权威回传](../../reports/diagnostics/s48_identity_diagnostics_v1_20261217/README.md) · [任务书](S48_IDENTITY_DIAGNOSTICS_TASK.md) · [冻结协议](../../manifests/protocols/s48_identity_diagnostics_v1_20261217.yaml)
+
+A 核验通过，复验历史 448 个文件、2,754 个官方数值及 81,099 个行人帧。首次 B 启动因自动审批额度用尽未执行。审批恢复后，`b_r0` 在累计 11,700 秒截止前完成 88/88 行覆盖和 88/88 行锚龄/恢复表，运行 28.27 秒后停止。两张表已按旧账本逐项复核。共同检测、四组 A 配对、CLEAR 画像与案例未落盘，G0/G1/D 均未启动，S48 用量为 0 GPUh。
+
+下一步归档已有两张表。其余只读补证若仍需执行，须由研究端重新下发带有新截止时间的任务。 [停机与覆盖](../../reports/diagnostics/s48_identity_diagnostics_v1_20261217/evidence/stage_stop.json)
 
 ## 历史 · 2026-12-17 · S47 v2 已复核归档，维持 `PARTIAL / INCONCLUSIVE`
 
