@@ -1,0 +1,310 @@
+{
+  "original": {
+    "passed": true,
+    "birth_rows_checked": 7,
+    "same_frame_checked": 5,
+    "memory_cases_checked": 3,
+    "overlap_cases_checked": 4,
+    "arbitration_cases_checked": 5,
+    "factorial_checked": true
+  },
+  "correction": {
+    "passed": true,
+    "reprompt_rows_checked": 9,
+    "empty_mask_fallback_checked": true,
+    "bounded_acm_t1216_checked": true,
+    "numpy_float32_boundary_checked": true,
+    "synthetic_export_cases_checked": [
+      "pass",
+      "miss_one",
+      "missing",
+      "tie"
+    ],
+    "tamper_1byte_rejected_before_scoring": true,
+    "stopped_bundle_export_checked": true
+  },
+  "budget": [
+    {
+      "id": "no_s7",
+      "state": "NEED_S7",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 44185.25449526759,
+      "wall_s": 7660.777030389053,
+      "disk_GiB": 2.4852968446629227,
+      "peak_GiB": 7.878375,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "old_limits_must_not_stop",
+      "state": "FITS",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 64291.13207547169,
+      "wall_s": 11064.871355060033,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "longer_run",
+      "state": "FITS",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 107111.88679245283,
+      "wall_s": 18314.785591766722,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "exact_b_cap",
+      "state": "FITS",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 129600.0,
+      "wall_s": 22109.75,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "above_b_cap",
+      "state": "OVER_CAP",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 129600.006,
+      "wall_s": 22109.751,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": false,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "b_cap",
+      "state": "OVER_CAP",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 132804.3396226415,
+      "wall_s": 22664.73413379074,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": false,
+        "total_gpu": false,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "wall_limit",
+      "state": "OVER_CAP",
+      "loads": {
+        "1": 41637,
+        "2": 41578
+      },
+      "gpu_s": 64251.13207547169,
+      "wall_s": 32328.336192109775,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": false,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": true
+      }
+    },
+    {
+      "id": "memory",
+      "state": "OVER_CAP",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 64291.13207547169,
+      "wall_s": 11064.871355060033,
+      "disk_GiB": 3.9879935529996766,
+      "peak_GiB": 18.75,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": true,
+        "total_disk": true,
+        "vram": false
+      }
+    },
+    {
+      "id": "disk",
+      "state": "OVER_CAP",
+      "loads": {
+        "1": 13579,
+        "2": 14007,
+        "3": 14048,
+        "4": 13986,
+        "6": 13506,
+        "7": 14089
+      },
+      "gpu_s": 64291.13207547169,
+      "wall_s": 11064.871355060033,
+      "disk_GiB": 23.927961317998058,
+      "peak_GiB": 11.25,
+      "checks": {
+        "a1_gpu": true,
+        "b_gpu": true,
+        "total_gpu": true,
+        "total_wall": true,
+        "b_disk": false,
+        "total_disk": false,
+        "vram": true
+      }
+    },
+    {
+      "id": "banned",
+      "state": "ValueError"
+    },
+    {
+      "id": "desktop",
+      "state": "ValueError"
+    },
+    {
+      "id": "duplicated",
+      "state": "ValueError"
+    },
+    {
+      "id": "empty",
+      "state": "ValueError"
+    },
+    {
+      "id": "bad_time",
+      "state": "ValueError"
+    }
+  ],
+  "report": [
+    {
+      "id": "pass",
+      "decision": "ELIGIBLE_FOR_SEPARATE_CONFIRMATION",
+      "winner_arm": "S7",
+      "gates_passed_count": 18,
+      "artifacts_verified": 16,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272,
+      "effects_recomputed": 621
+    },
+    {
+      "id": "miss_one",
+      "decision": "STOP_LIFECYCLE_V1",
+      "winner_arm": "S7",
+      "gates_passed_count": 17,
+      "artifacts_verified": 16,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272,
+      "effects_recomputed": 621
+    },
+    {
+      "id": "missing",
+      "decision": "INCONCLUSIVE",
+      "winner_arm": null,
+      "gates_passed_count": null,
+      "artifacts_verified": 13,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272
+    },
+    {
+      "id": "tie",
+      "decision": "ELIGIBLE_FOR_SEPARATE_CONFIRMATION",
+      "winner_arm": "S1",
+      "gates_passed_count": 18,
+      "artifacts_verified": 16,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272,
+      "effects_recomputed": 621
+    }
+  ]
+}

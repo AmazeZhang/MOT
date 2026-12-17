@@ -1,0 +1,48 @@
+{
+  "stages": {
+    "A0": {
+      "wall_seconds": 14.510380876017734,
+      "gpu_seconds": 0,
+      "disk_gib": 0.0009768083691596985,
+      "peak_process_mib": null,
+      "peak_host_rss_gib": 0.8963775634765625
+    },
+    "A1": {
+      "wall_seconds": 639.492917999858,
+      "gpu_seconds": 635.6846313828137,
+      "disk_gib": 0.019727270118892193,
+      "peak_process_mib": 13412.0,
+      "peak_host_rss_gib": 2.0866546630859375
+    },
+    "B": {
+      "wall_seconds": 2502.4928032679018,
+      "gpu_seconds": 13345.811428077053,
+      "disk_gib": 0.5485249133780599,
+      "peak_process_mib": 14844.0,
+      "peak_host_rss_gib": 9.392459869384766
+    },
+    "C": {
+      "wall_seconds": 287.7966942479834,
+      "gpu_seconds": 0.0,
+      "disk_gib": 0.001509302295744419,
+      "peak_process_mib": null,
+      "peak_host_rss_gib": 1.4573135375976562
+    }
+  },
+  "wall_seconds": 4300.690414275043,
+  "total_gpu_seconds": 13981.496059459867,
+  "disk_gib": 0.5713067352771759,
+  "prior": {
+    "v1_gpu_hours": 0.10176,
+    "v1_1_gpu_hours": 0.089285
+  },
+  "at": "2026-12-17T12:41:01.220641+08:00",
+  "report_replay": {
+    "decision": "INCONCLUSIVE",
+    "winner_arm": null,
+    "gates_passed_count": null,
+    "artifacts_verified": 87,
+    "aggregate_rows": 34,
+    "per_sequence_rows": 272
+  }
+}

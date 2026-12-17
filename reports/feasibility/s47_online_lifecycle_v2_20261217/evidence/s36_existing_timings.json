@@ -1,0 +1,97 @@
+{
+  "source": "S36 train40_s0_rollout/meta/A0_S0_PERSISTENT_SAM2",
+  "scope": "Historical S36 loop only, excludes serialization and S47 changes",
+  "valid": 8,
+  "expected": 8,
+  "records": [
+    {
+      "sequence": "dancetrack0012",
+      "status": "OK",
+      "sha256": "d6f429dc96dc9a01e9af1eff14bb8b8590189f634f31ddd3b37ab5343633b08c",
+      "frames": 1203,
+      "row_count": 12390,
+      "physical_gpu": 6,
+      "elapsed_seconds": 171.62324199301656,
+      "fps": 7.0095401184004595
+    },
+    {
+      "sequence": "dancetrack0020",
+      "status": "OK",
+      "sha256": "c8df4238c8bee08ea3606b4276f86b46f4926ed0bd163068ff5036344e7f01ab",
+      "frames": 583,
+      "row_count": 18423,
+      "physical_gpu": 2,
+      "elapsed_seconds": 197.27110264101066,
+      "fps": 2.955323877623018
+    },
+    {
+      "sequence": "dancetrack0024",
+      "status": "OK",
+      "sha256": "3232240dcbc992e4b2640a1e38e72f0e11c5edcaccb833491d3a4be0fdd93ca0",
+      "frames": 763,
+      "row_count": 4525,
+      "physical_gpu": 4,
+      "elapsed_seconds": 69.2625318330247,
+      "fps": 11.016057019679984
+    },
+    {
+      "sequence": "dancetrack0033",
+      "status": "OK",
+      "sha256": "cbf32f87169077ef864499ad54f74a145f62dd27d9acb9bfc4f3489b5df905b3",
+      "frames": 803,
+      "row_count": 6069,
+      "physical_gpu": 3,
+      "elapsed_seconds": 93.38672259589657,
+      "fps": 8.598652760036831
+    },
+    {
+      "sequence": "dancetrack0037",
+      "status": "OK",
+      "sha256": "8d545c578a602919054e9893803c5837703c9005fe0e1f7c5900304d6c53d6a5",
+      "frames": 1203,
+      "row_count": 8250,
+      "physical_gpu": 3,
+      "elapsed_seconds": 128.34576618799474,
+      "fps": 9.373117912108633
+    },
+    {
+      "sequence": "dancetrack0044",
+      "status": "OK",
+      "sha256": "c01811a30d465ecba5992a68bce3ac2fab011dcb57f6c293402e0b6cbc60afd2",
+      "frames": 1203,
+      "row_count": 13749,
+      "physical_gpu": 2,
+      "elapsed_seconds": 209.33010176196694,
+      "fps": 5.746904004126234
+    },
+    {
+      "sequence": "dancetrack0053",
+      "status": "OK",
+      "sha256": "2848eaba848d3126e29b9166284dc8839f7ea071b466721a22abdc604af84f85",
+      "frames": 1204,
+      "row_count": 5961,
+      "physical_gpu": 7,
+      "elapsed_seconds": 104.27886301907711,
+      "fps": 11.545964015542982
+    },
+    {
+      "sequence": "dancetrack0086",
+      "status": "OK",
+      "sha256": "32f1dc8f6d053e65b6e412d59161b2d25670bb933489a4713324d129c4302dd9",
+      "frames": 603,
+      "row_count": 9182,
+      "physical_gpu": 3,
+      "elapsed_seconds": 108.26088065002114,
+      "fps": 5.5698789477737565
+    }
+  ],
+  "dev8_loop_seconds": 1081.7592106820084,
+  "dev8_fps": 6.993238352211998,
+  "ratio_0020_to_dev8_seconds_per_frame": 2.3663187663332166,
+  "command": [
+    "python3",
+    "-B",
+    "scripts/collect_s36_dev8_timing.py"
+  ],
+  "lookup_seconds": 0.03028493607416749
+}

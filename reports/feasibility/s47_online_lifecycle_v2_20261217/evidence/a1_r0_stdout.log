@@ -1,0 +1,38 @@
+A1 s36_297: REUSED PASS
+A1 fp32_24: REUSED PASS
+A1 bf16_24: REUSED PASS
+A1 edge_tests: REUSED PASS
+A1 S0 smoke: REUSED PASS. Starting new S7
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s47v2_worker.py", line 314, in <module>
+    main()
+  File "/home/imc/yzy/MOT/scripts/s47v2_worker.py", line 303, in main
+    a1(int(physical), uuid)
+  File "/home/imc/yzy/MOT/scripts/s47v2_worker.py", line 199, in a1
+    s7 = smoke(root, models, "S7", {})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47v2_worker.py", line 117, in smoke
+    result = run_s47r_sequence(models, seq, arm=arm, max_frame=frames, save_cache_path=cache, save_ledger_path=ledger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47r_engine.py", line 1376, in run_s47r_sequence
+    json.dump({"seq": seq, "arm": arm, "counters": counters, "write_events": write_events, "frames": frame_logs}, gf, allow_nan=False)
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/imc/yzy/agent/.tools/uv-python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable

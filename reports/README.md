@@ -1,4 +1,4 @@
-> [S47 v2 完整消融计划](../docs/a2a/S47_ONLINE_LIFECYCLE_V2_TASK.md)和[协议](../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml)已冻结，尚无 v2 结果。S36 计时补录并入 A0。最近的实际回传仍为 [v1.1](feasibility/s47_online_lifecycle_v1_1_20261216/README.md)。
+> [S47 v2 正式回传](feasibility/s47_online_lifecycle_v2_20261217/README.md) · **`PARTIAL / INCONCLUSIVE`**。88/88 正式闭环和 34/34 总体、272/272 逐段评分完成，四锚点核对精确一致。C 残余诊断因分数索引错误依规停止。只读复算 `S4_MIX` 通过 11/18 项数值门。
 
 > [S47 v1.1 研究端复核](../docs/research/s47_v1_1_review_20261217.md)维持 INCONCLUSIVE。S0 在 0020 恢复历史输出，资源门提前触发，S7 与 B/C 均未运行。[八段工作量表](../docs/research/s47_v1_1_dev8_workload_20261217.csv)仅列历史输出量和唯一实测的 S0 冒烟，未补造耗时或成绩。
 

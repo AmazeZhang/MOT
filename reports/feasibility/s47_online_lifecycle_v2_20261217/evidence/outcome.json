@@ -1,0 +1,26 @@
+{
+  "stage": "C",
+  "reason": "Stage C CLEAR residual diagnostics stopped with KeyError: 'dancetrack0012'. A nested score object was passed to a condition → video → metrics lookup.",
+  "complete": false,
+  "gt_read": true,
+  "deviations": [
+    {
+      "id": "repair_001",
+      "scope": "ledger JSON scalar encoding only",
+      "scores_previously_inspected": false
+    }
+  ],
+  "at": "2026-12-17T12:41:01.221245+08:00",
+  "original_supervisor_reason": "StageStop: C worker exited unsuccessfully: [('v2_c_r0', 1)]",
+  "phase_status": {
+    "A0": "COMPLETED",
+    "A1": "COMPLETED_AFTER_ONE_COMPATIBILITY_REPAIR",
+    "B": "COMPLETED",
+    "C_TrackEval": "COMPLETED",
+    "C_anchor_parity": "COMPLETED",
+    "C_CLEAR_residuals": "FAILED",
+    "C_common_detection_export": "NOT_RUN",
+    "C_cases_export": "NOT_RUN"
+  },
+  "next_action": "Archive the partial v2 result and review the numeric gate misses using existing scores."
+}

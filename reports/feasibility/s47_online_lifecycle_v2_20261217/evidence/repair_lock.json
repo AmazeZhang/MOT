@@ -1,0 +1,32 @@
+{
+  "repair_id": "repair_001",
+  "parent_attempt_id": "v2_a1_physical1_r0",
+  "superseding_attempt_id": "v2_a1_physical1_r1",
+  "changed_sources": {
+    "scripts/s47v2_run.py": {
+      "previous_sha256": "e5c22a300f08fb11547eb9cc74137ba8764706fe662b7fdca2336febba833840",
+      "repaired_sha256": "74d7977ab4ce94848f73546309a385c4f34674e01c447dd2cc0e2c4b9c4328b9"
+    },
+    "scripts/s47v2_runtime.py": {
+      "previous_sha256": "41e2a85c78d299aa2d66d359adfdc1e62a8f1e2440bf52a6b14cfe013ba6f5ad",
+      "repaired_sha256": "32aa6bce781bc6b3b71682813a1c354fe69878a05f6610dc16aeef3b101b71f6"
+    },
+    "scripts/s47v2_worker.py": {
+      "previous_sha256": "723cb9df7e5abfb260ec33c098322b328d1e8dd43f0532d9b3d6869de9ca6360",
+      "repaired_sha256": "61434decc625937568fdf5c9c817db108724e9c272615ce7c705d6442f9acd5e"
+    },
+    "scripts/s47v2_report.py": {
+      "previous_sha256": "80ad352f19f40ad82388704dd0e558ca8c6ecff65d6a6f5f2c5444602a981ead",
+      "repaired_sha256": "961b66fe7321c4ef0bc67696d926d5068083c0574e6f544ecddbe1ae0bee6494"
+    },
+    "scripts/s47v2_serialization.py": {
+      "previous_sha256": null,
+      "repaired_sha256": "daa00a5ebf86fbbb3d81ec84559f8b1e966bb4418bf95afba7e858d3ad925bc3"
+    }
+  },
+  "repair_authority": "v2 compatibility_repairs=1",
+  "patch_sha256": "8fa262d9b901e374819ecc4c41089bbe8418e5550cf87506b82a5d86aabe1820",
+  "fixture_sha256": "65c7e41691fad5c05b4a24b2590a5bcafe468eac17d58bcc374d1562d9ce95f3",
+  "locked_at": "2026-12-17T11:48:06.794299+08:00",
+  "scores_previously_inspected": false
+}

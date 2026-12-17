@@ -1,12 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S47 v2 完整闭环，设计冻结，待用户下发，未运行
+## 当前 · 2026-12-17 · S47 v2 `PARTIAL` / `INCONCLUSIVE`
 
-[服务器任务书](S47_ONLINE_LIFECYCLE_V2_TASK.md) · [完整协议](../../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml) · [预算核算](../../scripts/s47v2_budget.py) · [合成验收用例](../../manifests/fixtures/s47_v2_budget.json)。协议 SHA256 为 `c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0`。最近实际回传仍为 [v1.1 停机包](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md)，S0 单段恢复，S7 未跑，正式闭环 0/88。[研究端复核](../research/s47_v1_1_review_20261217.md)的计时补录已并入 A0，无需单独回信。
+[权威回传](../../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md) · [任务书](S47_ONLINE_LIFECYCLE_V2_TASK.md) · [冻结协议](../../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml) · [完整性审计](../../reports/feasibility/s47_online_lifecycle_v2_20261217/EXPERIMENT_AUDIT.md)
 
-**下一步为用户下发 v2 后，服务器一次完成 A0 → A1 → B → C。** 拉取不启动。服务器先实现隔离入口，统一替换过期预算检查并修复 S7 缺失时的汇总。A0 只读补录 S36 既有计时，缺失按任务书记录并继续。A1 仅核实空闲的物理 1，符合复用条件才沿用 v1.1 已通过的单项验收，必须实跑 S7。仅双组验收与实际排班投影通过才能进入 B。全程不探测或使用物理 0、5。
+A0 和 A1 通过，B 完成 88/88 个新闭环，C 完成一次正式 TrackEval，取得 34/34 个总体和 272/272 条逐段分数，四锚点 36 项核对精确一致。A1 日志序列化问题用完唯一一次兼容修复。C 的 CLEAR 残余诊断在首段分数索引处触发 `KeyError: dancetrack0012`，共同检测、错误画像及案例未完成持久化。依据冻结规则于 C 停止。
 
-B 上限 36 GPUh，A1 另限 0.60 GPUh。整轮含实现和报告共 12 小时，最多六卡并行。保留 11 臂、三视图、88 次新闭环、MIX 唯一 W 及三个参照的 18 项门。C 才能读 GT。只允许一次预算内非科学兼容修复，硬门失效或预计超限立即停止并回传。C 后必停，不自动开展确认或提交榜单。
+只读数值复算中 `S4_MIX` 以 63.7104 HOTA 排名第一，通过 11/18 项数值门。相对 `REF_MK3`，HOTA +0.1833、AssA −0.0619、IDF1 −0.2360 点。下一步由研究端用现有全精度分数归档本轮并复核七项未过的数值门。 [判门表](../../reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/score_only_gates.csv)
 
 ## 历史 · 2026-12-17 · S47 v1.1 研究复核完成，INCONCLUSIVE，单独补录安排已由 v2 取代
 

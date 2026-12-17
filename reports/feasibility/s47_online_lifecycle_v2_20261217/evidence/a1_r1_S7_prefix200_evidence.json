@@ -1,0 +1,77 @@
+{
+  "prefix_checks": {
+    "RAW": true,
+    "MIX": true,
+    "DET": true
+  },
+  "rows_prefix200": 6208,
+  "prefix": {
+    "arm": "S7",
+    "sequence": "dancetrack0020",
+    "frames": 200,
+    "elapsed_seconds": 87.1097474230919,
+    "elapsed_seconds_rounded": 87.1097,
+    "fps": 2.296,
+    "peak_vram_gib": 5.838466644287109,
+    "peak_reserved_gib": 12.51953125,
+    "counters": {
+      "frames": 200,
+      "det_hi": 6514,
+      "det_lo": 477,
+      "matched_hi": 5876,
+      "matched_lo": 138,
+      "recoveries": 21,
+      "reprompted": 0,
+      "reprompted_empty_fallback": 0,
+      "birth_candidates": 617,
+      "birth_accepted": 44,
+      "birth_reject_area": 0,
+      "birth_reject_box": 257,
+      "birth_reject_occ": 147,
+      "birth_reject_empty": 0,
+      "birth_reject_dup": 169,
+      "birth_occ_pass_but_box_fail": 129,
+      "negative_boxes": 163,
+      "negative_points": 473,
+      "same_frame_rechecks": 78,
+      "emitted_rows": 6208,
+      "emitted_without_det": 129,
+      "acm_attempted": 620,
+      "acm_promotions": 574,
+      "acm_extra_reads": 5205,
+      "no_recent_spatial_reads": 44,
+      "no_recent_ptr_reads": 44,
+      "motion_edges": 7,
+      "motion_suppressions": 7,
+      "motion_retirements": 3,
+      "active_object_steps": 6182,
+      "k_counts": {
+        "1": 977,
+        "2": 419,
+        "3": 424,
+        "4": 383,
+        "5": 349,
+        "6": 3630
+      },
+      "acm_extra_with_recovery": 19,
+      "acm_no_recent_spatial_with_recovery": 14,
+      "lost_recovery_attempts": 375,
+      "lost_recovery_reject_no_mask_ell": 42,
+      "lost_recovery_reject_below_028": 263,
+      "lost_recovery_reject_unassigned": 44
+    }
+  },
+  "prefix_elapsed_seconds": 89.04176316806115,
+  "prefix_ledger_checks": {
+    "rows": 6208,
+    "detection_owned_rows": 6079,
+    "actual_multi_anchor_reads": 5540,
+    "promotions": 574,
+    "reprompts": 0,
+    "first_frame_empty_state": true
+  },
+  "prefix_file_hashes": {
+    "S7_0020_prefix200.npz": "4c46ee9234847096e6e15dcefd3a8f4657eccf8be6375cbe762aaa0969783943",
+    "S7_0020_prefix200_ledger.json.gz": "bfea40d105f3ebb8b7b55b9b651a27aae75414d0288032cc4801a98c4eefe9c6"
+  }
+}

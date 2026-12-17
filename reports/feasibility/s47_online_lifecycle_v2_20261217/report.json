@@ -1,0 +1,493 @@
+{
+  "run_manifest": "run_manifest.json",
+  "schema_version": "mot-report-v1",
+  "run_id": "s47_online_lifecycle_v2_20261217",
+  "parent_run_id": "s47_online_lifecycle_v1_1_20261216",
+  "status": "PARTIAL",
+  "final_stage": "C",
+  "decision": "INCONCLUSIVE",
+  "generated_at": "2026-12-17T12:41:01.330575+08:00",
+  "synthetic": false,
+  "winner_arm": null,
+  "gates_passed_count": null,
+  "coverage": {
+    "planned_rollouts": 88,
+    "completed": 88,
+    "failed": 0,
+    "aggregate": 34,
+    "per_sequence": 272
+  },
+  "scope": "motion_dev8",
+  "scope_sequences": {
+    "dancetrack0012": 1203,
+    "dancetrack0020": 583,
+    "dancetrack0024": 763,
+    "dancetrack0033": 803,
+    "dancetrack0037": 1203,
+    "dancetrack0044": 1203,
+    "dancetrack0053": 1204,
+    "dancetrack0086": 603
+  },
+  "seed": 73,
+  "eval_attempt_id": "stage_c_trackeval_34",
+  "code_commit": "5a7dc8404e4990564464e3def39014d9df714337",
+  "command_lock": "evidence/runtime_lock.json",
+  "protocol": {
+    "path": "manifests/protocols/s47_online_lifecycle_v2_20261217.yaml",
+    "sha256": "c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0",
+    "frozen_at": "2026-12-17T10:27:18+08:00",
+    "deviations": [
+      {
+        "id": "repair_001",
+        "scope": "ledger JSON scalar encoding only",
+        "scores_previously_inspected": false
+      }
+    ]
+  },
+  "resources": {
+    "stages": {
+      "A0": {
+        "wall_seconds": 14.510380876017734,
+        "gpu_seconds": 0,
+        "disk_gib": 0.0009768083691596985,
+        "peak_process_mib": null,
+        "peak_host_rss_gib": 0.8963775634765625
+      },
+      "A1": {
+        "wall_seconds": 639.492917999858,
+        "gpu_seconds": 635.6846313828137,
+        "disk_gib": 0.019727270118892193,
+        "peak_process_mib": 13412.0,
+        "peak_host_rss_gib": 2.0866546630859375
+      },
+      "B": {
+        "wall_seconds": 2502.4928032679018,
+        "gpu_seconds": 13345.811428077053,
+        "disk_gib": 0.5485249133780599,
+        "peak_process_mib": 14844.0,
+        "peak_host_rss_gib": 9.392459869384766
+      },
+      "C": {
+        "wall_seconds": 287.7966942479834,
+        "gpu_seconds": 0.0,
+        "disk_gib": 0.001509302295744419,
+        "peak_process_mib": null,
+        "peak_host_rss_gib": 1.4573135375976562
+      }
+    },
+    "wall_seconds": 4300.690414275043,
+    "total_gpu_seconds": 13981.496059459867,
+    "disk_gib": 0.5713067352771759,
+    "prior": {
+      "v1_gpu_hours": 0.10176,
+      "v1_1_gpu_hours": 0.089285
+    },
+    "at": "2026-12-17T12:41:01.220641+08:00",
+    "report_replay": {
+      "decision": "INCONCLUSIVE",
+      "winner_arm": null,
+      "gates_passed_count": null,
+      "artifacts_verified": 87,
+      "aggregate_rows": 34,
+      "per_sequence_rows": 272
+    }
+  },
+  "attempts": [
+    {
+      "stage": "A0",
+      "attempt_id": "v2_a0_r0",
+      "started_at": "2026-12-17T11:41:24.396198+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s47v2_stage_a0.py"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_devices": {},
+      "preflight": null,
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_a0_r0/stdout.log",
+      "pid": 2474825,
+      "ended_at": "2026-12-17T11:41:38.874953+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 14.478748187888414,
+      "wall_seconds": 14.478748187888414,
+      "gpu_seconds": 0.0,
+      "peak_process_mib": 0.0,
+      "log_sha256": "c8c066d1f938c14c3a2f2fe8a552099fb36b2c956d3ac1a8be57e2710c4e19d9"
+    },
+    {
+      "stage": "A1",
+      "attempt_id": "v2_a1_physical1_r0",
+      "started_at": "2026-12-17T11:41:40.110686+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "A1",
+        "1",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 1,
+          "pci_bus_id": "0000:35:00.0",
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_a1/preflight_stage_a1.json",
+      "status": "FAILED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_a1_physical1_r0/stdout.log",
+      "pid": 2475220,
+      "ended_at": "2026-12-17T11:46:12.366361+08:00",
+      "exit_code": 1,
+      "raw_wall_seconds": 272.255670866929,
+      "wall_seconds": 272.255670866929,
+      "gpu_seconds": 272.255670866929,
+      "peak_process_mib": 13408.0,
+      "log_sha256": "5464311491277340006693041e28398e3dcb631a516998dd7eefa56bf6e5eb38"
+    },
+    {
+      "stage": "A1",
+      "attempt_id": "v2_a1_physical1_r1",
+      "started_at": "2026-12-17T11:48:24.927442+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "A1",
+        "1",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 1,
+          "pci_bus_id": "0000:35:00.0",
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_a1/r1/preflight_stage_a1.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_a1_physical1_r1/stdout.log",
+      "pid": 2480673,
+      "ended_at": "2026-12-17T11:54:28.356406+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 363.4289605158847,
+      "wall_seconds": 363.4289605158847,
+      "gpu_seconds": 363.4289605158847,
+      "peak_process_mib": 13412.0,
+      "log_sha256": "fd1eeff9e907ecb270b59bc32a8e806413226b3b930f8258ebf3bf94886fc15c"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical1_r0",
+      "started_at": "2026-12-17T11:54:33.230517+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "1",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu1.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 1,
+          "pci_bus_id": "0000:35:00.0",
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu1_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical1_r0/stdout.log",
+      "pid": 2486208,
+      "ended_at": "2026-12-17T12:36:07.562172+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 2494.33165402594,
+      "wall_seconds": 2494.33165402594,
+      "gpu_seconds": 2494.33165402594,
+      "peak_process_mib": 13342.0,
+      "log_sha256": "05a09b4322974375d8eeca9bc42587507e65950e1519a40080a2b77ce4c3e5ff"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical2_r0",
+      "started_at": "2026-12-17T11:54:33.232262+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "2",
+        "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu2.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 2,
+          "pci_bus_id": "0000:36:00.0",
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu2_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical2_r0/stdout.log",
+      "pid": 2486209,
+      "ended_at": "2026-12-17T12:25:32.917749+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 1859.6854747137986,
+      "wall_seconds": 1859.6854747137986,
+      "gpu_seconds": 1859.6854747137986,
+      "peak_process_mib": 11468.0,
+      "log_sha256": "c404c3c25de2a6af24385710b5fa3f7d3cb25b8cd7a76e0bb9d5353592483b15"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical3_r0",
+      "started_at": "2026-12-17T11:54:33.233674+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "3",
+        "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu3.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 3,
+          "pci_bus_id": "0000:37:00.0",
+          "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu3_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical3_r0/stdout.log",
+      "pid": 2486210,
+      "ended_at": "2026-12-17T12:30:52.746500+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 2179.512819833122,
+      "wall_seconds": 2179.512819833122,
+      "gpu_seconds": 2179.512819833122,
+      "peak_process_mib": 14844.0,
+      "log_sha256": "5ac3f974fee736f13d23987e1298e3c6ef7a44291b63c510378d5330629e36ef"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical4_r0",
+      "started_at": "2026-12-17T11:54:33.235278+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "4",
+        "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu4.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 4,
+          "pci_bus_id": "0000:9b:00.0",
+          "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu4_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical4_r0/stdout.log",
+      "pid": 2486211,
+      "ended_at": "2026-12-17T12:32:06.074656+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 2252.8393751769327,
+      "wall_seconds": 2252.8393751769327,
+      "gpu_seconds": 2252.8393751769327,
+      "peak_process_mib": 11126.0,
+      "log_sha256": "6e16b4d50df5f216de23aa4ef8afa94847be5688fb8c9ff8c2ea64b8c61bd118"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical6_r0",
+      "started_at": "2026-12-17T11:54:33.237010+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "6",
+        "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu6.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 6,
+          "pci_bus_id": "0000:9d:00.0",
+          "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu6_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical6_r0/stdout.log",
+      "pid": 2486212,
+      "ended_at": "2026-12-17T12:33:17.638239+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 2324.401225597132,
+      "wall_seconds": 2324.401225597132,
+      "gpu_seconds": 2324.401225597132,
+      "peak_process_mib": 13538.0,
+      "log_sha256": "6e594d48e320a00540f65b40f11fc5086ed9fce17364577b2713bc82f8c1a30b"
+    },
+    {
+      "stage": "B",
+      "attempt_id": "v2_b_physical7_r0",
+      "started_at": "2026-12-17T11:54:33.238672+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s47v2_worker.py",
+        "B",
+        "7",
+        "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/queue_gpu7.json"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 7,
+          "pci_bus_id": "0000:9e:00.0",
+          "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b/preflight_gpu7_r0.json",
+      "status": "COMPLETED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_b_physical7_r0/stdout.log",
+      "pid": 2486213,
+      "ended_at": "2026-12-17T12:31:48.279555+08:00",
+      "exit_code": 0,
+      "raw_wall_seconds": 2235.0408787301276,
+      "wall_seconds": 2235.0408787301276,
+      "gpu_seconds": 2235.0408787301276,
+      "peak_process_mib": 7564.0,
+      "log_sha256": "0be62780a1ac45b2eeafbd286ff7b2270cfd2d583b1ac2d619ea0d8efb41c480"
+    },
+    {
+      "stage": "C",
+      "attempt_id": "v2_c_r0",
+      "started_at": "2026-12-17T12:36:13.380300+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s47v2_stage_c.py"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_devices": {},
+      "preflight": null,
+      "status": "FAILED",
+      "log_path": "/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/attempts/v2_c_r0/stdout.log",
+      "pid": 2522142,
+      "ended_at": "2026-12-17T12:41:01.170035+08:00",
+      "exit_code": 1,
+      "raw_wall_seconds": 287.7897300058976,
+      "wall_seconds": 287.7897300058976,
+      "gpu_seconds": 0.0,
+      "peak_process_mib": 0.0,
+      "log_sha256": "a400f8c3b8ef2d5ba7c4bdf806d48ace0e507eb73a2d50fa01f10d99fed44e40"
+    }
+  ],
+  "omissions": [
+    {
+      "file_or_field": "learning_curves.csv and checkpoint selection",
+      "reason": "Frozen zero-training experiment"
+    },
+    {
+      "file_or_field": "Formal W and trial promotion decision",
+      "reason": "C residual diagnostics failed. Score-only arithmetic is exported separately."
+    },
+    {
+      "file_or_field": "coverage.csv, k_age_and_recovery_crosstab.csv, common_detection.csv, residual_counts.csv, idsw_flags.csv.gz, pair_cases.jsonl, cases.jsonl",
+      "reason": "C stopped on a nested-key mismatch before diagnostic persistence. Blind ledgers remain locked."
+    },
+    {
+      "file_or_field": "Exact C task subprocess timestamps and separate exit-code records",
+      "reason": "The C driver writes subprocess records to the terminal stage summary. Official scores and stdout establish the scoring traversal."
+    }
+  ],
+  "gt_read": true,
+  "official_evaluation": "COMPLETED",
+  "mechanism_diagnostics": "FAILED",
+  "score_only_replay": "evidence/score_only_replay.json",
+  "final_source_locks_verified": 36,
+  "runtime_caveats": {
+    "b_launch_gpu_mapping": "Verified for all 88 jobs against worker launch UUIDs",
+    "empty_job_level_cuda_visible_devices_after_renderer_import": 88,
+    "seed_73_scope": "Frozen protocol and report label. Production loop has no explicit generator reseed. Reproducibility was not independently tested."
+  }
+}

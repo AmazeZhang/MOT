@@ -1,0 +1,81 @@
+{
+  "source": "evidence/scores_all_34_compact.json",
+  "source_sha256": "a427c7b7edd60d056383a7713cb58eb3ebd5bcd38346d8d2b2b863a40a4b388c",
+  "scope": "Read-only score arithmetic after the Stage C stop. No GT or re-evaluation.",
+  "formal_decision": "INCONCLUSIVE",
+  "mix_score_leader": "S4_MIX",
+  "metrics": {
+    "HOTA": 63.71039152145386,
+    "DetA": 82.66081809997559,
+    "AssA": 49.213528633117676,
+    "IDF1": 62.72080723816897,
+    "MOTA": 90.25142110260299,
+    "IDSW": 847,
+    "FP": 2506,
+    "FN": 4553,
+    "Frag": 1312
+  },
+  "mix_rank": [
+    "S4_MIX",
+    "S6_MIX",
+    "S7_MIX",
+    "S0_MIX",
+    "S5_MIX",
+    "CTI_DYNAMIC_ONLY_MIX",
+    "S2_MIX",
+    "S3_MIX",
+    "S1_MIX",
+    "CTI_RELAX_ONLY_MIX",
+    "CTI_NO_NEGATIVE_MIX"
+  ],
+  "numeric_gates_passed": 11,
+  "numeric_gates_planned": 18,
+  "matched_anchor_rows": 36,
+  "video_comparisons": [
+    {
+      "comparator": "S0_MIX",
+      "wins": 6,
+      "ties": 0,
+      "losses": 2,
+      "median_hota_delta": 1.275506615638733,
+      "worst_two": [
+        {
+          "dancetrack0037": -11.634445190429688
+        },
+        {
+          "dancetrack0053": -2.893441915512085
+        }
+      ]
+    },
+    {
+      "comparator": "S0_DET",
+      "wins": 6,
+      "ties": 0,
+      "losses": 2,
+      "median_hota_delta": 1.2708574533462524,
+      "worst_two": [
+        {
+          "dancetrack0037": -11.581182479858398
+        },
+        {
+          "dancetrack0053": -2.8469979763031006
+        }
+      ]
+    },
+    {
+      "comparator": "REF_MK3",
+      "wins": 6,
+      "ties": 0,
+      "losses": 2,
+      "median_hota_delta": 1.1463135480880737,
+      "worst_two": [
+        {
+          "dancetrack0037": -10.144871473312378
+        },
+        {
+          "dancetrack0053": -7.972687482833862
+        }
+      ]
+    }
+  ]
+}

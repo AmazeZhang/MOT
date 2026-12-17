@@ -1,0 +1,77 @@
+{
+  "environment_matches": true,
+  "sequence_inputs_match": true,
+  "previous_sources_match": true,
+  "prior_s0": {
+    "eligible": true,
+    "file_hashes": {
+      "S0_0020_full.npz": "2fba86236b344a98728a1efc14af570684848c0bc6617dd0d38c959f648f7a8a",
+      "S0_0020_prefix200.npz": "45549e2116819e2313ce4a96b997c81decfa4eb95157b23771c5b0ee0c1878de",
+      "S0_0020_full_ledger.json.gz": "cf14c89c6a59f07ffd0269dd666e7327548e142f90b4c57293ebf7498e0f1836"
+    },
+    "rows_full": 18423,
+    "rows_prefix200": 6399,
+    "trace": {
+      "frame": 96,
+      "tid": 38,
+      "reprompted": true,
+      "reprompt_detail": {
+        "tid": 38,
+        "det_id": 29,
+        "det_conf": 0.6109739542007446,
+        "pre_ell": -0.392578125,
+        "pre_has_modal": false,
+        "pre_modal_box": null,
+        "post_ell": 19.625,
+        "mask_box_found": true,
+        "empty_mask_fallback": false,
+        "post_box": [
+          967.5,
+          464.0625,
+          1020.0,
+          645.46875
+        ]
+      },
+      "wrote_fifo_f96": true,
+      "acm_promoted_f96": false,
+      "emitted_det_id_f96": 29,
+      "emitted_state_f96": "RELIABLE"
+    }
+  },
+  "prior_artifacts": {
+    "CLAIMS_FROM_RESULTS.md": "ee48b12d74207024e61d5e51766919af1c3af3c00e4e88742f09251573fb200d",
+    "EXPERIMENT_AUDIT.md": "0a0bc2bb5948898e3fc3732608676717fefc8db5749b5d20696f382f786226df",
+    "README.md": "1e2907a006e59392c4db03158ad4590f54e8dabe504786e271827824fe745c28",
+    "aggregate_metrics.csv": "5712b8e5644b55ac2eb4c7b7eddcdb98aecbdf472e571c6a17fcbb7392d8f444",
+    "checks.json": "e89aa4104d48a4868a009040bb446ee548c15cd3a678a0041987ced43d042d16",
+    "diagnostics.json": "d8b9b5f686ee9fb493dc6696d38d07eedd966f917362571afac2869a35534878",
+    "evidence/attempts.json": "385992fbd616fda5cfab0a2f87f8460ae8b515cdd4f0c10d2ca24542004390bc",
+    "evidence/coverage_plan.csv": "c7207d4576892bf06921fd19add46fcabc3fe4dacd9364538e0097934d61e005",
+    "evidence/edge_tests_a1.json": "238b69b4679fc39af21614f8db2c5dd64a01997be2de537fb873272a123c0365",
+    "evidence/failure_record.json": "4955c8468b19a88cc0c7f435d27db98bbfe7f73648498d834cec8021d84ee4b1",
+    "evidence/fixture_checks.json": "14a1a352361d82839ecc9b0e845355be10571a86a0f7c58771cda73aa243a3c6",
+    "evidence/git_dirty.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/historical_24_hashes.json": "848391790f6d38f9658b16538312f9709eda4f28c3faa4f41e755d3e87f002bd",
+    "evidence/parity.csv": "6ae8666f72eef28eed184259b7b96e7832998313a14e6bbab90ef3f9ea48e312",
+    "evidence/preflight.json": "af82ae756d54eda557073efaeecd087fce8c9879d55f857b7c13185311e24c62",
+    "evidence/resolved_config.json": "5062e8322c8057842adf4dcb2ecd2d67b03570d61b4b06357cd469ba48b03a12",
+    "evidence/resolved_diff_vs_parent.json": "4ecdc9e7688d7e30fa220fa0dc4124128e092145f87f28aa07733bbd4fd007f0",
+    "evidence/resources.csv": "c6d4d2271117b353d00557c32dee013998beeed22d77445044912fd271ddbbfb",
+    "evidence/runtime_lock.json": "055251f3c427cfbf52fef1c5b8913d6259e1703ef7da3a703c589d5e6ee48675",
+    "evidence/smoke_s0_0020.json": "2e8394ccfaae7e7fd99a0db7c70e86aab88edf06128dc970900e93a0035c104b",
+    "evidence/source_hashes.json": "dba75f0f1344a761b08fa4b1fe15ee04fe1b8cda2085220b3e415014df1a9c86",
+    "evidence/source_images_summary.json": "f7dbe0adaabcc465f0d7eb39dcfdf96d97688dc84ed87aa1275312c2831ec50f",
+    "evidence/stage_a0_summary.json": "3072662ff52de18efa98d4c961bde14e7431acade13f37c1928317c84de7c624",
+    "evidence/stage_a1_parity_smoke.log": "5dd9b8b2ea866c18c31f144b849a09ca5e48b39606f649a09cb7fbd243eb64a2",
+    "evidence/substep_01_s36_297.json": "4afc2c65ac5aad63486d815a42f6a059db0d1f6a032638429cf51c5198d32522",
+    "evidence/substep_02_fp32_24.json": "ac2f6e6d39495d2eb16dbe2c0c8ec8142abdd2bf59fbd2ff2a845ca84a5551d9",
+    "evidence/substep_03_bf16_24.json": "c0445c69df5fed5f53d6ef66f4590418dcc9b18bc92b2d365153e14d7d0d86e0",
+    "evidence/v1_backfill_audit.json": "03b31a6c9a0909332594ab04622c5ed70340dfbc59e77b86ffd0d0896fd73365",
+    "findings.json": "6c4489b693da44c57272f2a409e00b9268bfd4d79f49b55ddc4441bae34c55d2",
+    "omissions.json": "36a4105f93a1947a9864ad493436cfb90a34dab4f986b077977164545e595b43",
+    "per_sequence_metrics.csv": "c0889ec53336872afb90cfdefab1258d17519e13b877c8bff33d6ba1f62b2af3",
+    "report.json": "23544b044cda0706092e665bb4556d33967478eab3f0201427ce30ebf67f876c",
+    "run_manifest.json": "23544b044cda0706092e665bb4556d33967478eab3f0201427ce30ebf67f876c"
+  },
+  "requires_current_gpu_preflight": true
+}

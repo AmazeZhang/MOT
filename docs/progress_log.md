@@ -2639,3 +2639,18 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 用户同意将 B 上限增至 36 GPUh 并允许整轮 12 小时。冻结[任务书](a2a/S47_ONLINE_LIFECYCLE_V2_TASK.md)与[完整协议](../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml)，10:27:18 +08:00，协议 SHA256 为 `c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0`。A1 延用原始工程上限 0.60 GPUh 单列，v2 共 ≤36.60 GPUh。包含开发、排队、修复、评分和回传的同一墙钟。旧版开销分列。S36 旧计时并入 A0。v1.1 同条件单项验收可复用，S7 必须新跑，B 的 88 个任务全部重新独立执行。
 - 新增[预算参考函数](../scripts/s47v2_budget.py)和[回归用例](../manifests/fixtures/s47_v2_budget.json)。本地复核十段科学配置、40 项文件锁、前两版 28/9 项锁和 v1.1 报告及源码哈希。核算 14 个合成用例、63 种非空卡子集与 36 卡时边界。修正预算函数的浮点运算顺序后边界测试通过。只核对 CPU 算术及资料，未运行服务器调度、GPU、TrackEval 或真实补录。
 - 任务入口、创新台账和报告索引已更新。下一步待用户下发，服务器实现独立 v2 入口、验证缺失 S7 时的汇总和新版预算，再依次过门推进到 C 后停机。无新实验成绩，未提交推送。
+
+- 2026-12-17T11:41:38.907154+08:00 · S47 v2 `A0` `PASS_TO_A1`。输入与 CPU 回归已验收。证据 `/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_a0`。下一步进入物理 1 的 A1。
+
+- 2026-12-17T12:41:01+08:00 · S47 v2 `C` 停机。正式 TrackEval 34/34 总体、272/272 逐段，四锚点 36 项完全一致。残余诊断读首段 `IDSW` 时因索引嵌套不合抛出 `KeyError: dancetrack0012`。修复额度已在 A1 用完，保留 `PARTIAL / INCONCLUSIVE`。A1 `0.176579 GPUh`、B `3.707170 GPUh`，合计 `3.883749 GPUh`。
+
+
+- 2026-12-17T11:48:23.640042+08:00 · S47 v2 `A1` `COMPATIBILITY_REPAIR_001`。首试 S7 跟踪完成后在盲态账本写入处遇到 NumPy bool_ 序列化异常。保留首试缓存、截断账本和退出证据。CPU 夹具验证仅转换 JSON 标量，随后从新的 A1 尝试继续，累计原卡时。
+
+- 2026-12-17T11:54:30.863670+08:00 · S47 v2 `A1` `PASS_TO_B`。双冒烟及实际空闲卡预测通过。证据 `/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_a1/r1`。下一步按派发时实测资源启动 88 个任务。
+
+- 2026-12-17T12:36:13.377750+08:00 · S47 v2 `B` `PASS_TO_C`。完成 88/88 闭环并锁定 448 个文件。证据 `/media/imc/data/mot-data/runs/s47_online_lifecycle_v2_20261217/stage_b`。下一步进行 CPU 复验后评分。
+
+- 2026-12-17T12:41:01+08:00 · S47 v2 `C` 停机。正式 TrackEval 34/34 总体、272/272 逐段，四锚点 36 项完全一致。残余诊断读首段 `IDSW` 时因索引嵌套不合抛出 `KeyError: dancetrack0012`。修复额度已在 A1 用完，保留 `PARTIAL / INCONCLUSIVE`。A1 `0.176579 GPUh`、B `3.707170 GPUh`，合计 `3.883749 GPUh`。
+
+- 2026-12-17 · 完成 [S47 v2 回传](../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md)。复核 2,754 个官方值、448 个 B 文件、36 个执行源文件与 88 项启动 UUID。只读复算 `S4_MIX` 排名第一、11/18 数值门通过，保存 621 项聚合效应及 4,968 条逐段效应。病例和身份连带损伤证据未落盘，独立整轮复现未执行。下一步研究端用现有分数归档，并复核七项未通过的数值门。

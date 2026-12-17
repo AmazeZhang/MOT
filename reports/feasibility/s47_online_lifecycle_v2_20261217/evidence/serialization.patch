@@ -1,0 +1,274 @@
+--- a/scripts/s47v2_run.py
++++ b/scripts/s47v2_run.py
+@@ -7,6 +7,7 @@
+ import os
+ from pathlib import Path
+ import signal
++import shutil
+ import sys
+ import time
+ import traceback
+@@ -64,6 +65,7 @@
+         self.stage_t0 = time.monotonic()
+         self.kernel_since = datetime.fromisoformat(read_json(START_FILE)["at"]).strftime("%Y-%m-%d %H:%M:%S")
+         self.peak_host = 0.0
++        self.prior_a1 = {}
+ 
+     def start(self, stage):
+         self.stage = stage
+@@ -74,11 +76,15 @@
+ 
+     def resources_for_current(self):
+         st = self.stage
+-        return {"wall_seconds": time.monotonic() - self.stage_t0,
+-                "gpu_seconds": sum(w.cost() for w in self.workers if w.mapping),
++        old = self.prior_a1 if st == "A1" else {}
++        peaks = [w.peak_mib for w in self.workers if w.mapping]
++        if old.get("peak_process_mib") is not None:
++            peaks.append(old["peak_process_mib"])
++        return {"wall_seconds": time.monotonic() - self.stage_t0 + old.get("wall_seconds", 0.0),
++                "gpu_seconds": sum(w.cost() for w in self.workers if w.mapping) + old.get("gpu_seconds", 0.0),
+                 "disk_gib": bytes_in(RUN / f"stage_{st.lower()}") / GIB,
+-                "peak_process_mib": max((w.peak_mib for w in self.workers if w.mapping), default=None),
+-                "peak_host_rss_gib": self.peak_host}
++                "peak_process_mib": max(peaks, default=None),
++                "peak_host_rss_gib": max(self.peak_host, old.get("peak_host_rss_gib", 0.0))}
+ 
+     def save(self):
+         self.resources[self.stage] = self.resources_for_current()
+@@ -96,7 +102,7 @@
+         st = self.stage
+         hardware_at = 0.0
+         next_status = 0.0
+-        telemetry = RUN / f"stage_{st.lower()}/monitor_latest.json"
++        telemetry = (RUN / "stage_a1/r1" if st == "A1" and self.prior_a1 else RUN / f"stage_{st.lower()}") / "monitor_latest.json"
+         active_gpu = any(w.mapping for w in self.workers)
+         while True:
+             codes = [w.poll() for w in self.workers]
+@@ -265,18 +271,50 @@
+     stage_progress("handoff", decision, f"{description} [权威报告](../{report_rel}/README.md)。\n")
+ 
+ 
++def accept_serialization_repair(folder: Path) -> None:
++    failed = RUN / "stage_a1"
++    first = read_json(failed / "worker_failure.json")
++    outcome = read_json(RUN / "outcome.json")
++    assert outcome["stage"] == "A1" and not outcome["gt_read"] and not (RUN / "stage_b").exists()
++    assert first["error"] == "TypeError: Object of type bool_ is not JSON serializable"
++    lock = read_json(folder / "repair_lock.json")
++    assert lock["repair_id"] == "repair_001" and lock["parent_attempt_id"] == "v2_a1_physical1_r0"
++    assert lock["patch_sha256"] == sha256_file(folder / "serialization.patch")
++    assert lock["fixture_sha256"] == sha256_file(folder / "fixture_result.json")
++    for rel, digest in lock["changed_sources"].items():
++        assert digest["repaired_sha256"] == sha256_file(ROOT / rel)
++    repair = RUN / "repair_001"
++    repair.mkdir(exist_ok=False)
++    for name in ("repair_lock.json", "serialization.patch", "fixture_result.json"):
++        shutil.copyfile(folder / name, repair / name)
++    shutil.copytree(REPORT, repair / "initial_report")
++    for name in ("execution_resources.json", "outcome.json", "failure.json", "report_replay.json"):
++        shutil.copyfile(RUN / name, repair / f"initial_{name}")
++    stage_progress("A1", "COMPATIBILITY_REPAIR_001", "首试 S7 跟踪完成后在盲态账本写入处遇到 NumPy bool_ 序列化异常。保留首试缓存、截断账本和退出证据。CPU 夹具验证仅转换 JSON 标量，随后从新的 A1 尝试继续，累计原卡时。")
++
++
+ def main() -> int:
+     p = argparse.ArgumentParser()
+-    p.add_argument("--started-at", required=True)
+-    p.add_argument("--start-monotonic", required=True, type=float)
++    p.add_argument("--started-at")
++    p.add_argument("--start-monotonic", type=float)
++    p.add_argument("--serialization-repair", type=Path)
+     args = p.parse_args()
+     os.environ.update(cpu_env(2))
+-    assert not REPORT.exists(), "v2 report directory already exists"
+-    RUN.mkdir(exist_ok=False)
+-    write_json(START_FILE, {"at": args.started_at, "monotonic_s": args.start_monotonic,
+-                           "recorded_at": now(), "protocol_sha256": PROTOCOL_SHA, "dispatch": "explicit user authorization"})
++    repaired = args.serialization_repair is not None
++    if repaired:
++        accept_serialization_repair(args.serialization_repair)
++    else:
++        assert not REPORT.exists(), "v2 report directory already exists"
++        assert args.started_at is not None and args.start_monotonic is not None
++        RUN.mkdir(exist_ok=False)
++        write_json(START_FILE, {"at": args.started_at, "monotonic_s": args.start_monotonic,
++                               "recorded_at": now(), "protocol_sha256": PROTOCOL_SHA, "dispatch": "explicit user authorization"})
+     assert 0 <= elapsed_wall() < limits()["total"]["wall_s"]
+     mon = Monitor()
++    if repaired:
++        old = read_json(RUN / "repair_001/initial_execution_resources.json")["stages"]
++        mon.resources = dict(old)
++        mon.prior_a1 = old["A1"]
+     reason = ""
+     complete = False
+     old_handler = signal.getsignal(signal.SIGTERM)
+@@ -286,23 +324,24 @@
+ 
+     signal.signal(signal.SIGTERM, stop_signal)
+     try:
+-        mon.start("A0")
+-        mon.start_worker("v2_a0_r0", [str(SCORE_PY), "-B", "scripts/s47v2_stage_a0.py"], cpu_env(8))
+-        mon.wait()
+-        assert read_json(RUN / "stage_a0/stage_a0_summary.json")["decision"] == "PASS_TO_A1"
+-        mon.save()
+-        stage_progress("A0", "PASS_TO_A1", f"输入与 CPU 回归已验收。证据 `{RUN}/stage_a0`。下一步进入物理 1 的 A1。")
++        if not repaired:
++            mon.start("A0")
++            mon.start_worker("v2_a0_r0", [str(SCORE_PY), "-B", "scripts/s47v2_stage_a0.py"], cpu_env(8))
++            mon.wait()
++            assert read_json(RUN / "stage_a0/stage_a0_summary.json")["decision"] == "PASS_TO_A1"
++            mon.save()
++            stage_progress("A0", "PASS_TO_A1", f"输入与 CPU 回归已验收。证据 `{RUN}/stage_a0`。下一步进入物理 1 的 A1。")
+ 
+         mon.start("A1")
+         check_sources()
+-        a1 = RUN / "stage_a1"
++        a1 = RUN / "stage_a1" / "r1" if repaired else RUN / "stage_a1"
+         a1.mkdir(exist_ok=False)
+         preflight_a1 = a1 / "preflight_stage_a1.json"
+         hw = verify_hardware_preflight(preflight_a1, mon)
+         gpu1 = hw["probed_by_uuid"]["1"]
+         assert gpu1["idle_eligible"], "Physical GPU 1 is not idle"
+         cmd = [str(SAM_PY), "-B", "scripts/s47v2_worker.py", "A1", "1", gpu1["uuid"]]
+-        mon.start_worker("v2_a1_physical1_r0", cmd, worker_env(gpu1, 4), gpu1, str(preflight_a1))
++        mon.start_worker("v2_a1_physical1_r1" if repaired else "v2_a1_physical1_r0", cmd, worker_env(gpu1, 4), gpu1, str(preflight_a1))
+         mon.wait()
+         mon.save()
+         init = read_json(a1 / "initialization.json")["elapsed_seconds"]
+@@ -360,7 +399,7 @@
+         reason = f"{type(exc).__name__}: {exc}"
+         write_json(RUN / "failure.json", {"stage": mon.stage, "at": now(), "reason": reason, "traceback": traceback.format_exc()})
+         if mon.stage == "A1":
+-            target = RUN / "stage_a1/stage_a1_summary.json"
++            target = a1 / "stage_a1_summary.json"
+             existing = optional_json(target, {})
+             forecast = existing.get("projection")
+             write_json(target, {**summarize_a1(target.parent, forecast=forecast, reason=reason), **mon.resources_for_current()})
+@@ -369,7 +408,8 @@
+         signal.signal(signal.SIGTERM, old_handler)
+         mon.save()
+     write_json(RUN / "outcome.json", {"stage": mon.stage, "reason": reason, "complete": complete,
+-               "gt_read": (RUN / "stage_c/gt_phase_opened.json").is_file(), "deviations": [], "at": now()})
++               "gt_read": (RUN / "stage_c/gt_phase_opened.json").is_file(),
++               "deviations": [{"id": "repair_001", "scope": "ledger JSON scalar encoding only", "scores_previously_inspected": False}] if repaired else [], "at": now()})
+     manifest = export()
+     check = replay()
+     write_json(RUN / "report_replay.json", check)
+--- a/scripts/s47v2_runtime.py
++++ b/scripts/s47v2_runtime.py
+@@ -126,7 +126,13 @@
+ 
+ def check_sources() -> None:
+     lock = read_json(RUN / "stage_a0/stage_a0_lock.json")
+-    for rel, digest in lock["execution_source_hashes"].items():
++    repair_path = RUN / "repair_001/repair_lock.json"
++    hashes = dict(lock["execution_source_hashes"])
++    if repair_path.is_file():
++        changes = read_json(repair_path)["changed_sources"]
++        assert all(hashes.get(rel) == d["previous_sha256"] for rel, d in changes.items())
++        hashes.update({rel: d["repaired_sha256"] for rel, d in changes.items()})
++    for rel, digest in hashes.items():
+         if sha256_file(ROOT / rel) != digest:
+             raise RuntimeError(f"Execution source drift after A0: {rel}")
+ 
+--- a/scripts/s47v2_worker.py
++++ b/scripts/s47v2_worker.py
+@@ -160,7 +160,7 @@
+ 
+     assert physical == 1
+     verify_cuda_mapping(physical, gpu_uuid)
+-    root = RUN / "stage_a1"
++    root = RUN / "stage_a1" / "r1"
+     reuse = read_json(RUN / "stage_a0/reuse_eligibility.json")
+     current = read_json(root / "preflight_stage_a1.json")["probed_by_uuid"]["1"]
+     prior_mapping = read_json(PRIOR / "evidence/preflight.json")["preflight_stage_a1_parity_smoke"]["probed_by_uuid"]["1"]
+@@ -197,6 +197,15 @@
+     write_json(root / "interim_s0_only.json", summarize_a1(root))
+     print(f"A1 S0 smoke: {s0['provenance']} PASS. Starting new S7", flush=True)
+     s7 = smoke(root, models, "S7", {})
++    failed_cache = root.parent / "smoke/S7_0020_full.npz"
++    fresh_cache = root / "smoke/S7_0020_full.npz"
++    with np.load(failed_cache, allow_pickle=False) as before, np.load(fresh_cache, allow_pickle=False) as after:
++        assert before.files == after.files
++        equal = {k: np.array_equal(before[k], after[k]) for k in before.files}
++        assert all(equal.values()), "S7 outputs changed after the serialization-only repair"
++    s7["repair_cache_comparison"] = {"all_arrays_equal": all(equal.values()), "arrays": equal,
++                                      "failed_attempt_cache_sha256": sha256_file(failed_cache),
++                                      "repaired_attempt_cache_sha256": sha256_file(fresh_cache)}
+     write_json(root / "substep_06_s7_smoke.json", s7)
+     print(f"A1 S7 smoke: fresh PASS in {s7['full_worker_seconds']:.3f}s", flush=True)
+ 
+@@ -298,11 +307,16 @@
+ def main() -> None:
+     block_ground_truth()
+     stage, physical, uuid, *rest = sys.argv[1:]
++    if not (RUN / "repair_001/repair_lock.json").is_file():
++        raise RuntimeError("Expected the locked S47 v2 serialization repair")
++    import s47r_engine
++    from s47v2_serialization import configure_ledger_encoding
++    configure_ledger_encoding(s47r_engine)
+     if stage == "A1":
+         try:
+             a1(int(physical), uuid)
+         except BaseException as exc:
+-            write_json(RUN / "stage_a1/worker_failure.json", {"error": f"{type(exc).__name__}: {exc}", "at": now()})
++            write_json(RUN / "stage_a1/r1/worker_failure.json", {"error": f"{type(exc).__name__}: {exc}", "at": now()})
+             raise
+     elif stage == "B":
+         b_worker(int(physical), uuid, read_json(Path(rest[0])))
+--- a/scripts/s47v2_report.py
++++ b/scripts/s47v2_report.py
+@@ -94,6 +94,15 @@
+             if file.is_file() and file.suffix in allowed_suffixes and file.name not in excluded:
+                 dest_name = "runtime_lock.json" if file.name == "stage_a0_lock.json" else file.name
+                 shutil.copyfile(file, evidence / dest_name)
++    retry = run / "stage_a1/r1"
++    if retry.is_dir():
++        for file in sorted(retry.iterdir()):
++            if file.is_file() and file.suffix in allowed_suffixes:
++                shutil.copyfile(file, evidence / f"a1_r1_{file.name}")
++        repair = run / "repair_001"
++        for name in ("repair_lock.json", "serialization.patch", "fixture_result.json"):
++            if (repair / name).is_file():
++                shutil.copyfile(repair / name, evidence / name)
+     for name in ("execution_start.json", "outcome.json", "execution_resources.json"):
+         src = run / name
+         if src.is_file():
+@@ -142,6 +151,9 @@
+     evidence = report / "evidence"
+     evidence.mkdir(exist_ok=True)
+     summaries = {s: djson(run / f"stage_{s.lower()}/stage_{s.lower()}_summary.json") for s in STAGES}
++    retried = djson(run / "stage_a1/r1/stage_a1_summary.json")
++    if retried is not None:
++        summaries["A1"] = retried
+     outcome = djson(run / "outcome.json", {})
+     stage = outcome.get("stage", "C" if synthetic_scores else "A0")
+     reason = outcome.get("reason", "")
+--- /dev/null
++++ b/scripts/s47v2_serialization.py
+@@ -0,0 +1,25 @@
++"""Lossless conversion for NumPy scalar values at the blind-ledger write boundary."""
++from __future__ import annotations
++
++import json
++from types import SimpleNamespace
++
++import numpy as np
++
++
++def _native_scalar(value):
++    if isinstance(value, (np.bool_, np.integer, np.floating)):
++        native = value.item()
++        if isinstance(native, (bool, int, float)):
++            return native
++    raise TypeError(f"Unsupported blind-ledger JSON value: {type(value).__name__}")
++
++
++def dump(payload, handle, **kwargs):
++    json.dump(payload, handle, default=_native_scalar, **kwargs)
++
++
++def configure_ledger_encoding(engine):
++    # s47r_engine uses json only to write the blind ledger. Leave the tracker and
++    # shared json module untouched, including all predicate types during tracking.
++    engine.json = SimpleNamespace(dump=dump)

@@ -1,0 +1,30 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-6.3-astra",
+  "reviewer_reasoning": "ultra",
+  "agent_id": "/root/s47_integrity",
+  "date": "2026-12-17",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-17_run01/",
+  "checks": {
+    "gt_provenance": "PASS",
+    "score_normalization": "PASS",
+    "result_existence": "PASS",
+    "failed_branches": "WARN",
+    "scope": "WARN",
+    "evaluation_type": "real_gt"
+  },
+  "deterministic_checks": {
+    "prediction_cache_ledger_files": 448,
+    "official_metric_cells": 2754,
+    "historical_metric_cells": 324,
+    "paired_comparator_hota_deltas": 24,
+    "aggregate_effects": 621,
+    "paired_video_effects": 4968,
+    "independent_rerun": "NOT_RUN"
+  },
+  "formal_decision": "INCONCLUSIVE"
+}

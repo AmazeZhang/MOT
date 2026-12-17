@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s47v2_stage_c.py", line 271, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47v2_stage_c.py", line 205, in main
+    residual_rows, idsw_flag_rows, case_rows = compute_residual_profile_and_cases(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/imc/yzy/MOT/scripts/s47r_residuals.py", line 441, in compute_residual_profile_and_cases
+    off_idsw = int(official_seq_scores[cond][seq]["IDSW"])
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'dancetrack0012'

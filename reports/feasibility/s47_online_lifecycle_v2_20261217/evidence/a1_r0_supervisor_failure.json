@@ -1,0 +1,6 @@
+{
+  "stage": "A1",
+  "at": "2026-12-17T11:46:12.367547+08:00",
+  "reason": "StageStop: A1 worker exited unsuccessfully: [('v2_a1_physical1_r0', 1)]",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s47v2_run.py\", line 306, in main\n    mon.wait()\n  File \"/home/imc/yzy/MOT/scripts/s47v2_run.py\", line 105, in wait\n    raise StageStop(f\"{st} worker exited unsuccessfully: {errors}\")\nStageStop: A1 worker exited unsuccessfully: [('v2_a1_physical1_r0', 1)]\n"
+}

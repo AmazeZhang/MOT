@@ -1,0 +1,72 @@
+{
+  "s36_297": {
+    "unit": "s36_297",
+    "mode": "REUSED",
+    "source": "evidence/substep_01_s36_297.json",
+    "sha256": "4afc2c65ac5aad63486d815a42f6a059db0d1f6a032638429cf51c5198d32522",
+    "parent_attempt": "stage_a1_parity_smoke"
+  },
+  "fp32_24": {
+    "unit": "fp32_24",
+    "mode": "REUSED",
+    "source": "evidence/substep_02_fp32_24.json",
+    "sha256": "ac2f6e6d39495d2eb16dbe2c0c8ec8142abdd2bf59fbd2ff2a845ca84a5551d9",
+    "parent_attempt": "stage_a1_parity_smoke"
+  },
+  "bf16_24": {
+    "unit": "bf16_24",
+    "mode": "REUSED",
+    "source": "evidence/substep_03_bf16_24.json",
+    "sha256": "c0445c69df5fed5f53d6ef66f4590418dcc9b18bc92b2d365153e14d7d0d86e0",
+    "parent_attempt": "stage_a1_parity_smoke"
+  },
+  "edge_tests": {
+    "unit": "edge_tests",
+    "mode": "REUSED",
+    "source": "evidence/edge_tests_a1.json",
+    "sha256": "238b69b4679fc39af21614f8db2c5dd64a01997be2de537fb873272a123c0365",
+    "parent_attempt": "stage_a1_parity_smoke"
+  },
+  "S0_full_and_prefix": {
+    "mode": "REUSED",
+    "source": "evidence/smoke_s0_0020.json",
+    "sha256": "2e8394ccfaae7e7fd99a0db7c70e86aab88edf06128dc970900e93a0035c104b",
+    "parent_attempt": "stage_a1_parity_smoke",
+    "revalidated_raw_inputs": {
+      "eligible": true,
+      "file_hashes": {
+        "S0_0020_full.npz": "2fba86236b344a98728a1efc14af570684848c0bc6617dd0d38c959f648f7a8a",
+        "S0_0020_prefix200.npz": "45549e2116819e2313ce4a96b997c81decfa4eb95157b23771c5b0ee0c1878de",
+        "S0_0020_full_ledger.json.gz": "cf14c89c6a59f07ffd0269dd666e7327548e142f90b4c57293ebf7498e0f1836"
+      },
+      "rows_full": 18423,
+      "rows_prefix200": 6399,
+      "trace": {
+        "frame": 96,
+        "tid": 38,
+        "reprompted": true,
+        "reprompt_detail": {
+          "tid": 38,
+          "det_id": 29,
+          "det_conf": 0.6109739542007446,
+          "pre_ell": -0.392578125,
+          "pre_has_modal": false,
+          "pre_modal_box": null,
+          "post_ell": 19.625,
+          "mask_box_found": true,
+          "empty_mask_fallback": false,
+          "post_box": [
+            967.5,
+            464.0625,
+            1020.0,
+            645.46875
+          ]
+        },
+        "wrote_fifo_f96": true,
+        "acm_promoted_f96": false,
+        "emitted_det_id_f96": 29,
+        "emitted_state_f96": "RELIABLE"
+      }
+    }
+  }
+}
