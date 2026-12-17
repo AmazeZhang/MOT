@@ -1,0 +1,26 @@
+{
+  "attempt_id": "C_000",
+  "stage": "C",
+  "started_at": "2026-12-17T19:27:59.249001+08:00",
+  "command": [
+    "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "-B",
+    "scripts/s49_stage_c.py",
+    "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_c"
+  ],
+  "cwd": "/home/imc/yzy/MOT",
+  "cuda_visible_devices": "",
+  "cuda_device_order": null,
+  "logical_devices": {},
+  "preflight": null,
+  "status": "COMPLETED",
+  "compatibility_repair": 0,
+  "parent_attempt": null,
+  "pid": 2755076,
+  "ended_at": "2026-12-17T19:28:58.403106+08:00",
+  "exit_code": 0,
+  "wall_seconds": 59.15410230890848,
+  "gpu_seconds": 0.0,
+  "peak_process_mib": 0.0,
+  "log_sha256": "adae0e7dcbd1dc86e24291a7b0f7b20ec26d8e70084457a60096dbdd688a2c3a"
+}

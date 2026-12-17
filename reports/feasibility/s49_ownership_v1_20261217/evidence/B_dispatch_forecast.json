@@ -1,0 +1,199 @@
+{
+  "at": "2026-12-17T18:54:42.914713+08:00",
+  "frames_by_phys": {
+    "1": 5395,
+    "2": 5399,
+    "3": 5138,
+    "4": 4615,
+    "6": 5158,
+    "7": 4555
+  },
+  "queues": {
+    "1": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0012",
+        "frames": 1203
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0020",
+        "frames": 583
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0044",
+        "frames": 1203
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0044",
+        "frames": 1203
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0044",
+        "frames": 1203
+      }
+    ],
+    "2": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0020",
+        "frames": 583
+      },
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0053",
+        "frames": 1204
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0053",
+        "frames": 1204
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0053",
+        "frames": 1204
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0053",
+        "frames": 1204
+      }
+    ],
+    "3": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0024",
+        "frames": 763
+      },
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0086",
+        "frames": 603
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0037",
+        "frames": 1203
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0024",
+        "frames": 763
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0012",
+        "frames": 1203
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0086",
+        "frames": 603
+      }
+    ],
+    "4": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0033",
+        "frames": 803
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0012",
+        "frames": 1203
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0012",
+        "frames": 1203
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0086",
+        "frames": 603
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0033",
+        "frames": 803
+      }
+    ],
+    "6": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0037",
+        "frames": 1203
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0024",
+        "frames": 763
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0086",
+        "frames": 603
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0033",
+        "frames": 803
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0020",
+        "frames": 583
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0037",
+        "frames": 1203
+      }
+    ],
+    "7": [
+      {
+        "policy": "ROBUST",
+        "sequence": "dancetrack0044",
+        "frames": 1203
+      },
+      {
+        "policy": "JOINT",
+        "sequence": "dancetrack0033",
+        "frames": 803
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0020",
+        "frames": 583
+      },
+      {
+        "policy": "SELF",
+        "sequence": "dancetrack0037",
+        "frames": 1203
+      },
+      {
+        "policy": "MATCH",
+        "sequence": "dancetrack0024",
+        "frames": 763
+      }
+    ]
+  },
+  "card_seconds_by_phys": {
+    "1": 3778.620174489706,
+    "2": 3781.4173024972483,
+    "3": 3598.9047000051105,
+    "4": 3233.1802130189494,
+    "6": 3612.890340042822,
+    "7": 3191.223292905814
+  },
+  "measured_200_card_seconds": 145.85017469408922,
+  "card_seconds_per_frame_including_job_export": 0.6992820018855855,
+  "init_seconds_per_card": 5.993774316972122,
+  "cpu_validation_render_estimate_s": 298.0521230743965,
+  "gpu_seconds_including_smoke": 21342.08619765374,
+  "wall_at_seal_estimate_s": 4901.947970775682
+}

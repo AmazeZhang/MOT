@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-17T18:41:00+08:00",
+  "monotonic": 1302626.113095593,
+  "launched_at": "2026-12-17T18:51:59.358516+08:00",
+  "protocol_sha256": "04016fd88a294ce484ac9bb484e0e96bbd2b41d84b67d162f6f3c154247d1057",
+  "resources": {
+    "total": {
+      "wall_s": 14400,
+      "gpu_s": 21600,
+      "disk_GiB": 16,
+      "max_active_gpus": 6,
+      "vram_per_card_GiB": 18,
+      "total_host_rss_GiB": 64,
+      "total_cpu_threads": 16
+    },
+    "A1_gpu_s": 1200,
+    "deadlines_from_start_s": {
+      "B_end": 11700,
+      "C_end": 13200,
+      "R_end": 14400
+    },
+    "accounting": "Include implementation or preflight whichever starts first, waits, retries, report. Sum GPU worker seconds including failures. A1 forecast and dispatch check. No subset.",
+    "physical_allowlist": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_including_probes": [
+      0,
+      5
+    ],
+    "safety": "UUID-targeted physical index/PCI/UUID/allocation before each attempt and dispatch, idle in physical order, no enumeration. One UUID per worker, CUDA_DEVICE_ORDER=PCI_BUS_ID, record logical mapping and live UUID. CPU hides CUDA. Stop own jobs on Xid, link loss, disappearance, allocation drift, OOM or nonfinite.",
+    "compatibility_repairs": 2,
+    "repairs": "Independent attempts, path/API/logging/serialization/export only. After scoring only re-export from locked raw scores. No precision, batch, inputs or budget changes."
+  }
+}

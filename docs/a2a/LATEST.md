@@ -1,10 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S49 v1 设计已冻结，待用户下发，尚未运行
+## 当前 · 2026-12-17 · S49 v1 `COMPLETED / STOP`
 
-[研究论证](../research/s49_direction_20261217.md) · [服务器任务书](S49_OWNERSHIP_TASK.md) · [协议](../../manifests/protocols/s49_ownership_v1_20261217.yaml) · [CPU 判定参考](../../scripts/s49_ownership.py)
+[权威回传](../../reports/feasibility/s49_ownership_v1_20261217/README.md) · [服务器任务书](S49_OWNERSHIP_TASK.md) · [冻结协议](../../manifests/protocols/s49_ownership_v1_20261217.yaml)
 
-下发后服务器从 A0 落实运行快照，A1 验证 S4 前缀与影子读取。B 在八段独立运行 ROBUST、JOINT、SELF、MATCH 四臂，C 只评新臂一次，R 回传后停止。设计上限 4 小时、6 GPUh。只测写回后续记忆的整段效果。未完成真实引擎接入或 GPU 测试，不能宣称提分。S47 v2 官方分数、S48 B 身份补证为既有证据，原 G/D 保持暂停。
+A0、A1 通过，B 完成 32/32 个闭环、30,260 帧次。C 复验全部 160 项盲态文件后评分一次，回传 4 个总体、32 个逐视频分数和 56 个病例。ROBUST 通过 12/34 项冻结判门，8/8 段达成写后实际读取门。相对 S4，ROBUST 的 HOTA +0.057、AssA −0.026、IDSW +75，逐段 HOTA 胜 3/8。相对 JOINT、SELF、MATCH 的 HOTA、AssA、IDF1 增量九门均未通过。实验消耗 2.374 GPUh。 [判门](../../reports/feasibility/s49_ownership_v1_20261217/evidence/gates.csv)
+
+结论限于复用的 `motion_dev8` 单种子开发实验。只读审阅为 `WARN`，A1 单独无额外锚同组复读未执行，严格工程验收标为 `INCOMPLETE`。下一步由研究端复核并归档冻结裁决和病例，S49 v1 执行到 R 停止。 [主张边界](../../reports/feasibility/s49_ownership_v1_20261217/CLAIMS_FROM_RESULTS.md) · [完整性审阅](../../reports/feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
 
 ## 历史 · 2026-12-17 · S48 B 补证已复核
 

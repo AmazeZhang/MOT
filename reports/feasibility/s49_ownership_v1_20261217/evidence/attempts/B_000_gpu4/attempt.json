@@ -1,0 +1,40 @@
+{
+  "attempt_id": "B_000_gpu4",
+  "stage": "B",
+  "started_at": "2026-12-17T18:54:43.024739+08:00",
+  "command": [
+    "/media/imc/data/mot-data/envs/sam2/bin/python",
+    "-B",
+    "scripts/s49_worker.py",
+    "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu4",
+    "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu4_queue.json",
+    "4",
+    "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05"
+  ],
+  "cwd": "/home/imc/yzy/MOT",
+  "cuda_visible_devices": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+  "cuda_device_order": "PCI_BUS_ID",
+  "logical_devices": {
+    "cuda:0": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    }
+  },
+  "preflight": "B_dispatch_gpu_preflight.json",
+  "status": "COMPLETED",
+  "compatibility_repair": 0,
+  "parent_attempt": null,
+  "pid": 2728723,
+  "ended_at": "2026-12-17T19:15:23.325718+08:00",
+  "exit_code": 0,
+  "wall_seconds": 1240.3009776340332,
+  "gpu_seconds": 1240.3009776340332,
+  "peak_process_mib": 14664.0,
+  "log_sha256": "053044dd0296d074b6dd34dd5cceb15fece42d93582fa68c59cb89adc0dac446"
+}

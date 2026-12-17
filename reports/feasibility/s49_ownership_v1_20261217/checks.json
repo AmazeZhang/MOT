@@ -1,0 +1,100 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "COMPLETED",
+  "executed_at": "2026-12-17T19:29:22.994636+08:00",
+  "reviewer_or_process": "S49 server / deterministic verification",
+  "checks": [
+    {
+      "name": "format_and_unique_keys",
+      "status": "PASS",
+      "command": null,
+      "evidence": [
+        "aggregate_metrics.csv"
+      ],
+      "scope": "S49 v1 frozen motion_dev8 / single seed"
+    },
+    {
+      "name": "expected_vs_completed_coverage",
+      "status": "PASS",
+      "command": null,
+      "evidence": [
+        "evidence/rollout_coverage.csv"
+      ],
+      "scope": "S49 v1 frozen motion_dev8 / single seed"
+    },
+    {
+      "name": "metric_export_matches_source",
+      "status": "PASS",
+      "command": null,
+      "evidence": [
+        "evidence/scores.json"
+      ],
+      "scope": "S49 v1 frozen motion_dev8 / single seed"
+    },
+    {
+      "name": "paired_comparison_compatibility",
+      "status": "PASS",
+      "command": null,
+      "evidence": [
+        "evidence/prefix_and_output_checks.json"
+      ],
+      "scope": "S49 v1 frozen motion_dev8 / single seed"
+    },
+    {
+      "name": "relevant_engineering_invariants",
+      "status": "FAIL",
+      "command": null,
+      "evidence": [
+        "evidence/A1_summary.json"
+      ],
+      "scope": "A1 工程验收覆盖含单独无额外锚同组复读，缺该测试"
+    },
+    {
+      "name": "artifact_hashes_and_safe_export",
+      "status": "PASS",
+      "command": null,
+      "evidence": [
+        "artifacts.json"
+      ],
+      "scope": "S49 v1 frozen motion_dev8 / single seed"
+    }
+  ],
+  "cited_prior_checks": [],
+  "not_accessible_here": [],
+  "limitations": [],
+  "independent_reproduction": "NOT_RUN",
+  "preliminary_bundle_checks": {
+    "artifacts_verified": 48,
+    "aggregate_slots": 4,
+    "sequence_slots": 32,
+    "decision": "STOP"
+  },
+  "engineering_acceptance": "INCOMPLETE",
+  "integrity_audit": "WARN",
+  "deterministic_replay": {
+    "at": "2026-12-17T21:42:38.644431+08:00",
+    "sealed_artifacts_rehashed": 160,
+    "raw_source_files_compared": 5,
+    "official_metric_cells_compared": 324,
+    "gates_recomputed": 34,
+    "gates_passed": 12,
+    "exposure_videos": 8,
+    "case_ids_and_strata_recomputed": 56,
+    "independent_experiment_reproduction": "NOT_RUN"
+  },
+  "acceptance_gap": {
+    "requirement": "no-extra-anchor same-group re-propagation",
+    "stage": "A1",
+    "state": "NOT_RUN",
+    "observed_A1_engineering_status": "PASS",
+    "observed_checks": [
+      "same-group unchanged K=2 replay",
+      "K<=1 identical reuse",
+      "200-frame all-array parity with S4"
+    ],
+    "discovered_after_official_scoring": true,
+    "magnitude_or_integrity_failure_observed": false,
+    "effect": "Full A1 engineering acceptance is incomplete. Preserve the measured scores and numerical STOP."
+  },
+  "case_context_rows": 56
+}

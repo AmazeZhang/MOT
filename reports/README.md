@@ -1,4 +1,4 @@
-> [S49 v1 设计](../docs/research/s49_direction_20261217.md)和[任务书](../docs/a2a/S49_OWNERSHIP_TASK.md)已准备，只有 CPU 合成测试，尚无跟踪实验回传。
+> [S49 v1 权威回传](feasibility/s49_ownership_v1_20261217/README.md) · **`COMPLETED / STOP`**。32/32 闭环，TrackEval 总体 4/4、逐段 32/32，56 个病例。ROBUST 通过 12/34 项预设门，8/8 段满足写后实际读取门。相对 S4 HOTA +0.057、AssA −0.026、IDSW +75。范围为复用单种子开发集。审阅 `WARN`，A1 一项复读校验缺执行。 [完整判门](feasibility/s49_ownership_v1_20261217/evidence/gates.csv) · [完整性审阅](feasibility/s49_ownership_v1_20261217/EXPERIMENT_AUDIT.md)
 
 > [S48 B 研究复核](../docs/research/s48_b_review_20261217.md) · [逐视频配对](../docs/research/s48_b_paired_20261217.csv)。接受 B 补证。共同检测连续性与 IDF1 在 32 行中有 13 行反向，原单步 G/D 未运行，建议暂不续跑。
 

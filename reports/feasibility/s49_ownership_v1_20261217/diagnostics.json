@@ -1,0 +1,44 @@
+{
+  "coverage": "evidence/rollout_coverage.csv",
+  "C": {
+    "status": "PASS",
+    "decision": "STOP",
+    "official_evaluations": 1,
+    "reference_evaluations": 0,
+    "aggregate_rows": 4,
+    "per_video_rows": 32,
+    "passed_gates": 12,
+    "gates": 34,
+    "exposure_videos": [
+      "dancetrack0012",
+      "dancetrack0020",
+      "dancetrack0024",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0044",
+      "dancetrack0053",
+      "dancetrack0086"
+    ],
+    "cases": 56,
+    "at": "2026-12-17T19:28:57.451833+08:00"
+  },
+  "run_state": {
+    "status": "COMPLETED",
+    "decision": "STOP",
+    "stage": "R",
+    "reason": "完成冻结范围的推理、封存、评分和判门。"
+  },
+  "ownership_rows": 32,
+  "statistics": [
+    {
+      "name": "edited_spatial_slot_read",
+      "definition": "Edited write-frame and local track slot used as a spatial tensor by later attention.",
+      "numerator": "edited_slots_read",
+      "denominator": "edited_slots",
+      "unit": "slots",
+      "scope": "each blind rollout",
+      "gt_role": "none",
+      "source": "evidence/ownership_by_rollout.csv"
+    }
+  ]
+}

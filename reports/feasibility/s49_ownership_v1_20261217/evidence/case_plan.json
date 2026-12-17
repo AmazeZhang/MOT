@@ -1,0 +1,202 @@
+[
+  {
+    "arm": "ROBUST",
+    "stratum": "corrected",
+    "eligible": 389,
+    "selected": [
+      "0077520ea93fa59407021838f11f211d8d93b3d2fd6ff9a88aa877e61a700944",
+      "009e34f6fe5a12047738ed3fbc9d43b1fbacc305828e05844a41907d5d3b72ef",
+      "01216e697f0e5c48b76ae0ed9f679166ca6f888d5404a663989968d368ef2ab7"
+    ]
+  },
+  {
+    "arm": "ROBUST",
+    "stratum": "harmed",
+    "eligible": 433,
+    "selected": [
+      "00058718501bc103d7087f8cf6af4747095a725897a4cf87cc80524d79ca2022",
+      "003dd29423de9451b6885ffc1da1443d9ff0536a6e989f233351f293e3d55eb2",
+      "0132c08c0a10175862fa49fc41a7b5125011ecc7d52ddd4509bd90211e8f95c9"
+    ]
+  },
+  {
+    "arm": "ROBUST",
+    "stratum": "both_correct",
+    "eligible": 73675,
+    "selected": [
+      "0000d283549d8adaeff64557057fc464078b3ee133e2c1ddfb755ac01c17291d",
+      "0001cef8d22259a83bb374ab975d9bc569b6c8efd70a0cb20181ebde59f0fe46",
+      "00037e7bcd1201a476b4e37c104c2767d7add5612000105e725465208477b140"
+    ]
+  },
+  {
+    "arm": "ROBUST",
+    "stratum": "both_wrong",
+    "eligible": 825,
+    "selected": [
+      "002a42740126545d637f37cd5c2c6fa7ed014462914cdbd42dbbc2dd19190181",
+      "00357924750d1166c64ca7c59c8b837d45266c70f2c85af73e7f472de9f70246",
+      "008f0e4b267cdbff4c733fa0cc0ed0c7599205dfababf7b76d368def19e330c5"
+    ]
+  },
+  {
+    "arm": "ROBUST",
+    "worst_sequence": "dancetrack0053",
+    "selected": "31eef6a3913d24e4649a64fc801d4729a91760ae3c20335b28a979cdb9403a6d"
+  },
+  {
+    "arm": "ROBUST",
+    "worst_sequence": "dancetrack0033",
+    "selected": "243c4f7695ac03b06bb18a33531f4e4a6da52e9d30839f17ccb3cea5b8fee2d9"
+  },
+  {
+    "arm": "JOINT",
+    "stratum": "corrected",
+    "eligible": 383,
+    "selected": [
+      "010557c7b292bdfa66fa455f5732f171d15e087314b36b85bd5ab8867c4a6ca2",
+      "01261ab825f0ea7d98cd01fc9ff39c6a1f4f290fba43fc0e46ad6bc83cd0e4d8",
+      "0190a0f19d5222f7f26393f9b527f06042fbeeb05843c3e22b946ca386dd7cc2"
+    ]
+  },
+  {
+    "arm": "JOINT",
+    "stratum": "harmed",
+    "eligible": 378,
+    "selected": [
+      "00486ef922b5df6fdeb9c8fd4f238dd83a3bb879b82255bd06db57501edc1556",
+      "016ecac7ecf5d4b624071591d7d75d8b54822f7f592bd3fe16a50013ab44ae21",
+      "024c769056fcd5c09d914e718a351364ed5df012fb6741851205591ef46ba7ee"
+    ]
+  },
+  {
+    "arm": "JOINT",
+    "stratum": "both_correct",
+    "eligible": 73702,
+    "selected": [
+      "0001fbf800257c072f8e7d4bef84b992954c01e4a604d208c8b12a8496a84b09",
+      "0002ff0e8b0c8700c692f0f341f9e7f117c24123f76345dd6893b5ce613cb7eb",
+      "0003a405cbe693a0f1494a38cab764e8f109d6bd08280899d0a1845f92554ed0"
+    ]
+  },
+  {
+    "arm": "JOINT",
+    "stratum": "both_wrong",
+    "eligible": 825,
+    "selected": [
+      "00668da47f4bd5ab499144e82475db6c4165dfbb7003b7a5cf10b3b98509bd35",
+      "011564e8239a70f9e80551c1f2322642df38ae1b0aff9c265eed3442209fd98d",
+      "018ac3a4d5805df792ddb38e34caac1f04ee26eff7861b2e052609c6330eabcc"
+    ]
+  },
+  {
+    "arm": "JOINT",
+    "worst_sequence": "dancetrack0053",
+    "selected": "e6b4d4fcba811acff9ed994d5d835fd1ca24295b506f2944d7d9aba600426c65"
+  },
+  {
+    "arm": "JOINT",
+    "worst_sequence": "dancetrack0020",
+    "selected": "5055aa1a59579efdcd916cdbe629a4593f09985ba53445efb3cf212d5fd853ea"
+  },
+  {
+    "arm": "SELF",
+    "stratum": "corrected",
+    "eligible": 410,
+    "selected": [
+      "00020e0c524c064391b75c7d4dcf7d5499212589800bce47fb3b0b797ac641cc",
+      "0168f90e38c5161256ae39308cdb6023f854e1d5eef64c7b69f78d34a44e67a2",
+      "01db64895edc1e99cacdccf006936c90efd21854af3dbf93bbc0706e8e58dba8"
+    ]
+  },
+  {
+    "arm": "SELF",
+    "stratum": "harmed",
+    "eligible": 406,
+    "selected": [
+      "0035c32a6446274c4411d2808c6fff6f798e4a53b1c7594f12886c0e983d215c",
+      "007c99b5972b7b3e2a7ae61371e60cb45dc8eaa2f9406a37e2b96ca02a3cb194",
+      "01c02a7de735652a6d5ff31aa38b096d51a0897710ca8a7643486c60285fd164"
+    ]
+  },
+  {
+    "arm": "SELF",
+    "stratum": "both_correct",
+    "eligible": 73737,
+    "selected": [
+      "0001ffa4d3e9ac8cb296691ddc78e2740818dd3d1e52ae2a312721b845916cf6",
+      "000239e7146031e75666fde8c50823d701040bd9c804b7345d7f8d357e3ed11c",
+      "0004b647c7087d7356144d5f2995595b8c2f6ac0e639708f32a1dcc60aadbb0e"
+    ]
+  },
+  {
+    "arm": "SELF",
+    "stratum": "both_wrong",
+    "eligible": 819,
+    "selected": [
+      "001896c1f21416cb2e83eb188c21e9c5716ec0b1550b8e849c7313f06e415f71",
+      "0062f10695cb149880c9c6f4f45dacf7f708770b2bac90b7aae4f8c99137674a",
+      "008537106aabb5b9cdd7411b248b0d28d6c386ce344d4f1c098755370b80e64a"
+    ]
+  },
+  {
+    "arm": "SELF",
+    "worst_sequence": "dancetrack0020",
+    "selected": "0df807d5089ca80cd0d712a975a3c8aa3160c299e90a48a5df7d854a9d8be61d"
+  },
+  {
+    "arm": "SELF",
+    "worst_sequence": "dancetrack0044",
+    "selected": "85bf15e5ee173a7b5300088f5912da562ab9e77ffbc08a458930fdc6700abccb"
+  },
+  {
+    "arm": "MATCH",
+    "stratum": "corrected",
+    "eligible": 390,
+    "selected": [
+      "000fbd1bd7f57d9ad3415b040bf1bda91f32fa2585bf553458a49c1922916fe7",
+      "0042d5e5076fceb57a12c8be14bdb0bc5ca65e1d92358aea356881c30787a583",
+      "01c25ce74728a746215e128bd1a4c94d125c4397985659b9f48afb20a412a347"
+    ]
+  },
+  {
+    "arm": "MATCH",
+    "stratum": "harmed",
+    "eligible": 428,
+    "selected": [
+      "00430917d148961567c450c839b0c7b9a94574173fbda64fd91b2adc8b693d15",
+      "0152af7e0dc9c7a6382356eaa301f0eeb67f668c85e378fc3e710b42d25a017a",
+      "019efde98d25d6cc0ca69602db1b834d516efb3fea8e5d810b93ecf134af0c0f"
+    ]
+  },
+  {
+    "arm": "MATCH",
+    "stratum": "both_correct",
+    "eligible": 73658,
+    "selected": [
+      "00009b2aabe9676c2b9cca5129f0a670d5c191d7dad5fb4b6873b54a0ff24913",
+      "000259fc12f1abbfdeb425b45eb5ab7af2113d08735887395bff3fa04e319d83",
+      "00040a44c1534615fef6b74900ce206be0aa80b620fc009d420ee15a7c959027"
+    ]
+  },
+  {
+    "arm": "MATCH",
+    "stratum": "both_wrong",
+    "eligible": 815,
+    "selected": [
+      "00364db686a817dea69b54796e56d439ec49112476e17ac207cdc3dddad6731c",
+      "00f1247aa1468e5c0ad949a31e945bcf8075a5e3931ae98bd0246af0ea50ed44",
+      "014bb344b189fb0e739b596b15174c6cce22b658450100abdf048a3a22f75376"
+    ]
+  },
+  {
+    "arm": "MATCH",
+    "worst_sequence": "dancetrack0020",
+    "selected": "8968800a3ec364d93c4b0903fc890f29581329c6d7936f80e51157985f98cc63"
+  },
+  {
+    "arm": "MATCH",
+    "worst_sequence": "dancetrack0044",
+    "selected": "5179455313e5709d9fae606c58bf46870d8b1fb2c89370af061300fd7deb28e2"
+  }
+]

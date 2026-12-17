@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "scope": "engineering no-op prefix",
+  "checks": {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 200,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0020",
+    "policy": "A1",
+    "first_write": null,
+    "first_assignment_divergence_vs_historical": null,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 200,
+    "on_foreground_pixels": 25430156,
+    "row_keys_and_detection_ownership": {
+      "rows": 6232,
+      "detection_owned_rows": 6095,
+      "actual_multi_anchor_reads": 5579,
+      "promotions": 574,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 0,
+    "historical_validation_external_cpu": true,
+    "rendered_bytes": 310968
+  },
+  "job": {
+    "arm": "S4",
+    "sequence": "dancetrack0020",
+    "frames": 200,
+    "elapsed_seconds": 138.0430442970246,
+    "elapsed_seconds_rounded": 138.043,
+    "fps": 1.449,
+    "peak_vram_gib": 5.8363,
+    "peak_reserved_gib": 12.582,
+    "counters": {
+      "frames": 200,
+      "det_hi": 6514,
+      "det_lo": 477,
+      "matched_hi": 5882,
+      "matched_lo": 145,
+      "recoveries": 24,
+      "reprompted": 0,
+      "reprompted_empty_fallback": 0,
+      "birth_candidates": 608,
+      "birth_accepted": 44,
+      "birth_reject_area": 0,
+      "birth_reject_box": 256,
+      "birth_reject_occ": 146,
+      "birth_reject_empty": 0,
+      "birth_reject_dup": 162,
+      "birth_occ_pass_but_box_fail": 128,
+      "negative_boxes": 159,
+      "negative_points": 456,
+      "same_frame_rechecks": 78,
+      "emitted_rows": 6232,
+      "emitted_without_det": 137,
+      "acm_attempted": 623,
+      "acm_promotions": 574,
+      "acm_extra_reads": 5206,
+      "no_recent_spatial_reads": 44,
+      "no_recent_ptr_reads": 44,
+      "motion_edges": 11,
+      "motion_suppressions": 0,
+      "motion_retirements": 0,
+      "active_object_steps": 6200,
+      "k_counts": {
+        "1": 994,
+        "2": 415,
+        "3": 419,
+        "4": 383,
+        "5": 349,
+        "6": 3640
+      },
+      "acm_extra_with_recovery": 22,
+      "acm_no_recent_spatial_with_recovery": 16,
+      "lost_recovery_attempts": 413,
+      "lost_recovery_reject_no_mask_ell": 42,
+      "lost_recovery_reject_below_028": 277,
+      "lost_recovery_reject_unassigned": 61
+    },
+    "policy": "A1",
+    "status": "COMPLETED",
+    "started_at": "2026-12-17T18:52:16.531572+08:00",
+    "ended_at": "2026-12-17T18:54:36.387979+08:00",
+    "worker_job_s": 139.8564003771171,
+    "full_pipeline_seconds": 139.85133654205129,
+    "seed": 73,
+    "physical": 1,
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "gpu_uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "files": {
+      "cache.npz": {
+        "sha256": "65c98638660ae1279ecff61268c16bdf1c45ac6e9695ea2b8a0447656f3886b8",
+        "bytes": 2725104
+      },
+      "ledger.json.gz": {
+        "sha256": "9bb38fb48af8e6a8fdcd5628d7a1dbffe3f3e2b7ff769804307060331ea1bdba",
+        "bytes": 623632
+      },
+      "ownership.json": {
+        "sha256": "e9e06ece67de38b1b600e2855033fe7e6e2340b7d8e394d79f7eb58bcdca9b85",
+        "bytes": 541
+      }
+    },
+    "gt_read": false
+  },
+  "ownership": {
+    "policy": "A1",
+    "shadow_frames": 175,
+    "edited_slots": 0,
+    "first_edit": null,
+    "qualifying_write_frames": [],
+    "first_spatial_reads_of_edits": [],
+    "qualifying_reads": [],
+    "acceptance_tests": {
+      "sampled_pixels": 13418,
+      "shadow_noop": {
+        "frame": 26,
+        "K": 2,
+        "batch": 16,
+        "max_abs_diff": 0.0
+      },
+      "encoder_probe": {
+        "frame": 26,
+        "finite": true,
+        "chunk_start": 0,
+        "tested_writer_chunk": 16,
+        "changed_only_selected": true
+      },
+      "k1_reuse_writers": 968
+    }
+  },
+  "attempt": {
+    "attempt_id": "A1_000",
+    "stage": "A1",
+    "started_at": "2026-12-17T18:52:11.509986+08:00",
+    "command": [
+      "/media/imc/data/mot-data/envs/sam2/bin/python",
+      "-B",
+      "scripts/s49_worker.py",
+      "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/A1_000",
+      "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_a1/A1_000_queue.json",
+      "1",
+      "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "cuda_device_order": "PCI_BUS_ID",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "A1_000_gpu_preflight.json",
+    "status": "COMPLETED",
+    "compatibility_repair": 0,
+    "parent_attempt": null,
+    "pid": 2726531,
+    "ended_at": "2026-12-17T18:54:37.360163+08:00",
+    "exit_code": 0,
+    "wall_seconds": 145.85017469408922,
+    "gpu_seconds": 145.85017469408922,
+    "peak_process_mib": 13312.0,
+    "log_sha256": "f924248efae8af35a414faf9df219d249c3de757726d67db46f9a2d64f92310a"
+  },
+  "init": {
+    "seconds": 2.9965508319437504,
+    "physical": 1,
+    "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "logical": "cuda:0",
+    "cuda_device_order": "PCI_BUS_ID",
+    "gpu_name": "NVIDIA GeForce RTX 4090 D",
+    "sam_encoder_applies_nonoverlap": false
+  },
+  "validation_s": 1.969941328978166
+}

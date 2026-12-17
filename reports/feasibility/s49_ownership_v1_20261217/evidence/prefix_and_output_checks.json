@@ -1,0 +1,802 @@
+[
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0020",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 37,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 583,
+    "on_foreground_pixels": 88814996,
+    "row_keys_and_detection_ownership": {
+      "rows": 18611,
+      "detection_owned_rows": 18183,
+      "actual_multi_anchor_reads": 18244,
+      "promotions": 1632,
+      "reprompts": 6,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 16357,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0020.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0044",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 43,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 147487766,
+    "row_keys_and_detection_ownership": {
+      "rows": 13686,
+      "detection_owned_rows": 13053,
+      "actual_multi_anchor_reads": 14597,
+      "promotions": 1182,
+      "reprompts": 11,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 10346,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0044.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0044",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 191,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 147730169,
+    "row_keys_and_detection_ownership": {
+      "rows": 13681,
+      "detection_owned_rows": 13052,
+      "actual_multi_anchor_reads": 14526,
+      "promotions": 1175,
+      "reprompts": 13,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 10244,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0044.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0012",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 71,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 116945435,
+    "row_keys_and_detection_ownership": {
+      "rows": 12753,
+      "detection_owned_rows": 12394,
+      "actual_multi_anchor_reads": 13178,
+      "promotions": 1133,
+      "reprompts": 20,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 11488,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0012.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0044",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 43,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 147658867,
+    "row_keys_and_detection_ownership": {
+      "rows": 13696,
+      "detection_owned_rows": 13045,
+      "actual_multi_anchor_reads": 14633,
+      "promotions": 1198,
+      "reprompts": 13,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 9776,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0044.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0053",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 764,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1204,
+    "on_foreground_pixels": 54716770,
+    "row_keys_and_detection_ownership": {
+      "rows": 5972,
+      "detection_owned_rows": 5918,
+      "actual_multi_anchor_reads": 5876,
+      "promotions": 567,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 2209,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0053.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0053",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 285,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1204,
+    "on_foreground_pixels": 54711272,
+    "row_keys_and_detection_ownership": {
+      "rows": 5970,
+      "detection_owned_rows": 5916,
+      "actual_multi_anchor_reads": 5876,
+      "promotions": 567,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 2107,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0053.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0020",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 37,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 583,
+    "on_foreground_pixels": 88993746,
+    "row_keys_and_detection_ownership": {
+      "rows": 18570,
+      "detection_owned_rows": 18147,
+      "actual_multi_anchor_reads": 18179,
+      "promotions": 1637,
+      "reprompts": 7,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 16474,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0020.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0053",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 764,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1204,
+    "on_foreground_pixels": 54718830,
+    "row_keys_and_detection_ownership": {
+      "rows": 5972,
+      "detection_owned_rows": 5918,
+      "actual_multi_anchor_reads": 5876,
+      "promotions": 567,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 2136,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0053.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0053",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 285,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1204,
+    "on_foreground_pixels": 54713513,
+    "row_keys_and_detection_ownership": {
+      "rows": 5970,
+      "detection_owned_rows": 5916,
+      "actual_multi_anchor_reads": 5876,
+      "promotions": 567,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 2176,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0053.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0037",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 142,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 105590741,
+    "row_keys_and_detection_ownership": {
+      "rows": 8195,
+      "detection_owned_rows": 8094,
+      "actual_multi_anchor_reads": 8101,
+      "promotions": 731,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 5689,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0037.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0012",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 71,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 117209623,
+    "row_keys_and_detection_ownership": {
+      "rows": 12727,
+      "detection_owned_rows": 12388,
+      "actual_multi_anchor_reads": 13236,
+      "promotions": 1143,
+      "reprompts": 8,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 11534,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0012.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0086",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 39,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 603,
+    "on_foreground_pixels": 63713517,
+    "row_keys_and_detection_ownership": {
+      "rows": 9272,
+      "detection_owned_rows": 9130,
+      "actual_multi_anchor_reads": 9019,
+      "promotions": 844,
+      "reprompts": 4,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 8465,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0086.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0024",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 551,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 763,
+    "on_foreground_pixels": 66621554,
+    "row_keys_and_detection_ownership": {
+      "rows": 4536,
+      "detection_owned_rows": 4505,
+      "actual_multi_anchor_reads": 4428,
+      "promotions": 435,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 1614,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0024.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0086",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 39,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 603,
+    "on_foreground_pixels": 63830579,
+    "row_keys_and_detection_ownership": {
+      "rows": 9320,
+      "detection_owned_rows": 9176,
+      "actual_multi_anchor_reads": 9104,
+      "promotions": 837,
+      "reprompts": 4,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 8503,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0086.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0024",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 548,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 763,
+    "on_foreground_pixels": 66625418,
+    "row_keys_and_detection_ownership": {
+      "rows": 4535,
+      "detection_owned_rows": 4504,
+      "actual_multi_anchor_reads": 4428,
+      "promotions": 436,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 1615,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0024.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0012",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 44,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 117394224,
+    "row_keys_and_detection_ownership": {
+      "rows": 12795,
+      "detection_owned_rows": 12442,
+      "actual_multi_anchor_reads": 13259,
+      "promotions": 1146,
+      "reprompts": 15,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 11636,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0012.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0033",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 63,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 803,
+    "on_foreground_pixels": 82440172,
+    "row_keys_and_detection_ownership": {
+      "rows": 6102,
+      "detection_owned_rows": 5938,
+      "actual_multi_anchor_reads": 6119,
+      "promotions": 517,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 4474,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0033.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0033",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 63,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 803,
+    "on_foreground_pixels": 82315446,
+    "row_keys_and_detection_ownership": {
+      "rows": 6098,
+      "detection_owned_rows": 5921,
+      "actual_multi_anchor_reads": 6114,
+      "promotions": 507,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 4497,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0033.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0012",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 97,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 117285073,
+    "row_keys_and_detection_ownership": {
+      "rows": 12785,
+      "detection_owned_rows": 12430,
+      "actual_multi_anchor_reads": 13262,
+      "promotions": 1141,
+      "reprompts": 13,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 11330,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0012.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0086",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 34,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 603,
+    "on_foreground_pixels": 63613916,
+    "row_keys_and_detection_ownership": {
+      "rows": 9294,
+      "detection_owned_rows": 9148,
+      "actual_multi_anchor_reads": 9065,
+      "promotions": 835,
+      "reprompts": 3,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 8367,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0086.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0024",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 551,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 763,
+    "on_foreground_pixels": 66627515,
+    "row_keys_and_detection_ownership": {
+      "rows": 4536,
+      "detection_owned_rows": 4505,
+      "actual_multi_anchor_reads": 4428,
+      "promotions": 435,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 1584,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0024.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0086",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 39,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 603,
+    "on_foreground_pixels": 63585872,
+    "row_keys_and_detection_ownership": {
+      "rows": 9286,
+      "detection_owned_rows": 9136,
+      "actual_multi_anchor_reads": 9039,
+      "promotions": 841,
+      "reprompts": 2,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 8436,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0086.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0020",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 37,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 583,
+    "on_foreground_pixels": 89297692,
+    "row_keys_and_detection_ownership": {
+      "rows": 18627,
+      "detection_owned_rows": 18206,
+      "actual_multi_anchor_reads": 18234,
+      "promotions": 1647,
+      "reprompts": 8,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 16510,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0020.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0037",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 142,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 105304792,
+    "row_keys_and_detection_ownership": {
+      "rows": 8184,
+      "detection_owned_rows": 8083,
+      "actual_multi_anchor_reads": 8046,
+      "promotions": 731,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 5684,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0037.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0037",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 142,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 105397829,
+    "row_keys_and_detection_ownership": {
+      "rows": 8191,
+      "detection_owned_rows": 8089,
+      "actual_multi_anchor_reads": 8090,
+      "promotions": 733,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 5735,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0037.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0033",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 63,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 803,
+    "on_foreground_pixels": 82537061,
+    "row_keys_and_detection_ownership": {
+      "rows": 6135,
+      "detection_owned_rows": 5955,
+      "actual_multi_anchor_reads": 6156,
+      "promotions": 506,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 4436,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0033.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0033",
+    "policy": "JOINT",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 63,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 803,
+    "on_foreground_pixels": 82243978,
+    "row_keys_and_detection_ownership": {
+      "rows": 6040,
+      "detection_owned_rows": 5877,
+      "actual_multi_anchor_reads": 6041,
+      "promotions": 500,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 4432,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/JOINT_MIX/dancetrack0033.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0024",
+    "policy": "MATCH",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 551,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 763,
+    "on_foreground_pixels": 66626360,
+    "row_keys_and_detection_ownership": {
+      "rows": 4536,
+      "detection_owned_rows": 4505,
+      "actual_multi_anchor_reads": 4428,
+      "promotions": 435,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 1608,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/MATCH_MIX/dancetrack0024.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0044",
+    "policy": "ROBUST",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 191,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 147583233,
+    "row_keys_and_detection_ownership": {
+      "rows": 13692,
+      "detection_owned_rows": 13041,
+      "actual_multi_anchor_reads": 14463,
+      "promotions": 1175,
+      "reprompts": 17,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 10029,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/ROBUST_MIX/dancetrack0044.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0020",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 37,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 583,
+    "on_foreground_pixels": 88919230,
+    "row_keys_and_detection_ownership": {
+      "rows": 18568,
+      "detection_owned_rows": 18157,
+      "actual_multi_anchor_reads": 18204,
+      "promotions": 1651,
+      "reprompts": 10,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 15799,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0020.txt"
+  },
+  {
+    "cache_prefix": {
+      "passed": true,
+      "through_frame": 26,
+      "compared_arrays": 16
+    },
+    "seq": "dancetrack0037",
+    "policy": "SELF",
+    "first_write": 26,
+    "first_assignment_divergence_vs_historical": 142,
+    "assignment_comparison": "structural frame decisions; IDs are local after rollout divergence",
+    "frame_ownership_rows": 1203,
+    "on_foreground_pixels": 105309083,
+    "row_keys_and_detection_ownership": {
+      "rows": 8188,
+      "detection_owned_rows": 8085,
+      "actual_multi_anchor_reads": 8091,
+      "promotions": 730,
+      "reprompts": 0,
+      "first_frame_empty_state": true
+    },
+    "qualifying_reads": 5459,
+    "historical_validation_external_cpu": true,
+    "prediction": "stage_b/predictions/SELF_MIX/dancetrack0037.txt"
+  }
+]

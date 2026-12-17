@@ -1,0 +1,96 @@
+{
+  "source": "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/monitor.jsonl",
+  "source_sha256": "d4a452938dd7f60d0400248e28e17f822129def629497d4b6b0e886bfeeae746",
+  "samples": 297,
+  "first": {
+    "at": "2026-12-17T18:54:43.092084+08:00",
+    "elapsed_s": 822.6558890431188,
+    "gpu_seconds": 146.33762351842597,
+    "rss_gib": 0.6223907470703125,
+    "disk_bytes_upper_observed": 3580306,
+    "kernel": {
+      "since": "2026-12-17 18:41:00",
+      "checked_at": "2026-12-17T18:54:44.292781+08:00",
+      "matching_faults": []
+    },
+    "own_cards": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "heartbeats": {}
+  },
+  "last": {
+    "at": "2026-12-17T19:27:31.131425+08:00",
+    "elapsed_s": 2790.695255120052,
+    "gpu_seconds": 8547.563376397127,
+    "rss_gib": 0.4553985595703125,
+    "disk_bytes_upper_observed": 234120323,
+    "kernel": {
+      "since": "2026-12-17 18:41:00",
+      "checked_at": "2026-12-17T19:27:32.210651+08:00",
+      "matching_faults": []
+    },
+    "own_cards": {},
+    "heartbeats": {}
+  },
+  "peak_observed_rss_gib": 10.420364379882812,
+  "peak_observed_disk_bytes": 234120323
+}

@@ -1,0 +1,902 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s49_ownership_v1_20261217",
+  "status": "COMPLETED",
+  "stage": "R",
+  "created_at": "2026-12-17T19:29:22.992260+08:00",
+  "decision": "STOP",
+  "decision_reason": "完成冻结范围的推理、封存、评分和判门。",
+  "protocol": {
+    "path": "manifests/protocols/s49_ownership_v1_20261217.yaml",
+    "sha256": "04016fd88a294ce484ac9bb484e0e96bbd2b41d84b67d162f6f3c154247d1057",
+    "frozen_at": "2026-12-17T17:52:41+08:00",
+    "known_results_at_freeze": [
+      "S47 scores, S48 B diagnostics and paired differences inspected. Preserve prior inconclusive statuses, do not resume S48 G/D. Post-hoc hypothesis, one new dev round."
+    ],
+    "deviations": [
+      {
+        "requirement": "no-extra-anchor same-group re-propagation",
+        "stage": "A1",
+        "state": "NOT_RUN",
+        "observed_A1_engineering_status": "PASS",
+        "observed_checks": [
+          "same-group unchanged K=2 replay",
+          "K<=1 identical reuse",
+          "200-frame all-array parity with S4"
+        ],
+        "discovered_after_official_scoring": true,
+        "magnitude_or_integrity_failure_observed": false,
+        "effect": "Full A1 engineering acceptance is incomplete. Preserve the measured scores and numerical STOP."
+      }
+    ]
+  },
+  "code": {
+    "commit": "bbaca075759148aabdb4c8ed2fac930d42ff7d78",
+    "dirty": true,
+    "source_index_artifact_id": "evidence_source_lock.json",
+    "dirty_patch_artifact_id": "evidence_tracked_source.diff",
+    "sources": {
+      "scripts/s49_engine_hooks.py": {
+        "sha256": "b287d474b9e1146ca29591c3d00ce456db4efa04174356e3e1107f29451a78f8",
+        "bytes": 13140
+      },
+      "scripts/s49_outputs.py": {
+        "sha256": "8941b66c9d0c6da5770258143f06750aa6a9fabd52fba9582c18aa4b051de294",
+        "bytes": 5884
+      },
+      "scripts/s49_ownership.py": {
+        "sha256": "265c23a62fc27e7daae99ff09f28d7421955f4cf6f8dca3eb4016740435d0908",
+        "bytes": 2324
+      },
+      "scripts/s49_report.py": {
+        "sha256": "6ae45da9d35181c1d9843fbc10ca35bd99183c1c516e209eb3e9a6991d6ec138",
+        "bytes": 9083
+      },
+      "scripts/s49_run.py": {
+        "sha256": "190d57a9b28498d3e8ff02883fa72d8fc954e16561f75718b31a15ea79bd17d0",
+        "bytes": 13788
+      },
+      "scripts/s49_runtime.py": {
+        "sha256": "f6b6b4667f1347cd330938f482c0d012870b8c7345bfa335ce4b76aba148c1c3",
+        "bytes": 2008
+      },
+      "scripts/s49_stage_a0.py": {
+        "sha256": "00abeb43a8b7ec0ad7e8eb1261d046db3b21adbc63ec73a4990efc14d31be5d7",
+        "bytes": 5433
+      },
+      "scripts/s49_stage_c.py": {
+        "sha256": "08c31265a9bfec499e46e4b9a09b4926474c1ec6c49f7ec7aed61b47f318513d",
+        "bytes": 10366
+      },
+      "scripts/s49_vector.py": {
+        "sha256": "2483be1e6a9d8184843293d786ac8a7b30d364d2de8e0ad15ec5edd1ceed9e12",
+        "bytes": 4632
+      },
+      "scripts/s49_worker.py": {
+        "sha256": "0522ca7e2f6bc81f21363a59057dd3115da7cbaaed22372c36f927ef8263ef1e",
+        "bytes": 3956
+      }
+    },
+    "evaluator": "scripts/s42_score_helper.py",
+    "exporter": "scripts/s49_finalize_handoff.py",
+    "exporter_sha256": "40647d89d3c1bbbcc0f1c26c5942ab9168552d242eef0cbe5fad0f1e9fe24e1a",
+    "case_context_exporter_sha256": "a28c213644442c7272ceb13c430fbbdb51014f89b2df7d12c5886253e093592f"
+  },
+  "inputs": {
+    "dataset": "DanceTrack train / motion_dev8",
+    "split_manifest": "manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml",
+    "input_lock_artifact_id": "evidence_historical_input_locks.json",
+    "s47_reference": "reports/feasibility/s47_online_lifecycle_v2_20261217",
+    "gt_usage": "Offline C only after all predictions, ledgers, and caches verified and locked. Workers deny GT, label files, previous scores and future frames. Never access other splits.",
+    "overlap": "Repeated development. YOLOX-X fine-tuned on train40 including dev8, MIX fitted on train32. SAM overlap unknown."
+  },
+  "scopes": [
+    {
+      "id": "motion_dev8",
+      "frames": {
+        "dancetrack0012": 1203,
+        "dancetrack0020": 583,
+        "dancetrack0024": 763,
+        "dancetrack0033": 803,
+        "dancetrack0037": 1203,
+        "dancetrack0044": 1203,
+        "dancetrack0053": 1204,
+        "dancetrack0086": 603
+      },
+      "seed": 73
+    }
+  ],
+  "conditions": [
+    {
+      "name": "ROBUST_MIX",
+      "inference": "ROBUST",
+      "view": "MIX"
+    },
+    {
+      "name": "JOINT_MIX",
+      "inference": "JOINT",
+      "view": "MIX"
+    },
+    {
+      "name": "SELF_MIX",
+      "inference": "SELF",
+      "view": "MIX"
+    },
+    {
+      "name": "MATCH_MIX",
+      "inference": "MATCH",
+      "view": "MIX"
+    }
+  ],
+  "planned_runs": [
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0012",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 349.0159313699696,
+      "peak_vram_gib": 4.3098,
+      "peak_reserved_gib": 10.5273
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0020",
+      "expected_frames": 583,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 583,
+      "worker_job_s": 421.49440967920236,
+      "peak_vram_gib": 5.902,
+      "peak_reserved_gib": 12.7051
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0024",
+      "expected_frames": 763,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 763,
+      "worker_job_s": 129.7698516799137,
+      "peak_vram_gib": 2.7221,
+      "peak_reserved_gib": 4.9414
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0033",
+      "expected_frames": 803,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 803,
+      "worker_job_s": 169.62015764811076,
+      "peak_vram_gib": 3.2437,
+      "peak_reserved_gib": 6.6602
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0037",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 229.44054619199596,
+      "peak_vram_gib": 2.9893,
+      "peak_reserved_gib": 5.5488
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0044",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 393.5764246250037,
+      "peak_vram_gib": 4.3331,
+      "peak_reserved_gib": 10.6953
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0053",
+      "expected_frames": 1204,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1204,
+      "worker_job_s": 175.09019139991142,
+      "peak_vram_gib": 2.4569,
+      "peak_reserved_gib": 4.2695
+    },
+    {
+      "policy": "ROBUST",
+      "sequence": "dancetrack0086",
+      "expected_frames": 603,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 603,
+      "worker_job_s": 222.38247294421308,
+      "peak_vram_gib": 5.3862,
+      "peak_reserved_gib": 12.4238
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0012",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 338.0495477949735,
+      "peak_vram_gib": 4.311,
+      "peak_reserved_gib": 10.5176
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0020",
+      "expected_frames": 583,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 583,
+      "worker_job_s": 429.9390993290581,
+      "peak_vram_gib": 5.9022,
+      "peak_reserved_gib": 12.7207
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0024",
+      "expected_frames": 763,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 763,
+      "worker_job_s": 128.38066682592034,
+      "peak_vram_gib": 2.7225,
+      "peak_reserved_gib": 4.8535
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0033",
+      "expected_frames": 803,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 803,
+      "worker_job_s": 171.45937462197617,
+      "peak_vram_gib": 3.2458,
+      "peak_reserved_gib": 6.5586
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0037",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 231.3511461999733,
+      "peak_vram_gib": 2.9867,
+      "peak_reserved_gib": 4.5781
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0044",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 395.10348842991516,
+      "peak_vram_gib": 4.3317,
+      "peak_reserved_gib": 10.6758
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0053",
+      "expected_frames": 1204,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1204,
+      "worker_job_s": 175.51847449410707,
+      "peak_vram_gib": 2.4568,
+      "peak_reserved_gib": 4.5117
+    },
+    {
+      "policy": "JOINT",
+      "sequence": "dancetrack0086",
+      "expected_frames": 603,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 603,
+      "worker_job_s": 219.79008263815194,
+      "peak_vram_gib": 5.3864,
+      "peak_reserved_gib": 13.6641
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0012",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 338.40489178104326,
+      "peak_vram_gib": 4.313,
+      "peak_reserved_gib": 10.5098
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0020",
+      "expected_frames": 583,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 583,
+      "worker_job_s": 424.25345609290525,
+      "peak_vram_gib": 5.9629,
+      "peak_reserved_gib": 12.625
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0024",
+      "expected_frames": 763,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 763,
+      "worker_job_s": 129.05188182601705,
+      "peak_vram_gib": 2.7211,
+      "peak_reserved_gib": 4.8574
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0033",
+      "expected_frames": 803,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 803,
+      "worker_job_s": 172.64366585202515,
+      "peak_vram_gib": 3.2446,
+      "peak_reserved_gib": 6.5605
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0037",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 232.63495561201125,
+      "peak_vram_gib": 2.9879,
+      "peak_reserved_gib": 5.4941
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0044",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 394.1199865278322,
+      "peak_vram_gib": 4.3298,
+      "peak_reserved_gib": 10.6348
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0053",
+      "expected_frames": 1204,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1204,
+      "worker_job_s": 175.35791646898724,
+      "peak_vram_gib": 2.4564,
+      "peak_reserved_gib": 4.4023
+    },
+    {
+      "policy": "SELF",
+      "sequence": "dancetrack0086",
+      "expected_frames": 603,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 603,
+      "worker_job_s": 217.31518435501494,
+      "peak_vram_gib": 5.3877,
+      "peak_reserved_gib": 13.9023
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0012",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 347.5451275461819,
+      "peak_vram_gib": 4.3105,
+      "peak_reserved_gib": 9.498
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0020",
+      "expected_frames": 583,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 583,
+      "worker_job_s": 424.5405966071412,
+      "peak_vram_gib": 5.9634,
+      "peak_reserved_gib": 12.6309
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0024",
+      "expected_frames": 763,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 763,
+      "worker_job_s": 129.32658065482974,
+      "peak_vram_gib": 2.722,
+      "peak_reserved_gib": 4.7461
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0033",
+      "expected_frames": 803,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 803,
+      "worker_job_s": 168.53262404492125,
+      "peak_vram_gib": 3.2444,
+      "peak_reserved_gib": 6.5586
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0037",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 231.98024888010696,
+      "peak_vram_gib": 2.9819,
+      "peak_reserved_gib": 5.3691
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0044",
+      "expected_frames": 1203,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1203,
+      "worker_job_s": 392.6686595908832,
+      "peak_vram_gib": 4.3298,
+      "peak_reserved_gib": 10.7227
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0053",
+      "expected_frames": 1204,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 1204,
+      "worker_job_s": 175.3171060171444,
+      "peak_vram_gib": 2.4575,
+      "peak_reserved_gib": 4.3203
+    },
+    {
+      "policy": "MATCH",
+      "sequence": "dancetrack0086",
+      "expected_frames": 603,
+      "status": "COMPLETED",
+      "seed": 73,
+      "frame_visits": 603,
+      "worker_job_s": 220.6359638290014,
+      "peak_vram_gib": 5.3867,
+      "peak_reserved_gib": 12.2324
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "A0_000",
+      "stage": "A0",
+      "started_at": "2026-12-17T18:51:59.387293+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s49_stage_a0.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_a0"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_devices": {},
+      "preflight": null,
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2726172,
+      "ended_at": "2026-12-17T18:52:10.300686+08:00",
+      "exit_code": 0,
+      "wall_seconds": 10.913385887164623,
+      "gpu_seconds": 0.0,
+      "peak_process_mib": 0.0,
+      "log_sha256": "d42e2c37047ae7bfcb5a8a9007636f23e3631ebf751d7723064ec164b5404f13"
+    },
+    {
+      "attempt_id": "A1_000",
+      "stage": "A1",
+      "started_at": "2026-12-17T18:52:11.509986+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/A1_000",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_a1/A1_000_queue.json",
+        "1",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 1,
+          "pci_bus_id": "0000:35:00.0",
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "A1_000_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2726531,
+      "ended_at": "2026-12-17T18:54:37.360163+08:00",
+      "exit_code": 0,
+      "wall_seconds": 145.85017469408922,
+      "gpu_seconds": 145.85017469408922,
+      "peak_process_mib": 13312.0,
+      "log_sha256": "f924248efae8af35a414faf9df219d249c3de757726d67db46f9a2d64f92310a"
+    },
+    {
+      "attempt_id": "B_000_gpu1",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:42.954594+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu1",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu1_queue.json",
+        "1",
+        "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 1,
+          "pci_bus_id": "0000:35:00.0",
+          "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728718,
+      "ended_at": "2026-12-17T19:27:31.086131+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1968.1315353610553,
+      "gpu_seconds": 1968.1315353610553,
+      "peak_process_mib": 13454.0,
+      "log_sha256": "30c6eae2de4ab57af010093f14e5652ad266eab45f0f31f8414fc4b77be13a68"
+    },
+    {
+      "attempt_id": "B_000_gpu2",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:42.983106+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu2",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu2_queue.json",
+        "2",
+        "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 2,
+          "pci_bus_id": "0000:36:00.0",
+          "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728719,
+      "ended_at": "2026-12-17T19:13:33.472714+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1130.4895771290176,
+      "gpu_seconds": 1130.4895771290176,
+      "peak_process_mib": 13438.0,
+      "log_sha256": "7f9e7973d6dbd6b1133c80f2ca8217520279b01ea8ce0685b7e9cdf7513b47eb"
+    },
+    {
+      "attempt_id": "B_000_gpu3",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:43.005722+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu3",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu3_queue.json",
+        "3",
+        "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 3,
+          "pci_bus_id": "0000:37:00.0",
+          "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728721,
+      "ended_at": "2026-12-17T19:16:11.407117+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1288.4013905159663,
+      "gpu_seconds": 1288.4013905159663,
+      "peak_process_mib": 13150.0,
+      "log_sha256": "0b1c476bfac628dc8b0c533fb0701ce4ad030dfb7f2dcd7ac4780e7b8c11d153"
+    },
+    {
+      "attempt_id": "B_000_gpu4",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:43.024739+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu4",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu4_queue.json",
+        "4",
+        "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 4,
+          "pci_bus_id": "0000:9b:00.0",
+          "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728723,
+      "ended_at": "2026-12-17T19:15:23.325718+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1240.3009776340332,
+      "gpu_seconds": 1240.3009776340332,
+      "peak_process_mib": 14664.0,
+      "log_sha256": "053044dd0296d074b6dd34dd5cceb15fece42d93582fa68c59cb89adc0dac446"
+    },
+    {
+      "attempt_id": "B_000_gpu6",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:43.041260+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu6",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu6_queue.json",
+        "6",
+        "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 6,
+          "pci_bus_id": "0000:9d:00.0",
+          "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728725,
+      "ended_at": "2026-12-17T19:18:17.472260+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1414.4309957651421,
+      "gpu_seconds": 1414.4309957651421,
+      "peak_process_mib": 14420.0,
+      "log_sha256": "c96e977765e27c331696ec64cf524ece627c0001ffbe591b38c67e2386adf680"
+    },
+    {
+      "attempt_id": "B_000_gpu7",
+      "stage": "B",
+      "started_at": "2026-12-17T18:54:43.055912+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/sam2/bin/python",
+        "-B",
+        "scripts/s49_worker.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/attempts/B_000_gpu7",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_b/B_000_gpu7_queue.json",
+        "7",
+        "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "cuda_device_order": "PCI_BUS_ID",
+      "logical_devices": {
+        "cuda:0": {
+          "physical_index": 7,
+          "pci_bus_id": "0000:9e:00.0",
+          "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+          "memory_total_mib": 24564,
+          "memory_used_mib": 18,
+          "utilization_gpu": 0,
+          "compute_apps": [],
+          "idle_eligible": true
+        }
+      },
+      "preflight": "B_dispatch_gpu_preflight.json",
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2728726,
+      "ended_at": "2026-12-17T19:17:23.014639+08:00",
+      "exit_code": 0,
+      "wall_seconds": 1359.9587252978235,
+      "gpu_seconds": 1359.9587252978235,
+      "peak_process_mib": 13356.0,
+      "log_sha256": "612eb20f9b61e87dc2e818deaa00e38a4a7540da8bec9014200be8c8a53a0054"
+    },
+    {
+      "attempt_id": "C_000",
+      "stage": "C",
+      "started_at": "2026-12-17T19:27:59.249001+08:00",
+      "command": [
+        "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+        "-B",
+        "scripts/s49_stage_c.py",
+        "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_c"
+      ],
+      "cwd": "/home/imc/yzy/MOT",
+      "cuda_visible_devices": "",
+      "cuda_device_order": null,
+      "logical_devices": {},
+      "preflight": null,
+      "status": "COMPLETED",
+      "compatibility_repair": 0,
+      "parent_attempt": null,
+      "pid": 2755076,
+      "ended_at": "2026-12-17T19:28:58.403106+08:00",
+      "exit_code": 0,
+      "wall_seconds": 59.15410230890848,
+      "gpu_seconds": 0.0,
+      "peak_process_mib": 0.0,
+      "log_sha256": "adae0e7dcbd1dc86e24291a7b0f7b20ec26d8e70084457a60096dbdd688a2c3a"
+    }
+  ],
+  "authoritative_evaluations": [
+    {
+      "artifact_id": "official_score_snapshot",
+      "calls": 1
+    }
+  ],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null
+  },
+  "training": null,
+  "environment_artifact_id": "evidence_historical_input_locks.json",
+  "resources": {
+    "wall_s": 2878.014692933066,
+    "gpu_s": 8547.563376397127,
+    "rss_peak_sample_gib": 10.420364379882812,
+    "disk_peak_sample_bytes": 250937227,
+    "at": "2026-12-17T19:28:58.450939+08:00",
+    "wall_s_through_verified_handoff": 11166.437681772979,
+    "wall_cap_s": 14400
+  },
+  "omissions": [
+    {
+      "item": "learning_curves/checkpoint_selection",
+      "reason": "Frozen inference, no training"
+    },
+    {
+      "item": "A1 独立无额外锚同组复读",
+      "reason": "工程用例覆盖遗漏，评分后审阅发现。"
+    }
+  ],
+  "limitations": [
+    "单种子，复用开发集。",
+    "YOLOX-X 训练覆盖八段。SAM 训练重叠未核实。",
+    "旧 S4 的 73 为标签，历史前缀已另行逐位复核。",
+    "REF_MK3 使用 60 帧前视。",
+    "独立全轮复现未执行。",
+    "A1 单独无额外锚同组复读未执行。在线图像时序由逐帧输入循环实现。"
+  ],
+  "next_action": "研究端按冻结判门及覆盖归档本轮。",
+  "protocol_sha256": "04016fd88a294ce484ac9bb484e0e96bbd2b41d84b67d162f6f3c154247d1057",
+  "stop_stage": "R",
+  "reason": "完成冻结范围的推理、封存、评分和判门。",
+  "at": "2026-12-17T19:28:58.582809+08:00",
+  "wall_s_through_export": 2878.015226768097,
+  "gpu_seconds": 8547.563376397127,
+  "gt_open_logged": true,
+  "completed_rollouts": 32,
+  "aggregate_completed": 4,
+  "video_completed": 32,
+  "score_scope": "reused motion_dev8 train development split",
+  "single_run_seed": 73,
+  "C": {
+    "status": "PASS",
+    "decision": "STOP",
+    "official_evaluations": 1,
+    "reference_evaluations": 0,
+    "aggregate_rows": 4,
+    "per_video_rows": 32,
+    "passed_gates": 12,
+    "gates": 34,
+    "exposure_videos": [
+      "dancetrack0012",
+      "dancetrack0020",
+      "dancetrack0024",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0044",
+      "dancetrack0053",
+      "dancetrack0086"
+    ],
+    "cases": 56,
+    "at": "2026-12-17T19:28:57.451833+08:00"
+  },
+  "engineering_acceptance": "INCOMPLETE",
+  "integration_audit": "WARN",
+  "scientific_gate_decision": "STOP",
+  "handoff_at": "2026-12-17T21:47:06.873887+08:00"
+}

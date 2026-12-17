@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-17T18:51:59.368656+08:00",
+  "git_head": "bbaca075759148aabdb4c8ed2fac930d42ff7d78",
+  "protocol_sha256": "04016fd88a294ce484ac9bb484e0e96bbd2b41d84b67d162f6f3c154247d1057",
+  "commands": {
+    "A0": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s49_stage_a0.py",
+      "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_a0"
+    ],
+    "C": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s49_stage_c.py",
+      "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_c"
+    ],
+    "A1/B": [
+      "/media/imc/data/mot-data/envs/sam2/bin/python",
+      "-B",
+      "scripts/s49_worker.py",
+      "<immutable attempt dir>",
+      "<queue.json>",
+      "<physical>",
+      "<uuid>"
+    ],
+    "R": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s49_report.py"
+    ]
+  },
+  "sources": {
+    "scripts/s49_engine_hooks.py": {
+      "sha256": "b287d474b9e1146ca29591c3d00ce456db4efa04174356e3e1107f29451a78f8",
+      "bytes": 13140
+    },
+    "scripts/s49_outputs.py": {
+      "sha256": "8941b66c9d0c6da5770258143f06750aa6a9fabd52fba9582c18aa4b051de294",
+      "bytes": 5884
+    },
+    "scripts/s49_ownership.py": {
+      "sha256": "265c23a62fc27e7daae99ff09f28d7421955f4cf6f8dca3eb4016740435d0908",
+      "bytes": 2324
+    },
+    "scripts/s49_report.py": {
+      "sha256": "6ae45da9d35181c1d9843fbc10ca35bd99183c1c516e209eb3e9a6991d6ec138",
+      "bytes": 9083
+    },
+    "scripts/s49_run.py": {
+      "sha256": "190d57a9b28498d3e8ff02883fa72d8fc954e16561f75718b31a15ea79bd17d0",
+      "bytes": 13788
+    },
+    "scripts/s49_runtime.py": {
+      "sha256": "f6b6b4667f1347cd330938f482c0d012870b8c7345bfa335ce4b76aba148c1c3",
+      "bytes": 2008
+    },
+    "scripts/s49_stage_a0.py": {
+      "sha256": "00abeb43a8b7ec0ad7e8eb1261d046db3b21adbc63ec73a4990efc14d31be5d7",
+      "bytes": 5433
+    },
+    "scripts/s49_stage_c.py": {
+      "sha256": "08c31265a9bfec499e46e4b9a09b4926474c1ec6c49f7ec7aed61b47f318513d",
+      "bytes": 10366
+    },
+    "scripts/s49_vector.py": {
+      "sha256": "2483be1e6a9d8184843293d786ac8a7b30d364d2de8e0ad15ec5edd1ceed9e12",
+      "bytes": 4632
+    },
+    "scripts/s49_worker.py": {
+      "sha256": "0522ca7e2f6bc81f21363a59057dd3115da7cbaaed22372c36f927ef8263ef1e",
+      "bytes": 3956
+    }
+  },
+  "known_before_run": "S47 scores, S48 B diagnostics and paired differences inspected. Preserve prior inconclusive statuses, do not resume S48 G/D. Post-hoc hypothesis, one new dev round."
+}

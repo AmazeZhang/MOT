@@ -1,0 +1,46 @@
+{
+  "source": "/media/imc/data/mot-data/runs/s49_ownership_v1_20261217/stage_a1/monitor.jsonl",
+  "source_sha256": "4853f6122981551e5a0257371159fbdbcbf9764bc6fade9eab52b809194c2e36",
+  "samples": 23,
+  "first": {
+    "at": "2026-12-17T18:52:11.544591+08:00",
+    "elapsed_s": 671.1084023560397,
+    "gpu_seconds": 0.03466226812452078,
+    "rss_gib": 0.073974609375,
+    "disk_bytes_upper_observed": 183673,
+    "kernel": {
+      "since": "2026-12-17 18:41:00",
+      "checked_at": "2026-12-17T18:52:12.822189+08:00",
+      "matching_faults": []
+    },
+    "own_cards": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "heartbeats": {}
+  },
+  "last": {
+    "at": "2026-12-17T18:54:37.398260+08:00",
+    "elapsed_s": 816.9620877641719,
+    "gpu_seconds": 145.85017469408922,
+    "rss_gib": 0.057861328125,
+    "disk_bytes_upper_observed": 3552309,
+    "kernel": {
+      "since": "2026-12-17 18:41:00",
+      "checked_at": "2026-12-17T18:54:38.648063+08:00",
+      "matching_faults": []
+    },
+    "own_cards": {},
+    "heartbeats": {}
+  },
+  "peak_observed_rss_gib": 1.6280288696289062,
+  "peak_observed_disk_bytes": 3552309
+}

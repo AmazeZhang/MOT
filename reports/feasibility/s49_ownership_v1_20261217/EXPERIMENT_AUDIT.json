@@ -1,0 +1,62 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "reviewer_model": "gpt-6.3-astra",
+  "reviewer_reasoning": "ultra",
+  "agent_id": "/root/s49_integrity_fallback",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-17T21:47:06.873887+08:00",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-17_run03/",
+  "unavailable_attempt": {
+    "model": "gpt-5.6-sol",
+    "status": "ERROR",
+    "reason": "usage limit"
+  },
+  "audited_input_hashes": {
+    "evidence/scores.json": "b00e6180d2d96c343caefbde44eb6891dac7b97847515bf78dd0bade8997c9a9",
+    "evidence/reference_scores.json": "b46a098e843ce8778952a9b58a453998558730c0e37282320c241477dec8f651",
+    "evidence/gates.csv": "5d27f262603c45c4a0753df123133da0337c2cf98f80e830d8a869516c641bff",
+    "evidence/prediction_lock.json": "e10c49ce71f2fdb69f018887fb67a1cdd853b0872181ba77c4abd3c3faf4a1e8",
+    "evidence/gt_boundary.json": "135c7d3e18110b1d2bd8aee4867d5e1b70588761369413faff162d617f69191b",
+    "evidence/A1_summary.json": "b27764570be46286cb9afd4e08291f66c828b21125cebbcb19e7385e374e9932",
+    "evidence/cases.jsonl": "ce0b06156f184ee3a141b10fd1f2800e03a4ac20106199027c0c5d9649792797"
+  },
+  "checks": {
+    "gt_provenance": "PASS_WITH_PATH_GUARD_SCOPE",
+    "score_normalization": "PASS",
+    "result_existence": "PASS",
+    "executed_code_and_acceptance": "WARN",
+    "scope": "PASS",
+    "eval_type": "real_gt_official_gt_linked_diagnostic"
+  },
+  "engineering_acceptance": "INCOMPLETE",
+  "engineering_gap": {
+    "requirement": "no-extra-anchor same-group re-propagation",
+    "stage": "A1",
+    "state": "NOT_RUN",
+    "observed_A1_engineering_status": "PASS",
+    "observed_checks": [
+      "same-group unchanged K=2 replay",
+      "K<=1 identical reuse",
+      "200-frame all-array parity with S4"
+    ],
+    "discovered_after_official_scoring": true,
+    "magnitude_or_integrity_failure_observed": false,
+    "effect": "Full A1 engineering acceptance is incomplete. Preserve the measured scores and numerical STOP."
+  },
+  "deterministic_checks": {
+    "at": "2026-12-17T21:42:38.644431+08:00",
+    "sealed_artifacts_rehashed": 160,
+    "raw_source_files_compared": 5,
+    "official_metric_cells_compared": 324,
+    "gates_recomputed": 34,
+    "gates_passed": 12,
+    "exposure_videos": 8,
+    "case_ids_and_strata_recomputed": 56,
+    "independent_experiment_reproduction": "NOT_RUN"
+  },
+  "supplemental_case_context_rows": 56,
+  "scientific_gate_decision": "STOP"
+}
