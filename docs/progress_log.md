@@ -2627,3 +2627,15 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
   - **资源门停机（`S7` 前提前中止）：** 测得 `S0 0020` 端到端单卡用时 **`206.0928 s`**（推理循环 `202.0050 s` = `2.886 fps`），高于 `90.7971 s` 上限；未舍入推算 Stage B 最低仅此基线即需 **`44,125.25 s`（`12.2570 GPUh` > `5.40 GPUh` / `19,440 s`）**。按协议停止于 `S7` 前（`s47r_stage_a1.py:170` 汇总处因未见 `'S7'` 键触发 `KeyError` 退出 `1`，前置子步、日志与峰值显存 `4.3359`/`4.4027 GiB` 均已保存，`additional_retries: 0`）。
 - **Stage B & C（`NOT_RUN`）与审阅归档：** `34`/`272` 行全 `NOT_RUN`（`dev8_gt_read=false`），报告包 [reports/feasibility/s47_online_lifecycle_v1_1_20261216/](../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md) 通过 `s47r_recompute_from_table.py`（`PASS`）与双独立只读审阅（[EXPERIMENT_AUDIT.md](../reports/feasibility/s47_online_lifecycle_v1_1_20261216/EXPERIMENT_AUDIT.md) `PASS_WITH_CAVEATS` / `independent_reproduction: NOT_RUN`；[CLAIMS_FROM_RESULTS.md](../reports/feasibility/s47_online_lifecycle_v1_1_20261216/CLAIMS_FROM_RESULTS.md)，没有工程证据的分支不作科学否定），并更新 [docs/a2a/LATEST.md](a2a/LATEST.md) 与 [reports/README.md](../reports/README.md)。未自动 `commit/push`。
 - 下一步：由用户确认是否先提交推送 v1.1 `INCONCLUSIVE` 档案；由研究端评估是否先分析 `S0 0020` `202.0050 s` 主循环耗时构成并在新协议（如 `S47 v2`）中决定零语义耗时优化或重设 Stage B 算力预算。
+
+## 2026-12-17 · S47 v1.1 研究端回传复核
+
+- 从 9d2a84d 快进至 9b9f7ce。对[权威回传](../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md)核对最终清单 33 项、12 份新源码、11 份旧源码、9+28 项锁、10 段冻结配置、S44 的 32 项摘要及 S42 的 24 个历史预测哈希。交叉复算 48 例多锚点选帧、张量长度与差异，核对 88 个计划键、34/272 行 NOT_RUN 及 2,754 个空值。未独立重跑 SAM、GPU、GT 或 TrackEval。
+- [复核报告](research/s47_v1_1_review_20261217.md)和[逐视频工作量表](research/s47_v1_1_dev8_workload_20261217.csv)记录 0020 的 S0 恢复 18,423 行。按 206.092839 秒复算投影下界 12.257015 GPUh，超过 5.40。S7 与完整投影均未做，汇总 KeyError 未改变停机决策。累计已记录 GPU 约 0.191046 卡时。维持 INCONCLUSIVE，未产生正式成绩。已更新 LATEST、报告索引及创新台账。
+- 0020 的历史每帧输出量为 dev8 整体的 3.04 倍。新增[只读计时补录脚本](../scripts/collect_s36_dev8_timing.py)，本地用合成 JSON 测试完整、缺失、损坏、字段不合与异常计时。实际服务器历史文件未取得。下一步只读提取 S36 八段现存计时，缺失即止，不重跑或扩预算。未提交推送。
+
+## 2026-12-17 · S47 v2 完整闭环计划与资源调整
+
+- 用户同意将 B 上限增至 36 GPUh 并允许整轮 12 小时。冻结[任务书](a2a/S47_ONLINE_LIFECYCLE_V2_TASK.md)与[完整协议](../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml)，10:27:18 +08:00，协议 SHA256 为 `c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0`。A1 延用原始工程上限 0.60 GPUh 单列，v2 共 ≤36.60 GPUh。包含开发、排队、修复、评分和回传的同一墙钟。旧版开销分列。S36 旧计时并入 A0。v1.1 同条件单项验收可复用，S7 必须新跑，B 的 88 个任务全部重新独立执行。
+- 新增[预算参考函数](../scripts/s47v2_budget.py)和[回归用例](../manifests/fixtures/s47_v2_budget.json)。本地复核十段科学配置、40 项文件锁、前两版 28/9 项锁和 v1.1 报告及源码哈希。核算 14 个合成用例、63 种非空卡子集与 36 卡时边界。修正预算函数的浮点运算顺序后边界测试通过。只核对 CPU 算术及资料，未运行服务器调度、GPU、TrackEval 或真实补录。
+- 任务入口、创新台账和报告索引已更新。下一步待用户下发，服务器实现独立 v2 入口、验证缺失 S7 时的汇总和新版预算，再依次过门推进到 C 后停机。无新实验成绩，未提交推送。

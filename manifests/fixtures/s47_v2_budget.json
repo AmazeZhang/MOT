@@ -1,0 +1,29 @@
+{
+  "scope": "CPU regression cases for S47 v2 only. The S0 time and size come from 0020 v1.1. All S7 examples and initialization times are synthetic. No experiment scores.",
+  "defaults": {
+    "idle_physical": [1,2,3,4,6,7],
+    "elapsed_wall_s": 5400,
+    "a1_gpu_s": 600,
+    "init_s": 10,
+    "pre_b_disk_gib": 0.1,
+    "s0": {"worker_s":206.0928387970198,"bytes":12463896,"peak_gib":6.3027},
+    "s7": {"worker_s":300,"bytes":20000000,"peak_gib":9}
+  },
+  "replace_top_level_only": true,
+  "cases": [
+    {"id":"no_s7","replace":{"s7":null},"expected":"NEED_S7","completed_s7":false,"completed_joint_projection":false},
+    {"id":"old_limits_must_not_stop","replace":{},"expected":"FITS","gpu_s":64291.1320754717,"wall_s":11064.871355060035,"loads":[13579,14007,14048,13986,13506,14089]},
+    {"id":"longer_run","replace":{"s7":{"worker_s":500,"bytes":20000000,"peak_gib":9}},"expected":"FITS"},
+    {"id":"exact_b_cap","replace":{"init_s":796.25,"s7":{"worker_s":583,"bytes":20000000,"peak_gib":9}},"expected":"FITS","gpu_s":129600.0},
+    {"id":"above_b_cap","replace":{"init_s":796.251,"s7":{"worker_s":583,"bytes":20000000,"peak_gib":9}},"expected":"OVER_CAP","failed_check":"b_gpu"},
+    {"id":"b_cap","replace":{"s7":{"worker_s":620,"bytes":20000000,"peak_gib":9}},"expected":"OVER_CAP","failed_check":"b_gpu"},
+    {"id":"wall_limit","replace":{"idle_physical":[1,2]},"expected":"OVER_CAP","failed_check":"total_wall"},
+    {"id":"memory","replace":{"s7":{"worker_s":300,"bytes":20000000,"peak_gib":15}},"expected":"OVER_CAP","failed_check":"vram"},
+    {"id":"disk","replace":{"s7":{"worker_s":300,"bytes":120000000,"peak_gib":9}},"expected":"OVER_CAP","failed_check":"b_disk"},
+    {"id":"banned","replace":{"idle_physical":[1,5]},"expected":"ValueError"},
+    {"id":"desktop","replace":{"idle_physical":[0,1]},"expected":"ValueError"},
+    {"id":"duplicated","replace":{"idle_physical":[1,1]},"expected":"ValueError"},
+    {"id":"empty","replace":{"idle_physical":[]},"expected":"ValueError"},
+    {"id":"bad_time","replace":{"s7":{"worker_s":0,"bytes":12000000,"peak_gib":9}},"expected":"ValueError"}
+  ]
+}

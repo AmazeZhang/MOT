@@ -1,6 +1,20 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S47 v1.1 于 Stage A1 依资源门停机（`STOPPED` / **`INCONCLUSIVE`** · `S0` 历史 100% 恢复 · `0.089285 GPUh` · 零 Stage B/C）
+## 当前 · 2026-12-17 · S47 v2 完整闭环，设计冻结，待用户下发，未运行
+
+[服务器任务书](S47_ONLINE_LIFECYCLE_V2_TASK.md) · [完整协议](../../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml) · [预算核算](../../scripts/s47v2_budget.py) · [合成验收用例](../../manifests/fixtures/s47_v2_budget.json)。协议 SHA256 为 `c2d09b24ddb8d2f7ff4f3382594718984ca05f900695051530aa8b0e4bde9ae0`。最近实际回传仍为 [v1.1 停机包](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md)，S0 单段恢复，S7 未跑，正式闭环 0/88。[研究端复核](../research/s47_v1_1_review_20261217.md)的计时补录已并入 A0，无需单独回信。
+
+**下一步为用户下发 v2 后，服务器一次完成 A0 → A1 → B → C。** 拉取不启动。服务器先实现隔离入口，统一替换过期预算检查并修复 S7 缺失时的汇总。A0 只读补录 S36 既有计时，缺失按任务书记录并继续。A1 仅核实空闲的物理 1，符合复用条件才沿用 v1.1 已通过的单项验收，必须实跑 S7。仅双组验收与实际排班投影通过才能进入 B。全程不探测或使用物理 0、5。
+
+B 上限 36 GPUh，A1 另限 0.60 GPUh。整轮含实现和报告共 12 小时，最多六卡并行。保留 11 臂、三视图、88 次新闭环、MIX 唯一 W 及三个参照的 18 项门。C 才能读 GT。只允许一次预算内非科学兼容修复，硬门失效或预计超限立即停止并回传。C 后必停，不自动开展确认或提交榜单。
+
+## 历史 · 2026-12-17 · S47 v1.1 研究复核完成，INCONCLUSIVE，单独补录安排已由 v2 取代
+
+[权威回传 9b9f7ce](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md) · [研究复核与只读补录指引](../research/s47_v1_1_review_20261217.md) · [八段工作量](../research/s47_v1_1_dev8_workload_20261217.csv)。0020 的 S0 历史三视图一致，S0 提前投影 12.2570 GPUh 超过 B 的 5.40 GPUh。S7 冒烟和完整投影未执行，失败记录的两项完成标记有误。汇总异常发生在资源门之后。正式闭环 0/88，无 W 或科学判门结果。原 v1/v1.1 停机，禁止自动再修、重跑或扩预算。
+
+原计划按复核第 3 节用[只读脚本](../../scripts/collect_s36_dev8_timing.py)提取 S36 已有的 dev8 逐段计时。限一次、10 分钟 CPU、零 GPU 和 GT。缺失或不一致如实返回，不补跑。补录现已合并到 v2 A0。
+
+## 历史 · 2026-12-17 · S47 v1.1 于 Stage A1 依资源门停机（`STOPPED` / **`INCONCLUSIVE`** · `S0` 历史 100% 恢复 · `0.089285 GPUh` · 零 Stage B/C）
 
 [权威报告](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/README.md) · [实验审计](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s47_online_lifecycle_v1_1_20261216/CLAIMS_FROM_RESULTS.md) · [续跑任务书](S47_ONLINE_LIFECYCLE_RESUME_V1_1.md) · [增补协议 v1.1](../../manifests/protocols/s47_online_lifecycle_v1_1_20261216.yaml)
 
