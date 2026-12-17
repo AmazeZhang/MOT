@@ -1,12 +1,14 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S47 v2 `PARTIAL` / `INCONCLUSIVE`
+## 当前 · 2026-12-17 · S47 v2 已复核归档，维持 `PARTIAL / INCONCLUSIVE`，无待执行任务
 
 [权威回传](../../reports/feasibility/s47_online_lifecycle_v2_20261217/README.md) · [任务书](S47_ONLINE_LIFECYCLE_V2_TASK.md) · [冻结协议](../../manifests/protocols/s47_online_lifecycle_v2_20261217.yaml) · [完整性审计](../../reports/feasibility/s47_online_lifecycle_v2_20261217/EXPERIMENT_AUDIT.md)
 
 A0 和 A1 通过，B 完成 88/88 个新闭环，C 完成一次正式 TrackEval，取得 34/34 个总体和 272/272 条逐段分数，四锚点 36 项核对精确一致。A1 日志序列化问题用完唯一一次兼容修复。C 的 CLEAR 残余诊断在首段分数索引处触发 `KeyError: dancetrack0012`，共同检测、错误画像及案例未完成持久化。依据冻结规则于 C 停止。
 
-只读数值复算中 `S4_MIX` 以 63.7104 HOTA 排名第一，通过 11/18 项数值门。相对 `REF_MK3`，HOTA +0.1833、AssA −0.0619、IDF1 −0.2360 点。下一步由研究端用现有全精度分数归档本轮并复核七项未过的数值门。 [判门表](../../reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/score_only_gates.csv)
+[研究复核](../research/s47_v2_review_20261217.md) · [配对表](../research/s47_v2_paired_20261217.csv) · [判门表](../../reports/feasibility/s47_online_lifecycle_v2_20261217/evidence/score_only_gates.csv)。`S4_MIX` 以 63.7104 HOTA 在 11 个 MIX 中数值第一，通过 11/18 项。三个对照的 HOTA、AssA 增量和 MK3 的 IDF1 增量均未达标。相对 MK3，HOTA +0.1833、AssA −0.0619、IDF1 −0.2360 点。长期记忆在 0037 与 0020、0086 的配对方向相反，仅为重复开发集上的探索性观察。
+
+下一步保留已锁定的预测、缓存与盲态账本。停止本轮，不启动多种子、val、test 或再次评分。若后续获单独授权，仅用既有输入补导出原 C 缺失诊断。当前不自动执行。
 
 ## 历史 · 2026-12-17 · S47 v1.1 研究复核完成，INCONCLUSIVE，单独补录安排已由 v2 取代
 
