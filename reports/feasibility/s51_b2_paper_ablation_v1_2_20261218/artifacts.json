@@ -1,0 +1,373 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": {
+    "CLAIMS_FROM_RESULTS.json": {
+      "sha256": "a366582c786bcf6087eef2deb8636248958a5647562c430b51a43c56a56787bc",
+      "bytes": 2393,
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.json"
+    },
+    "CLAIMS_FROM_RESULTS.md": {
+      "sha256": "8b83173a86fc4dcd95f98a7ce37862c3b4452be84443b0661c7ef26a28500991",
+      "bytes": 2493,
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md"
+    },
+    "EXPERIMENT_AUDIT.json": {
+      "sha256": "ca0bbc32122e4239a376dc94d8ab3ed26b6fe774ad009dffb96f5966e4fe8ff8",
+      "bytes": 1027,
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.json"
+    },
+    "EXPERIMENT_AUDIT.md": {
+      "sha256": "9b6b8a3df5d20758a1e1ca0de05b32dd0551cbe448fde7311bb95f0cf63d726c",
+      "bytes": 2113,
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md"
+    },
+    "README.md": {
+      "sha256": "3d39c6d1075f14bd58a5fb1c6c9f3cf70654f0f2507daa6c8886468e54c853f2",
+      "bytes": 2589,
+      "location": "git",
+      "path": "README.md"
+    },
+    "ablation_2x2_and_k0_3seed.csv": {
+      "sha256": "f57b73ce2204e136db9c27e9da3a9c0d0ec7ae3d465948f48c5439eef62f3c7e",
+      "bytes": 4737,
+      "location": "git",
+      "path": "ablation_2x2_and_k0_3seed.csv"
+    },
+    "aggregate_metrics.csv": {
+      "sha256": "0f896f051b1de85cb88182ada16fc570733b2fcf2e2b5cf72aaaf4d3433b8e15",
+      "bytes": 6999,
+      "location": "git",
+      "path": "aggregate_metrics.csv"
+    },
+    "cases.jsonl": {
+      "sha256": "b1e18596d6cd2082ebdd7392eedc58067b00fd13304e20bd0788e13360bcdd3f",
+      "bytes": 41369,
+      "location": "git",
+      "path": "cases.jsonl"
+    },
+    "checks.json": {
+      "sha256": "e857a5059d716c16343bb6e7d96c43ab4145edf33f44bb92c821ef45e3196d63",
+      "bytes": 1458,
+      "location": "git",
+      "path": "checks.json"
+    },
+    "diagnostics.json": {
+      "sha256": "cbbe6c1c1031378093927de50afb28e700e9b4fd1ae37584f0513b562c790c68",
+      "bytes": 3687,
+      "location": "git",
+      "path": "diagnostics.json"
+    },
+    "evidence/asset_locks.json": {
+      "sha256": "be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989",
+      "bytes": 63248,
+      "location": "git",
+      "path": "evidence/asset_locks.json"
+    },
+    "evidence/blind_lock_all.json": {
+      "sha256": "c9164b96902db2e132dcc0aa4762f01fecffea26e6fa8b27b3723beaec43a55b",
+      "bytes": 111576,
+      "location": "git",
+      "path": "evidence/blind_lock_all.json"
+    },
+    "evidence/blind_lock_b.json": {
+      "sha256": "9ac1e35c1c5d575f79e98c66ca4a14e5ced730f8f8a678acaed4850472dd6872",
+      "bytes": 18672,
+      "location": "git",
+      "path": "evidence/blind_lock_b.json"
+    },
+    "evidence/calibration_grid.csv": {
+      "sha256": "5584d5b2e461bdc0ce43ce3a5ec9be9b0b7d312c82aee762112d40900d67d70d",
+      "bytes": 19732,
+      "location": "git",
+      "path": "evidence/calibration_grid.csv"
+    },
+    "evidence/clear_summary.json": {
+      "sha256": "ca678de29671e8d32ca36110a471eebcfcc1470bf8f6a65203f31ee9daac8455",
+      "bytes": 34335,
+      "location": "git",
+      "path": "evidence/clear_summary.json"
+    },
+    "evidence/compatibility_repair.json": {
+      "sha256": "c308b3f40476664126e55e0aab073198230db7a7c6e8baf28a66fc7199bba50e",
+      "bytes": 1066,
+      "location": "git",
+      "path": "evidence/compatibility_repair.json"
+    },
+    "evidence/coverage.csv": {
+      "sha256": "c5df990cd2573d109722b297c71874ab8bc35046726bbbfa4885e0747b6bfeae",
+      "bytes": 31558,
+      "location": "git",
+      "path": "evidence/coverage.csv"
+    },
+    "evidence/dispatch.json": {
+      "sha256": "4cc46916bc2d266714d3f1776318230b4bb450eaec3b898fd4bb42bd90321006",
+      "bytes": 1214,
+      "location": "git",
+      "path": "evidence/dispatch.json"
+    },
+    "evidence/execution_lock_ab.json": {
+      "sha256": "2e800bdbe7b965b504d7602f3ff4fe60b0e195ecc513ee4c0b1481b5e2d53b43",
+      "bytes": 4862,
+      "location": "git",
+      "path": "evidence/execution_lock_ab.json"
+    },
+    "evidence/execution_lock_cd.json": {
+      "sha256": "eb9698319cb7a5a08511e97d21e337ecfc725ccbd11bc23b8f8f3cc87ec9b212",
+      "bytes": 5350,
+      "location": "git",
+      "path": "evidence/execution_lock_cd.json"
+    },
+    "evidence/fit_summary.csv": {
+      "sha256": "05cd3e52ecc705fcbbc1c1fc58bb7fef6c9c75c64dbb068ab7604bd0556d6328",
+      "bytes": 1574,
+      "location": "git",
+      "path": "evidence/fit_summary.csv"
+    },
+    "evidence/forecast.json": {
+      "sha256": "0f0b710abca7f9620fde285c59a5276e7781bd7b03997bcdbac91f804bf58538",
+      "bytes": 281,
+      "location": "git",
+      "path": "evidence/forecast.json"
+    },
+    "evidence/gates.csv": {
+      "sha256": "ff1ec03328832c923322cc24be2cacf67a8b6de4bd9f3e9ca982b2395f022fac",
+      "bytes": 192,
+      "location": "git",
+      "path": "evidence/gates.csv"
+    },
+    "evidence/gpu_preflight.json": {
+      "sha256": "f2ed3e916522cbab66022ea80020f02a30b906b5dedb19258429a67a7dc176fe",
+      "bytes": 2620,
+      "location": "git",
+      "path": "evidence/gpu_preflight.json"
+    },
+    "evidence/gt_open_authorization.json": {
+      "sha256": "42ff16fec2ccca1ad5db67bac66436f5c2b4d94e073f18abeadab4b36d39097d",
+      "bytes": 281,
+      "location": "git",
+      "path": "evidence/gt_open_authorization.json"
+    },
+    "evidence/gt_signatures.json": {
+      "sha256": "c45a39157b6d4f100c95c48d6f49254e7398d01d5a91ba60371348b7c3ac912f",
+      "bytes": 2203,
+      "location": "git",
+      "path": "evidence/gt_signatures.json"
+    },
+    "evidence/official_and_anchors.json": {
+      "sha256": "260d855061e88b396052c3c838fdcaaf7db9acd3b3a8dabf9a244f6f887bc3c0",
+      "bytes": 240384,
+      "location": "git",
+      "path": "evidence/official_and_anchors.json"
+    },
+    "evidence/paired_k3_minus_k0.csv": {
+      "sha256": "b2facc1ebf528d6e3588445fc4a4c3753aeddd69f2b3d2d62c1b2d37172b07ee",
+      "bytes": 10351,
+      "location": "git",
+      "path": "evidence/paired_k3_minus_k0.csv"
+    },
+    "evidence/paired_video_means.csv": {
+      "sha256": "6acf39ace1e4bf2f81a8c88d254e2b67d80453677c46022bd76190029e0c8da4",
+      "bytes": 4966,
+      "location": "git",
+      "path": "evidence/paired_video_means.csv"
+    },
+    "evidence/post_gpu_kernel_check.json": {
+      "sha256": "d369ee11eb531f78d3137d5e1f8b11d9085cf03002fbe1cb9956f4beee58c7bf",
+      "bytes": 114,
+      "location": "git",
+      "path": "evidence/post_gpu_kernel_check.json"
+    },
+    "evidence/preflight.json": {
+      "sha256": "fea763826310bc0cf109513f433abb5672edf3b514e5346fd53db50bc94a511d",
+      "bytes": 1687,
+      "location": "git",
+      "path": "evidence/preflight.json"
+    },
+    "evidence/process_receipts.json": {
+      "sha256": "383ac3fc0af9f7052a4c72d95df9eaceaa7d3f24ed03357bd20307651fe4d334",
+      "bytes": 16703,
+      "location": "git",
+      "path": "evidence/process_receipts.json"
+    },
+    "evidence/public_baselines_config.json": {
+      "sha256": "df7d92faa99c133a87ddc881fe51e3f90ce844e787c9c93950b1534a0f996868",
+      "bytes": 2324,
+      "location": "git",
+      "path": "evidence/public_baselines_config.json"
+    },
+    "evidence/r3_asset_failure.json": {
+      "sha256": "c2da023edc2254a9d4468721f24dd0daa9da5e70a034746cbefcd9b7cbd80d92",
+      "bytes": 995,
+      "location": "git",
+      "path": "evidence/r3_asset_failure.json"
+    },
+    "evidence/r3_terminal.json": {
+      "sha256": "57d6b0eb6c29ea6186038f6ba1facd1723b3c6bb9a3e7751f378b13840acd164",
+      "bytes": 229,
+      "location": "git",
+      "path": "evidence/r3_terminal.json"
+    },
+    "evidence/r4_execution_lock_ab.json": {
+      "sha256": "fed51ff6763374b6fe73c99d65cb5d92e9bf71363b88e7c1371f32474d12c68d",
+      "bytes": 4858,
+      "location": "git",
+      "path": "evidence/r4_execution_lock_ab.json"
+    },
+    "evidence/r4_terminal_cd.json": {
+      "sha256": "d62d6a5daad6ae622b6b91dfabd73b73b71f8c416bc01e8d04cc24a3d79fc984",
+      "bytes": 1492,
+      "location": "git",
+      "path": "evidence/r4_terminal_cd.json"
+    },
+    "evidence/r5_dispatcher.log": {
+      "sha256": "d32898ba2b96caade0c617a555f2c8b3ff2ee027b2c3b3d9507aac9c0cce242b",
+      "bytes": 1250,
+      "location": "git",
+      "path": "evidence/r5_dispatcher.log"
+    },
+    "evidence/repair_source.diff": {
+      "sha256": "37a3efeb142c3b831275b7d00e9a425ba47b701fbbc1740a4f3eba351bd96152",
+      "bytes": 7759,
+      "location": "git",
+      "path": "evidence/repair_source.diff"
+    },
+    "evidence/resolved_protocol.json": {
+      "sha256": "7add9d6147baeece9480622700d84e494c8437da4c76914285e95ddd9d800482",
+      "bytes": 17811,
+      "location": "git",
+      "path": "evidence/resolved_protocol.json"
+    },
+    "evidence/score_acceptance.json": {
+      "sha256": "00759a8e8534bc081eeedbc1368620d7262d19aad148c829e69c61a228b1a8c5",
+      "bytes": 596,
+      "location": "git",
+      "path": "evidence/score_acceptance.json"
+    },
+    "evidence/score_source_replay.json": {
+      "sha256": "cefdfaf10fbb2367ae0e2213acc8429352cd0ff30ae8322453e80b3c04253b79",
+      "bytes": 2957,
+      "location": "git",
+      "path": "evidence/score_source_replay.json"
+    },
+    "evidence/smoke.json": {
+      "sha256": "484f5258bdec91c6e86476b99e7f5ec50f7ed764bdeaf2c62d63d020257eb7c5",
+      "bytes": 2657,
+      "location": "git",
+      "path": "evidence/smoke.json"
+    },
+    "evidence/technical_replay.json": {
+      "sha256": "b91d280104d72e8ba4b05f8229ac1c25c3797dcfa27406ba8614cb5b4d4bc4b3",
+      "bytes": 489,
+      "location": "git",
+      "path": "evidence/technical_replay.json"
+    },
+    "evidence/technical_replay.py": {
+      "sha256": "b8a888617c86216b90ccbf9db54e9a93c30ea739349fc7465fe895cfbe8973b0",
+      "bytes": 5614,
+      "location": "git",
+      "path": "evidence/technical_replay.py"
+    },
+    "evidence/terminal_ab.json": {
+      "sha256": "f3ea3e9a0e81cc6d5205738a66a68e2d9d972e6dfd563af023073258e9ffce2a",
+      "bytes": 263,
+      "location": "git",
+      "path": "evidence/terminal_ab.json"
+    },
+    "evidence/terminal_cd.json": {
+      "sha256": "bd13d11738ca31fa8fc20f48ba0daee3fed255997e85d78dc8e656507ea48ec2",
+      "bytes": 289,
+      "location": "git",
+      "path": "evidence/terminal_cd.json"
+    },
+    "learning_curves.csv": {
+      "sha256": "72f4162f72bdf8a5aa7c656b7bc7556015e514c46dddb39d3e8ec7abe9baba92",
+      "bytes": 8880,
+      "location": "git",
+      "path": "learning_curves.csv"
+    },
+    "per_sequence_metrics.csv": {
+      "sha256": "9367e1504eea060e77682fda30eb104d609c5bf6e26b4150437950e7fc4bbb6c",
+      "bytes": 172463,
+      "location": "git",
+      "path": "per_sequence_metrics.csv"
+    },
+    "public_tbd_same_det.csv": {
+      "sha256": "51480a94dabe134fdef947d5b090878de08c65021ce709291c7a5746893c6b0c",
+      "bytes": 1677,
+      "location": "git",
+      "path": "public_tbd_same_det.csv"
+    },
+    "run_manifest.json": {
+      "sha256": "3ff2f79b5c6ce996474a09775adef7e10e32bb0ea56d4cf0e34a3dc58a3e7d88",
+      "bytes": 4095,
+      "location": "git",
+      "path": "run_manifest.json"
+    }
+  },
+  "server_only": {
+    "stage_a0/asset_locks.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_a0/asset_locks.json",
+      "sha256": "be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989",
+      "bytes": 63248,
+      "location": "server"
+    },
+    "stage_a1/forecast.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_a1/forecast.json",
+      "sha256": "0f0b710abca7f9620fde285c59a5276e7781bd7b03997bcdbac91f804bf58538",
+      "bytes": 281,
+      "location": "server"
+    },
+    "stage_b/blind_lock_b.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_b/blind_lock_b.json",
+      "sha256": "9ac1e35c1c5d575f79e98c66ca4a14e5ced730f8f8a678acaed4850472dd6872",
+      "bytes": 18672,
+      "location": "server"
+    },
+    "stage_c/blind_lock_all.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_c/blind_lock_all.json",
+      "sha256": "c9164b96902db2e132dcc0aa4762f01fecffea26e6fa8b27b3723beaec43a55b",
+      "bytes": 111576,
+      "location": "server"
+    },
+    "stage_d/anchors.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_d/anchors.json",
+      "sha256": "2e0fe1e0aa00252a1e941f5093b164c0e10795ce1a5a991737d77886ff5e51df",
+      "bytes": 129138,
+      "location": "server"
+    },
+    "stage_d/scores.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_d/scores.json",
+      "sha256": "4e934f96ae4804184234d4e88be05007318d80e427547eea511a7a4592e7a988",
+      "bytes": 67607,
+      "location": "server"
+    },
+    "stage_d/score_acceptance.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_d/score_acceptance.json",
+      "sha256": "00759a8e8534bc081eeedbc1368620d7262d19aad148c829e69c61a228b1a8c5",
+      "bytes": 596,
+      "location": "server"
+    },
+    "stage_d/score_source_replay.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_d/score_source_replay.json",
+      "sha256": "cefdfaf10fbb2367ae0e2213acc8429352cd0ff30ae8322453e80b3c04253b79",
+      "bytes": 2957,
+      "location": "server"
+    },
+    "terminal_ab.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/terminal_ab.json",
+      "sha256": "f3ea3e9a0e81cc6d5205738a66a68e2d9d972e6dfd563af023073258e9ffce2a",
+      "bytes": 263,
+      "location": "server"
+    },
+    "terminal_cd.json": {
+      "path": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/terminal_cd.json",
+      "sha256": "bd13d11738ca31fa8fc20f48ba0daee3fed255997e85d78dc8e656507ea48ec2",
+      "bytes": 289,
+      "location": "server"
+    }
+  }
+}

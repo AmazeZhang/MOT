@@ -1,0 +1,413 @@
+{
+  "r4/a1_smoke": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:25.645693+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "smoke",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_B2_K0",
+      "73",
+      "1"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/a1_smoke.json",
+    "pid": 3563799,
+    "ended_at": "2026-12-18T19:03:31.845378+08:00",
+    "exit_code": 0,
+    "wall_seconds": 6.199696553172544,
+    "gpu_seconds": 6.199696553172544,
+    "peak_process_mib": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "r4/b_PAFPN_B2_K0_s13": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:34.254276+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_B2_K0",
+      "13",
+      "1"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_B2_K0_s13.json",
+    "pid": 3564036,
+    "ended_at": "2026-12-18T20:08:26.070826+08:00",
+    "exit_code": 0,
+    "wall_seconds": 3891.816551301861,
+    "gpu_seconds": 3891.816551301861,
+    "peak_process_mib": 648,
+    "log_sha256": "e066efba5dcbceb727cdefc861de29b5549511670b467ac7aae66a95e2779b09"
+  },
+  "r4/b_PAFPN_B2_K0_s37": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:35.344015+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_B2_K0",
+      "37",
+      "2"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_B2_K0_s37.json",
+    "pid": 3564077,
+    "ended_at": "2026-12-18T20:08:36.123599+08:00",
+    "exit_code": 0,
+    "wall_seconds": 3900.779595512897,
+    "gpu_seconds": 3900.779595512897,
+    "peak_process_mib": 648,
+    "log_sha256": "0a088bc3b02ededb23c7f6fb382ead5c8566a5131fefbc7b6e34fac9db47774f"
+  },
+  "r4/b_PAFPN_B2_K0_s73": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:36.666206+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_B2_K0",
+      "73",
+      "3"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_B2_K0_s73.json",
+    "pid": 3564108,
+    "ended_at": "2026-12-18T20:08:36.125187+08:00",
+    "exit_code": 0,
+    "wall_seconds": 3899.4589940060396,
+    "gpu_seconds": 3899.4589940060396,
+    "peak_process_mib": 646,
+    "log_sha256": "5ec3dcb474a22e9659e259cd2c9b9f13d2470bc6d737bfd1f9d1dd9f847b2fa3"
+  },
+  "r4/b_PAFPN_MASK_ONLY_K3_s13": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:40.717934+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_MASK_ONLY_K3",
+      "13",
+      "7"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_MASK_ONLY_K3_s13.json",
+    "pid": 3564250,
+    "ended_at": "2026-12-18T20:11:36.907313+08:00",
+    "exit_code": 0,
+    "wall_seconds": 4076.1893874350935,
+    "gpu_seconds": 4076.1893874350935,
+    "peak_process_mib": 648,
+    "log_sha256": "85fceb843943999b1097c570e59104db83d2075052054f6062e699165b4ed354"
+  },
+  "r4/b_PAFPN_MASK_ONLY_K3_s37": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T20:07:46.639572+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_MASK_ONLY_K3",
+      "37",
+      "6"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_MASK_ONLY_K3_s37.json",
+    "pid": 3608647,
+    "ended_at": "2026-12-18T21:16:16.947018+08:00",
+    "exit_code": 0,
+    "wall_seconds": 4110.307457466144,
+    "gpu_seconds": 4110.307457466144,
+    "peak_process_mib": 648,
+    "log_sha256": "0e1c36142b08ea0a8a518d2878260a7ee4d0efbfce23e2edcfdc38c7b166a791"
+  },
+  "r4/b_PAFPN_QMEM_ONLY_K0_s13": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:37.905669+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_QMEM_ONLY_K0",
+      "13",
+      "4"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_QMEM_ONLY_K0_s13.json",
+    "pid": 3564162,
+    "ended_at": "2026-12-18T20:08:04.873089+08:00",
+    "exit_code": 0,
+    "wall_seconds": 3866.96742834989,
+    "gpu_seconds": 3866.96742834989,
+    "peak_process_mib": 638,
+    "log_sha256": "5834d92167cb21f8081f6ce14b5e210cd05abf69771a08cff185f0a043468e51"
+  },
+  "r4/b_PAFPN_QMEM_ONLY_K0_s37": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T19:03:39.307585+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "fit",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4",
+      "PAFPN_QMEM_ONLY_K0",
+      "37",
+      "6"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4/preflight/b_PAFPN_QMEM_ONLY_K0_s37.json",
+    "pid": 3564207,
+    "ended_at": "2026-12-18T20:07:45.599106+08:00",
+    "exit_code": 0,
+    "wall_seconds": 3846.291526306886,
+    "gpu_seconds": 3846.291526306886,
+    "peak_process_mib": 646,
+    "log_sha256": "c0825d0c0ea72ed57f2a7d924d6856872d81fffa356e56b26161d771c954fdaf"
+  },
+  "r4/c_cpu_baselines": {
+    "status": "FAILED",
+    "at": "2026-12-18T21:16:31.234882+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_baselines.py",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r4"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "",
+    "cuda_device_order": null,
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {},
+    "preflight": null,
+    "pid": 3655153,
+    "ended_at": "2026-12-18T21:16:35.248303+08:00",
+    "exit_code": 1,
+    "wall_seconds": 4.013418423943222,
+    "gpu_seconds": 0,
+    "peak_process_mib": 0,
+    "log_sha256": "14c2443c74bd1c93af6119c20d9bd1e75e2f7b1c189313cc678e634916c8a0a1"
+  },
+  "r5/a1_smoke": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T21:18:59.483584+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_worker.py",
+      "smoke",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5",
+      "PAFPN_B2_K0",
+      "73",
+      "1"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "cuda_device_order": "PCI_BUS_ID",
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {
+      "cuda:0": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "preflight": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/preflight/a1_smoke.json",
+    "pid": 3656794,
+    "ended_at": "2026-12-18T21:19:05.711586+08:00",
+    "exit_code": 0,
+    "wall_seconds": 6.228017732035369,
+    "gpu_seconds": 6.228017732035369,
+    "peak_process_mib": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "r5/c_cpu_baselines": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T21:19:06.062192+08:00",
+    "command": [
+      "/home/imc/anaconda3/envs/mot-det/bin/python",
+      "-B",
+      "scripts/s51_baselines.py",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "",
+    "cuda_device_order": null,
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {},
+    "preflight": null,
+    "pid": 3656883,
+    "ended_at": "2026-12-18T21:20:37.694660+08:00",
+    "exit_code": 0,
+    "wall_seconds": 91.63246578513645,
+    "gpu_seconds": 0,
+    "peak_process_mib": 0,
+    "log_sha256": "2142b793d3798be0962ea46feadbed32f4598a467f534d71589757ed8e3938c0"
+  },
+  "r5/d_cpu_trackeval": {
+    "status": "COMPLETED",
+    "at": "2026-12-18T21:20:37.705074+08:00",
+    "command": [
+      "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "-B",
+      "scripts/s51_score.py",
+      "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5"
+    ],
+    "cwd": "/home/imc/yzy/MOT",
+    "cuda_visible_devices": "",
+    "cuda_device_order": null,
+    "pythonpath": "/home/imc/yzy/MOT/scripts:/media/imc/data/mot-data/third_party/FDTA:/media/imc/data/mot-data/runs/s26_yolox_train40_realtime_and_motip_20261209/python_deps:/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/environment/r4",
+    "logical_devices": {},
+    "preflight": null,
+    "pid": 3657728,
+    "ended_at": "2026-12-18T21:29:04.578234+08:00",
+    "exit_code": 0,
+    "wall_seconds": 506.8730393250007,
+    "gpu_seconds": 0,
+    "peak_process_mib": 0,
+    "log_sha256": "266a5da26bbe6cc7af77960fb7199dda3a54013e6ca3e7ac3691c4c1f7c953bb"
+  }
+}

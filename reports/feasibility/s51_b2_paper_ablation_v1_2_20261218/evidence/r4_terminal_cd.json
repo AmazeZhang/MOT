@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-18T21:16:35.249410+08:00",
+  "status": "FAIL",
+  "phase": "cd",
+  "stage": "C",
+  "failure": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s51_run.py\", line 261, in run\n    self.stage_cd()\n  File \"/home/imc/yzy/MOT/scripts/s51_run.py\", line 245, in stage_cd\n    self.wait(self.start_worker('c_cpu_baselines',[str(DET_PY),'-B','scripts/s51_baselines.py',str(self.attempt)]))\n  File \"/home/imc/yzy/MOT/scripts/s51_run.py\", line 192, in wait\n    while self.monitor([job]):\n  File \"/home/imc/yzy/MOT/scripts/s51_run.py\", line 188, in monitor\n    raise RuntimeError(f'{worker.location.name} exited {code}\\n'+'\\n'.join(lines))\nRuntimeError: c_cpu_baselines exited 1\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s51_baselines.py\", line 173, in <module>\n    stage_c(parser.parse_args().attempt)\n  File \"/home/imc/yzy/MOT/scripts/s51_baselines.py\", line 143, in stage_c\n    records = {seq:replay(arm,meta,seq,dest/f'{seq}.txt',runtime,input_lock)\n  File \"/home/imc/yzy/MOT/scripts/s51_baselines.py\", line 143, in <dictcomp>\n    records = {seq:replay(arm,meta,seq,dest/f'{seq}.txt',runtime,input_lock)\n  File \"/home/imc/yzy/MOT/scripts/s51_baselines.py\", line 87, in replay\n    expected = cache_lock[f'val/{seq}']\nKeyError: 'val/dancetrack0004'\n",
+  "gpu_seconds": 27598.010636931984,
+  "hardware_fault": false,
+  "elapsed_seconds": 8239.246547255898,
+  "processes": [
+    "c_cpu_baselines"
+  ]
+}

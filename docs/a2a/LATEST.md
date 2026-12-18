@@ -1,12 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S51 v1.2 VisRoute 工程重试 · 设计冻结，待服务器领取
+## 当前 · 2026-12-18 · S51 v1.2 VisRoute 邻框消融 · `COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`
 
-[任务书](S51_B2_PAPER_ABLATION_V12.md) · [修订协议](../../manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml) · [继承的 v1.1 科学设计](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml) · [CPU 检查](../../scripts/s51_v12_check_handoff.py)
+[权威回传](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/README.md) · [服务器任务书](S51_B2_PAPER_ABLATION_V12.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml)
 
-仅执行 v1.2。协议 SHA-256 为 `6d30ee594f723fcde48bf3595c814fa7f65450d1e132d293e086b44e37c14192`，检查器 SHA-256 为 `275cce0e1244cdec19ac78da848f6bd21094930057816c1ff3a3a85f8678982e`。本地 CPU 32 项文件锁和 4 项回归通过，无新训练或评分。服务器领取后按任务书设置 S34 离线依赖，从 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_v12_check_handoff.py` 开始，全新目录 r3 从 A0 重验。不得复用旧回执，禁止覆盖 r0–r2。
+完成 7/7 拟合、189/189 标定、175 段学习臂和 50 段公开基线盲态推理。`r5` 重验 A0、A1 后复用 `r4` 的封存 B 产物，保留两个兼容失败现场，只执行一次正式 TrackEval。9 个总体、225 行逐序列结果与 CLEAR 核对一致，累计 7.668 GPUh。 [运行清单](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/run_manifest.json)
 
-服务器负责锁定调度、安全检查、基线、评分和交付入口。通过后按 A0 → A1 → B → C → D → R 执行，最多两次无语义兼容修复（r4、r5），总上限 4 h、14 GPUh、10 GiB，物理 0/5 禁用且不得探测。R 回传后停止，不自动提交推送。维持原三种子、对照与双正判据。
+复用 DanceTrack val25 上，K=3 相对 K=0 三种子均值 +2.103 HOTA、+2.960 AssA、+2.517 IDF1，双正 3/3，邻框整体增量过冻结门。四配置均值排序保持，逐种子仅 2/3，HOTA 描述性交互均值 −0.559。VisRoute 为 59.607 HOTA，同检测流的 ByteTrack 为 49.183、原生 OC-SORT 为 55.263，VisRoute 原始 IDSW 高于两者。完整性审阅 `WARN` 主要涉及历史 K=3 锚点和报告导出留档。研究端下一步回填表 1、表 4，保留均值和逐种子差异，移除正向交互表述并归档。 [冻结门](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/evidence/gates.csv) · [完整性审阅](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/CLAIMS_FROM_RESULTS.md)
 
 ## 历史 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `FAILED / INCONCLUSIVE`
 

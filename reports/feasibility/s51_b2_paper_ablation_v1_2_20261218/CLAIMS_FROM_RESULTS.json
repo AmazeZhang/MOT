@@ -1,0 +1,85 @@
+{
+  "claim_supported": "partial",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_agent": "/root/s51v12_claims",
+  "confidence": {
+    "part_a": "high",
+    "part_b": "high",
+    "cross_tracker_interpretation": "medium"
+  },
+  "parts": {
+    "A": {
+      "supported": "yes",
+      "scope": "fixed recipe on reused DanceTrack val25 and three paired seeds",
+      "means": {
+        "HOTA": 2.1031479040781655,
+        "DetA": 0.23387869199117026,
+        "AssA": 2.960271636644999,
+        "IDF1": 2.5172244761358678,
+        "MOTA": 0.08512918909635896,
+        "IDSW": -138.66666666666666,
+        "FP": -50,
+        "FN": -3,
+        "Frag": -6,
+        "high_overlap_idsw": -85,
+        "after_gap_idsw": -29.333333333333332
+      },
+      "same_positive_seeds": [
+        13,
+        37,
+        73
+      ]
+    },
+    "B": {
+      "supported": "partial",
+      "mean_ordering": {
+        "HOTA": true,
+        "AssA": true
+      },
+      "per_seed_ordering": {
+        "13": {
+          "HOTA": true,
+          "AssA": true
+        },
+        "37": {
+          "HOTA": false,
+          "AssA": false
+        },
+        "73": {
+          "HOTA": true,
+          "AssA": true
+        }
+      },
+      "positive_interaction_supported": false,
+      "interaction_mean": {
+        "HOTA": -0.558998187383016,
+        "DetA": 0.35491784413655597,
+        "AssA": -0.9922822316487631,
+        "IDF1": -0.7705992568652414,
+        "MOTA": 0.0051817767276058175,
+        "IDSW": 17,
+        "FP": -62.333333333333336,
+        "FN": 33.666666666666664,
+        "Frag": 28.333333333333332,
+        "high_overlap_idsw": 7.666666666666667,
+        "after_gap_idsw": 12
+      }
+    },
+    "C": {
+      "supported": "yes_metric_specific",
+      "comparison": "Same frozen detections, recorded native defaults; different tracker information and output policies",
+      "raw_IDSW_lower_than_both": false
+    }
+  },
+  "deterministic_precheck": {
+    "status": "exact_existing_output_replay",
+    "path": "evidence/technical_replay.json",
+    "independent_reproduction": false
+  },
+  "trace_path": ".aris/traces/result-to-claim/2026-12-18_run01/",
+  "new_experiments_authorized": false,
+  "integrity_status": "warn",
+  "review_timing": "The claim review preceded the collected integrity verdict; the final bundle attaches WARN."
+}

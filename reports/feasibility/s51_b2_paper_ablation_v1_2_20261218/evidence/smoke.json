@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "at": "2026-12-18T21:19:04.911251+08:00",
+  "physical_gpu": 1,
+  "seed": 73,
+  "trainable": 356482,
+  "key_lengths": [
+    4
+  ],
+  "gradient_union": {
+    "position": {
+      "trainable": 6272,
+      "nonzero_finite_union": 6272
+    },
+    "project": {
+      "trainable": 33408,
+      "nonzero_finite_union": 33408
+    },
+    "context_geometry": {
+      "trainable": 17152,
+      "nonzero_finite_union": 17152
+    },
+    "spatial_attention": {
+      "trainable": 66048,
+      "nonzero_finite_union": 66048
+    },
+    "spatial_norm": {
+      "trainable": 256,
+      "nonzero_finite_union": 256
+    },
+    "spatial_mlp": {
+      "trainable": 65920,
+      "nonzero_finite_union": 65920
+    },
+    "output_norm": {
+      "trainable": 256,
+      "nonzero_finite_union": 256
+    },
+    "time_embedding": {
+      "trainable": 16896,
+      "nonzero_finite_union": 16896
+    },
+    "temporal": {
+      "trainable": 132480,
+      "nonzero_finite_union": 123228
+    },
+    "pair": {
+      "trainable": 17665,
+      "nonzero_finite_union": 17665
+    },
+    "visibility": {
+      "trainable": 129,
+      "nonzero_finite_union": 129
+    }
+  },
+  "k3_b2_encode_max": 0.0,
+  "k3_b2_loss_max": 0.0,
+  "no_overlap_k0_k3_max": 2.384185791015625e-07,
+  "steps": [
+    {
+      "step": 1,
+      "loss": 1.489148497581482,
+      "grad_norm": 1.1083776950836182
+    },
+    {
+      "step": 2,
+      "loss": 1.7815746068954468,
+      "grad_norm": 1.3262946605682373
+    },
+    {
+      "step": 3,
+      "loss": 1.3785207271575928,
+      "grad_norm": 1.7932981252670288
+    },
+    {
+      "step": 4,
+      "loss": 1.4511688947677612,
+      "grad_norm": 0.7070066332817078
+    },
+    {
+      "step": 5,
+      "loss": 1.5073227882385254,
+      "grad_norm": 1.0077186822891235
+    },
+    {
+      "step": 6,
+      "loss": 1.5992321968078613,
+      "grad_norm": 1.1246534585952759
+    },
+    {
+      "step": 7,
+      "loss": 1.3623570203781128,
+      "grad_norm": 2.5596559047698975
+    },
+    {
+      "step": 8,
+      "loss": 1.4001340866088867,
+      "grad_norm": 1.2771718502044678
+    },
+    {
+      "step": 9,
+      "loss": 1.5555884838104248,
+      "grad_norm": 0.9015637040138245
+    },
+    {
+      "step": 10,
+      "loss": 1.3779505491256714,
+      "grad_norm": 0.8613229393959045
+    },
+    {
+      "step": 11,
+      "loss": 1.3757060766220093,
+      "grad_norm": 1.2011828422546387
+    },
+    {
+      "step": 12,
+      "loss": 1.3737516403198242,
+      "grad_norm": 0.811616837978363
+    }
+  ],
+  "fit_items": 20355,
+  "fit_seconds": 0.8951768691185862,
+  "elapsed_seconds": 2.556907305959612,
+  "estimated_fit_steps": 40710,
+  "peak_bytes": 166189568
+}

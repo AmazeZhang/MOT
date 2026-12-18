@@ -1,0 +1,121 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s51_b2_paper_ablation_v1_2_20261218",
+  "status": "COMPLETED",
+  "stage": "R",
+  "decision": "NEIGHBOR_INCREMENT_SUPPORTED",
+  "decision_reason": "The planned CPU score was accepted.",
+  "protocol": {
+    "path": "manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml",
+    "sha256": "6d30ee594f723fcde48bf3595c814fa7f65450d1e132d293e086b44e37c14192",
+    "parent_sha256": "ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01"
+  },
+  "code": {
+    "commit": "9bebd9b21adbe634f43e9f69f2dec2f207ae1d4b",
+    "dirty": true,
+    "source_locks": [
+      "evidence/r4_execution_lock_ab.json",
+      "evidence/execution_lock_ab.json",
+      "evidence/execution_lock_cd.json"
+    ],
+    "report_exporter_closeout_sha256": "96b092326eb027cb50a2f884daacdf414922e7432e9c840623bbd37064727f7b",
+    "report_exporter_capture_scope": "R closeout snapshot, not a pre-execution AB/CD lock"
+  },
+  "authoritative_eval": "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r5/stage_d/evaluation",
+  "scope": "reused DanceTrack val25; 25 sequences and 25508 frames",
+  "resources": {
+    "gpu_seconds": 27604.23865466402,
+    "gpu_hours": 7.6678440707400055,
+    "wall_seconds_through_export": 8991.252133094007,
+    "max_gpu_hours": 14,
+    "max_wall_hours": 4,
+    "data_disk_bytes_measured": 223133490,
+    "data_disk_cap_bytes": 10737418240,
+    "cpu_worker_wall_seconds": 602.5189235340804,
+    "allowed_physical": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_physical_not_probed": [
+      0,
+      5
+    ],
+    "wall_seconds_through_verified_handoff": 9647.794647953007
+  },
+  "coverage": {
+    "planned_new_fits": 7,
+    "completed_fits": 7,
+    "planned_trials": 189,
+    "completed_trials": 189,
+    "planned_new_sequences": 225,
+    "completed_scored_sequences": 225,
+    "planned_official_aggregate": 9,
+    "completed_official_aggregate": 9,
+    "historical_anchors": 11,
+    "physical_prefixes": 9
+  },
+  "stages": {
+    "terminal_ab.json": {
+      "at": "2026-12-18T21:19:05.851303+08:00",
+      "status": "PASS",
+      "phase": "resume",
+      "stage": "B",
+      "failure": null,
+      "gpu_seconds": 27604.23865466402,
+      "hardware_fault": false,
+      "elapsed_seconds": 8389.848421616014,
+      "processes": [
+        "a1_smoke"
+      ]
+    },
+    "terminal_cd.json": {
+      "at": "2026-12-18T21:29:04.583200+08:00",
+      "status": "PASS",
+      "phase": "cd",
+      "stage": "D",
+      "failure": null,
+      "gpu_seconds": 27604.23865466402,
+      "hardware_fault": false,
+      "elapsed_seconds": 8988.580411005998,
+      "processes": [
+        "c_cpu_baselines",
+        "d_cpu_trackeval"
+      ]
+    }
+  },
+  "attempts": [
+    "r3",
+    "r4",
+    "r5"
+  ],
+  "public_config": "evidence/public_baselines_config.json",
+  "reused_learned_attempt": "r4",
+  "val_gt_role": "D-only official evaluation and offline CLEAR matching after blind seal",
+  "comparison_limits": [
+    "val25 previously reused",
+    "n=3 seeds; sample SD, no parametric significance claim",
+    "K measures both neighboring content and relative geometry",
+    "Four configurations are descriptive package contrasts"
+  ],
+  "next_action": "Research side fills Table 4 with paired deltas and the mixed ordering, removes the positive interaction claim, and fills Table 1 with native-default scores and raw IDSW before archiving. No additional run.",
+  "metric_contract": {
+    "unit": "TrackEval ratio metrics in 0–100 points; IDSW and other counts are integers within run",
+    "official_aggregation": "pedestrian COMBINED_SEQ",
+    "per_video": "Paired descriptive means across seeds, no parametric inference",
+    "comparisons": "K3 minus K0 for Part A, Full minus QMem minus Spatial plus Base for Part B"
+  },
+  "integrity_audit": {
+    "verdict": "WARN",
+    "scope": "same-family provisional",
+    "path": "EXPERIMENT_AUDIT.md"
+  },
+  "result_to_claim": {
+    "verdict": "PARTIAL",
+    "path": "CLAIMS_FROM_RESULTS.md"
+  },
+  "handoff_at": "2026-12-18T21:40:03.796868+08:00"
+}

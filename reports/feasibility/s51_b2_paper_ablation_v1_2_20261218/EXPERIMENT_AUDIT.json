@@ -1,0 +1,36 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "agent_id": "/root/s51v12_integrity",
+  "generated_at": "2026-12-18T21:40:03.796868+08:00",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-18_run03/",
+  "checks": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "WARN",
+    "D": "WARN",
+    "E": "WARN",
+    "F": "PASS_REAL_GT"
+  },
+  "numeric_checks": {
+    "new_official_values": 2106,
+    "historical_anchor_values": 2574,
+    "returned_cells": 5720,
+    "prediction_hashes": 225,
+    "metric_max_error": 0.0
+  },
+  "corrections": [
+    "Added the R audit, r4 actual B execution lock and r5 scheduler log to the handoff"
+  ],
+  "limitations": [
+    "Historical K3 anchors versus newly fit K0",
+    "Repeatedly used val25",
+    "Report-exporter closeout SHA was recorded after execution",
+    "No independent run reproduction"
+  ]
+}

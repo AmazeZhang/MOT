@@ -1,0 +1,152 @@
+{
+  "neighbor_claim_supported": true,
+  "same_positive_seeds": [
+    13,
+    37,
+    73
+  ],
+  "four_config_ascending_order": [
+    "B1_PAFPN_RT",
+    "PAFPN_QMEM_ONLY_K0",
+    "PAFPN_MASK_ONLY_K3",
+    "B2_PAFPN_RT"
+  ],
+  "per_seed_ordering": {
+    "13": {
+      "HOTA": true,
+      "AssA": true
+    },
+    "37": {
+      "HOTA": false,
+      "AssA": false
+    },
+    "73": {
+      "HOTA": true,
+      "AssA": true
+    }
+  },
+  "mean_ordering": {
+    "HOTA": true,
+    "AssA": true
+  },
+  "interaction": {
+    "13": {
+      "HOTA": -0.6712734699249268,
+      "DetA": 0.37463903427124023,
+      "AssA": -1.15736722946167,
+      "IDF1": -0.8177147976462749,
+      "MOTA": 0.02531668058344394,
+      "IDSW": -8,
+      "FP": 17,
+      "FN": -66,
+      "Frag": 27,
+      "high_overlap_idsw": 39,
+      "after_gap_idsw": -38
+    },
+    "37": {
+      "HOTA": -1.7314016819000244,
+      "DetA": 0.041425228118896484,
+      "AssA": -2.5565922260284424,
+      "IDF1": -1.9186709888167996,
+      "MOTA": 0.05951640698563665,
+      "IDSW": -8,
+      "FP": -184,
+      "FN": 58,
+      "Frag": 30,
+      "high_overlap_idsw": -14,
+      "after_gap_idsw": 61
+    },
+    "73": {
+      "HOTA": 0.7256805896759033,
+      "DetA": 0.6486892700195312,
+      "AssA": 0.7371127605438232,
+      "IDF1": 0.42458801586735007,
+      "MOTA": -0.06928775738626314,
+      "IDSW": 67,
+      "FP": -20,
+      "FN": 109,
+      "Frag": 28,
+      "high_overlap_idsw": -2,
+      "after_gap_idsw": 13
+    }
+  },
+  "interaction_mean": {
+    "HOTA": -0.558998187383016,
+    "DetA": 0.35491784413655597,
+    "AssA": -0.9922822316487631,
+    "IDF1": -0.7705992568652414,
+    "MOTA": 0.0051817767276058175,
+    "IDSW": 17,
+    "FP": -62.333333333333336,
+    "FN": 33.666666666666664,
+    "Frag": 28.333333333333332,
+    "high_overlap_idsw": 7.666666666666667,
+    "after_gap_idsw": 12
+  },
+  "interaction_sample_std": {
+    "HOTA": 1.2323829058476832,
+    "DetA": 0.30411198291356467,
+    "AssA": 1.653046559241426,
+    "IDF1": 1.1723397956205595,
+    "MOTA": 0.06672097837148919,
+    "IDSW": 43.30127018922193,
+    "FP": 106.97819092382024,
+    "FN": 90.00185183280027,
+    "Frag": 1.5275252316519468,
+    "high_overlap_idsw": 27.79088579612628,
+    "after_gap_idsw": 49.50757517794625
+  },
+  "paired_mean": {
+    "HOTA": 2.1031479040781655,
+    "DetA": 0.23387869199117026,
+    "AssA": 2.960271636644999,
+    "IDF1": 2.5172244761358678,
+    "MOTA": 0.08512918909635896,
+    "IDSW": -138.66666666666666,
+    "FP": -50,
+    "FN": -3,
+    "Frag": -6,
+    "high_overlap_idsw": -85,
+    "after_gap_idsw": -29.333333333333332
+  },
+  "paired_sample_std": {
+    "HOTA": 0.7441900917744799,
+    "DetA": 0.18401570494838385,
+    "AssA": 1.1583269219744718,
+    "IDF1": 0.7782637170267648,
+    "MOTA": 0.0550933873134898,
+    "IDSW": 55.15735067362584,
+    "FP": 56.66568626602876,
+    "FN": 23.643180835073778,
+    "Frag": 7.54983443527075,
+    "high_overlap_idsw": 1.0,
+    "after_gap_idsw": 20.526405757787536
+  },
+  "val25_reused": true,
+  "seed_count": 3,
+  "test_set_evidence": false,
+  "case_sampling": {
+    "candidates": {
+      "k0_only": 2767,
+      "both": 3963,
+      "k3_only": 2351
+    },
+    "picked": 9,
+    "selected_per_class": 3,
+    "cases_by_class": {
+      "both": 3,
+      "k0_only": 3,
+      "k3_only": 3
+    },
+    "same_state": false,
+    "selection": "Within each class choose smallest SHA-256(51:class:seed:video:frame:GT internal ID)",
+    "evidence_type": "Offline CLEAR IoU, GT-aligned matching and bystander switches. Online association scores were not retained."
+  },
+  "per_video_HOTA": {
+    "wins": 18,
+    "ties": 0,
+    "losses": 7,
+    "worst": "dancetrack0010",
+    "best": "dancetrack0007"
+  }
+}

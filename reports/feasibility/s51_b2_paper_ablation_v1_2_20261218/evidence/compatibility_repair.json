@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-18T21:18:38.216554+08:00",
+  "repair_number": 2,
+  "parent": "r4",
+  "failed_phase": "C",
+  "error": "Public baseline reader was passed the outer A0 asset document instead of its cache dictionary",
+  "changed_dispatch": "Fresh r5 A0 and A1. Revalidate and link the untouched, GT-blind completed B receipts from r4. No new fits.",
+  "scientific_inputs_changed": false,
+  "val_gt_previously_opened": false,
+  "changes": {
+    "s51_baselines.py": {
+      "previous_sha256": "047e549cebba70d0c9ac204db1b0dbba3b2fd5bbd97f1997f04f3abe7dde12d6",
+      "corrected_sha256": "3ee465a8790c6e580a83e7eccde17e0d3cd99affb01cbe2ffe409e8777ec8088"
+    },
+    "s51_run.py": {
+      "previous_sha256": "011fb11768b29d63abba8a3030bfde6e4314adb746b491f00fb7159899b6c2ed",
+      "corrected_sha256": "fa4fa076f7abbf0910673480cca4b2aa673d5fdaa97027be7c445c899ba35b0b"
+    }
+  },
+  "prior_b_lock_sha256": "ef8a179dce41a3e6c442fec3df0d4f36ced5a052ef1dd52754dd68b9ae3b99b3",
+  "prior_c_terminal_sha256": "d62d6a5daad6ae622b6b91dfabd73b73b71f8c416bc01e8d04cc24a3d79fc984"
+}

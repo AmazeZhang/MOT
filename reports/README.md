@@ -1,3 +1,5 @@
+> [S51 v1.2 VisRoute 邻框消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/README.md) · **`COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`**。7 次拟合、189 次标定、9 个正式总体与 225 个逐序列结果。K=3 对 K=0 三种子均值 +2.103 HOTA、+2.960 AssA，双正 3/3。四配置均值排序保持，正向交互趋势未复现。 [三种子消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/ablation_2x2_and_k0_3seed.csv) · [同检测流公开对照](feasibility/s51_b2_paper_ablation_v1_2_20261218/public_tbd_same_det.csv)
+
 > [S51 v1.1 VisRoute / B2 小论文补证](feasibility/s51_b2_paper_ablation_v1_20261218/README.md) · **`FAILED / INCONCLUSIVE`**。23 项静态锁通过，A0 运行期资产锁导出失败。0 GPUh，训练与评分均未运行。 [覆盖与停止原因](feasibility/s51_b2_paper_ablation_v1_20261218/run_manifest.json)
 
 > [S51 研究端复核](../docs/a2a/LATEST.md) · 20 份报告文件及 9 份服务器凭据哈希一致，234 项均未运行。[导出修复验证](feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json)仅覆盖 CPU 工程检查，三项论文问题仍待正式评测。

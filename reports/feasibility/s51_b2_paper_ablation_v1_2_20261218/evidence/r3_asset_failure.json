@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-18T19:00:22.955836+08:00",
+  "command": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "scripts/s51_common.py",
+    "/media/imc/data/mot-data/runs/s51_b2_paper_ablation_v1_2_20261218/attempts/r3"
+  ],
+  "CUDA_VISIBLE_DEVICES": "",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s51_common.py\", line 201, in <module>\n    preflight(parser.parse_args().attempt)\n  File \"/home/imc/yzy/MOT/scripts/s51_common.py\", line 153, in preflight\n    assert all(locked_packages[k] == v for k, v in packages.items()), (locked_packages, packages)\nAssertionError: ({'torch': '2.6.0+cu124', 'torchvision': '0.21.0+cu124', 'numpy': '1.26.4', 'scipy': '1.13.0', 'opencv-python': '4.11.0.86', 'PyYAML': '6.0.2', 'einops': '0.8.1'}, {'torch': '2.6.0+cu124', 'torchvision': '0.21.0+cu124', 'numpy': '1.26.4', 'scipy': '1.13.1', 'opencv-python': '4.11.0.86', 'PyYAML': '6.0.2', 'einops': '0.8.1'})\n"
+}

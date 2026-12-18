@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-18T21:29:07.255448+08:00",
+  "status": "PASS",
+  "static_locks": 32,
+  "formal_score_status": "PASS",
+  "source_metric_replay": {
+    "status": "PASS",
+    "at": "2026-12-18T21:28:57.515302+08:00",
+    "official_evaluations": 1,
+    "aggregate_count": 9,
+    "per_sequence_count": 225,
+    "raw_metric_values": 2106,
+    "anchor_metric_values": 2574,
+    "raw_score_max_error": 0.0,
+    "anchor_max_error": 0.0,
+    "gt_sha256_verified": 25,
+    "clear_counts_exact": true,
+    "gt_opened_after_blind_lock": true,
+    "wall_seconds": 499.5864016970154,
+    "scoring_environment": {
+      "executable": "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+      "pythonpath": "/home/imc/yzy/MOT/scripts",
+      "scipy": "1.14.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "coverage": {
+    "planned_new_fits": 7,
+    "completed_fits": 7,
+    "planned_trials": 189,
+    "completed_trials": 189,
+    "planned_new_sequences": 225,
+    "completed_scored_sequences": 225,
+    "planned_official_aggregate": 9,
+    "completed_official_aggregate": 9,
+    "historical_anchors": 11,
+    "physical_prefixes": 9
+  },
+  "hash_verification": "See artifacts.json",
+  "validation": "Verification of existing outputs only. Independent reproduction was not run.",
+  "deterministic_replay": "evidence/technical_replay.json",
+  "independent_integrity_audit": "EXPERIMENT_AUDIT.md",
+  "report_exporter_preexecution_lock": false,
+  "frozen_source_repairs_used": 2
+}

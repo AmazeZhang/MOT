@@ -1,0 +1,9 @@
+static {"attempts": ["r3", "r4", "r5"], "calibration_frames": 640, "calibration_sequences": ["dancetrack0001", "dancetrack0023", "dancetrack0044", "dancetrack0061", "dancetrack0080"], "expected_counts": {"calibration_trials": 189, "learned_fits": 7, "learned_val25_frames": 178556, "learned_val25_rollouts": 175, "public_tbd_val25_frames_min": 51016, "public_tbd_val25_rollouts_min": 50}, "fit_frames": 41156, "locks": 32, "parent_sha256": "ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01", "protocol_id": "s51_b2_paper_ablation_v1_2_20261218", "protocol_sha256": "6d30ee594f723fcde48bf3595c814fa7f65450d1e132d293e086b44e37c14192", "status": "PASS_REPO_ONLY", "train_frames": 41796, "train_sequences": 40, "val_frames": 25508, "val_sequences": 25}
+unit 
+assets A0 asset verification passed for 65 caches and 11 anchors
+2026-12-18T21:18:58.184483+08:00 A1 start
+2026-12-18T21:19:05.851230+08:00 B PASS (7 fits, 175 blind rollouts)
+2026-12-18T21:20:37.698327+08:00 C PASS (9 conditions sealed)
+2026-12-18T21:29:04.581932+08:00 D PASS
+{'report': 's51_b2_paper_ablation_v1_2_20261218', 'complete': True, 'claim': 'NEIGHBOR_INCREMENT_SUPPORTED', 'artifacts': (44, 10)}
+2026-12-18T21:29:07.290160+08:00 report exported for read-only audit

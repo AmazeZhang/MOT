@@ -1,0 +1,137 @@
+--- s51_baselines.py r4
++++ s51_baselines.py r5
+@@ -140,11 +140,11 @@
+     for arm in PUBLIC:
+         dest = out/'trackers'/arm
+         dest.mkdir(parents=True,exist_ok=False)
+-        records = {seq:replay(arm,meta,seq,dest/f'{seq}.txt',runtime,input_lock)
++        records = {seq:replay(arm,meta,seq,dest/f'{seq}.txt',runtime,input_lock['cache'])
+                    for seq,meta in sorted(inventory.items())}
+         seq = min(inventory)
+         prefix_path = dest/f'{seq}_prefix200.mot'
+-        prefix = replay(arm,inventory[seq],seq,prefix_path,runtime,input_lock,stop=200)
++        prefix = replay(arm,inventory[seq],seq,prefix_path,runtime,input_lock['cache'],stop=200)
+         whole_prefix = ''.join(line for line in (dest/f'{seq}.txt').read_text().splitlines(keepends=True)
+                                if int(line.split(',',1)[0]) <= 200).encode()
+         assert whole_prefix == prefix_path.read_bytes() and prefix['sha256']==hashlib.sha256(whole_prefix).hexdigest()
+--- s51_run.py r4
++++ s51_run.py r5
+@@ -65,6 +65,7 @@
+         validate_attempt(attempt)
+         self.attempt = attempt
+         self.phase = phase
++        self.lock_phase = 'ab' if phase == 'resume' else phase
+         self.start = read_json(RUN/'dispatch.json')
+         self.kernel_since = datetime.fromisoformat(self.start['dispatch_at']).strftime('%Y-%m-%d %H:%M:%S')
+         self.workers = []
+@@ -87,7 +88,7 @@
+         self.sources = self.freeze()
+ 
+     def freeze(self):
+-        lock_path = self.attempt / f'execution_lock_{self.phase}.json'
++        lock_path = self.attempt / f'execution_lock_{self.lock_phase}.json'
+         if lock_path.exists():
+             raise FileExistsError(lock_path)
+         fixed = {**SPEC['locks'], SPEC['handoff_checker']:'275cce0e1244cdec19ac78da848f6bd21094930057816c1ff3a3a85f8678982e',
+@@ -99,7 +100,7 @@
+             code.update(('scripts/s51_baselines.py','scripts/s51_score.py','scripts/run_s15_motip.py',
+                          'scripts/export_s16_c.py','scripts/run_s16_b1.py'))
+         current = {**fixed, **{p:sha(ROOT/p) for p in sorted(code)}}
+-        revisions = self.attempt / 'sources' / self.phase
++        revisions = self.attempt / 'sources' / self.lock_phase
+         revisions.mkdir(parents=True, exist_ok=False)
+         for p in sorted(code):
+             shutil.copyfile(ROOT/p,revisions/Path(p).name)
+@@ -192,12 +193,16 @@
+         while self.monitor([job]):
+             time.sleep(1)
+ 
+-    def stage_ab(self):
++    def stage_ab(self, reuse=None):
+         self.stage = 'A1'
+         print(f'{now()} A1 start',flush=True)
+         self.wait(self.gpu_worker('a1_smoke','smoke','PAFPN_B2_K0',73,1))
+         smoke = read_json(self.attempt/'stage_a1/PAFPN_B2_K0/seed_73/smoke.json')
+         assert smoke['status']=='PASS' and smoke['fit_items']==20355 and smoke['estimated_fit_steps']==40710
++        if reuse is not None:
++            self.stage = 'B'
++            self.seal_b(reuse)
++            return
+         resources, _ = self.preflight('b_availability')
+         cards = resources['idle_eligible_gpus']
+         if not cards:
+@@ -226,18 +231,43 @@
+                     arm, seed = todo.popleft()
+                     jobs.append(self.gpu_worker(f'b_{arm}_s{seed}','fit',arm,seed,card))
+             time.sleep(1)
++        self.seal_b()
++
++    def seal_b(self, reuse=None):
++        parent = self.attempt if reuse is None else reuse
++        prior = None
++        if reuse is not None:
++            validate_attempt(reuse)
++            assert (self.attempt.name,reuse.name)==('r5','r4')
++            assert read_json(reuse/'terminal_ab.json')['status']=='PASS' and not read_json(reuse/'terminal_cd.json')['hardware_fault']
++            assert read_json(reuse/'terminal_cd.json')['stage']=='C' and not (reuse/'stage_d').exists()
++            assert sha(reuse/'stage_a0/asset_locks.json')==sha(self.attempt/'stage_a0/asset_locks.json')
++            old_sources=read_json(reuse/'execution_lock_ab.json')['sources']
++            assert {k:v for k,v in self.sources.items() if k!='scripts/s51_run.py'}=={k:v for k,v in old_sources.items() if k!='scripts/s51_run.py'}
++            prior_path=reuse/'stage_b/blind_lock_b.json'
++            prior=read_json(prior_path)
++            assert prior['closed_loops']==175 and not prior['gt_read']
+         results = {}
+         for arm, seed in LEARNED:
+-            root = self.attempt/arm/f'seed_{seed}'
++            root = parent/arm/f'seed_{seed}'
+             rec = read_json(root/'receipt.json')
+             sequences = rec['sequences']
+             assert rec['status'] == 'COMPLETED' and rec['prefix']['status'] == 'PASS' and not rec['gt_read']
+             assert rec['fit']['steps'] == 40710 and rec['fit']['samples'] == 122130 and len(sequences) == 25
+             assert rec['fit']['epochs'] == 6 and rec['calibration_policy'] == 'STRICT_HIGH_EMIT'
++            assert sha(Path(rec['fit']['checkpoint']))==rec['fit']['checkpoint_sha256']
++            assert sha(root/'calibration'/arm/'summary.json')==rec['calibration_sha256']
+             assert all(sha(Path(rec['trackers'])/f'{seq}.txt') == row['sha256'] for seq, row in sequences.items())
+             results[f'{arm}_s{seed}'] = {'receipt':str(root/'receipt.json'),'sha256':sha(root/'receipt.json'),
+                                         'predictions':{seq:row['sha256'] for seq,row in sequences.items()}}
+-        write_json(self.attempt/'stage_b/blind_lock_b.json',dict(at=now(),arms=results,closed_loops=175,gt_read=False))
++        if prior is not None:
++            assert prior['arms']==results
++            write_json(self.attempt/'stage_a1/forecast.json',dict(at=now(),pass_budget=True,
++                reused_stage_B_attempt=reuse.name,previous_gpu_hours=self.gpu()/3600,new_fit_attempts=0,
++                budget_wall_seconds=LIMITS['max_wall_clock_hours']*3600,remaining_wall_seconds=LIMITS['max_wall_clock_hours']*3600-self.elapsed(),
++                limit_gpu_hours=LIMITS['max_total_gpu_hours']))
++        write_json(self.attempt/'stage_b/blind_lock_b.json',dict(at=now(),arms=results,closed_loops=175,gt_read=False,
++            reused_from=parent.name if prior is not None else None,source_blind_lock_sha256=sha(prior_path) if prior is not None else None))
+         print(f'{now()} B PASS (7 fits, 175 blind rollouts)',flush=True)
+ 
+     def stage_cd(self):
+@@ -255,8 +285,8 @@
+     def run(self):
+         failure = None
+         try:
+-            if self.phase=='ab':
+-                self.stage_ab()
++            if self.phase in ('ab','resume'):
++                self.stage_ab(RUN/'attempts/r4' if self.phase=='resume' else None)
+             else:
+                 self.stage_cd()
+         except BaseException:
+@@ -264,7 +294,7 @@
+             print(failure,flush=True)
+         finally:
+             stop_workers(self.workers)
+-            write_json(self.attempt/f'terminal_{self.phase}.json',dict(at=now(), status='FAIL' if failure else 'PASS',
++            write_json(self.attempt/f'terminal_{self.lock_phase}.json',dict(at=now(), status='FAIL' if failure else 'PASS',
+                 phase=self.phase, stage=self.stage, failure=failure, gpu_seconds=self.gpu(), hardware_fault=self.hardware_fault,
+                 elapsed_seconds=self.elapsed(), processes=[w.location.name for w in self.workers]))
+         return 1 if failure else 0
+@@ -273,7 +303,7 @@
+ if __name__ == '__main__':
+     parser=argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('attempt',type=Path)
+-    parser.add_argument('phase',choices=['ab','cd'])
++    parser.add_argument('phase',choices=['ab','cd','resume'])
+     args=parser.parse_args()
+     if os.environ.get('CUDA_VISIBLE_DEVICES') != '':
+         raise RuntimeError('Dispatcher must remain CPU-only')
