@@ -2780,3 +2780,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 端到端只读验证通过：`ssh -o BatchMode=yes mot-gpu` 免密连通服务器并读取 `/home/imc/yzy/MOT` 当前提交 `e6439ff`，`ControlMaster` 复用会话生效（单条远程命令约 1.6s）。当前因服务器出口为对称 NAT 经新加坡 DERP 中继，适合批量命令、日志查看与小体积报告同步，不适合跨网传输大权重或数据集。
 - 本机专属网络与命令速查记录于忽略目录 `local/ssh_mot_gpu.md`；通用 SSH 执行规范（不含主机 IP 与凭据）已补充至 `AGENTS.md`。本次仅为工程连接配置，未触发 GPU 探测、训练、评测或任何实验改动，未执行 Git 提交或推送。
 - 下一步：后续实验设计、代码同步、后台 `tmux` 任务管理与报告回收可直接通过 `ssh mot-gpu` / `rsync` 或 IDE Remote-SSH 执行，当前研究主线仍按 `docs/a2a/LATEST.md`（S50）推进。
+
+## 2026-12-18 · S50 v1 研究端复核完成
+
+- 本地已含服务器回传 b382cfb。完成[研究复核](research/s50_review_20261218.md)、[六组配对表](research/s50_paired_review_20261218.csv)和[复算脚本](../scripts/s50_review.py)。六次训练、189 次标定、64 组闭环齐全。FULL 对 HYBRID 的 HOTA 低 3.049 点，同权重同标定对 FULL_OFF 低 0.794 点，仅胜 1/8。五候选均未晋级，接受 STOP。
+- 只读 SSH 核对 54 个拟合文件与 151 个盲态文件，原评分及三份锁定或边界文件与 Git 一致。本地核对 22 项设计锁、78 个报告文件、38 项运行文件、36 行训练曲线、8 份重建配置、648 个指标值、28 项门与 24 个案例标签。六项 CPU 单测通过。保留完整性 WARN，未重训、重跑 TrackEval 或独立审计原始 GT。单种子复用开发集，检测器已见 dev8。
+- S50 归档，不追加实验。下一步研究端复核 VisRoute 的 S51 暂存方案和 S34 引用锁，未下发新任务。
+
+
+## 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证交接
+
+- `S50` 已于 `05d84a1` 完成并裁决 `COMPLETED / STOP`。围绕 `VisRoute`（`B2_PAFPN_RT`）小论文表 1 与表 4 缺口封口，正式写入[服务器任务书](a2a/S51_B2_PAPER_ABLATION_TASK.md)、[冻结协议 v1.1](../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml)与[A0 仓库检查](../scripts/s51_check_handoff.py)，并将 [LATEST](a2a/LATEST.md) 唯一当前入口切换为 `S51 v1.1`（`S50` 移入历史保留原文不变）。研究设计冻结，运行环境尚待服务器 A0 锁定。
+- 本地 CPU 使用 `local/s50_cpu` 解释器运行 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_check_handoff.py` 返回 `PASS_REPO_ONLY`：协议 SHA-256 为 `ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01`，`23/23` 静态文件锁（含任务书、检查脚本、15 份上游脚本、2 份上游协议与 4 份划分/全精度锚点表）全部匹配；`train40` 40 段 `41,796` 帧（拟合 `41,156` 帧 + 5 尾段 `640` 帧）、`val25` 25 段 `25,508` 帧、`27` 组标定三元组、`7` 组新拟合 / `189` 次标定 / `175` 段学习推理 / 至少 `50` 段 CPU 公开基线与允许物理 GPU `{1,2,3,4,6,7}` UUID 映射均核对一致。仅校验 Git 内材料，未访问服务器数据盘、真实 GT 或 GPU，未启动实验，未自动 `git commit` 或 `git push`。
+- 下一步由用户审阅工作树并同步至服务器，按任务书第 1 节从 A0 执行 `A0 → A1 → B → C → D → R`（上限 4.0 小时、14.0 GPUh、物理 GPU 0/5 严禁探测与使用），于 R 交付报告包后停止。

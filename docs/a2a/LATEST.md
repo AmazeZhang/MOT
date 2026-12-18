@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S50 局部身份来源监督 v1 · `COMPLETED / STOP`
+## 当前 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `设计冻结，待下发`
+
+[服务器任务书](S51_B2_PAPER_ABLATION_TASK.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml) · [A0 仓库检查](../../scripts/s51_check_handoff.py)
+
+协议 SHA-256 为 `ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01`（`base_commit=05d84a1…`，`23/23` 静态文件锁本地 CPU 校验 `PASS_REPO_ONLY`）。本轮为 `VisRoute`（`B2_PAFPN_RT`）小论文表 1 与表 4 缺口封口补证，严格隔离于已结案的 `S49` 与 `S50`：在冻结 `S26 train40 YOLOX-X PAFPN` 检测缓存与 `STRICT_HIGH_EMIT`（`train40[::8]` 640 帧 27 组）口径下完成：① `PAFPN_B2_K0` × `{13, 37, 73}`（`356,482` 参数、`K=0` 邻域隔离）；② `PAFPN_QMEM_ONLY_K0` 与 `PAFPN_MASK_ONLY_K3` × `{13, 37}`（拼合 `S34 s73` 与 `S27/S34` 统一锚点构成完整 3 种子四配置消融）；③ 纯 CPU 同检测流零调参公开基线 `PUB_BYTETRACK` 与 `PUB_OCSORT_NATIVE`（`third_party/OC_SORT`）。总计 `7` 次 6-epoch 拟合、`189` 次尾段标定、`175` 段学习推理（`178,556` 帧次）+ 至少 `50` 段 CPU 基线推理（`51,016` 帧次）。
+
+预算上限 `4.0 h` 墙钟、`14.0 GPUh`、`10.0 GiB` 新增数据盘、最多 `2` 次无语义兼容修复；物理 GPU `0` 与 `5` 严禁使用及健康探测，仅允许物理 `{1, 2, 3, 4, 6, 7}` 绑定已核验 UUID。用户交付后服务器从 A0 执行 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_check_handoff.py` 验签，通过后按 `A0 → A1 → B → C → D → R` 自动推进，于 R 交付报告包并停止，不自动提交或推送。
+
+## 历史 · 2026-12-18 · S50 局部身份来源监督 v1 · `COMPLETED / STOP`
 
 [权威回传](../../reports/feasibility/s50_source_v1_20261218/README.md) · [服务器任务书](S50_SOURCE_TASK.md) · [冻结协议](../../manifests/protocols/s50_source_v1_20261218.yaml)
 
 A0、A1、B、C、D 均完成。六次拟合各 33,366 步，189 次标定、64 个闭环和一次正式评分覆盖齐全。`r1` 使用两项兼容额度复用 `r0` 的权重、配置和预测，评分前复验 151 项盲态文件。使用 6.319 GPUh。 [运行清单](../../reports/feasibility/s50_source_v1_20261218/run_manifest.json)
 
-HYBRID 为同预算最高参照，59.190 HOTA。FULL 为 56.141 HOTA、37.715 AssA、55.460 IDF1，对 HYBRID 分别差 −3.049、−3.700、−1.858 点。五个新头均未过系统门，裁决 `STOP`。只读审阅 `WARN`，已补齐跨臂病例上下文等报告项。范围为单种子复用开发集。研究端下一步复核并归档本轮。 [冻结判门](../../reports/feasibility/s50_source_v1_20261218/evidence/gates.csv) · [完整性审阅](../../reports/feasibility/s50_source_v1_20261218/EXPERIMENT_AUDIT.md)
+HYBRID 为同预算最高参照，59.190 HOTA。FULL 为 56.141 HOTA、37.715 AssA、55.460 IDF1，对 HYBRID 分别差 −3.049、−3.700、−1.858 点。五个新头均未过系统门，裁决 `STOP`。只读审阅 `WARN`，已补齐跨臂病例上下文等报告项。范围为单种子复用开发集。研究端复核完成，接受 STOP，当前无待执行实验。 [冻结判门](../../reports/feasibility/s50_source_v1_20261218/evidence/gates.csv) · [完整性审阅](../../reports/feasibility/s50_source_v1_20261218/EXPERIMENT_AUDIT.md)
+
+[研究复核](../research/s50_review_20261218.md) · [六组配对差值](../research/s50_paired_review_20261218.csv)。FULL 同权重同标定开启来源打分后 HOTA 下降 0.794 点，逐段仅胜 1/8。FULL_OFF 比 B2 高 2.029 点但标定不同，仅作线索。下一步研究端复核 VisRoute 的 S51 暂存方案及 S34 引用锁，不自动续跑或下发。
 
 ## 历史 · 2026-12-18 · S49 时间尺度核验已复核 · `COMPLETED / ARCHIVE_STOP`
 

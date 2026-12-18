@@ -1,3 +1,5 @@
+> [S50 研究复核](../docs/research/s50_review_20261218.md) · [配对表](../docs/research/s50_paired_review_20261218.csv)。接受 STOP。服务器 54 个训练文件和 151 个盲态文件核对一致，FULL 同权重关闭新分支后 7/8 段 HOTA 提升。无新评分。
+
 > [S50 局部身份来源监督](feasibility/s50_source_v1_20261218/README.md) · **`COMPLETED / STOP`**。6/6 拟合、189/189 标定、64/64 闭环及 8 个总体和 64 个逐段正式分数。FULL 56.141 HOTA，HYBRID 59.190。五个新头均未过系统门。 [冻结判门](feasibility/s50_source_v1_20261218/evidence/gates.csv) · [完整性审阅](feasibility/s50_source_v1_20261218/EXPERIMENT_AUDIT.md)
 
 > [S49 时间尺度研究复核](../docs/research/s49_temporal_review_20261218.md) · [窗口起点表](../docs/research/s49_temporal_phases_20261218.csv)。接受 `ARCHIVE_STOP`。SELF 对 MATCH 在 32 个起点下均仅 3/8 段跨窗收益为正。
