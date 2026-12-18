@@ -1,0 +1,61 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "WARN",
+  "integrity_status": "warn",
+  "reason_code": "report_completeness_at_review",
+  "reviewer_model": "gpt-6.3-astra",
+  "reviewer_reasoning": "high",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "agent_id": "/root/s50_integrity_fallback",
+  "trace_path": ".aris/traces/experiment-audit/2026-12-18_run01/",
+  "generated_at": "2026-12-18T16:09:37.072733+08:00",
+  "failed_review_call": {
+    "model": "gpt-5.6-sol",
+    "status": "ERROR",
+    "reason": "usage limit"
+  },
+  "checks": {
+    "gt_provenance": "PASS",
+    "score_normalization": "PASS",
+    "result_existence": "WARN",
+    "executed_code": "PASS",
+    "scope": "PASS",
+    "evaluation_type": "real_gt_official_and_local_diagnostics"
+  },
+  "verified_at_review": {
+    "official_metric_values": 648,
+    "blind_artifacts": 151,
+    "fit_files": 54,
+    "parent_reuse_files": 258,
+    "report_artifacts": 75,
+    "calibration_candidates": 189,
+    "gates": 28
+  },
+  "post_review_corrections": {
+    "at": "2026-12-18T16:07:43.666398+08:00",
+    "official_metric_content_changed": false,
+    "manifest_missing_reason": "Removed default omission text because official coverage is complete.",
+    "common_case_context": "16 sidecar records from sealed rollouts and offline GT, matched to existing case IDs.",
+    "profile_precision": "Report FPS delta and exact peak allocated bytes.",
+    "case_context_exporter": {
+      "path": "scripts/s50_case_context.py",
+      "sha256": "742391410dd36465088ea3e6fb4491c00b222e2ab2d1251ade82bdd389f2db4c"
+    }
+  },
+  "post_review_case_contexts_verified": 16,
+  "r1_monitor_retains_parent_prefix_bytes": 79501,
+  "additional_profiling_records": 29,
+  "source_hashes": {
+    "aggregate_metrics.csv": "2df3bba944ef89433bc913e2164eba7de3f7d9afc3354621cf9f1dc645fe8e0c",
+    "per_sequence_metrics.csv": "7e93e1a9253d161372d71f78df56675cb925b9119cdc8ee34a0bc377358f9f74",
+    "evidence/scores.json": "bacb1d3e19acccd3c51301849036930e0ecf5e51ab734061ce42703311fee799",
+    "evidence/gates.csv": "44791b40eb306be8ddf48af844a77f89dee41477d342c71f7ca4acbf4083201d",
+    "evidence/gt_boundary.json": "7d2cf3efea34cddffffee7300901a2c895758f38924e285c3c833a159acce6ef",
+    "evidence/blind_lock.json": "8aff6e8ae159ee03b7a1106f43299e2ff1ceaf7f8252029d20b19b49a178af42",
+    "evidence/common_case_context.jsonl": "4c8876fccd785f464447f8aa03effa492b03316cb6a11b7f1fb773477cb657fb"
+  },
+  "scientific_decision": "STOP",
+  "independent_training_tracking_reproduction": "NOT_RUN",
+  "official_rescoring": "NOT_RUN"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "c_profile_B2",
+  "started_at": "2026-12-18T12:30:46.232052+08:00",
+  "command": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "scripts/s50_worker.py",
+    "profile",
+    "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1",
+    "--arm",
+    "B2",
+    "--physical",
+    "1",
+    "--uuid",
+    "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+    "--profile_path",
+    "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_c/profile_B2.json"
+  ],
+  "cuda_visible_devices": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+  "cuda_device_order": "PCI_BUS_ID",
+  "logical_devices": {
+    "cuda:0": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    }
+  },
+  "threads": 2,
+  "preflight": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/preflight/c_profile_B2.json",
+  "cwd": "/home/imc/yzy/MOT",
+  "status": "COMPLETED",
+  "pid": 3338188,
+  "exit_code": 0,
+  "ended_at": "2026-12-18T12:32:09.326277+08:00",
+  "wall_seconds": 83.09422632609494,
+  "gpu_seconds": 83.09422632609494,
+  "log_sha256": "84d8235b4de54455c1978bf14547894ea02e5cff93a10808abef1011a1375240",
+  "peak_process_MiB": 1356.0
+}

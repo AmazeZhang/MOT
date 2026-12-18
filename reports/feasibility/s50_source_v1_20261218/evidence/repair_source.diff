@@ -1,0 +1,175 @@
+--- r0/scripts/s50_report.py
++++ r1/scripts/s50_report.py
+@@ -87,7 +87,7 @@
+                    'execution_source_lock.json','tracked_source.diff','checks.json','s50_pair_objective_effective.py'],
+             'A1': ['smoke.json','prefix_parity.json','forecast.json'],
+             'B': ['fit_lock.json'],
+-            'C': ['blind_lock.json','profile_error.json'],
++            'C': ['blind_lock.json','profile_error.json','seal_row_checks.json'],
+             'D': ['scores.json','gt_boundary.json','gates.csv','paired_video_summary.csv','same_state.csv',
+                   'subgroups.csv','common_detection.csv','summary.json'],
+         }.items():
+@@ -106,6 +106,9 @@
+         for p in sorted((attempt/'device_receipts').glob('*.json')):
+             shutil.copyfile(p,receipts/p.name)
+         d=attempt/'stage_d'
++        for name in ('compatibility_repairs.json','repair_source.diff','r0_failure.json','r0_export_failure.json'):
++            if (attempt/name).is_file():
++                shutil.copyfile(attempt/name,evidence/name)
+         if (d/'cases.jsonl').exists():
+             shutil.copyfile(d/'cases.jsonl',folder/'cases.jsonl')
+         if (d/'diagnostics.json').exists():
+@@ -136,7 +139,7 @@
+         for path,rows in [(folder/'learning_curves.csv',all_curves),(evidence/'fit.csv',fits),
+                           (evidence/'calibration.csv',trials),(evidence/'efficiency.csv',rates)]:
+             if rows:
+-                write_csv(path,list(rows[0]),rows)
++                write_csv(path,list(dict.fromkeys(k for row in rows for k in row)),rows)
+         scores=read_json(d/'scores.json')['scores'] if (d/'scores.json').exists() else {}
+         coverage=[]
+         for arm in config['model']['evaluate']:
+--- r0/scripts/s50_run.py
++++ r1/scripts/s50_run.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ from datetime import datetime
++from collections import Counter
+ import json
+ import math
+ import os
+@@ -16,7 +17,7 @@
+ from s47r_common import targeted_gpu_preflight
+ from s47v2_runtime import check_kernel, stop_workers, worker_env
+ from s50_report import export
+-from s50_runtime import DET_PY, ROOT, RUN, SCORE_PY, cpu_env, inventory, now, read_json, rehash, sha256_file, spec, write_json
++from s50_runtime import DET_PY, ROOT, RUN, SCORE_PY, SOURCE, cpu_env, inventory, now, read_json, rehash, sha256_file, spec, write_json
+ 
+ 
+ class Worker:
+@@ -53,8 +54,8 @@
+ 
+ 
+ class Dispatch:
+-    def __init__(self):
+-        self.root=RUN/'attempts/r0'
++    def __init__(self, root=RUN/'attempts/r0'):
++        self.root=root
+         self.a0=self.root/'stage_a0'
+         self.config=spec()
+         self.budget=self.config['execution']['budget']
+@@ -63,19 +64,22 @@
+         self.since=datetime.fromisoformat(self.dispatch['at']).astimezone().strftime('%Y-%m-%d %H:%M:%S')
+         self.workers=[]
+         self.stage='A0'
+-        self.stages={}
++        repairs=self.root/'compatibility_repairs.json'
++        self.repair=read_json(repairs) if repairs.is_file() else None
++        self.prior=read_json(RUN/'attempts/r0/run_result.json') if self.repair else None
++        self.stages={k:v for k,v in self.prior['stages'].items() if v['status']=='PASS'} if self.prior else {}
+         self.hardware_fault=None
+         self.uid_map=yaml.safe_load((ROOT/self.config['execution']['uuid_source']).read_text())['gpu_safety']['six_gpu_uuids']
+         assert not (self.root/'processes').exists()
+         for stage in ('A1','B','C','D'):
+-            self.folder(stage).mkdir()
+-        (self.root/'preflight').mkdir()
++            self.folder(stage).mkdir(exist_ok=bool(self.repair))
++        (self.root/'preflight').mkdir(exist_ok=bool(self.repair))
+ 
+     def folder(self, stage):
+         return self.root/f'stage_{stage.lower()}'
+ 
+     def gpu_cost(self):
+-        return sum(w.cost() for w in self.workers if w.mapping is not None)
++        return (self.prior['gpu_seconds'] if self.prior else 0)+sum(w.cost() for w in self.workers if w.mapping is not None)
+ 
+     def elapsed(self):
+         return time.monotonic()-self.start
+@@ -325,6 +329,8 @@
+         dest=folder/'rollouts'
+         files=[]
+         coverage=[]
++        order_only=[]
++        total_rows=0
+         for arm in self.config['model']['evaluate']:
+             receipt=read_json(dest/arm/'receipt.json')
+             assert receipt['status']=='COMPLETED' and not receipt['gt_read']
+@@ -348,21 +354,41 @@
+                 with gzip.open(dest/arm/f'{seq}.jsonl.gz','rt') as stream:
+                     logs=[json.loads(line) for line in stream]
+                 assert [x['t'] for x in logs]==list(range(1,n+1))
+-                assert observed==[(r['t'],tid) for r in logs for d,tid in r['emitted']]
+                 assert all(len({x[0] for x in r['associations']})==len(r['associations']) for r in logs)
+                 assert all(0<=d<r['n'] for r in logs for d,_ in r['emitted'])
++                cache=SOURCE/'detector_features/train'/seq
++                with np.load(cache/'index.npz',allow_pickle=False) as data:
++                    offsets=data['offsets']
++                boxes=np.memmap(cache/'boxes.bin',np.float32,mode='r',shape=(int(offsets[-1]),5))
++                reconstructed=[]
++                for r in logs:
++                    f=r['t']
++                    assert offsets[f]-offsets[f-1]==r['n']
++                    for det,tid in r['emitted']:
++                        x,y,right,bottom=boxes[offsets[f-1]+det,:4]
++                        reconstructed.append(f'{f},{tid},{x:.9g},{y:.9g},{right-x:.9g},{bottom-y:.9g},1,-1,-1,-1')
++                assert Counter(raw)==Counter(reconstructed), (arm,seq,'MOT row content mismatch')
++                if raw!=reconstructed:
++                    order_only.append({'arm':arm,'sequence':seq,'rows':len(raw)})
++                total_rows+=len(raw)
+                 coverage.append({'arm':arm,'sequence':seq,'frames':n,'rows':len(observed)})
+         files.extend(folder/'calibration'/arm/'receipt.json' for arm in self.config['model']['calibrate'])
+         assert len(coverage)==64 and sum(x['frames'] for x in coverage)==60520
+         stored=inventory(self.root,files)
+         write_json(folder/'blind_lock.json',{'at':now(),'gt_opened':False,'coverage':coverage,'files':stored,'file_count':len(stored)})
++        write_json(folder/'seal_row_checks.json',{'at':now(),'sequences':len(coverage),'rows':total_rows,
++            'order_only_groups':order_only,'check':'exact original row text by frame, local ID and original detection key',
++            'predictions_changed':False,'gt_opened':False})
+ 
+     def stage_c(self):
+         self.set_stage('C')
+         lock=read_json(self.folder('B')/'fit_lock.json')
+         assert rehash(self.root,lock['files'])==len(lock['files'])
+-        self.group('cal',self.config['model']['calibrate'])
+-        self.group('dev',self.config['model']['evaluate'])
++        if not self.repair:
++            self.group('cal',self.config['model']['calibrate'])
++            self.group('dev',self.config['model']['evaluate'])
++        else:
++            assert rehash(self.root,self.repair['reused_files'])==len(self.repair['reused_files'])
+         self.seal()
+         for arm in ('B2','FULL'):
+             snap,_=self.preflight(f'C_profile_{arm}_allocation')
+@@ -389,12 +415,17 @@
+         last=None
+         failure=None
+         try:
+-            self.stage_a0()
+-            last='A0'
+-            smoke,parity=self.stage_a1()
+-            last='A1'
+-            self.stage_b(smoke,parity)
+-            last='B'
++            if self.repair:
++                self.check_sources()
++                assert set(self.stages)=={'A0','A1','B'}
++                last='B'
++            else:
++                self.stage_a0()
++                last='A0'
++                smoke,parity=self.stage_a1()
++                last='A1'
++                self.stage_b(smoke,parity)
++                last='B'
+             self.stage_c()
+             last='C'
+             self.stage_d()
+@@ -410,7 +441,8 @@
+             w.poll()
+         result={'at':now(),'stop_stage':self.stage if failure else 'R','reason':failure['message'] if failure else None,
+                 'last_success':last,'stages':self.stages,'gpu_seconds':self.gpu_cost(),
+-                'wall_seconds_through_execution':self.elapsed(),'processes':[w.receipt for w in self.workers]}
++            'wall_seconds_through_execution':self.elapsed(),'processes':(self.prior['processes'] if self.prior else [])+
++                [w.receipt for w in self.workers], 'repairs':[self.repair] if self.repair else []}
+         write_json(self.root/'run_result.json',result)
+         r_start=time.monotonic()
+         checked=export(self.root,result,r_start)

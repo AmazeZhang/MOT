@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_s50_source.py",
+    "-v"
+  ],
+  "CUDA_VISIBLE_DEVICES": "",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_area_vs_position_controls (test_s50_source.SourceTests) ... ok\ntest_balanced_response (test_s50_source.SourceTests) ... ok\ntest_exact_sources (test_s50_source.SourceTests) ... ok\ntest_real_b2_core (test_s50_source.SourceTests) ... ok\ntest_shape_permutation_and_gradients (test_s50_source.SourceTests) ... ok\ntest_synthetic_fit (test_s50_source.SourceTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.122s\n\nOK\n",
+  "at": "2026-12-18T11:07:17.910056+08:00"
+}

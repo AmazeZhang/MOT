@@ -1,0 +1,34 @@
+{
+  "GT_role": "offline only",
+  "case_sample_sizes": {
+    "FULL_SHADOW": {
+      "success": 2,
+      "harm": 2,
+      "both_correct": 2,
+      "both_wrong": 2
+    },
+    "B2": {
+      "success": 2,
+      "harm": 2,
+      "both_correct": 2,
+      "both_wrong": 2
+    },
+    "LOCAL": {
+      "success": 2,
+      "harm": 2,
+      "both_correct": 2,
+      "both_wrong": 2
+    }
+  },
+  "same_state": {
+    "definition": "FULL before writes versus same scores with source increment removed",
+    "comparable": 77934,
+    "unit": "current detections"
+  },
+  "common_detection": {
+    "definition": "shared emitted detection key, same GT adjacent within 1..30 frames",
+    "comparisons": 16,
+    "unit": "matched GT pairs"
+  },
+  "caveat": "Different rollouts have local identities. These diagnostics do not identify individual write causality."
+}

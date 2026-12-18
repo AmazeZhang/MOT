@@ -1,0 +1,13 @@
+condition,split,seed_label,HOTA,AssA,IDF1,IDSW,source
+S49 SELF_MIX,motion_dev8 prior,73,65.76512455940247,52.30221748352051,64.78567417482998,917,S49 scores.json
+S47 SAM-based S4_MIX,motion_dev8 prior,73,63.71039152145386,49.213528633117676,62.72080723816897,847,S49 historical reference scores.json
+S47 REF_MK3,motion_dev8 prior,73,63.5270893573761,49.2754191160202,62.956837687151534,904,S49 historical reference scores.json
+S31 B2_PAFPN_RT_SAM2_DISTILL,dance_val,13,59.18984413146973,43.9703643321991,59.71335034906604,2170,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S31 B2_PAFPN_RT_SAM2_DISTILL,dance_val,37,58.95805358886719,43.44704747200012,58.712322006324605,2244,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S31 B2_PAFPN_RT_SAM2_DISTILL,dance_val,73,59.2137336730957,43.793633580207825,58.90102761706589,2219,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S31 B2_HYBRID_PAFPN_RT,dance_val,13,60.64111590385437,45.83548605442047,61.03640433015119,2142,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S31 B2_HYBRID_PAFPN_RT,dance_val,37,60.7325553894043,45.854559540748596,60.044120840810635,2164,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S31 B2_HYBRID_PAFPN_RT,dance_val,73,59.43809747695923,44.226208329200745,59.74295313816897,2105,reports/feasibility/s31_hybrid_motion_occ_mechanism_and_mot17_20261210/aggregate_metrics.csv
+S27 B2_PAFPN_RT,DanceTrack_val25,13,59.47253108024597,44.03701722621918,59.267973438167445,2072,reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/aggregate_metrics.csv
+S27 B2_PAFPN_RT,DanceTrack_val25,37,59.103232622146606,43.638476729393005,58.98630143244484,2133,reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/aggregate_metrics.csv
+S27 B2_PAFPN_RT,DanceTrack_val25,73,60.246217250823975,45.359015464782715,60.89338919394057,2109,reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/aggregate_metrics.csv

@@ -1,12 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S50 局部身份来源监督 v1 · 设计冻结，待下发
+## 当前 · 2026-12-18 · S50 局部身份来源监督 v1 · `COMPLETED / STOP`
 
-[服务器任务书](S50_SOURCE_TASK.md) · [协议](../../manifests/protocols/s50_source_v1_20261218.yaml) · [研究依据](../research/s50_direction_20261218.md) · [PyTorch 核心](../../scripts/s50_source.py)
+[权威回传](../../reports/feasibility/s50_source_v1_20261218/README.md) · [服务器任务书](S50_SOURCE_TASK.md) · [冻结协议](../../manifests/protocols/s50_source_v1_20261218.yaml)
 
-用户下发后，先从任务书第 1 节执行 [A0 仓库核验](../../scripts/s50_check_handoff.py)与 CPU 单测，再做服务器集成。S26 原入口写死五尾段，须按第 2 节仅使用四尾段，排除 0044。独立训练 B2、POOL、HEAD、BAG、LOCAL、FULL，另有 HYBRID 和 FULL_OFF 复用本轮权重。固定 S26 检测特征，train32 拟合与标定，完整 dev8 评分。主模型 FULL，分别报告系统收益和配对训练增量。S49 保持归档。
+A0、A1、B、C、D 均完成。六次拟合各 33,366 步，189 次标定、64 个闭环和一次正式评分覆盖齐全。`r1` 使用两项兼容额度复用 `r0` 的权重、配置和预测，评分前复验 151 项盲态文件。使用 6.319 GPUh。 [运行清单](../../reports/feasibility/s50_source_v1_20261218/run_manifest.json)
 
-服务器负责运行集成和锁定命令，按 A0 → A1 → B → C → D → R 执行，通过后自动推进，回传后停止。累计预算 6 小时、24 GPUh，物理 0/5 禁用。报告目录 `reports/feasibility/s50_source_v1_20261218/`。目前仅完成本地 CPU 合成测试，未下发、未运行真实训练或评测。
+HYBRID 为同预算最高参照，59.190 HOTA。FULL 为 56.141 HOTA、37.715 AssA、55.460 IDF1，对 HYBRID 分别差 −3.049、−3.700、−1.858 点。五个新头均未过系统门，裁决 `STOP`。只读审阅 `WARN`，已补齐跨臂病例上下文等报告项。范围为单种子复用开发集。研究端下一步复核并归档本轮。 [冻结判门](../../reports/feasibility/s50_source_v1_20261218/evidence/gates.csv) · [完整性审阅](../../reports/feasibility/s50_source_v1_20261218/EXPERIMENT_AUDIT.md)
 
 ## 历史 · 2026-12-18 · S49 时间尺度核验已复核 · `COMPLETED / ARCHIVE_STOP`
 

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "scripts/s50_check_handoff.py"
+  ],
+  "CUDA_VISIBLE_DEVICES": "",
+  "exit_code": 0,
+  "stdout": "{\"calibration_frames\": 512, \"expected\": {\"calibration_trials\": 189, \"conditions\": 8, \"fits\": 6, \"frames\": 60520, \"prefix_frames\": 200, \"videos\": 64}, \"fit_frames\": 33719, \"locks\": 22, \"protocol_sha256\": \"f3442f031ce5c13d0e00ac27ba453a842faf327e082c19f87f82172b36a610f5\", \"status\": \"PASS_REPO_ONLY\", \"train_sequences\": 32}\n",
+  "stderr": "",
+  "at": "2026-12-18T11:07:15.032965+08:00"
+}

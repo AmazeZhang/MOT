@@ -1,0 +1,28 @@
+{
+  "arm": "FULL",
+  "sequence": "dancetrack0012",
+  "warmup_frames": 20,
+  "measured_frames": 1183,
+  "median": {
+    "detection_ms": 44.171042973175645,
+    "feature_ms": 1.7703641206026077,
+    "association_ms": 10.833604959771037,
+    "total_ms": 56.85387388803065
+  },
+  "mean": {
+    "detection_ms": 44.30175207485228,
+    "feature_ms": 1.7967963331817498,
+    "association_ms": 11.084184945275219,
+    "total_ms": 57.18273335330925
+  },
+  "p95": {
+    "detection_ms": 44.88108416553587,
+    "feature_ms": 1.9088411470875144,
+    "association_ms": 13.08676730841397,
+    "total_ms": 59.79650942608714
+  },
+  "fps": 17.487796426613603,
+  "peak_vram_allocated_bytes": 811693568,
+  "batch": 1,
+  "excludes_image_decoding": true
+}

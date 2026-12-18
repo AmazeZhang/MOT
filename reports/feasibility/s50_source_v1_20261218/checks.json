@@ -1,0 +1,56 @@
+{
+  "phase_statuses": {
+    "A0": {
+      "status": "PASS",
+      "at": "2026-12-18T11:17:46.988895+08:00",
+      "wall_seconds": 3.536672306014225
+    },
+    "A1": {
+      "status": "PASS",
+      "at": "2026-12-18T11:18:22.166324+08:00",
+      "wall_seconds": 35.177119239931926
+    },
+    "B": {
+      "status": "PASS",
+      "at": "2026-12-18T12:21:40.616070+08:00",
+      "wall_seconds": 3798.4494901699945
+    },
+    "C": {
+      "status": "PASS",
+      "at": "2026-12-18T12:33:41.277348+08:00",
+      "wall_seconds": 187.7781227841042
+    },
+    "D": {
+      "status": "PASS",
+      "at": "2026-12-18T12:34:49.499336+08:00",
+      "wall_seconds": 68.22137667215429
+    },
+    "R": {
+      "status": "PASS",
+      "at": "2026-12-18T16:09:37.072733+08:00",
+      "wall_seconds_including_service_wait": 12887.568059233017,
+      "timing_note": "Initial R export completed at 12:34. Final review was delayed by review-service usage limits."
+    }
+  },
+  "score_export": "PASS",
+  "full_independent_reproduction": "NOT_RUN",
+  "same_state_and_common_det": "PASS",
+  "replayed_input_and_result_artifacts": {
+    "frozen_sources_verified": 38,
+    "A0_runtime_files_verified": 6,
+    "B_fit_files_verified": 54,
+    "C_blind_files_verified": 151,
+    "C_before_GT_boundary": true,
+    "raw_score_snapshot_equal": true,
+    "report_artifacts_before_refresh": 67,
+    "full_off_shares_full_checkpoint_and_calibration": true
+  },
+  "deterministic_replay": "evidence/deterministic_replay.json",
+  "integrity_audit": {
+    "status": "WARN",
+    "evidence": "EXPERIMENT_AUDIT.md",
+    "final_report_reconciled": true
+  },
+  "common_case_contexts_verified": 16,
+  "final_metrics_complete": true
+}

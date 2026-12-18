@@ -1,0 +1,7 @@
+{
+  "stage": "C",
+  "message": "AssertionError",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s50_run.py\", line 398, in run\n    self.stage_c()\n  File \"/home/imc/yzy/MOT/scripts/s50_run.py\", line 366, in stage_c\n    self.seal()\n  File \"/home/imc/yzy/MOT/scripts/s50_run.py\", line 351, in seal\n    assert observed==[(r['t'],tid) for r in logs for d,tid in r['emitted']]\nAssertionError\n",
+  "hardware_fault": null,
+  "at": "2026-12-18T12:28:09.414384+08:00"
+}

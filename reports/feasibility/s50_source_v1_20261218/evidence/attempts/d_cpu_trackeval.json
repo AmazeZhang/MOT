@@ -1,0 +1,25 @@
+{
+  "name": "d_cpu_trackeval",
+  "started_at": "2026-12-18T12:33:41.296124+08:00",
+  "command": [
+    "/media/imc/data/mot-data/envs/s01-motip/bin/python",
+    "-B",
+    "scripts/s50_diagnose.py",
+    "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_d",
+    "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1"
+  ],
+  "cuda_visible_devices": "",
+  "cuda_device_order": null,
+  "logical_devices": {},
+  "threads": 4,
+  "preflight": null,
+  "cwd": "/home/imc/yzy/MOT",
+  "status": "COMPLETED",
+  "pid": 3340746,
+  "exit_code": 0,
+  "ended_at": "2026-12-18T12:34:49.498413+08:00",
+  "wall_seconds": 68.20228550606407,
+  "gpu_seconds": 0,
+  "log_sha256": "5b54465d5de835a8bfc62cbefc3f220a56a861e66b6da6391b589490697cfb68",
+  "peak_process_MiB": 0
+}

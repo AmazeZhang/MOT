@@ -1,0 +1,667 @@
+{
+  "schema_version": "mot-report-v1",
+  "files": {
+    "CLAIMS_FROM_RESULTS.md": {
+      "sha256": "8f9e95a894f2cd8c042dd3cef86486d6e703140938e0915b0242c4467c97ee07",
+      "bytes": 1093,
+      "location": "git",
+      "path": "CLAIMS_FROM_RESULTS.md",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "CLAIMS_FROM_RESULTS.md"
+    },
+    "EXPERIMENT_AUDIT.json": {
+      "sha256": "3f268126544e11db929236b5c92ddc48bff279ceb99fe7577cf81eec8c3d48d9",
+      "bytes": 2591,
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "EXPERIMENT_AUDIT.json"
+    },
+    "EXPERIMENT_AUDIT.md": {
+      "sha256": "cfe9eb24eb748cbf93595f1cc0147c4269701b3e07521a5df1d939c62381bf9d",
+      "bytes": 2302,
+      "location": "git",
+      "path": "EXPERIMENT_AUDIT.md",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "EXPERIMENT_AUDIT.md"
+    },
+    "README.md": {
+      "sha256": "86aa8af3907c305a0f8adfac0891c6c4c74fb4109ca180f65e3eff28709a304c",
+      "bytes": 3955,
+      "location": "git",
+      "path": "README.md",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "README.md"
+    },
+    "aggregate_metrics.csv": {
+      "sha256": "2df3bba944ef89433bc913e2164eba7de3f7d9afc3354621cf9f1dc645fe8e0c",
+      "bytes": 1969,
+      "location": "git",
+      "path": "aggregate_metrics.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "aggregate_metrics.csv"
+    },
+    "cases.jsonl": {
+      "sha256": "afde38ef045846cf567ad74b552dfb5ee523c47beb8c1a06e747c29f62644fbe",
+      "bytes": 65929,
+      "location": "git",
+      "path": "cases.jsonl",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "cases.jsonl"
+    },
+    "checks.json": {
+      "sha256": "91f6d41d3b3c923518425c1831711c87822ac09ed0d8eb6fcc0518985c80d828",
+      "bytes": 1689,
+      "location": "git",
+      "path": "checks.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "checks.json"
+    },
+    "diagnostics.json": {
+      "sha256": "05678b771e205614702baeb9794441065720419edc724edc0eea5c82cfa6dbbd",
+      "bytes": 842,
+      "location": "git",
+      "path": "diagnostics.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "diagnostics.json"
+    },
+    "evidence/A0_checks.json": {
+      "sha256": "bf1a36ea0c1b3c2fa30e5204260bb9b8cbe50f49c9bbe11f25834ff13f69f479",
+      "bytes": 1377,
+      "location": "git",
+      "path": "evidence/A0_checks.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/A0_checks.json"
+    },
+    "evidence/artifact_replay.json": {
+      "sha256": "186109205bd3fc5ad6bbf3d57d4a263e9ba350589360f386f1c2838ad1039bf2",
+      "bytes": 301,
+      "location": "git",
+      "path": "evidence/artifact_replay.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/artifact_replay.json"
+    },
+    "evidence/attempts/c_profile_B2.json": {
+      "sha256": "329e69969d59df10198baeb3b6d733fd69aa04e62fe51a91a6b6a2d0e041d645",
+      "bytes": 1384,
+      "location": "git",
+      "path": "evidence/attempts/c_profile_B2.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/attempts/c_profile_B2.json"
+    },
+    "evidence/attempts/c_profile_FULL.json": {
+      "sha256": "2fcebb9f0a7877df65b1356fbcc989979a6253d9c92f3eca3416d3c6317fe7ff",
+      "bytes": 1392,
+      "location": "git",
+      "path": "evidence/attempts/c_profile_FULL.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/attempts/c_profile_FULL.json"
+    },
+    "evidence/attempts/d_cpu_trackeval.json": {
+      "sha256": "99269dcd43cd89aafce0fe5b422e76c796276f2fc0b692d52cb562ffd492851b",
+      "bytes": 782,
+      "location": "git",
+      "path": "evidence/attempts/d_cpu_trackeval.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/attempts/d_cpu_trackeval.json"
+    },
+    "evidence/attempts/profile_B2_gpu1.json": {
+      "sha256": "1d69008883f75d8dfd54df1064b93ca170f5d903ade0b48be8dc49ed027a9c7d",
+      "bytes": 330,
+      "location": "git",
+      "path": "evidence/attempts/profile_B2_gpu1.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/attempts/profile_B2_gpu1.json"
+    },
+    "evidence/attempts/profile_FULL_gpu1.json": {
+      "sha256": "06dcf1917c7d49760dbd57bbb0dc59a02a2f9e29443d0980ee39538f6d4499df",
+      "bytes": 330,
+      "location": "git",
+      "path": "evidence/attempts/profile_FULL_gpu1.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/attempts/profile_FULL_gpu1.json"
+    },
+    "evidence/blind_lock.json": {
+      "sha256": "8aff6e8ae159ee03b7a1106f43299e2ff1ceaf7f8252029d20b19b49a178af42",
+      "bytes": 32069,
+      "location": "git",
+      "path": "evidence/blind_lock.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/blind_lock.json"
+    },
+    "evidence/calibration.csv": {
+      "sha256": "d7b0b3ac093dc3e97c26f22a37f9982991349223ed0c2f175ad909ad715b728f",
+      "bytes": 16522,
+      "location": "git",
+      "path": "evidence/calibration.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/calibration.csv"
+    },
+    "evidence/calibration_selected.csv": {
+      "sha256": "c17cf39645dc37d8217283541fb506ea76ee25b383e312de8e8a80b978eeec69",
+      "bytes": 680,
+      "location": "git",
+      "path": "evidence/calibration_selected.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/calibration_selected.csv"
+    },
+    "evidence/common_case_context.jsonl": {
+      "sha256": "4c8876fccd785f464447f8aa03effa492b03316cb6a11b7f1fb773477cb657fb",
+      "bytes": 106141,
+      "location": "git",
+      "path": "evidence/common_case_context.jsonl",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/common_case_context.jsonl"
+    },
+    "evidence/common_detection.csv": {
+      "sha256": "bad6525d7c918847f9fb33ae3668c447b6a2b14895ac51b3f4bc836ab8f5e694",
+      "bytes": 1094,
+      "location": "git",
+      "path": "evidence/common_detection.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/common_detection.csv"
+    },
+    "evidence/compatibility_repairs.json": {
+      "sha256": "1f30cbd54dc21b1a5364a7535ae1bdbbb7a374451d9725c1f1a41c211cd14d33",
+      "bytes": 41822,
+      "location": "git",
+      "path": "evidence/compatibility_repairs.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/compatibility_repairs.json"
+    },
+    "evidence/coverage.csv": {
+      "sha256": "c676ffad76235a7f95ee56f8a04a146ac25c0c13cf693e0f76c931275502a091",
+      "bytes": 3136,
+      "location": "git",
+      "path": "evidence/coverage.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/coverage.csv"
+    },
+    "evidence/cpu_unit_tests.json": {
+      "sha256": "5a95f7244625f98b6643371afd0a0a17881371d2661f8fcac3cc4f6c555f469f",
+      "bytes": 796,
+      "location": "git",
+      "path": "evidence/cpu_unit_tests.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/cpu_unit_tests.json"
+    },
+    "evidence/deterministic_replay.json": {
+      "sha256": "4456a4dd84f13d5634caa125c2d6f91f91c2016d55b1495da4d3406da20540a6",
+      "bytes": 905,
+      "location": "git",
+      "path": "evidence/deterministic_replay.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/deterministic_replay.json"
+    },
+    "evidence/dispatch.json": {
+      "sha256": "ae67ab312627d5fd106ed569ebb867b0369af7fefde575a4ddf3c60c3fddfeaa",
+      "bytes": 816,
+      "location": "git",
+      "path": "evidence/dispatch.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/dispatch.json"
+    },
+    "evidence/efficiency.csv": {
+      "sha256": "edc93aeae13e81096d9a915d6c7d19aac1d0153ae1deea2b08a0f9966862e3fc",
+      "bytes": 379,
+      "location": "git",
+      "path": "evidence/efficiency.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/efficiency.csv"
+    },
+    "evidence/execution_source_lock.json": {
+      "sha256": "a1d9a95b8184e37b40462214fa018a4a9fd60fe352dfc552d3c17a83968064ae",
+      "bytes": 8523,
+      "location": "git",
+      "path": "evidence/execution_source_lock.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/execution_source_lock.json"
+    },
+    "evidence/fit.csv": {
+      "sha256": "7c9f3cb1919236845acbb59853082af16356e70ac014d1c1fdbebd596de322d1",
+      "bytes": 1226,
+      "location": "git",
+      "path": "evidence/fit.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/fit.csv"
+    },
+    "evidence/fit_lock.json": {
+      "sha256": "12e472967f2ac83bf480ea3a04ede00963ac27213fc8cd3784981809cf5a9921",
+      "bytes": 8277,
+      "location": "git",
+      "path": "evidence/fit_lock.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/fit_lock.json"
+    },
+    "evidence/forecast.json": {
+      "sha256": "75bfc78fd9a4f68b21caa2b515ad23ce27f570a9ad5173359859795e4741279c",
+      "bytes": 849,
+      "location": "git",
+      "path": "evidence/forecast.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/forecast.json"
+    },
+    "evidence/gates.csv": {
+      "sha256": "44791b40eb306be8ddf48af844a77f89dee41477d342c71f7ca4acbf4083201d",
+      "bytes": 3218,
+      "location": "git",
+      "path": "evidence/gates.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gates.csv"
+    },
+    "evidence/gpu_preflight/B_dispatch.json": {
+      "sha256": "360c3ec62c808abc3cf0275b296439146c46b5ef75026b76015e65e936617a60",
+      "bytes": 2404,
+      "location": "git",
+      "path": "evidence/gpu_preflight/B_dispatch.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/B_dispatch.json"
+    },
+    "evidence/gpu_preflight/B_fit_00_post.json": {
+      "sha256": "6c9a7c42d693d287e00e8976713b38c49dd787dadd833181247ef396152f0a03",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/B_fit_00_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/B_fit_00_post.json"
+    },
+    "evidence/gpu_preflight/C_cal_00.json": {
+      "sha256": "cb7e5a01f0e4ea19d8ca8b805f6ecce669076cb73a93e64f4608ae8ea215d0bd",
+      "bytes": 2402,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_cal_00.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_cal_00.json"
+    },
+    "evidence/gpu_preflight/C_cal_00_post.json": {
+      "sha256": "2a932d5b0ce96666c64890bc459553bb6cb98f4dfd0abbbd08e3f4a01486e7e6",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_cal_00_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_cal_00_post.json"
+    },
+    "evidence/gpu_preflight/C_cal_01.json": {
+      "sha256": "d169b412ffed8a8e52e0e920f22e505b83a3891dcea655be1367df0da56037c8",
+      "bytes": 2402,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_cal_01.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_cal_01.json"
+    },
+    "evidence/gpu_preflight/C_cal_01_post.json": {
+      "sha256": "7b1583ff2cb057e53921338e91e1cb4c31d6f91a7c58516da0f393d7f0d20689",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_cal_01_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_cal_01_post.json"
+    },
+    "evidence/gpu_preflight/C_dev_00.json": {
+      "sha256": "2a0bd0f5673f7bc14337050d31206b09ad8b98622bff0f486dbe1dc0bc4d48fd",
+      "bytes": 2402,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_dev_00.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_dev_00.json"
+    },
+    "evidence/gpu_preflight/C_dev_00_post.json": {
+      "sha256": "da523c9872fcfd547d9cc16ee8a26e9a8ab3cb6b227d1e95d780aef18dd7f71d",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_dev_00_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_dev_00_post.json"
+    },
+    "evidence/gpu_preflight/C_dev_01.json": {
+      "sha256": "96d1d124d35b4b3f6aa10db404487ea4ac1bfa6b8511619d82b1016dabbc2430",
+      "bytes": 2402,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_dev_01.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_dev_01.json"
+    },
+    "evidence/gpu_preflight/C_dev_01_post.json": {
+      "sha256": "0f89aa6cef45ec6d57192d68b825a216f6705b5fddebf8bd3b1c7263152037a0",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_dev_01_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_dev_01_post.json"
+    },
+    "evidence/gpu_preflight/C_profile_B2_allocation.json": {
+      "sha256": "16209b1ebdcbfd24fc824051700b65adb2294135e1b705abef05191198533ea9",
+      "bytes": 2417,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_profile_B2_allocation.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_profile_B2_allocation.json"
+    },
+    "evidence/gpu_preflight/C_profile_FULL_allocation.json": {
+      "sha256": "bea9abc417195edce3fcb8fe1c46f7f38d89e9d81c02ec27a505b32caf2f128e",
+      "bytes": 2419,
+      "location": "git",
+      "path": "evidence/gpu_preflight/C_profile_FULL_allocation.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/C_profile_FULL_allocation.json"
+    },
+    "evidence/gpu_preflight/a1_prefix.json": {
+      "sha256": "40964a997db9b63beeb2ef4cac6e6de0fcc0ece03899301dd4b41d1bba3fd241",
+      "bytes": 2403,
+      "location": "git",
+      "path": "evidence/gpu_preflight/a1_prefix.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/a1_prefix.json"
+    },
+    "evidence/gpu_preflight/a1_prefix_post.json": {
+      "sha256": "6c811042ac8d2818884138e218b8a0d809efedd84e00b5ae5e3368f072f71050",
+      "bytes": 2408,
+      "location": "git",
+      "path": "evidence/gpu_preflight/a1_prefix_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/a1_prefix_post.json"
+    },
+    "evidence/gpu_preflight/a1_projection.json": {
+      "sha256": "633eecf2e9d38d95c1340856a6c544d6427598df6f392754035474e000f45f64",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/a1_projection.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/a1_projection.json"
+    },
+    "evidence/gpu_preflight/a1_smoke_fits.json": {
+      "sha256": "bacead9da85a6e817fd111ab850a87caa6457d5906e2806b9d1132175865299d",
+      "bytes": 2407,
+      "location": "git",
+      "path": "evidence/gpu_preflight/a1_smoke_fits.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/a1_smoke_fits.json"
+    },
+    "evidence/gpu_preflight/a1_smoke_fits_post.json": {
+      "sha256": "f1ef86410fc473e9c9e12c1ee2e62703e1536694bde25c8a00fb2a30f324ba74",
+      "bytes": 2412,
+      "location": "git",
+      "path": "evidence/gpu_preflight/a1_smoke_fits_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/a1_smoke_fits_post.json"
+    },
+    "evidence/gpu_preflight/c_profile_B2.json": {
+      "sha256": "dfcd23d74567dcb30cc14762ad29626844783ad2c4af1047ed0dd6923490b2c1",
+      "bytes": 2406,
+      "location": "git",
+      "path": "evidence/gpu_preflight/c_profile_B2.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/c_profile_B2.json"
+    },
+    "evidence/gpu_preflight/c_profile_B2_post.json": {
+      "sha256": "115d7c4c875ce711206e6def0a7388480e9f278a9f1a510dac580e67a2c64568",
+      "bytes": 2411,
+      "location": "git",
+      "path": "evidence/gpu_preflight/c_profile_B2_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/c_profile_B2_post.json"
+    },
+    "evidence/gpu_preflight/c_profile_FULL.json": {
+      "sha256": "11c472e00db421daef145ba6a1417b7f993163140e032601432945d5810a9cb6",
+      "bytes": 2408,
+      "location": "git",
+      "path": "evidence/gpu_preflight/c_profile_FULL.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/c_profile_FULL.json"
+    },
+    "evidence/gpu_preflight/c_profile_FULL_post.json": {
+      "sha256": "893f94c6c3864ed353ae689d56bcf5232887ad301dbf16e5517db605387f6ee8",
+      "bytes": 2413,
+      "location": "git",
+      "path": "evidence/gpu_preflight/c_profile_FULL_post.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gpu_preflight/c_profile_FULL_post.json"
+    },
+    "evidence/gt_boundary.json": {
+      "sha256": "7d2cf3efea34cddffffee7300901a2c895758f38924e285c3c833a159acce6ef",
+      "bytes": 387,
+      "location": "git",
+      "path": "evidence/gt_boundary.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/gt_boundary.json"
+    },
+    "evidence/historical_reference_only.csv": {
+      "sha256": "f1e8b10e19242b55f0a6011b42eeba716ecb3c1cdf106b85813311001516db40",
+      "bytes": 2147,
+      "location": "git",
+      "path": "evidence/historical_reference_only.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/historical_reference_only.csv"
+    },
+    "evidence/initialization.json": {
+      "sha256": "7e88cab489bae9e2d768056b4124199e834a03de6ad049c9eb32be64a95006a5",
+      "bytes": 1067,
+      "location": "git",
+      "path": "evidence/initialization.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/initialization.json"
+    },
+    "evidence/input_lock.json": {
+      "sha256": "0be5ce2e63d6f9328121109e48386f0af8f4af1ca5498d087ba3decf377c1366",
+      "bytes": 28821,
+      "location": "git",
+      "path": "evidence/input_lock.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/input_lock.json"
+    },
+    "evidence/paired_deltas.csv": {
+      "sha256": "56db50c72788cb2535d4e44b1594454b12ef7368933e12fbb229fea98590430e",
+      "bytes": 1431,
+      "location": "git",
+      "path": "evidence/paired_deltas.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/paired_deltas.csv"
+    },
+    "evidence/paired_video_summary.csv": {
+      "sha256": "77ce329496b4a25e1ef54b41904e7e1d37cdd3d2bd5d74f4d55160a883f33122",
+      "bytes": 415,
+      "location": "git",
+      "path": "evidence/paired_video_summary.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/paired_video_summary.csv"
+    },
+    "evidence/prefix_parity.json": {
+      "sha256": "423fc82cd3dec35cc65f866af39ff3f8f31bc7597d8b788e11f4cc77701770b4",
+      "bytes": 329,
+      "location": "git",
+      "path": "evidence/prefix_parity.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/prefix_parity.json"
+    },
+    "evidence/profile_B2.json": {
+      "sha256": "6f6744122898c298b1a841225d743dfae2b082d7e24795407bbaa5eaecc91a8f",
+      "bytes": 726,
+      "location": "git",
+      "path": "evidence/profile_B2.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/profile_B2.json"
+    },
+    "evidence/profile_FULL.json": {
+      "sha256": "e792e96f6307606eabfe69753a53c6e683c22019bc6af9d787b67a89bae8fb4b",
+      "bytes": 733,
+      "location": "git",
+      "path": "evidence/profile_FULL.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/profile_FULL.json"
+    },
+    "evidence/r0_export_failure.json": {
+      "sha256": "540fd299a630e8f87c131cd4231b40d308da58f0ae3215ea0858b2c6151ce640",
+      "bytes": 249,
+      "location": "git",
+      "path": "evidence/r0_export_failure.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/r0_export_failure.json"
+    },
+    "evidence/r0_failure.json": {
+      "sha256": "a52a59adce83f6a3af748ab5725918e4a52fc2cd13521fc7f4aca99ec6d12997",
+      "bytes": 511,
+      "location": "git",
+      "path": "evidence/r0_failure.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/r0_failure.json"
+    },
+    "evidence/repair_source.diff": {
+      "sha256": "0fd66948477fa8e15a75cf1da2a711bbf18076257e1a227f5d0250519e09ef0c",
+      "bytes": 8709,
+      "location": "git",
+      "path": "evidence/repair_source.diff",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/repair_source.diff"
+    },
+    "evidence/repo_intake.json": {
+      "sha256": "81122f4ced9caec05eea2055a59d3b88149637935a7868de0dd56609c2a83a04",
+      "bytes": 596,
+      "location": "git",
+      "path": "evidence/repo_intake.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/repo_intake.json"
+    },
+    "evidence/resources_reconciled.json": {
+      "sha256": "679af2121ddb177a4b52e0d98c9528e062830ce33a2460f9fa06c8bee6430633",
+      "bytes": 499,
+      "location": "git",
+      "path": "evidence/resources_reconciled.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/resources_reconciled.json"
+    },
+    "evidence/s50_pair_objective_effective.py": {
+      "sha256": "d5b1f30056f07cc7ad8dd20011b85303528b927832514ccb3278faa4666ecb7b",
+      "bytes": 2525,
+      "location": "git",
+      "path": "evidence/s50_pair_objective_effective.py",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/s50_pair_objective_effective.py"
+    },
+    "evidence/same_state.csv": {
+      "sha256": "518da26759b33bfa97cee94c5fb72bc2bb2c963d233129a41f1ddeeb9ffea51a",
+      "bytes": 1137,
+      "location": "git",
+      "path": "evidence/same_state.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/same_state.csv"
+    },
+    "evidence/scores.json": {
+      "sha256": "bacb1d3e19acccd3c51301849036930e0ecf5e51ab734061ce42703311fee799",
+      "bytes": 22894,
+      "location": "git",
+      "path": "evidence/scores.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/scores.json"
+    },
+    "evidence/seal_row_checks.json": {
+      "sha256": "f980a606f715b9edc36e0f2b60530a741a5fd1361161f4962917b7bdd7ed8b02",
+      "bytes": 975,
+      "location": "git",
+      "path": "evidence/seal_row_checks.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/seal_row_checks.json"
+    },
+    "evidence/smoke.json": {
+      "sha256": "eb39fe0b47e791d57dd8ed985b9802b317a6a4a5515fc739674b06da65822f21",
+      "bytes": 26280,
+      "location": "git",
+      "path": "evidence/smoke.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/smoke.json"
+    },
+    "evidence/subgroups.csv": {
+      "sha256": "33d18c26bd4f89b723a3c94101f1a983dbd92f4f335399e0d10b18efec8a35fe",
+      "bytes": 3190,
+      "location": "git",
+      "path": "evidence/subgroups.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/subgroups.csv"
+    },
+    "evidence/summary.json": {
+      "sha256": "d20cc40b19168f565b1d1a97c0cb2bee2ae8565625c9880f1fdb186f67efb2ad",
+      "bytes": 288,
+      "location": "git",
+      "path": "evidence/summary.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/summary.json"
+    },
+    "evidence/tracked_source.diff": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "location": "git",
+      "path": "evidence/tracked_source.diff",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/tracked_source.diff"
+    },
+    "evidence/training_exposure.json": {
+      "sha256": "c09cab36fb02c5bc52be1a44c925fee79ac6ff267d7f6a075b3765681fc35880",
+      "bytes": 386,
+      "location": "git",
+      "path": "evidence/training_exposure.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "evidence/training_exposure.json"
+    },
+    "learning_curves.csv": {
+      "sha256": "af24e653f6ef22a5560d7382e112b3e1d1bdb80468b797afdc70920ea4d1a030",
+      "bytes": 17646,
+      "location": "git",
+      "path": "learning_curves.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "learning_curves.csv"
+    },
+    "per_sequence_metrics.csv": {
+      "sha256": "7e93e1a9253d161372d71f78df56675cb925b9119cdc8ee34a0bc377358f9f74",
+      "bytes": 15478,
+      "location": "git",
+      "path": "per_sequence_metrics.csv",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "per_sequence_metrics.csv"
+    },
+    "run_manifest.json": {
+      "sha256": "fa878eedd0f5fa8ba5eac527b0bce3e4c25d4d1284e9fbfc71c2ff6a7c3f9672",
+      "bytes": 107931,
+      "location": "git",
+      "path": "run_manifest.json",
+      "role": "S50 diagnostic/official report",
+      "artifact_id": "run_manifest.json"
+    }
+  },
+  "server_only": {
+    "stage_a0/input_lock.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_a0/input_lock.json",
+      "sha256": "0be5ce2e63d6f9328121109e48386f0af8f4af1ca5498d087ba3decf377c1366",
+      "bytes": 28821
+    },
+    "stage_a0/execution_source_lock.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_a0/execution_source_lock.json",
+      "sha256": "a1d9a95b8184e37b40462214fa018a4a9fd60fe352dfc552d3c17a83968064ae",
+      "bytes": 8523
+    },
+    "stage_b/fit_lock.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_b/fit_lock.json",
+      "sha256": "12e472967f2ac83bf480ea3a04ede00963ac27213fc8cd3784981809cf5a9921",
+      "bytes": 8277
+    },
+    "stage_c/blind_lock.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_c/blind_lock.json",
+      "sha256": "8aff6e8ae159ee03b7a1106f43299e2ff1ceaf7f8252029d20b19b49a178af42",
+      "bytes": 32069
+    },
+    "stage_d/scores.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/stage_d/scores.json",
+      "sha256": "bacb1d3e19acccd3c51301849036930e0ecf5e51ab734061ce42703311fee799",
+      "bytes": 22894
+    },
+    "run_result.json": {
+      "location": "server",
+      "path": "/media/imc/data/mot-data/runs/s50_source_v1_20261218/attempts/r1/run_result.json",
+      "sha256": "cf38c87a2e8ae173618148c8c64e360ea6dcf31a400898c56a83750cf6478896",
+      "bytes": 84597
+    }
+  }
+}

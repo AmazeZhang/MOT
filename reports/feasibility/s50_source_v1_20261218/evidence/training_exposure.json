@@ -1,0 +1,15 @@
+{
+  "verified_arms": 6,
+  "epochs": 6,
+  "fit_queries_per_epoch": 16681,
+  "optimizer_steps_per_arm": 33366,
+  "original_samples_per_arm": 100086,
+  "each_of_four_auxiliary_arms": {
+    "auxiliary_samples": 98677,
+    "views": 782348,
+    "copied_tokens": 7037044
+  },
+  "CHECKPOINT": "epoch 6",
+  "calibration_candidates_independently_recomputed": 189,
+  "frames_per_candidate": 512
+}

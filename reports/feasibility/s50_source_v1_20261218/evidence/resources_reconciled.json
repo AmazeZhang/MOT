@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-18T16:06:24.718413+08:00",
+  "gpu_seconds_by_stage": {
+    "A1": 26.97037216904573,
+    "B": 21202.7750420901,
+    "C": 1518.7446691221558
+  },
+  "total_GPUh": 6.319025023161473,
+  "parent_GPUh_reused_in_sum": 6.272449604878396,
+  "process_receipts_verified": 27,
+  "allowed_physical": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "all_cuda_workers_match_allowed_UUID": true,
+  "storage_bytes_both_attempts": 294086091,
+  "gpu_budget_hours": 24,
+  "scratch_budget_GiB": 40
+}

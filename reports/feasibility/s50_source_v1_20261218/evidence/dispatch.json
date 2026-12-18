@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-18T11:05:08+08:00",
+  "monotonic": 1361673.694910204,
+  "preflight_started_at": "2026-12-18T11:07:14.886966+08:00",
+  "git_head": "e6439ff85088f1de58cdd55b174e99d2b269376c",
+  "git_status": "?? scripts/s50_preflight.py\n?? scripts/s50_runtime.py",
+  "command": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "scripts/s50_preflight.py",
+    "--started-at",
+    "2026-12-18T11:05:08+08:00",
+    "--start-mono",
+    "1361673.694910204"
+  ],
+  "protocol_sha256": "f3442f031ce5c13d0e00ac27ba453a842faf327e082c19f87f82172b36a610f5",
+  "task_sha256": "07365310e0aff5daf8a008b692a00974875754485aeb9ede370e5aca62d7bae5",
+  "check_script_sha256": "70499dfdc4993713168e9b9ddd1723dcb0b0f0d70bb2297a9e173308a53577d7",
+  "freeze_timestamp_from_handoff_commit": "2026-12-18T11:01:14+08:00"
+}
