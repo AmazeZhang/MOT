@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S51 v1.2 VisRoute 邻框消融 · `COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`
+## 当前 · 2026-12-18 · S52 v1 邻框取值与跨策略复核 · 待用户下发
+
+[正式任务书](S52_NEIGHBOR_VALUE_TASK.md) · [冻结设计](../../manifests/protocols/s52_neighbor_value_v1_20261218.yaml) · [新模型](../../scripts/s52_neighbor.py) · [矩阵与判门](../../scripts/s52_design.py) · [研究依据](../research/after_s51_20261218.md)
+
+用户正式下发后按任务书第 2 节领取，执行 A0 → A1 → D → P → 条件 F → V → R。D 六组开发，P 独立三种子同期复核原 VisRoute，只有 D 系统与归因双门通过才可启动 F 新模型三种子确认。V 在所有获准的 val 预测封存后一次评分，R 交付后停。旧草案、S50、S51 均非待执行任务。
+
+预算从首次领取计 12 小时、54 GPUh、40 GiB，含所有兼容尝试，末 45 分钟留给报告。只用核验后的物理 1/2/3/4/6/7 UUID，禁止 0/5 及全卡探测，持久会话运行。已验 CPU 合成接线，服务器仍需实现调度与导出，并完成真实资产、运行命令和依赖锁定。未开始正式训练，尚无权威结果。预定报告目录 `reports/feasibility/s52_neighbor_value_v1_20261218/`。
+
+## 历史 · 2026-12-18 · S51 v1.2 VisRoute 邻框消融 · `COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`
 
 [权威回传](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/README.md) · [服务器任务书](S51_B2_PAPER_ABLATION_V12.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml)
 
 完成 7/7 拟合、189/189 标定、175 段学习臂和 50 段公开基线盲态推理。`r5` 重验 A0、A1 后复用 `r4` 的封存 B 产物，保留两个兼容失败现场，只执行一次正式 TrackEval。9 个总体、225 行逐序列结果与 CLEAR 核对一致，累计 7.668 GPUh。 [运行清单](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/run_manifest.json)
 
 复用 DanceTrack val25 上，K=3 相对 K=0 三种子均值 +2.103 HOTA、+2.960 AssA、+2.517 IDF1，双正 3/3，邻框整体增量过冻结门。四配置均值排序保持，逐种子仅 2/3，HOTA 描述性交互均值 −0.559。VisRoute 为 59.607 HOTA，同检测流的 ByteTrack 为 49.183、原生 OC-SORT 为 55.263，VisRoute 原始 IDSW 高于两者。完整性审阅 `WARN` 主要涉及历史 K=3 锚点和报告导出留档。研究端下一步回填表 1、表 4，保留均值和逐种子差异，移除正向交互表述并归档。 [冻结门](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/evidence/gates.csv) · [完整性审阅](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/EXPERIMENT_AUDIT.md) · [主张边界](../../reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/CLAIMS_FROM_RESULTS.md)
+
+**研究端复核 · a1f4125**　[独立复算与论文边界](../research/s51_review_20261218.md) · [六项对比](../research/s51_contrasts_20261218.csv)。服务器原始评分表 4,680 个数值与导出一致，三对最终标定参数相同。接受邻框增量，保留完整性 WARN，S51 实验归档。下一步由论文主笔更新双语表 4、表 1 和论述，区分邻框收益、四配置交互与默认基线的原始切换代价。无新服务器任务。
 
 ## 历史 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `FAILED / INCONCLUSIVE`
 

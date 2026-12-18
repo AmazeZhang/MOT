@@ -1,0 +1,53 @@
+protocol_id: s52_neighbor_value_draft_v0_1_20261218
+version: '0.1'
+status: DISCUSSION_ONLY_NOT_FROZEN_NOT_DISPATCHED_NOT_RUN
+task: docs/a2a/S52_NEIGHBOR_VALUE_DRAFT.md
+base_commit: a1f4125
+known_results: [S31, S34, S50, S51_v1.2]
+activation: "None. Needs a frozen task, source and runtime locks, and user dispatch."
+claim: "Does preserving full neighbor keys but restricting neighbor value content to cells outside the query box improve online association?"
+inherits:
+  file: manifests/protocols/s50_source_v1_20261218.yaml
+  sections_only: [data, calibration.grid]
+  recipe: "S50 B2 only. No SourceHead, twins or additive score. Never execute the parent protocol."
+  tracking: "S23/S24 strict two-pass and S31 HybridTracker strict, independent rollouts."
+inputs:
+  detector: "S26 fixed train40 YOLOX-X, PAFPN. Prior exposure to dev8."
+  fit: "motion_train32 excluding four tails, 33719 frames, 16681 fit queries"
+  calibration: "four train32 tails, 512 frames, STRICT_HIGH_EMIT, S50 objective and tie rule"
+  evaluation: "motion_dev8, 7565 frames. No dev GT until predictions/configs/ledgers sealed and verified."
+  prohibited: [val25, test35, extra_detector, future_frames]
+model:
+  common: "B2 K=3; retain original geometry and position, group and padding. Per directed neighbor, filter projected content before key/value linear maps."
+  mask: "Neighbor 7x7 cell centers outside half-open query box; adaptive 4x4 bins with row/column 3 shared. Revert to original for 0 or 16 outside cells."
+  arms:
+    BASE: [full, full]
+    K_OUT: [outside, full]
+    V_OUT: [full, outside]
+    KV_OUT: [outside, outside]
+    V_ROT: [full, outside_mask_rotated_180_within_bin]
+  policies: [PLAIN, HYBRID]
+  parameters: 356482
+training:
+  seed: 73
+  repeats: 1
+  init: "identical B2 from scratch, original pair losses and augmentations"
+  recipe: "batch 3 incl tail, FP32 TF32 off, AdamW 0.0003 cosine to 0.00003, decay 0.01, grad clip 2"
+  epochs: 6
+  steps: 33366
+  exposure: 100086
+  checkpoint: "fixed final epoch only"
+execution:
+  order_if_authorized: [A0, A1, B, C, D, R_STOP]
+  matrix: {fits: 5, independent: 10, calibration_candidates: 270, fixed_to_own_policy_BASE: 8, official_aggregates: 18, videos: 144, frames: 136170}
+  ceiling: {wall_minutes: 360, engineering_person_minutes: 120, reserve_R_minutes: 30, GPUh: 24, additional_GiB: 40, compatibility_repairs: 2}
+  physical_allowlist: [1, 2, 3, 4, 6, 7]
+  safety: "AGENTS.md, check physical, PCI, UUID and occupancy before each attempt. A1 and timing physical 1. No 0/5 or unscoped probes."
+decision:
+  primary: V_OUT_HYBRID_independently_calibrated
+  unit: "TrackEval pedestrian COMBINED_SEQ, 0-100 points and raw event counts"
+  reference: "Highest independently calibrated BASE HOTA across strategies, tie HYBRID"
+  system: "HOTA >= max(57.572, reference HOTA)+0.75, dAssA>=1, dIDF1>=0, dDetA>=-0.50, dIDSW<=0"
+  attribution: "HYBRID V_OUT vs each K_OUT/KV_OUT/V_ROT: dHOTA>=0.30 and dAssA>0. Under HYBRID BASE calibration also require positive dHOTA and dAssA vs BASE."
+  policy_transfer: "Report PLAIN separately, no general transfer claim on regression."
+  terminal: "Both gates -> review only. Otherwise stop. Missing critical evidence -> inconclusive. At most one separately authorized confirmation round."

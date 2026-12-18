@@ -1,0 +1,130 @@
+protocol_id: s52_neighbor_value_v1_20261218
+version: '1.0'
+status: DESIGN_FROZEN_AWAITING_DISPATCH_RUNTIME_NOT_LOCKED_NOT_RUN
+base_commit: a1f4125c2a26d58dae0311b4dabb03e7f37a6c9f
+task: docs/a2a/S52_NEIGHBOR_VALUE_TASK.md
+prior: "S31, S50, S51 v1.2 inspected. No S52 tracking scores. Supersedes the inactive v0.1 draft before collection."
+dispatch: "User handoff. A0 -> A1 -> D -> P -> F only if D passes and resources suffice -> V -> R stop. No automatic commit, upload or push."
+question: "Does retaining full keys but pooling neighbor values outside the query box improve causal association over same-budget controls?"
+paths:
+  repo: /home/imc/yzy/MOT
+  root: /media/imc/data/mot-data
+  source: runs/s26_yolox_train40_realtime_and_motip_20261209
+  run: runs/s52_neighbor_value_v1_20261218
+  report: reports/feasibility/s52_neighbor_value_v1_20261218
+  python: /home/imc/anaconda3/envs/mot-det/bin/python
+  score_python: /media/imc/data/mot-data/envs/s01-motip/bin/python
+data:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  inventory: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json
+  asset_lock: reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/evidence/asset_locks.json
+  detector_sha256: 72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2
+  dev_training_tails: {dancetrack0001: [576,703], dancetrack0023: [1356,1483], dancetrack0061: [1076,1203], dancetrack0080: [1074,1201]}
+  dev_frames: {dancetrack0012: 1203, dancetrack0020: 583, dancetrack0024: 763, dancetrack0033: 803, dancetrack0037: 1203, dancetrack0044: 1203, dancetrack0053: 1204, dancetrack0086: 603}
+  dev_scope: "D: motion_train32 minus 512 tail frames -> motion_dev8, 1..N. S26 detector trained on all 40."
+  full_scope: "P/F: inventory.train minus inventory.calibration (640 frames) -> inventory.val 1..N. Repeated development data."
+  gt: "No dev GT until D sealed. Only after D decision may P/F use train40 GT. No val GT until all authorized val rollouts sealed. No tracking GT, no test."
+  cache: "FP16 S26 frozen boxes and PAFPN feature stream, no reordering or extra thresholds. See task section 3."
+  evaluator: "Original MOTIP TrackEval pedestrian, pinned asset_lock.trackeval_tree. Score each scope once."
+model:
+  common: "B2 356482 parameters, 7x7, directed positive-IoU top 3 in same frame. Keep position and geometry intact."
+  pooling: "Delta = outside mean minus all-cell mean of projected appearance per adaptive 4x4 bin. Center-in-half-open-box test. Zero delta unless 1..15 outside."
+  arms: {BASE: original, V_OUT: value_delta, K_OUT: key_delta, KV_OUT: both_delta, V_ROT: value_rotated_mask, V_HALF: half_value_delta, K0: S34_B2_no_neighbors}
+  policies: [PLAIN, HYBRID]
+  core: scripts/s52_neighbor.py
+  matrix_and_gates: scripts/s52_design.py
+training:
+  init: "Fresh B2 per seed and scope, raw and augmentation streams matched within block. No S50 head."
+  recipe: "S26 original pair objective and cut_paste; batch 3 with tail, FP32 TF32 off, AdamW lr 0.0003 cosine to 0.00003 weight_decay 0.01 clip 2"
+  checkpoint: "End epoch 6 only. One independent training per arm/seed/scope. Share across policies and threshold controls."
+calibration:
+  grid: {appearance: [0.25, 0.40, 0.55], high: [0.35, 0.43, 0.51, 0.58], low: [0.30, 0.38, 0.46]}
+  rule: "STRICT_HIGH_EMIT. Low <= high. Same objective and tie order as S50 task. FIXED uses own policy BASE AUTO same seed and scope."
+matrix:
+  dev8:
+    seeds: [73]
+    arms: [BASE, K_OUT, V_OUT, KV_OUT, V_ROT, V_HALF]
+    fixed_arms: [K_OUT, V_OUT, KV_OUT, V_ROT, V_HALF]
+    queries: 16681
+    steps: 33366
+    exposure: 100086
+    counts: {fits: 6, auto: 12, fixed: 10, trials: 324, videos: 176, frames: 166430}
+  bridge:
+    seeds: [13, 37, 73]
+    arms: [BASE, K0]
+    fixed_arms: [K0]
+    queries: 20355
+    steps: 40710
+    exposure: 122130
+    counts: {fits: 6, auto: 12, fixed: 6, trials: 324, videos: 450, frames: 459144}
+  confirm:
+    seeds: [13, 37, 73]
+    arms: [V_OUT, K_OUT, KV_OUT, V_ROT]
+    fixed_arms: [V_OUT]
+    queries: 20355
+    steps: 40710
+    exposure: 122130
+    counts: {fits: 12, auto: 24, fixed: 6, trials: 648, videos: 750, frames: 765240}
+decision:
+  primary: V_OUT_HYBRID_AUTO
+  metric: "Official COMBINED_SEQ points, raw event counts. Ties exact. Seed-paired means for val25."
+  reference: "Higher mean HOTA BASE/AUTO policy, HYBRID wins tie. No per-seed policy selection."
+  dev8: "HOTA >= max(57.572, reference HOTA)+0.75; dAssA>=1; dIDF1>=0; dDetA>=-0.5; IDSW no increase."
+  attribution: "D and F: beat K_OUT/KV_OUT/V_ROT each by >=0.30 HOTA and >0 AssA on HYBRID AUTO. Positive dHOTA and dAssA on HYBRID FIXED vs BASE."
+  bridge: "P regardless of scientific D outcome. Per policy BASE-K0 AUTO mean dHOTA>=0.50 dAssA>=0.80 and 2/3 same-seed joint positives; both means positive at FIXED."
+  confirm: "F after both D gates only. Same system and attribution conditions on seed means except dHOTA>=0.75 instead of historic floor, plus >=2/3 joint positive HOTA and AssA."
+  terminal: "D fail stops new model. P separate. Missing evidence INCONCLUSIVE. Stop all at R; no test or additional route."
+safety:
+  allowed: [1, 2, 3, 4, 6, 7]
+  forbidden: [0, 5]
+  uuid_source: manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml
+  rules: "tmux/persistent logs. Targeted allocation, PCI and UUID before each launch. One allowed UUID per worker. Never probe 0 or 5. A1/timing physical 1. Stop on Xid, link loss, device loss, nonfinite or GT breach."
+budget:
+  wall_minutes: 720
+  reserve_R_minutes: 45
+  GPUh: 54
+  additional_GiB: 40
+  attempts: [r0, r1, r2, r3]
+  compatibility_repairs: 3
+  basis: "Cumulative from first server dispatch, including engineering, queues and repairs. No reset."
+lock_count: 39
+locks:
+  docs/a2a/S52_NEIGHBOR_VALUE_TASK.md: 0d9840fff7f86a919900985eeec5817ebeb94686d36fe00bc9c5102b20b2538d
+  manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml: 263bdef3926744c58bcf802a7820b508406a10224f2ba63f563fbdcaa5ae10c8
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json: 84239e1b6e3d5ff87ba1518b7b72d26089feb6995631ecd35d2cd23eba6d86a3
+  reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/evidence/asset_locks.json: be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989
+  reports/feasibility/s51_b2_paper_ablation_v1_2_20261218/evidence/r4_execution_lock_ab.json: fed51ff6763374b6fe73c99d65cb5d92e9bf71363b88e7c1371f32474d12c68d
+  tests/test_s52_neighbor.py: 76fee765853407dccdd18702e883600a0268876d4665e8661469467ddf6b5b27
+  tests/test_s52_design.py: 20925ed018fc4e83913b423d8278a969631b61fa8e860930d732be0eac8aa82e
+  scripts/s52_neighbor.py: 26d8593b05027a46f92d85fc0f35a656aa460aa0e43dae0569f183d70ae3a240
+  scripts/s52_design.py: 0a6fcb393c7d94ed114cf715f9334ef4ebadb848377ce42588e2ba3bef168520
+  scripts/s52_check_handoff.py: c023de21dc0f7d1e82e2ffa5328dabec1ff64b9b59e80cdf849d41de58a728c6
+  scripts/s51_worker.py: de595970014c01abcfd4c8ac2bef5ce2fcb84075d802179d52e5caaf39757ed6
+  scripts/s51_common.py: fd77dc83b421bc0eb385357c655b8837cddcca370940456b2565c0980c33a136
+  scripts/s51_score.py: 62857917332e051ead3680b9a3896231454f34208d7d3cb8927c766c1cbb0622
+  scripts/s51_run.py: fa4fa076f7abbf0910673480cca4b2aa673d5fdaa97027be7c445c899ba35b0b
+  scripts/s50_online.py: aac1d46c9a6cf73f4eb3a635ba3d32a654790319e318f68066e09246b9a0c316
+  scripts/s50_fit.py: 6c05673aa94ccc9357cf79ac11af1b5fc88077c369781ac6a4768125639984e8
+  scripts/s50_diagnose.py: 99eb3f0b582ae6f04ffed425b518ef4e43e135e4521a2f0f7cb6c7b705d585ad
+  scripts/s50_run.py: c9d08834565f1afe17f47c159e1af8b79a1b3dc8241736cd785686d407a26665
+  scripts/s50_check_handoff.py: 70499dfdc4993713168e9b9ddd1723dcb0b0f0d70bb2297a9e173308a53577d7
+  scripts/s50_runtime.py: 7d0620c124b62e44836487331d5bd43b6eea88accf54437dfc8f6ff66af232a4
+  scripts/s47r_common.py: 60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418
+  scripts/s47v2_runtime.py: 32aa6bce781bc6b3b71682813a1c354fe69878a05f6610dc16aeef3b101b71f6
+  scripts/s42_score_helper.py: ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691
+  scripts/s34_ablation_model.py: 2475c0e76f2ca83d633c3dd323fd5a1c6a22efda972b2e9cafe3d61148cd0cc0
+  scripts/s31_hybrid.py: 106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d
+  scripts/s27_pair.py: 3551dc490053b57d5c76934ee38bcc0f3449d3f33a78775359300484d69c8026
+  scripts/s26_trackers.py: 9e211f80b45f27126dc9f13f8e4eecd51788a5f6f2446f98f8f852f9cfd4f710
+  scripts/s26_detector.py: 56324506d7a4c21e356e453d50bc3ef0edc4d6edcc7021ffbe868ec0da1800aa
+  scripts/s26_assets.py: e296ef45a43276e0aaa01f817fac0f97d45e8291e3f27acfd901bbc082a40b02
+  scripts/s24_track.py: a1571070f697191804c7a91ce9360e022423832810a4651a93db4806998e9543
+  scripts/s23_track.py: c5f198a173d8251a558e94a185e3556e97e606553ec1e6ac073c53d974475adf
+  scripts/s22b_track.py: 6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80
+  scripts/s22b_train.py: 466ccc7e9a9c4fe5c2237479705ddfb10eb93703028bfc82b4c2087a3e427964
+  scripts/s22b_model.py: 25ae6948d09355eef6e361429ba144f81bd80a88cb8b91a3d5f12f5f6740a348
+  scripts/s22_model.py: 8679e7a473ef0b0fb11aa9f7be644df66dd643de8c93bd79f4de2b143d326f27
+  scripts/s22_train.py: f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8
+  scripts/s22_track.py: c02db32c6d407e5085d9601fc48a9fe5aa3504bed4cf29fa46119001f035c16c
+  scripts/run_s15_motip.py: 978cd36dd823aec44be486ff07888545cb71aaaa05be29286960a0e8f8758706

@@ -1,4 +1,8 @@
+> [S52 夜间训练任务](../docs/a2a/S52_NEIGHBOR_VALUE_TASK.md) · [协议](../manifests/protocols/s52_neighbor_value_v1_20261218.yaml)。待下发，只有 CPU 合成接线验证。D 为新模型开发，P 为同期邻框复核，F 须 D 双门通过。尚无正式分数。
+
 > [S51 v1.2 VisRoute 邻框消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/README.md) · **`COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`**。7 次拟合、189 次标定、9 个正式总体与 225 个逐序列结果。K=3 对 K=0 三种子均值 +2.103 HOTA、+2.960 AssA，双正 3/3。四配置均值排序保持，正向交互趋势未复现。 [三种子消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/ablation_2x2_and_k0_3seed.csv) · [同检测流公开对照](feasibility/s51_b2_paper_ablation_v1_2_20261218/public_tbd_same_det.csv)
+
+> [S51 v1.2 研究复核](../docs/research/s51_review_20261218.md) · [逐种子差值与样本标准差](../docs/research/s51_contrasts_20261218.csv)。3 对最终标定参数相同，邻框增量通过。保留历史锚点和反复开发 val25 的限制。
 
 > [S51 v1.1 VisRoute / B2 小论文补证](feasibility/s51_b2_paper_ablation_v1_20261218/README.md) · **`FAILED / INCONCLUSIVE`**。23 项静态锁通过，A0 运行期资产锁导出失败。0 GPUh，训练与评分均未运行。 [覆盖与停止原因](feasibility/s51_b2_paper_ablation_v1_20261218/run_manifest.json)
 
