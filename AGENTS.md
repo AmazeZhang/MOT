@@ -22,6 +22,14 @@
 - Keep large datasets, downloads, weights, caches, and run outputs outside the repository under `/media/imc/data/mot-data` unless the user explicitly changes the location.
 - Keep machine-specific environment records under the ignored `local/` directory; do not commit credentials, host secrets, raw datasets, or model weights.
 
+## Remote SSH execution policy
+
+- Passwordless SSH from the local Mac to the GPU server is configured under alias `mot-gpu`; machine-specific connection details, Clash/Tailscale coexistence notes, and troubleshooting commands live in the ignored file `local/ssh_mot_gpu.md`. Never commit host IPs, credentials, or SSH keys to Git.
+- Before falling back to manual remote-desktop or zip handoffs, prefer checking `ssh -o BatchMode=yes mot-gpu` directly (if a multiplexed socket is stale after sleep or network changes, reset it with `ssh -O exit mot-gpu`).
+- Run all long-running training, inference, or evaluation jobs inside `tmux` or persistent background logs on the server so local sleep or relay hiccups cannot interrupt execution.
+- Keep code changes synchronized cleanly between the Mac workspace and `/home/imc/yzy/MOT` (either edit locally and sync targeted files/patches, or work via IDE Remote-SSH directly on `mot-gpu`); do not pull large datasets, weights, or raw trajectories over SSH.
+- Do not ask for or paste `sudo` passwords into prompts; hand any required system-level `sudo` commands to the user to run interactively. Every remote GPU job remains bound by the GPU safety policy above (physical GPUs 0 and 5 are strictly forbidden).
+
 ## Completion and handoff policy
 
 - Before finishing each meaningful work stage, update `docs/progress_log.md` with the date, completed work, verification evidence, important artifact paths, known limitations, and the exact next step.

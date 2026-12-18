@@ -2726,6 +2726,19 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - `2026-12-18T00:02:49.313955+08:00` R 完成。冻结六门通过五项，SELF 相对 MATCH 的 32 帧跨窗收益仅 3/8 段为正，裁决 `ARCHIVE_STOP`。核对 30 份报告文件与 208 份服务器证据。只读审阅 `WARN`，警告针对事后开发集范围。含工程、兼容修复、等待和回传墙钟 1152.3 秒，0 GPUh。研究端下一步复核并归档。 [裁决](../reports/diagnostics/s49_temporal_audit_v1_20261217/gates.csv) · [审阅](../reports/diagnostics/s49_temporal_audit_v1_20261217/EXPERIMENT_AUDIT.md)
 
+## 2026-12-17　学位论文与小论文选题讨论
+
+- 对照本地开题与中期材料、`detect/algorithm/sand-mini-review-results.md` 和 `detect/spec/09-high-speed-recording.md`，区分水下微粒案例、合成写盘测试与公开基准证据。尚未核实学位论文选题变更情况或两条 MOT 方法的水下部署。
+- 从 [S32 汇总表](../reports/feasibility/s32_mot17_closure_and_sam2mot_fast_slow_sota_20261211/three_benchmark_summary.csv)复算 B2 相对 B1 的三种子均值差，DanceTrack val、SportsMOT val、MOT17 域内 val-half 的 HOTA 分别增加 2.544、1.404、0.391 点。对照 [S34 单种子消融](../reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/ablation_2x2_and_k.csv)、[方法评审](thesis_paper_pack/06_thesis_and_icml_review_20261215.md)和 [S41 分组核验](research/s41_icml_evaluation_novelty_20261215.md)梳理主张范围。未重评轨迹或独立核验线上回执。
+- 写作建议待讨论。下一步与导师确认双目三维测量在学位论文中的定位，同时可先整理 B2 小论文的方法与对照表。本次未启动实验或改变 S49 交接。
+
+## 2026-12-18　论文分工与 B2 论据复核
+
+- 用户确认导师知悉方向调整，双目重建已放弃。学位论文暂按 2027-04-08 规划，小论文并行，当前不绑定 ICML。Gemini 主笔，研究端负责独立审阅、数据核对与精修。4 月 8 日对应的具体节点及毕业成果认定口径待核实。
+- 按 [S26 同种子测速表](../reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/efficiency_frontier.csv)复算，DanceTrack val25 的 s13 共享特征 B2 相对外挂 ViT 版 HOTA 高 0.102 点，FPS 高 16.7%，峰值显存低 29.0%。单种子对照不能证明稳定精度优势。
+- 复算 [S30 汇总表](../reports/feasibility/s30_sam2_pixel_visibility_distillation_v2_20261210/aggregate_metrics.csv)的两库三种子配对差。相对 Y2，蒸馏版 HOTA、AssA 均为 6/6 下降，IDF1 为 5/6 下降。离线 AUROC 参照 SAM 伪标签，不能推断真实可见性精度。仅复核已有导出，未重评轨迹或启动新实验。
+- 下一步优先审阅 B2 问题定义、贡献表述与主对照表。S49 服务器交接保持原状。
+
 ## 2026-12-18 · S49 时间尺度核验研究复核
 
 - 快进至服务器提交 `211bf73`，保留本地论文讨论及 B2 复核记录。[研究复核](research/s49_temporal_review_20261218.md)、[窗口起点表](research/s49_temporal_phases_20261218.csv)和[复算入口](../scripts/s49_temporal_review.py)已完成。SELF 对 MATCH 在 32 个起点均为相同三正、三负、两平，未过 4/8 门。接受 `ARCHIVE_STOP`。
@@ -2754,3 +2767,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - `12:33:41+08:00` C 通过。64/64 个盲态预测和八次前缀核验齐全，151 项封存文件。物理 GPU 1 同环境原图测速，B2 17.66 FPS，FULL 17.49 FPS。
 - `12:34:49+08:00` D 通过。一次 TrackEval 返回 8 个总体、64 个逐段分数。HYBRID 59.19029 HOTA，FULL 56.14080。五个新头均未过系统门，冻结裁决 `STOP`，同状态与共同检测报告共 24 个病例。648 个官方指标值及 28 项门已复算。累计 6.319 GPUh。下一步完成 R 的完整性复核和回传。
 - `2026-12-18T16:09:37.072733+08:00` R 完成。核验 78 份报告文件、648 个指标值、28 项冻结门和 24 个病例。替代同族只读审阅为 `WARN`，已补齐 16 个跨臂病例上下文、报告元数据与测速精度。含审阅用量限制等待，总墙钟 5.075 小时，6.319 GPUh。研究端下一步复核并归档 S50 `STOP`。 [报告](../reports/feasibility/s50_source_v1_20261218/README.md) · [审阅](../reports/feasibility/s50_source_v1_20261218/EXPERIMENT_AUDIT.md)
+
+## 2026-12-18　VisRoute 中文 v0.3 独立审阅与三方讨论
+
+- 写作库 `毕设/论文撰写` 已追加 T02 Round 6，逐项依据见 `06_审阅与修改记录/paper_B2/review_VisRoute_v03_r1_20261218.md`。只读核对已有实验材料。S27、S30 v2、S32 的三个种子配对 HOTA 均为正，逐视频先对种子取均值后分别胜 17/25、27/45、6/7。MOT17 域内 IDSW 均值上升约 1.3。
+- 复算 S30 教师对齐与同视频跟踪差，11 段 AUROC 均提高，HOTA 7 降 4 升。静态检查写作库 S51 暂存协议，14 条锁含暂存任务书，13 条相符，S34 协议 SHA-256 仅 62 位。未重跑 TrackEval、未访问服务器、未新增训练或切换当前实验。
+- 下一步由 Gemini 在 T02 Round 7 回应贡献归因与标定口径，User 裁决主张。维持 S50 在前，S51 下发前需留版修正锁并复核。
+
+## 2026-12-18 · 本地 Mac 至 GPU 服务器免密 SSH 通道配置（工程环境）
+
+- 在不中断两端 Clash/iKuuuVPN 的前提下，启用服务器既有 Tailscale 服务（`--accept-dns=false --accept-routes=false`，未改系统 DNS、默认路由及 Docker/防火墙配置），并在 Mac 端登录同一账号且关闭 Tailscale DNS，配置独立 `ed25519` 密钥与 SSH 别名 `mot-gpu`（开启 `ControlMaster` 连接复用与压缩）。
+- 端到端只读验证通过：`ssh -o BatchMode=yes mot-gpu` 免密连通服务器并读取 `/home/imc/yzy/MOT` 当前提交 `e6439ff`，`ControlMaster` 复用会话生效（单条远程命令约 1.6s）。当前因服务器出口为对称 NAT 经新加坡 DERP 中继，适合批量命令、日志查看与小体积报告同步，不适合跨网传输大权重或数据集。
+- 本机专属网络与命令速查记录于忽略目录 `local/ssh_mot_gpu.md`；通用 SSH 执行规范（不含主机 IP 与凭据）已补充至 `AGENTS.md`。本次仅为工程连接配置，未触发 GPU 探测、训练、评测或任何实验改动，未执行 Git 提交或推送。
+- 下一步：后续实验设计、代码同步、后台 `tmux` 任务管理与报告回收可直接通过 `ssh mot-gpu` / `rsync` 或 IDE Remote-SSH 执行，当前研究主线仍按 `docs/a2a/LATEST.md`（S50）推进。
