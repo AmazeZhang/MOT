@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/imc/yzy/MOT/scripts/s51_common.py", line 186, in <module>
+    preflight(parser.parse_args().attempt)
+  File "/home/imc/yzy/MOT/scripts/s51_common.py", line 142, in preflight
+    packages = {name: version(name) for name in ('torch', 'torchvision', 'numpy', 'scipy', 'opencv-python', 'PyYAML', 'einops')}
+  File "/home/imc/yzy/MOT/scripts/s51_common.py", line 142, in <dictcomp>
+    packages = {name: version(name) for name in ('torch', 'torchvision', 'numpy', 'scipy', 'opencv-python', 'PyYAML', 'einops')}
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/importlib/metadata/__init__.py", line 996, in version
+    return distribution(distribution_name).version
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/importlib/metadata/__init__.py", line 969, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/home/imc/anaconda3/envs/mot-det/lib/python3.10/importlib/metadata/__init__.py", line 548, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for opencv-python

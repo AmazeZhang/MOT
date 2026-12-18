@@ -1,0 +1,22 @@
+{
+  "status": "PASS_ASSET_LOCKS",
+  "at": "2026-12-18T18:35:25.106808+08:00",
+  "elapsed_seconds": 17.86213379097171,
+  "head": "3e2efd1abcc4aee3922d214a0dc49c9cd0286370",
+  "static_check": "{\"calibration_frames\": 640, \"calibration_sequences\": [\"dancetrack0001\", \"dancetrack0023\", \"dancetrack0044\", \"dancetrack0061\", \"dancetrack0080\"], \"expected_counts\": {\"calibration_trials\": 189, \"learned_fits\": 7, \"learned_val25_frames\": 178556, \"learned_val25_rollouts\": 175, \"public_tbd_val25_frames_min\": 51016, \"public_tbd_val25_rollouts_min\": 50}, \"fit_frames\": 41156, \"locks\": 23, \"protocol_sha256\": \"ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01\", \"status\": \"PASS_REPO_ONLY\", \"train_frames\": 41796, \"train_sequences\": 40, \"val_frames\": 25508, \"val_sequences\": 25}",
+  "engine_packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "numpy": "1.26.4",
+    "scipy": "1.13.0",
+    "opencv-python": "4.11.0.86",
+    "PyYAML": "6.0.2",
+    "einops": "0.8.1"
+  },
+  "free_bytes": 3015129337856,
+  "git_status": "M docs/a2a/LATEST.md\n M docs/progress_log.md\n M reports/README.md\n?? reports/feasibility/s51_b2_paper_ablation_v1_20261218/\n?? scripts/s51_common.py\n?? scripts/s51_worker.py",
+  "protocol_sha256": "ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01",
+  "physical_gpu_attempts": 0,
+  "val_gt_opened": false,
+  "gpu_hours": 0
+}

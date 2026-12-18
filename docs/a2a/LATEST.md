@@ -1,12 +1,12 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `设计冻结，待下发`
+## 当前 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `FAILED / INCONCLUSIVE`
 
-[服务器任务书](S51_B2_PAPER_ABLATION_TASK.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml) · [A0 仓库检查](../../scripts/s51_check_handoff.py)
+[服务器回传](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/README.md) · [服务器任务书](S51_B2_PAPER_ABLATION_TASK.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml)
 
-协议 SHA-256 为 `ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01`（`base_commit=05d84a1…`，`23/23` 静态文件锁本地 CPU 校验 `PASS_REPO_ONLY`）。本轮为 `VisRoute`（`B2_PAFPN_RT`）小论文表 1 与表 4 缺口封口补证，严格隔离于已结案的 `S49` 与 `S50`：在冻结 `S26 train40 YOLOX-X PAFPN` 检测缓存与 `STRICT_HIGH_EMIT`（`train40[::8]` 640 帧 27 组）口径下完成：① `PAFPN_B2_K0` × `{13, 37, 73}`（`356,482` 参数、`K=0` 邻域隔离）；② `PAFPN_QMEM_ONLY_K0` 与 `PAFPN_MASK_ONLY_K3` × `{13, 37}`（拼合 `S34 s73` 与 `S27/S34` 统一锚点构成完整 3 种子四配置消融）；③ 纯 CPU 同检测流零调参公开基线 `PUB_BYTETRACK` 与 `PUB_OCSORT_NATIVE`（`third_party/OC_SORT`）。总计 `7` 次 6-epoch 拟合、`189` 次尾段标定、`175` 段学习推理（`178,556` 帧次）+ 至少 `50` 段 CPU 基线推理（`51,016` 帧次）。
+服务器同步 `3e2efd1`。A0 的 23 项静态锁通过。两次兼容修复处理了两份 S34 锚点表的工作区换行和 S26、S34 的原有离线依赖路径。`r2` 在运行期资产锁 JSON 导出时停止，原因是 `numpy.int64` 序列化失败。协议修复额度已用完，运行期资产锁未落盘。 [运行清单](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/run_manifest.json)
 
-预算上限 `4.0 h` 墙钟、`14.0 GPUh`、`10.0 GiB` 新增数据盘、最多 `2` 次无语义兼容修复；物理 GPU `0` 与 `5` 严禁使用及健康探测，仅允许物理 `{1, 2, 3, 4, 6, 7}` 绑定已核验 UUID。用户交付后服务器从 A0 执行 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_check_handoff.py` 验签，通过后按 `A0 → A1 → B → C → D → R` 自动推进，于 R 交付报告包并停止，不自动提交或推送。
+A1–D 未运行，0 GPUh，0/7 次学习拟合、0/189 次标定、0/225 段新闭环和 0/9 组 TrackEval。停机后的独立 CPU 验证确认 65 份实际缓存和 11 个历史锚点的资产锁可成功导出和读回。用户指定本次止于导出验证，未新增正式尝试。 [导出验证](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json) · [完整性审阅](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/EXPERIMENT_AUDIT.md)
 
 ## 历史 · 2026-12-18 · S50 局部身份来源监督 v1 · `COMPLETED / STOP`
 

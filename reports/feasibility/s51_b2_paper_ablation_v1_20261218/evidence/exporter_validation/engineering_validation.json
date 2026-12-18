@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "at": "2026-12-18T18:35:25.123629+08:00",
+  "scope": "CPU exporter engineering validation separate from stopped S51 v1.1",
+  "formal_attempt_started": false,
+  "cuda_visible_devices": "",
+  "physical_gpu_attempts": 0,
+  "gpu_hours": 0,
+  "repo_locks": 23,
+  "protocol_sha256": "ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01",
+  "source_sha256": "f5568bb20a56ccf957b91f3cb1c7acfa6e8b3e0fe3d850beeeca347d9b77e1d4",
+  "train_cache_count": 40,
+  "val_cache_count": 25,
+  "prior_anchor_count": 11,
+  "fit_items_per_epoch": 20355,
+  "exported_json_type": "int",
+  "training_anchor_fit_items_per_epoch": {
+    "13": 20355,
+    "37": 20355,
+    "73": 20355
+  },
+  "planned_learned_fits": 7,
+  "train_gt_files_hashed": 40,
+  "val_gt_opened": 0,
+  "asset_locks_sha256": "be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989",
+  "asset_locks_bytes": 63248,
+  "preflight_sha256": "82a13da77a0e82810e3b1b9a5b283ec098830b17519f6a1a19218d71034809f6",
+  "output_directory": "/tmp/mot-s51-export-check.nwMlpnBR/stage_a0",
+  "runtime_seconds": 17.86213379097171
+}

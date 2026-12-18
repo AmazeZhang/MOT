@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "observed_initial_at": "2026-12-18T17:48:00+08:00",
+  "captured_at": "2026-12-18T17:48:55.113701+08:00",
+  "head": "3e2efd1abcc4aee3922d214a0dc49c9cd0286370",
+  "argv": [
+    "/home/imc/anaconda3/envs/mot-det/bin/python",
+    "-B",
+    "scripts/s51_check_handoff.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s51_check_handoff.py\", line 136, in <module>\n    print(json.dumps(check(), sort_keys=True))\n  File \"/home/imc/yzy/MOT/scripts/s51_check_handoff.py\", line 79, in check\n    require(actual == digest, f\"hash mismatch: {rel} ({actual} != {digest})\")\n  File \"/home/imc/yzy/MOT/scripts/s51_check_handoff.py\", line 18, in require\n    raise ValueError(message)\nValueError: hash mismatch: reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/ablation_2x2_and_k.csv (7669b16021c25ab185cb789b582b08c6027991035066a22d22952c31766f2c30 != 65500c5b377fbb1533776ab653851ff7cb9b62775d9952cfb955638594dc3cd0)\n",
+  "mismatches": [
+    {
+      "path": "reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/ablation_2x2_and_k.csv",
+      "expected": "65500c5b377fbb1533776ab653851ff7cb9b62775d9952cfb955638594dc3cd0",
+      "git_sha256": "65500c5b377fbb1533776ab653851ff7cb9b62775d9952cfb955638594dc3cd0",
+      "worktree_sha256": "7669b16021c25ab185cb789b582b08c6027991035066a22d22952c31766f2c30",
+      "crlf_count": 7
+    },
+    {
+      "path": "reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/seed13_unification.csv",
+      "expected": "35debfa305c6171b874f68aef316edaf68f62651a779fc744c3bc6bcdda74bcf",
+      "git_sha256": "35debfa305c6171b874f68aef316edaf68f62651a779fc744c3bc6bcdda74bcf",
+      "worktree_sha256": "5954e955e1009b94c07b2aba24b19bb764817a70b19becbbac2fc3f019480414",
+      "crlf_count": 9
+    }
+  ],
+  "content_change": false,
+  "gpu_used": false
+}

@@ -1,0 +1,349 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s51_b2_paper_ablation_v1_20261218",
+  "status": "FAILED",
+  "stage": "R_RETURN_AFTER_A0_FAILURE",
+  "created_at": "2026-12-18T17:48:00+08:00",
+  "decision": "INCONCLUSIVE",
+  "decision_reason": "Two compatibility repairs used. A0 runtime lock exporter failed on a NumPy scalar.",
+  "protocol": {
+    "version": "1.1",
+    "path": "manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml",
+    "sha256": "ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01",
+    "frozen_at": "2026-12-18",
+    "retrieved_at": "2026-12-18T17:48:00+08:00",
+    "known_results_at_freeze": [
+      "reports/feasibility/s26_yolox_train40_realtime_and_motip_20261209/README.md",
+      "reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/README.md",
+      "reports/feasibility/s34_thesis_paper_supplement_and_backup_20261212/README.md"
+    ],
+    "deviations": [
+      {
+        "attempt": "r1",
+        "type": "compatibility",
+        "change": "Restore exact committed LF bytes in two stale CRLF worktree copies",
+        "outcomes_seen": false
+      },
+      {
+        "attempt": "r2",
+        "type": "compatibility",
+        "change": "Restore S26 offline dependencies and S34 original user-site import resolution",
+        "outcomes_seen": false
+      }
+    ],
+    "publication_commit_at": "2026-12-18T17:46:02+08:00",
+    "freeze_time_precision": "Research protocol records revision date; publication commit timestamp is recorded separately."
+  },
+  "code": {
+    "commit": "3e2efd1abcc4aee3922d214a0dc49c9cd0286370",
+    "dirty": true,
+    "effective_a0_source": {
+      "path": "evidence/s51_common_at_r2.py",
+      "sha256": "38f1a23cdaa2bb762c2306aa3842594128292ccc410c2a940d57e98a082c44cf"
+    },
+    "prepared_a0_source": {
+      "path": "scripts/s51_common.py",
+      "sha256": "f5568bb20a56ccf957b91f3cb1c7acfa6e8b3e0fe3d850beeeca347d9b77e1d4",
+      "executed_in_validation": true,
+      "executed_in_formal_attempt": false
+    },
+    "unlaunched_worker": {
+      "path": "scripts/s51_worker.py",
+      "sha256": "ceaf82020c481d14d6b74eece71d2065faf7dbc0130ff358154adec519adefed",
+      "executed_training": false
+    },
+    "evaluator": {
+      "status": "NOT_RUN",
+      "planned": "official TrackEval"
+    }
+  },
+  "inputs": {
+    "dataset": "DanceTrack",
+    "train_scope": "train40, 41796 frames total, 41156 fit + 640 holdout",
+    "split_manifest": "reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json",
+    "split_sha256": "84239e1b6e3d5ff87ba1518b7b72d26089feb6995631ecd35d2cd23eba6d86a3",
+    "gt_usage": {
+      "train40": "SHA-256 integrity verification only",
+      "val25": "not opened",
+      "test35": "not opened"
+    }
+  },
+  "scopes": [
+    {
+      "scope_id": "DanceTrack_val25",
+      "frames": 25508,
+      "sequences": [
+        "dancetrack0004",
+        "dancetrack0005",
+        "dancetrack0007",
+        "dancetrack0010",
+        "dancetrack0014",
+        "dancetrack0018",
+        "dancetrack0019",
+        "dancetrack0025",
+        "dancetrack0026",
+        "dancetrack0030",
+        "dancetrack0034",
+        "dancetrack0035",
+        "dancetrack0041",
+        "dancetrack0043",
+        "dancetrack0047",
+        "dancetrack0058",
+        "dancetrack0063",
+        "dancetrack0065",
+        "dancetrack0073",
+        "dancetrack0077",
+        "dancetrack0079",
+        "dancetrack0081",
+        "dancetrack0090",
+        "dancetrack0094",
+        "dancetrack0097"
+      ],
+      "used": "planned only"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "PAFPN_B2_K0",
+      "seeds": [
+        13,
+        37,
+        73
+      ]
+    },
+    {
+      "name": "PAFPN_QMEM_ONLY_K0",
+      "seeds": [
+        13,
+        37
+      ]
+    },
+    {
+      "name": "PAFPN_MASK_ONLY_K3",
+      "seeds": [
+        13,
+        37
+      ]
+    },
+    {
+      "name": "PUB_BYTETRACK",
+      "seeds": [
+        "NA"
+      ]
+    },
+    {
+      "name": "PUB_OCSORT_NATIVE",
+      "seeds": [
+        "NA"
+      ]
+    }
+  ],
+  "planned_runs": [
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_B2_K0/seed_13",
+      "condition": "PAFPN_B2_K0",
+      "seed": 13,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_B2_K0/seed_37",
+      "condition": "PAFPN_B2_K0",
+      "seed": 37,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_B2_K0/seed_73",
+      "condition": "PAFPN_B2_K0",
+      "seed": 73,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_QMEM_ONLY_K0/seed_13",
+      "condition": "PAFPN_QMEM_ONLY_K0",
+      "seed": 13,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_QMEM_ONLY_K0/seed_37",
+      "condition": "PAFPN_QMEM_ONLY_K0",
+      "seed": 37,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_MASK_ONLY_K3/seed_13",
+      "condition": "PAFPN_MASK_ONLY_K3",
+      "seed": 13,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PAFPN_MASK_ONLY_K3/seed_37",
+      "condition": "PAFPN_MASK_ONLY_K3",
+      "seed": 37,
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PUB_BYTETRACK/seed_NA",
+      "condition": "PUB_BYTETRACK",
+      "seed": "NA",
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    },
+    {
+      "run_id": "s51_b2_paper_ablation_v1_20261218/PUB_OCSORT_NATIVE/seed_NA",
+      "condition": "PUB_OCSORT_NATIVE",
+      "seed": "NA",
+      "scope_id": "DanceTrack_val25",
+      "status": "NOT_RUN",
+      "missing_reason": "A0 runtime asset lock export failed after repair allowance was used"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "r0",
+      "status": "FAILED",
+      "phase": "A0",
+      "evidence": "evidence/r0_static_check.json"
+    },
+    {
+      "id": "r1",
+      "status": "FAILED",
+      "phase": "A0",
+      "evidence": "evidence/r1_terminal.json"
+    },
+    {
+      "id": "r2",
+      "status": "FAILED",
+      "phase": "A0",
+      "evidence": "evidence/r2_terminal.json"
+    }
+  ],
+  "authoritative_evaluations": [],
+  "metric_contract": {
+    "ratio_scale": "0_to_100_points_MOTA_may_be_negative",
+    "count_unit": "integer",
+    "aggregation": "official_TrackEval_COMBINED_SEQ",
+    "missing_csv": "empty_cell_with_missing_reason",
+    "missing_json": "null_with_reason",
+    "per_video_tie_tolerance": null,
+    "precision_limitations": null
+  },
+  "training": null,
+  "environment_artifact_id": null,
+  "resources": [
+    {
+      "scope": "CPU engineering intake and return",
+      "wall_seconds_through_export": 1036.524721,
+      "gpu_hours": 0,
+      "physical_gpu_attempts": 0,
+      "cuda_visible_devices": "",
+      "gpu_health_probes": 0
+    }
+  ],
+  "omissions": [
+    {
+      "path": "aggregate_metrics.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "per_sequence_metrics.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "ablation_2x2_and_k0_3seed.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "public_tbd_same_det.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "learning_curves.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/fit_summary.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/calibration_grid.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/smoke.json",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/blind_lock_all.json",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/clear_summary.json",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/gates.csv",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/public_baselines_config.json",
+      "reason": "Stage not executed following A0 failure"
+    },
+    {
+      "path": "evidence/asset_locks.json",
+      "reason": "Serialization interrupted before file creation"
+    },
+    {
+      "path": "evidence/preflight.json",
+      "reason": "A0 failed before stage acceptance receipt creation"
+    },
+    {
+      "path": "r1 raw traceback",
+      "reason": "Initial terminal failure saved as a receipt; raw stderr was not retained"
+    },
+    {
+      "path": "scripts/s51_{baselines,score,run}.py",
+      "reason": "Dependent-stage implementation stopped after A0 gate failed"
+    }
+  ],
+  "limitations": [
+    "No S51 learned fit, rollout, TrackEval evaluation, mechanism case or scientific gate outcome.",
+    "R2 input hash checks ran before serialization, but the complete asset lock was not written."
+  ],
+  "next_action": "No further execution under the current user scope. An approved revised experimental task would start at formal A0.",
+  "repair_allowance": {
+    "max": 2,
+    "used": 2
+  },
+  "integrity_audit": {
+    "verdict": "PASS",
+    "acceptance_status": "provisional"
+  },
+  "engineering_followup": {
+    "scope": "CPU validation of fixed A0 exporter on the real frozen inputs outside the stopped formal v1.1 dispatch",
+    "status": "PASS",
+    "at": "2026-12-18T18:35:25.123629+08:00",
+    "summary": "evidence/exporter_validation/engineering_validation.json",
+    "asset_lock": "evidence/exporter_validation/asset_locks.json",
+    "sha256": "be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989",
+    "formal_attempt_started": false,
+    "cuda_visible_devices": "",
+    "gpu_hours": 0,
+    "assets_and_counts_unchanged": true,
+    "user_scope": "Validate exporter repair only"
+  }
+}

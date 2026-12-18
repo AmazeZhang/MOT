@@ -1,0 +1,77 @@
+{
+  "schema_version": "mot-report-v1",
+  "status": "FAILED",
+  "executed_at": "2026-12-18T17:56:03.789690+08:00",
+  "reviewer_or_process": "S51 CPU static check and R closeout",
+  "checks": [
+    {
+      "name": "static_repository_locks",
+      "status": "PASS",
+      "evidence": [
+        "evidence/r2_static_check.json"
+      ],
+      "scope": "23/23 locks, immutable protocol"
+    },
+    {
+      "name": "runtime_input_lock_export",
+      "status": "FAIL",
+      "evidence": [
+        "evidence/r2_asset_lock_failure.log",
+        "evidence/r2_terminal.json"
+      ],
+      "scope": "A0 acceptance"
+    },
+    {
+      "name": "exporter_regression_synthetic",
+      "status": "PASS",
+      "evidence": [
+        "evidence/json_export_regression.json"
+      ],
+      "scope": "CPU synthetic, new attempt not started"
+    },
+    {
+      "name": "full_frozen_coverage",
+      "status": "FAIL",
+      "evidence": [
+        "evidence/coverage.csv"
+      ],
+      "scope": "0/9 TrackEval groups and 0/225 per-sequence rows completed"
+    },
+    {
+      "name": "gpu_smoke_training_blind_seal_and_score",
+      "status": "NOT_RUN",
+      "evidence": [
+        "run_manifest.json"
+      ],
+      "scope": "A1–D"
+    },
+    {
+      "name": "asset_hash_evidence_for_research_handoff",
+      "status": "FAIL",
+      "evidence": [
+        "evidence/r2_asset_lock_failure.log"
+      ],
+      "scope": "No runtime asset lock available for external rehash"
+    },
+    {
+      "name": "post_stop_real_inputs_exporter_validation",
+      "status": "PASS",
+      "evidence": [
+        "evidence/exporter_validation/engineering_validation.json",
+        "evidence/exporter_validation/asset_locks.json"
+      ],
+      "scope": "23 static locks, 65 real caches, 11 anchors, JSON round trip and count agreement for 13/37/73. Standalone CPU engineering check, official v1.1 A0 remains FAILED."
+    },
+    {
+      "name": "report_and_source_copy_hashes",
+      "status": "PASS",
+      "evidence": [
+        "artifacts.json"
+      ],
+      "scope": "All report files and seven byte-exact copies of the raw attempt receipts/logs, excludes index itself and full A0 assets."
+    }
+  ],
+  "cited_prior_checks": [],
+  "not_accessible_here": [],
+  "limitations": []
+}

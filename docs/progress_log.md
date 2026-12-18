@@ -2793,3 +2793,14 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - `S50` 已于 `05d84a1` 完成并裁决 `COMPLETED / STOP`。围绕 `VisRoute`（`B2_PAFPN_RT`）小论文表 1 与表 4 缺口封口，正式写入[服务器任务书](a2a/S51_B2_PAPER_ABLATION_TASK.md)、[冻结协议 v1.1](../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml)与[A0 仓库检查](../scripts/s51_check_handoff.py)，并将 [LATEST](a2a/LATEST.md) 唯一当前入口切换为 `S51 v1.1`（`S50` 移入历史保留原文不变）。研究设计冻结，运行环境尚待服务器 A0 锁定。
 - 本地 CPU 使用 `local/s50_cpu` 解释器运行 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_check_handoff.py` 返回 `PASS_REPO_ONLY`：协议 SHA-256 为 `ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01`，`23/23` 静态文件锁（含任务书、检查脚本、15 份上游脚本、2 份上游协议与 4 份划分/全精度锚点表）全部匹配；`train40` 40 段 `41,796` 帧（拟合 `41,156` 帧 + 5 尾段 `640` 帧）、`val25` 25 段 `25,508` 帧、`27` 组标定三元组、`7` 组新拟合 / `189` 次标定 / `175` 段学习推理 / 至少 `50` 段 CPU 公开基线与允许物理 GPU `{1,2,3,4,6,7}` UUID 映射均核对一致。仅校验 Git 内材料，未访问服务器数据盘、真实 GT 或 GPU，未启动实验，未自动 `git commit` 或 `git push`。
 - 下一步由用户审阅工作树并同步至服务器，按任务书第 1 节从 A0 执行 `A0 → A1 → B → C → D → R`（上限 4.0 小时、14.0 GPUh、物理 GPU 0/5 严禁探测与使用），于 R 交付报告包后停止。
+
+## 2026-12-18 · S51 v1.1 服务器 A0 中止回传
+
+- 首次同步到 `05d84a1` 时任务尚未发布。复查并快进至 `3e2efd1`，17:48 开始核验。`r0` 两份 S34 锚点表的工作区换行触发哈希失败，按冻结提交字节恢复后 23/23 静态锁通过。`r1` 发现继承的 S26 离线依赖路径缺失。`r2` 按原 S34 依赖搜索口径执行，A0 核验到资产锁输出时遇到 `numpy.int64` JSON 序列化错误。三次尝试保存在数据盘 `runs/s51_b2_paper_ablation_v1_20261218/attempts/`。
+- 两次兼容修复额度已用完，A0 验收未过，裁决 `FAILED / INCONCLUSIVE`。A1–D 未运行，0 GPUh，0/9 个正式总体和 0/225 个逐段结果。服务器导出修复已通过合成 JSON 回归，未重启真实 A0。下一步由研究端下发修订任务，明确新尝试及修复额度，再从 A0 开始。 [报告](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/README.md)
+- R 复核 16 份报告文件、9 份数据盘凭据和 234 行计划覆盖。只读同族审阅暂定 `PASS`，范围为 A0 停机交接准确性。保留 `r1` 终止凭据，原始失败堆栈缺失。 [审阅](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/EXPERIMENT_AUDIT.md) · [哈希清单](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/artifacts.json)
+
+## 2026-12-18 · S51 导出修复的真实输入验证
+
+- 复查远端仍为 `3e2efd1`。用户选择本次只验证导出修复。CPU 验证使用 23 项静态锁、65 份缓存和 11 个历史锚点。资产锁成功写入并读回，20,355 个拟合样本每轮与历史三种子完全相同。校验 40 份 train40 GT 哈希，未打开 val25 GT，0 GPUh。 [验证摘要](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json) · [验证版资产锁](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/asset_locks.json)
+- 正式 S51 v1.1 仍停在 A0，原始三次尝试保留。此次独立验证完成后停止。若研究端后续下发获批的修订任务，正式尝试从 A0 开始。

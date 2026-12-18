@@ -1,0 +1,46 @@
+{
+  "audit_skill": "experiment-audit",
+  "verdict": "PASS",
+  "scope": "Failed A0 handoff integrity only",
+  "reviewer_model": "gpt-5.6-sol",
+  "reviewer_reasoning": "ultra",
+  "agent_id": "/root/s51_a0_integrity",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "generated_at": "2026-12-18T18:04:36.277536+08:00",
+  "checks": {
+    "gt_provenance": "PASS_A0_ONLY",
+    "score_normalization": "PASS_NO_SCORES",
+    "result_existence": "PASS",
+    "executed_code": "PASS",
+    "scope": "PASS",
+    "evaluation_type": "PASS_NO_EVALUATION"
+  },
+  "trace_path": ".aris/traces/experiment-audit/2026-12-18_run02",
+  "audited_input_hashes": {
+    "evidence/coverage.csv": "a5acec9da68817fa3760c315ded77562d934994e77b63d5a58708cb1ae2b4d48",
+    "evidence/r2_terminal.json": "0d97dee529fe4a5900238dab86edea7c30eb4a66247aa5a5451b905d83840707",
+    "evidence/json_export_regression.json": "d026e952cd2c4b81d134b652fe359a8884187a2314558a8d40ac8c9544bc7d43",
+    "evidence/r1_static_check.json": "078d8139cf425c2e1ffbaaa8e277b3fe6f16951ff299b465728cdc236887ccfa",
+    "evidence/s51_common_at_r2.py": "38f1a23cdaa2bb762c2306aa3842594128292ccc410c2a940d57e98a082c44cf",
+    "evidence/r1_terminal.json": "f549dc46e953299d877cf60496537b74eab00fd3a39bee11e825d4f17446be38",
+    "evidence/r2_static_check.json": "e2190a74baac48f034b98b04203ded077b466892ff05c59e828550012a4d9902",
+    "evidence/r2_asset_lock_failure.log": "4743eaf1f028ae82075d3b13c745df7f95b0a7b9d99f862679494fc847a6b4e2",
+    "evidence/r2_environment_probe.log": "86be60a5ad54ae797cde74fab0474c9a2d67b37468ec1e21a4c4add4edde1b75",
+    "evidence/r0_static_check.json": "b752099cc53a932f49135ba57ae4e00dc40ff6ed783991378a1ce072cc48e913"
+  },
+  "scientific_evaluation": "NOT_RUN",
+  "a0_acceptance": "FAIL",
+  "claim_impact": "No scientific claim assessed",
+  "artifacts_at_review": {
+    "byte_exact_evidence_copies": 7,
+    "missing_report_index": "addressed at closeout",
+    "attempt_files_reported_by_reviewer": 10,
+    "attempt_files_verified_at_closeout": 9
+  },
+  "remaining_limitations": [
+    "r1 traceback not retained",
+    "A0 asset lock and preflight report were not written",
+    "integrated A1–D pipeline unexecuted"
+  ]
+}
