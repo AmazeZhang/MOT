@@ -1,0 +1,29 @@
+# Immutable execution amendment. Resolve with s51_v12_check_handoff.resolve().
+protocol_id: s51_b2_paper_ablation_v1_2_20261218
+version: '1.2'
+status: DESIGN_FROZEN_RUNTIME_NOT_LOCKED_NOT_RUN
+base_commit: 5ca72539c5c5373859819cf7bd515d32ea425b32
+task: docs/a2a/S51_B2_PAPER_ABLATION_V12.md
+handoff_checker: scripts/s51_v12_check_handoff.py
+parent_id: s51_b2_paper_ablation_v1_20261218
+parent_sha256: ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01
+prior_status: FAILED_INCONCLUSIVE_A0_NO_SCORES
+reference_assets: reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/asset_locks.json
+revision_summary: >
+  Preserve v1.1 science, safety, stage gates and limits. Restart only on dispatch,
+  in new run and report directories named after protocol_id. Preserve r0-r2.
+  Use S34 offline dependencies, JSON-native fit counts, and device-correct smoke inputs.
+  Rebuild the asset lock from original inputs and compare against the separate CPU validation.
+attempts: [r3, r4, r5]
+intake: "CUDA_VISIBLE_DEVICES='' python -B scripts/s51_v12_check_handoff.py"
+order: "A0 fresh static and runtime locks -> A1 12-step smoke+parity -> B 7 fits+cal+val25+prefix -> C CPU public TbD+blind_lock -> D CPU TrackEval once+full-precision anchor check -> R report+audit+stop"
+locks:
+  docs/a2a/S51_B2_PAPER_ABLATION_V12.md: 897286e9d66c62555dae92d475b23107c7b9dfadf2c9c819209642dcf13183b2
+  scripts/s51_common.py: fd77dc83b421bc0eb385357c655b8837cddcca370940456b2565c0980c33a136
+  scripts/s51_worker.py: de595970014c01abcfd4c8ac2bef5ce2fcb84075d802179d52e5caaf39757ed6
+  scripts/s51_preflight_inputs.py: 9859e3b5e4d78a584ba0438a752d7b165f993933e78d3f3b05655ccb0be1d319
+  tests/test_s51_retry.py: 1df8800253dfc588b44641a2a51b0639daed2ef8ac729c2951f43721ece28037
+  reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/asset_locks.json: be115653f9428e669ea8b4a55b97239417f0cbb54191e0c516ecdae2533fc989
+  scripts/s47r_common.py: 60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418
+  scripts/s47v2_runtime.py: 32aa6bce781bc6b3b71682813a1c354fe69878a05f6610dc16aeef3b101b71f6
+  scripts/s47v2_budget.py: ccdb6b3c90f3b6286fa9311bc21dfb9ff6a091e005abfb4aa6d2a23ca882803b

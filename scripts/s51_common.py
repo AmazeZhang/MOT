@@ -16,11 +16,10 @@ import yaml
 from s47r_common import ROOT, TRACKEVAL_ROOT, now, read_json, sha256_file as sha, write_json
 from s47v2_runtime import cpu_env
 
-ID = 's51_b2_paper_ablation_v1_20261218'
-PROTOCOL = ROOT / 'manifests/protocols' / f'{ID}.yaml'
-PROTOCOL_SHA = 'ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01'
-assert sha(PROTOCOL) == PROTOCOL_SHA
-SPEC = yaml.safe_load(PROTOCOL.read_text())
+from s51_preflight_inputs import count_fit_items
+from s51_v12_check_handoff import ID, PROTOCOL, PROTOCOL_SHA, resolve
+
+SPEC = resolve()
 RUN, S26, S27, S34, DET_PY, SCORE_PY, OC = (Path(SPEC['paths'][x]) for x in (
     'run', 's26_run', 's27_run', 's34_run', 'python', 'score_python', 'oc_sort_repo'))
 REPORT = ROOT / SPEC['paths']['report']
@@ -33,7 +32,6 @@ B12 = ('B1_PAFPN_RT', 'B2_PAFPN_RT')
 ANCHORS_27 = ['B0_OCSORT_USEBYTE', *(f'{arm}_s{seed}' for arm in B12 for seed in (37, 73))]
 ANCHORS_34 = [*(f'{arm}_s13_STRICT' for arm in B12), *(f'{arm}_s73' for arm in (
     'PAFPN_QMEM_ONLY_K0', 'PAFPN_MASK_ONLY_K3', 'PAFPN_B2_K1', 'PAFPN_B2_K5'))]
-START_ISO = '2026-12-18T17:48:00+08:00'
 
 
 def git(*args, cwd=ROOT):
@@ -118,18 +116,22 @@ def check_anchors(inventory):
     return receipts, expected_bundles
 
 
+def validate_attempt(attempt):
+    if attempt.parent != RUN / 'attempts' or attempt.name not in SPEC['budgets']['immutable_attempts']:
+        raise ValueError(f'Invalid v1.2 attempt: {attempt}')
+    if attempt.resolve() != attempt:
+        raise ValueError(f'Attempt path must not alias a previous run: {attempt}')
+
+
 def preflight(attempt):
-    folder = attempt / 'stage_a0'
-    assert os.environ['CUDA_VISIBLE_DEVICES'] == ''
+    if os.environ.get('CUDA_VISIBLE_DEVICES') != '' or not __debug__:
+        raise RuntimeError('A0 requires CUDA_VISIBLE_DEVICES empty and Python assertions enabled')
+    validate_attempt(attempt)
     began = time.monotonic()
-    receipt = folder / 'repo_check.json'
-    if receipt.exists():
-        previous = read_json(receipt)
-        if previous['exit_code'] != 0:
-            raise ValueError('The recorded static repository check failed')
-        static = previous['stdout']
-    else:
-        static = capture(receipt, [str(DET_PY), '-B', 'scripts/s51_check_handoff.py'], cpu_env(2))
+    folder = attempt / 'stage_a0'
+    folder.mkdir(parents=True, exist_ok=False)
+    static = capture(folder / 'repo_check.json', [str(DET_PY), '-B', SPEC['handoff_checker']], cpu_env(2))
+    write_json(folder / 'resolved_protocol.json', SPEC)
     split_doc = read_json(ROOT / SPEC['data']['inventory'])
     prior27 = yaml.safe_load((ROOT / 'manifests/protocols' / f'{S27.name}.yaml').read_text())
     lock26_path = S26 / 'runtime_lock.json'
@@ -173,14 +175,20 @@ def preflight(attempt):
             assert offsets.shape == (info['frames']+1,) and offsets[0] == 0 and offsets[-1] == n and (np.diff(offsets) >= 0).all()
             if split == 'train':
                 end = inv['train40_calibration_suffixes'].get(seq, [meta['frames']+1])[0] - 1
-                fit_count += sum(bool(offsets[f] > offsets[f-1]) for f in range(13, end+1, 2))
+                fit_count += count_fit_items(offsets, end)
             cache_lock[f'{split}/{seq}'] = dict(files=bank, summary=digest(cache/'summary.json'), frames=info['frames'], boxes=n)
-    assert len(cache_lock) == 65
+    assert len(cache_lock) == 65 and fit_count == 20355
     write_json(folder/'asset_locks.json', dict(s26_runtime_sha256=lock26_sha, inventory_sha256=inv_sha,
         projection_sha256=projector, cache=cache_lock, anchors=anchors, bundles=bundles, ocsort_commit=oc_commit,
         trackeval_tree=trackeval_tree, fit_items_per_epoch=fit_count, val_gt_opened=False,
         detector_checkpoint=read_json(S34/'runtime_lock.json')['detectors']['s26_train40_yolox_x']))
+    # Recompute from disk first. Never promote the post-stop engineering receipt.
+    exported = read_json(folder / 'asset_locks.json')
+    reference = read_json(ROOT / SPEC['retry']['reference_assets'])
+    if exported != reference:
+        raise ValueError('A0 inputs differ from verified S51 export')
     write_json(folder/'preflight.json', dict(status='PASS_ASSET_LOCKS', at=now(), elapsed_seconds=time.monotonic()-began,
+        asset_locks_sha256=sha(folder / 'asset_locks.json'),
         head=git('rev-parse','HEAD'), static_check=static.strip(), engine_packages=packages, free_bytes=validation,
         git_status=git('status','--porcelain'), protocol_sha256=PROTOCOL_SHA, physical_gpu_attempts=0,
         val_gt_opened=False, gpu_hours=0))

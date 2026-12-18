@@ -2794,6 +2794,11 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 本地 CPU 使用 `local/s50_cpu` 解释器运行 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_check_handoff.py` 返回 `PASS_REPO_ONLY`：协议 SHA-256 为 `ce8be4b1a2726f5758f5c5771c7411c9e333d141c4b642c2047febccd38f6d01`，`23/23` 静态文件锁（含任务书、检查脚本、15 份上游脚本、2 份上游协议与 4 份划分/全精度锚点表）全部匹配；`train40` 40 段 `41,796` 帧（拟合 `41,156` 帧 + 5 尾段 `640` 帧）、`val25` 25 段 `25,508` 帧、`27` 组标定三元组、`7` 组新拟合 / `189` 次标定 / `175` 段学习推理 / 至少 `50` 段 CPU 公开基线与允许物理 GPU `{1,2,3,4,6,7}` UUID 映射均核对一致。仅校验 Git 内材料，未访问服务器数据盘、真实 GT 或 GPU，未启动实验，未自动 `git commit` 或 `git push`。
 - 下一步由用户审阅工作树并同步至服务器，按任务书第 1 节从 A0 执行 `A0 → A1 → B → C → D → R`（上限 4.0 小时、14.0 GPUh、物理 GPU 0/5 严禁探测与使用），于 R 交付报告包后停止。
 
+## 2026-12-18 · VisRoute v0.4 与 S51 状态核对
+
+- 用户告知 S51 正在运行。本地以 `CUDA_VISIBLE_DEVICES='' local/s50_cpu/bin/python -B scripts/s51_check_handoff.py` 复核 v1.1，23 项文件锁通过，状态 `PASS_REPO_ONLY`。未查询服务器阶段、运行 GPU 作业或获取 S51 评分。保持原冻结任务与协议不变。
+- 对照写作库 `03_图表与实验数据/codabench_receipts/` 归档，Word 表 2 三组共 18 项正式回执数字相符。S30 v2 导出中排球 c009 的 s73 Shared-Base 为 77.32，已在写作库 `06_审阅与修改记录/paper_B2/check_VisRoute_v04_20261218.md` 提醒主笔核对。下一步等 S51 正式回传后复核覆盖、锚点与联合判据。
+
 ## 2026-12-18 · S51 v1.1 服务器 A0 中止回传
 
 - 首次同步到 `05d84a1` 时任务尚未发布。复查并快进至 `3e2efd1`，17:48 开始核验。`r0` 两份 S34 锚点表的工作区换行触发哈希失败，按冻结提交字节恢复后 23/23 静态锁通过。`r1` 发现继承的 S26 离线依赖路径缺失。`r2` 按原 S34 依赖搜索口径执行，A0 核验到资产锁输出时遇到 `numpy.int64` JSON 序列化错误。三次尝试保存在数据盘 `runs/s51_b2_paper_ablation_v1_20261218/attempts/`。
@@ -2804,3 +2809,16 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 
 - 复查远端仍为 `3e2efd1`。用户选择本次只验证导出修复。CPU 验证使用 23 项静态锁、65 份缓存和 11 个历史锚点。资产锁成功写入并读回，20,355 个拟合样本每轮与历史三种子完全相同。校验 40 份 train40 GT 哈希，未打开 val25 GT，0 GPUh。 [验证摘要](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json) · [验证版资产锁](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/asset_locks.json)
 - 正式 S51 v1.1 仍停在 A0，原始三次尝试保留。此次独立验证完成后停止。若研究端后续下发获批的修订任务，正式尝试从 A0 开始。
+
+## 2026-12-18 · S51 v1.1 研究端回传复核
+
+- 本地、origin/main 和服务器均为 `5ca7253`。核对[停机报告](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/README.md)与服务器尝试目录，只有 r0、r1、r2，均在 A0 终止，兼容修复已用 2/2。接受 **FAILED / INCONCLUSIVE**。0 GPUh，0/7 拟合、0/189 标定、0/9 总体与 0/225 逐视频结果。K=3 对 K=0 判据不可评估，四配置与公开基线均无新增证据。
+- CPU 复跑仓库检查通过 23 项锁。逐字节核验最终索引中 20 份 Git 文件和 SSH 只读核验的 9 份数据盘凭据。以冻结矩阵、划分、种子和帧数重建 234 条计划，均为 NOT_RUN。对照 r2 源码确认修复只将求和项转为 Python bool。[工程验证清单](../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json)中的 65 份缓存条目、11 个历史锚点各 25 段及每轮 20,355 个样本相符。未独立重读全量缓存或 GT，r1 原始堆栈缺失，未运行训练、GPU 或 TrackEval。
+- 另发现尚未执行的 `5ca7253:scripts/s51_worker.py` 第 70 行 使用 `torch.arange(..., dev=dev)`。本机 PyTorch 2.8 和服务器原环境 2.6 均在 CPU 上复现 TypeError，改用 `device=dev` 的独立调用通过。它与 r2 的 JSON 导出错误无关，未改执行源码。
+- 下一步由研究端在重新获批的修订任务中纳入 A0 导出修复和 A1 参数修正，保留原科学条件和判据，明确新尝试编号与修复额度后从 A0 重验。当前未下发、未续跑。
+
+## 2026-12-18 · S51 v1.2 工程重试交接
+
+- 用户同意修订并要求提交推送。[任务书](a2a/S51_B2_PAPER_ABLATION_V12.md)和[修订协议](../manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml)继承 v1.1 科学设计。独立目录 r3，最多两次兼容修复 r4/r5。保留 v1.1 全部停机证据及原始协议。A0 使用 Python 整数计数、重新生成并读回资产清单。A1 分离框改用正确的 device 参数，训练前检查当次预检与冒烟回执。
+- 本地禁用 CUDA，用 local/s50_cpu 运行 scripts/s51_v12_check_handoff.py，32 项文件锁 PASS_REPO_ONLY。tests/test_s51_retry.py 四项通过，另验证协议 JSON 序列化、旧目录拒绝与脚本编译。未访问真实数据或运行新版服务器 A0、GPU 冒烟、训练及评分。服务器仍需集成并锁定调度、公开基线、评分及报告入口。
+- 下一步由服务器按 [LATEST](a2a/LATEST.md) 领取 v1.2，从 A0 重新核验资产。不得把 CPU 检查用作实验结论。

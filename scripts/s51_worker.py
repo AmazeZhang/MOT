@@ -17,7 +17,11 @@ import s26_trackers as previous
 from s34_ablation_model import AblationTemporalAssociation
 from s34_common import worker_device
 from s34_worker_b import _physical_prefix_check, _setup_strict_calibration
-from s51_common import ARM_CONFIG, LEARNED, S26, gt_boundary, now, read_json, sha, write_json
+from s51_common import (
+    ARM_CONFIG, LEARNED, PROTOCOL_SHA, S26, gt_boundary, now, read_json, sha,
+    validate_attempt, write_json,
+)
+from s51_preflight_inputs import separated_smoke_boxes
 
 
 K0 = 'PAFPN_B2_K0'
@@ -67,7 +71,7 @@ def smoke(root, physical, dev):
     toks = torch.randn(5, 49, 256, device=dev)
     boxes = torch.tensor([[0,0,10,10], [2,2,12,12], [3,4,10,12], [30,30,45,45], [32,32,44,44]], device=dev, dtype=torch.float32)
     groups = torch.zeros(5, device=dev, dtype=torch.long)
-    separated = boxes + 50 * torch.arange(len(boxes),dev=dev)[:,None]
+    separated = separated_smoke_boxes(boxes)
     with torch.no_grad():
         parity = compare(original.encode(toks, boxes, groups), wide.encode(toks, boxes, groups))
         isolated = compare(small.encode(toks, separated, groups), wide.encode(toks, separated, groups))
@@ -150,12 +154,24 @@ if __name__ == '__main__':
     parser.add_argument('physical',type=int)
     args=parser.parse_args()
     assert (args.arm,args.seed) in LEARNED
+    validate_attempt(args.attempt)
+    folder = args.attempt / 'stage_a0'
+    receipt = read_json(folder / 'preflight.json')
+    if (not __debug__ or receipt['status'] != 'PASS_ASSET_LOCKS'
+            or receipt['protocol_sha256'] != PROTOCOL_SHA
+            or receipt['asset_locks_sha256'] != sha(folder / 'asset_locks.json')):
+        raise RuntimeError('Missing or invalid S51 v1.2 A0 evidence')
+    if args.action == 'smoke':
+        assert (args.arm, args.seed, args.physical) == (K0, 73, 1)
+    else:
+        smoke_result = read_json(args.attempt / 'stage_a1' / K0 / 'seed_73' / 'smoke.json')
+        if smoke_result['status'] != 'PASS' or len(smoke_result['steps']) != 12:
+            raise RuntimeError('S51 fit requires a successful 12-step smoke check')
     gpu=worker_device(args.physical)
     gt_boundary('train')
     work=args.attempt/'stage_a1'/args.arm/f'seed_{args.seed}' if args.action=='smoke' else args.attempt/args.arm/f'seed_{args.seed}'
     configure(work,args.seed)
     if args.action=='smoke':
-        assert (args.arm,args.seed,args.physical)==(K0,73,1)
         smoke(work,args.physical,gpu)
     else:
         fit_cal_infer(work,args.arm,args.seed,args.physical,gpu)

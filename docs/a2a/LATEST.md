@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `FAILED / INCONCLUSIVE`
+## 当前 · 2026-12-18 · S51 v1.2 VisRoute 工程重试 · 设计冻结，待服务器领取
+
+[任务书](S51_B2_PAPER_ABLATION_V12.md) · [修订协议](../../manifests/protocols/s51_b2_paper_ablation_v1_2_20261218.yaml) · [继承的 v1.1 科学设计](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml) · [CPU 检查](../../scripts/s51_v12_check_handoff.py)
+
+仅执行 v1.2。协议 SHA-256 为 `6d30ee594f723fcde48bf3595c814fa7f65450d1e132d293e086b44e37c14192`，检查器 SHA-256 为 `275cce0e1244cdec19ac78da848f6bd21094930057816c1ff3a3a85f8678982e`。本地 CPU 32 项文件锁和 4 项回归通过，无新训练或评分。服务器领取后按任务书设置 S34 离线依赖，从 `CUDA_VISIBLE_DEVICES='' python -B scripts/s51_v12_check_handoff.py` 开始，全新目录 r3 从 A0 重验。不得复用旧回执，禁止覆盖 r0–r2。
+
+服务器负责锁定调度、安全检查、基线、评分和交付入口。通过后按 A0 → A1 → B → C → D → R 执行，最多两次无语义兼容修复（r4、r5），总上限 4 h、14 GPUh、10 GiB，物理 0/5 禁用且不得探测。R 回传后停止，不自动提交推送。维持原三种子、对照与双正判据。
+
+## 历史 · 2026-12-18 · S51 v1.1 VisRoute / B2 小论文审稿闭环补证 · `FAILED / INCONCLUSIVE`
 
 [服务器回传](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/README.md) · [服务器任务书](S51_B2_PAPER_ABLATION_TASK.md) · [冻结协议](../../manifests/protocols/s51_b2_paper_ablation_v1_20261218.yaml)
 
 服务器同步 `3e2efd1`。A0 的 23 项静态锁通过。两次兼容修复处理了两份 S34 锚点表的工作区换行和 S26、S34 的原有离线依赖路径。`r2` 在运行期资产锁 JSON 导出时停止，原因是 `numpy.int64` 序列化失败。协议修复额度已用完，运行期资产锁未落盘。 [运行清单](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/run_manifest.json)
 
 A1–D 未运行，0 GPUh，0/7 次学习拟合、0/189 次标定、0/225 段新闭环和 0/9 组 TrackEval。停机后的独立 CPU 验证确认 65 份实际缓存和 11 个历史锚点的资产锁可成功导出和读回。用户指定本次止于导出验证，未新增正式尝试。 [导出验证](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/evidence/exporter_validation/engineering_validation.json) · [完整性审阅](../../reports/feasibility/s51_b2_paper_ablation_v1_20261218/EXPERIMENT_AUDIT.md)
+
+**研究端复核 · 5ca7253**　维持 FAILED / INCONCLUSIVE。核对 20 份报告文件、9 份服务器凭据和 234 项 NOT_RUN。三项论文判据均无新增评分。在服务器 CPU 复现旧版 A1 的 torch.arange 参数错误，已在 v1.2 修正。[复核记录](../progress_log.md)
 
 ## 历史 · 2026-12-18 · S50 局部身份来源监督 v1 · `COMPLETED / STOP`
 
