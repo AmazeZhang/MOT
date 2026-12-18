@@ -1,12 +1,22 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-17 · S49 时间尺度补充核验 v1 · `COMPLETED / ARCHIVE_STOP`
+## 当前 · 2026-12-18 · S50 局部身份来源监督 v1 · 设计冻结，待下发
+
+[服务器任务书](S50_SOURCE_TASK.md) · [协议](../../manifests/protocols/s50_source_v1_20261218.yaml) · [研究依据](../research/s50_direction_20261218.md) · [PyTorch 核心](../../scripts/s50_source.py)
+
+用户下发后，先从任务书第 1 节执行 [A0 仓库核验](../../scripts/s50_check_handoff.py)与 CPU 单测，再做服务器集成。S26 原入口写死五尾段，须按第 2 节仅使用四尾段，排除 0044。独立训练 B2、POOL、HEAD、BAG、LOCAL、FULL，另有 HYBRID 和 FULL_OFF 复用本轮权重。固定 S26 检测特征，train32 拟合与标定，完整 dev8 评分。主模型 FULL，分别报告系统收益和配对训练增量。S49 保持归档。
+
+服务器负责运行集成和锁定命令，按 A0 → A1 → B → C → D → R 执行，通过后自动推进，回传后停止。累计预算 6 小时、24 GPUh，物理 0/5 禁用。报告目录 `reports/feasibility/s50_source_v1_20261218/`。目前仅完成本地 CPU 合成测试，未下发、未运行真实训练或评测。
+
+## 历史 · 2026-12-18 · S49 时间尺度核验已复核 · `COMPLETED / ARCHIVE_STOP`
 
 [权威回传](../../reports/diagnostics/s49_temporal_audit_v1_20261217/README.md) · [服务器任务书](S49_TEMPORAL_AUDIT_DESIGN.md) · [冻结协议](../../manifests/protocols/s49_temporal_audit_v1_20261217.yaml)
 
 A → B → R 已完成。`r0` 的测试模块导入路径问题通过唯一一次兼容重试解决。`r1` 核验 40/40 组、37,825 帧次和 6,800 行相位及全段记录。40 组整段 IDTP、FP、FN、IDSW 与旧评分对齐，S4 的 847 条切换保持与 S48 逐键一致。用量为 0 GPUh。 [运行清单](../../reports/diagnostics/s49_temporal_audit_v1_20261217/run_manifest.json)
 
-32 帧主尺度下，SELF 相对 S4 的跨窗收益为 +1,649.8125 行人帧，正向 5/8 段。相对 MATCH 为 +327.0625，正向 3/8 段，低于四段门槛。冻结六门通过五项，裁决 `ARCHIVE_STOP`。完整性审阅 `WARN`，范围为单种子复用开发集的事后诊断。研究端下一步复核并归档本轮，原 S49 主实验维持 `STOP`。 [全量判门](../../reports/diagnostics/s49_temporal_audit_v1_20261217/gates.csv) · [完整性审阅](../../reports/diagnostics/s49_temporal_audit_v1_20261217/EXPERIMENT_AUDIT.md)
+32 帧主尺度下，SELF 相对 S4 的跨窗收益为 +1,649.8125 行人帧，正向 5/8 段。相对 MATCH 为 +327.0625，正向 3/8 段，低于四段门槛。冻结六门通过五项，裁决 `ARCHIVE_STOP`。完整性审阅 `WARN`，范围为单种子复用开发集的事后诊断。研究端已复核归档，原 S49 主实验维持 `STOP`。 [全量判门](../../reports/diagnostics/s49_temporal_audit_v1_20261217/gates.csv) · [完整性审阅](../../reports/diagnostics/s49_temporal_audit_v1_20261217/EXPERIMENT_AUDIT.md)
+
+[研究复核](../research/s49_temporal_review_20261218.md)与[窗口起点表](../research/s49_temporal_phases_20261218.csv)确认 32 个起点下 SELF 相对 MATCH 均为同样三正、三负、两平。下一步在论文消融中并列 0033 和 0086。原像素清除路线关闭。
 
 ## 历史 · 2026-12-17 · S49 v1 已复核归档 · `COMPLETED / STOP`
 

@@ -1,0 +1,96 @@
+protocol_id: s50_source_v1_20261218
+version: '1.0'
+status: DESIGN_FROZEN_NOT_DISPATCHED_RUNTIME_NOT_LOCKED_NOT_RUN
+base_commit: 211bf73e8c7b1c414b922f30dba8c0b089efc101
+task: docs/a2a/S50_SOURCE_TASK.md
+dispatch: "User handoff only. Hashed task and core are binding. Stop on conflict. Server implements integration, guard, launcher, runtime locks and reporting before dependent stages."
+prior: "S26-S34, S49 and its temporal audit inspected. S49 stays closed. This is new exploratory training. No S50 tracking results seen."
+question: "Does changing only the donor of a pasted region teach local history attribution that improves closed-loop online MOT beyond the same two views with dense supervision alone?"
+paths:
+  repo: /home/imc/yzy/MOT
+  root: /media/imc/data/mot-data
+  source: runs/s26_yolox_train40_realtime_and_motip_20261209
+  run: runs/s50_source_v1_20261218
+  report: reports/feasibility/s50_source_v1_20261218
+  python: /home/imc/anaconda3/envs/mot-det/bin/python
+  score_python: /media/imc/data/mot-data/envs/s01-motip/bin/python
+data:
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  inventory: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json
+  fit: "motion_train train32 only, from frame 1 through N, excluding four calibration suffixes. 33719 remaining frames."
+  calibration: {dancetrack0001: [576, 703], dancetrack0023: [1356, 1483], dancetrack0061: [1076, 1203], dancetrack0080: [1074, 1201]}
+  dev: {dancetrack0012: 1203, dancetrack0020: 583, dancetrack0024: 763, dancetrack0033: 803, dancetrack0037: 1203, dancetrack0044: 1203, dancetrack0053: 1204, dancetrack0086: 603}
+  detector: "Frozen S26 YOLOX-X train40 includes dev8. Source detector_training/s26_stage_b_v1/final.pth. Check input_inventory.json against runtime_lock and verify PAFPN projection and all 40 cache summaries/hashes."
+  detector_sha256: 72e3803d345f4b5ecb192cbc1b7bdee41c58bdd7ae63bfaa9b3f24a0a99693b2
+  cache: "detector_features/train, 0.10 conf, 0.70 NMS, FP16 256x7x7, original order. Only exact ROI restoration per task."
+  gt: "Fit and tail use train32 only. Tracking and timing see no annotations. Open dev8 GT offline only after 64 outputs and ledgers verified and locked. No val/test."
+  evaluator: "third_party/MOTIP/TrackEval, unmodified, pedestrian, same setup as S49"
+  trackeval_parent: ffc0e905ac196a603027eca8d18fb0dff48c8bcc
+model:
+  train: [B2, POOL, HEAD, BAG, LOCAL, FULL]
+  calibrate: [B2, HYBRID, POOL, HEAD, BAG, LOCAL, FULL]
+  evaluate: [B2, HYBRID, POOL, HEAD, BAG, LOCAL, FULL, FULL_OFF]
+  reuse: {HYBRID: B2, FULL_OFF: FULL}
+  parameters: {B2: 356482, added_per_head: 16384, total_with_head: 372866}
+  core: scripts/s50_source.py
+  inference: "Single frame, strictly past trajectory memory. Two bias-free 128x64 projections, normalize, 8x dot-product softmax across all prior tracks. Visibility-weighted probability minus uniform, scaled by 0.15. POOL uses pooled embedding. Add after combine_scores, before matching, same in fit/calibration/rollout. No direct state write."
+  auxiliary: "Fixed host, two distinct donors, same rectangle. Per sample up to four hosts with unique positives. POOL and BAG area CE, LOCAL and FULL position CE, FULL additionally paired donor-response MSE. HEAD none."
+  weights: {association: 1.0, contrastive: 0.5, visibility: 0.35, separation: 0.1, source_ce_if_active: 0.25, paired_if_full: 0.10}
+training:
+  seed: 73
+  repeats: 1
+  init: "From scratch. Construct B2 before new head. No reuse of prior learned association weights."
+  sample: "S26 PairTrainDataset stride 2, first query 13, history 4, gaps 1..12, keep 0.75, jitter 0.04. Use independent deterministic donor generator."
+  steps: "6 * ceil(N/3), N valid fit queries per epoch. Same original order, augmentation and batch boundaries across all six."
+  optimizer: "AdamW lr 0.0003 cosine to 0.00003 weight_decay 0.01 grad_norm_cap 2 FP32 no TF32"
+  checkpoint: "End of epoch 6 only. Log raw steps, all components and sample exposure. No early selection."
+calibration:
+  policy: "STRICT_HIGH_EMIT, separate 512-frame proxy per arm, FULL_OFF copies FULL. No dev tuning."
+  grid: {appearance: [0.25, 0.40, 0.55], high: [0.35, 0.43, 0.51, 0.58], low: [0.30, 0.38, 0.46]}
+  rule: "low<=high, 27 tuples. S26 objective and tie order per task with S27 strict calibration."
+decision:
+  metric: "TrackEval pedestrian COMBINED_SEQ HOTA in points. Full precision. Paired videos descriptive."
+  primary: FULL
+  system_candidates: [FULL, LOCAL, BAG, HEAD, POOL]
+  reference: "Higher HOTA of B2 and HYBRID, tie B2"
+  system: "HOTA >= max(57.572,HOTA_ref)+0.75 and deltas vs reference AssA>=1.0 IDF1>=0 DetA>=-0.5."
+  paired: "FULL passes system and beats EACH of LOCAL, BAG, HEAD, POOL by >=0.30 HOTA and >=0.40 AssA."
+  outcome: "REVIEW_PAIRED if paired, else REVIEW_SYSTEM if FULL passes system, else EXPLORATORY_ONLY if any simple candidate passes system, else STOP. Incomplete evidence INCONCLUSIVE."
+  recommendation: "Among system passes order HOTA, AssA, IDF1 descending, IDSW ascending, then POOL HEAD BAG LOCAL FULL. No replacement of primary."
+  scope: "Only Round 1. At most one later confirmation under a separate protocol per task. No automatic expansion."
+execution:
+  intake: "scripts/s50_check_handoff.py, CPU repo validation only. S50 adapter must validate four exact tails, overriding S26 five-tail constructor only in the isolated pipeline."
+  smoke: "12 steps per training arm. FULL smoke weights at step 12, head off vs original B2 strict on dancetrack0001 frames 1..200 at [0.40,0.43,0.36]."
+  blind: "C records FULL shadow assignments before write without repeating Kalman prediction. Verify predictions, configs and ledgers before D reads dev GT."
+  return: "Task section 6 and docs/experiment_reporting.md. Report execution status, primary scientific decision and outcome separately."
+  order: "A0 preflight -> A1 engineering -> B six fits -> C calibrate, 64 closed loops, lock -> D CPU TrackEval once -> R report and stop. Pass automatically advances after dispatch. Fail to R."
+  expected: {fits: 6, calibration_trials: 189, conditions: 8, videos: 64, frames: 60520, prefix_frames: 200}
+  budget: {total_wall_minutes: 360, engineering_person_minutes: 120, reserve_R_minutes: 30, GPUh: 24, additional_GiB: 40, compatible_repairs: 2}
+  attempts: "r0,r1,r2 immutable. Compatibility only. No changes to scientific conditions or budget."
+  safety: "AGENTS.md. Verify allocation and allowed physical/PCI/UUID mapping before every attempt. Single verified UUID per worker, logical 0. No GPU 0 or 5 including health probes. Stop on Xid, link loss, missing device or nonfinite numerical state."
+  allowed_physical: [1, 2, 3, 4, 6, 7]
+  uuid_source: manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml
+  smoke_and_profile_physical: 1
+locks:
+  docs/a2a/S50_SOURCE_TASK.md: 07365310e0aff5daf8a008b692a00974875754485aeb9ede370e5aca62d7bae5
+  scripts/s50_check_handoff.py: 70499dfdc4993713168e9b9ddd1723dcb0b0f0d70bb2297a9e173308a53577d7
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json: 84239e1b6e3d5ff87ba1518b7b72d26089feb6995631ecd35d2cd23eba6d86a3
+  manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml: 263bdef3926744c58bcf802a7820b508406a10224f2ba63f563fbdcaa5ae10c8
+  tests/test_s50_source.py: b4fa425714aadaaa21253ddd6bbed435443c5c353018360a2f0bcf2613c91f79
+  scripts/s50_source.py: ea56d55262bbaa6f0672125808b82b374c93c57f3531c408b8f3aa3aed0df8db
+  scripts/s26_trackers.py: 9e211f80b45f27126dc9f13f8e4eecd51788a5f6f2446f98f8f852f9cfd4f710
+  scripts/s26_detector.py: 56324506d7a4c21e356e453d50bc3ef0edc4d6edcc7021ffbe868ec0da1800aa
+  scripts/s26_assets.py: e296ef45a43276e0aaa01f817fac0f97d45e8291e3f27acfd901bbc082a40b02
+  scripts/s22_model.py: 8679e7a473ef0b0fb11aa9f7be644df66dd643de8c93bd79f4de2b143d326f27
+  scripts/s22_track.py: c02db32c6d407e5085d9601fc48a9fe5aa3504bed4cf29fa46119001f035c16c
+  scripts/s22_train.py: f77db8f658ecac9df0149d1bf344ac2046e76010b1deed83604918caec1577a8
+  scripts/s22b_train.py: 466ccc7e9a9c4fe5c2237479705ddfb10eb93703028bfc82b4c2087a3e427964
+  scripts/s22b_model.py: 25ae6948d09355eef6e361429ba144f81bd80a88cb8b91a3d5f12f5f6740a348
+  scripts/s22b_track.py: 6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80
+  scripts/s23_track.py: c5f198a173d8251a558e94a185e3556e97e606553ec1e6ac073c53d974475adf
+  scripts/s24_track.py: a1571070f697191804c7a91ce9360e022423832810a4651a93db4806998e9543
+  scripts/s27_pair.py: 3551dc490053b57d5c76934ee38bcc0f3449d3f33a78775359300484d69c8026
+  scripts/s31_hybrid.py: 106cf652ed0bbcf9bbe0eb5d8dd3957842d7d6fa43718783d8a320082e52696d
+  scripts/s31_track.py: 43412c1da78910a6b9e3486dd62912ff49da60e8e6816abb68f3436d63ad6665
+  scripts/s42_score_helper.py: ce8092baee18666286d48cb6d746d668874a263d76b45ba63d00089543e7f691

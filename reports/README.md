@@ -1,3 +1,7 @@
+> [S50 局部身份来源监督](../docs/a2a/S50_SOURCE_TASK.md) · [训练设计](../manifests/protocols/s50_source_v1_20261218.yaml)。待下发，无实验成绩。
+
+> [S49 时间尺度研究复核](../docs/research/s49_temporal_review_20261218.md) · [窗口起点表](../docs/research/s49_temporal_phases_20261218.csv)。接受 `ARCHIVE_STOP`。SELF 对 MATCH 在 32 个起点下均仅 3/8 段跨窗收益为正。
+
 > [S49 研究复核](../docs/research/s49_review_20261217.md) · [逐段及 IDF1 留一分析](../docs/research/s49_video_sensitivity_20261217.csv)。维持 STOP，严格工程验收 INCOMPLETE。ROBUST 的历史门 11/24、机制性能门 0/9、曝光门 1/1。SELF 为开发集对照，不替换主方法。
 
 > [SELF 补充分析](../docs/research/s49_self_audit_20261217.md) · [32 行分解](../docs/research/s49_self_audit_20261217.csv)。仅复算已有结果。对 S4 的 IDTP +1,692、IDSW +70。同状态候选覆盖下界及整段回退限制均不改变 S49 裁决。
