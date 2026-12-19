@@ -1,3 +1,5 @@
+> [S53 v1 低分观测的状态更新](../docs/a2a/S53_STATE_UPDATE_TASK.md) · [冻结协议](../manifests/protocols/s53_state_update_v1_20261219.yaml)。待用户下发，预定 30 组 dev8 闭环，暂无正式成绩。S52 的历史结果只用作参照。
+
 > [S52 v1.1 邻框取值与跨策略复核](feasibility/s52_neighbor_value_v1_1_20261219/README.md) · **`COMPLETED`**（`D` 关闭新设计，`P` 双策略复核通过；`7.903 GPUh` + 复用 `r3` `6.242 GPUh`）。完成 `40/70` 总体与 `626/1376` 逐视频正式分数（`F` 按门停机 `30` 组 `NOT_RUN`）。`dev8` 上 `V_OUT/HYBRID/AUTO` `57.837` 低于 `BASE` `59.190`，关闭新模型。`val25` 上同期三种子 `BASE` 相对 `K0` 在 `PLAIN`（`+2.103 HOTA`, `+2.960 AssA`, `3/3` 双正）与 `HYBRID`（`+0.991 HOTA`, `+1.528 AssA`, `2/3` 双正）均通过含固定阈值在内的全部 `10/10` 项冻结门。 [冻结门](feasibility/s52_neighbor_value_v1_1_20261219/evidence/gates.csv) · [配对摘要](feasibility/s52_neighbor_value_v1_1_20261219/evidence/paired_summary.csv)
 
 > [S52 v1.1 研究复核](../docs/research/s52_review_20261219.md) · [逐种子对照](../docs/research/s52_paired_20261219.csv)。原始评分 5,994 个值对账一致。PLAIN 复现原三种子，HYBRID 固定标定下 ΔHOTA +0.908。关闭框外取值，接受两策略平均邻框收益。

@@ -1,6 +1,16 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-19 · S52 v1.1 邻框取值与跨策略复核 · `COMPLETED`（`D` 关闭新设计，`P` 双策略复核通过）
+## 当前 · 2026-12-19 · S53 v1 低分观测的运动与外观更新 · 待用户下发
+
+[正式任务书](S53_STATE_UPDATE_TASK.md) · [正式协议](../../manifests/protocols/s53_state_update_v1_20261219.yaml) · [学生网络](../../scripts/s53_student.py) · [公式与判门](../../scripts/s53_design.py) · [CPU 检查](../../scripts/s53_check_handoff.py) · [研究依据](../research/after_s52_20261219.md)
+
+用户下发后从任务书第 2 节开始。服务器实现独立运行入口并锁定命令。从 A 工程验收自动推进至 B 四分支教师与三组学生训练 → C 两策略 30 组闭环 → D 一次 CPU 评分 → R 回传即停。B 空事件或 32 帧标签全零直接回传。只复用 S52 r3 D 的 BASE_s73，禁止使用 train40 关联权重。仅 dev8，不启动第二轮。
+
+预算自首次领取起 8 小时、24 GPUh、新增 30 GiB，末 30 分钟留给报告。物理 0/5 禁用且禁止探测，按允许 UUID 定向验卡。等义兼容修复在总预算内自行完成，保留失败与恢复依赖。测速等辅助项不阻断评分，科学条件和安全边界见任务书第 7 节。
+
+设计已冻结。仅有 CPU 合成与仓库校验，尚无运行锁、真实训练或权威成绩。预定报告目录 `reports/feasibility/s53_state_update_v1_20261219/`。S52 已结案，所有草案均非执行入口。
+
+## 历史 · 2026-12-19 · S52 v1.1 邻框取值与跨策略复核 · `COMPLETED`（`D` 关闭新设计，`P` 双策略复核通过）
 
 [权威回传](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/README.md) · [运行清单](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/run_manifest.json) · [冻结门](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/gates.csv) · [配对摘要](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/paired_summary.csv) · [v1.1 任务书](S52_NEIGHBOR_VALUE_V1_1.md) · [v1.1 协议](../../manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml)
 

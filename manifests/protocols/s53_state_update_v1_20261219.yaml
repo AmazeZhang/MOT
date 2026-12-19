@@ -1,0 +1,280 @@
+protocol_id: s53_state_update_v1_20261219
+version: '1.0'
+status: DESIGN_FROZEN_PENDING_USER_DISPATCH_NOT_RUN
+frozen_at: '2026-12-19T17:16:18+08:00'
+task: docs/a2a/S53_STATE_UPDATE_TASK.md
+design_parent_commit: dcca0bcab2c93bb2633de9e91985f00bfd115696
+parent_design: manifests/protocols/s52_neighbor_value_v1_20261218.yaml
+parent_resume: manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml
+parent_sha256: 1da2873b1eb534aa1377038a40f47d4afff6628841cc0b798d5805b162fa09fa
+prior: S52 dev8 and val25, BASE ledger counts inspected. No S53 tracking scores. Replaces inactive v0.1.
+question: With current assignments and output held fixed, can paired future identity supervision improve online state updates?
+paths:
+  repo: /home/imc/yzy/MOT
+  root: /media/imc/data/mot-data
+  run: runs/s53_state_update_v1_20261219
+  report: reports/feasibility/s53_state_update_v1_20261219
+  training_python: /home/imc/anaconda3/envs/mot-det/bin/python
+  score_python: /media/imc/data/mot-data/envs/s01-motip/bin/python
+data:
+  parent_report: reports/feasibility/s52_neighbor_value_v1_1_20261219
+  assets: reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/asset_locks.json
+  split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+  inventory: reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json
+  checkpoint: runs/s52_neighbor_value_v1_20261218/attempts/r3/stage_d/fits/BASE_s73/final.pt
+  checkpoint_sha256: 5a9f232bad0090a720d681202252eaf1d0ab8c00db654b0428268083494f74c3
+  encoder: S26 B2 BASE D epoch 6, frozen eval, original S26 train40 YOLOX PAFPN cache, no P/F weights
+  frame_rule: 1..end inclusive, tails inclusive absolute frames, cold calibration starts at relative frame 1
+  train_end:
+    dancetrack0001: 575
+    dancetrack0002: 1203
+    dancetrack0006: 1202
+    dancetrack0008: 883
+    dancetrack0015: 1203
+    dancetrack0016: 2163
+    dancetrack0023: 1355
+    dancetrack0027: 403
+    dancetrack0029: 1263
+    dancetrack0032: 604
+    dancetrack0039: 1242
+    dancetrack0045: 1203
+    dancetrack0049: 1203
+    dancetrack0051: 1203
+    dancetrack0052: 1203
+    dancetrack0055: 1203
+    dancetrack0057: 622
+    dancetrack0061: 1075
+    dancetrack0062: 1203
+    dancetrack0066: 1202
+    dancetrack0068: 1203
+    dancetrack0069: 1403
+    dancetrack0072: 1203
+    dancetrack0074: 1203
+    dancetrack0075: 803
+    dancetrack0080: 1073
+    dancetrack0082: 603
+    dancetrack0083: 603
+    dancetrack0087: 1003
+    dancetrack0096: 603
+    dancetrack0098: 1203
+    dancetrack0099: 603
+  tails:
+    dancetrack0001:
+    - 576
+    - 703
+    dancetrack0023:
+    - 1356
+    - 1483
+    dancetrack0061:
+    - 1076
+    - 1203
+    dancetrack0080:
+    - 1074
+    - 1201
+  dev_end:
+    dancetrack0012: 1203
+    dancetrack0020: 583
+    dancetrack0024: 763
+    dancetrack0033: 803
+    dancetrack0037: 1203
+    dancetrack0044: 1203
+    dancetrack0053: 1204
+    dancetrack0086: 603
+  gt: No GT in tracking/trigger or fork. Prefix GT labels only after generation. Tail GT calibration only. Dev GT CPU only
+    after C seal. No val or test.
+seed: 73
+policies:
+- HYBRID
+- PLAIN
+arms:
+- BASE11
+- MOTION10
+- APPEARANCE01
+- KEEP00
+- CONF
+- SHORT
+- ADD
+- FULL
+actions:
+- '11'
+- '10'
+- '01'
+- '00'
+primary:
+- FULL
+- HYBRID
+- AUTO
+events:
+  source: BASE11/HYBRID/AUTO
+  trigger: First low association after each actual emission of this tid, consumed even when not sampled
+  past: 32
+  future: 32
+  short: 4
+  per_video_cap: 128
+  rank: scripts/s53_design.py select_events; zero-based frame-local detection row
+  branch: One matched edge after all assignments, preserve assignment/lifecycle/output. Motion bit 0 uses native missing step;
+    appearance bit 0 preserves record and anchor. All other updates and future steps use 11. Deploy simultaneously on every
+    armed low match.
+  label: 100*(pair_f1(action)-pair_f1(11)), all scene, t excluded, GT IoU >=0.50, None unmatched. Order 10,01,00. See task
+    section 4.
+student:
+  features:
+  - confidence
+  - quality
+  - low_score
+  - iou
+  - center_distance
+  - log_area_ratio
+  - cos_current_history
+  - cos_current_anchor
+  - cos_history_anchor
+  - age
+  - other_iou
+  - other_history_cos
+  hidden:
+  - 64
+  - 64
+  outputs: 3
+  params: 5187
+  activation: ReLU
+  normalization: training population FP64, sd floor 1e-6, FP32 input
+  device: CPU 1 thread
+  loss: mean SmoothL1 beta 1
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  epochs: 20
+  batch: 64
+  checkpoint: last only
+  order: fresh canonical event list shuffled by Python Random(73+epoch), epochs 1..20
+  exposure: 20*N, 20*ceil(N/64) steps
+  arms:
+    SHORT: h=4
+    ADD: h=32, orthogonal output projection z00=z10+z01
+    FULL: h=32
+  tie_order:
+  - '11'
+  - '10'
+  - '01'
+  - '00'
+calibration:
+  grid:
+    appearance:
+    - 0.25
+    - 0.4
+    - 0.55
+    high:
+    - 0.35
+    - 0.43
+    - 0.51
+    - 0.58
+    low:
+    - 0.3
+    - 0.38
+    - 0.46
+  base:
+    HYBRID:
+    - 0.4
+    - 0.43
+    - 0.38
+    PLAIN:
+    - 0.55
+    - 0.35
+    - 0.3
+  conf_axis:
+  - 0.2
+  - 0.4
+  - 0.6
+  conf_rule: strict > per bit. Per policy 9 pairs under BASE thresholds, same objective, ties smaller M then A. Lock before
+    AUTO.
+  rule: S52 D 27 legal triples; task section 5. FIXED uses same-policy BASE11 AUTO.
+counts:
+  aggregate: 30
+  videos: 240
+  frames: 226950
+  auto: 16
+  fixed: 14
+  regular_candidates: 432
+  confidence_pairs: 18
+  max_events: 4096
+  max_future_frames: 524288
+gate:
+  source: scripts/s53_design.py evaluate
+  metric: TrackEval pedestrian COMBINED_SEQ 0..100 points, integer counts
+  metrics:
+  - HOTA
+  - AssA
+  - DetA
+  - IDF1
+  - MOTA
+  - IDSW
+  - FP
+  - FN
+  - Frag
+  - AssPr
+  - AssRe
+  hota_floor: 59.19029116630554
+  reference: max BASE11 AUTO HOTA, HYBRID tie
+  system: HOTA >= max(floor,ref)+0.75; dAssA>=1,dAssPr>=0,dIDF1>=0,dDetA>=-0.5
+  method: 'HYBRID AUTO vs highest HOTA control, tie in controls order: dHOTA>=0.30 and dAssA>0; HYBRID FIXED vs BASE11 both
+    >0'
+  controls:
+  - MOTION10
+  - APPEARANCE01
+  - KEEP00
+  - CONF
+  - SHORT
+  - ADD
+execution: 'User dispatch only. A acceptance -> B three fits (empty or all zero long gains: NO_SIGNAL -> R) -> C full seal
+  -> D one CPU score -> R stop. Missing critical evidence INCONCLUSIVE. No auto round 2.'
+budget:
+  wall_minutes: 480
+  gpu_hours: 24
+  disk_gib: 30
+  reserve_report_minutes: 30
+  rounds_max: 2
+  authorized_rounds: 1
+  repairs: Time and resource bounded. No global count limit. Same cause twice unresolved requires isolated reproduction/test.
+    Immutable attempts, relock and reuse verified unaffected work. No changes to scientific conditions.
+safety:
+  allowed:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 6
+  - 7
+  forbidden:
+  - 0
+  - 5
+  uuid_source: manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml
+  rules: Target allowed UUIDs only; verify physical PCI UUID allocation before each CUDA launch. Smoke and timing physical
+    1. Persistent logs and watchdog. Stop for Xid, link or device fault, nonfinite state, GT breach.
+lock_count: 22
+locks:
+  docs/a2a/S53_STATE_UPDATE_TASK.md: 5b560b20f95b6ae343a9b3ae967840b5bb33fd89790ca2db44eb85b2f0f2f407
+  manifests/protocols/s52_neighbor_value_v1_20261218.yaml: 07443da8746a178d79999c9be9d2367132d2b378342b699176b2a4c587610fcd
+  manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml: 1da2873b1eb534aa1377038a40f47d4afff6628841cc0b798d5805b162fa09fa
+  scripts/s52_v11_check_handoff.py: f9d54f5bb6bbf3575d0a762c19ed1169fd22c0e582d6ed930540f2c680707f30
+  scripts/s53_design.py: 1cd4502a7d4601fc36ad2a54c61129221d1f2b3f9a8acdb95eae7578ee29b265
+  scripts/s53_student.py: 80457488108e8674054a592320fe5f7161d3394782fee6f99e3a71c2d82b5ded
+  scripts/s53_check_handoff.py: 2a0bfcdf9c27947892662408931ef8ab1bda47100cb876b3706ace66e059012f
+  tests/test_s53_design.py: 6bf7aa8f26f093db3dcff30570eff99a20c9efea5cc7febe1731e3cefdbd9667
+  reports/feasibility/s27_pafpn_rt_multiseed_test35_and_motip_v2_20261209/input_splits.json: 84239e1b6e3d5ff87ba1518b7b72d26089feb6995631ecd35d2cd23eba6d86a3
+  manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml: dd0b7fefd353532e04fb36206c7a1cf624cc661054b198653173f23e320926ff
+  manifests/protocols/s26_yolox_train40_realtime_and_motip_20261209.yaml: 263bdef3926744c58bcf802a7820b508406a10224f2ba63f563fbdcaa5ae10c8
+  scripts/s22b_track.py: 6eb436d6426e532d3c4c6ee91a8d7b68f6b05bf73ae141c34ebaab98559f3d80
+  scripts/s47r_common.py: 60faf47374b81b3deffaf0ab9ee7ca0f05354628adff4b1759806b8ccf35c418
+  scripts/s47v2_runtime.py: 32aa6bce781bc6b3b71682813a1c354fe69878a05f6610dc16aeef3b101b71f6
+  scripts/export_s16_c.py: c04c59631f718984b3e074f31d79dab0cac11648f83f1002ade59cea2cefe1de
+  scripts/run_s16_b1.py: 9f4ad6fc8be54f39e8db4e3a2b9f42497e8fcab288cf7463a729c3271d4caf4f
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/fit_summary.csv: f5e125c5cb405e4296bc7dd7d22e499d8f999d56f0037757d1c01bc5d923ae12
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/asset_locks.json: 019050d7b7f6c66f5c6f0b3fbed3a8faf971565953dc26ec2de2c905ace6b105
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/preflight.json: 5e82f1257b049f906291d02dd0d9a3cf0736079472d7d6c6ea8a73d848e2b6cc
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/calibration.csv: 0922cbccc5cb4cde48c6148bbf7b2b5c70140d18761cc7293b2188c683142b1d
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/blind_lock_d.json: b811066d9556c694f5539dafc041d1732405efdd5db8248e76f2fe2f7f185514
+  reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/execution_lock.json: c6733c0afd9b980b6bc3c3e419eca759494f9c22feca4abb26b6d33c8359abfb

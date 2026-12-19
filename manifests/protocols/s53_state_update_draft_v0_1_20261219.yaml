@@ -1,0 +1,20 @@
+id: s53_state_update_draft_v0_1_20261219
+status: DISCUSSION_ONLY_NOT_FROZEN_NOT_DISPATCHED
+task: docs/a2a/S53_STATE_UPDATE_DRAFT.md
+parent: manifests/protocols/s52_neighbor_value_v1_20261218.yaml
+reuse: reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/fit_summary.csv
+split: manifests/splits/dancetrack_motion_train_dev_v1_20261112.yaml
+scope: motion_train32_excluding_four_calibration_tails_to_motion_dev8
+seed: 73
+policies: [HYBRID, PLAIN]
+source_policy: HYBRID
+primary: FULL
+conditions: [BASE11, MOTION10, APPEARANCE01, KEEP00, CONF, SHORT, ADD, FULL]
+horizons: {past: 32, future: 32, short: 4}
+max_events_per_training_video: 128
+actions: ['11','10','01','00']
+student: {features: 12, hidden: 64, outputs: 3, epochs: 20, batch: 64, lr: 0.001, weight_decay: 0.01}
+calibration: [AUTO, FIXED_BASE]
+counts: {dev_aggregate: 30, dev_sequences: 240, calibration_candidates: 432, fits: 3}
+gate: {hota_floor: 59.19029116630554, delta_hota: 0.75, delta_assa: 1.0, delta_asspr: 0, delta_idf1: 0, delta_deta: -0.5, delta_hota_vs_simpler: 0.3}
+limits_proposed_only: {wall_hours: 8, gpu_hours: 24, disk_gib: 30, max_scientific_rounds: 2}
