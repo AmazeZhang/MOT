@@ -1,0 +1,41 @@
+protocol_id: s52_neighbor_value_v1_1_20261219
+version: '1.1'
+status: AUTHORIZED_RESUME_AWAITING_DISPATCH
+parent_id: s52_neighbor_value_v1_20261218
+parent_sha256: 07443da8746a178d79999c9be9d2367132d2b378342b699176b2a4c587610fcd
+task: docs/a2a/S52_NEIGHBOR_VALUE_V1_1.md
+handoff_checker: scripts/s52_v11_check_handoff.py
+paths_override:
+  run: runs/s52_neighbor_value_v1_1_20261219
+  report: reports/feasibility/s52_neighbor_value_v1_1_20261219
+reuse:
+  parent_run_root: runs/s52_neighbor_value_v1_20261218
+  parent_attempt: r3
+  parent_gpu_hours: 6.242018857122101
+  dev8_gt_read_in_parent: false
+  val25_gt_read_in_parent: false
+  reused_stage_d_fits: 6
+  reused_stage_d_calibrations: 12
+  reused_stage_d_rollouts: 22
+fixes:
+  - "Non-blocking live_vs_cache_audit in scripts/s52_online.py profile_group (frame 603 0.26px PyTorch 2.5 vs 2.6 drift)."
+  - "Unified stage_d/decision.json and stage_v/decision.json read/write paths across s52_score.py, s52_run.py, s52_worker.py, and s52_report.py."
+  - "Isolated stage_v/eval output folder in s52_score.py/s52_report.py (avoids FileExistsError on stage_v) and fixed _paired_summary_rows missing FIXED handling."
+budget:
+  wall_minutes: 720
+  reserve_R_minutes: 45
+  GPUh: 54
+  additional_GiB: 40
+  attempts: [r4, r5, r6]
+  compatibility_repairs: 2
+  basis: "Fresh 720m / 54 GPUh window from v1.1 dispatch; historical v1 r3 6.242 GPUh logged separately."
+locks:
+  docs/a2a/S52_NEIGHBOR_VALUE_V1_1.md: b71bafb154b35813f903fb44a1b16dd0324760a807afa4fee68507dada30b2a8
+  scripts/s52_common.py: b9bfe8d54076d6452a4a440f25bb56d3c77310b92e53ce2c10b61898e399fd7f
+  scripts/s52_fit.py: 0ecb06345a0890fd9c79b186e27bc46b81797a019c9d7fa1ab653ad3ed0d84e7
+  scripts/s52_online.py: 5993bf79eba20cc77e5ede32b2283b9344a5b8980491d8ee11243404563f4a4c
+  scripts/s52_worker.py: de64a64c59b047bdf75e1f17cfa6612ed0b1a6165598ff65362b4d0fb2cd895c
+  scripts/s52_score.py: 8e2ed8147cb9edea2f2248e1f3b99168af3e934b4ee0c2cfc55664565130ed80
+  scripts/s52_report.py: 0208cfa7a2e6784e5eb7a79967402677bc0ddbe963efc0ccb04acf8ab1266c1a
+  scripts/s52_run.py: a5b9fe864440f7ab6cb80b868d8219bae9c30e56b0cedb015304a89ce15c4fca
+  tests/test_s52_pipeline.py: 7170dfd3c1e7d818bd3298248749d7a8a32793e253aab893f311cd2b04871734

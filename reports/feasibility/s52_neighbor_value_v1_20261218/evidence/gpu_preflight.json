@@ -1,0 +1,3708 @@
+{
+  "a1_smoke": {
+    "at": "2026-12-19T00:14:53.890375+08:00",
+    "attempt_id": "a1_smoke",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:14:53.897591+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_BASE_s73": {
+    "at": "2026-12-19T01:10:41.303871+08:00",
+    "attempt_id": "d_cal_d_cal_BASE_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:41.313136+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_KV_OUT_s73": {
+    "at": "2026-12-19T01:10:45.095660+08:00",
+    "attempt_id": "d_cal_d_cal_KV_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:45.102658+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_K_OUT_s73": {
+    "at": "2026-12-19T01:10:42.427029+08:00",
+    "attempt_id": "d_cal_d_cal_K_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:42.433797+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_V_HALF_s73": {
+    "at": "2026-12-19T01:10:47.821764+08:00",
+    "attempt_id": "d_cal_d_cal_V_HALF_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 463,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3792597, /home/imc/anaconda3/envs/mot-det/bin/python, 440"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 463,
+        "utilization_gpu": 13,
+        "compute_apps": [
+          "3792629, /home/imc/anaconda3/envs/mot-det/bin/python, 440"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 429,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3792673, /home/imc/anaconda3/envs/mot-det/bin/python, 438"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:47.829242+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_V_OUT_s73": {
+    "at": "2026-12-19T01:10:43.645392+08:00",
+    "attempt_id": "d_cal_d_cal_V_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:43.653931+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_cal_d_cal_V_ROT_s73": {
+    "at": "2026-12-19T01:10:46.429469+08:00",
+    "attempt_id": "d_cal_d_cal_V_ROT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 463,
+        "utilization_gpu": 2,
+        "compute_apps": [
+          "3792597, /home/imc/anaconda3/envs/mot-det/bin/python, 440"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3792629, /home/imc/anaconda3/envs/mot-det/bin/python, 12"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:10:46.437989+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_BASE_s73": {
+    "at": "2026-12-19T00:15:19.875450+08:00",
+    "attempt_id": "d_fit_d_fit_BASE_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:19.882729+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_KV_OUT_s73": {
+    "at": "2026-12-19T00:15:23.455924+08:00",
+    "attempt_id": "d_fit_d_fit_KV_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:23.463294+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_K_OUT_s73": {
+    "at": "2026-12-19T00:15:21.075711+08:00",
+    "attempt_id": "d_fit_d_fit_K_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:21.084769+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_V_HALF_s73": {
+    "at": "2026-12-19T00:15:26.160130+08:00",
+    "attempt_id": "d_fit_d_fit_V_HALF_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 531,
+        "utilization_gpu": 1,
+        "compute_apps": [
+          "3756134, /home/imc/anaconda3/envs/mot-det/bin/python, 508"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 373,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3756173, /home/imc/anaconda3/envs/mot-det/bin/python, 412"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:26.166954+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_V_OUT_s73": {
+    "at": "2026-12-19T00:15:22.307801+08:00",
+    "attempt_id": "d_fit_d_fit_V_OUT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:22.314554+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_fit_d_fit_V_ROT_s73": {
+    "at": "2026-12-19T00:15:24.787291+08:00",
+    "attempt_id": "d_fit_d_fit_V_ROT_s73",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 373,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3756134, /home/imc/anaconda3/envs/mot-det/bin/python, 350"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T00:15:24.794016+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_BASE_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:13:45.761220+08:00",
+    "attempt_id": "d_inf_d_inf_D_BASE_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:45.767900+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_BASE_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:13:44.588109+08:00",
+    "attempt_id": "d_inf_d_inf_D_BASE_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:44.597297+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_KV_OUT_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:16:50.376994+08:00",
+    "attempt_id": "d_inf_d_inf_D_KV_OUT_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3796972, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796769, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3797000, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3797048, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      3
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:16:50.383675+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_KV_OUT_s73_HYBRID_FIXED": {
+    "at": "2026-12-19T01:16:54.506204+08:00",
+    "attempt_id": "d_inf_d_inf_D_KV_OUT_s73_HYBRID_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 431,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3798493, /home/imc/anaconda3/envs/mot-det/bin/python, 440"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3796972, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796769, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3797000, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3797048, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      3
+    ],
+    "selected_first_idle": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:16:54.512859+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_KV_OUT_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:15:32.491234+08:00",
+    "attempt_id": "d_inf_d_inf_D_KV_OUT_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796697, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796736, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3796769, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      2,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:32.497994+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_KV_OUT_s73_PLAIN_FIXED": {
+    "at": "2026-12-19T01:15:33.728471+08:00",
+    "attempt_id": "d_inf_d_inf_D_KV_OUT_s73_PLAIN_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796697, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796736, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3796769, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      2,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:33.737302+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_K_OUT_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:13:49.348844+08:00",
+    "attempt_id": "d_inf_d_inf_D_K_OUT_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 463,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3794790, /home/imc/anaconda3/envs/mot-det/bin/python, 440"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:49.355614+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_K_OUT_s73_HYBRID_FIXED": {
+    "at": "2026-12-19T01:13:50.708419+08:00",
+    "attempt_id": "d_inf_d_inf_D_K_OUT_s73_HYBRID_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3794790, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 463,
+        "utilization_gpu": 0,
+        "compute_apps": [
+          "3794837, /home/imc/anaconda3/envs/mot-det/bin/python, 442"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:50.715312+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_K_OUT_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:13:46.897758+08:00",
+    "attempt_id": "d_inf_d_inf_D_K_OUT_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:46.905947+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_K_OUT_s73_PLAIN_FIXED": {
+    "at": "2026-12-19T01:13:48.111833+08:00",
+    "attempt_id": "d_inf_d_inf_D_K_OUT_s73_PLAIN_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:13:48.118741+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_HALF_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:18:38.562051+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_HALF_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3800442, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3799056, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 465,
+        "utilization_gpu": 7,
+        "compute_apps": [
+          "3800567, /home/imc/anaconda3/envs/mot-det/bin/python, 442"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798928, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      4,
+      6
+    ],
+    "selected_first_idle": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:18:38.570110+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_HALF_s73_HYBRID_FIXED": {
+    "at": "2026-12-19T01:18:39.711483+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_HALF_s73_HYBRID_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3800442, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3799056, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3800567, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798928, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      4,
+      6
+    ],
+    "selected_first_idle": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:18:39.718358+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_HALF_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:18:28.894307+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_HALF_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3799056, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3798589, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798776, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798819, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3798928, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      1
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:18:28.901794+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_HALF_s73_PLAIN_FIXED": {
+    "at": "2026-12-19T01:18:34.185595+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_HALF_s73_PLAIN_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3800442, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3799056, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3798928, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      3,
+      4,
+      6
+    ],
+    "selected_first_idle": {
+      "physical_index": 3,
+      "pci_bus_id": "0000:37:00.0",
+      "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:18:34.192803+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_OUT_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:15:22.600749+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_OUT_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3794837, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3794954, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3795005, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      3,
+      4
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:22.607420+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_OUT_s73_HYBRID_FIXED": {
+    "at": "2026-12-19T01:15:31.338653+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_OUT_s73_HYBRID_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 10,
+        "compute_apps": [
+          "3796697, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796736, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3796769, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      2,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:31.346279+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_OUT_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:15:20.475693+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_OUT_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3794837, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3794954, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3795005, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      3,
+      4
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:20.482872+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_OUT_s73_PLAIN_FIXED": {
+    "at": "2026-12-19T01:15:21.454033+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_OUT_s73_PLAIN_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3794837, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3794954, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3795005, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      3,
+      4
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:15:21.461182+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_ROT_s73_HYBRID_AUTO": {
+    "at": "2026-12-19T01:17:08.155327+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_ROT_s73_HYBRID_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798493, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3796972, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798589, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798776, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 2,
+        "compute_apps": [
+          "3798819, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 7,
+      "pci_bus_id": "0000:9e:00.0",
+      "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:17:08.162044+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_ROT_s73_HYBRID_FIXED": {
+    "at": "2026-12-19T01:17:13.425987+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_ROT_s73_HYBRID_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 473,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3798493, /home/imc/anaconda3/envs/mot-det/bin/python, 450"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 6,
+        "compute_apps": [
+          "3798589, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798776, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798819, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798928, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      }
+    },
+    "idle_eligible_gpus": [
+      2
+    ],
+    "selected_first_idle": {
+      "physical_index": 2,
+      "pci_bus_id": "0000:36:00.0",
+      "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:17:13.434201+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_ROT_s73_PLAIN_AUTO": {
+    "at": "2026-12-19T01:17:02.889773+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_ROT_s73_PLAIN_AUTO",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3798493, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3796972, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798589, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:17:02.897146+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_inf_d_inf_D_V_ROT_s73_PLAIN_FIXED": {
+    "at": "2026-12-19T01:17:03.930738+08:00",
+    "attempt_id": "d_inf_d_inf_D_V_ROT_s73_PLAIN_FIXED",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798493, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 471,
+        "utilization_gpu": 8,
+        "compute_apps": [
+          "3796972, /home/imc/anaconda3/envs/mot-det/bin/python, 448"
+        ],
+        "idle_eligible": false
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 467,
+        "utilization_gpu": 9,
+        "compute_apps": [
+          "3798589, /home/imc/anaconda3/envs/mot-det/bin/python, 444"
+        ],
+        "idle_eligible": false
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 4,
+      "pci_bus_id": "0000:9b:00.0",
+      "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:17:03.937478+08:00",
+      "matching_faults": []
+    }
+  },
+  "d_prof_BASE_PLAIN": {
+    "at": "2026-12-19T01:20:21.769232+08:00",
+    "attempt_id": "d_prof_BASE_PLAIN",
+    "allowed_order": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "forbidden_never_probed": [
+      0,
+      5
+    ],
+    "probed_by_uuid": {
+      "1": {
+        "physical_index": 1,
+        "pci_bus_id": "0000:35:00.0",
+        "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "2": {
+        "physical_index": 2,
+        "pci_bus_id": "0000:36:00.0",
+        "uuid": "GPU-b8d12ea9-892d-6e5f-5db3-1784f847830d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "3": {
+        "physical_index": 3,
+        "pci_bus_id": "0000:37:00.0",
+        "uuid": "GPU-120d2ed1-8ca8-bf58-b410-dd9c5d310e3b",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "4": {
+        "physical_index": 4,
+        "pci_bus_id": "0000:9b:00.0",
+        "uuid": "GPU-ba5ab136-89eb-3b82-55a1-17e92e46ec05",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "6": {
+        "physical_index": 6,
+        "pci_bus_id": "0000:9d:00.0",
+        "uuid": "GPU-0d86baf6-7b43-a8cf-34ca-8473d5e48a5d",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      },
+      "7": {
+        "physical_index": 7,
+        "pci_bus_id": "0000:9e:00.0",
+        "uuid": "GPU-b6a16d76-c59c-a1f0-3557-2026e1aca68c",
+        "memory_total_mib": 24564,
+        "memory_used_mib": 18,
+        "utilization_gpu": 0,
+        "compute_apps": [],
+        "idle_eligible": true
+      }
+    },
+    "idle_eligible_gpus": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "selected_first_idle": {
+      "physical_index": 1,
+      "pci_bus_id": "0000:35:00.0",
+      "uuid": "GPU-767ac2de-9a21-fb02-38ad-eb7806c7fd9e",
+      "memory_total_mib": 24564,
+      "memory_used_mib": 18,
+      "utilization_gpu": 0,
+      "compute_apps": [],
+      "idle_eligible": true
+    },
+    "kernel": {
+      "since": "2026-12-19 00:05:07",
+      "checked_at": "2026-12-19T01:20:21.776560+08:00",
+      "matching_faults": []
+    }
+  }
+}

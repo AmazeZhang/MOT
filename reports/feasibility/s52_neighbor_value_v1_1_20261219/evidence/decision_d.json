@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-19T11:38:14.378936+08:00",
+  "mode": "D",
+  "verdict": {
+    "reference": "HYBRID",
+    "passed": false
+  },
+  "authorize_F": false,
+  "gates": {
+    "system_HOTA": {
+      "value": 57.837480306625366,
+      "threshold": 59.94029116630554,
+      "op": ">=",
+      "passed": false
+    },
+    "system_dAssA": {
+      "value": -1.7708927392959595,
+      "threshold": 1.0,
+      "op": ">=",
+      "passed": false
+    },
+    "system_dIDF1": {
+      "value": -0.03484872389518756,
+      "threshold": 0.0,
+      "op": ">=",
+      "passed": false
+    },
+    "system_dDetA": {
+      "value": -0.20548105239868164,
+      "threshold": -0.5,
+      "op": ">=",
+      "passed": true
+    },
+    "system_IDSW_saved": {
+      "value": 33,
+      "threshold": 0,
+      "op": ">=",
+      "passed": true
+    },
+    "mechanism_K_OUT_HOTA": {
+      "value": 2.0692288875579834,
+      "threshold": 0.3,
+      "op": ">=",
+      "passed": true
+    },
+    "mechanism_K_OUT_AssA": {
+      "value": 2.8886884450912476,
+      "threshold": 0,
+      "op": ">",
+      "passed": true
+    },
+    "mechanism_KV_OUT_HOTA": {
+      "value": -1.0147333145141602,
+      "threshold": 0.3,
+      "op": ">=",
+      "passed": false
+    },
+    "mechanism_KV_OUT_AssA": {
+      "value": -1.4438480138778687,
+      "threshold": 0,
+      "op": ">",
+      "passed": false
+    },
+    "mechanism_V_ROT_HOTA": {
+      "value": -0.37610530853271484,
+      "threshold": 0.3,
+      "op": ">=",
+      "passed": false
+    },
+    "mechanism_V_ROT_AssA": {
+      "value": -0.4806607961654663,
+      "threshold": 0,
+      "op": ">",
+      "passed": false
+    },
+    "mechanism_fixed_HOTA": {
+      "value": -1.7663002014160156,
+      "threshold": 0,
+      "op": ">",
+      "passed": false
+    },
+    "mechanism_fixed_AssA": {
+      "value": -2.5014013051986694,
+      "threshold": 0,
+      "op": ">",
+      "passed": false
+    }
+  }
+}

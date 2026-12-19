@@ -1,4 +1,10 @@
-> [S52 夜间训练任务](../docs/a2a/S52_NEIGHBOR_VALUE_TASK.md) · [协议](../manifests/protocols/s52_neighbor_value_v1_20261218.yaml)。待下发，只有 CPU 合成接线验证。D 为新模型开发，P 为同期邻框复核，F 须 D 双门通过。尚无正式分数。
+> [S52 v1.1 邻框取值与跨策略复核](feasibility/s52_neighbor_value_v1_1_20261219/README.md) · **`COMPLETED`**（`D` 关闭新设计，`P` 双策略复核通过；`7.903 GPUh` + 复用 `r3` `6.242 GPUh`）。完成 `40/70` 总体与 `626/1376` 逐视频正式分数（`F` 按门停机 `30` 组 `NOT_RUN`）。`dev8` 上 `V_OUT/HYBRID/AUTO` `57.837` 低于 `BASE` `59.190`，关闭新模型。`val25` 上同期三种子 `BASE` 相对 `K0` 在 `PLAIN`（`+2.103 HOTA`, `+2.960 AssA`, `3/3` 双正）与 `HYBRID`（`+0.991 HOTA`, `+1.528 AssA`, `2/3` 双正）均通过含固定阈值在内的全部 `10/10` 项冻结门。 [冻结门](feasibility/s52_neighbor_value_v1_1_20261219/evidence/gates.csv) · [配对摘要](feasibility/s52_neighbor_value_v1_1_20261219/evidence/paired_summary.csv)
+
+> [S52 v1.1 研究复核](../docs/research/s52_review_20261219.md) · [逐种子对照](../docs/research/s52_paired_20261219.csv)。原始评分 5,994 个值对账一致。PLAIN 复现原三种子，HYBRID 固定标定下 ΔHOTA +0.908。关闭框外取值，接受两策略平均邻框收益。
+
+> [S52 v1 邻框取值与跨策略复核](feasibility/s52_neighbor_value_v1_20261218/README.md) · **`FAILED / INCONCLUSIVE`**（止于 Stage D 测速，`r3`）。完成 `A0`、`A1` 及 Stage D 全部 `6/6` 拟合、`12/12` 标定（324 候选）和 `22/22` `dev8` 盲态推理（176 段 + 200 帧截断），`dev8`/`val25` GT 均未打开；在 GPU 1 `d_prof_BASE_PLAIN` 第 603 帧因实时检测器与 S26 缓存浮点差（`0.26 px` > `rtol=1e-4`）停机，`0/70` 总体与 `0/1376` 逐视频均为 `NOT_RUN`，累计 `6.242 GPUh`、`76.0 min`，`r0..r3` 全部 3 次兼容修复额度已用尽。 [运行清单](feasibility/s52_neighbor_value_v1_20261218/run_manifest.json) · [拟合汇总](feasibility/s52_neighbor_value_v1_20261218/evidence/fit_summary.csv)
+
+> [S52 r3 研究复核](../docs/progress_log.md#s52-r3-review) · 176 对轨迹及账本通过哈希与无 GT 行重建，尚无正式评分。原报告只读保留。
 
 > [S51 v1.2 VisRoute 邻框消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/README.md) · **`COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`**。7 次拟合、189 次标定、9 个正式总体与 225 个逐序列结果。K=3 对 K=0 三种子均值 +2.103 HOTA、+2.960 AssA，双正 3/3。四配置均值排序保持，正向交互趋势未复现。 [三种子消融](feasibility/s51_b2_paper_ablation_v1_2_20261218/ablation_2x2_and_k0_3seed.csv) · [同检测流公开对照](feasibility/s51_b2_paper_ablation_v1_2_20261218/public_tbd_same_det.csv)
 

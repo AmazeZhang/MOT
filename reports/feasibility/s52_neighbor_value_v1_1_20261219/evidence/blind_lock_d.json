@@ -1,0 +1,2474 @@
+{
+  "at": "2026-12-19T11:30:21.122980+08:00",
+  "scope": "D",
+  "gt_read": false,
+  "total_conditions": 22,
+  "total_sequences": 176,
+  "total_emitted_rows": 1692245,
+  "conditions": {
+    "D_BASE_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "BASE",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_BASE_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12343,
+          "txt_sha256": "587528cdef120e481813a38e86bd09305b19d9cbb3708f94367adeb01f06ccba",
+          "txt_bytes": 755315,
+          "ledger_sha256": "a58bfce53ca7a108212229d4977c8b139c41676fa00176e7be73520a713c0f32",
+          "ledger_bytes": 155143,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 16.367042233934626,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18203,
+          "txt_sha256": "496db9b1899ffad8f938d705628b94814da91a47601e9ec29313f7176759f5cc",
+          "txt_bytes": 1112705,
+          "ledger_sha256": "cd500487a59737b0fa2afefc68adf77b77d84a82c7ab1b45cf0808f192bba325",
+          "ledger_bytes": 261214,
+          "prefix": null,
+          "seconds": 13.916142635978758,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4491,
+          "txt_sha256": "723b6bedb3fdfe04784c7e422702b1eb5b0a8888fc9bd3584e2adcc54256ac00",
+          "txt_bytes": 271263,
+          "ledger_sha256": "3b509784c334b177a6402b4f57b452c7a64ff97bbedbf90e63bdb5829aa79dc4",
+          "ledger_bytes": 51786,
+          "prefix": null,
+          "seconds": 6.453378249891102,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5914,
+          "txt_sha256": "7bfcb4c12bc4b0ebe659979631ba01157d488cc88811362dcf712d8121ff1f65",
+          "txt_bytes": 359059,
+          "ledger_sha256": "f638e3f2f0e4a8e120b60cbdf3c47e77b0ef94e3db7bdefa3764f779ab40d24c",
+          "ledger_bytes": 72823,
+          "prefix": null,
+          "seconds": 7.741598438005894,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8086,
+          "txt_sha256": "b480b96dba0c5bec3272757f2e2012eb81051db462bd2d79e60f8ee7494c5522",
+          "txt_bytes": 492624,
+          "ledger_sha256": "de3640e162d80a4727071ed08c63972eab62482bba1105b32c4371b94d13fc0f",
+          "ledger_bytes": 96099,
+          "prefix": null,
+          "seconds": 10.90072480798699,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12835,
+          "txt_sha256": "ea0eabbe9d0cbc61643c805d918269ed95a9cc9fdb76ae3390977fe1a96b11f9",
+          "txt_bytes": 784764,
+          "ledger_sha256": "a06f9d20f517cfb1598b5d385b62a9dc65b081304132dac583023593a35629f8",
+          "ledger_bytes": 168632,
+          "prefix": null,
+          "seconds": 14.741493470035493,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5837,
+          "txt_sha256": "551619ba1dc49532e09da506513fb791c986795c1e051391c8a54a297414a18a",
+          "txt_bytes": 355296,
+          "ledger_sha256": "cde7011f0befed982b1383facc82f088d1000c007d9bb9110a19633f21615083",
+          "ledger_bytes": 68490,
+          "prefix": null,
+          "seconds": 9.62663012300618,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9292,
+          "txt_sha256": "d23e59d88b148c393c76fe80c55b3cd3b2ac9813fb8aa882e1e102c9f18344e8",
+          "txt_bytes": 565899,
+          "ledger_sha256": "a2c8a1bede997c67bcee0f875206c49f7b9307668ddf100b5af5ea4df90106d7",
+          "ledger_bytes": 117173,
+          "prefix": null,
+          "seconds": 8.200235722120851,
+          "gt_read": false
+        }
+      }
+    },
+    "D_BASE_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "BASE",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_BASE_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2075,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12322,
+          "txt_sha256": "f06a553224fa12380ec69dbf1db49c45238d1827d10be545795730c555bf59fc",
+          "txt_bytes": 755683,
+          "ledger_sha256": "8e7b3db2882a3a9824735c185e8dc76a6d6c48db8ecfc6224bd99b3e18cabb9a",
+          "ledger_bytes": 157204,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2075,
+            "gt_read": false
+          },
+          "seconds": 18.01157938898541,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18135,
+          "txt_sha256": "4df58fa4b942393133eea79e02cbb311d5e96d80c2cbc438c3886edb4bb206d1",
+          "txt_bytes": 1108023,
+          "ledger_sha256": "bbee43206a4a88fd46e2c203f2225b3e41e505620326c80f5f8cd11472bd2bdb",
+          "ledger_bytes": 262811,
+          "prefix": null,
+          "seconds": 15.831269145011902,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4487,
+          "txt_sha256": "ab62ecca87ad7fc4fd269c7a4c8745049727995386ec8d17c7d9301c304272d1",
+          "txt_bytes": 271025,
+          "ledger_sha256": "ca35046999f0901f960eaf8b051fd937087454815244ecb7c0057ad551bd759c",
+          "ledger_bytes": 52533,
+          "prefix": null,
+          "seconds": 6.827138974098489,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5894,
+          "txt_sha256": "b19b60be3563ed0d463f838e19db0c1811ea072405fe97043a5a0f57a2c74301",
+          "txt_bytes": 359151,
+          "ledger_sha256": "4ef8226d3df144eaa44fae24a9ce7ca1f939d9f1b3999cba8a2be82dc49f1c51",
+          "ledger_bytes": 73513,
+          "prefix": null,
+          "seconds": 8.29919013613835,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8078,
+          "txt_sha256": "513bd8465e2cd8350ceb0f43d1a501e5c329081ec54372c018a438e9edd0d6e6",
+          "txt_bytes": 493283,
+          "ledger_sha256": "642b6ef8016f9a48bb3a40b28b2697f5b42669bbaa54377f186610d164d44fbd",
+          "ledger_bytes": 97200,
+          "prefix": null,
+          "seconds": 11.589530016994104,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12821,
+          "txt_sha256": "03977899badadc17dbaf034afe5577eb560de3edbc8d1266695e60f1f42df224",
+          "txt_bytes": 784459,
+          "ledger_sha256": "6481c469040c380908e119eed3136b8b0479000b2b4f5e9a07c5f7fd676f0725",
+          "ledger_bytes": 169813,
+          "prefix": null,
+          "seconds": 15.763347424101084,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5829,
+          "txt_sha256": "c8f3a0cba97228ee0dad8fd8608d332f773ef63102c0f61b84668fbb152b1873",
+          "txt_bytes": 353880,
+          "ledger_sha256": "9195a26eb87593420847d4c3490701d0f0a8804b5fc76590bb792aff12f7b392",
+          "ledger_bytes": 69093,
+          "prefix": null,
+          "seconds": 10.209170257905498,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9278,
+          "txt_sha256": "26fd8ab9e6e12baf144df6cf25b779ee9227b3a178126093e911ddcfed4b0efe",
+          "txt_bytes": 565874,
+          "ledger_sha256": "7b5a7850aadd12410f72e06953bb9aafb63cb5b9ccd3367af3af8963f89e1435",
+          "ledger_bytes": 119248,
+          "prefix": null,
+          "seconds": 8.886632977984846,
+          "gt_read": false
+        }
+      }
+    },
+    "D_K_OUT_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "K_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_K_OUT_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2085,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12347,
+          "txt_sha256": "a3f5eb260908244d2ce62ab488c753b009ed3e552d07c81a8b5b0afca1c40d59",
+          "txt_bytes": 755690,
+          "ledger_sha256": "ac45a409bb19d47e529bb699e19c0542978a8f98ac9e6e9e18d0511471a8d5d2",
+          "ledger_bytes": 155307,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2085,
+            "gt_read": false
+          },
+          "seconds": 16.299756370019168,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18203,
+          "txt_sha256": "c054b4217c2166f1658f5c4a023aee77270ae63bcb341fa145a79ef20ae62640",
+          "txt_bytes": 1112950,
+          "ledger_sha256": "6be1936f5710894ccd10aa54ed62a5c4f35e2ac382dacc971b076916637342be",
+          "ledger_bytes": 261122,
+          "prefix": null,
+          "seconds": 13.687752052908763,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4490,
+          "txt_sha256": "55db855b61ce387bd13dd7010d4ae9a91773936291ff5371320f808785dde01c",
+          "txt_bytes": 271204,
+          "ledger_sha256": "d16f03ba5afe793475d4bd4a169d6e265a61573ffd75eed6fb0a81ae50debf47",
+          "ledger_bytes": 51803,
+          "prefix": null,
+          "seconds": 6.073953935876489,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5924,
+          "txt_sha256": "c3326f5b84b74346c4e9948327f1d951ed65159aee225325cd104f6c40e6b1bf",
+          "txt_bytes": 359333,
+          "ledger_sha256": "243d98ee158ec3eb79dde2619b0544cd2d812eddde9dda529f67d765f0e3f968",
+          "ledger_bytes": 72595,
+          "prefix": null,
+          "seconds": 7.345015736063942,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8084,
+          "txt_sha256": "9f9c1572d5b1cccb3e6f36b9b8533db2c7f8f5129278126b264f61f5eb38fbd4",
+          "txt_bytes": 492503,
+          "ledger_sha256": "5f2f88b1a7b5a2c44a9b07cb338deaf41eb7df0fa1a9ef48f2a58a4711cadc80",
+          "ledger_bytes": 96106,
+          "prefix": null,
+          "seconds": 10.327686636010185,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12832,
+          "txt_sha256": "f22a7bd867467e09e0a6f38b126bc19fc7883d5a59c2a179b35e63716b360e07",
+          "txt_bytes": 784958,
+          "ledger_sha256": "1d61d54032961ad07029c6521e49fffe4c5eecd3441cf61935154821dfa4f772",
+          "ledger_bytes": 168726,
+          "prefix": null,
+          "seconds": 14.066540451021865,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "4c4ce77e3b43d9b0c4ff75bf6aed5287bd3f162a7b6c86f633c07c9a9504ab6e",
+          "txt_bytes": 355057,
+          "ledger_sha256": "caac90ad7d529571feb5e07ece2fc14524af77629fd7ddedb77039fa71407314",
+          "ledger_bytes": 68369,
+          "prefix": null,
+          "seconds": 9.070021593943238,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9291,
+          "txt_sha256": "563d793548bf122e9fb528f8947064e8dbcad41235f8329557543af705336497",
+          "txt_bytes": 565772,
+          "ledger_sha256": "e24084184126f833c5cd8261a2690856d98b1563ab5bf713a278539dbf096080",
+          "ledger_bytes": 117172,
+          "prefix": null,
+          "seconds": 7.858781920047477,
+          "gt_read": false
+        }
+      }
+    },
+    "D_K_OUT_s73_PLAIN_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "K_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_K_OUT_s73_PLAIN_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2085,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12347,
+          "txt_sha256": "a3f5eb260908244d2ce62ab488c753b009ed3e552d07c81a8b5b0afca1c40d59",
+          "txt_bytes": 755690,
+          "ledger_sha256": "bcc3cf8bf790e6da6c99d708ef62e3d0ffb3080b4fec61882fd4026283072b1b",
+          "ledger_bytes": 155307,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2085,
+            "gt_read": false
+          },
+          "seconds": 15.969244306907058,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18203,
+          "txt_sha256": "c054b4217c2166f1658f5c4a023aee77270ae63bcb341fa145a79ef20ae62640",
+          "txt_bytes": 1112950,
+          "ledger_sha256": "6be1936f5710894ccd10aa54ed62a5c4f35e2ac382dacc971b076916637342be",
+          "ledger_bytes": 261122,
+          "prefix": null,
+          "seconds": 13.605358629021794,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4490,
+          "txt_sha256": "55db855b61ce387bd13dd7010d4ae9a91773936291ff5371320f808785dde01c",
+          "txt_bytes": 271204,
+          "ledger_sha256": "153e9b2f2c70d061808e0574ca42a2f02c404a26a1cb0a2afeaba65a4b8e191a",
+          "ledger_bytes": 51803,
+          "prefix": null,
+          "seconds": 6.066773406928405,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5924,
+          "txt_sha256": "c3326f5b84b74346c4e9948327f1d951ed65159aee225325cd104f6c40e6b1bf",
+          "txt_bytes": 359333,
+          "ledger_sha256": "fe8d67686d72ce0a08fa8adec351a0e3a51b056042588703d1111dcb4ce90ddd",
+          "ledger_bytes": 72595,
+          "prefix": null,
+          "seconds": 7.334924045950174,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8084,
+          "txt_sha256": "9f9c1572d5b1cccb3e6f36b9b8533db2c7f8f5129278126b264f61f5eb38fbd4",
+          "txt_bytes": 492503,
+          "ledger_sha256": "5162aa1ac0644175053f2106a35c13aa553b3a82c3274aa178d62dd341cf8909",
+          "ledger_bytes": 96106,
+          "prefix": null,
+          "seconds": 10.316738893976435,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12832,
+          "txt_sha256": "f22a7bd867467e09e0a6f38b126bc19fc7883d5a59c2a179b35e63716b360e07",
+          "txt_bytes": 784958,
+          "ledger_sha256": "726c3e406a9fe800bf84cbfbe18cb5eeebab87cc5554c6917dd7de2bbc265da8",
+          "ledger_bytes": 168726,
+          "prefix": null,
+          "seconds": 14.052490466972813,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "4c4ce77e3b43d9b0c4ff75bf6aed5287bd3f162a7b6c86f633c07c9a9504ab6e",
+          "txt_bytes": 355057,
+          "ledger_sha256": "caac90ad7d529571feb5e07ece2fc14524af77629fd7ddedb77039fa71407314",
+          "ledger_bytes": 68369,
+          "prefix": null,
+          "seconds": 9.076337927952409,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9291,
+          "txt_sha256": "563d793548bf122e9fb528f8947064e8dbcad41235f8329557543af705336497",
+          "txt_bytes": 565772,
+          "ledger_sha256": "2f9c899e1dcac49cb29e3c42dc21c1ad83a5bb7f03b0d9303a699e2282b4f000",
+          "ledger_bytes": 117172,
+          "prefix": null,
+          "seconds": 7.866066812071949,
+          "gt_read": false
+        }
+      }
+    },
+    "D_K_OUT_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "K_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_K_OUT_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2075,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12323,
+          "txt_sha256": "3013b6852be5f314d6d5ee7f94a809b3b7023915cb33cae5a5c89c55aab2c972",
+          "txt_bytes": 756090,
+          "ledger_sha256": "778d46ec8dc623b54d048ad88f9b9426a271e1a02c7af1438e105c7b9020c88b",
+          "ledger_bytes": 157601,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2075,
+            "gt_read": false
+          },
+          "seconds": 17.503172423923388,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18139,
+          "txt_sha256": "58d8cf2a9bd581e5acd97dd32b301d56b364e38e689ead95a868bde599c29c5e",
+          "txt_bytes": 1109021,
+          "ledger_sha256": "50cb94ecc63d8d0060fb61435d073c5ab43ac590444f218fd4896e8056fa5a98",
+          "ledger_bytes": 262688,
+          "prefix": null,
+          "seconds": 15.436393551062793,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4484,
+          "txt_sha256": "a989d09c13576b03cbb1e32f8b71128b41a8bf1c48e9a0d34719a9a8ae7e8bf6",
+          "txt_bytes": 271425,
+          "ledger_sha256": "6146a2e08e6176a7d1ccd26e2f3142c149986ba9449caf5861477818524c29ca",
+          "ledger_bytes": 52773,
+          "prefix": null,
+          "seconds": 6.603407520102337,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5890,
+          "txt_sha256": "2e1e8500aabb02ed641b87f2d5e17aa65df6ccc05772231750e1922d3a959d28",
+          "txt_bytes": 358750,
+          "ledger_sha256": "6676a13d9acf9b2c2cea5834fda643e0dc49fd5deddd9a0412d09328ebe812f9",
+          "ledger_bytes": 73498,
+          "prefix": null,
+          "seconds": 8.024289976106957,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8082,
+          "txt_sha256": "0caede2f706afb8a65a661e5c0d9acb03969ed35dbcc702e30e60da24b5f8aab",
+          "txt_bytes": 493062,
+          "ledger_sha256": "592680d7d29b4973e5640a9ed063c7d1085b0b0c0d82bce9e13e6ac608ceef52",
+          "ledger_bytes": 97236,
+          "prefix": null,
+          "seconds": 11.16657078685239,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12820,
+          "txt_sha256": "23094fcb2adbe617d52e02ea6b29e5993801f41bf9d41facb08e6a0bca284850",
+          "txt_bytes": 784789,
+          "ledger_sha256": "03b192beaff4bcc6a73c351cc0be97b444979cc85859f73c89dfdf45fd24f9a4",
+          "ledger_bytes": 170098,
+          "prefix": null,
+          "seconds": 15.298245795071125,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5831,
+          "txt_sha256": "1056854e43e7451281b94e3f902f0adfe3b57833a321cd24b7db07b3f02195e8",
+          "txt_bytes": 354402,
+          "ledger_sha256": "cfa4a2d84ca15dd668bccf6147ba52b781e6b2d02200282c89ec517de68022cb",
+          "ledger_bytes": 68976,
+          "prefix": null,
+          "seconds": 9.84366656304337,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9285,
+          "txt_sha256": "d5da63ae732324b979d5d787f33a9ba002752e5cdf14df14c3a232715783ac50",
+          "txt_bytes": 565872,
+          "ledger_sha256": "72e87d086eeb43089b5c8fcb2a34d4aa83669a86504c85541ef50594f491b7a7",
+          "ledger_bytes": 119212,
+          "prefix": null,
+          "seconds": 8.728183001047,
+          "gt_read": false
+        }
+      }
+    },
+    "D_K_OUT_s73_HYBRID_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "K_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_K_OUT_s73_HYBRID_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2075,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12323,
+          "txt_sha256": "3013b6852be5f314d6d5ee7f94a809b3b7023915cb33cae5a5c89c55aab2c972",
+          "txt_bytes": 756090,
+          "ledger_sha256": "e3375ffb8049c9e0f805ea160d8567175436b7b43ec4d5d9805210bcd9534683",
+          "ledger_bytes": 157601,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2075,
+            "gt_read": false
+          },
+          "seconds": 17.433577711926773,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18139,
+          "txt_sha256": "58d8cf2a9bd581e5acd97dd32b301d56b364e38e689ead95a868bde599c29c5e",
+          "txt_bytes": 1109021,
+          "ledger_sha256": "a7434609a93a3d82235f6d849f6079d3ea2013d20cdaec66a72f0ee1019c6ba1",
+          "ledger_bytes": 262688,
+          "prefix": null,
+          "seconds": 15.384070966858417,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4484,
+          "txt_sha256": "a989d09c13576b03cbb1e32f8b71128b41a8bf1c48e9a0d34719a9a8ae7e8bf6",
+          "txt_bytes": 271425,
+          "ledger_sha256": "f5d2308a24f3ea566878f9ca6e5c1182897aede35194aacfc0d32d71bae09995",
+          "ledger_bytes": 52773,
+          "prefix": null,
+          "seconds": 6.588028135010973,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5890,
+          "txt_sha256": "2e1e8500aabb02ed641b87f2d5e17aa65df6ccc05772231750e1922d3a959d28",
+          "txt_bytes": 358750,
+          "ledger_sha256": "d5348a13d249eed0d09035b80175d57596d863ac505fb57931000259a7fdb51b",
+          "ledger_bytes": 73498,
+          "prefix": null,
+          "seconds": 7.98270085407421,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8082,
+          "txt_sha256": "0caede2f706afb8a65a661e5c0d9acb03969ed35dbcc702e30e60da24b5f8aab",
+          "txt_bytes": 493062,
+          "ledger_sha256": "a8082e28f6f808c08184625300a4b5832a817397b07a44e511406f3005af6656",
+          "ledger_bytes": 97236,
+          "prefix": null,
+          "seconds": 11.114777893992141,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12820,
+          "txt_sha256": "23094fcb2adbe617d52e02ea6b29e5993801f41bf9d41facb08e6a0bca284850",
+          "txt_bytes": 784789,
+          "ledger_sha256": "3724835dbbf46ef02f3734635dba04bfee717a61f1a398f8d702822837efd0fc",
+          "ledger_bytes": 170098,
+          "prefix": null,
+          "seconds": 15.174283494008705,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5831,
+          "txt_sha256": "1056854e43e7451281b94e3f902f0adfe3b57833a321cd24b7db07b3f02195e8",
+          "txt_bytes": 354402,
+          "ledger_sha256": "768c9934156ee8652c08e2fece2c189bb3fbee95a1f689abcfce8bc00ef7d83b",
+          "ledger_bytes": 68976,
+          "prefix": null,
+          "seconds": 9.768099098931998,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9285,
+          "txt_sha256": "d5da63ae732324b979d5d787f33a9ba002752e5cdf14df14c3a232715783ac50",
+          "txt_bytes": 565872,
+          "ledger_sha256": "72e87d086eeb43089b5c8fcb2a34d4aa83669a86504c85541ef50594f491b7a7",
+          "ledger_bytes": 119212,
+          "prefix": null,
+          "seconds": 8.64019263908267,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_OUT_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_OUT_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2081,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12338,
+          "txt_sha256": "5dec16bad68df067eb57e4d03246263600da323f10f121b10d74cfefce38c8cc",
+          "txt_bytes": 755485,
+          "ledger_sha256": "a58b067ff7baac5366f6c61931bcca39694032be615026167fdfc67d72e74aab",
+          "ledger_bytes": 155932,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2081,
+            "gt_read": false
+          },
+          "seconds": 16.144943810999393,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18180,
+          "txt_sha256": "7b4f7c1c8a55e4ea7bf35edfaea2bb2003f0a50d3c4b4578ef32d03a2412605f",
+          "txt_bytes": 1111695,
+          "ledger_sha256": "a1849417605f1077740462c195156e72549a2187fcade7be1bfc1008f11c7fce",
+          "ledger_bytes": 264381,
+          "prefix": null,
+          "seconds": 13.793520495062694,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4489,
+          "txt_sha256": "ef8a243aec430c516383f34e822fc8eb74c46c0c75840c964a30a75f515b8dc7",
+          "txt_bytes": 271150,
+          "ledger_sha256": "c5126569a0a9aa28eea1555b70d886e07e5b678f38d333a908e5c68e052ebac3",
+          "ledger_bytes": 51891,
+          "prefix": null,
+          "seconds": 5.987048620823771,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5912,
+          "txt_sha256": "c90f6fd334ca9b4f2401a8795150b76dadb07ff994e0719bdf325700472dc3e0",
+          "txt_bytes": 359394,
+          "ledger_sha256": "933b20a953b85680a5611b90c2d41cd9a5148da7ea9feccf39b6f00fe2a15d78",
+          "ledger_bytes": 72943,
+          "prefix": null,
+          "seconds": 7.198461463907734,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8085,
+          "txt_sha256": "7c9c3572ec150d814c69f9a3b13ab0578d410980348e2f5183c114567634e9c1",
+          "txt_bytes": 493486,
+          "ledger_sha256": "8057ea89117231e17c8e8ca02e8699cc1e2ac7392bc01cf9f36f026688aec265",
+          "ledger_bytes": 96484,
+          "prefix": null,
+          "seconds": 10.140451711136848,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12820,
+          "txt_sha256": "5636b7beb4ecc09bf22245e64dad47aae7709a8c8af9110bfc08adbb894e09ac",
+          "txt_bytes": 784246,
+          "ledger_sha256": "cd8b3d749e72926dbf7d6b296eaafe06e3ce1150ea2b0149747c56c54b827727",
+          "ledger_bytes": 169149,
+          "prefix": null,
+          "seconds": 13.857789820991457,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "69128e5309fee27e8ae0df0b42d9d23e0c4ddb7e5ffd2e737989a247f99bf727",
+          "txt_bytes": 355057,
+          "ledger_sha256": "65edb8fd16e3f697e1190b320ac74cb279f4002e3a1a4dabb9b618a265507a51",
+          "ledger_bytes": 68704,
+          "prefix": null,
+          "seconds": 8.901586657157168,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9285,
+          "txt_sha256": "f95d41e66edfb0f5303636fd94e2306b9016e1a7077507ca78b76c9a2d1b8bef",
+          "txt_bytes": 565429,
+          "ledger_sha256": "bfb7cdedcc36f4297ba16d0821681ebfcdc3cdaba4f62906aa8f60822bce9c76",
+          "ledger_bytes": 117640,
+          "prefix": null,
+          "seconds": 7.787587272934616,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_OUT_s73_PLAIN_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_OUT_s73_PLAIN_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12341,
+          "txt_sha256": "ba71e3a0e0157478cb3f517f63a63bfe2e18d1ad9655ef23ab6144f2bf850bcb",
+          "txt_bytes": 754604,
+          "ledger_sha256": "95a01a8fef55ad203b112b60c7ee6a3490f2654bbf91a662b5cb9fb3c033101e",
+          "ledger_bytes": 155195,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 16.139480890939012,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18196,
+          "txt_sha256": "a1326378e7fd52dea51d6810c2805155ad603809ad7579723f255496fe100dbe",
+          "txt_bytes": 1112188,
+          "ledger_sha256": "b4134bb8de2e87908da306c7ee3de6c66c4d6d35b4f862dce2ec44b20755e750",
+          "ledger_bytes": 261249,
+          "prefix": null,
+          "seconds": 13.489149861037731,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4491,
+          "txt_sha256": "44b1010c95ac930109cdf42aa93829a5e869b4786aa0e77a0d3d267a131e14b0",
+          "txt_bytes": 271263,
+          "ledger_sha256": "b0aaf083f4868c18327902d264448bdd6512e5e151decba37333facf98247c5f",
+          "ledger_bytes": 51779,
+          "prefix": null,
+          "seconds": 5.949247361160815,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5919,
+          "txt_sha256": "032a809a6467ce1a956c9c5126d9ad626e12e9d75940a4f97574493a7aec57e7",
+          "txt_bytes": 359449,
+          "ledger_sha256": "250668c6584467b518b3b8935988e3c8dec8c55baf70eddcfa245a840de59345",
+          "ledger_bytes": 72520,
+          "prefix": null,
+          "seconds": 7.2150690879207104,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8088,
+          "txt_sha256": "aeca5307f14f8325a5054c6347a50b1f5b48819ba570a00772efe206e2f4ca2e",
+          "txt_bytes": 492741,
+          "ledger_sha256": "be148553efd04be33118f99b64c3ecd00b193e58360ed72b1386cfa3639fc96f",
+          "ledger_bytes": 95908,
+          "prefix": null,
+          "seconds": 10.117342486977577,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12834,
+          "txt_sha256": "7b1f858f04adb96a559480e9c9fe8eb8d3cd45b3c8f0d62e35aa199490ad0aaf",
+          "txt_bytes": 785328,
+          "ledger_sha256": "c95c44975bdb662f7d9bb7380838252002082bf5bf800d989a14a33d711954cf",
+          "ledger_bytes": 168750,
+          "prefix": null,
+          "seconds": 13.7331680029165,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "20357ecb00b6fe8708da2bffcb44d565e85f5499c2114caa2075a75fa726ef01",
+          "txt_bytes": 355057,
+          "ledger_sha256": "5c28b822f429d0a99f8c04ef2b2d30be180ed8305041f938597da68632d17e63",
+          "ledger_bytes": 68343,
+          "prefix": null,
+          "seconds": 8.884317567106336,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9290,
+          "txt_sha256": "ea5c7bb054a777ffe722a307553a95c729fb06579188f1ffd4ef8902703b91fe",
+          "txt_bytes": 565709,
+          "ledger_sha256": "43e431124b47781dd2749061a415cd7f46284993ced61a20cadb1f030df5998b",
+          "ledger_bytes": 117284,
+          "prefix": null,
+          "seconds": 7.732208041939884,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_OUT_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_OUT_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12340,
+          "txt_sha256": "a5018e13eec9017f3b1d61a543ebcc769901599bc4b0a48067cfe75ee6c58bd2",
+          "txt_bytes": 756206,
+          "ledger_sha256": "6defc7c1db18a8f78d6b6113a527a0d7198b7d914f0d66a4a6d1118d606ee669",
+          "ledger_bytes": 157480,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 17.42387021216564,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18161,
+          "txt_sha256": "647690cef3496f22334fe954bee2ec068e9f55e95026fbcf1d118ae35efea880",
+          "txt_bytes": 1110037,
+          "ledger_sha256": "396bd011af56593f44772611719cacf0177a297e113795248368a9847427c9d7",
+          "ledger_bytes": 264680,
+          "prefix": null,
+          "seconds": 15.283631823956966,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4488,
+          "txt_sha256": "08bb693fb5e513c4ff58acf0589ec52f18c8f8c9d149ecd7b77d3ab92fbec15e",
+          "txt_bytes": 271297,
+          "ledger_sha256": "827137b965e8732b5cca1172a82e6128166a995577bfbb31e3ff15a93f342771",
+          "ledger_bytes": 52507,
+          "prefix": null,
+          "seconds": 6.581857517827302,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5914,
+          "txt_sha256": "238b54a8d8642d78c906ef7c16000badecd7e81b2e6431210f5fe87e88bbf8b4",
+          "txt_bytes": 358875,
+          "ledger_sha256": "8d0a0f430d80e10e8bfc23efc8301b701aa83386230075ddd401bbc969bb761c",
+          "ledger_bytes": 73350,
+          "prefix": null,
+          "seconds": 7.91748155397363,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8090,
+          "txt_sha256": "bd534f3c6b33e555c095a8ee465e3ee42e77c23eed815f4fb74f40f466ce5429",
+          "txt_bytes": 491290,
+          "ledger_sha256": "d65304aaeca2b47b40812f4d3b1482233b60541253a255a5e255798867e6bf3a",
+          "ledger_bytes": 96793,
+          "prefix": null,
+          "seconds": 11.15410228818655,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12851,
+          "txt_sha256": "e69f5c88096ba898403309fafd6a44c257897a34113933d5ad34fdcc56a3d480",
+          "txt_bytes": 785495,
+          "ledger_sha256": "ba6b2397d1d5e35cc3e27c397791a701dcb4b3d97bbc4e5fb5383a666de91586",
+          "ledger_bytes": 170069,
+          "prefix": null,
+          "seconds": 15.30968172615394,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "8a076accae7ad5008623e8e41a56248e5bcda0d52732b7e828c8a0bfe383bbf1",
+          "txt_bytes": 354114,
+          "ledger_sha256": "da1ee423caf18939a0926598a92df99ad8130d409f4537d83b7fc6a68d8ed2d4",
+          "ledger_bytes": 69108,
+          "prefix": null,
+          "seconds": 9.799548127921298,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9291,
+          "txt_sha256": "09cc5c425171bda6a743f1931741d0c402b4ef5baacf0465a6f463e4097d05e3",
+          "txt_bytes": 565535,
+          "ledger_sha256": "0e42dcebc830682ffd12e793280ae38b531c2801dc7b73cda8785a0fa8363f2e",
+          "ledger_bytes": 118536,
+          "prefix": null,
+          "seconds": 8.612535997992381,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_OUT_s73_HYBRID_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_OUT_s73_HYBRID_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2075,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12321,
+          "txt_sha256": "ebc5d7ccc35fece05cc671dcf1ff34feb9cd4a64b675423bef030db9a586924e",
+          "txt_bytes": 755414,
+          "ledger_sha256": "b1b16cdaba4eb1a9e1be2b66706569e0a47782d769ce088f3e47855c10dd80be",
+          "ledger_bytes": 157162,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2075,
+            "gt_read": false
+          },
+          "seconds": 17.525485935853794,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18131,
+          "txt_sha256": "3a075635ba05e5c8a74a2b34d6bff3043f64c517b3df6749fa3336cc38523a42",
+          "txt_bytes": 1108971,
+          "ledger_sha256": "844b3f98a479621c67a3eb14b50a96172fb5fa7954088ad69f5289f9ba49aaef",
+          "ledger_bytes": 262382,
+          "prefix": null,
+          "seconds": 15.447627092013136,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4488,
+          "txt_sha256": "08bb693fb5e513c4ff58acf0589ec52f18c8f8c9d149ecd7b77d3ab92fbec15e",
+          "txt_bytes": 271297,
+          "ledger_sha256": "2c39d35bbbc8a52b515eb26878e43e9a0d2ee48bafc4de1ab5e55b826b6c0a54",
+          "ledger_bytes": 52507,
+          "prefix": null,
+          "seconds": 6.627555786864832,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5886,
+          "txt_sha256": "9550a14fc3a8c488f4ba21906b6a7bee31999fdb43ad9b7ce0d2ae608631b034",
+          "txt_bytes": 358819,
+          "ledger_sha256": "c230ed66250d8ab0380fb62f2820c9394144d30ac28e19910151c98433d57996",
+          "ledger_bytes": 73748,
+          "prefix": null,
+          "seconds": 8.095410735113546,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8083,
+          "txt_sha256": "fffa73c4e88c48b3c6080aaf615cf31644e3940cd8ced3d0e26de389dc756654",
+          "txt_bytes": 493370,
+          "ledger_sha256": "9ae25050d3ffbea660444e749f767851298c64ba3d23fbcf132258fc407046b9",
+          "ledger_bytes": 97230,
+          "prefix": null,
+          "seconds": 11.280046903993934,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12823,
+          "txt_sha256": "7d9f7270dec4544bed130571996973b5f58de8458fee50d32177d87adcaa61b9",
+          "txt_bytes": 784538,
+          "ledger_sha256": "bdface6974136d56fe98220f7a46f8551dd10f47ec36718e8d2995881a224ccc",
+          "ledger_bytes": 170190,
+          "prefix": null,
+          "seconds": 15.42037955392152,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5826,
+          "txt_sha256": "45b57721e8f31d8c19b001dadf5c7fe5948ffd6b9050664dc9c968045e30ccb2",
+          "txt_bytes": 354124,
+          "ledger_sha256": "3ba83b276c874f3e7d48587271136bb0038fe6f2af17c0e7e2edf64986335a51",
+          "ledger_bytes": 69050,
+          "prefix": null,
+          "seconds": 9.90182992699556,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9276,
+          "txt_sha256": "d4d05e236a3cfb813ed6842ce19a89662190b6b6c77ce29f428d3c45e7a45734",
+          "txt_bytes": 565517,
+          "ledger_sha256": "c8a800bc83d6d8211bd9a7f681246575fc076974d6662ae19cae76cffeb04919",
+          "ledger_bytes": 119150,
+          "prefix": null,
+          "seconds": 8.705000038957223,
+          "gt_read": false
+        }
+      }
+    },
+    "D_KV_OUT_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "KV_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_KV_OUT_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2081,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12328,
+          "txt_sha256": "cd06110bb00a675d8595f30885e5d209fa372b31c27a26f042c0fe63f8004eb3",
+          "txt_bytes": 755766,
+          "ledger_sha256": "d9513d03bbea68e37c65572cd2fd14fc55ed6b9f4fa3ec4dc59f2135283ce9c6",
+          "ledger_bytes": 157067,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2081,
+            "gt_read": false
+          },
+          "seconds": 15.98577210190706,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18148,
+          "txt_sha256": "747df828153835e8c1a4c71b423ad7ef94f875cfabe19a668a510479f71cc5ae",
+          "txt_bytes": 1109661,
+          "ledger_sha256": "1a8892a808f54955e811fb8eae150ff6d9a889e1ff3a203ce25290ceb36c5151",
+          "ledger_bytes": 264530,
+          "prefix": null,
+          "seconds": 13.835331241134554,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4489,
+          "txt_sha256": "5e6b0b7f644e779e1ea2d95f747fd9ef620a4d40ec6a967a6b91e3c61a0ee9ad",
+          "txt_bytes": 271340,
+          "ledger_sha256": "fa8bbace573ad425f21f443ddca77d90ee758eaa60f42465bd17fff619feecaf",
+          "ledger_bytes": 52217,
+          "prefix": null,
+          "seconds": 6.037735190009698,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5902,
+          "txt_sha256": "59b4a5db9dce55b0fa733850890f4e91ed0c268ac7a55d4e6129f731eb0c2c5e",
+          "txt_bytes": 358665,
+          "ledger_sha256": "22f9e9143c4c80955e126dad8aa6dcd46650d18b39e3495bf0bcd2d24133269b",
+          "ledger_bytes": 73091,
+          "prefix": null,
+          "seconds": 7.340551464119926,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8078,
+          "txt_sha256": "873497504b0c34465539fc31f24cc8c7d80b88ed5209fc7640b6325d5e3c31f0",
+          "txt_bytes": 494037,
+          "ledger_sha256": "327afcf5398edba3fd0184a4872c37cdde22cfae878bed11d6c470fe1c1e8868",
+          "ledger_bytes": 96963,
+          "prefix": null,
+          "seconds": 10.319701833184808,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12795,
+          "txt_sha256": "9165224bdcb166c60fb291e60571f58e9d3d089a90690b1854704c19d4091c24",
+          "txt_bytes": 783137,
+          "ledger_sha256": "dd25dbe0f2d03a4d4966bdaa63dfd96f3930f77e66fc5a858802f280c17c8920",
+          "ledger_bytes": 169927,
+          "prefix": null,
+          "seconds": 14.02300186199136,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5835,
+          "txt_sha256": "ece203ccc43b1b248b7fe98f188f74b32141b9bb1c674b4eec72a62f95a71902",
+          "txt_bytes": 354816,
+          "ledger_sha256": "1af0060b024c0771d875ab15576044651c43eb2b75ab42a951d350a5b548ae03",
+          "ledger_bytes": 69047,
+          "prefix": null,
+          "seconds": 9.045561840059236,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9285,
+          "txt_sha256": "98e6723e2447f600d79f29e79e61c3aa0b2438dda9c79b14678fa515c1271631",
+          "txt_bytes": 565402,
+          "ledger_sha256": "ad85102972c1c81729a4c896c82314aa1d7f7f3fbae7d3ac40dd5305c3251307",
+          "ledger_bytes": 118095,
+          "prefix": null,
+          "seconds": 7.802098367130384,
+          "gt_read": false
+        }
+      }
+    },
+    "D_KV_OUT_s73_PLAIN_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "KV_OUT",
+      "policy": "PLAIN",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_KV_OUT_s73_PLAIN_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12341,
+          "txt_sha256": "acb951fe3c2f67652eec74aab94770fa05e1dcb19cb328667b7750c0bcb92df2",
+          "txt_bytes": 755111,
+          "ledger_sha256": "d8b064d9bfbc256d7b936bf91a7a3fa07421cc9c18fa52366fa938722dec243b",
+          "ledger_bytes": 155489,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 16.042328029870987,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18198,
+          "txt_sha256": "c114ed89496bfcab259de399237cfb673537167d8b6c0174b0d9f60f960d7427",
+          "txt_bytes": 1112235,
+          "ledger_sha256": "c5fe1a329303fb9d82c676672a0a67814e4f17c351b051958294b6cdc0b05fb0",
+          "ledger_bytes": 261057,
+          "prefix": null,
+          "seconds": 13.647080390015617,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4491,
+          "txt_sha256": "20a6d268d7ab186a557563623879eaaac1cd422b096a587eda1a55ce49375167",
+          "txt_bytes": 271263,
+          "ledger_sha256": "d26db14035d9b9f37603d3d00941f0dca075dc432fb4c81f7c8cd42c9b9b95dd",
+          "ledger_bytes": 51665,
+          "prefix": null,
+          "seconds": 6.051508047152311,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5923,
+          "txt_sha256": "d0df101918398bf43065670208629b70e42dc1781a3f599f5fe6e7bc87a6cade",
+          "txt_bytes": 359302,
+          "ledger_sha256": "d5e67f453c6515edbed99d2c04c5e3371c0f2eb8bad62bc81f8075b6e3d94bcd",
+          "ledger_bytes": 72550,
+          "prefix": null,
+          "seconds": 7.291966592893004,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8086,
+          "txt_sha256": "ddf38c7a59081624ea2086bdcb09925c91f96dbb1fb157dde64c7fe290dab0fc",
+          "txt_bytes": 492585,
+          "ledger_sha256": "926ea6b5c6bac0d431013287b872602ee93d2a51e117aee433d200877a24f6dc",
+          "ledger_bytes": 95704,
+          "prefix": null,
+          "seconds": 10.287429040065035,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12836,
+          "txt_sha256": "cd15346441016a84cd6d4e29864c7568cd4294baadae9fc988db9c985e3b2f55",
+          "txt_bytes": 785499,
+          "ledger_sha256": "45f9b894a1299d9da5c200ba0baa234c5f22978195ecef48b70f0f2e1ee77c96",
+          "ledger_bytes": 168755,
+          "prefix": null,
+          "seconds": 13.988735812949017,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5838,
+          "txt_sha256": "acefd9251dfe022297da623836513c9efa17250c6e929563595366ebb25f289f",
+          "txt_bytes": 354849,
+          "ledger_sha256": "fad406d4bcd0687265689bdb208c74ab51de9e86bb814c365489382052b235a9",
+          "ledger_bytes": 68464,
+          "prefix": null,
+          "seconds": 9.052566831931472,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9290,
+          "txt_sha256": "6011d449768bfd0f4427cc1fc44a3cad888824e53d88dde8e23022af0ad305bb",
+          "txt_bytes": 565751,
+          "ledger_sha256": "7952881ea110ebfe9c91d307fe0ac012644fad22738e46eb1aa317968af480b9",
+          "ledger_bytes": 117103,
+          "prefix": null,
+          "seconds": 7.847753246081993,
+          "gt_read": false
+        }
+      }
+    },
+    "D_KV_OUT_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "KV_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_KV_OUT_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12349,
+          "txt_sha256": "12270c344b2947bc4c45d8d992638f2f2fb49830a6342db11f00b07de78c9c45",
+          "txt_bytes": 755705,
+          "ledger_sha256": "27acb3c96a2b095526c522f0ffe7fa39cade83f9e9d72d5db83cb5ccd4bdb3bb",
+          "ledger_bytes": 157131,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 17.32217461289838,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18189,
+          "txt_sha256": "c08bf7fcfbb947f25118742d8e08959140fe61faf08bf98801f09701dccf94ad",
+          "txt_bytes": 1111491,
+          "ledger_sha256": "1b9903ab6e9f589daeff7f7760d54729a068338144c9686fe15df31c1fc16ea0",
+          "ledger_bytes": 264639,
+          "prefix": null,
+          "seconds": 15.045623946934938,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4489,
+          "txt_sha256": "31dbb90d60706a0a5debaa5f4b7740443d10e4519c106511ea6d8bbd02843c9a",
+          "txt_bytes": 271143,
+          "ledger_sha256": "97b4b3bccaaf7a2b8a33090f0106f5306eee0bc3a2a134a9e56323217ea4300a",
+          "ledger_bytes": 52366,
+          "prefix": null,
+          "seconds": 6.521041017025709,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5922,
+          "txt_sha256": "13a4f35e7a8225d8e62140ac890cbbcaa4632e2b65bb03a20a1f7a6ba1fb331c",
+          "txt_bytes": 358917,
+          "ledger_sha256": "cc8e56af97003838bd9d021879913951b413029ef7835e81b0e3291b9d89ecfe",
+          "ledger_bytes": 73117,
+          "prefix": null,
+          "seconds": 7.877212995896116,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8098,
+          "txt_sha256": "a67be2c17b34b8502fdcb39be53f58e640c95e0afc640f3740d3cc77c238cc88",
+          "txt_bytes": 491396,
+          "ledger_sha256": "76d661371ef825d9040b57552edaac8e5dcf06512d7bd6ff1a9430ac57234e54",
+          "ledger_bytes": 96524,
+          "prefix": null,
+          "seconds": 11.116703860927373,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12857,
+          "txt_sha256": "5e1a39d83add1f96bcc424616df8ae2dea2eee24c149d08ce09d7e6e3c383845",
+          "txt_bytes": 785711,
+          "ledger_sha256": "f4e785fd956a3732e19f1c7d7c1fcc7ac8ca1102ae2250d80aedcd3d1c3f640a",
+          "ledger_bytes": 169431,
+          "prefix": null,
+          "seconds": 15.170862747821957,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5844,
+          "txt_sha256": "7c63d6df774140ac08f082a0721fd177ba72e77578eff857e40678c6ff5822bd",
+          "txt_bytes": 354237,
+          "ledger_sha256": "46da6eb8f92d0f3387949db7731986763c476a068ba58c4acb018b5f33c8b895",
+          "ledger_bytes": 68618,
+          "prefix": null,
+          "seconds": 9.705833181040362,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9295,
+          "txt_sha256": "952ce74f83389c2cf71e7c62c154e74cfb53392a1c632d9dd4f41a30b1de543b",
+          "txt_bytes": 565613,
+          "ledger_sha256": "39809fd5294ba45a942f61d38a39a3c1415cc9d13a92b7a347a73b254d54f49e",
+          "ledger_bytes": 118256,
+          "prefix": null,
+          "seconds": 8.519768516067415,
+          "gt_read": false
+        }
+      }
+    },
+    "D_KV_OUT_s73_HYBRID_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "KV_OUT",
+      "policy": "HYBRID",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_KV_OUT_s73_HYBRID_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2075,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12319,
+          "txt_sha256": "b26919fbc7169f9284ad9afa713ddfa845b6da9a14da94aac7c37b6b5e0e5bbe",
+          "txt_bytes": 754931,
+          "ledger_sha256": "59cf8786fff9e6fa0d737b46529ea84476f9da7cffb2a12a1dcfa8b67dd5a8c6",
+          "ledger_bytes": 157484,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2075,
+            "gt_read": false
+          },
+          "seconds": 17.122189117129892,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18130,
+          "txt_sha256": "fc4e7230098d532f7b1f4caa3aed96350a745fc78eb611bbaf724af688a766a3",
+          "txt_bytes": 1108594,
+          "ledger_sha256": "958293b95e4939e8a57279ee550eb2fc7f3e3604aab814894f65857ceb95ae35",
+          "ledger_bytes": 262523,
+          "prefix": null,
+          "seconds": 15.040638381848112,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4488,
+          "txt_sha256": "763efbb1b81ae62a1ff9b35449e1deb2c563c0a89e7ddc08dcc17f09e8f4d27e",
+          "txt_bytes": 271087,
+          "ledger_sha256": "e0a7ba2f68f08e62decda4b503876f57da39576d9cd9a8a83e8ee2b663685630",
+          "ledger_bytes": 52483,
+          "prefix": null,
+          "seconds": 6.477579774102196,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5891,
+          "txt_sha256": "5bd3cea6ba2ff742322b89a1e399f74ee6d4e8db827fc0d5b5260b8f042bacac",
+          "txt_bytes": 359269,
+          "ledger_sha256": "5d15fe8894e88e3e70c00ba19bccca5614f3a180e05093e94975fd2931e9e6da",
+          "ledger_bytes": 73779,
+          "prefix": null,
+          "seconds": 7.886752871097997,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8083,
+          "txt_sha256": "2eb8f5a7b20f89f7939d56f382c18bf7e6abeef378493e75fcdded71227ad778",
+          "txt_bytes": 493142,
+          "ledger_sha256": "5a8a60ddb1b25852bda3c1fd0f74b2ec64a189fec7ccc6648c5044493ddf964c",
+          "ledger_bytes": 96983,
+          "prefix": null,
+          "seconds": 11.002980434102938,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12827,
+          "txt_sha256": "f47a68264a78c4c9b1c3ccac66660f9770a2aeff6a89c8aebd0a38d0f31b3ec4",
+          "txt_bytes": 785287,
+          "ledger_sha256": "9886c38c9a7026c22d7d5e885951ce57ef36d606d5799d94cebdbd5d23ed4521",
+          "ledger_bytes": 170109,
+          "prefix": null,
+          "seconds": 15.003417717060074,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5828,
+          "txt_sha256": "5fc9b8172881667182f31d310b6b1c987fc364043978c215abb691b9737da5da",
+          "txt_bytes": 354217,
+          "ledger_sha256": "3ad0dd843f2413ddc5aaa6c65a30a4cd0f84dcd8cca3d257d68dc9d4f6f4677b",
+          "ledger_bytes": 69031,
+          "prefix": null,
+          "seconds": 9.692391071934253,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9281,
+          "txt_sha256": "6240903d74ddb41dc19f35887baa60d6aaa0c397f47b5ba9ae73baa0e52806b0",
+          "txt_bytes": 565280,
+          "ledger_sha256": "41e5f08b0f9f73dfe6a40420ab100183e4590475edd1d7d6cf83ee1ef6cfcdc9",
+          "ledger_bytes": 118847,
+          "prefix": null,
+          "seconds": 8.478941685985774,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_ROT_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_ROT",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_ROT_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2073,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12316,
+          "txt_sha256": "78f5800cc323916fe2ae7b0c2d7a5800ac2645736d6656637b37235d624d609f",
+          "txt_bytes": 756570,
+          "ledger_sha256": "d855acf04f58a8ba8d06aa2dc56b0fe5c128d5356d67afd2426496acb91416d8",
+          "ledger_bytes": 156531,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2073,
+            "gt_read": false
+          },
+          "seconds": 16.557036182144657,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18150,
+          "txt_sha256": "88035af06610101bf31c18f8fe93c0556e4aad31e35c1797b44c0de6958ca262",
+          "txt_bytes": 1109282,
+          "ledger_sha256": "24b48d79320ad679cfa489b1d68e3286ecfd8e2da57689ca2a3fc8162cdb929d",
+          "ledger_bytes": 264327,
+          "prefix": null,
+          "seconds": 14.146478682989255,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4484,
+          "txt_sha256": "54382dda530aa26d243e40686ea6e2943dc70a6e615bf3a321543704a55e9866",
+          "txt_bytes": 271521,
+          "ledger_sha256": "9f906f03b800130fd5cf951519f973df982eb5487ca5b79bd52a93e620c3fba1",
+          "ledger_bytes": 51946,
+          "prefix": null,
+          "seconds": 6.164406095864251,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5892,
+          "txt_sha256": "852e76f8443d2e4f5a89ae30190a07eb6c89a6b290c0e90eb4862956d7f07352",
+          "txt_bytes": 359400,
+          "ledger_sha256": "34f84dc6695084785f51a0c0a5175ae3d2e65237d87006580834e41693145026",
+          "ledger_bytes": 72743,
+          "prefix": null,
+          "seconds": 7.480794291943312,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8077,
+          "txt_sha256": "bd185a0c9f08286106b9fba08d9143f9224133678ac765e05175b952a198751d",
+          "txt_bytes": 493356,
+          "ledger_sha256": "9fde8545d0e67497b6d2bfdab09e88acbb636888c4d3ef1fc65a30f632284fd5",
+          "ledger_bytes": 96082,
+          "prefix": null,
+          "seconds": 10.455226599937305,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12798,
+          "txt_sha256": "94936df2aeef9dca941300947d0bb93ece3410aaef65a5eca1d64153c4379cfb",
+          "txt_bytes": 783749,
+          "ledger_sha256": "ac06b3e63db7a68d928756f42f59c8e9dad4c75bed102ae05910229325641b3e",
+          "ledger_bytes": 169056,
+          "prefix": null,
+          "seconds": 14.22905232408084,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5829,
+          "txt_sha256": "9e698b41bb5b947273196c15fa8d2638c75991cf0de8f007b1e64a7ae28dcd6e",
+          "txt_bytes": 354923,
+          "ledger_sha256": "a1250ece133a7e9762a017a5450098c01a0369b868b60a5554046b56dcbb1813",
+          "ledger_bytes": 68840,
+          "prefix": null,
+          "seconds": 9.218748872168362,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9289,
+          "txt_sha256": "ad75f8d63a40557a28c29824a544f52e82ec2c7e00280c7ac2316a865ffd6465",
+          "txt_bytes": 565670,
+          "ledger_sha256": "8e031ca3c8480fc18d138e09902819ad5a86bdfa950ae8680d58bab2caff9937",
+          "ledger_bytes": 117277,
+          "prefix": null,
+          "seconds": 7.918274119030684,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_ROT_s73_PLAIN_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_ROT",
+      "policy": "PLAIN",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_ROT_s73_PLAIN_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2085,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12347,
+          "txt_sha256": "25e28126da3d65629555f63a7f813dfdbead3b7a20476badbe762adb41896880",
+          "txt_bytes": 755358,
+          "ledger_sha256": "b78f3205187a8c8c6435caf8eff23add58bd048d6be099b565d4f20ffd6adf69",
+          "ledger_bytes": 155307,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2085,
+            "gt_read": false
+          },
+          "seconds": 15.829607616877183,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18193,
+          "txt_sha256": "0d391bf7fc3276a90ec69a5c829e13bb5b8dc331a853762b6c976bf2da19b375",
+          "txt_bytes": 1111695,
+          "ledger_sha256": "001c931ce13f671dead99345bc5e6195a8721f95fb908b8751adadf2956ae6b3",
+          "ledger_bytes": 261861,
+          "prefix": null,
+          "seconds": 13.47600472602062,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4490,
+          "txt_sha256": "89803a22285d324b1b480fefe9248bde16c7afb331dbbe826870445c59e4aa2f",
+          "txt_bytes": 271204,
+          "ledger_sha256": "1c7a9985e7ce1c08ad11480c275cea2fddef176be5374d09dff3a3400ccc5707",
+          "ledger_bytes": 51809,
+          "prefix": null,
+          "seconds": 5.984395499108359,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5914,
+          "txt_sha256": "251728dc14f53954b3f00445c2ae5adc27e8550f127bc904c67b3508a2d789ed",
+          "txt_bytes": 358797,
+          "ledger_sha256": "48d770141a1784cf41b8c0b58cc7ae671969003ab91f4d6af2016be7cd2d1265",
+          "ledger_bytes": 72505,
+          "prefix": null,
+          "seconds": 7.237310993019491,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8089,
+          "txt_sha256": "44776e80a260f69df77ad19cf08e6450469a89579293fdf9a42c01f9f1270590",
+          "txt_bytes": 491743,
+          "ledger_sha256": "4ff59068fd12d7e79a51b3ec68958723a34b0e1666d472d5077c929f2977760d",
+          "ledger_bytes": 95729,
+          "prefix": null,
+          "seconds": 10.151392909931019,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12836,
+          "txt_sha256": "128f3c75ea4a8f896bd93d781be04230b531e62080b7a031c50ca02da5e34e6e",
+          "txt_bytes": 786030,
+          "ledger_sha256": "fa276d3d1b69d2d1b98547961d574d8414d6bd5cee5587fc391d40ab6cbc5531",
+          "ledger_bytes": 168862,
+          "prefix": null,
+          "seconds": 13.844310742104426,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "be8a404de45666c90a57c3a362fadb92bb9bbcb36d3bd584027c68dd9774a42e",
+          "txt_bytes": 355057,
+          "ledger_sha256": "0fb2d8f30a58ca467439ce991efdab2012dc648d40d9e636afec958b3413b675",
+          "ledger_bytes": 68274,
+          "prefix": null,
+          "seconds": 8.950801603961736,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9292,
+          "txt_sha256": "0a454f2aba24e0fc76c7ff4c047c82aecde0eac0e725bb7463a08bed122af927",
+          "txt_bytes": 565557,
+          "ledger_sha256": "52be80272f3ac271d5cc9823fc10ea97c1301d44bb73753226c1f446710703e1",
+          "ledger_bytes": 117355,
+          "prefix": null,
+          "seconds": 7.755957049783319,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_ROT_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_ROT",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_ROT_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2077,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12326,
+          "txt_sha256": "c9ea0ce54df60235703a27d6f13fdf5516a88360ca13e65881653088b91fe12b",
+          "txt_bytes": 756127,
+          "ledger_sha256": "b39295612d953f57f91b13e94d9b1ab0a2b57652ab6bdce5420b3d6ca81fcf48",
+          "ledger_bytes": 157647,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2077,
+            "gt_read": false
+          },
+          "seconds": 17.239397566067055,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18131,
+          "txt_sha256": "e07d2be817da58ebda7f94dc0cdac6fb78a5b63b4463595a80392bdcafe63649",
+          "txt_bytes": 1108692,
+          "ledger_sha256": "e59ee31f2cbd46159b1ad66f55606950c5b7588e9b6fd7f21cbcb2c54a008365",
+          "ledger_bytes": 263524,
+          "prefix": null,
+          "seconds": 15.17271582200192,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4488,
+          "txt_sha256": "0d60b91345e2e29d4dbefcebcb4c31090ecd9f933e28977bc231d48c2e2d35bf",
+          "txt_bytes": 271087,
+          "ledger_sha256": "8d4e36831c891a90c18de4d7e255b9cf54f7a96e5fa53c562f2324c160382017",
+          "ledger_bytes": 52633,
+          "prefix": null,
+          "seconds": 6.558698690962046,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5890,
+          "txt_sha256": "74167ff570ba5c2ee2ef8ad3c0eeceb28ec0876310127ee0e7ea62a864fb990b",
+          "txt_bytes": 358901,
+          "ledger_sha256": "742dc0ce0c1f11bd906827af5c1bc85cdb841a228b462551deba07a6c3f60ffa",
+          "ledger_bytes": 73819,
+          "prefix": null,
+          "seconds": 7.993316219886765,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8081,
+          "txt_sha256": "ffd8555d9ea2ff3add7e77eb7c7902a6a53983d76ab3e9f325681167aee7a3e2",
+          "txt_bytes": 492498,
+          "ledger_sha256": "84b6d131d45b832640283aafa36bdeb28490772a956cdfb69a08f8c36896d294",
+          "ledger_bytes": 97191,
+          "prefix": null,
+          "seconds": 11.144946238957345,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12812,
+          "txt_sha256": "ec5f80e9ebb72c8ecf62804cecd46841b0511c1b28a7218b2738ad66df899905",
+          "txt_bytes": 783578,
+          "ledger_sha256": "d89cb14e90a28439e6297f32aa3b7775d07ea7d515f1a2cc62ae9d35120f630b",
+          "ledger_bytes": 169954,
+          "prefix": null,
+          "seconds": 15.192927950061858,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5830,
+          "txt_sha256": "acbe133217fb6bab1962fe73202a137bbd74c93a198a138cbf69a3d6b16489e5",
+          "txt_bytes": 354040,
+          "ledger_sha256": "e726164b6a07eaac76d622217ab3750b54092ce05111ef58523e687cb8a85a5d",
+          "ledger_bytes": 69096,
+          "prefix": null,
+          "seconds": 9.799054965144023,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9280,
+          "txt_sha256": "d58b019363df46f736c6b78ded3166c5fa269e26c20056020f3815c052f3ad6e",
+          "txt_bytes": 565652,
+          "ledger_sha256": "5ded79de28331c2d792b70e4fcd3c7636739c29b684c90c9e804a1f0e973c0f5",
+          "ledger_bytes": 119011,
+          "prefix": null,
+          "seconds": 8.615520004881546,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_ROT_s73_HYBRID_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_ROT",
+      "policy": "HYBRID",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_ROT_s73_HYBRID_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2077,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12326,
+          "txt_sha256": "c9ea0ce54df60235703a27d6f13fdf5516a88360ca13e65881653088b91fe12b",
+          "txt_bytes": 756127,
+          "ledger_sha256": "45de30deb72d86370a21478366463b5afcd568e34aa7aab9d9199871938839bb",
+          "ledger_bytes": 157647,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2077,
+            "gt_read": false
+          },
+          "seconds": 17.232741156127304,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18131,
+          "txt_sha256": "e07d2be817da58ebda7f94dc0cdac6fb78a5b63b4463595a80392bdcafe63649",
+          "txt_bytes": 1108692,
+          "ledger_sha256": "59352d6262120b1b1fd0943aa003bcc04986a98021346ed3983dd49b6a055c0d",
+          "ledger_bytes": 263524,
+          "prefix": null,
+          "seconds": 15.067268527811393,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4488,
+          "txt_sha256": "0d60b91345e2e29d4dbefcebcb4c31090ecd9f933e28977bc231d48c2e2d35bf",
+          "txt_bytes": 271087,
+          "ledger_sha256": "8f5f2d43c83095e130288c4efbe6ba48679b17d7e0a23502aada4189b282cd16",
+          "ledger_bytes": 52633,
+          "prefix": null,
+          "seconds": 6.4910797940101475,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5890,
+          "txt_sha256": "74167ff570ba5c2ee2ef8ad3c0eeceb28ec0876310127ee0e7ea62a864fb990b",
+          "txt_bytes": 358901,
+          "ledger_sha256": "770556b83927db3c66c02e812aabd9ee627417dfd30b2c340f12c5a422a91dad",
+          "ledger_bytes": 73819,
+          "prefix": null,
+          "seconds": 7.8931201649829745,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8081,
+          "txt_sha256": "ffd8555d9ea2ff3add7e77eb7c7902a6a53983d76ab3e9f325681167aee7a3e2",
+          "txt_bytes": 492498,
+          "ledger_sha256": "9f40dc981023458e556a35d3ff7934238eba325d077c71a0749d7f0678e68c12",
+          "ledger_bytes": 97191,
+          "prefix": null,
+          "seconds": 10.97738867602311,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12812,
+          "txt_sha256": "ec5f80e9ebb72c8ecf62804cecd46841b0511c1b28a7218b2738ad66df899905",
+          "txt_bytes": 783578,
+          "ledger_sha256": "bb20321bed4c30c5b727518aaec83812fb50b4b3c6d6f2aa7060a04f8c9eca3d",
+          "ledger_bytes": 169954,
+          "prefix": null,
+          "seconds": 15.00079885404557,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5830,
+          "txt_sha256": "acbe133217fb6bab1962fe73202a137bbd74c93a198a138cbf69a3d6b16489e5",
+          "txt_bytes": 354040,
+          "ledger_sha256": "d807615585614b2ec16f8cf726cf24b64ffcaf10bfd7b9e042ba8481c583309e",
+          "ledger_bytes": 69096,
+          "prefix": null,
+          "seconds": 9.632716147927567,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9280,
+          "txt_sha256": "d58b019363df46f736c6b78ded3166c5fa269e26c20056020f3815c052f3ad6e",
+          "txt_bytes": 565652,
+          "ledger_sha256": "a086a621aad0964736bb27d8499813240452f74d78fe5aacdea55a1cf15a9805",
+          "ledger_bytes": 119011,
+          "prefix": null,
+          "seconds": 8.474000663962215,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_HALF_s73_PLAIN_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_HALF",
+      "policy": "PLAIN",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_HALF_s73_PLAIN_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12334,
+          "txt_sha256": "d84775e965eaa391cec60561460ea628b7a5560192102dade5421be49405aacf",
+          "txt_bytes": 755664,
+          "ledger_sha256": "0174b7e4d28caf4a2f5ca455dc9ae19bc21e64439e38df083b63454703494d12",
+          "ledger_bytes": 156023,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 16.05038215406239,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18173,
+          "txt_sha256": "057d3d5d4b1458821a95e08e6642962ce1ec27f34008c3a2b29ab75bf8227f3c",
+          "txt_bytes": 1111433,
+          "ledger_sha256": "b6c46df55a67e2b6cd56caf674bc55d6ea6172f9323f754f8417b3386985ce0f",
+          "ledger_bytes": 263973,
+          "prefix": null,
+          "seconds": 13.69393471092917,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4489,
+          "txt_sha256": "ef8a243aec430c516383f34e822fc8eb74c46c0c75840c964a30a75f515b8dc7",
+          "txt_bytes": 271150,
+          "ledger_sha256": "597e0356c039e5f58214f29c812747bfee5ce59960944ca91528522780c7ea95",
+          "ledger_bytes": 52101,
+          "prefix": null,
+          "seconds": 6.036149061983451,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5918,
+          "txt_sha256": "5abd85ed64d0a5bf81deaf6f5524955429a622c7c5a6ac97ef5b5afd0f0df23a",
+          "txt_bytes": 359073,
+          "ledger_sha256": "f24dc701856f4274daf1875ece825642ad91f78924a329f1630430fd31fec780",
+          "ledger_bytes": 72842,
+          "prefix": null,
+          "seconds": 7.28974730684422,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8081,
+          "txt_sha256": "26e6cdb85819c7eb2ab11eab41d72aa5737c6a7890ee4336aba4ac777c6d0b9a",
+          "txt_bytes": 493242,
+          "ledger_sha256": "1b0c13e085e3119573b9efb66811ffa7abeaeafa1ddb8b540752fa308918b716",
+          "ledger_bytes": 96314,
+          "prefix": null,
+          "seconds": 10.263656025985256,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12820,
+          "txt_sha256": "6bb92a7d63b87ebacb5ad404a24f27e351a8b9647ee9f85084eb6b92714e51b7",
+          "txt_bytes": 784295,
+          "ledger_sha256": "0d906098982d201d5cb34cf109a27644dc09dd097004ab973e7058eb3cfea49a",
+          "ledger_bytes": 169383,
+          "prefix": null,
+          "seconds": 14.02828381001018,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5840,
+          "txt_sha256": "bd948e70ab65c58cccab1a02c791743ce2a2ae07c547a2d5eb9ed1f4d2d0166d",
+          "txt_bytes": 355057,
+          "ledger_sha256": "f5de09f142aa494dd84ef422c54028f790d6a311e5bf56cbaeaeaea7dfb095b8",
+          "ledger_bytes": 68583,
+          "prefix": null,
+          "seconds": 9.038489921949804,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9287,
+          "txt_sha256": "d8c28bf20f3872ad1c9f0094e0e9a2fcb4f03abf1adaa2e20827018013e42f18",
+          "txt_bytes": 565525,
+          "ledger_sha256": "31dbed3c05b6c783ceabe5c4680cb2f6e210c6731d12886b421425894695f718",
+          "ledger_bytes": 117627,
+          "prefix": null,
+          "seconds": 7.861355172004551,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_HALF_s73_PLAIN_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_HALF",
+      "policy": "PLAIN",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_HALF_s73_PLAIN_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2083,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12342,
+          "txt_sha256": "d31b95bd916339f0ca004c268e00631b80400e68f3d1bb5b3e64e2d9eed0ec2b",
+          "txt_bytes": 755513,
+          "ledger_sha256": "0f6d15245f7f10ed83599f60e499ebfde6db21c77c69bf717817c067f1e84750",
+          "ledger_bytes": 155449,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2083,
+            "gt_read": false
+          },
+          "seconds": 16.434943018015474,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18195,
+          "txt_sha256": "d9cba89efa8b3b3d7c889800f0fa2d5234234e801c77a897920a8edf2564a42e",
+          "txt_bytes": 1112139,
+          "ledger_sha256": "a83d35dc58502f9f7d7610c19bb40677af3ea511d7522c7e4399bc5e15fe98c0",
+          "ledger_bytes": 260382,
+          "prefix": null,
+          "seconds": 13.976151932962239,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4491,
+          "txt_sha256": "70d2b4d020bf6ce569fe5f3cfd51dc83dfb32e3c69cc3afcd74d8cd79c9eea75",
+          "txt_bytes": 271263,
+          "ledger_sha256": "ce9298b4afdf8308361e2049a259e0f4373be2a8bb5224dc08529dd85cb39973",
+          "ledger_bytes": 51825,
+          "prefix": null,
+          "seconds": 6.205909583019093,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5919,
+          "txt_sha256": "64d106853637ee71b8f102ed7057227b788642b34798872cfe82261192a178a8",
+          "txt_bytes": 359464,
+          "ledger_sha256": "d82912e746c0d846bb84922e39b8107b6a233bd15aa1c57b4c61e69da4643060",
+          "ledger_bytes": 72613,
+          "prefix": null,
+          "seconds": 7.4728648259770125,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8086,
+          "txt_sha256": "0792d151857728d7c9d15254d9d0362e58a33949079a9d6e03b42dd8c5a624b1",
+          "txt_bytes": 492582,
+          "ledger_sha256": "f96e8f9e173e411cc18354640d3ac762a12f9bbba572679e5d46c68ff7581b8a",
+          "ledger_bytes": 95844,
+          "prefix": null,
+          "seconds": 10.530592355877161,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12836,
+          "txt_sha256": "20ef1d8469c05aa681eb69b450c4bce3bffd9f21e1193717fa3769e6e43a7703",
+          "txt_bytes": 784854,
+          "ledger_sha256": "6f821bebf03206aef33cbd2add55ea1b9c3389ebc50104c61bc8eaf43a4f9db1",
+          "ledger_bytes": 168391,
+          "prefix": null,
+          "seconds": 14.37605119496584,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5838,
+          "txt_sha256": "afe4174287ae4c2b396a3f5f1ab3cae051aa0a68348da0c344d7f2fb448ee21d",
+          "txt_bytes": 355364,
+          "ledger_sha256": "6c7ba902761ef575b9f9e91895b4f94149124e5e41511df868c6f7559f75e0da",
+          "ledger_bytes": 68545,
+          "prefix": null,
+          "seconds": 9.276330028194934,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9291,
+          "txt_sha256": "cc406a3e723379d3c94a171506b86bd3471b10627966d4ff36fba87b25c2f624",
+          "txt_bytes": 565782,
+          "ledger_sha256": "ba4bf1b8131b54ff463c633fdb5c7a221aea7a16b4458f2a9ac8b21f1b93097e",
+          "ledger_bytes": 117165,
+          "prefix": null,
+          "seconds": 8.04766540392302,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_HALF_s73_HYBRID_AUTO": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_HALF",
+      "policy": "HYBRID",
+      "calibration_mode": "AUTO",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_HALF_s73_HYBRID_AUTO",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2077,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12326,
+          "txt_sha256": "9d359067132712a81f2b5aa6c69e5f9041db9700a75e498c3259f8f49d5be3ad",
+          "txt_bytes": 755484,
+          "ledger_sha256": "723402b371be539971cc5033ee81d1aefe5bf4fb74bf57eb83fb23b55e5c2efa",
+          "ledger_bytes": 157915,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2077,
+            "gt_read": false
+          },
+          "seconds": 18.280440756119788,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18132,
+          "txt_sha256": "411172370d23920f9ed740a464337215930c5d39bfbbca27eb63b924534c64d5",
+          "txt_bytes": 1108344,
+          "ledger_sha256": "723424711faf1f6365752d83f80281b912dda5ec4ef5a9d338b99d2eb3eb0091",
+          "ledger_bytes": 263162,
+          "prefix": null,
+          "seconds": 15.893303093034774,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4487,
+          "txt_sha256": "7d4e40adc90c2d19ffc3b6068fb5413bb0db4117b5105120c9ffbf8339290079",
+          "txt_bytes": 271236,
+          "ledger_sha256": "5cf2f7c845ae3833cc6ef2e9ce646518166c5140d6bcac531e7c2e1355a3aab1",
+          "ledger_bytes": 52753,
+          "prefix": null,
+          "seconds": 6.909958726959303,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5902,
+          "txt_sha256": "1fb5ec47219c12bd42edd8b7e9ad57012e300f5924dd95fe54956fe3a5dd59a6",
+          "txt_bytes": 358285,
+          "ledger_sha256": "109a72060501e9c459ceeeae407a4f2d1f6fc7f9bf82bdcb6d679b90721d99df",
+          "ledger_bytes": 73628,
+          "prefix": null,
+          "seconds": 8.364497866015881,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8087,
+          "txt_sha256": "13e1f30e797e2117739ecc3b7f6c3dc91f2ef97c52cdfeffca50ad1d7a70b24b",
+          "txt_bytes": 491918,
+          "ledger_sha256": "ea36493d4afcd5fe439e843296962e52ab33431637f8b6923f980e9a9a64652c",
+          "ledger_bytes": 97215,
+          "prefix": null,
+          "seconds": 11.703867432894185,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12832,
+          "txt_sha256": "68e64f28f9b49b45b1a1946ff95753dc106fcb0b6d566745849ce75c2e2ae25d",
+          "txt_bytes": 784751,
+          "ledger_sha256": "463fedeb437fccbbce3174da675fee5ef653c9ce8e72d012b46093e03ac163bc",
+          "ledger_bytes": 170197,
+          "prefix": null,
+          "seconds": 15.903292530914769,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5835,
+          "txt_sha256": "28e79a65b96315d917c8b289f74c3456fe93cd2d658886871e6de87bc4d5a073",
+          "txt_bytes": 354073,
+          "ledger_sha256": "39e1f8949dbfce018f044559a625f6a7d192896aa65b5ae4f1c756a0583a3f22",
+          "ledger_bytes": 69103,
+          "prefix": null,
+          "seconds": 10.336747683119029,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9281,
+          "txt_sha256": "4ef727794ac8c1d78dd051fdf7d4b5c572bdd1fbaa3ba1ab849d7a76e6770b64",
+          "txt_bytes": 565511,
+          "ledger_sha256": "1f5e22e7075ff4d4f3241100032032a4eadd1c72c4348b7bea497ac1a72aa768",
+          "ledger_bytes": 119159,
+          "prefix": null,
+          "seconds": 8.99491470400244,
+          "gt_read": false
+        }
+      }
+    },
+    "D_V_HALF_s73_HYBRID_FIXED": {
+      "scope": "D",
+      "seed": 73,
+      "arm": "V_HALF",
+      "policy": "HYBRID",
+      "calibration_mode": "FIXED",
+      "trackers": "/media/imc/data/mot-data/runs/s52_neighbor_value_v1_1_20261219/attempts/r4/stage_d/rollouts/D_V_HALF_s73_HYBRID_FIXED",
+      "gt_read": false,
+      "prefix": {
+        "status": "PASS",
+        "sequence": "dancetrack0012",
+        "frames": 200,
+        "rows": 2073,
+        "gt_read": false
+      },
+      "sequences": {
+        "dancetrack0012": {
+          "frames": 1203,
+          "rows": 12317,
+          "txt_sha256": "fd78b9831e62794ec9cd160d45ef7dd5c92d0bbcba5fcfbbdae40b065ea37e81",
+          "txt_bytes": 756085,
+          "ledger_sha256": "d45fa23bf8ea0c319f1569d235faf10fb9666227bfea2b5978b26f16d916b761",
+          "ledger_bytes": 157463,
+          "prefix": {
+            "status": "PASS",
+            "sequence": "dancetrack0012",
+            "frames": 200,
+            "rows": 2073,
+            "gt_read": false
+          },
+          "seconds": 17.370828622952104,
+          "gt_read": false
+        },
+        "dancetrack0020": {
+          "frames": 583,
+          "rows": 18127,
+          "txt_sha256": "84a7a7288452d8768cc20b81e73d4bb10216305b1b06f4d123d165a6a0cb374d",
+          "txt_bytes": 1108353,
+          "ledger_sha256": "53b2033c3eaf35449c89897fd918f17d78ce7327b549522ec3cdcd8b18cc2c2d",
+          "ledger_bytes": 261860,
+          "prefix": null,
+          "seconds": 15.28276714286767,
+          "gt_read": false
+        },
+        "dancetrack0024": {
+          "frames": 763,
+          "rows": 4487,
+          "txt_sha256": "7d4e40adc90c2d19ffc3b6068fb5413bb0db4117b5105120c9ffbf8339290079",
+          "txt_bytes": 271236,
+          "ledger_sha256": "52507cf331aafd41fca5fc95cf1cb4425716a9f4d4bf2b1c04fa03e00a2fe70b",
+          "ledger_bytes": 52488,
+          "prefix": null,
+          "seconds": 6.558308944804594,
+          "gt_read": false
+        },
+        "dancetrack0033": {
+          "frames": 803,
+          "rows": 5882,
+          "txt_sha256": "b909b86c3e51e772f58a5a3d21febd1bdf795bd5c0d80711b71b80f90cfba276",
+          "txt_bytes": 358323,
+          "ledger_sha256": "38de3161ccd50a3fdf4b765820ec876266b233de6b104eb9a57a5c88405e55b0",
+          "ledger_bytes": 73684,
+          "prefix": null,
+          "seconds": 8.00220293388702,
+          "gt_read": false
+        },
+        "dancetrack0037": {
+          "frames": 1203,
+          "rows": 8079,
+          "txt_sha256": "4ca0280c6fdbfd59ca4c019803653773b9ba86e4287abf3cdbf04af5ffed6cc0",
+          "txt_bytes": 493897,
+          "ledger_sha256": "bbed502a1fc6e7dc06258768a063507dccf9c5c1665f304a022ac0e591e10641",
+          "ledger_bytes": 97198,
+          "prefix": null,
+          "seconds": 11.164099503075704,
+          "gt_read": false
+        },
+        "dancetrack0044": {
+          "frames": 1203,
+          "rows": 12821,
+          "txt_sha256": "0860e0a31fbbde8a90a4fd0e5dc5b8b31edbce4faa221ca5c46d7bf8e3b1bb45",
+          "txt_bytes": 783831,
+          "ledger_sha256": "3f145cee30d46e689f86826c0363fd1bca70e10b954329a3b6d640d12c874f24",
+          "ledger_bytes": 169798,
+          "prefix": null,
+          "seconds": 15.243326280033216,
+          "gt_read": false
+        },
+        "dancetrack0053": {
+          "frames": 1204,
+          "rows": 5833,
+          "txt_sha256": "d8fc8a1fe17ed2fa7cd0988203e80e4a690a217ec7a3bc0f15ce9815d99b2cb2",
+          "txt_bytes": 354123,
+          "ledger_sha256": "78f47c22cd0d5977ef800444473af9ef00e5a0bf4dde439968a69bdb244d880e",
+          "ledger_bytes": 68885,
+          "prefix": null,
+          "seconds": 9.777237116126344,
+          "gt_read": false
+        },
+        "dancetrack0086": {
+          "frames": 603,
+          "rows": 9280,
+          "txt_sha256": "2bcce9ee18df5f7ea9f0f3e584d4c21b5c99951027c86bc9afbed3004fdf97d0",
+          "txt_bytes": 565569,
+          "ledger_sha256": "99c778b3255e94df4dd8c2a2beaadc0a89809bd6f9483d095b217c1b90fd4185",
+          "ledger_bytes": 119007,
+          "prefix": null,
+          "seconds": 8.584368725074455,
+          "gt_read": false
+        }
+      }
+    }
+  }
+}

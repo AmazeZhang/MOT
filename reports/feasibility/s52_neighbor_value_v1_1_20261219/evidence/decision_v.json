@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-19T13:18:02.988184+08:00",
+  "mode": "V",
+  "P_complete": true,
+  "F_complete": false,
+  "P_verdict": {
+    "PLAIN": true,
+    "HYBRID": true
+  },
+  "P_gates": {
+    "PLAIN_HOTA": {
+      "value": 2.1031479040781655,
+      "threshold": 0.5,
+      "op": ">=",
+      "passed": true
+    },
+    "PLAIN_AssA": {
+      "value": 2.960271636644999,
+      "threshold": 0.8,
+      "op": ">=",
+      "passed": true
+    },
+    "PLAIN_joint": {
+      "value": 3,
+      "threshold": 2,
+      "op": ">=",
+      "passed": true
+    },
+    "PLAIN_fixed_HOTA": {
+      "value": 2.1031479040781655,
+      "threshold": 0,
+      "op": ">",
+      "passed": true
+    },
+    "PLAIN_fixed_AssA": {
+      "value": 2.960271636644999,
+      "threshold": 0,
+      "op": ">",
+      "passed": true
+    },
+    "HYBRID_HOTA": {
+      "value": 0.990515947341919,
+      "threshold": 0.5,
+      "op": ">=",
+      "passed": true
+    },
+    "HYBRID_AssA": {
+      "value": 1.528310775756836,
+      "threshold": 0.8,
+      "op": ">=",
+      "passed": true
+    },
+    "HYBRID_joint": {
+      "value": 2,
+      "threshold": 2,
+      "op": ">=",
+      "passed": true
+    },
+    "HYBRID_fixed_HOTA": {
+      "value": 0.908126433690389,
+      "threshold": 0,
+      "op": ">",
+      "passed": true
+    },
+    "HYBRID_fixed_AssA": {
+      "value": 1.3334761063257854,
+      "threshold": 0,
+      "op": ">",
+      "passed": true
+    }
+  },
+  "F_verdict": null,
+  "F_gates": null
+}

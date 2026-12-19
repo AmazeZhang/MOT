@@ -1,12 +1,27 @@
 # Latest Experiment Handoff
 
-## 当前 · 2026-12-18 · S52 v1 邻框取值与跨策略复核 · 待用户下发
+## 当前 · 2026-12-19 · S52 v1.1 邻框取值与跨策略复核 · `COMPLETED`（`D` 关闭新设计，`P` 双策略复核通过）
 
-[正式任务书](S52_NEIGHBOR_VALUE_TASK.md) · [冻结设计](../../manifests/protocols/s52_neighbor_value_v1_20261218.yaml) · [新模型](../../scripts/s52_neighbor.py) · [矩阵与判门](../../scripts/s52_design.py) · [研究依据](../research/after_s51_20261218.md)
+[权威回传](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/README.md) · [运行清单](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/run_manifest.json) · [冻结门](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/gates.csv) · [配对摘要](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/paired_summary.csv) · [v1.1 任务书](S52_NEIGHBOR_VALUE_V1_1.md) · [v1.1 协议](../../manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml)
 
-用户正式下发后按任务书第 2 节领取，执行 A0 → A1 → D → P → 条件 F → V → R。D 六组开发，P 独立三种子同期复核原 VisRoute，只有 D 系统与归因双门通过才可启动 F 新模型三种子确认。V 在所有获准的 val 预测封存后一次评分，R 交付后停。旧草案、S50、S51 均非待执行任务。
+`s52_v11_r4` 在服务器 `tmux` 完成 `A0 → A1 → D(复用 r3 拟合/标定/推理 + 4 组测速 + TrackEval) → P → V → R`。完成 `12` 次拟合（6 次复用于 `r3` + 6 次新 `P` 拟合）、`24` 组 `AUTO` 标定、`40/70` 总体与 `626/1376` 逐视频正式分数（`metric_export_max_abs_error = 0.0`、`artifacts.json` `35/35` 文件 SHA-256 验证通过，本地独立复算 `s52_design.evaluate` 逐项精确吻合）。`v1.1` 耗时 `120.6 min`、`7.903 GPUh`（含 `r3` 复用前序 `6.242 GPUh` 合计 `14.145 GPUh`），物理卡 `0/5` 零探测、零硬件故障。
 
-预算从首次领取计 12 小时、54 GPUh、40 GiB，含所有兼容尝试，末 45 分钟留给报告。只用核验后的物理 1/2/3/4/6/7 UUID，禁止 0/5 及全卡探测，持久会话运行。已验 CPU 合成接线，服务器仍需实现调度与导出，并完成真实资产、运行命令和依赖锁定。未开始正式训练，尚无权威结果。预定报告目录 `reports/feasibility/s52_neighbor_value_v1_20261218/`。
+- **Stage D (`dev8`) · `{'reference': 'HYBRID', 'passed': False}` → `F = NOT_RUN / GATE_STOP`：** `V_OUT/HYBRID/AUTO` 为 `57.837 HOTA`（AssA `39.644`、IDF1 `57.283`、IDSW `568`），低于同轮 `BASE/HYBRID/AUTO`（`59.190`、AssA `41.415`、IDSW `601`）及 `KV_OUT`（`58.852`）、`V_ROT`（`58.214`）；`FIXED` 下亦负向（`ΔHOTA = -1.766`）。按框几何裁剪邻框 `V` 值的提案在 `D` 按门关闭，未启动 `F`。 [测速记录](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/evidence/speed_profile.json)
+- **Stage P (`val25`, 独立三种子) · `{'PLAIN': True, 'HYBRID': True}`：** 同轮 `BASE`（K=3）相对 `K0` 在 `PLAIN/AUTO` 下三种子均值 `+2.103 HOTA`、`+2.960 AssA`、`+2.517 IDF1`（3/3 双正，18/25 段胜，固定 `BASE` 阈值同为 `+2.103 / +2.960`）；在 `HYBRID/AUTO` 下均值 `+0.991 HOTA`、`+1.528 AssA`、`+1.245 IDF1`（2/3 双正，14/25 段胜，固定 `BASE` 阈值 `+0.908 / +1.333`）。两套策略 `10/10` 项冻结门全部通过，支持“邻框（K=3 相对 K=0）增量在 `PLAIN` 与 `HYBRID` 两套策略下均成立”（注：`val25` 已反复开发、三种子仅作描述）。 [诊断](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/diagnostics.json) · [案例](../../reports/feasibility/s52_neighbor_value_v1_1_20261219/cases.jsonl)
+
+**研究复核完成**　[核验与结论](../research/s52_review_20261219.md) · [含固定标定的逐种子差值](../research/s52_paired_20261219.csv)。服务器原始评分与导出 5,994 个值一致。PLAIN 与 S51 同种子完全复现，HYBRID 种子 73 两项负向。D 关闭、F 按门跳过、P 接受。下一步由论文主笔保留 PLAIN 主表，附录补 HYBRID 两种标定及逐种子差异。路径讨论稿未下发，服务器无待执行任务。
+
+## 历史 · 2026-12-19 · S52 v1 邻框取值与跨策略复核 · `FAILED / INCONCLUSIVE`（止于 Stage D 测速，已由 v1.1 接续）
+
+[停机报告](../../reports/feasibility/s52_neighbor_value_v1_20261218/README.md) · [运行清单](../../reports/feasibility/s52_neighbor_value_v1_20261218/run_manifest.json) · [正式任务书](S52_NEIGHBOR_VALUE_TASK.md) · [冻结设计](../../manifests/protocols/s52_neighbor_value_v1_20261218.yaml) · [拟合汇总](../../reports/feasibility/s52_neighbor_value_v1_20261218/evidence/fit_summary.csv)
+
+通过 SSH 在 `mot-gpu` 拉取 `51bc601` 后执行至 `r3`（`r0`/`r1` 止于 A0，0 GPUh；`r2` 止于 A1 空张量对拍，0.001 GPUh；`3/3` 兼容修复额度已用尽）。`r3` 在 `tmux` 会话 `s52_r3` 内通过 `A0`（65 份缓存、零 GT）与 `A1`（GPU 1 全部对拍、7×12 步梯度并集与 `32.50 GPUh` / `400.1 min` 投影），并在允许物理卡 `1,2,3,4,6,7` 上完成 **Stage D 全部 6 组 6 轮拟合（33,366 步/组）、12 组标定（324 候选）及 22 组 `dev8` 盲态推理（176 段 + 200 帧截断）**，累计 `6.242 GPUh`、`76.0 min`，`dev8` 与 `val25` GT 均为 0 读取。
+
+于 `01:21:07+08:00` 在 GPU 1 `d_prof_BASE_PLAIN`（`dancetrack0012` 第 603 帧）因 `s52_online.py` 对实时 `StageBDetector`（PyTorch 2.6.0）与 S26 缓存（PyTorch 2.5）设置 `np.allclose(..., atol=1e-4, rtol=1e-4)` 停机（CPU 复核第 603 帧第 0 框 `y2` 差 `0.26 px`，相对差 `3.0e-4`）。`Stage R` 已导出 22 份报告文件并逐一核验 `artifacts.json` SHA-256；`0/70` 总体与 `0/1376` 逐视频均为 `NOT_RUN`。物理卡 0/5 零探测。
+
+**研究复核 · 2026-12-19**　已在服务器只读校验 6 份末轮权重及步日志、12 份标定与 22 组推理回执。176 对轨迹及账本哈希一致，166,430 帧次重建 1,692,245 行逐段多重集完全一致。未见正式 D 盲锁和评分文件。仅能判定产物可供复用。详见[复核记录](../progress_log.md#s52-r3-review)。
+
+**下一步**　由用户在执行端安排 v1.1 工程续跑，先记录新版本、尝试 ID、修复和时间预算，保留 r0..r3 与原报告。修复测速、D 判定路径和 V 目录冲突，通过合成测试后重新验哈希、生成 D 盲锁，按原科学门继续。原 v1 的 3 次修复额度已用完，原窗口截止 12:05:07 +08:00，不能自动顺延。本次研究复核未启动续跑。
 
 ## 历史 · 2026-12-18 · S51 v1.2 VisRoute 邻框消融 · `COMPLETED / NEIGHBOR_INCREMENT_SUPPORTED`
 

@@ -1,0 +1,2240 @@
+{
+  "status": "PASS",
+  "at": "2026-12-19T11:24:20.873403+08:00",
+  "physical_gpu": 1,
+  "parity": {
+    "status": "PASS",
+    "parity_max_diffs": {
+      "empty": {
+        "BASE": 0.0,
+        "K_OUT": 0.0,
+        "V_OUT": 0.0,
+        "KV_OUT": 0.0,
+        "V_ROT": 0.0,
+        "V_HALF": 0.0,
+        "K0": 0.0
+      },
+      "single": {
+        "BASE": 0.0,
+        "K_OUT": 0.0,
+        "V_OUT": 0.0,
+        "KV_OUT": 0.0,
+        "V_ROT": 0.0,
+        "V_HALF": 0.0,
+        "K0": 0.0
+      },
+      "non_overlap": {
+        "BASE": 0.0,
+        "K_OUT": 3.5762786865234375e-07,
+        "V_OUT": 3.5762786865234375e-07,
+        "KV_OUT": 0.0,
+        "V_ROT": 3.5762786865234375e-07,
+        "V_HALF": 3.5762786865234375e-07,
+        "K0": 2.384185791015625e-07
+      },
+      "identical_boxes": {
+        "BASE": 0.0,
+        "K_OUT": 2.384185791015625e-07,
+        "V_OUT": 2.384185791015625e-07,
+        "KV_OUT": 0.0,
+        "V_ROT": 2.384185791015625e-07,
+        "V_HALF": 2.384185791015625e-07
+      },
+      "no_valid_neighbors_disjoint": {
+        "BASE": 0.0,
+        "K_OUT": 3.5762786865234375e-07,
+        "V_OUT": 3.5762786865234375e-07,
+        "KV_OUT": 0.0,
+        "V_ROT": 3.5762786865234375e-07,
+        "V_HALF": 3.5762786865234375e-07,
+        "K0": 2.384185791015625e-07
+      }
+    },
+    "k0_key_len": 4,
+    "v_out_max_value_delta": 0.9158269166946411,
+    "v_half_max_err": 1.1920928955078125e-07,
+    "v_rot_same_kept_counts": true,
+    "group_isolation": true
+  },
+  "smoke_fits": {
+    "BASE": {
+      "steps": 12,
+      "elapsed_seconds": 1.1097193609457463,
+      "steady_seconds_per_step": 0.08637720486149192,
+      "peak_bytes": 56942592,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123228
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "K_OUT": {
+      "steps": 12,
+      "elapsed_seconds": 1.1627536350861192,
+      "steady_seconds_per_step": 0.09551876463228837,
+      "peak_bytes": 58862080,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123228
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "V_OUT": {
+      "steps": 12,
+      "elapsed_seconds": 1.0338890561833978,
+      "steady_seconds_per_step": 0.07988904425292276,
+      "peak_bytes": 58862080,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123999
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "KV_OUT": {
+      "steps": 12,
+      "elapsed_seconds": 0.896794016007334,
+      "steady_seconds_per_step": 0.07371174800209701,
+      "peak_bytes": 58337792,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123999
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "V_ROT": {
+      "steps": 12,
+      "elapsed_seconds": 0.9118936671875417,
+      "steady_seconds_per_step": 0.07509163825307041,
+      "peak_bytes": 58862080,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123485
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "V_HALF": {
+      "steps": 12,
+      "elapsed_seconds": 0.902830186067149,
+      "steady_seconds_per_step": 0.07392444837023504,
+      "peak_bytes": 58862080,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 123228
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    },
+    "K0": {
+      "steps": 12,
+      "elapsed_seconds": 0.7226502399425954,
+      "steady_seconds_per_step": 0.05908354462007992,
+      "peak_bytes": 55310336,
+      "gradient_union": {
+        "position": {
+          "trainable": 6272,
+          "nonzero_finite_union": 6272
+        },
+        "project": {
+          "trainable": 33408,
+          "nonzero_finite_union": 33408
+        },
+        "context_geometry": {
+          "trainable": 17152,
+          "nonzero_finite_union": 17152
+        },
+        "spatial_attention": {
+          "trainable": 66048,
+          "nonzero_finite_union": 66048
+        },
+        "spatial_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "spatial_mlp": {
+          "trainable": 65920,
+          "nonzero_finite_union": 65920
+        },
+        "output_norm": {
+          "trainable": 256,
+          "nonzero_finite_union": 256
+        },
+        "time_embedding": {
+          "trainable": 16896,
+          "nonzero_finite_union": 16896
+        },
+        "temporal": {
+          "trainable": 132480,
+          "nonzero_finite_union": 122971
+        },
+        "pair": {
+          "trainable": 17665,
+          "nonzero_finite_union": 17665
+        },
+        "visibility": {
+          "trainable": 129,
+          "nonzero_finite_union": 129
+        }
+      },
+      "raw_sample_stream_sha256": "62b649c12a07bd70929c75056a57683bdc3be9f73fb0a4ef403be04f16a59e10"
+    }
+  },
+  "prefix_200_dancetrack0001": {
+    "PLAIN": {
+      "rows": 1391,
+      "frames": 200,
+      "gt_read": false,
+      "status": "PASS"
+    },
+    "HYBRID": {
+      "rows": 1391,
+      "frames": 200,
+      "gt_read": false,
+      "status": "PASS"
+    }
+  },
+  "gt_access_events": [
+    {
+      "at": "2026-12-19T11:24:05.119576+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.122335+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.134893+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.136673+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.159249+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.160990+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.186789+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.188420+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.204450+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.206189+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.231222+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.233093+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.263835+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.265670+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.296523+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.298024+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.306312+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.307926+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.326975+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.328500+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.336719+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.338332+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.353325+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.355434+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.392665+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.394468+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.417441+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.419335+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.445545+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.447137+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.458274+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.459918+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.474355+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.475851+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.483288+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.484906+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.499763+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.501413+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.516653+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.518291+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.533048+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.534701+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.549502+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.551236+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.571401+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.573054+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.587455+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.589030+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.602263+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.603888+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.617118+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.619018+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.647908+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.649803+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.678391+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.680436+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.715532+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.717351+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.742510+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.744650+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.781247+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.782903+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.803150+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:05.827310+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:06.985999+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:06.987774+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.000245+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.001984+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.024380+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.026149+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.051181+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.052805+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.069376+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.071096+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.096446+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.098262+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.129029+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.130830+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.161579+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.163066+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.171544+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.173144+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.192551+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.194014+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.202453+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.204032+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.218913+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.220783+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.257505+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.259225+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.281709+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.283461+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.309051+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.310561+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.321817+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.323392+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.405533+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.407219+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.414730+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.416343+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.431269+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.432857+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.448216+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.449771+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.464793+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.466373+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.481120+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.482731+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.502806+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.504370+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.518872+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.520423+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.533762+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.535294+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.548644+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.550402+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.579132+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.580927+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.609648+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.611539+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.646202+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.647945+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.673185+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.675094+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.711412+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.713038+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.733399+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:07.734942+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.946618+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.948506+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.961017+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.962754+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.985315+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:08.987034+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.012339+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.013941+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.030363+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.032101+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.057603+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.059424+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.089725+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.091529+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.122036+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.123551+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.131996+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.133622+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.153074+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.154543+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.162709+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.164280+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.179211+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.181104+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.217580+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.219259+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.241736+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.243439+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.269242+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.270760+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.281829+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.283391+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.297598+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.299047+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.306727+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.308304+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.323068+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.324626+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.339662+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.341211+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.356082+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.357634+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.372310+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.373936+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.394192+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.395750+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.410180+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.411744+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.424988+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.426521+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.439987+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.441757+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.470091+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.471869+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.500609+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.502484+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.537115+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.538815+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.563782+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.565676+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.602380+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.604034+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.624145+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:09.625705+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.706116+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.707869+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.720290+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.722000+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.744586+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.746341+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.771248+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.772822+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.789299+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.791014+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.816121+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.817928+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.848541+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.850358+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.880897+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.882365+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.890778+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.892395+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.912168+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.913645+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.921835+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.923400+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.938494+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.940402+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.977105+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:10.978808+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.001746+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.003474+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.028811+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.030316+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.041517+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.043047+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.057402+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.058869+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.066305+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.067847+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.082872+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.084445+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.099804+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.101338+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.116009+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.117546+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.132300+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.133932+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.154538+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.156107+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.170528+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.172075+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.185383+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.186910+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.200026+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.201790+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.230421+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.232200+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.261675+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.263542+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.298582+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.300293+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.325826+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.327761+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.364105+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.365760+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.386455+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:11.388032+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.332106+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.333890+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.346087+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.347793+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.370911+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.372672+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.397598+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.399196+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.415385+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.417085+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.442176+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.443997+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.552947+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.554978+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.585633+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.587154+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.595401+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.597027+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.616834+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.618317+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.626673+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.628251+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.643099+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.645006+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.682713+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.684402+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.706674+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.708408+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.734496+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.736017+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.747338+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.748885+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.763707+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.765157+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.772751+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.774282+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.789059+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.790624+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.805664+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.807238+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.822025+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.823595+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.838205+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.839813+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.859874+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.861437+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.876009+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.877555+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.890667+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.892192+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.905518+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.907300+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.935907+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.937679+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.966319+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:12.968183+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.002622+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.004326+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.029778+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.031744+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.068322+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.069978+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.090731+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:13.092302+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.050810+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.052543+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.064996+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.066751+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.089570+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.091344+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.116285+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.117875+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.134630+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.136333+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.162028+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.163841+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.194309+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.196123+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.226524+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.228015+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.236281+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.237882+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.257269+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.258768+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.267006+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.268577+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.283506+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.285398+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.323050+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.324777+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.347411+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.349141+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.374619+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.376116+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.387214+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.388749+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.403097+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.404550+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.412077+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.413625+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.428436+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.429995+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.445420+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.446987+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.461807+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.463371+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.478534+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.480214+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.501048+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.502638+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.517310+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.518861+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.531988+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.533511+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.547000+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.548799+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.577782+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.579547+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.608819+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.610680+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.646281+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.648066+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.673941+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.675919+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.713099+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.714741+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.735268+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:14.736820+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.686902+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.688656+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0001/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.700982+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.702701+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0002/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.726010+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.727805+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0006/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.752899+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.754494+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0008/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.770910+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.772610+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0015/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.798319+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.800143+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0016/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.830651+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.832472+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0023/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.864182+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.865665+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0027/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.874132+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.875749+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0029/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.894516+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.895975+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0032/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.904279+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.905822+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0039/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.920743+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.922619+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0045/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.959944+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.961625+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0049/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.983951+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:15.985666+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0051/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.011954+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.013507+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0052/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.024730+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.026282+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0055/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.040495+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.041917+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0057/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.049539+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.051121+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0061/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.066049+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.067617+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0062/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.083121+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.084674+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0066/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.099456+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.100995+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0068/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.116095+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.117712+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0069/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.137776+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.139330+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0072/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.154001+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.155527+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0074/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.168613+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.170119+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0075/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.183315+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.185038+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0080/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.213583+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.215366+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0082/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.244330+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.246187+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0083/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.281188+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.282879+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0087/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.376015+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.378160+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0096/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.415037+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.416743+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0098/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.437028+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    },
+    {
+      "at": "2026-12-19T11:24:16.438590+08:00",
+      "path": "/media/imc/data/mot-data/datasets/dancetrack/train/dancetrack0099/gt/gt.txt"
+    }
+  ]
+}

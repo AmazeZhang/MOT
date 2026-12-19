@@ -1,0 +1,43 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s52_neighbor_value_v1_1_20261219",
+  "attempt": "r4",
+  "status": "COMPLETED",
+  "stage": "R",
+  "protocol": {
+    "path": "manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml",
+    "sha256": "1da2873b1eb534aa1377038a40f47d4afff6628841cc0b798d5805b162fa09fa"
+  },
+  "code": {
+    "commit": "51bc601c1985ca5c888cadf8f74349850fb26927",
+    "dirty": true
+  },
+  "decisions": {
+    "D": {
+      "reference": "HYBRID",
+      "passed": false
+    },
+    "P": {
+      "PLAIN": true,
+      "HYBRID": true
+    },
+    "F": "NOT_RUN / GATE_STOP"
+  },
+  "resources": {
+    "gpu_seconds": 28452.496240252396,
+    "gpu_hours": 7.903471177847888,
+    "wall_seconds": 7237.112811977975,
+    "max_gpu_hours": 54,
+    "max_wall_minutes": 720
+  },
+  "coverage": {
+    "planned_aggregate": 70,
+    "completed_aggregate": 40,
+    "planned_per_sequence": 1376,
+    "completed_per_sequence": 626,
+    "completed_fits": 12,
+    "completed_calibrations": 24
+  },
+  "stop_reason": "Completed planned execution",
+  "exported_at": "2026-12-19T13:24:14.847737+08:00"
+}

@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-19T01:21:07.567105+08:00",
+  "terminal_status": "FAILED",
+  "last_stage": "R",
+  "stop_reason": "D stopped: Worker d_prof_BASE_PLAIN exited 1:\n/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)\n  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s52_worker.py\", line 342, in <module>\n    main()\n  File \"/home/imc/yzy/MOT/scripts/s52_worker.py\", line 325, in main\n    profile_group(\n  File \"/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/imc/yzy/MOT/scripts/s52_online.py\", line 397, in profile_group\n    raise RuntimeError(f\"Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}\")\nRuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603",
+  "f_skip_reason": "",
+  "wall_seconds": 4560.232267341111,
+  "gpu_seconds": 22476.445631643757,
+  "hardware_fault": false
+}

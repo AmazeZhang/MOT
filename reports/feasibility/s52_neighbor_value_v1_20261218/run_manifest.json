@@ -1,0 +1,37 @@
+{
+  "schema_version": "mot-report-v1",
+  "experiment_id": "s52_neighbor_value_v1_20261218",
+  "attempt": "r3",
+  "status": "FAILED",
+  "stage": "R",
+  "protocol": {
+    "path": "manifests/protocols/s52_neighbor_value_v1_20261218.yaml",
+    "sha256": "07443da8746a178d79999c9be9d2367132d2b378342b699176b2a4c587610fcd"
+  },
+  "code": {
+    "commit": "51bc601c1985ca5c888cadf8f74349850fb26927",
+    "dirty": true
+  },
+  "decisions": {
+    "D": "NOT_RUN",
+    "P": "NOT_RUN",
+    "F": "NOT_RUN"
+  },
+  "resources": {
+    "gpu_seconds": 22471.267885639565,
+    "gpu_hours": 6.242018857122101,
+    "wall_seconds": 4560.232267341111,
+    "max_gpu_hours": 54,
+    "max_wall_minutes": 720
+  },
+  "coverage": {
+    "planned_aggregate": 70,
+    "completed_aggregate": 0,
+    "planned_per_sequence": 1376,
+    "completed_per_sequence": 0,
+    "completed_fits": 6,
+    "completed_calibrations": 12
+  },
+  "stop_reason": "D stopped: Worker d_prof_BASE_PLAIN exited 1:\n/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)\n  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]\nTraceback (most recent call last):\n  File \"/home/imc/yzy/MOT/scripts/s52_worker.py\", line 342, in <module>\n    main()\n  File \"/home/imc/yzy/MOT/scripts/s52_worker.py\", line 325, in main\n    profile_group(\n  File \"/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py\", line 116, in decorate_context\n    return func(*args, **kwargs)\n  File \"/home/imc/yzy/MOT/scripts/s52_online.py\", line 397, in profile_group\n    raise RuntimeError(f\"Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}\")\nRuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603",
+  "exported_at": "2026-12-19T01:21:07.686641+08:00"
+}

@@ -1,0 +1,551 @@
+stage,scope_id,condition,arm,seed,policy,cal_mode,sequence,status,num_frames,HOTA,AssA,IDF1,DetA,IDSW,MOTA,FP,FN,Frag,high_overlap_idsw,after_gap_idsw,source_locator,missing_reason
+dev8,DanceTrack_motion_dev8,D_BASE_s73_PLAIN_AUTO,BASE,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_BASE_s73_HYBRID_AUTO,BASE,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_K_OUT_s73_PLAIN_AUTO,K_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_K_OUT_s73_PLAIN_FIXED,K_OUT,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_K_OUT_s73_HYBRID_AUTO,K_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_K_OUT_s73_HYBRID_FIXED,K_OUT,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_OUT_s73_PLAIN_AUTO,V_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_OUT_s73_PLAIN_FIXED,V_OUT,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_OUT_s73_HYBRID_AUTO,V_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_OUT_s73_HYBRID_FIXED,V_OUT,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_KV_OUT_s73_PLAIN_AUTO,KV_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_KV_OUT_s73_PLAIN_FIXED,KV_OUT,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_KV_OUT_s73_HYBRID_AUTO,KV_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_KV_OUT_s73_HYBRID_FIXED,KV_OUT,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_ROT_s73_PLAIN_AUTO,V_ROT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_ROT_s73_PLAIN_FIXED,V_ROT,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_ROT_s73_HYBRID_AUTO,V_ROT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_ROT_s73_HYBRID_FIXED,V_ROT,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_HALF_s73_PLAIN_AUTO,V_HALF,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_HALF_s73_PLAIN_FIXED,V_HALF,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_HALF_s73_HYBRID_AUTO,V_HALF,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+dev8,DanceTrack_motion_dev8,D_V_HALF_s73_HYBRID_FIXED,V_HALF,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,7565,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s13_PLAIN_AUTO,BASE,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s13_HYBRID_AUTO,BASE,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s13_PLAIN_AUTO,K0,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s13_PLAIN_FIXED,K0,13,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s13_HYBRID_AUTO,K0,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s13_HYBRID_FIXED,K0,13,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s37_PLAIN_AUTO,BASE,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s37_HYBRID_AUTO,BASE,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s37_PLAIN_AUTO,K0,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s37_PLAIN_FIXED,K0,37,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s37_HYBRID_AUTO,K0,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s37_HYBRID_FIXED,K0,37,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s73_PLAIN_AUTO,BASE,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_BASE_s73_HYBRID_AUTO,BASE,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s73_PLAIN_AUTO,K0,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s73_PLAIN_FIXED,K0,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s73_HYBRID_AUTO,K0,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+bridge,DanceTrack_val25,PF_K0_s73_HYBRID_FIXED,K0,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,"D stopped: Worker d_prof_BASE_PLAIN exited 1:
+/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/functional.py:539: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:3637.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 342, in <module>
+    main()
+  File ""/home/imc/yzy/MOT/scripts/s52_worker.py"", line 325, in main
+    profile_group(
+  File ""/home/imc/anaconda3/envs/mot-det/lib/python3.10/site-packages/torch/utils/_contextlib.py"", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File ""/home/imc/yzy/MOT/scripts/s52_online.py"", line 397, in profile_group
+    raise RuntimeError(f""Live detection mismatch vs S26 cache on {arm}/{policy} frame {f}"")
+RuntimeError: Live detection mismatch vs S26 cache on BASE/PLAIN frame 603"
+confirm,DanceTrack_val25,PF_V_OUT_s13_PLAIN_AUTO,V_OUT,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s13_PLAIN_FIXED,V_OUT,13,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s13_HYBRID_AUTO,V_OUT,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s13_HYBRID_FIXED,V_OUT,13,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s13_PLAIN_AUTO,K_OUT,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s13_HYBRID_AUTO,K_OUT,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s13_PLAIN_AUTO,KV_OUT,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s13_HYBRID_AUTO,KV_OUT,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s13_PLAIN_AUTO,V_ROT,13,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s13_HYBRID_AUTO,V_ROT,13,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s37_PLAIN_AUTO,V_OUT,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s37_PLAIN_FIXED,V_OUT,37,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s37_HYBRID_AUTO,V_OUT,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s37_HYBRID_FIXED,V_OUT,37,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s37_PLAIN_AUTO,K_OUT,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s37_HYBRID_AUTO,K_OUT,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s37_PLAIN_AUTO,KV_OUT,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s37_HYBRID_AUTO,KV_OUT,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s37_PLAIN_AUTO,V_ROT,37,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s37_HYBRID_AUTO,V_ROT,37,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s73_PLAIN_AUTO,V_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s73_PLAIN_FIXED,V_OUT,73,PLAIN,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s73_HYBRID_AUTO,V_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_OUT_s73_HYBRID_FIXED,V_OUT,73,HYBRID,FIXED,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s73_PLAIN_AUTO,K_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_K_OUT_s73_HYBRID_AUTO,K_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s73_PLAIN_AUTO,KV_OUT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_KV_OUT_s73_HYBRID_AUTO,KV_OUT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s73_PLAIN_AUTO,V_ROT,73,PLAIN,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()
+confirm,DanceTrack_val25,PF_V_ROT_s73_HYBRID_AUTO,V_ROT,73,HYBRID,AUTO,COMBINED_SEQ,NOT_RUN,25508,,,,,,,,,,,,,NOT_RUN / GATE_STOP ()

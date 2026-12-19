@@ -2850,3 +2850,43 @@ Track1过门=False；Track2数值门=False；MOT17=待执行。自动继续后�
 - 用户给出 12 小时窗口。保留 v0.1 草案，完成[正式任务书](a2a/S52_NEIGHBOR_VALUE_TASK.md)、[协议](../manifests/protocols/s52_neighbor_value_v1_20261218.yaml)、[邻框取值实现](../scripts/s52_neighbor.py)、[判门代码](../scripts/s52_design.py)与[交接检查](../scripts/s52_check_handoff.py)。D 6 组、P 6 次同期三种子训练、过 D 双门才增加 F 的 12 次训练。累计上限 54 GPUh，末 45 分钟回传。P 不得替代 D 的裁决。
 - 复核本地与服务器代码基线 a1f4125、DanceTrack train40 和 val25 的 ROI 文件数，未复验全部真实缓存字节。隔离 CPU 环境在本机 torch 2.8 和服务器 torch 2.6.0+cu124、SciPy 1.13.0 各通过 9 项合成测试及 39 项文件锁。另在服务器用禁用 CUDA 的随机输入逐组校验六个开发模型与 K0 的同初值、原始 pair_objective、梯度与 PLAIN/HYBRID 各四帧接线。未进行 GPU 预检、真实训练、推理或评分。训练和导出调度仍需服务器集成。
 - 设计已冻结，运行锁未生成。用户已授权提交推送。交付前再次通过 9 项 CPU 测试与 39 项文件锁检查，服务器基于 a1f4125 的备用补丁通过应用预检。下一步由用户下发，服务器优先从 origin/main 快进同步，跳过备用补丁，从 A0 开始，在持久会话按门自动推进，R 后停止。
+
+## 2026-12-19 · S52 v1 夜间服务器执行至 Stage D 测速停机（`FAILED / INCONCLUSIVE` · `6.242 GPUh`）
+
+- 通过 `ssh mot-gpu` 快进同步至 `51bc601`，实现服务器端隔离脚本 `scripts/s52_{common,fit,online,worker,score,report,run}.py` 与 `tests/test_s52_pipeline.py`（未改动 39 项冻结文件），通过 `s52_check_handoff.py` 与 `test_s52*.py`（13/13）。`r0`、`r1` 在 `Stage A0` 分别因 YAML 切分文件误用 JSON 读取与 `asset_locks.json` 键名不匹配停止（0 GPUh）；`r2` 在 `Stage A1` 空张量对拍处因 `max()` 空序列停止（0.001 GPUh）；三轮现场均完整保留，耗尽协议 `r0..r3` 全部 3 次兼容修复额度。
+- `r3` 在服务器 `tmux` 会话 `s52_r3` 中运行：通过 `Stage A0`（65 份缓存、`D=16,681` / `P+F=20,355` 拟合索引、0 GT 读取）与 `Stage A1`（物理 GPU 1 全部模型对拍、7×12 步非零有限梯度并集、`dancetrack0001` 200 帧 `PLAIN`/`HYBRID` 前缀与预算投影 `32.50 GPUh` / `400.1 min`）。
+- `r3` 在允许物理卡 `1,2,3,4,6,7` 上完成 **Stage D 全部 6 组拟合**（seed 73，`33,366` 步 / `100,086` 次曝光，356,482 参数全部更新，流哈希一致）、**12 组 AUTO 标定**（324 候选）及 **22 组 `dev8` 盲态推理**（176 段轨迹与盲态账本 + 200 帧物理截断检验，`dev8` 与 `val25` GT 均为 0 读取）。随后在 GPU 1 `d_prof_BASE_PLAIN`（`dancetrack0012` 第 603 帧）处因 `s52_online.py` 对实时 `StageBDetector`（PyTorch 2.6.0+cu124）与 S26 冻结缓存（PyTorch 2.5）设置 `np.allclose(..., atol=1e-4, rtol=1e-4)` 抛出 `RuntimeError` 停机（CPU 复核第 603 帧检测框个数同为 8，第 0 框 `y2` 差 `0.26 px`，相对差 `3.0e-4`）。
+- `Stage R` 已导出 [权威停机报告](../reports/feasibility/s52_neighbor_value_v1_20261218/README.md)（22 份报告文件在 `artifacts.json` 逐一核验 SHA-256 一致；`0/70` 总体与 `0/1376` 逐视频分数均为 `NOT_RUN`；累计 `6.242 GPUh`、`76.0 min` 墙钟；物理 GPU 0 与 5 零探测零触碰）。
+- **精确下一步：** 协议 `3/3` 修复额度已用完，不自动重跑或越权修改。若用户批准发布 S52 `v1.1` 工程续跑任务/协议，可放宽或移除 `profile_group` 实时框 `1e-4` 容差断言（对齐 `s50_online.py`），逐哈希复用 `r3` 已完成的 6 组 D 拟合权重、12 组标定与 22 组 `dev8` 盲态推理，直接接续 `D` 测速 → `D` 评分判门 → `P` →（条件）`F` → `V` → `R`。
+
+## 2026-12-19 · S52 v1.1 工程续跑启动与 Stage D 判门
+
+- 按用户批准新建 [S52 v1.1 任务书](a2a/S52_NEIGHBOR_VALUE_V1_1.md)、[v1.1 协议](../manifests/protocols/s52_neighbor_value_v1_1_20261219.yaml) 与 [s52_v11_check_handoff.py](../scripts/s52_v11_check_handoff.py)，保持 `v1` 39 项冻结文件与 `r0..r3` / `v1` 停机报告只读未动，完成三项修复：
+  1. `scripts/s52_online.py`（`audit_live_vs_cache`）将实时检测框与 S26 缓存的浮点偏差改作非阻断审计字段 `live_vs_cache_audit`；
+  2. `scripts/s52_score.py` 统一将 D/V 裁决写至 `stage_d/decision.json` 与 `stage_v/decision.json`；
+  3. `scripts/s52_score.py` 将 `V` 阶段 TrackEval 输出隔离到 `stage_v/eval`（避免与 `stage_v` 冲突），并修正 `scripts/s52_report.py` 中 `_paired_summary_rows` 在缺少 `FIXED` 行时的 `return`/`break` 逻辑。
+- 同步至 `mot-gpu` 并通过 `s52_check_handoff.py`（39 锁）、`s52_v11_check_handoff.py`（9 锁）、15/15 单元测试与 `r3` Stage D 复用干跑后，于 `11:23:37+08:00` 在 `tmux` 会话 `s52_v11_r4` 启动。
+- `11:24:23` 通过 `A0`、`A1` 并逐哈希复用 `r3` Stage D 产物；完成 GPU 1 四组测速（`BASE_PLAIN` 实测 `17.85 FPS`，`1,203` 帧 `0` 形状差异，仅第 603 帧坐标差 `0.263 px`）；`11:39:10` 完成 `dev8` 官方 TrackEval（22 总体 / 176 逐序列，`raw_score_max_error=0.0`，`clear_counts_exact=true`）。
+- **Stage D 判门（`authorize_F = false`）：** `BASE/HYBRID/AUTO` 为 `59.190 HOTA`（AssA `41.415`、IDF1 `57.318`、IDSW `601`），`V_OUT/HYBRID/AUTO` 为 `57.837 HOTA`（AssA `39.644`、IDF1 `57.283`、IDSW `568`），未过系统门与归因门（也低于 `KV_OUT` `58.852` 与 `V_ROT` `58.214`）；新模型分支于 `D` 按门关闭，`F` 记为 `NOT_RUN / GATE_STOP`。
+- `11:39:15+08:00` `Stage P`（`BASE` 与 `K0` × 种子 `13, 37, 73`，共 6 组 `train40` 拟合）已在允许物理卡 `1,2,3,4,6,7` 并发启动，完成后自动转入 `V`（一次 `val25` 评分）与 `R` 导出。
+
+## 2026-12-19 · S52 v1.1 完成交付（`COMPLETED` · `D` 关闭新设计，`P` 双策略复核通过）
+
+- `13:01:02+08:00` 完成 `Stage P` 全部 6 组 `train40` 拟合（`40,710` 步）、12 组标定（324 候选）与 18 组 `val25` 盲态推理（450 段 + 200 帧物理截断），依 `D` 判门跳过 `F`（`NOT_RUN / GATE_STOP`）。`13:24:14+08:00` 完成 `Stage V`（18 组 `val25` 一次 TrackEval，`raw_score_max_error=0.0`，`clear_counts_exact=true`）及 `Stage R` 报告导出（[报告](../reports/feasibility/s52_neighbor_value_v1_1_20261219/README.md) 38 份文件已拉回本地，35/35 `artifacts.json` 哈希校验通过，本地独立复算 `s52_design.evaluate` 精确一致）。`v1.1` 用时 `120.6 min`、`7.903 GPUh`（加复用 `r3` 的 `6.242 GPUh` 合计 `14.145 GPUh`）。
+- **Stage P 结果（`val25`, 独立三种子）：** `BASE` 相对 `K0` 在 `PLAIN/AUTO` 均值 `+2.103 HOTA`（SD `0.744`）、`+2.960 AssA`（SD `1.158`）、`+2.517 IDF1`（`3/3` 双正，`18/25` 段胜，固定 `BASE` 阈值同为 `+2.103 / +2.960`）；在 `HYBRID/AUTO` 均值 `+0.991 HOTA`（SD `1.115`）、`+1.528 AssA`（SD `1.546`）、`+1.245 IDF1`（`2/3` 双正，`14/25` 段胜，固定 `BASE` 阈值 `+0.908 / +1.333`）。两套策略 `10/10` 冻结门全部通过（`PLAIN: True, HYBRID: True`）。
+- **精确下一步：** 服务器任务已结束。由研究端审阅 D 负向分析与 P 双策略复核结论后决定论文回填与归档，未执行 Git 提交/推送。
+
+<a id="s52-r3-review"></a>
+
+## 2026-12-19 · S52 r3 研究端只读复核
+
+- 本地与服务器 HEAD 为 51bc601。两端[停机包](../reports/feasibility/s52_neighbor_value_v1_20261218/README.md)的 artifacts.json 哈希一致。核验 22 项文件、47 项运行锁、6 组各 6 轮样本和增强流、324 个候选目标及 12 次择优。35 份已落盘 GT 日志的 880 条记录均在 train32。70 个总体与 1,376 个逐段计划行均无成绩，checks.json 的 PASS 没有验证任何正式指标。
+- 服务器只读核验 r3 的 6 个同初值权重及步日志哈希、12 份标定到 22 组预测的引用和 200 帧截断通过回执。176 对轨迹与账本哈希一致。以冻结框、检测行号和发射 ID 重建 166,430 帧次、1,692,245 行，逐段多重集零差异。尚无 D 总盲锁与 scores.json。未读取评测 GT、复跑模型或调用 GPU。标定和训练损失不能推断 HOTA。运行状态累计 22,476.446 GPU 秒（约 6.2435 GPUh），报告清单仅汇总 r3 的 22,471.268 秒。
+- 静态审查发现 [测速](../scripts/s52_online.py#L394)将读缓存与逐元素对比计入耗时。建议移至计时外，保留逐帧框数、坐标、分数、顺序差异和非有限值检查，四组实时检测流另验一致。603 帧的 0.26 px 来自执行端记录，未独立复现成因。正式评分继续使用冻结缓存。
+- [评分器](../scripts/s52_score.py#L497)写 stage_d/eval/decision.json，[调度](../scripts/s52_run.py#L724)与[导出](../scripts/s52_report.py#L318)读 stage_d/decision.json。另有[调度先建 stage_v](../scripts/s52_run.py#L913)后[评分排他建同目录](../scripts/s52_score.py#L331)冲突。[导出器](../scripts/s52_report.py#L302)会清理目标目录，续跑须用独立新目录。已核对评分环境导入，未运行正式评分链。
+- 下一步由用户安排执行端先版本化工程修订并验证 D/V 模拟评分和导出链，保留原尝试、预算历史及科学条件，复用 D，补测速并封存后仅评分一次。原窗口从 00:05:07 至 12:05:07 +08:00，3 次修复已耗尽。此次未下发、提交或推送。
+
+## 2026-12-19 · S52 v1.1 r4 研究端复核完成
+
+- [复核报告](research/s52_review_20261219.md)及[逐种子表](research/s52_paired_20261219.csv)补齐 P 的 FIXED 对比。核验 35 项报告文件、49 项运行锁、12 份权重及步日志、626 对预测与账本。服务器原始明细、scores.json、导出表 5,994 个值一致，逐段 CLEAR 计数吻合，复算 648 个标定候选、24 次选点和 23 项判据。未重跑模型和 TrackEval。
+- D 开发门失败，V_OUT/HYBRID 相对 BASE −1.353 HOTA，关闭设计，不启动 F。P 两种策略均通过，PLAIN 同种子复现 S51，HYBRID 三对均值 +0.991 HOTA、+1.528 AssA，种子 73 双负。val25 重复使用。下一步回填 VisRoute 附录与结论，路径草案保留讨论。未启动新实验、未提交推送。

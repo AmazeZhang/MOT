@@ -1,0 +1,120 @@
+{
+  "D": {
+    "at": "2026-12-19T11:39:09.914014+08:00",
+    "split": "train",
+    "gt_role": "offline 1-to-1 IoU>=0.5 match on shared emitted detections, 1..30 frame gap within-arm continuity",
+    "causal_caveat": "Independent rollouts; describes closed-loop continuity only, never infers attention causality.",
+    "aggregate": {
+      "D_V_OUT_vs_BASE_PLAIN": {
+        "common_rows": 76902,
+        "arm_only_rows": 47,
+        "reference_only_rows": 99,
+        "gt_labeled_common_rows": 76348,
+        "undecidable_common_rows": 554,
+        "comparable": 76155,
+        "success": 163,
+        "harm": 161,
+        "both_correct": 75262,
+        "both_wrong": 569
+      },
+      "D_V_OUT_vs_BASE_HYBRID": {
+        "common_rows": 76799,
+        "arm_only_rows": 176,
+        "reference_only_rows": 45,
+        "gt_labeled_common_rows": 76259,
+        "undecidable_common_rows": 540,
+        "comparable": 76069,
+        "success": 181,
+        "harm": 150,
+        "both_correct": 75228,
+        "both_wrong": 510
+      }
+    },
+    "case_sample_sizes": {
+      "D_V_OUT_vs_BASE_s73_PLAIN": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "D_V_OUT_vs_BASE_s73_HYBRID": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      }
+    },
+    "total_cases": 16
+  },
+  "V": {
+    "at": "2026-12-19T13:24:10.528772+08:00",
+    "split": "val",
+    "gt_role": "offline 1-to-1 IoU>=0.5 match on shared emitted detections, 1..30 frame gap within-arm continuity",
+    "causal_caveat": "Independent rollouts; describes closed-loop continuity only, never infers attention causality.",
+    "aggregate": {
+      "P_BASE_vs_K0_PLAIN": {
+        "common_rows": 637083,
+        "arm_only_rows": 1022,
+        "reference_only_rows": 1163,
+        "gt_labeled_common_rows": 622666,
+        "undecidable_common_rows": 14417,
+        "comparable": 621310,
+        "success": 2543,
+        "harm": 2119,
+        "both_correct": 611351,
+        "both_wrong": 5297
+      },
+      "P_BASE_vs_K0_HYBRID": {
+        "common_rows": 636330,
+        "arm_only_rows": 1340,
+        "reference_only_rows": 1655,
+        "gt_labeled_common_rows": 622222,
+        "undecidable_common_rows": 14108,
+        "comparable": 620865,
+        "success": 2347,
+        "harm": 2333,
+        "both_correct": 611055,
+        "both_wrong": 5130
+      }
+    },
+    "case_sample_sizes": {
+      "P_BASE_vs_K0_s13_PLAIN": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "P_BASE_vs_K0_s13_HYBRID": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "P_BASE_vs_K0_s37_PLAIN": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "P_BASE_vs_K0_s37_HYBRID": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "P_BASE_vs_K0_s73_PLAIN": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      },
+      "P_BASE_vs_K0_s73_HYBRID": {
+        "success": 2,
+        "harm": 2,
+        "both_correct": 2,
+        "both_wrong": 2
+      }
+    },
+    "total_cases": 48
+  }
+}
